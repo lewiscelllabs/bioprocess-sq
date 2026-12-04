@@ -13,7 +13,7 @@ async function test() {
         await page.goto(url + "#SQI-0134");
         const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
         assert(await page.locator("#SQ-0130[open] #SQI-0134[open]").isVisible());
-        assert(await page.getByText("Evaluation plan", {exact: true}).first().isVisible());
+        assert(await page.locator("#SQI-0134").getByRole("heading", {name: "Evaluation plan", exact: true}).isVisible());
         assert.equal(await page.locator("#results details[id^=SQ-]").count(), index.counts.questions);
         assert.equal(await page.locator("#support details").count(), index.counts.supporting);
         assert.equal(await page.getByRole("table").count(), 1);
