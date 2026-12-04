@@ -3,6 +3,6 @@ message: Please cite the versioned scientific question catalog once released.
 title: Bioprocess SQ
 type: dataset
 authors:
-  - name: Lewis Cell Labs
+  - name: Kimberly Robasky
   # - name: <insert your name here>  # Add contributors as CFF authors
 repository-code: https://github.com/lewiscelllabs/bioprocess-sq
