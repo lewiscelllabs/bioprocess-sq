@@ -4,9 +4,11 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import sys
 
 from jsonschema import Draft202012Validator
 
+from catalog_semantic_index import build_semantic_index
 from generate_catalog_summary import CATALOG, group_instances, load_catalog
 
 ROOT = CATALOG.parent
@@ -90,9 +92,31 @@ def render(index):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
+    modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
+    parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
-        html = render(build_index())
+        index = build_index()
+        if not args.lexical_only:
+            try:
+                cache = None
+                if args.semantic_index:
+                    cache = json.loads(args.semantic_index.read_text(encoding="utf-8"))
+                    if not isinstance(cache, dict):
+                        raise ValueError("invalid semantic index")
+                semantic = build_semantic_index(index["questions"], cache)
+            except (OSError, ValueError) as exc:
+                if not args.semantic_index:
+                    raise
+                print(f"Semantic index unavailable: {exc}. Using lexical search.", file=sys.stderr)
+            else:
+                index["semantic"] = semantic
+                if args.write_semantic_index:
+                    args.write_semantic_index.write_text(json.dumps(semantic, separators=(",", ":")) + "\n",
+                                                        encoding="utf-8")
+        html = render(index)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8", newline="\n")
     except (OSError, ValueError) as exc:
