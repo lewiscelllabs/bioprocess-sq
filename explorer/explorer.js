@@ -193,17 +193,33 @@ function mount(index) {
         element("code", provenance.sha, details);
     }
     const counts = index.counts;
+    const reviewGuide = "https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md";
     const cards = [
-        ["Catalog version", index.catalog_version], ["Canonical SQs", counts.questions],
+        ["Catalog version", index.catalog_version, {
+            description: "The -review suffix identifies a catalog candidate awaiting scientific approval.",
+            label: "Release checklist", section: "release-checklist",
+        }], ["Canonical SQs", counts.questions],
         ["Objectives", counts.objectives], ["Domains", counts.domains], ["Patterns", counts.patterns],
         ["SQIs", counts.instances], ["Evaluation plans", counts.evaluations],
         ...Object.entries(index.evaluation_statuses).map(([status, count]) => [status, count]),
-        ["SQs with instances", index.covered + " / " + counts.questions], ["Catalog review", index.status],
+        ["SQs with instances", index.covered + " / " + counts.questions], ["Catalog review", index.status, {
+            description: "This status applies to the catalog as a whole. Individual questions and instances can have different review statuses.",
+            label: "Review scope and decisions", section: "review-scope-and-decisions",
+        }],
     ];
-    for (const [title, value] of cards) {
+    for (const [title, value, help] of cards) {
         const card = element("div", null, byId("cards"));
         element("dt", title, card);
         element("dd", value, card);
+        if (help) {
+            const details = element("details", null, element("dd", null, card));
+            details.className = "card-help";
+            const control = element("summary", "Help", details);
+            control.setAttribute("aria-label", title + " help");
+            element("p", help.description, details);
+            const link = element("a", help.label, details);
+            link.href = reviewGuide + "#" + help.section;
+        }
     }
 
     function selectFilters(changes) {
