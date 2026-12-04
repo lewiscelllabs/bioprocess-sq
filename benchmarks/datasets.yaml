@@ -1,0 +1,206 @@
+version: 1
+datasets:
+- id: fixture-SQI-0001
+  path: synthetic/generated/SQI-0001.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0002
+  path: synthetic/generated/SQI-0002.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0003
+  path: synthetic/generated/SQI-0003.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0004
+  path: synthetic/generated/SQI-0004.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - zinc
+- id: fixture-SQI-0005
+  path: synthetic/generated/SQI-0005.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: lot
+- id: fixture-SQI-0006
+  path: synthetic/generated/SQI-0006.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - zinc
+  - glucosamine
+- id: fixture-SQI-0007
+  path: synthetic/generated/SQI-0007.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - feed_rate
+- id: fixture-SQI-0008
+  path: synthetic/generated/SQI-0008.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - split
+- id: fixture-SQI-0009
+  path: synthetic/generated/SQI-0009.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - split
+- id: fixture-SQI-0010
+  path: synthetic/generated/SQI-0010.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - lot
+- id: fixture-SQI-0011
+  path: synthetic/generated/SQI-0011.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - rate
+- id: fixture-SQI-0012
+  path: synthetic/generated/SQI-0012.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - scale
+  - supplemented
+- id: fixture-SQI-0013
+  path: synthetic/generated/SQI-0013.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  group_keys:
+  - split
+- id: fixture-SQI-0014
+  path: synthetic/generated/SQI-0014.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0015
+  path: synthetic/generated/SQI-0015.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0016
+  path: synthetic/generated/SQI-0016.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0017
+  path: synthetic/generated/SQI-0017.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0018
+  path: synthetic/generated/SQI-0018.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0020
+  path: synthetic/generated/SQI-0020.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0021
+  path: synthetic/generated/SQI-0021.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0022
+  path: synthetic/generated/SQI-0022.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0026
+  path: synthetic/generated/SQI-0026.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0029
+  path: synthetic/generated/SQI-0029.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day
+- id: fixture-SQI-0119
+  path: synthetic/generated/SQI-0119.csv
+  source_type: synthetic
+  distribution: public
+- id: fixture-SQI-0212
+  path: synthetic/generated/SQI-0212.csv
+  source_type: synthetic
+  distribution: public
+  time_key: day
+  variables:
+    day:
+      description: Observation day
+      unit: day

@@ -50,7 +50,7 @@
   },
   {
     "instance_id": "SQI-0008",
-    "actual": 2.383232787117382e-15,
+    "actual": 2.063940136775644e-15,
     "expected": 0.0,
     "baseline_rmse": 0.7155417527999326,
     "passed": true
@@ -85,7 +85,7 @@
   },
   {
     "instance_id": "SQI-0013",
-    "actual": 6.58091663042722e-15,
+    "actual": 1.3759600911837627e-15,
     "expected": 0.0,
     "baseline_rmse": 1.7888543819998317,
     "passed": true

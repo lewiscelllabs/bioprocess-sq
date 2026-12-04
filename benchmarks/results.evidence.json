@@ -1,0 +1,81 @@
+{
+  "evidence_writer_sha256": "10bc7df5aac1a1998592f1ca820755ca2f0af753606087d43b097b55238cea5c",
+  "inputs": {
+    "SQI-0001": {
+      "dataset_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+      "evaluation_sha256": "055278613c3bb5caa439810de4f46a1f9b88a1a262ef91ad1561d749485622dc",
+      "instance_sha256": "e7a48dd97ad1490e2e0625f2d8f8b0efd116704b21fa4594b5d80a0c54a71420"
+    },
+    "SQI-0002": {
+      "dataset_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+      "evaluation_sha256": "f93eec013ff04f19370342a74bea24ddb7c77650a69e244d2e288c2540a7c256",
+      "instance_sha256": "0623c3351a9e3e8959be085153f6209e9828fb3d92c3f1c0aa33ee39d252d747"
+    },
+    "SQI-0003": {
+      "dataset_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+      "evaluation_sha256": "933fdf9699bbee91cdda2c75887217a5174a261f5b525e81f5f2f481ba63d872",
+      "instance_sha256": "d5174e6cf4532fc05900cf4b564817266f0cc1d689635d1c513a61059d17a786"
+    },
+    "SQI-0004": {
+      "dataset_sha256": "93bc682eaa208355cb9714f34df93fe743b0a8ec22cf807ab6a380a670bceeb2",
+      "evaluation_sha256": "d2db80e3cd18fa1d6537e7de7aaca584b76dd68328102da52225129e3c8e13f5",
+      "instance_sha256": "0a531b7ef8cb0b226056af6fe30a7e24ab0af8533c596961c7bd1b8db080a21b"
+    },
+    "SQI-0005": {
+      "dataset_sha256": "3e06ab7d69e695991b4abf5863e849432549a2a0bb52f6be0d6357a427d26ee9",
+      "evaluation_sha256": "43d226be1a5831fbbb444ddfd14e87c664a38b04706587b57762b96facacff0f",
+      "instance_sha256": "1e48c6eccd9a6a681ae414d80d2daf21b8b2210bf68b00a1f96c4c26e1a0c626"
+    },
+    "SQI-0006": {
+      "dataset_sha256": "c61c01ad1ade3dd77f487111d6511cd4b97c6b9526ddfdd91434e9d3d10f1bf6",
+      "evaluation_sha256": "3a6970ed51657d4c7ef58d3ffde236092e2f7534054ab1b7a3ac5ed1fe4f72a5",
+      "instance_sha256": "5943102ecce5bcc53c965ed3fd4febf44de1a48d725b971a671b6e4a4aba63a9"
+    },
+    "SQI-0007": {
+      "dataset_sha256": "edca0f2cc8325082792ba9062861aa5969c198f983a5ac7a473aaf76f7c45075",
+      "evaluation_sha256": "b49d4ae18f2e69751258a84836ff48a0a666f0f270ed115424cb36a1b471899c",
+      "instance_sha256": "670fe0e9edfd03d2ae425a34eea37bbb9fc804832b7243feb59c5255d1d21891"
+    },
+    "SQI-0008": {
+      "dataset_sha256": "b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52",
+      "evaluation_sha256": "1ce6d3c5ac749beaed0bc3691884684319dcdc3697f0f9fdeb870ea6767e742c",
+      "instance_sha256": "be47b1296ff7233a90bc975f1807a9241fa149b6f9d486dd9278f5811369172f"
+    },
+    "SQI-0009": {
+      "dataset_sha256": "ecf7a55046e2c72448876c1de5955656500b943fe96797ff4313665a77405f7c",
+      "evaluation_sha256": "560e470f8c926513b997792152c602373a0e564a14088fbf60371774af227c47",
+      "instance_sha256": "97fd678340d111404a88fa7a6b5b284db1a6af945d55546493c96986f844b7fd"
+    },
+    "SQI-0010": {
+      "dataset_sha256": "168b66572fb5652283b6257591031080231f100c3f23d50461a7bce8b32ebfbe",
+      "evaluation_sha256": "99a891ed2d2ab51759ef8de5a260db1b5656f2e7b0d0f6cc548efc4f4eb28b06",
+      "instance_sha256": "4de8299c9ffe54911a9c01e3be068287fe2a1546f730606aef15f6e8cfbe33e3"
+    },
+    "SQI-0011": {
+      "dataset_sha256": "474b395fe2fca0390de16dee4d7ce496d4c6d4ee879fd1779d642f09a328f1da",
+      "evaluation_sha256": "0467884f6fff23b428eb3fd29baac71c0663147b242a478d599f7d3ed03c6f05",
+      "instance_sha256": "3eaabcc1f777c7743cca8b11bc146f969ac90ce3b070a1da99cba609c1a231e7"
+    },
+    "SQI-0012": {
+      "dataset_sha256": "94e9831a7b59256d1525233e34dd50f2a7b2b70b01ce8e58fe45d6931e9f62dc",
+      "evaluation_sha256": "01e917f4a5957de0c12f10351d7f21b710cbcc54c823a64a2f59016a832bb496",
+      "instance_sha256": "6da72d764eacbb66456499ff3c2d20c9ea413b9f3e45b5b78d17785d1a5835e7"
+    },
+    "SQI-0013": {
+      "dataset_sha256": "ed80bb513e09f4c977339db2991efcca5f6ae69c8dc098e352bc451cdcd41aef",
+      "evaluation_sha256": "f4625bf51dc486673a0037588cc60c5d9a54fa0cb36410b8b6ea64c94c5370bd",
+      "instance_sha256": "e738aa985dd4624139019dd3633f7c42eda66290021d1761e6684b5730721bfb"
+    },
+    "SQI-0014": {
+      "dataset_sha256": "d52eb4e170a366e8f050538ec31aa7a606639722bb99de781e4e6ab006ceca18",
+      "evaluation_sha256": "1839ff4e2393ad66b7aade4bef227b27de9719d1141a60776bfbb842c39a5724",
+      "instance_sha256": "8ad35e8d78a59e31dfae7a7ed582ad2b52859f9490ae3a6bab24addc99df697b"
+    }
+  },
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "results_sha256": "ee608b0a289f3f81c48b631bf95cace3c2b46f569a88222f47f80356c3ee01bd",
+  "runner": "scripts/run_benchmarks.py",
+  "runner_sha256": "a5e9a406031f2f38182788a4ebec40acead1d96e03b893cd8b70d08eb6a44ee0",
+  "version": 1
+}

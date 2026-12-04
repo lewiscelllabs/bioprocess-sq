@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a Benchmark Explorer with bounded fixture previews, design summaries, and revision-checked synthetic evidence.
+
 - Add explorer contribution links and a structured GitHub form for catalog feedback.
 - Add inline search help that reflects the catalog explorer’s active search mode.
 - Keep explorer coverage labels readable in a horizontally scrollable matrix with a pinned objective column.

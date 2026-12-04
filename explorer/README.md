@@ -64,3 +64,18 @@ In **Settings → Pages → Visit site**, open the explorer signed out. Check se
 Catalog changes merged to `main` rebuild and redeploy automatically after validation passes. If validation requires a generated summary or instance index refresh, merging the refresh triggers another run. If a release tag is pushed after deployment, or if you need to rebuild the latest catalog, dispatch **Catalog validation** on `main`.
 
 Add **Open catalog explorer** to the repository README when the lab clears the announcement. The deployed project URL is publicly accessible and may be indexed.
+
+## Benchmark Explorer
+
+Choose **Open Benchmark Explorer** from the catalog overview or **Inspect
+benchmark evidence** from an SQI. Search by dataset, SQ, SQI, evaluation ID,
+question, objective or domain, then filter by evidence and source. Expand a
+dataset for observations, design balance, variable ranges and missingness.
+Plots and raw rows use a bounded preview, and tables report full-file summary
+statistics where available. Open the related SQI from its evaluation detail.
+Share a fragment such as `#benchmark-fixture-SQI-0001` or
+`#benchmark-EVAL-0001` with a copy of the same hosted or offline explorer.
+
+The same build command and **Catalog validation** artifact include this view.
+See the [benchmark manifest and evidence guide](../benchmarks/README.md) for
+data access, provenance, and how to refresh results after changing inputs.

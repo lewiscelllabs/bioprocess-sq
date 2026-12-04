@@ -1,5 +1,6 @@
 """Deterministic synthetic acceptance tests. No MIAYBE field mappings or empirical validation."""
 from pathlib import Path
+from benchmark_evidence import write_evidence
 import csv,json,yaml,numpy as np
 R=Path(__file__).resolve().parents[1]; dest=R/'synthetic/generated';dest.mkdir(parents=True,exist_ok=True)
 E=yaml.safe_load((R/'catalog/evaluations.yaml').read_text())['evaluations']; results=[]
@@ -40,4 +41,7 @@ for e in E:
   rows=[dict(run=f'R{k}',day=d,vcd=d+1+(k-2)*.1) for k in range(5) for d in range(7)]+[dict(run='F01',day=d,vcd=d+1-(2 if d>=3 else 0)) for d in range(7)];flag=[abs(next(r['vcd'] for r in rows if r['run']=='F01' and r['day']==d)-np.median([r['vcd'] for r in rows if r['run']!='F01' and r['day']==d]))>1 for d in range(7)];v=next(d for d in range(6) if flag[d] and flag[d+1])
  else: raise ValueError(f'No executable benchmark for {i}')
  save(i,rows);v=v if isinstance(v,str) else float(v);oracle=e['oracle'];ok=v==oracle if isinstance(oracle,str) else abs(v-oracle)<=e['tolerance'];ok=bool(ok and (base is None or v<base));results.append(dict(instance_id=e['instance_id'],actual=v,expected=oracle,baseline_rmse=base,passed=ok))
-(R/'benchmarks/results.json').write_text(json.dumps(results,indent=2));print(f'{sum(x["passed"] for x in results)}/{len(results)} synthetic acceptance tests passed');assert all(x['passed'] for x in results)
+(R/'benchmarks/results.json').write_text(json.dumps(results,indent=2));print(f'{sum(x["passed"] for x in results)}/{len(results)} synthetic acceptance tests passed')
+write_evidence(R, "scripts/run_benchmarks.py", R/"benchmarks/results.json",
+    [e for e in E if e.get("runner") == "baseline"])
+assert all(x["passed"] for x in results)
