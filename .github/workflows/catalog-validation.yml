@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'catalog/**'
+      - 'docs/instance_index.tsv'
       - 'schemas/**'
       - 'scripts/**'
       - 'tests/**'
@@ -14,6 +15,10 @@ on:
       - '.github/workflows/catalog-validation.yml'
   pull_request:
   workflow_dispatch:
+# Serialize main builds so a slower earlier build cannot overtake a newer deployment.
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'catalog-validation-main' || format('catalog-validation-{0}', github.run_id) }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -21,6 +26,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -50,6 +57,7 @@ jobs:
       - name: Test Pages project path
         run: node tests/catalog_explorer_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html"
         env:
+          EXPECTED_BUILD_SHA: ${{ github.sha }}
           CATALOG_SOURCE_BASE: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/catalog/
       - name: Check approved rights notice
         if: vars.PUBLISH_EXPLORER == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

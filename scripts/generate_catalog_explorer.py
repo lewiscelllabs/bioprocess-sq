@@ -5,6 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import subprocess
 
 from jsonschema import Draft202012Validator
 
@@ -77,6 +78,20 @@ def build_index(catalog=CATALOG, schemas=ROOT / "schemas"):
     }
 
 
+def build_provenance(root=ROOT):
+    if not (root / ".git").exists():
+        return None
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    description = subprocess.run(
+        ["git", "describe", "--tags", "--long", "--match", "v[0-9]*", "--match", "[0-9]*", sha],
+        cwd=root, text=True, capture_output=True, check=False,
+    )
+    if description.returncode != 0:
+        return {"sha": sha, "release_tag": None, "at_release": False}
+    tag, distance, _ = description.stdout.strip().rsplit("-", 2)
+    return {"sha": sha, "release_tag": tag, "at_release": distance == "0"}
+
+
 def render(index, *, source_base=None, rights_notice=""):
     if source_base:
         index = {**index, "catalog_source_base": source_base.rstrip("/") + "/"}
@@ -100,10 +115,11 @@ def main():
     try:
         notice_path = SOURCES / "rights.txt"
         rights_notice = notice_path.read_text(encoding="utf-8").strip() if notice_path.is_file() else ""
-        html = render(build_index(), source_base=args.catalog_source_base, rights_notice=rights_notice)
+        index = {**build_index(), "build_provenance": build_provenance()}
+        html = render(index, source_base=args.catalog_source_base, rights_notice=rights_notice)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8", newline="\n")
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Catalog explorer: {exc}\n")
     print(f"Wrote {args.output}")
 

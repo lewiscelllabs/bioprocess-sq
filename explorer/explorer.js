@@ -126,6 +126,15 @@ function mount(index) {
         for (const value of available) option(select, value, label(key, value));
     }
 
+    const provenance = index.build_provenance;
+    if (provenance) {
+        const details = byId("build-provenance");
+        const tag = provenance.release_tag;
+        const release = tag ? (provenance.at_release ? "Release tag: " : "Previous release tag: ") + tag
+            : "Release tag: none found";
+        details.append(release + " · Commit: ");
+        element("code", provenance.sha, details);
+    }
     const counts = index.counts;
     const cards = [
         ["Catalog version", index.catalog_version], ["Canonical SQs", counts.questions],

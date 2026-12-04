@@ -32,7 +32,13 @@ async function test() {
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
         await page.goto(url + "#SQI-0134");
+        const expectedSha = process.env.EXPECTED_BUILD_SHA;
+        if (expectedSha) {
+            assert.equal(await page.locator("#build-provenance code").textContent(), expectedSha);
+            assert.match(await page.locator("#build-provenance").textContent(), /release tag:/i);
+        }
         const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        assert(await page.locator("#cards").getByText(index.catalog_version, {exact: true}).isVisible());
         assert(await page.locator("#SQ-0130[open] #SQI-0134[open]").isVisible());
         assert(await page.locator("#SQI-0134").getByRole("heading", {name: "Evaluation plan", exact: true}).isVisible());
         const expectedBase = sourceBase || "../catalog/";
