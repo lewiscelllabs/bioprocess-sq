@@ -11,3 +11,12 @@ Three GitHub issue forms provide a low-barrier contribution interface. SQ is the
 5. On a pull request, run catalog validation and synthetic tests. Executable benchmarks require fixtures and oracles; planned evaluations remain explicitly marked. Independent expert review and experimental validation remain separate.
 
 The forms become available in the repository issue chooser once merged to the default branch. Automated triage is advisory, not an acceptance decision. No MIAYBE field mapping, unpublished legacy crosswalk or information-element registry is required.
+
+For an additional instance, consult the [instance index](instance_index.tsv) and
+[coverage plan](../review/instance_coverage_plan.yaml). Compare the new bindings
+with the closest sibling and document which scientific decision or evidence
+requirement changes. Validator duplicate flags are advisory. If only the
+algorithm, replicate count, or benchmark repetition changes, update the existing
+evaluation design. If a proposal changes the canonical estimand or evidence
+standard, use the SQ form to propose and adjudicate a separate question. See
+[contribution instructions](../CONTRIBUTING.md) for submission steps.

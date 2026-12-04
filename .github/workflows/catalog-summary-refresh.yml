@@ -39,14 +39,14 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           BOT_BRANCH: automation/catalog-summary
         run: |
-          if git diff --quiet -- catalog/README.md; then
+          if git diff --quiet -- catalog/README.md docs/instance_index.tsv; then
             echo "Catalog summary is current."
             exit 0
           fi
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- catalog/README.md
+          git add -- catalog/README.md docs/instance_index.tsv
           git commit -m 'Refresh generated catalog summary'
 
           # Preserve the previous bot head as a parent while using the freshly
@@ -62,5 +62,5 @@ jobs:
           if [[ -z "$pr" ]]; then
             gh pr create --repo "$GITHUB_REPOSITORY" --head "$BOT_BRANCH" --base "$BASE_BRANCH" \
               --title 'Refresh generated catalog summary' \
-              --body 'Regenerate catalog/README.md from the authoritative catalog YAML on the default branch.'
+              --body 'Regenerate the catalog summary and instance index from the authoritative catalog YAML on the default branch.'
           fi

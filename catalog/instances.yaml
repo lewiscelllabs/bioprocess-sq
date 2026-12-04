@@ -4072,3 +4072,149 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0214
+- id: SQI-0215
+  question_id: SQ-0124
+  question: Short-horizon VCD after a perfusion feed interruption
+  binding_notes: Transient recovery in perfusion differs from the existing fed-batch
+    growth forecast.
+  bindings:
+    mode: perfusion
+    target: VCD in million viable cells/mL
+    origin: 2 hours after documented feed interruption
+    horizon_hours: 24
+    reference: last available off-line VCD at cutoff
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0215
+- id: SQI-0216
+  question_id: SQ-0124
+  question: Early VCD forecast for terminal batch culture
+  binding_notes: A sparse early cutoff and batch nutrient limitation assess a different
+    use case from the day-5 fed-batch forecast.
+  bindings:
+    mode: batch
+    target: day-4 VCD in million viable cells/mL
+    origin_day: 1
+    horizon_days: 3
+    reference: training-run median day-4 VCD
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0216
+- id: SQI-0217
+  question_id: SQ-0130
+  question: Forecast phosphate depletion with right-censoring
+  binding_notes: A low-frequency assay makes the depletion event interval-censored,
+    unlike a point forecast from dense glucose sampling.
+  bindings:
+    mode: fed-batch
+    nutrient: extracellular phosphate
+    origin_day: 3
+    follow_up_day: 7
+    threshold: assay-qualified lower threshold frozen before fitting
+    event: first threshold crossing; interval censored by assay schedule
+  pattern_ids:
+  - SQP-015
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0217
+- id: SQI-0218
+  question_id: SQ-0142
+  question: Distinguish apparent DO loss from probe drift
+  binding_notes: The DO signal depends on gas transfer and actuator response, requiring
+    different corroboration from the pH assay case.
+  bindings:
+    mode: fed-batch
+    signal: dissolved oxygen
+    window: pre-alarm baseline through post-alarm recovery
+    comparator: independent calibrated DO channel where available, plus gas and actuator
+      records
+    outcome: excursion, instrument artifact or indeterminate
+  pattern_ids:
+  - SQP-035
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0218
+- id: SQI-0219
+  question_id: SQ-0151
+  question: Rank competing causes of a harvest CQA shift
+  binding_notes: Competing lot and timing explanations require triangulation beyond
+    a feed deviation versus sensor artifact.
+  bindings:
+    mode: CHO fed-batch
+    failure: elevated harvest high-mannose fraction
+    candidate_causes:
+    - material-lot change
+    - shift in harvest timing
+    reference: matched successful runs using the same clone, recipe and assay method
+    independent_evidence: retained-lot assay and separately documented harvest timing
+  pattern_ids:
+  - SQP-019
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0219
+- id: SQI-0220
+  question_id: SQ-0159
+  question: Maximize cell-specific productivity under osmolality and viability constraints
+  binding_notes: The objective requires viable-cell exposure and product mass, while
+    two constraints permit a no-feasible-candidate result.
+  bindings:
+    mode: CHO fed-batch
+    decision: levels of two basal-medium components within qualified bounds
+    objective: mean cell-specific productivity over production phase
+    constraints:
+    - upper osmolality limit
+    - lower harvest viability limit
+    comparator: incumbent basal medium under fixed feed
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0220
+- id: SQI-0221
+  question_id: SQ-0161
+  question: Estimate a growth–charge-variant Pareto frontier
+  binding_notes: The second objective requires a charge assay and growth integration,
+    preserving the parent's two-objective structure.
+  bindings:
+    mode: CHO fed-batch
+    decision: prespecified feasible basal-medium formulations
+    objectives:
+    - maximize integrated VCD over production phase
+    - minimize harvest acidic charge-variant fraction
+    constraints:
+    - lower harvest viability limit
+    comparator: incumbent formulation
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0221
+- id: SQI-0222
+  question_id: SQ-0186
+  question: Compare formulation performance across clones with a common incumbent
+    reference
+  binding_notes: A common incumbent helps distinguish clone baseline performance from
+    transfer of formulation benefit.
+  bindings:
+    mode: CHO fed-batch
+    context: multiple same-product CHO clones
+    formulation: candidate medium and common incumbent
+    target: harvest titer in g/L
+    comparison: within-clone formulation contrast and variation across clones
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0222

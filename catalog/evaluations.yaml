@@ -3670,3 +3670,140 @@ evaluations:
     in inference.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0215
+  instance_id: SQI-0215
+  dataset_ref: null
+  eligibility: Use documented interruption episodes with an independent off-line VCD
+    assay at the origin and 24 hours later. Record concurrent bleed changes.
+  analysis_plan: Fit using SCADA and assay results released by the cutoff. Evaluate
+    against persistence, stratifying by whether bleed policy changed.
+  expected_output: Day-ahead VCD estimate and prediction interval per episode
+  metric: MAE and 90% interval coverage
+  acceptance_criterion: On held-out runs, lower MAE than persistence and report interval
+    coverage with run-level uncertainty.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out entire campaigns chronologically. Keep all episodes from
+    a run together.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0216
+  instance_id: SQI-0216
+  dataset_ref: null
+  eligibility: Use comparable batch runs with inoculation, day-1 and day-4 VCD. Report
+    early termination separately.
+  analysis_plan: Fit using inoculum and observations available by day 1. Compare against
+    the training-run median for the same process.
+  expected_output: Day-4 VCD estimate and error by held-out campaign
+  metric: MAE and signed error
+  acceptance_criterion: Compare MAE with the reference and report directional error
+    and the fraction with measurable day-4 outcomes.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out whole campaigns chronologically, freezing preprocessing on
+    training campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0217
+  instance_id: SQI-0217
+  dataset_ref: null
+  eligibility: Use runs above threshold at the day-3 cutoff, with a documented subsequent
+    sampling schedule. Include runs without observed depletion.
+  analysis_plan: Forecast the event-time distribution using pre-cutoff data. Treat
+    crossings between samples as interval-censored and incomplete follow-up as right-censored.
+  expected_output: Probability of depletion by day 7 with event-time uncertainty
+  metric: Censoring-aware Brier score at day 7
+  acceptance_criterion: Compare with an intercept-only censoring-aware reference and
+    report uncertainty and censoring frequency.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out whole campaigns, with the threshold and scoring rule frozen
+    before evaluation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0218
+  instance_id: SQI-0218
+  dataset_ref: null
+  eligibility: Use runs with timestamp-aligned primary DO, actuator and calibration
+    histories. Retain cases with missing corroboration as indeterminate.
+  analysis_plan: Compare cross-channel timing and gas-control changes. Separate adjudication
+    using independent evidence from the evidence available to the diagnostic rule.
+  expected_output: Evidence table and three-way episode classification
+  metric: Class-specific recall and indeterminate rate
+  acceptance_criterion: Report errors by class and abstention rate against blinded
+    adjudication. Never resolve ambiguous cases by primary-probe data alone.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze the evidence rule before scoring independently adjudicated
+    held-out campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0219
+  instance_id: SQI-0219
+  dataset_ref: null
+  eligibility: Use matched successful and failed runs with lot genealogy, harvest
+    timestamps and comparable CQA assays.
+  analysis_plan: Order observations by time, identify overlap across lots and harvest
+    windows, and rank evidence for each candidate. Return unresolved when factors
+    co-vary without independent support.
+  expected_output: Evidence-ranked candidate causes and unresolved alternatives
+  metric: Agreement with independent review and frequency of unresolved cases
+  acceptance_criterion: Each ranking must cite temporally prior and independent evidence
+    and preserve viable rivals. Report agreement without claiming proof from association.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze evidence rubric on prior campaigns and blind reviewers to rule
+    output on held-out cases.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0220
+  instance_id: SQI-0220
+  dataset_ref: null
+  eligibility: Use blocked formulation studies with a fixed clone, feed, culture phase
+    and assay protocol. Freeze bounds and feasibility limits before selection.
+  analysis_plan: Estimate one objective plus both feasibility responses; compare with
+    the incumbent and return no feasible recommendation when warranted.
+  expected_output: Selected feasible formulation and uncertainty, or no feasible candidate
+  metric: Confirmed productivity contrast and constraint violations
+  acceptance_criterion: Independent confirmation must meet both limits and the prespecified
+    productivity improvement margin versus incumbent.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve independent confirmation blocks before modeling. Group reactors
+    from the same preparation block.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0221
+  instance_id: SQI-0221
+  dataset_ref: null
+  eligibility: Use blocked experiments with matched feed and product, aligned VCD
+    sampling, and a qualified harvest charge assay.
+  analysis_plan: Estimate both objectives and viability by formulation. Apply dominance
+    only among feasible formulations and report uncertainty in frontier membership.
+  expected_output: Feasible nondominated candidates with both endpoint estimates
+  metric: Frontier membership stability and confirmed dominance
+  acceptance_criterion: Independently confirm both endpoints and feasibility for shortlisted
+    candidates; mark uncertain dominance as unresolved.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out whole media preparation blocks for confirmation after freezing
+    the shortlist.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0222
+  instance_id: SQI-0222
+  dataset_ref: null
+  eligibility: Include both formulations within each clone, with independent culture
+    runs and aligned harvest assays.
+  analysis_plan: Estimate the formulation contrast within each clone; report clone-to-clone
+    heterogeneity and identify clones with insufficient overlap.
+  expected_output: Clone-specific candidate titer and within-clone contrasts with uncertainty and a heterogeneity estimate
+  metric: Precision of contrasts and direction agreement in confirmation clones
+  acceptance_criterion: Report intervals and common support. Claim transfer only for
+    contexts supported by independent confirmation.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out independent clones for confirmation; retain all runs from
+    a clone in the same partition.
+  execution_status: planned
+  oracle_status: not-materialized
