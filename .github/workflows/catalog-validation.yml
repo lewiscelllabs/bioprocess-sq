@@ -45,6 +45,10 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
+      - name: Test lexical-only explorer
+        run: |
+          python scripts/generate_catalog_explorer.py --lexical-only --output /tmp/catalog-explorer/lexical.html
+          node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/lexical.html
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-explorer

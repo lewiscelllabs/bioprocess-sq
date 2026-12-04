@@ -22,7 +22,10 @@
 <section id="browser" aria-labelledby="browser-heading"><h2 id="browser-heading">Question browser</h2>
 <form id="filters">
 <label class="search">Search canonical questions<input id="query" type="search" placeholder="Can I predict when glucose will run out?" aria-describedby="search-mode"></label>
-<p id="search-mode">Lexical search with scientific synonyms. Searches locally and ranks catalog records.</p>
+<details class="explorer-help" id="search-help">
+<summary aria-label="Search help"><span id="search-mode">Lexical search</span> <span class="help-label">Help</span></summary>
+<p id="search-help-text">Lexical search matches the words you type and supports exact SQ and SQI IDs. It runs in your browser.</p>
+</details>
 <div id="selects" class="filters"></div>
 <button type="button" id="clear">Clear search and filters</button>
 </form>

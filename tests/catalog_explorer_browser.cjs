@@ -110,7 +110,7 @@ async function test() {
             const expectedCount = evaluations.filter(evaluation => evaluation.execution_status === status).length;
             assert.equal(await tile.locator("dd").first().textContent(), `${expectedCount} / ${evaluations.length}`);
             const help = tile.locator("summary");
-            const text = tile.locator(".card-help p");
+            const text = tile.locator(".explorer-help p");
             assert.equal(await help.getAttribute("aria-label"), title + " help");
             assert.equal(await text.isVisible(), false);
             await help.focus();
@@ -193,6 +193,26 @@ async function test() {
         await page.getByLabel("Browse by").selectOption("domain");
         assert.equal(await page.locator("#results details").count(), index.counts.questions);
         const search = page.getByRole("searchbox");
+        const searchHelp = page.locator('#search-help summary[aria-label="Search help"]');
+        const searchHelpText = page.locator("#search-help-text");
+        assert.equal(await searchHelpText.isVisible(), false);
+        await search.focus();
+        await page.keyboard.press("Tab");
+        assert(await searchHelp.evaluate(node => node === document.activeElement));
+        await page.keyboard.press("Enter");
+        assert(await searchHelpText.isVisible());
+        assert.equal(await searchHelpText.textContent(),
+            "Lexical search matches the words you type and supports exact SQ and SQI IDs. "
+            + (index.semantic?.version === 1
+                ? "Semantic search helps find related questions even when they use different wording. "
+                    + "For example, try “When will the culture run out of glucose?” Both run in your browser."
+                : "It runs in your browser."));
+        await page.keyboard.press("Space");
+        assert.equal(await searchHelpText.isVisible(), false);
+        await searchHelp.tap();
+        assert(await searchHelpText.isVisible());
+        await searchHelp.click();
+        assert.equal(await searchHelpText.isVisible(), false);
         await search.fill("glucose through day 5 and follow-up to day 10");
         assert.equal(await page.locator("#results details").first().getAttribute("id"), "SQ-0130");
         assert(await page.locator("#results mark").first().isVisible());

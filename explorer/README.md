@@ -17,6 +17,8 @@ The overview shows **Evaluations planned** and **Synthetic evaluations run** as 
 
 ## Offline search
 
+Open **Help** beside the search mode for a short explanation of the search available in your build.
+
 The explorer combines weighted lexical search with a small domain-specific concept embedding model. Exact SQ and SQI lookups and lexical evidence continue to work. The model maps curated phrases to shared concept dimensions and ranks canonical questions and their linked instance text by cosine similarity. It has no external weights, inference dependencies, or network requests. Coverage depends on the curated vocabulary, including for paraphrases that use unfamiliar terminology.
 
 The embedded index records the format version, model license status, SHA-256 model revision, and SHA-256 digest of the indexed question and instance text. The repository model is under the repository's copyright terms, with public licensing pending institutional approval.
