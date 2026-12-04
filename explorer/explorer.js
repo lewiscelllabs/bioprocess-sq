@@ -158,7 +158,10 @@ function mount(index) {
     }
     const search = makeExplorerSearch(index);
     if (index.semantic?.version === 1) {
-        byId("search-mode").textContent = "Semantic and lexical search. Queries stay in this browser.";
+        byId("search-mode").textContent = "Semantic and lexical search";
+        byId("search-help-text").textContent = "Lexical search matches the words you type and supports exact SQ and SQI IDs. "
+            + "Semantic search helps find related questions even when they use different wording. "
+            + "For example, try “When will the culture run out of glucose?” Both run in your browser.";
     }
     const query = byId("query");
     const selects = {};
@@ -247,7 +250,7 @@ function mount(index) {
         }
         if (help) {
             const details = element("details", null, element("dd", null, card));
-            details.className = "card-help";
+            details.className = "explorer-help";
             const control = element("summary", "Help", details);
             control.setAttribute("aria-label", title + " help");
             element("p", help.description, details);
