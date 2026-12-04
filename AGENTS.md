@@ -71,9 +71,23 @@ The v0.4.0-review README records 214 canonical SQs (196 upstream, 18 extensions)
 
 Next priorities: refine typed instance bindings and evaluation protocols, implement additional executable benchmarks, validate the contribution workflow, and develop the LLM-assisted equivalence/admission process with human adjudication. Scientific approval and real-data validation remain outstanding. Do not advance to field mapping without explicit authorization.
 
+## Required issue-to-PR workflow
+
+When asked to implement, resolve, complete, or close a ticket, interpret that as delivering a tested, documented pull request, not merely changing the issue's state. Unless the maintainer explicitly instructs otherwise:
+
+1. Read the issue, comments, acceptance criteria, relevant repository guidance, and linked dependencies. Check for existing work or duplicate issues.
+2. Create a dedicated, descriptively named branch from the current default branch (or reuse an existing branch for the same ticket when appropriate). Do not implement ticket work directly on main.
+3. Implement the requested scope with focused commits. Document new code, commands, configuration, usage, and design decisions; update existing documentation, generated artifacts, and changelog as applicable.
+4. Add or update regression tests and run relevant existing tests, validators, benchmark runners, and build checks. Verify acceptance criteria. Record exact results and disclose failures, skipped checks, blockers, and remaining risks; do not present untested work as complete.
+5. When necessary work or improvements fall outside the ticket's scope, search for an existing issue or create a separate actionable follow-up ticket with context, proposed implementation, acceptance criteria, and dependencies. Link it to the original issue and PR; mark blockers explicitly. Avoid scope creep and duplicate tickets.
+6. Push the branch and open a pull request against the default branch. Include the issue link, summary, decisions, documentation changes, test evidence, acceptance-criteria status, and follow-up tickets. Use `Closes #N` only when the PR fulfills the issue; otherwise use `Refs #N` and explain remaining work.
+7. Leave the PR for maintainer review and the issue open until the completing PR is merged, unless explicitly authorized to merge or administratively close it. If completion is blocked, report the blocker and open a draft PR when useful; do not falsely close the issue.
+
+This workflow applies to documentation-only tickets as well as code and catalog changes. Tests should be appropriate to the change (for documentation, verify relevant links, commands, and consistency). Creating or annotating a ticket is not itself an implementation request.
+
 ## Collaboration and release discipline
 
-- Make focused, reviewable changes; use descriptive commits and review branches/PRs for scientific or substantive changes unless explicitly instructed otherwise.
+- Make focused, reviewable changes with descriptive commits and follow the required issue-to-PR workflow above.
 - Do not rewrite Git history, publish releases, change visibility, choose licenses, or transfer private content without authorization.
 - Catalog and schema versions are explicit; preserve reproducibility of frozen releases consumed by MIAYBE.
 - Do not commit secrets, private crosswalks, or restricted data. Document public source attribution and permissions where relevant.
