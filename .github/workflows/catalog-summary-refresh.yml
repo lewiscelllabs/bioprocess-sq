@@ -3,13 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - catalog/objectives.yaml
-      - catalog/domains.yaml
-      - catalog/patterns.yaml
-      - catalog/questions.yaml
-      - catalog/instances.yaml
-      - catalog/evaluations.yaml
-      - catalog/supporting.yaml
+      - 'catalog/**'
   workflow_dispatch:
 
 concurrency:
