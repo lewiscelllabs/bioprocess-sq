@@ -28,7 +28,7 @@ async function test() {
             url = `http://127.0.0.1:${server.address().port}${projectPath}`;
         }
         browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
-        const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: !sourceBase});
+        const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: !sourceBase, hasTouch: true});
         const errors = [];
         const network = [];
         page.on("request", request => {
@@ -43,6 +43,31 @@ async function test() {
         }
         const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
         assert(await page.locator("#cards").getByText(index.catalog_version, {exact: true}).isVisible());
+        const evaluations = index.questions.flatMap(sq => sq.instances.map(sqi => sqi.evaluation).filter(Boolean));
+        for (const [status, title, explanation] of [
+            ["planned", "Evaluations planned", /describe a test and lack a runnable fixture and reference answer/],
+            ["executed-synthetic", "Synthetic evaluations run",
+                /ran on synthetic fixtures.*does not establish experimental validity or human scientific approval/],
+        ]) {
+            const tile = page.locator("#cards > div").filter({has: page.getByText(title, {exact: true})});
+            const expectedCount = evaluations.filter(evaluation => evaluation.execution_status === status).length;
+            assert.equal(await tile.locator("dd > span").textContent(), `${expectedCount} / ${evaluations.length}`);
+            const help = tile.locator("summary");
+            const text = tile.locator(".card-help p");
+            assert.equal(await help.textContent(), "About " + title.toLowerCase());
+            assert.equal(await text.isVisible(), false);
+            await help.focus();
+            await page.keyboard.press("Enter");
+            assert(await text.isVisible());
+            assert.match(await text.textContent(), explanation);
+            assert.match(await text.textContent(), /denominator is all evaluation records/);
+            await page.keyboard.press("Space");
+            assert.equal(await text.isVisible(), false);
+            await help.tap();
+            assert(await text.isVisible());
+            await help.click();
+            assert.equal(await text.isVisible(), false);
+        }
         assert(await page.locator("#SQ-0130[open] #SQI-0134[open]").isVisible());
         assert(await page.locator("#SQI-0134").getByRole("heading", {name: "Evaluation plan", exact: true}).isVisible());
         const expectedBase = sourceBase || "../catalog/";

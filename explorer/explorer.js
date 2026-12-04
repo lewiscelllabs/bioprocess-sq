@@ -193,17 +193,30 @@ function mount(index) {
         element("code", provenance.sha, details);
     }
     const counts = index.counts;
+    function evaluationFraction(status) {
+        return (index.evaluation_statuses[status] ?? 0) + " / " + counts.evaluations;
+    }
     const cards = [
         ["Catalog version", index.catalog_version], ["Canonical SQs", counts.questions],
         ["Objectives", counts.objectives], ["Domains", counts.domains], ["Patterns", counts.patterns],
         ["SQIs", counts.instances], ["Evaluation plans", counts.evaluations],
-        ...Object.entries(index.evaluation_statuses).map(([status, count]) => [status, count]),
+        ["Evaluations planned", evaluationFraction("planned"),
+            "Planned evaluations describe a test and lack a runnable fixture and reference answer."],
+        ["Synthetic evaluations run", evaluationFraction("executed-synthetic"),
+            "These evaluations ran on synthetic fixtures. A synthetic run does not establish experimental validity or human scientific approval."],
         ["SQs with instances", index.covered + " / " + counts.questions], ["Catalog review", index.status],
     ];
-    for (const [title, value] of cards) {
+    for (const [title, value, help] of cards) {
         const card = element("div", null, byId("cards"));
         element("dt", title, card);
-        element("dd", value, card);
+        const valueNode = element("dd", null, card);
+        element("span", value, valueNode);
+        if (help) {
+            const disclosure = element("details", null, valueNode);
+            disclosure.className = "card-help";
+            element("summary", "About " + title.toLowerCase(), disclosure);
+            element("p", help + " The denominator is all evaluation records.", disclosure);
+        }
     }
 
     function selectFilters(changes) {
