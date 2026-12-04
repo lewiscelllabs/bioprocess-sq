@@ -42,3 +42,37 @@ jobs:
         with:
           name: catalog-explorer
           path: /tmp/catalog-explorer/index.html
+      - name: Build Pages entry point
+        run: |
+          python scripts/generate_catalog_explorer.py \
+            --output "$RUNNER_TEMP/explorer-pages/index.html" \
+            --catalog-source-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/catalog/"
+      - name: Test Pages project path
+        run: node tests/catalog_explorer_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html"
+        env:
+          CATALOG_SOURCE_BASE: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/catalog/
+      - name: Check approved rights notice
+        if: vars.PUBLISH_EXPLORER == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: grep -q '[^[:space:]]' explorer/rights.txt
+      - name: Upload Pages artifact
+        if: vars.PUBLISH_EXPLORER == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/explorer-pages
+  deploy-pages:
+    if: vars.PUBLISH_EXPLORER == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: validate
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy catalog explorer
+        id: deployment
+        uses: actions/deploy-pages@v4

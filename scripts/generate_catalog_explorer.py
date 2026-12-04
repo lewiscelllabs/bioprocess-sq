@@ -1,6 +1,7 @@
 """Build a standalone read-only HTML view of the authoritative catalog."""
 import argparse
 from collections import Counter
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -76,23 +77,30 @@ def build_index(catalog=CATALOG, schemas=ROOT / "schemas"):
     }
 
 
-def render(index):
+def render(index, *, source_base=None, rights_notice=""):
+    if source_base:
+        index = {**index, "catalog_source_base": source_base.rstrip("/") + "/"}
     data = json.dumps(index, ensure_ascii=True, allow_nan=False).replace("<", r"\u003c")
     assets = {
         "DATA": data,
+        "RIGHTS": f"<footer><p>{escape(rights_notice)}</p></footer>" if rights_notice else "",
         "STYLE": (SOURCES / "style.css").read_text(encoding="utf-8"),
         "SCRIPT": (SOURCES / "explorer.js").read_text(encoding="utf-8"),
     }
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
-    return re.sub(r"@@(DATA|STYLE|SCRIPT)@@", lambda match: assets[match[1]], template)
+    return re.sub(r"@@(DATA|STYLE|SCRIPT|RIGHTS)@@", lambda match: assets[match[1]], template)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
+    parser.add_argument("--catalog-source-base",
+                        help="Base URL for links to the hosted catalog YAML files")
     args = parser.parse_args()
     try:
-        html = render(build_index())
+        notice_path = SOURCES / "rights.txt"
+        rights_notice = notice_path.read_text(encoding="utf-8").strip() if notice_path.is_file() else ""
+        html = render(build_index(), source_base=args.catalog_source_base, rights_notice=rights_notice)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8", newline="\n")
     except (OSError, ValueError) as exc:
