@@ -11,6 +11,8 @@ Open `explorer/index.html` directly. The file bundles the catalog and can be use
 
 Click an objective or scope bar or a coverage cell to set browser filters. Use **Browse by** to switch between the objective and domain groupings. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Per-record source YAML links are relative to the local checkout and require that directory structure.
 
+Scroll within the coverage matrix to see more domains while keeping objective labels in view. Focus the matrix region and use the arrow keys to scroll, or tab to a count and press Enter or Space to apply its objective and domain filters.
+
 The overview shows **Evaluations planned** and **Synthetic evaluations run** as fractions of all evaluation records. Open the help on either tile with a click, tap, or Enter or Space while focused.
 
 ## Offline search
