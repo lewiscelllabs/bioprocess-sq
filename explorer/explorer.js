@@ -193,6 +193,10 @@ function mount(index) {
         element("code", provenance.sha, details);
     }
     const counts = index.counts;
+    function evaluationFraction(status) {
+        return (index.evaluation_statuses[status] ?? 0) + " / " + counts.evaluations;
+    }
+    const denominatorHelp = " The denominator is all evaluation records.";
     const reviewGuide = "https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md";
     const cards = [
         ["Catalog version", index.catalog_version, {
@@ -201,7 +205,12 @@ function mount(index) {
         }], ["Canonical SQs", counts.questions],
         ["Objectives", counts.objectives], ["Domains", counts.domains], ["Patterns", counts.patterns],
         ["SQIs", counts.instances], ["Evaluation plans", counts.evaluations],
-        ...Object.entries(index.evaluation_statuses).map(([status, count]) => [status, count]),
+        ["Evaluations planned", evaluationFraction("planned"), {
+            description: "Planned evaluations describe a test and lack a runnable fixture and reference answer." + denominatorHelp,
+        }],
+        ["Synthetic evaluations run", evaluationFraction("executed-synthetic"), {
+            description: "These evaluations ran on synthetic fixtures. A synthetic run does not establish experimental validity or human scientific approval." + denominatorHelp,
+        }],
         ["SQs with instances", index.covered + " / " + counts.questions], ["Catalog review", index.status, {
             description: "This status applies to the catalog as a whole. Individual questions and instances can have different review statuses.",
             label: "Review scope and decisions", section: "review-scope-and-decisions",
@@ -217,8 +226,7 @@ function mount(index) {
             const control = element("summary", "Help", details);
             control.setAttribute("aria-label", title + " help");
             element("p", help.description, details);
-            const link = element("a", help.label, details);
-            link.href = reviewGuide + "#" + help.section;
+            if (help.section) element("a", help.label, details).href = reviewGuide + "#" + help.section;
         }
     }
 
