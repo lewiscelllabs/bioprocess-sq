@@ -1,0 +1,74 @@
+name: Propose a question pattern (SQP)
+description: Suggest a reusable language pattern when existing patterns do not fit.
+title: "[SQP] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one scientific proposal per issue. Do not include confidential, proprietary, or third-party material without permission. Maintainers assign permanent identifiers after review. No knowledge of YAML is required.
+  - type: textarea
+    id: pattern
+    attributes:
+      label: "Proposed language pattern"
+      description: "Use named placeholders in braces, and avoid binding the pattern to one biological domain."
+      placeholder: "What {target} is predicted at {future_time} from observations through {forecast_origin}?"
+    validations:
+      required: true
+  - type: dropdown
+    id: objective
+    attributes:
+      label: Scientific objective
+      description: Choose the primary purpose of the inquiry.
+      options:
+        - Characterization
+        - Comparison
+        - Association
+        - Causal and mechanistic explanation
+        - State estimation
+        - Prediction
+        - Forecasting
+        - Diagnosis and RCA
+        - Optimization and experimental design
+        - Generalization and transfer
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: slots
+    attributes:
+      label: "Slot definitions"
+      description: "Name each placeholder, its meaning, expected value type, and whether it is required."
+      placeholder: "target: biological property; required"
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: "Example scientific questions"
+      description: "Provide at least two distinct canonical questions that fit the pattern, ideally across domains."
+      placeholder: "Example 1: …\nExample 2: …"
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: "Related patterns and gap"
+      description: "Explain why a current SQP cannot express the intended inquiry."
+      placeholder: "Existing SQP IDs or search terms; gap: …"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "References and contribution context"
+      description: "Optional public references or attribution."
+      placeholder: "DOI / URL / context"
+    validations:
+      required: false
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Submission confirmation
+      options:
+        - label: I have permission to submit this material and have not included confidential information.
+          required: true

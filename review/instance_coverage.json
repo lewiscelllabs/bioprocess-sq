@@ -1,0 +1,11 @@
+{
+  "catalog_version": "0.4.0-review",
+  "canonical_questions": 214,
+  "covered_questions": 214,
+  "instances": 214,
+  "protocol_only": 189,
+  "executed_synthetic": 25,
+  "human_review": "pending",
+  "equivalence_review": "57 inherited candidate pairs; no independent adjudication or exhaustive equivalence certification",
+  "scope": "No MIAYBE field mappings or information-element registry"
+}

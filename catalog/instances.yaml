@@ -1,0 +1,4074 @@
+schema_version: 0.4.0
+catalog_version: 0.4.0-review
+status: human-review-pending
+instances:
+- id: SQI-0001
+  question_id: SQ-0001
+  question: Find peak observed VCD in synthetic CHO run R01.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    run: R01
+    host: CHO
+    mode: fed-batch
+    target: VCD
+    unit: 10^6 cells/mL
+    window_day:
+    - 0
+    - 5
+  status: specified
+  evaluation_id: EVAL-0001
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-001
+- id: SQI-0015
+  question_id: SQ-0002
+  question: 'Peak VCD timing: R01 daily VCD days 0–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 daily VCD days 0–10
+    target_task: Peak VCD timing
+    scientific_objective: characterization
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-002
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0015
+- id: SQI-0016
+  question_id: SQ-0003
+  question: 'Maximum net growth rate: R01 exponential-phase daily positive VCD days 0–5; constant volume batch.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 exponential-phase daily positive VCD days 0–5; constant volume batch
+    target_task: Maximum net growth rate
+    scientific_objective: characterization
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0016
+- id: SQI-0017
+  question_id: SQ-0004
+  question: 'Integrated VCD: R01 daily VCD days 0–5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 daily VCD days 0–5
+    target_task: Integrated VCD
+    scientific_objective: characterization
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0017
+- id: SQI-0018
+  question_id: SQ-0005
+  question: 'Net growth rate: R01 batch day 1 to day 3; positive VCD, constant volume.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 batch day 1 to day 3; positive VCD, constant volume
+    target_task: Net growth rate
+    scientific_objective: characterization
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0018
+- id: SQI-0019
+  question_id: SQ-0006
+  question: 'Cell death rate: R01 batch days 2–3; total dead-cell appearance measured, negligible lysis and removal.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 batch days 2–3; total dead-cell appearance measured, negligible lysis and removal
+    target_task: Cell death rate
+    scientific_objective: characterization
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0019
+- id: SQI-0020
+  question_id: SQ-0007
+  question: 'Viability threshold duration: R01 daily viability days 0–10; 90% threshold.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 daily viability days 0–10; 90% threshold
+    target_task: Viability threshold duration
+    scientific_objective: characterization
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-024
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0020
+- id: SQI-0003
+  question_id: SQ-0008
+  question: Find harvest viability in R01.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    run: R01
+    harvest_day: 5
+    target: viability
+    unit: percent
+  status: specified
+  evaluation_id: EVAL-0003
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-001
+- id: SQI-0021
+  question_id: SQ-0009
+  question: 'Glucose threshold timing: R01 glucose days 0–10; first downward crossing of 1 mM.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 glucose days 0–10; first downward crossing of 1 mM
+    target_task: Glucose threshold timing
+    scientific_objective: characterization
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-002
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0021
+- id: SQI-0022
+  question_id: SQ-0010
+  question: 'Lactate switch: R01 constant-volume batch daily lactate days 0–7.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 constant-volume batch daily lactate days 0–7
+    target_task: Lactate switch
+    scientific_objective: characterization
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-002
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0022
+- id: SQI-0023
+  question_id: SQ-0011
+  question: 'Specific glucose uptake: R01 fed-batch days 2–3; known glucose additions and sampling losses, volume and
+    viable cell trajectory.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 fed-batch days 2–3; known glucose additions and sampling losses, volume and viable cell trajectory
+    target_task: Specific glucose uptake
+    scientific_objective: characterization
+    domain_ids:
+    - metabolism
+    - feeding
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0023
+- id: SQI-0024
+  question_id: SQ-0012
+  question: 'Oxygen uptake: R01 steady off-gas interval day 3 hours 1–2; dry molar inlet/outlet flows and O2 fractions.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 steady off-gas interval day 3 hours 1–2; dry molar inlet/outlet flows and O2 fractions
+    target_task: Oxygen uptake
+    scientific_objective: characterization
+    domain_ids:
+    - metabolism
+    - process-control
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0024
+- id: SQI-0025
+  question_id: SQ-0013
+  question: 'CO2 evolution: R01 steady off-gas interval day 3 hours 1–2; dry molar inlet/outlet flows and CO2 fractions.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 steady off-gas interval day 3 hours 1–2; dry molar inlet/outlet flows and CO2 fractions
+    target_task: CO2 evolution
+    scientific_objective: characterization
+    domain_ids:
+    - metabolism
+    - process-control
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0025
+- id: SQI-0002
+  question_id: SQ-0014
+  question: Find harvest mAb A titer in R01.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    run: R01
+    product: mAb A
+    harvest_day: 5
+    target: titer
+    unit: g/L
+  status: specified
+  evaluation_id: EVAL-0002
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-001
+- id: SQI-0026
+  question_id: SQ-0015
+  question: 'Peak titer timing: R01 daily mAb A titer days 0–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 daily mAb A titer days 0–10
+    target_task: Peak titer timing
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-002
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0026
+- id: SQI-0027
+  question_id: SQ-0016
+  question: 'Recovered product mass: R01 harvest and prior collected product streams; volumes and titers.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 harvest and prior collected product streams; volumes and titers
+    target_task: Recovered product mass
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0027
+- id: SQI-0028
+  question_id: SQ-0017
+  question: 'Cell-specific productivity: R01 fed-batch days 2–5; product mass balance including withdrawals; degradation
+    negligible.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 fed-batch days 2–5; product mass balance including withdrawals; degradation negligible
+    target_task: Cell-specific productivity
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0028
+- id: SQI-0029
+  question_id: SQ-0018
+  question: 'Volumetric productivity: R01 constant-volume batch days 2–5; mAb titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 constant-volume batch days 2–5; mAb titer
+    target_task: Volumetric productivity
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0029
+- id: SQI-0030
+  question_id: SQ-0019
+  question: 'Glycan trajectory: R01 daily high-mannose fraction days 4–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 daily high-mannose fraction days 4–10
+    target_task: Glycan trajectory
+    scientific_objective: characterization
+    domain_ids:
+    - product-quality
+  pattern_ids:
+  - SQP-003
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0030
+- id: SQI-0031
+  question_id: SQ-0020
+  question: 'CQA excursions: R01 high-mannose measurements days 6–10; acceptance 5–10% inclusive.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 high-mannose measurements days 6–10; acceptance 5–10% inclusive
+    target_task: CQA excursions
+    scientific_objective: characterization
+    domain_ids:
+    - product-quality
+  pattern_ids:
+  - SQP-023
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0031
+- id: SQI-0032
+  question_id: SQ-0021
+  question: 'pH exposure: R01 pH trajectory days 1–3; acceptable 6.8–7.2; linear interpolation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 pH trajectory days 1–3; acceptable 6.8–7.2; linear interpolation
+    target_task: pH exposure
+    scientific_objective: characterization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-024
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0032
+- id: SQI-0033
+  question_id: SQ-0022
+  question: 'Temperature tracking: R01 actual and scheduled temperature hourly days 0–5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 actual and scheduled temperature hourly days 0–5
+    target_task: Temperature tracking
+    scientific_objective: characterization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-003
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0033
+- id: SQI-0034
+  question_id: SQ-0023
+  question: 'DO fluctuation: R01 hourly DO day 4; percentage air saturation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 hourly DO day 4; percentage air saturation
+    target_task: DO fluctuation
+    scientific_objective: characterization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0034
+- id: SQI-0035
+  question_id: SQ-0024
+  question: 'Copy-number stability: Clone C1 passages 5,10,15,20; three independent lineages per passage.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Clone C1 passages 5,10,15,20; three independent lineages per passage
+    target_task: Copy-number stability
+    scientific_objective: characterization
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-003
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0035
+- id: SQI-0036
+  question_id: SQ-0025
+  question: 'Zinc lot variability: 20 distinct basal medium lots; zinc concentration µM from same assay.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 distinct basal medium lots; zinc concentration µM from same assay
+    target_task: Zinc lot variability
+    scientific_objective: characterization
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0036
+- id: SQI-0037
+  question_id: SQ-0026
+  question: 'Lot rejection fraction: 20 distinct lots tested for zinc 1–3 µM inclusive.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 distinct lots tested for zinc 1–3 µM inclusive
+    target_task: Lot rejection fraction
+    scientific_objective: characterization
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-004
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0037
+- id: SQI-0038
+  question_id: SQ-0027
+  question: 'Distance to acceptance limit: Medium lot L1 zinc µM, upper bound 3 µM.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Medium lot L1 zinc µM, upper bound 3 µM
+    target_task: Distance to acceptance limit
+    scientific_objective: characterization
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-024
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0038
+- id: SQI-0039
+  question_id: SQ-0028
+  question: 'Harvest acceptance fraction: 30 independent CHO runs; day-10 titer at least 2 g/L.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 independent CHO runs; day-10 titer at least 2 g/L
+    target_task: Harvest acceptance fraction
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+    - process-control
+  pattern_ids:
+  - SQP-004
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0039
+- id: SQI-0040
+  question_id: SQ-0029
+  question: 'Medium intensity: R01 recovered mAb mass and total prepared medium consumed including feed.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 recovered mAb mass and total prepared medium consumed including feed
+    target_task: Medium intensity
+    scientific_objective: characterization
+    domain_ids:
+    - economics
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0040
+- id: SQI-0041
+  question_id: SQ-0030
+  question: 'Clone titer comparison: Clones C1,C2,C3 same mAb A, recipe and day-10 harvest; 6 independent runs each.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Clones C1,C2,C3 same mAb A, recipe and day-10 harvest; 6 independent runs each
+    target_task: Clone titer comparison
+    scientific_objective: comparison
+    domain_ids:
+    - cell-engineering
+    - productivity
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0041
+- id: SQI-0042
+  question_id: SQ-0031
+  question: 'Host VCD comparison: CHO-K1 vs CHO-S same medium and batch mode; 6 runs per host daily days 0–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: CHO-K1 vs CHO-S same medium and batch mode; 6 runs per host daily days 0–10
+    target_task: Host VCD comparison
+    scientific_objective: comparison
+    domain_ids:
+    - cell-engineering
+    - growth
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0042
+- id: SQI-0043
+  question_id: SQ-0032
+  question: 'Clone qP comparison: C1 vs C2 same mAb, constant volume days 2–5; 6 runs each.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: C1 vs C2 same mAb, constant volume days 2–5; 6 runs each
+    target_task: Clone qP comparison
+    scientific_objective: comparison
+    domain_ids:
+    - cell-engineering
+    - productivity
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0043
+- id: SQI-0044
+  question_id: SQ-0033
+  question: 'Temperature and growth: 36 vs 37 C constant-volume batch; 6 independent runs each; days 1–3.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 36 vs 37 C constant-volume batch; 6 independent runs each; days 1–3
+    target_task: Temperature and growth
+    scientific_objective: comparison
+    domain_ids:
+    - growth
+    - process-control
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0044
+- id: SQI-0045
+  question_id: SQ-0034
+  question: 'Basal medium comparison: Media A,B same C1 mAb A, same feed and harvest day 10; 6 runs each.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Media A,B same C1 mAb A, same feed and harvest day 10; 6 runs each
+    target_task: Basal medium comparison
+    scientific_objective: comparison
+    domain_ids:
+    - media-design
+    - productivity
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0045
+- id: SQI-0046
+  question_id: SQ-0035
+  question: 'Feed formulation comparison: Feeds F1,F2 same basal medium, clone and feed schedule; 6 runs each, day 10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Feeds F1,F2 same basal medium, clone and feed schedule; 6 runs each, day 10
+    target_task: Feed formulation comparison
+    scientific_objective: comparison
+    domain_ids:
+    - feeding
+    - productivity
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0046
+- id: SQI-0047
+  question_id: SQ-0036
+  question: 'Culture-mode comparison: Batch, fed-batch, perfusion C1 mAb A, same day-10 endpoint, 6 runs per mode.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Batch, fed-batch, perfusion C1 mAb A, same day-10 endpoint, 6 runs per mode
+    target_task: Culture-mode comparison
+    scientific_objective: comparison
+    domain_ids:
+    - process-mode
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0047
+- id: SQI-0048
+  question_id: SQ-0037
+  question: 'Glycan comparison: 36 vs 37 C matched CHO C1 mAb A; 6 runs/group, day 10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 36 vs 37 C matched CHO C1 mAb A; 6 runs/group, day 10
+    target_task: Glycan comparison
+    scientific_objective: comparison
+    domain_ids:
+    - process-control
+    - product-quality
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0048
+- id: SQI-0049
+  question_id: SQ-0038
+  question: 'Productivity transcriptome comparison: 20 C1-derived independent clones, top/bottom 10 by day-10 qP; day-3
+    RNA profiles.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 C1-derived independent clones, top/bottom 10 by day-10 qP; day-3 RNA profiles
+    target_task: Productivity transcriptome comparison
+    scientific_objective: comparison
+    domain_ids:
+    - omics
+    - productivity
+  pattern_ids:
+  - SQP-043
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0049
+- id: SQI-0050
+  question_id: SQ-0039
+  question: 'Viability transcriptome comparison: 20 independent CHO runs, 10 below vs 10 above day-10 90% viability;
+    day-5 RNA.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 independent CHO runs, 10 below vs 10 above day-10 90% viability; day-5 RNA
+    target_task: Viability transcriptome comparison
+    scientific_objective: comparison
+    domain_ids:
+    - omics
+    - growth
+  pattern_ids:
+  - SQP-043
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0050
+- id: SQI-0051
+  question_id: SQ-0040
+  question: 'Pathway activity across modes: Batch, fed-batch, perfusion; 8 independent runs each; day-5 pathway scores
+    using fixed gene sets.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Batch, fed-batch, perfusion; 8 independent runs each; day-5 pathway scores using fixed gene sets
+    target_task: Pathway activity across modes
+    scientific_objective: comparison
+    domain_ids:
+    - omics
+    - process-mode
+  pattern_ids:
+  - SQP-043
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0051
+- id: SQI-0005
+  question_id: SQ-0041
+  question: Quantify agreement of supplier and in-house zinc measurements on eight matched lots.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    material: synthetic medium
+    analyte: zinc
+    unit: uM
+    lot_count: 8
+    methods:
+    - supplier CoA
+    - in-house assay
+    target: mean paired difference in-house minus supplier
+  status: specified
+  evaluation_id: EVAL-0005
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-006
+- id: SQI-0052
+  question_id: SQ-0042
+  question: 'Medium format comparison: Liquid vs powder same formulation, 8 runs each C1; matched prep and day 10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Liquid vs powder same formulation, 8 runs each C1; matched prep and day 10
+    target_task: Medium format comparison
+    scientific_objective: comparison
+    domain_ids:
+    - raw-materials
+    - media-design
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0052
+- id: SQI-0053
+  question_id: SQ-0043
+  question: 'Paired VCD assay comparison: 20 samples measured by automated counter and manual reference; one paired value
+    per method.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 samples measured by automated counter and manual reference; one paired value per method
+    target_task: Paired VCD assay comparison
+    scientific_objective: comparison
+    domain_ids:
+    - measurement
+  pattern_ids:
+  - SQP-006
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0053
+- id: SQI-0054
+  question_id: SQ-0044
+  question: 'Scale trajectory comparison: 2 L and 200 L same C1 and recipe; 6 independent runs each days 0–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 2 L and 200 L same C1 and recipe; 6 independent runs each days 0–10
+    target_task: Scale trajectory comparison
+    scientific_objective: comparison
+    domain_ids:
+    - process-scale
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0054
+- id: SQI-0055
+  question_id: SQ-0045
+  question: 'Replicate variability: 10 biological replicate fed-batch runs same clone/recipe; day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 10 biological replicate fed-batch runs same clone/recipe; day-10 titer
+    target_task: Replicate variability
+    scientific_objective: comparison
+    domain_ids:
+    - productivity
+    - product-quality
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0055
+- id: SQI-0056
+  question_id: SQ-0046
+  question: 'Genetic modification association: 20 edited and 20 unedited independently derived clones; fixed product/recipe;
+    harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 edited and 20 unedited independently derived clones; fixed product/recipe; harvest titer
+    target_task: Genetic modification association
+    scientific_objective: association
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0056
+- id: SQI-0057
+  question_id: SQ-0047
+  question: 'Copy number and expression: 30 clones with measured transgene copy number; mAb A and same recipe.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 clones with measured transgene copy number; mAb A and same recipe
+    target_task: Copy number and expression
+    scientific_objective: association
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0057
+- id: SQI-0058
+  question_id: SQ-0048
+  question: 'Product sequence and expression: 40 distinct recombinant proteins in same host and protocol; sequence-derived
+    length and disulfide count.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 distinct recombinant proteins in same host and protocol; sequence-derived length and disulfide count
+    target_task: Product sequence and expression
+    scientific_objective: association
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0058
+- id: SQI-0059
+  question_id: SQ-0049
+  question: 'Passage and titer: 30 runs across passages 5–30; same C1 and recipe.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 runs across passages 5–30; same C1 and recipe
+    target_task: Passage and titer
+    scientific_objective: association
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0059
+- id: SQI-0060
+  question_id: SQ-0050
+  question: 'Inoculum viability and titer: 30 runs same C1; inoculum viability 80–99%, day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 runs same C1; inoculum viability 80–99%, day-10 titer
+    target_task: Inoculum viability and titer
+    scientific_objective: association
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0060
+- id: SQI-0061
+  question_id: SQ-0051
+  question: 'Inoculation density and growth time: 30 runs with initial VCD 0.2–1 million/mL; daily VCD, target 5 million/mL.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 runs with initial VCD 0.2–1 million/mL; daily VCD, target 5 million/mL
+    target_task: Inoculation density and growth time
+    scientific_objective: association
+    domain_ids:
+    - seed-train
+    - growth
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0061
+- id: SQI-0062
+  question_id: SQ-0052
+  question: 'Thaw-to-inoculation history: 30 runs with varied thaw-to-inoculation days; same clone and recipe.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 runs with varied thaw-to-inoculation days; same clone and recipe
+    target_task: Thaw-to-inoculation history
+    scientific_objective: association
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0062
+- id: SQI-0063
+  question_id: SQ-0053
+  question: 'Seed-train conditions: 40 runs with seed vessel, seed medium and passage varying; same production recipe.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs with seed vessel, seed medium and passage varying; same production recipe
+    target_task: Seed-train conditions
+    scientific_objective: association
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0063
+- id: SQI-0064
+  question_id: SQ-0054
+  question: 'Media component associations: 60 CHO runs with measured glucose, glutamine and zinc in basal medium; two
+    clones and recipe fixed.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 CHO runs with measured glucose, glutamine and zinc in basal medium; two clones and recipe fixed
+    target_task: Media component associations
+    scientific_objective: association
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-008
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0064
+- id: SQI-0065
+  question_id: SQ-0055
+  question: 'Acceptable nutrient range: Glutamine 1–8 mM in 8 measured levels; 6 runs/level, C1, day-10 titer target
+    ≥2 g/L.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Glutamine 1–8 mM in 8 measured levels; 6 runs/level, C1, day-10 titer target ≥2 g/L
+    target_task: Acceptable nutrient range
+    scientific_objective: association
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-041
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0065
+- id: SQI-0006
+  question_id: SQ-0056
+  question: Estimate zinc-by-glucosamine statistical interaction for harvest galactosylation.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    clone: C1
+    mode: fed-batch
+    zinc_uM:
+    - 1
+    - 3
+    glucosamine_mM:
+    - 0
+    - 2
+    target: galactosylation percent
+    harvest_day: 10
+    replicates_per_cell: 4
+  status: specified
+  evaluation_id: EVAL-0006
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-009
+- id: SQI-0007
+  question_id: SQ-0057
+  question: Estimate association of glucose feed rate with day-5 ammonia concentration.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    mode: fed-batch
+    factor: glucose feed rate
+    factor_unit: mmol/L/day
+    levels:
+    - 1
+    - 2
+    - 3
+    - 4
+    target: ammonia
+    target_unit: mM
+    day: 5
+    replicates_per_level: 3
+  status: specified
+  evaluation_id: EVAL-0007
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-007
+- id: SQI-0066
+  question_id: SQ-0058
+  question: 'Feed timing amount frequency: 60 matched recipe runs with day of first feed, total amount and number of
+    feeds; day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 matched recipe runs with day of first feed, total amount and number of feeds; day-10 titer
+    target_task: Feed timing amount frequency
+    scientific_objective: association
+    domain_ids:
+    - feeding
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0066
+- id: SQI-0067
+  question_id: SQ-0059
+  question: 'Feed delivery mode: Bolus vs continuous delivery; matched total feed and C1; 12 runs/mode.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Bolus vs continuous delivery; matched total feed and C1; 12 runs/mode
+    target_task: Feed delivery mode
+    scientific_objective: association
+    domain_ids:
+    - feeding
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0067
+- id: SQI-0068
+  question_id: SQ-0060
+  question: 'Lot composition and glycan: 30 independent runs linked to 10 lots with measured zinc and day-10 galactosylation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 independent runs linked to 10 lots with measured zinc and day-10 galactosylation
+    target_task: Lot composition and glycan
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0068
+- id: SQI-0069
+  question_id: SQ-0061
+  question: 'Distance from lot limit and titer: 20 accepted lots zinc 1–3 µM; 3 runs/lot; day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 accepted lots zinc 1–3 µM; 3 runs/lot; day-10 titer
+    target_task: Distance from lot limit and titer
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0069
+- id: SQI-0070
+  question_id: SQ-0062
+  question: 'Granulation and dissolution: 20 media lots with particle-size median µm and dissolution time min.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 media lots with particle-size median µm and dissolution time min
+    target_task: Granulation and dissolution
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0070
+- id: SQI-0071
+  question_id: SQ-0063
+  question: 'Turbidity and growth: 30 prepared media lots with turbidity NTU; 2 runs/lot; day-5 VCD.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 prepared media lots with turbidity NTU; 2 runs/lot; day-5 VCD
+    target_task: Turbidity and growth
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0071
+- id: SQI-0072
+  question_id: SQ-0064
+  question: 'Storage and vitamin: 24 medium aliquots stored 1,7,14 days at 4 or 25 C; vitamin B2 µM.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 24 medium aliquots stored 1,7,14 days at 4 or 25 C; vitamin B2 µM
+    target_task: Storage and vitamin
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0072
+- id: SQI-0073
+  question_id: SQ-0065
+  question: 'Medium hold time: 30 prepared media batches held 0–48 h; one CHO run/batch; harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 prepared media batches held 0–48 h; one CHO run/batch; harvest titer
+    target_task: Medium hold time
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0073
+- id: SQI-0074
+  question_id: SQ-0066
+  question: 'Storage and culture outcome: 24 lots with storage duration and temperature; day-5 growth from 3 runs/lot.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 24 lots with storage duration and temperature; day-5 growth from 3 runs/lot
+    target_task: Storage and culture outcome
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0074
+- id: SQI-0075
+  question_id: SQ-0067
+  question: 'Supplier success: Three suppliers, 10 lots each, 3 runs/lot; harvest high-mannose ≤10%, no compensation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Three suppliers, 10 lots each, 3 runs/lot; harvest high-mannose ≤10%, no compensation
+    target_task: Supplier success
+    scientific_objective: association
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0075
+- id: SQI-0076
+  question_id: SQ-0068
+  question: 'Process environment: 60 runs with time-averaged pH, DO, temperature and osmolality days 0–5; harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs with time-averaged pH, DO, temperature and osmolality days 0–5; harvest titer
+    target_task: Process environment
+    scientific_objective: association
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0076
+- id: SQI-0077
+  question_id: SQ-0069
+  question: 'Agitation gas geometry: 60 runs across impeller geometry, agitation rpm and gas flow; C1 day-5 VCD.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs across impeller geometry, agitation rpm and gas flow; C1 day-5 VCD
+    target_task: Agitation gas geometry
+    scientific_objective: association
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0077
+- id: SQI-0078
+  question_id: SQ-0070
+  question: 'Oxygen transfer capacity: 30 matched runs with measured kLa h^-1; day-5 VCD.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 matched runs with measured kLa h^-1; day-5 VCD
+    target_task: Oxygen transfer capacity
+    scientific_objective: association
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0078
+- id: SQI-0079
+  question_id: SQ-0071
+  question: 'Excursion and titer: 30 runs with cumulative pH deviation magnitude-hours days 0–5; harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 runs with cumulative pH deviation magnitude-hours days 0–5; harvest titer
+    target_task: Excursion and titer
+    scientific_objective: association
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0079
+- id: SQI-0080
+  question_id: SQ-0072
+  question: 'Metabolism and growth phase: 20 independent daily time courses days 0–10; phase independently annotated;
+    glucose and lactate.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 independent daily time courses days 0–10; phase independently annotated; glucose and lactate
+    target_task: Metabolism and growth phase
+    scientific_objective: association
+    domain_ids:
+    - growth
+    - metabolism
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0080
+- id: SQI-0081
+  question_id: SQ-0073
+  question: 'Peak VCD and titer: 30 same-recipe runs daily VCD and day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 same-recipe runs daily VCD and day-10 titer
+    target_task: Peak VCD and titer
+    scientific_objective: association
+    domain_ids:
+    - growth
+    - productivity
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0081
+- id: SQI-0082
+  question_id: SQ-0074
+  question: 'IVCD and product mass: 30 constant-volume runs daily VCD and recovered product mass.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 constant-volume runs daily VCD and recovered product mass
+    target_task: IVCD and product mass
+    scientific_objective: association
+    domain_ids:
+    - growth
+    - productivity
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0082
+- id: SQI-0083
+  question_id: SQ-0075
+  question: 'Metabolites and reduced growth: 40 matched runs; days 2–5 lactate and ammonia; net growth next interval.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 matched runs; days 2–5 lactate and ammonia; net growth next interval
+    target_task: Metabolites and reduced growth
+    scientific_objective: association
+    domain_ids:
+    - metabolism
+    - growth
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0083
+- id: SQI-0084
+  question_id: SQ-0076
+  question: 'Metabolites and CQA: 30 runs daily lactate days 0–5; day-10 high-mannose fraction.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 runs daily lactate days 0–5; day-10 high-mannose fraction
+    target_task: Metabolites and CQA
+    scientific_objective: association
+    domain_ids:
+    - metabolism
+    - product-quality
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0084
+- id: SQI-0085
+  question_id: SQ-0077
+  question: 'Lagged process and glycan: 20 runs daily pH and galactosylation days 3–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 20 runs daily pH and galactosylation days 3–10
+    target_task: Lagged process and glycan
+    scientific_objective: association
+    domain_ids:
+    - product-quality
+    - process-control
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0085
+- id: SQI-0086
+  question_id: SQ-0078
+  question: 'Omics and productivity: 40 clones day-3 transcriptome, day-10 qP, fixed recipe.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 clones day-3 transcriptome, day-10 qP, fixed recipe
+    target_task: Omics and productivity
+    scientific_objective: association
+    domain_ids:
+    - omics
+    - productivity
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0086
+- id: SQI-0087
+  question_id: SQ-0079
+  question: 'Omics and growth: 40 runs day-2 transcriptome and day-3 net growth, fixed recipe.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs day-2 transcriptome and day-3 net growth, fixed recipe
+    target_task: Omics and growth
+    scientific_objective: association
+    domain_ids:
+    - omics
+    - growth
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0087
+- id: SQI-0088
+  question_id: SQ-0080
+  question: 'Omics and CQA: 40 runs day-3 RNA and day-10 galactosylation, fixed product.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs day-3 RNA and day-10 galactosylation, fixed product
+    target_task: Omics and CQA
+    scientific_objective: association
+    domain_ids:
+    - omics
+    - product-quality
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0088
+- id: SQI-0089
+  question_id: SQ-0081
+  question: 'Media association modifiers: 60 runs two clones, zinc concentration 1–4 µM, day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs two clones, zinc concentration 1–4 µM, day-10 titer
+    target_task: Media association modifiers
+    scientific_objective: association
+    domain_ids:
+    - media-design
+    - cell-engineering
+  pattern_ids:
+  - SQP-026
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0089
+- id: SQI-0090
+  question_id: SQ-0082
+  question: 'Independent CQA associations: 60 runs same recipe with zinc, pH deviation and lactate AUC; harvest high-mannose.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs same recipe with zinc, pH deviation and lactate AUC; harvest high-mannose
+    target_task: Independent CQA associations
+    scientific_objective: association
+    domain_ids:
+    - process-control
+    - product-quality
+  pattern_ids:
+  - SQP-008
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0090
+- id: SQI-0091
+  question_id: SQ-0083
+  question: 'Gene knockout effect: Randomized isogenic C1 knockout vs sham, 8 independent clones/arm; fixed recipe, harvest
+    titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized isogenic C1 knockout vs sham, 8 independent clones/arm; fixed recipe, harvest titer
+    target_task: Gene knockout effect
+    scientific_objective: explanation
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0091
+- id: SQI-0092
+  question_id: SQ-0084
+  question: 'Promoter intervention: Randomized matched C1 construct with promoter P1 vs P2, 8 independent clones/arm;
+    mAb yield day 10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized matched C1 construct with promoter P1 vs P2, 8 independent clones/arm; mAb yield day 10
+    target_task: Promoter intervention
+    scientific_objective: explanation
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0092
+- id: SQI-0004
+  question_id: SQ-0085
+  question: Estimate zinc dose–response for harvest titer in synthetic randomized CHO fed-batch cultures.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    mode: fed-batch
+    clone: C1
+    product: mAb A
+    intervention: zinc
+    levels_uM:
+    - 1
+    - 2
+    - 3
+    - 4
+    reference_uM: 1
+    target: harvest titer g/L
+    harvest_day: 10
+    replicates_per_level: 4
+    randomized: balanced synthetic intervention fixture; randomization assumed by design, not real trial
+  status: specified
+  evaluation_id: EVAL-0004
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-044
+- id: SQI-0093
+  question_id: SQ-0086
+  question: 'Causal nutrient interaction: Randomized 2x2 zinc 1/3 µM and glucosamine 0/2 mM, 8 runs/cell, harvest galactosylation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized 2x2 zinc 1/3 µM and glucosamine 0/2 mM, 8 runs/cell, harvest galactosylation
+    target_task: Causal nutrient interaction
+    scientific_objective: explanation
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-045
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0093
+- id: SQI-0094
+  question_id: SQ-0087
+  question: 'Omission experiment: Randomized complete vs vitamin B2 omitted medium, 8 runs/arm; C1 harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized complete vs vitamin B2 omitted medium, 8 runs/arm; C1 harvest titer
+    target_task: Omission experiment
+    scientific_objective: explanation
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0094
+- id: SQI-0095
+  question_id: SQ-0088
+  question: 'Nutrient replacement: Randomized glucose vs equimolar alternative carbon source in defined recipe, 8 runs/arm;
+    day-5 VCD.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized glucose vs equimolar alternative carbon source in defined recipe, 8 runs/arm; day-5 VCD
+    target_task: Nutrient replacement
+    scientific_objective: explanation
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0095
+- id: SQI-0096
+  question_id: SQ-0089
+  question: 'Feed formulation intervention: Randomized F1 vs F2 with same basal medium and schedule, 8 runs/arm; harvest
+    titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized F1 vs F2 with same basal medium and schedule, 8 runs/arm; harvest titer
+    target_task: Feed formulation intervention
+    scientific_objective: explanation
+    domain_ids:
+    - media-design
+    - feeding
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0096
+- id: SQI-0097
+  question_id: SQ-0090
+  question: 'Medium and specific uptake: Randomized basal medium A vs B, 8 runs/arm; glucose balance and viable cell
+    integral days 2–5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized basal medium A vs B, 8 runs/arm; glucose balance and viable cell integral days 2–5
+    target_task: Medium and specific uptake
+    scientific_objective: explanation
+    domain_ids:
+    - media-design
+    - metabolism
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0097
+- id: SQI-0098
+  question_id: SQ-0091
+  question: 'Seed intervention: Randomized seed passage protocol A vs B, 8 independent seed trains/arm; identical production
+    recipe, day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized seed passage protocol A vs B, 8 independent seed trains/arm; identical production recipe, day-10
+      titer
+    target_task: Seed intervention
+    scientific_objective: explanation
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0098
+- id: SQI-0099
+  question_id: SQ-0092
+  question: 'Feed schedule intervention: Randomized early vs late feed schedule, fixed total feed, 8 runs/arm; harvest
+    titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized early vs late feed schedule, fixed total feed, 8 runs/arm; harvest titer
+    target_task: Feed schedule intervention
+    scientific_objective: explanation
+    domain_ids:
+    - feeding
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0099
+- id: SQI-0100
+  question_id: SQ-0093
+  question: 'Temperature shift intervention: Randomized 2x2 day 3/5 shift and 34/35 C target from 37 C, 8 runs/cell;
+    day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized 2x2 day 3/5 shift and 34/35 C target from 37 C, 8 runs/cell; day-10 titer
+    target_task: Temperature shift intervention
+    scientific_objective: explanation
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0100
+- id: SQI-0101
+  question_id: SQ-0094
+  question: 'pH policy intervention: Randomized pH control strategies A and B, 8 runs/arm; day-10 galactosylation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized pH control strategies A and B, 8 runs/arm; day-10 galactosylation
+    target_task: pH policy intervention
+    scientific_objective: explanation
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0101
+- id: SQI-0102
+  question_id: SQ-0095
+  question: 'DO policy intervention: Randomized DO control policies A,B, 8 runs/arm; day-5 VCD.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized DO control policies A,B, 8 runs/arm; day-5 VCD
+    target_task: DO policy intervention
+    scientific_objective: explanation
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0102
+- id: SQI-0103
+  question_id: SQ-0096
+  question: 'Hydrodynamic stress: Randomized two calibrated shear exposure levels, 8 runs/arm; fixed oxygen transfer
+    and recipe, day-5 viability.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized two calibrated shear exposure levels, 8 runs/arm; fixed oxygen transfer and recipe, day-5 viability
+    target_task: Hydrodynamic stress
+    scientific_objective: explanation
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0103
+- id: SQI-0104
+  question_id: SQ-0097
+  question: 'Phase-dependent perturbation: Randomized nutrient pulse vs sham at growth vs stationary phase, 8 runs/cell;
+    next-day VCD change.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized nutrient pulse vs sham at growth vs stationary phase, 8 runs/cell; next-day VCD change
+    target_task: Phase-dependent perturbation
+    scientific_objective: explanation
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-030
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0104
+- id: SQI-0105
+  question_id: SQ-0098
+  question: 'Metabolite inhibition threshold: Randomized lactate 0,5,10,15,20 mM, matched pH/osmolality, 8 runs/level;
+    24 h growth.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized lactate 0,5,10,15,20 mM, matched pH/osmolality, 8 runs/level; 24 h growth
+    target_task: Metabolite inhibition threshold
+    scientific_objective: explanation
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-029
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0105
+- id: SQI-0106
+  question_id: SQ-0099
+  question: 'Metabolic switch intervention: Randomized two glucose feed schedules, 12 runs/arm; daily lactate mass balance
+    through day 8.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized two glucose feed schedules, 12 runs/arm; daily lactate mass balance through day 8
+    target_task: Metabolic switch intervention
+    scientific_objective: explanation
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-044
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0106
+- id: SQI-0107
+  question_id: SQ-0100
+  question: 'Flux mechanism: Two conditions with measured extracellular uptake/secretion and isotope labeling; fixed
+    stoichiometric model and bounded fluxes.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Two conditions with measured extracellular uptake/secretion and isotope labeling; fixed stoichiometric
+      model and bounded fluxes
+    target_task: Flux mechanism
+    scientific_objective: explanation
+    domain_ids:
+    - metabolism
+    - omics
+  pattern_ids:
+  - SQP-011
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0107
+- id: SQI-0108
+  question_id: SQ-0101
+  question: 'Productivity mediation: Randomized perturbation and pathway activity mediator measured day 3, qP day 10,
+    measured baseline covariates; 60 runs.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized perturbation and pathway activity mediator measured day 3, qP day 10, measured baseline covariates;
+      60 runs
+    target_task: Productivity mediation
+    scientific_objective: explanation
+    domain_ids:
+    - omics
+    - productivity
+  pattern_ids:
+  - SQP-011
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0108
+- id: SQI-0109
+  question_id: SQ-0102
+  question: 'Quality mechanism: Randomized perturbation with mediator glycosyltransferase activity day 5 and high-mannose
+    day 10; 60 runs.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized perturbation with mediator glycosyltransferase activity day 5 and high-mannose day 10; 60 runs
+    target_task: Quality mechanism
+    scientific_objective: explanation
+    domain_ids:
+    - omics
+    - product-quality
+  pattern_ids:
+  - SQP-011
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0109
+- id: SQI-0110
+  question_id: SQ-0103
+  question: 'Process deviation effect: Randomized transient pH excursion vs sham, 12 runs/arm; same recipe, harvest galactosylation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized transient pH excursion vs sham, 12 runs/arm; same recipe, harvest galactosylation
+    target_task: Process deviation effect
+    scientific_objective: explanation
+    domain_ids:
+    - process-control
+    - product-quality
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0110
+- id: SQI-0111
+  question_id: SQ-0104
+  question: 'Storage excursion effect: Randomized matched aliquots 4 C vs 25 C for 24 h, 12 lots blocked; vitamin B2
+    after storage.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized matched aliquots 4 C vs 25 C for 24 h, 12 lots blocked; vitamin B2 after storage
+    target_task: Storage excursion effect
+    scientific_objective: explanation
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0111
+- id: SQI-0112
+  question_id: SQ-0105
+  question: 'Medium format effect: Randomized liquid vs powder of same formulation, 12 preparation replicates/arm; dissolution
+    time.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized liquid vs powder of same formulation, 12 preparation replicates/arm; dissolution time
+    target_task: Medium format effect
+    scientific_objective: explanation
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0112
+- id: SQI-0113
+  question_id: SQ-0106
+  question: 'Growth phase inference: Held-out CHO runs with daily VCD and viability through day 5; independently annotated
+    growth phase at day 5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs with daily VCD and viability through day 5; independently annotated growth phase at day
+      5
+    target_task: Growth phase inference
+    scientific_objective: state-estimation
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0113
+- id: SQI-0114
+  question_id: SQ-0107
+  question: 'Metabolic state inference: Held-out CHO runs day-5 extracellular rates and off-gas; isotope-informed state
+    labels at day 5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs day-5 extracellular rates and off-gas; isotope-informed state labels at day 5
+    target_task: Metabolic state inference
+    scientific_objective: state-estimation
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0114
+- id: SQI-0115
+  question_id: SQ-0108
+  question: 'VCD soft sensor: Held-out CHO runs day-5 capacitance and reference VCD paired.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs day-5 capacitance and reference VCD paired
+    target_task: VCD soft sensor
+    scientific_objective: state-estimation
+    domain_ids:
+    - growth
+    - measurement
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0115
+- id: SQI-0116
+  question_id: SQ-0109
+  question: 'Lactate soft sensor: Held-out CHO runs day-5 Raman features and reference lactate.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs day-5 Raman features and reference lactate
+    target_task: Lactate soft sensor
+    scientific_objective: state-estimation
+    domain_ids:
+    - metabolism
+    - measurement
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0116
+- id: SQI-0117
+  question_id: SQ-0110
+  question: 'Titer soft sensor: Held-out CHO runs day-5 spectral features and reference mAb titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs day-5 spectral features and reference mAb titer
+    target_task: Titer soft sensor
+    scientific_objective: state-estimation
+    domain_ids:
+    - productivity
+    - measurement
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0117
+- id: SQI-0118
+  question_id: SQ-0111
+  question: 'CQA soft sensor: Held-out CHO runs day-7 indirect spectra and paired high-mannose assay.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs day-7 indirect spectra and paired high-mannose assay
+    target_task: CQA soft sensor
+    scientific_objective: state-estimation
+    domain_ids:
+    - product-quality
+    - measurement
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0118
+- id: SQI-0119
+  question_id: SQ-0112
+  question: 'Perfusion retention: Perfusion R01 day 5, paired culture and permeate total cell concentrations, positive
+    culture density.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Perfusion R01 day 5, paired culture and permeate total cell concentrations, positive culture density
+    target_task: Perfusion retention
+    scientific_objective: state-estimation
+    domain_ids:
+    - process-mode
+    - growth
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0119
+- id: SQI-0120
+  question_id: SQ-0113
+  question: 'Single-cell state fraction: Run R01 day 5 single-cell marker intensities; independently labeled reference
+    states.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Run R01 day 5 single-cell marker intensities; independently labeled reference states
+    target_task: Single-cell state fraction
+    scientific_objective: state-estimation
+    domain_ids:
+    - omics
+    - growth
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0120
+- id: SQI-0121
+  question_id: SQ-0114
+  question: 'Pre-inoculation titer: Held-out CHO runs with clone, product and planned recipe before inoculation; harvest
+    day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Held-out CHO runs with clone, product and planned recipe before inoculation; harvest day-10 titer
+    target_task: Pre-inoculation titer
+    scientific_objective: prediction
+    domain_ids:
+    - cell-engineering
+    - productivity
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0121
+- id: SQI-0122
+  question_id: SQ-0115
+  question: 'Clone-screening prediction: 40 distinct clones early screening VCD and qP; later 2 L harvest qP.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 distinct clones early screening VCD and qP; later 2 L harvest qP
+    target_task: Clone-screening prediction
+    scientific_objective: prediction
+    domain_ids:
+    - cell-engineering
+    - productivity
+  pattern_ids:
+  - SQP-031
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0122
+- id: SQI-0123
+  question_id: SQ-0116
+  question: 'Scale-up success prediction: 40 distinct clones early screening data; matched pilot runs, success = pilot
+    titer ≥2 g/L.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 distinct clones early screening data; matched pilot runs, success = pilot titer ≥2 g/L
+    target_task: Scale-up success prediction
+    scientific_objective: prediction
+    domain_ids:
+    - cell-engineering
+    - process-scale
+  pattern_ids:
+  - SQP-031
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0123
+- id: SQI-0124
+  question_id: SQ-0117
+  question: 'Expression stability prediction: 40 clones early copy number and qP; label ≥20% qP loss by passage 30.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 clones early copy number and qP; label ≥20% qP loss by passage 30
+    target_task: Expression stability prediction
+    scientific_objective: prediction
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-031
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0124
+- id: SQI-0125
+  question_id: SQ-0118
+  question: 'Pre-inoculation CQA prediction: 40 host-product combinations with host and product descriptors; harvest
+    high-mannose.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 host-product combinations with host and product descriptors; harvest high-mannose
+    target_task: Pre-inoculation CQA prediction
+    scientific_objective: prediction
+    domain_ids:
+    - cell-engineering
+    - product-quality
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0125
+- id: SQI-0126
+  question_id: SQ-0119
+  question: 'Seed outcome prediction: 40 production runs with preceding independent seed-train viability and passage;
+    harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 production runs with preceding independent seed-train viability and passage; harvest titer
+    target_task: Seed outcome prediction
+    scientific_objective: prediction
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0126
+- id: SQI-0127
+  question_id: SQ-0120
+  question: 'Untested medium prediction: 40 formulations with component concentrations, fixed C1; harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 formulations with component concentrations, fixed C1; harvest titer
+    target_task: Untested medium prediction
+    scientific_objective: prediction
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0127
+- id: SQI-0128
+  question_id: SQ-0121
+  question: 'Molecular productivity prediction: 40 clones with preproduction RNA profiles and later qP.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 clones with preproduction RNA profiles and later qP
+    target_task: Molecular productivity prediction
+    scientific_objective: prediction
+    domain_ids:
+    - omics
+    - productivity
+  pattern_ids:
+  - SQP-031
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0128
+- id: SQI-0129
+  question_id: SQ-0122
+  question: 'Incoming lot quality prediction: 40 lots with zinc and copper measurements before inoculation; harvest galactosylation
+    from linked runs.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 lots with zinc and copper measurements before inoculation; harvest galactosylation from linked runs
+    target_task: Incoming lot quality prediction
+    scientific_objective: prediction
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0129
+- id: SQI-0130
+  question_id: SQ-0123
+  question: 'Small-to-large prediction: 40 paired clone/recipe conditions with 2 L observations and 200 L harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 paired clone/recipe conditions with 2 L observations and 200 L harvest titer
+    target_task: Small-to-large prediction
+    scientific_objective: prediction
+    domain_ids:
+    - process-scale
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0130
+- id: SQI-0013
+  question_id: SQ-0124
+  question: Forecast day-10 VCD from observations through day 5 in held-out CHO runs.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    mode: fed-batch
+    target: VCD
+    unit: 10^6 cells/mL
+    origin_day: 5
+    horizon_day: 10
+    inputs_days:
+    - 0
+    - 5
+    train_runs: 20
+    test_runs: 10
+    baseline: last observed value
+  status: specified
+  evaluation_id: EVAL-0013
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-014
+- id: SQI-0131
+  question_id: SQ-0125
+  question: 'Viability forecast: 40 independent CHO runs daily viability days 0–10; forecast day 8 at day 5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 independent CHO runs daily viability days 0–10; forecast day 8 at day 5
+    target_task: Viability forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0131
+- id: SQI-0008
+  question_id: SQ-0126
+  question: Forecast day-5 lactate from days 0 and 3 in held-out synthetic runs.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    mode: fed-batch
+    target: lactate
+    unit: mM
+    origin_day: 3
+    horizon_day: 5
+    inputs_days:
+    - 0
+    - 3
+    train_runs: 20
+    test_runs: 10
+    baseline: last observed value
+  status: specified
+  evaluation_id: EVAL-0008
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-014
+- id: SQI-0132
+  question_id: SQ-0127
+  question: 'Titer forecast: 40 CHO runs daily titer days 0–10; forecast day 8 at day 5.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 CHO runs daily titer days 0–10; forecast day 8 at day 5
+    target_task: Titer forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0132
+- id: SQI-0133
+  question_id: SQ-0128
+  question: 'Harvest titer forecast: 40 CHO runs data through day 5; actual harvest day 10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 CHO runs data through day 5; actual harvest day 10 titer
+    target_task: Harvest titer forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0133
+- id: SQI-0009
+  question_id: SQ-0129
+  question: Forecast day-10 harvest high-mannose fraction from day-5 indirect measurements.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    mode: fed-batch
+    target: high-mannose percent
+    origin_day: 5
+    harvest_day: 10
+    predictor: day-5 lactate mM
+    train_runs: 20
+    test_runs: 10
+    baseline: training target mean
+  status: specified
+  evaluation_id: EVAL-0009
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-014
+- id: SQI-0134
+  question_id: SQ-0130
+  question: 'Nutrient depletion forecast: 40 runs glucose through day 5 and follow-up to day 10; depletion <1 mM.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs glucose through day 5 and follow-up to day 10; depletion <1 mM
+    target_task: Nutrient depletion forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-015
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0134
+- id: SQI-0135
+  question_id: SQ-0131
+  question: 'Inhibitory metabolite forecast: 40 runs ammonia through day 5 and follow-up to day 10; threshold >5 mM.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs ammonia through day 5 and follow-up to day 10; threshold >5 mM
+    target_task: Inhibitory metabolite forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - metabolism
+  pattern_ids:
+  - SQP-015
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0135
+- id: SQI-0136
+  question_id: SQ-0132
+  question: 'Viability failure forecast: 40 runs viability through day 5 and follow-up to day 10; threshold <90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs viability through day 5 and follow-up to day 10; threshold <90%
+    target_task: Viability failure forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-015
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0136
+- id: SQI-0137
+  question_id: SQ-0133
+  question: 'Harvest criterion forecast: 40 runs titer through day 5 and follow-up to day 12; target ≥2 g/L.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs titer through day 5 and follow-up to day 12; target ≥2 g/L
+    target_task: Harvest criterion forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - productivity
+    - product-quality
+  pattern_ids:
+  - SQP-015
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0137
+- id: SQI-0138
+  question_id: SQ-0134
+  question: 'Future control-loss risk: 60 runs observations through day 5; label pH outside 6.8–7.2 during days 6–8.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs observations through day 5; label pH outside 6.8–7.2 during days 6–8
+    target_task: Future control-loss risk
+    scientific_objective: forecasting
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-016
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0138
+- id: SQI-0139
+  question_id: SQ-0135
+  question: 'Harvest failure risk: 60 runs observations through day 5; harvest day-10 viability <90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs observations through day 5; harvest day-10 viability <90%
+    target_task: Harvest failure risk
+    scientific_objective: forecasting
+    domain_ids:
+    - product-quality
+    - productivity
+  pattern_ids:
+  - SQP-016
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0139
+- id: SQI-0140
+  question_id: SQ-0136
+  question: 'Schedule-conditioned forecast: 60 runs observations through day 5, planned day 6–10 feed schedule, daily
+    VCD outcomes through day 10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs observations through day 5, planned day 6–10 feed schedule, daily VCD outcomes through day 10
+    target_task: Schedule-conditioned forecast
+    scientific_objective: forecasting
+    domain_ids:
+    - process-control
+    - feeding
+  pattern_ids:
+  - SQP-033
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0140
+- id: SQI-0141
+  question_id: SQ-0137
+  question: 'Omics forecast increment: 60 runs process measurements and day-3 RNA available by day 5; day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs process measurements and day-3 RNA available by day 5; day-10 titer
+    target_task: Omics forecast increment
+    scientific_objective: forecasting
+    domain_ids:
+    - omics
+  pattern_ids:
+  - SQP-032
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0141
+- id: SQI-0014
+  question_id: SQ-0139
+  question: Locate earliest divergence of an atypical run from matched reference VCD.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    clone: C1
+    mode: fed-batch
+    reference_runs: 5
+    atypical_run: F01
+    target: VCD
+    unit: 10^6 cells/mL
+    window_day:
+    - 0
+    - 6
+    rule: absolute deviation from daily reference median > 1 for two consecutive observations; report first day of pair
+  status: specified
+  evaluation_id: EVAL-0014
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-017
+- id: SQI-0142
+  question_id: SQ-0140
+  question: 'Abnormal trajectory variables: One failure run F01, 20 matched successful reference runs; daily VCD, lactate,
+    pH days 0–8; failure day 8.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: One failure run F01, 20 matched successful reference runs; daily VCD, lactate, pH days 0–8; failure day
+      8
+    target_task: Abnormal trajectory variables
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0142
+- id: SQI-0143
+  question_id: SQ-0141
+  question: 'Preceding events: F01 documented failure day 8; timestamped alarm and intervention logs.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: F01 documented failure day 8; timestamped alarm and intervention logs
+    target_task: Preceding events
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-034
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0143
+- id: SQI-0144
+  question_id: SQ-0142
+  question: 'Sensor artifact diagnosis: F01 pH deviation day 5; independent calibrated pH assay and sensor calibration
+    records.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: F01 pH deviation day 5; independent calibrated pH assay and sensor calibration records
+    target_task: Sensor artifact diagnosis
+    scientific_objective: diagnosis
+    domain_ids:
+    - measurement
+  pattern_ids:
+  - SQP-035
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0144
+- id: SQI-0145
+  question_id: SQ-0143
+  question: 'Material addition deviation: 30 failed and 30 matched successful runs with planned/actual glucose feed events
+    before day 8.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 failed and 30 matched successful runs with planned/actual glucose feed events before day 8
+    target_task: Material addition deviation
+    scientific_objective: diagnosis
+    domain_ids:
+    - raw-materials
+    - feeding
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0145
+- id: SQI-0146
+  question_id: SQ-0144
+  question: 'Control execution deviation: 30 failed and 30 matched successful runs with planned/actual temperature shifts
+    before day 8.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 failed and 30 matched successful runs with planned/actual temperature shifts before day 8
+    target_task: Control execution deviation
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0146
+- id: SQI-0010
+  question_id: SQ-0145
+  question: Find medium lot enriched among high-mannose failures in matched synthetic runs.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    clone: C1
+    recipe: M1
+    mode: fed-batch
+    failure: harvest high-mannose > 10 percent
+    harvest_day: 10
+    lots:
+    - A
+    - B
+    - C
+    runs_per_lot: 10
+    target: highest failure fraction
+    tie_break: lexical lot ID
+  status: specified
+  evaluation_id: EVAL-0010
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-018
+- id: SQI-0147
+  question_id: SQ-0146
+  question: 'Quality deviation diagnosis: 30 low-galactosylation and 30 matched normal runs (threshold 30%); preharvest
+    zinc, lactate, pH records.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 low-galactosylation and 30 matched normal runs (threshold 30%); preharvest zinc, lactate, pH records
+    target_task: Quality deviation diagnosis
+    scientific_objective: diagnosis
+    domain_ids:
+    - raw-materials
+    - product-quality
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0147
+- id: SQI-0148
+  question_id: SQ-0147
+  question: 'Seed deviation diagnosis: 30 failed and 30 matched successful runs with seed passage and inoculum viability
+    vs plan.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 failed and 30 matched successful runs with seed passage and inoculum viability vs plan
+    target_task: Seed deviation diagnosis
+    scientific_objective: diagnosis
+    domain_ids:
+    - seed-train
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0148
+- id: SQI-0149
+  question_id: SQ-0148
+  question: 'Contamination vs stress: 40 runs with independent microbiology labels and pre-diagnosis viability/pH/metabolite
+    trajectories.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 runs with independent microbiology labels and pre-diagnosis viability/pH/metabolite trajectories
+    target_task: Contamination vs stress
+    scientific_objective: diagnosis
+    domain_ids:
+    - growth
+  pattern_ids:
+  - SQP-035
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0149
+- id: SQI-0150
+  question_id: SQ-0149
+  question: 'Recurring deviation combinations: 60 runs, 30 failed, candidate pH excursion, missed feed and sensor fault
+    before outcome.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs, 30 failed, candidate pH excursion, missed feed and sensor fault before outcome
+    target_task: Recurring deviation combinations
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0150
+- id: SQI-0151
+  question_id: SQ-0150
+  question: 'Variance decomposition: 60 runs across 10 medium lots with ≥6 runs/lot; fixed clone/recipe, harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs across 10 medium lots with ≥6 runs/lot; fixed clone/recipe, harvest titer
+    target_task: Variance decomposition
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-042
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0151
+- id: SQI-0152
+  question_id: SQ-0151
+  question: 'Candidate cause evidence: F01 failure preceded by feed deviation; rival sensor artifact; independent assay
+    and randomized corrective trial fixture.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: F01 failure preceded by feed deviation; rival sensor artifact; independent assay and randomized corrective
+      trial fixture
+    target_task: Candidate cause evidence
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-019
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0152
+- id: SQI-0153
+  question_id: SQ-0152
+  question: 'Recovery intervention association: 30 historical excursions with corrective feed action A/B and time-to-return
+    pH band; severity recorded.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 historical excursions with corrective feed action A/B and time-to-return pH band; severity recorded
+    target_task: Recovery intervention association
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-036
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0153
+- id: SQI-0154
+  question_id: SQ-0153
+  question: 'Correction and recurrence: Randomized corrected feed controller vs existing policy, 30 runs/arm, failure
+    defined before trial.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized corrected feed controller vs existing policy, 30 runs/arm, failure defined before trial
+    target_task: Correction and recurrence
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-037
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0154
+- id: SQI-0155
+  question_id: SQ-0154
+  question: 'Clone late failure: 40 initially high-qP clones; 20 lose ≥20% qP by passage 30, 20 stable; early copy number
+    and transcript profiles.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 initially high-qP clones; 20 lose ≥20% qP by passage 30, 20 stable; early copy number and transcript
+      profiles
+    target_task: Clone late failure
+    scientific_objective: diagnosis
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0155
+- id: SQI-0156
+  question_id: SQ-0155
+  question: 'Material risk exposure: Known risky zinc lot L1; recipe requirements and actual lot links for 10 campaigns.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Known risky zinc lot L1; recipe requirements and actual lot links for 10 campaigns
+    target_task: Material risk exposure
+    scientific_objective: characterization
+    domain_ids:
+    - raw-materials
+  pattern_ids:
+  - SQP-025
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0156
+- id: SQI-0157
+  question_id: SQ-0156
+  question: 'Adjusted failure associations: 60 matched runs; failure low titer <2 g/L; pre-exposure clone, site and candidate
+    feed deviation.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 matched runs; failure low titer <2 g/L; pre-exposure clone, site and candidate feed deviation
+    target_task: Adjusted failure associations
+    scientific_objective: diagnosis
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-046
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0157
+- id: SQI-0158
+  question_id: SQ-0157
+  question: 'Constrained clone selection: Ten tested clones, same product/recipe; mean harvest titer, viability ≥90%,
+    high-mannose ≤10%, qP loss by passage 30 ≤20%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Ten tested clones, same product/recipe; mean harvest titer, viability ≥90%, high-mannose ≤10%, qP loss
+      by passage 30 ≤20%
+    target_task: Constrained clone selection
+    scientific_objective: optimization
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0158
+- id: SQI-0159
+  question_id: SQ-0158
+  question: 'Engineering choice: Five candidate interventions with held-out calibrated titer and quality predictions;
+    baseline; viability ≥90%, high-mannose ≤10%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Five candidate interventions with held-out calibrated titer and quality predictions; baseline; viability
+      ≥90%, high-mannose ≤10%
+    target_task: Engineering choice
+    scientific_objective: optimization
+    domain_ids:
+    - cell-engineering
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0159
+- id: SQI-0160
+  question_id: SQ-0159
+  question: 'Media concentration optimization: Tested 3x3 zinc/glutamine design; C1 mAb A, day-10 titer objective, viability
+    ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Tested 3x3 zinc/glutamine design; C1 mAb A, day-10 titer objective, viability ≥90%
+    target_task: Media concentration optimization
+    scientific_objective: optimization
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0160
+- id: SQI-0161
+  question_id: SQ-0160
+  question: 'Media cost optimization: Six tested media formulations, same clone, measured recovered mass and medium cost.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested media formulations, same clone, measured recovered mass and medium cost
+    target_task: Media cost optimization
+    scientific_objective: optimization
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0161
+- id: SQI-0162
+  question_id: SQ-0161
+  question: 'Media Pareto frontier: Six tested media, day-5 VCD maximize, harvest high-mannose minimize.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested media, day-5 VCD maximize, harvest high-mannose minimize
+    target_task: Media Pareto frontier
+    scientific_objective: optimization
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0162
+- id: SQI-0163
+  question_id: SQ-0162
+  question: 'Phase-specific media optimization: Four tested growth-phase/production-phase formulation pairs; maximize
+    titer subject to viability ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Four tested growth-phase/production-phase formulation pairs; maximize titer subject to viability ≥90%
+    target_task: Phase-specific media optimization
+    scientific_objective: optimization
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0163
+- id: SQI-0164
+  question_id: SQ-0163
+  question: 'Robust formulation across clones: Six formulations tested on C1,C2,C3; equally weighted clone distribution;
+    day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six formulations tested on C1,C2,C3; equally weighted clone distribution; day-10 titer
+    target_task: Robust formulation across clones
+    scientific_objective: optimization
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0164
+- id: SQI-0165
+  question_id: SQ-0164
+  question: 'Robust formulation to composition variation: Six formulations with measured ±10% zinc/glutamine perturbations;
+    harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six formulations with measured ±10% zinc/glutamine perturbations; harvest titer
+    target_task: Robust formulation to composition variation
+    scientific_objective: optimization
+    domain_ids:
+    - media-design
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0165
+- id: SQI-0166
+  question_id: SQ-0165
+  question: 'Feed schedule optimization: Six tested schedules; maximize day-10 titer, glucose ≥1 mM, viability ≥90%,
+    high-mannose ≤10%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested schedules; maximize day-10 titer, glucose ≥1 mM, viability ≥90%, high-mannose ≤10%
+    target_task: Feed schedule optimization
+    scientific_objective: optimization
+    domain_ids:
+    - feeding
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0166
+- id: SQI-0011
+  question_id: SQ-0166
+  question: Find maximum tested glucose feed rate satisfying all synthetic criteria.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    mode: fed-batch
+    rates_mmol_L_day:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    ammonia_max_mM: 2.0
+    viability_min_percent: 90
+    titer_min_g_L: 2.0
+    harvest_day: 10
+    replicates_per_rate: 3
+    decision_rule: all replicate outcomes meet all criteria
+  status: specified
+  evaluation_id: EVAL-0011
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-039
+- id: SQI-0167
+  question_id: SQ-0167
+  question: 'Joint substrate limits: 3x3 tested glucose/glutamine concentration grid; viability ≥90% and ammonia ≤5 mM.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 3x3 tested glucose/glutamine concentration grid; viability ≥90% and ammonia ≤5 mM
+    target_task: Joint substrate limits
+    scientific_objective: optimization
+    domain_ids:
+    - feeding
+  pattern_ids:
+  - SQP-039
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0167
+- id: SQI-0168
+  question_id: SQ-0168
+  question: 'Process setpoint optimization: 3x3 pH/temperature setpoint grid; maximize titer under viability ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 3x3 pH/temperature setpoint grid; maximize titer under viability ≥90%
+    target_task: Process setpoint optimization
+    scientific_objective: optimization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0168
+- id: SQI-0169
+  question_id: SQ-0169
+  question: 'Temperature shift optimization: Six tested day/magnitude schedules; maximize titer; VCD ≥5 million/mL, high-mannose
+    ≤10%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested day/magnitude schedules; maximize titer; VCD ≥5 million/mL, high-mannose ≤10%
+    target_task: Temperature shift optimization
+    scientific_objective: optimization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0169
+- id: SQI-0170
+  question_id: SQ-0170
+  question: 'pH/DO policy optimization: Four tested joint control policies; maximize titer with viability ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Four tested joint control policies; maximize titer with viability ≥90%
+    target_task: pH/DO policy optimization
+    scientific_objective: optimization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0170
+- id: SQI-0171
+  question_id: SQ-0171
+  question: 'Next control action: Synthetic day-5 state and five feasible feed actions with calibrated model predictions;
+    maximize expected day-10 titer under viability ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Synthetic day-5 state and five feasible feed actions with calibrated model predictions; maximize expected
+      day-10 titer under viability ≥90%
+    target_task: Next control action
+    scientific_objective: optimization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0171
+- id: SQI-0172
+  question_id: SQ-0172
+  question: 'Outcome-supported limits: Tested pH grid 6.6–7.4 in 0.2 steps; 10 runs/level, harvest titer ≥2 g/L and viability
+    ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Tested pH grid 6.6–7.4 in 0.2 steps; 10 runs/level, harvest titer ≥2 g/L and viability ≥90%
+    target_task: Outcome-supported limits
+    scientific_objective: optimization
+    domain_ids:
+    - process-control
+  pattern_ids:
+  - SQP-039
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0172
+- id: SQI-0173
+  question_id: SQ-0173
+  question: 'Harvest optimization: R01 candidate harvest days 6–12 with recovered mass estimates and high-mannose ≤10%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 candidate harvest days 6–12 with recovered mass estimates and high-mannose ≤10%
+    target_task: Harvest optimization
+    scientific_objective: optimization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0173
+- id: SQI-0174
+  question_id: SQ-0174
+  question: 'Specific productivity optimization: Six tested recipes; product mass balance and integrated viable cells;
+    viability ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested recipes; product mass balance and integrated viable cells; viability ≥90%
+    target_task: Specific productivity optimization
+    scientific_objective: optimization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0174
+- id: SQI-0175
+  question_id: SQ-0175
+  question: 'Multi-objective process tradeoff: Six tested recipes with titer, growth, viability, duration and high-mannose;
+    maximize first three, minimize last two.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested recipes with titer, growth, viability, duration and high-mannose; maximize first three, minimize
+      last two
+    target_task: Multi-objective process tradeoff
+    scientific_objective: optimization
+    domain_ids:
+    - productivity
+    - product-quality
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0175
+- id: SQI-0176
+  question_id: SQ-0176
+  question: 'Multi-CQA feasibility: Six tested clone/recipe pairs; glycan 30–60%, aggregate ≤2%, charge variant 10–30%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested clone/recipe pairs; glycan 30–60%, aggregate ≤2%, charge variant 10–30%
+    target_task: Multi-CQA feasibility
+    scientific_objective: optimization
+    domain_ids:
+    - product-quality
+  pattern_ids:
+  - SQP-038
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0176
+- id: SQI-0177
+  question_id: SQ-0177
+  question: 'Quality intervention optimization: Five tested interventions plus baseline; minimize high-mannose, aggregate
+    ≤2%, titer ≥baseline minus 0.1 g/L.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Five tested interventions plus baseline; minimize high-mannose, aggregate ≤2%, titer ≥baseline minus 0.1
+      g/L
+    target_task: Quality intervention optimization
+    scientific_objective: optimization
+    domain_ids:
+    - product-quality
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0177
+- id: SQI-0178
+  question_id: SQ-0178
+  question: 'Cost per acceptable product: Six strategies with batch cost, recovered mass, high-mannose ≤10% and viability
+    ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six strategies with batch cost, recovered mass, high-mannose ≤10% and viability ≥90%
+    target_task: Cost per acceptable product
+    scientific_objective: optimization
+    domain_ids:
+    - economics
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0178
+- id: SQI-0179
+  question_id: SQ-0179
+  question: 'Water intensity: Six strategies with water liters and acceptable recovered mAb mass, glycan within specification.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six strategies with water liters and acceptable recovered mAb mass, glycan within specification
+    target_task: Water intensity
+    scientific_objective: optimization
+    domain_ids:
+    - economics
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0179
+- id: SQI-0180
+  question_id: SQ-0180
+  question: 'Information-gain experiment: Prior uncertainty over zinc–titer slope; five candidate dose levels; fixed
+    Gaussian linear model and observation variance.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Prior uncertainty over zinc–titer slope; five candidate dose levels; fixed Gaussian linear model and observation
+      variance
+    target_task: Information-gain experiment
+    scientific_objective: optimization
+    domain_ids:
+    - experimental-design
+  pattern_ids:
+  - SQP-021
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0180
+- id: SQI-0181
+  question_id: SQ-0181
+  question: 'Discriminate causal hypotheses: Two prespecified competing models of zinc effect vs pH mediation; four candidate
+    randomized perturbations with known predictive distributions.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Two prespecified competing models of zinc effect vs pH mediation; four candidate randomized perturbations
+      with known predictive distributions
+    target_task: Discriminate causal hypotheses
+    scientific_objective: optimization
+    domain_ids:
+    - experimental-design
+  pattern_ids:
+  - SQP-021
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0181
+- id: SQI-0182
+  question_id: SQ-0182
+  question: 'Active learning experiment: Five untested medium candidates with Gaussian-process posterior means/SDs; best
+    observed titer known.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Five untested medium candidates with Gaussian-process posterior means/SDs; best observed titer known
+    target_task: Active learning experiment
+    scientific_objective: optimization
+    domain_ids:
+    - experimental-design
+  pattern_ids:
+  - SQP-021
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0182
+- id: SQI-0183
+  question_id: SQ-0183
+  question: 'Sampling design: Daily vs alternate-day vs days 0,3,5 schedules for day-10 VCD forecast; same training/test
+    runs.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Daily vs alternate-day vs days 0,3,5 schedules for day-10 VCD forecast; same training/test runs
+    target_task: Sampling design
+    scientific_objective: optimization
+    domain_ids:
+    - measurement
+  pattern_ids:
+  - SQP-021
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0183
+- id: SQI-0184
+  question_id: SQ-0184
+  question: 'Adjusted association transfer: 60 runs zinc and harvest titer, two clones and two assay methods.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 60 runs zinc and harvest titer, two clones and two assay methods
+    target_task: Adjusted association transfer
+    scientific_objective: association
+    domain_ids:
+    - experimental-design
+  pattern_ids:
+  - SQP-027
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0184
+- id: SQI-0185
+  question_id: SQ-0185
+  question: 'Independent effect replication: Two independent randomized zinc vs control experiments, 12 runs/arm each;
+    harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Two independent randomized zinc vs control experiments, 12 runs/arm each; harvest titer
+    target_task: Independent effect replication
+    scientific_objective: transfer
+    domain_ids:
+    - experimental-design
+  pattern_ids:
+  - SQP-047
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0185
+- id: SQI-0186
+  question_id: SQ-0186
+  question: 'Formulation across hosts: Media A tested in CHO-K1 and CHO-S, 10 independent runs/host; same product day
+    10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Media A tested in CHO-K1 and CHO-S, 10 independent runs/host; same product day 10
+    target_task: Formulation across hosts
+    scientific_objective: transfer
+    domain_ids:
+    - cell-engineering
+    - media-design
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0186
+- id: SQI-0187
+  question_id: SQ-0187
+  question: 'Intervention across products: Randomized feed intervention vs control within mAb A and B, 8 runs/cell.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized feed intervention vs control within mAb A and B, 8 runs/cell
+    target_task: Intervention across products
+    scientific_objective: transfer
+    domain_ids:
+    - productivity
+    - cell-engineering
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0187
+- id: SQI-0012
+  question_id: SQ-0188
+  question: Estimate difference in zinc supplementation effect on harvest titer between bench and pilot scale.
+  binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
+  bindings:
+    host: CHO
+    clone: C1
+    mode: fed-batch
+    scales_L:
+    - 2
+    - 200
+    intervention: zinc supplementation
+    levels:
+    - control
+    - supplemented
+    harvest_day: 10
+    target: titer g/L
+    replicates_per_cell: 4
+  status: specified
+  evaluation_id: EVAL-0012
+  review_status: pending
+  design_status: executable-fixture
+  pattern_ids:
+  - SQP-022
+- id: SQI-0188
+  question_id: SQ-0189
+  question: 'Site transfer: Two manufacturing sites same clone/recipe/scale, 10 runs/site; day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Two manufacturing sites same clone/recipe/scale, 10 runs/site; day-10 titer
+    target_task: Site transfer
+    scientific_objective: transfer
+    domain_ids:
+    - process-scale
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0188
+- id: SQI-0189
+  question_id: SQ-0190
+  question: 'Scale-down system selection: Three small-scale models and large-scale reference; measured DO gradient profile
+    at fixed matched conditions.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Three small-scale models and large-scale reference; measured DO gradient profile at fixed matched conditions
+    target_task: Scale-down system selection
+    scientific_objective: transfer
+    domain_ids:
+    - process-scale
+  pattern_ids:
+  - SQP-040
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0189
+- id: SQI-0190
+  question_id: SQ-0191
+  question: 'Scale-up criterion: 30 paired 2 L/200 L runs with changes in kLa and day-10 titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 paired 2 L/200 L runs with changes in kLa and day-10 titer
+    target_task: Scale-up criterion
+    scientific_objective: transfer
+    domain_ids:
+    - process-scale
+  pattern_ids:
+  - SQP-048
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0190
+- id: SQI-0191
+  question_id: SQ-0192
+  question: 'Optimum across scales: Same six tested pH/temperature combinations at 2 L and 200 L; titer objective and
+    viability ≥90%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Same six tested pH/temperature combinations at 2 L and 200 L; titer objective and viability ≥90%
+    target_task: Optimum across scales
+    scientific_objective: transfer
+    domain_ids:
+    - process-scale
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0191
+- id: SQI-0192
+  question_id: SQ-0193
+  question: 'Relationship across modes: Batch and fed-batch, 30 runs/mode; lactate AUC and harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Batch and fed-batch, 30 runs/mode; lactate AUC and harvest titer
+    target_task: Relationship across modes
+    scientific_objective: transfer
+    domain_ids:
+    - process-mode
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0192
+- id: SQI-0193
+  question_id: SQ-0194
+  question: 'Measurement harmonization: Two studies with paired assay bridge samples, zinc and harvest titer.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Two studies with paired assay bridge samples, zinc and harvest titer
+    target_task: Measurement harmonization
+    scientific_objective: transfer
+    domain_ids:
+    - experimental-design
+    - measurement
+  pattern_ids:
+  - SQP-022
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0193
+- id: SQI-0194
+  question_id: SQ-0195
+  question: 'Clarification optimization: Six tested centrifugation/filter conditions, recovered mAb mass and turbidity
+    ≤10 NTU.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested centrifugation/filter conditions, recovered mAb mass and turbidity ≤10 NTU
+    target_task: Clarification optimization
+    scientific_objective: optimization
+    domain_ids:
+    - downstream
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0194
+- id: SQI-0195
+  question_id: SQ-0196
+  question: 'Chromatography optimization: Six tested loading/wash/elution settings, recovery fraction and purity ≥98%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested loading/wash/elution settings, recovery fraction and purity ≥98%
+    target_task: Chromatography optimization
+    scientific_objective: optimization
+    domain_ids:
+    - downstream
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0195
+- id: SQI-0196
+  question_id: SQ-0197
+  question: 'Upstream filtration prediction: 40 paired upstream/downstream batches, harvest VCD, viability and turbidity;
+    filtration throughput L/m2.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 paired upstream/downstream batches, harvest VCD, viability and turbidity; filtration throughput L/m2
+    target_task: Upstream filtration prediction
+    scientific_objective: prediction
+    domain_ids:
+    - downstream
+    - process-control
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0196
+- id: SQI-0197
+  question_id: SQ-0198
+  question: 'Unit-operation loss: One batch with entering and exiting product mass at clarification, capture and polishing.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: One batch with entering and exiting product mass at clarification, capture and polishing
+    target_task: Unit-operation loss
+    scientific_objective: characterization
+    domain_ids:
+    - downstream
+  pattern_ids:
+  - SQP-004
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0197
+- id: SQI-0198
+  question_id: SQ-0199
+  question: 'Impurity removal association: 30 chromatography runs with load density, wash pH and HCP log reduction.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 chromatography runs with load density, wash pH and HCP log reduction
+    target_task: Impurity removal association
+    scientific_objective: association
+    domain_ids:
+    - downstream
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0198
+- id: SQI-0199
+  question_id: SQ-0200
+  question: 'Downstream sequence cost: Five tested sequences; cost/g, purity ≥98%, recovery ≥70%, throughput ≥10 L/h.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Five tested sequences; cost/g, purity ≥98%, recovery ≥70%, throughput ≥10 L/h
+    target_task: Downstream sequence cost
+    scientific_objective: optimization
+    domain_ids:
+    - downstream
+    - economics
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0199
+- id: SQI-0200
+  question_id: SQ-0201
+  question: 'Excipient optimization: Six tested excipient concentrations; minimize aggregate increase over 30 days at
+    4 C; viscosity ≤10 cP.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested excipient concentrations; minimize aggregate increase over 30 days at 4 C; viscosity ≤10 cP
+    target_task: Excipient optimization
+    scientific_objective: optimization
+    domain_ids:
+    - formulation
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0200
+- id: SQI-0201
+  question_id: SQ-0202
+  question: 'Storage degradation effect: Randomized matched aliquots 4 vs 25 C, 12 per arm, aggregate fraction days 0
+    and 30.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized matched aliquots 4 vs 25 C, 12 per arm, aggregate fraction days 0 and 30
+    target_task: Storage degradation effect
+    scientific_objective: explanation
+    domain_ids:
+    - formulation
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0201
+- id: SQI-0202
+  question_id: SQ-0203
+  question: 'Degradation prediction: 40 product lots with initial aggregate fraction and charge profile; day-30 aggregate
+    increase at 25 C.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 product lots with initial aggregate fraction and charge profile; day-30 aggregate increase at 25 C
+    target_task: Degradation prediction
+    scientific_objective: prediction
+    domain_ids:
+    - formulation
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0202
+- id: SQI-0203
+  question_id: SQ-0204
+  question: 'Container intervention: Randomized aliquots to two container materials, 12 per arm; 30-day particle count
+    at 4 C.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized aliquots to two container materials, 12 per arm; 30-day particle count at 4 C
+    target_task: Container intervention
+    scientific_objective: explanation
+    domain_ids:
+    - formulation
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0203
+- id: SQI-0204
+  question_id: SQ-0205
+  question: 'History and stability: 30 lots with upstream harvest time and purification hold hours; aggregate change
+    over 30 days.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 30 lots with upstream harvest time and purification hold hours; aggregate change over 30 days
+    target_task: History and stability
+    scientific_objective: association
+    domain_ids:
+    - formulation
+    - downstream
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0204
+- id: SQI-0205
+  question_id: SQ-0206
+  question: 'Shelf-life conditions: Six tested storage/handling combinations; 0,1,3,6 months; potency ≥90%, aggregate
+    ≤2%.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested storage/handling combinations; 0,1,3,6 months; potency ≥90%, aggregate ≤2%
+    target_task: Shelf-life conditions
+    scientific_objective: optimization
+    domain_ids:
+    - formulation
+  pattern_ids:
+  - SQP-038
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0205
+- id: SQI-0206
+  question_id: SQ-0207
+  question: 'Vector process optimization: Six tested HEK293 process conditions; genome titer maximize subject to full
+    capsid fraction ≥70% and potency target.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Six tested HEK293 process conditions; genome titer maximize subject to full capsid fraction ≥70% and potency
+      target
+    target_task: Vector process optimization
+    scientific_objective: optimization
+    domain_ids:
+    - viral-vector
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0206
+- id: SQI-0207
+  question_id: SQ-0208
+  question: 'Transfection parameter effect: Randomized two transfection reagent conditions in matched HEK293 cultures,
+    12 runs/arm; vector genome titer at harvest.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized two transfection reagent conditions in matched HEK293 cultures, 12 runs/arm; vector genome titer
+      at harvest
+    target_task: Transfection parameter effect
+    scientific_objective: explanation
+    domain_ids:
+    - viral-vector
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0207
+- id: SQI-0208
+  question_id: SQ-0209
+  question: 'Vaccine potency prediction: 40 independent production batches with preharvest cell and process descriptors;
+    standardized potency assay label.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 independent production batches with preharvest cell and process descriptors; standardized potency assay
+      label
+    target_task: Vaccine potency prediction
+    scientific_objective: prediction
+    domain_ids:
+    - vaccine
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0208
+- id: SQI-0209
+  question_id: SQ-0210
+  question: 'Cell therapy potency prediction: 40 independent donors with donor and expansion characteristics; standardized
+    potency endpoint.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 independent donors with donor and expansion characteristics; standardized potency endpoint
+    target_task: Cell therapy potency prediction
+    scientific_objective: prediction
+    domain_ids:
+    - cell-therapy
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0209
+- id: SQI-0210
+  question_id: SQ-0211
+  question: 'Cell therapy expansion effect: Randomized matched donor aliquots to expansion protocols A/B, 12 donors;
+    potency after expansion.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Randomized matched donor aliquots to expansion protocols A/B, 12 donors; potency after expansion
+    target_task: Cell therapy expansion effect
+    scientific_objective: explanation
+    domain_ids:
+    - cell-therapy
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0210
+- id: SQI-0211
+  question_id: SQ-0212
+  question: 'Cultivated-cell biomass association: 40 mammalian cultivated-cell runs with measured temperature, pH and
+    nutrient levels; day-7 dry biomass.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 mammalian cultivated-cell runs with measured temperature, pH and nutrient levels; day-7 dry biomass
+    target_task: Cultivated-cell biomass association
+    scientific_objective: association
+    domain_ids:
+    - cultivated-cells
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0211
+- id: SQI-0212
+  question_id: SQ-0213
+  question: 'Peak product titer: R01 observed daily titer days 0–10.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: R01 observed daily titer days 0–10
+    target_task: Peak product titer
+    scientific_objective: characterization
+    domain_ids:
+    - productivity
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: executable-fixture
+  evaluation_id: EVAL-0212
+- id: SQI-0213
+  question_id: SQ-0214
+  question: 'Inoculation density association: 40 same-clone production runs with initial VCD and day-10 harvest titer,
+    campaign recorded.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: 40 same-clone production runs with initial VCD and day-10 harvest titer, campaign recorded
+    target_task: Inoculation density association
+    scientific_objective: association
+    domain_ids:
+    - seed-train
+    - growth
+    - productivity
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0213
+- id: SQI-0214
+  question_id: SQ-0215
+  question: 'Confounder identification: Synthetic zinc exposure and harvest titer causal DAG; measured baseline clone
+    and medium lot, downstream growth mediator and post-exposure CQA.'
+  binding_notes: Proposed synthetic or experimental evaluation scenario; numerical settings are illustrative benchmark
+    parameters, not operational recommendations. Canonical wording and pattern links retained; human semantic review
+    pending.
+  bindings:
+    scenario: Synthetic zinc exposure and harvest titer causal DAG; measured baseline clone and medium lot, downstream
+      growth mediator and post-exposure CQA
+    target_task: Confounder identification
+    scientific_objective: association
+    domain_ids:
+    - experimental-design
+  pattern_ids:
+  - SQP-028
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0214

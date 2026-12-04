@@ -1,0 +1,458 @@
+schema_version: 0.4.0
+catalog_version: 0.4.0-review
+status: human-review-pending
+patterns:
+- id: SQP-001
+  objective_id: characterization
+  template: What is the {summary} of {property} within {unit_or_interval}?
+  slots:
+  - name: summary
+    required: true
+  - name: property
+    required: true
+  - name: unit_or_interval
+    required: true
+- id: SQP-002
+  objective_id: characterization
+  template: At what {time_basis} does {event} occur within {unit}?
+  slots:
+  - name: time_basis
+    required: true
+  - name: event
+    required: true
+  - name: unit
+    required: true
+- id: SQP-003
+  objective_id: characterization
+  template: How does {property} change over {axis} within {unit}?
+  slots:
+  - name: property
+    required: true
+  - name: axis
+    required: true
+  - name: unit
+    required: true
+- id: SQP-004
+  objective_id: characterization
+  template: What proportion of {population} satisfies {criterion}?
+  slots:
+  - name: population
+    required: true
+  - name: criterion
+    required: true
+- id: SQP-005
+  objective_id: comparison
+  template: How does {outcome} differ between {groups} under {context}?
+  slots:
+  - name: outcome
+    required: true
+  - name: groups
+    required: true
+  - name: context
+    required: true
+- id: SQP-006
+  objective_id: comparison
+  template: How closely do paired measurements of {property} agree between {methods}?
+  slots:
+  - name: property
+    required: true
+  - name: methods
+    required: true
+- id: SQP-007
+  objective_id: association
+  template: How is {factor} associated with {outcome} in {context}?
+  slots:
+  - name: factor
+    required: true
+  - name: outcome
+    required: true
+  - name: context
+    required: true
+- id: SQP-008
+  objective_id: association
+  template: Which {factors} are associated with {outcome} after adjustment for {covariates}?
+  slots:
+  - name: factors
+    required: true
+  - name: outcome
+    required: true
+  - name: covariates
+    required: true
+- id: SQP-009
+  objective_id: association
+  template: Do {factors} exhibit statistical interactions for {outcome}?
+  slots:
+  - name: factors
+    required: true
+  - name: outcome
+    required: true
+- id: SQP-010
+  objective_id: explanation
+  template: What is the effect of a controlled change in {intervention} on {outcome} under {context}?
+  slots:
+  - name: intervention
+    required: true
+  - name: outcome
+    required: true
+  - name: context
+    required: true
+- id: SQP-011
+  objective_id: explanation
+  template: Which {mechanisms} explain {phenomenon}, given {evidence}?
+  slots:
+  - name: mechanisms
+    required: true
+  - name: phenomenon
+    required: true
+  - name: evidence
+    required: true
+- id: SQP-012
+  objective_id: state-estimation
+  template: What is the current {target} inferred from {observations}?
+  slots:
+  - name: target
+    required: true
+  - name: observations
+    required: true
+- id: SQP-013
+  objective_id: prediction
+  template: What {outcome} is predicted for {new_unit} from {inputs}?
+  slots:
+  - name: outcome
+    required: true
+  - name: new_unit
+    required: true
+  - name: inputs
+    required: true
+- id: SQP-014
+  objective_id: forecasting
+  template: What {target} is predicted at {future_time} from observations available through {forecast_origin}?
+  slots:
+  - name: target
+    required: true
+  - name: future_time
+    required: true
+  - name: forecast_origin
+    required: true
+- id: SQP-015
+  objective_id: forecasting
+  template: When is {event} predicted to occur from observations available through {forecast_origin}?
+  slots:
+  - name: event
+    required: true
+  - name: forecast_origin
+    required: true
+- id: SQP-016
+  objective_id: forecasting
+  template: What probability of {event} is predicted by {horizon} from observations available through {forecast_origin}?
+  slots:
+  - name: event
+    required: true
+  - name: horizon
+    required: true
+  - name: forecast_origin
+    required: true
+- id: SQP-017
+  objective_id: diagnosis
+  template: When does {atypical_run} first diverge from {reference} for {property}?
+  slots:
+  - name: atypical_run
+    required: true
+  - name: reference
+    required: true
+  - name: property
+    required: true
+- id: SQP-018
+  objective_id: diagnosis
+  template: Which {factors} distinguish {failure_group} from {reference_group}?
+  slots:
+  - name: factors
+    required: true
+  - name: failure_group
+    required: true
+  - name: reference_group
+    required: true
+- id: SQP-019
+  objective_id: diagnosis
+  template: What evidence supports {candidate_cause} as a cause of {failure}?
+  slots:
+  - name: candidate_cause
+    required: true
+  - name: failure
+    required: true
+- id: SQP-020
+  objective_id: optimization
+  template: Which feasible {decision_variables} optimize {objective} subject to {constraints}?
+  slots:
+  - name: decision_variables
+    required: true
+  - name: objective
+    required: true
+  - name: constraints
+    required: true
+- id: SQP-021
+  objective_id: optimization
+  template: Which additional {experiment_or_measurement} maximizes {information_criterion} under {constraints}?
+  slots:
+  - name: experiment_or_measurement
+    required: true
+  - name: information_criterion
+    required: true
+  - name: constraints
+    required: true
+- id: SQP-022
+  objective_id: transfer
+  template: How does {relationship_or_performance} change between {contexts}?
+  slots:
+  - name: relationship_or_performance
+    required: true
+  - name: contexts
+    required: true
+- id: SQP-023
+  objective_id: characterization
+  template: Does {property} satisfy {criterion} within {context}?
+  slots:
+  - name: property
+    required: true
+  - name: criterion
+    required: true
+  - name: context
+    required: true
+- id: SQP-024
+  objective_id: characterization
+  template: What is the {duration_or_distance} relative to {criterion} within {context}?
+  slots:
+  - name: duration_or_distance
+    required: true
+  - name: criterion
+    required: true
+  - name: context
+    required: true
+- id: SQP-025
+  objective_id: characterization
+  template: Which {entities} meet {criterion} within {context}?
+  slots:
+  - name: entities
+    required: true
+  - name: criterion
+    required: true
+  - name: context
+    required: true
+- id: SQP-026
+  objective_id: association
+  template: How does the association between {factor} and {outcome} vary across {contexts}?
+  slots:
+  - name: factor
+    required: true
+  - name: outcome
+    required: true
+  - name: contexts
+    required: true
+- id: SQP-027
+  objective_id: association
+  template: How does the association between {factor} and {outcome} change after adjustment for {covariates}?
+  slots:
+  - name: factor
+    required: true
+  - name: outcome
+    required: true
+  - name: covariates
+    required: true
+- id: SQP-028
+  objective_id: association
+  template: Which measured {covariates} could confound the association between {factor} and {outcome}?
+  slots:
+  - name: covariates
+    required: true
+  - name: factor
+    required: true
+  - name: outcome
+    required: true
+- id: SQP-029
+  objective_id: explanation
+  template: At what controlled level of {intervention} does {outcome} meet {criterion}?
+  slots:
+  - name: intervention
+    required: true
+  - name: outcome
+    required: true
+  - name: criterion
+    required: true
+- id: SQP-030
+  objective_id: explanation
+  template: How does the effect of {intervention} on {outcome} vary across {contexts}?
+  slots:
+  - name: intervention
+    required: true
+  - name: outcome
+    required: true
+  - name: contexts
+    required: true
+- id: SQP-031
+  objective_id: prediction
+  template: Which {predictors} predict {outcome} in {new_unit}?
+  slots:
+  - name: predictors
+    required: true
+  - name: outcome
+    required: true
+  - name: new_unit
+    required: true
+- id: SQP-032
+  objective_id: forecasting
+  template: How much does {additional_input} improve forecasts of {target} relative to {baseline}?
+  slots:
+  - name: additional_input
+    required: true
+  - name: target
+    required: true
+  - name: baseline
+    required: true
+- id: SQP-033
+  objective_id: forecasting
+  template: What future trajectory of {target} is predicted under {future_policy} from observations through {forecast_origin}?
+  slots:
+  - name: target
+    required: true
+  - name: future_policy
+    required: true
+  - name: forecast_origin
+    required: true
+- id: SQP-034
+  objective_id: diagnosis
+  template: Which {events} precede {failure} within {window}?
+  slots:
+  - name: events
+    required: true
+  - name: failure
+    required: true
+  - name: window
+    required: true
+- id: SQP-035
+  objective_id: diagnosis
+  template: Which observations distinguish {failure_hypothesis} from {alternative_hypothesis}?
+  slots:
+  - name: failure_hypothesis
+    required: true
+  - name: alternative_hypothesis
+    required: true
+- id: SQP-036
+  objective_id: diagnosis
+  template: Which {interventions} are associated with recovery from {failure}?
+  slots:
+  - name: interventions
+    required: true
+  - name: failure
+    required: true
+- id: SQP-037
+  objective_id: diagnosis
+  template: What is the effect of {correction} on recurrence of {failure} relative to {comparator}?
+  slots:
+  - name: correction
+    required: true
+  - name: failure
+    required: true
+  - name: comparator
+    required: true
+- id: SQP-038
+  objective_id: optimization
+  template: Which feasible {decisions} satisfy {criteria}?
+  slots:
+  - name: decisions
+    required: true
+  - name: criteria
+    required: true
+- id: SQP-039
+  objective_id: optimization
+  template: What feasible limit of {decision} maintains {criteria}?
+  slots:
+  - name: decision
+    required: true
+  - name: criteria
+    required: true
+- id: SQP-040
+  objective_id: transfer
+  template: Which {systems} best reproduce {reference_outcome} under {context}?
+  slots:
+  - name: systems
+    required: true
+  - name: reference_outcome
+    required: true
+  - name: context
+    required: true
+- id: SQP-041
+  objective_id: association
+  template: Which range of {factor} is associated with {criterion} for {outcome}?
+  slots:
+  - name: factor
+    required: true
+  - name: criterion
+    required: true
+  - name: outcome
+    required: true
+- id: SQP-042
+  objective_id: characterization
+  template: What proportion of {population} variance is associated with {grouping_factor} under {model}?
+  slots:
+  - name: population
+    required: true
+  - name: grouping_factor
+    required: true
+  - name: model
+    required: true
+- id: SQP-043
+  objective_id: comparison
+  template: Which {features} differ between {groups} under {context}?
+  slots:
+  - name: features
+    required: true
+  - name: groups
+    required: true
+  - name: context
+    required: true
+- id: SQP-044
+  objective_id: explanation
+  template: What is the response of {outcome} to controlled variation in {intervention}?
+  slots:
+  - name: outcome
+    required: true
+  - name: intervention
+    required: true
+- id: SQP-045
+  objective_id: explanation
+  template: What is the interaction effect of controlled variation in {interventions} on {outcome}?
+  slots:
+  - name: interventions
+    required: true
+  - name: outcome
+    required: true
+- id: SQP-046
+  objective_id: diagnosis
+  template: Which {factors} remain associated with {failure} relative to {reference} after adjustment for {covariates}?
+  slots:
+  - name: factors
+    required: true
+  - name: failure
+    required: true
+  - name: reference
+    required: true
+  - name: covariates
+    required: true
+- id: SQP-047
+  objective_id: transfer
+  template: How closely is {effect} reproduced in {independent_context}?
+  slots:
+  - name: effect
+    required: true
+  - name: independent_context
+    required: true
+- id: SQP-048
+  objective_id: transfer
+  template: How is {criterion} associated with preservation of {outcome} across {contexts}?
+  slots:
+  - name: criterion
+    required: true
+  - name: outcome
+    required: true
+  - name: contexts
+    required: true

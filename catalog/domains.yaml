@@ -1,0 +1,48 @@
+schema_version: 0.4.0
+catalog_version: 0.4.0-review
+status: human-review-pending
+domains:
+- id: cell-engineering
+  label: Cell engineering
+- id: cell-therapy
+  label: Cell therapy
+- id: cultivated-cells
+  label: Cultivated cells
+- id: downstream
+  label: Downstream
+- id: economics
+  label: Economics
+- id: experimental-design
+  label: Experimental design
+- id: feeding
+  label: Feeding
+- id: formulation
+  label: Formulation
+- id: growth
+  label: Growth
+- id: measurement
+  label: Measurement
+- id: media-design
+  label: Media design
+- id: metabolism
+  label: Metabolism
+- id: omics
+  label: Omics
+- id: process-control
+  label: Process control
+- id: process-mode
+  label: Process mode
+- id: process-scale
+  label: Process scale
+- id: product-quality
+  label: Product quality
+- id: productivity
+  label: Productivity
+- id: raw-materials
+  label: Raw materials
+- id: seed-train
+  label: Seed train
+- id: vaccine
+  label: Vaccine
+- id: viral-vector
+  label: Viral vector

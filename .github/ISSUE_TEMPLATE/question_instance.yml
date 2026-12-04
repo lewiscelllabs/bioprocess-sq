@@ -1,0 +1,63 @@
+name: Propose a question instance (SQI)
+description: Add a concrete, computationally evaluable instance of an existing canonical SQ.
+title: "[SQI] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one scientific proposal per issue. Do not include confidential, proprietary, or third-party material without permission. Maintainers assign permanent identifiers after review. No knowledge of YAML is required.
+  - type: input
+    id: parent
+    attributes:
+      label: "Parent canonical SQ"
+      description: "Existing SQ ID. If none fits, submit an SQ proposal first."
+      placeholder: "SQ-0001"
+    validations:
+      required: true
+  - type: textarea
+    id: instance
+    attributes:
+      label: "Concrete question instance"
+      description: "Specify the target, population or experimental unit, process context, and applicable comparator, timing or constraints."
+      placeholder: "What is the maximum VCD during a specified CHO fed-batch culture run?"
+    validations:
+      required: true
+  - type: textarea
+    id: bindings
+    attributes:
+      label: "Explicit parameter bindings"
+      description: "List values and units, time origin and horizon, assumptions and inclusion/exclusion rules as applicable."
+      placeholder: "Target: VCD; context: …; units: …"
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: "Evaluation plan"
+      description: "Specify analysis, reference or oracle, metric/acceptance criteria and data partitions when relevant. Distinguish a protocol-only design from an executable fixture."
+      placeholder: "Method: …; expected result: …; acceptance: …"
+    validations:
+      required: true
+  - type: textarea
+    id: dataset
+    attributes:
+      label: "Benchmark evidence or dataset"
+      description: "Provide an accessible dataset or fixture reference if available. Otherwise mark planned; do not attach restricted data."
+      placeholder: "Planned / synthetic fixture / public dataset DOI"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "References and contribution context"
+      description: "Optional public references, attribution or limitations."
+      placeholder: "DOI / URL / context"
+    validations:
+      required: false
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Submission confirmation
+      options:
+        - label: I have permission to submit this material and have not included confidential information.
+          required: true

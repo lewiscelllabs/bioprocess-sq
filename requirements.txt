@@ -1,4 +1,3 @@
-# Starter dependencies; pin exact versions with the catalog import.
-PyYAML>=6,<7
-jsonschema>=4,<5
-pytest>=8,<10
+PyYAML>=6
+jsonschema>=4.18
+numpy>=1.24

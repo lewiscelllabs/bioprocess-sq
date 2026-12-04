@@ -1,35 +1,41 @@
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/ea805c58-fd67-4e64-b984-8d39125d3843" />
 
-# Bioprocess SQ
+# Bioprocess SQ — v0.4.0 review candidate
 
-A machine-readable scientific question catalog for mammalian cell bioprocessing, developed independently of the MIAYBE minimum information specification (MIS).
+A machine-readable catalog of scientific questions for mammalian cell bioprocessing, independent of the MIAYBE reporting specification. Target repository: https://github.com/lewiscelllabs/bioprocess-sq.
 
-**Status:** Repository scaffold; scientific catalog import and expert review pending. No scientific validation is claimed for this repository yet.
+## Status
 
-## Scientific framework
+- 10 scientific objectives, 22 domain terms, 48 language patterns.
+- 214 canonical scientific questions (196 upstream, 18 extension), all with provisional structured signatures and pattern references.
+- 214 concrete instance designs and 214 linked evaluation plans, one per canonical question. Original SQ and SQI identifiers preserved. The supporting model-evaluation question SQ-0138 remains outside the canonical count.
+- 25 executable synthetic fixtures (14 inherited, 11 added); all 25 pass. The other 189 are protocol-only designs, without materialized test datasets or numeric/categorical reference answers. They are not executed benchmarks.
+- 57 preliminary scientific equivalence pair assessments inherited from v0.3; no new independent review or exhaustive equivalence adjudication. No human scientific approval claimed.
 
-Scientific objectives (what we want to learn) and biological/engineering domains (what we study) classify canonical scientific questions. Reusable natural-language patterns (SQP) describe question structures; canonical scientific questions (SQ) express scientific intent; concrete instances (SQI) specify computationally evaluable tasks. Structured signatures support equivalence review. Evaluation specifications define benchmark procedures and acceptance criteria.
+## Files
 
-## Repository layout
+`catalog/` contains authoritative YAML objectives, domains, patterns, questions (including signatures), instances, evaluations and supporting question dispositions. `schemas/` contains JSON Schema contracts. `synthetic/generated/` contains small benchmark CSV fixtures; `benchmarks/` contains test results. `review/` contains provisional pair assessments and coverage checks. `docs/instance_index.tsv` is a generated, human-readable index, not an authoritative catalog. `scripts/` contains validation, local benchmark execution and candidate question retrieval.
 
-| Path | Purpose |
-|---|---|
-| `catalog/` | Authoritative YAML objectives, domains, patterns, questions, signatures and instances |
-| `benchmarks/` | Evaluation specifications and synthetic/experimental benchmark materials |
-| `schemas/` | JSON Schemas for machine-readable artifacts |
-| `scripts/` | Validation, question admission and benchmark tooling |
-| `tests/` | Automated regression tests |
-| `docs/` | Scientific methodology and governance |
-| `review/` | Scientific equivalence assessments and adjudication records |
+## Validate locally
 
-## Scope
+```sh
+python -m pip install -r requirements.txt
+python scripts/validate_catalog.py
+python scripts/run_benchmarks.py
+python scripts/run_characterization_benchmarks.py
+python scripts/propose_question.py 'What is the peak viable-cell density in a culture run?'
+```
 
-The initial import will be based on the 214-question review candidate (196 upstream, 18 extensions), with concrete instances expanded before release. The catalog remains independent of MIAYBE field definitions, information-element registries, SQ-to-field mappings, and unpublished legacy crosswalks. Future MIAYBE analyses should distinguish data generation, contextual annotation, and provenance/linkage burdens.
+The validator checks schema compliance, stable identifiers, references, objective-pattern compatibility, signature presence, one-or-more SQI coverage, and the separation between plans and executable fixtures. It cannot establish scientific validity of natural-language bindings. The new instance designs have a concrete scenario, objective, domain, linked pattern, analytical procedure, split policy, expected output description and acceptance criterion; scenario bindings are largely textual and are not yet a fully typed parameter vocabulary. For planned evaluations, dataset references and oracles remain null intentionally. Before they become executable, materialize fixtures or select representative datasets, specify precise model/estimator and metrics where necessary, freeze partitions and reference answers, and review assumptions. All numerical settings are illustrative, not operating recommendations.
 
-MIAYBE can consume a pinned catalog release from this repository: https://github.com/lewiscelllabs/MIAYBE.
+## Scientific review
 
-## Release and review
+Candidate retrieval and LLM equivalence proposals should be followed by a critic pass and human adjudication (equivalent, narrower, broader, partial overlap, distinct). The included lexical retrieval tool is a prototype, not a deployed LLM service. Preserve stable IDs and document changes in meaning. Reuse a narrower question as an instance only when its intended evidence and estimand align with the canonical question. Structural checks and synthetic answers are not human scientific approval. Test scientific utility using representative experimental data separately.
 
-Use stable identifiers and independently version the catalog and schema. Structural validation, synthetic benchmark execution, scientific equivalence assessment, and human scientific approval are distinct milestones. Review candidates are not scientifically approved releases.
+## Deferred
 
-Licensing and public release are pending institutional review; do not redistribute unpublished material without authorization.
+No legacy crosswalk, collaborator source CQ collection, MIAYBE field definitions, information-element registry, SQ-to-field mapping or ablation results are included. Derive information requirements later, separating data generation, contextual annotation, and provenance/linkage. Identify alternative sufficient sets and distinguish local minimality from minimum cardinality. License and public release remain subject to institutional approval.
+
+## Import
+
+Unpack into a checkout of the private `lewiscelllabs/bioprocess-sq` repository on a review branch. The package includes a revised README and files under existing scaffold directories; keep the existing contribution and citation files. Validate before committing. Do not replace the current MIAYBE specification. The repository's original `benchmarks/synthetic/` directory is a placeholder; the v0.4 runners retain the existing v0.3 fixture path `synthetic/generated/` for compatibility.

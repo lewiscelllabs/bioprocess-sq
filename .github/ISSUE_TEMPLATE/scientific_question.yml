@@ -1,0 +1,98 @@
+name: Propose a scientific question (SQ)
+description: Submit a new canonical scientific inquiry or request a review of an existing one.
+title: "[SQ] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one scientific proposal per issue. Do not include confidential, proprietary, or third-party material without permission. Maintainers assign permanent identifiers after review. No knowledge of YAML is required.
+  - type: textarea
+    id: question
+    attributes:
+      label: "Canonical scientific question"
+      description: "State one scientifically meaningful question, not a request to retrieve records or a specific numerical scenario."
+      placeholder: "What ...?"
+    validations:
+      required: true
+  - type: dropdown
+    id: objective
+    attributes:
+      label: Scientific objective
+      description: Choose the primary purpose of the inquiry.
+      options:
+        - Characterization
+        - Comparison
+        - Association
+        - Causal and mechanistic explanation
+        - State estimation
+        - Prediction
+        - Forecasting
+        - Diagnosis and RCA
+        - Optimization and experimental design
+        - Generalization and transfer
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: domains
+    attributes:
+      label: "Domain(s)"
+      description: "Use existing domain IDs if known; otherwise describe the biological or engineering topic."
+      placeholder: "growth, media-design"
+    validations:
+      required: true
+  - type: input
+    id: pattern
+    attributes:
+      label: "Related pattern (SQP)"
+      description: "Existing pattern ID or suggested wording; leave blank if unsure."
+      placeholder: "SQP-…"
+    validations:
+      required: false
+  - type: textarea
+    id: signature
+    attributes:
+      label: "Scientific signature"
+      description: "Describe target/estimand, experimental unit, explanatory factors, comparator, temporal scope, constraints, and evidence standard. Mark nonapplicable or unknown explicitly."
+      placeholder: "Target: …\nExperimental unit: …\nFactors: …\nComparator: …\nTime: …\nConstraints: …\nEvidence: …"
+    validations:
+      required: true
+  - type: textarea
+    id: instance
+    attributes:
+      label: "Concrete example (SQI)"
+      description: "Provide a specific, computationally evaluable instance, including setting, endpoint and timing or comparator where relevant."
+      placeholder: "For CHO fed-batch cultures, …"
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: "Evaluation approach"
+      description: "How could the result be assessed? Include expected result or metric, reference evidence and acceptance criterion when known."
+      placeholder: "Compare the estimate with …"
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: "Related questions and scientific novelty"
+      description: "List related SQ IDs if known and explain why this is not merely a rewording or a narrower instance."
+      placeholder: "Related SQs: …; distinct because …"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "References and contribution context"
+      description: "Optional public references, attribution or rationale."
+      placeholder: "DOI / URL / context"
+    validations:
+      required: false
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Submission confirmation
+      options:
+        - label: I have permission to submit this material and have not included confidential information.
+          required: true

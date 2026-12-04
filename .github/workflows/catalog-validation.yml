@@ -1,0 +1,27 @@
+name: Catalog validation
+on:
+  push:
+    paths:
+      - 'catalog/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - 'synthetic/**'
+      - 'benchmarks/**'
+      - 'requirements.txt'
+      - '.github/workflows/catalog-validation.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/validate_catalog.py
+      - run: python scripts/run_benchmarks.py
+      - run: python scripts/run_characterization_benchmarks.py
