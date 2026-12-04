@@ -11,6 +11,8 @@ Open `explorer/index.html` directly. The file bundles the catalog and can be use
 
 Click an objective or scope bar or a coverage cell to set browser filters. Use **Browse by** to switch between the objective and domain groupings. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Per-record source YAML links are relative to the local checkout and require that directory structure.
 
+The overview shows **Evaluations planned** and **Synthetic evaluations run** as fractions of all evaluation records. Open the help on either tile with a click, tap, or Enter or Space while focused.
+
 ## Offline search
 
 The explorer combines weighted lexical search with a small domain-specific concept embedding model. Exact SQ and SQI lookups and lexical evidence continue to work. The model maps curated phrases to shared concept dimensions and ranks canonical questions and their linked instance text by cosine similarity. It has no external weights, inference dependencies, or network requests. Coverage depends on the curated vocabulary, including for paraphrases that use unfamiliar terminology.

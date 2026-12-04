@@ -206,6 +206,10 @@ function mount(index) {
     }
 
     const counts = index.counts;
+    function evaluationFraction(status) {
+        return (index.evaluation_statuses[status] ?? 0) + " / " + counts.evaluations;
+    }
+    const denominatorHelp = " The denominator is all evaluation records.";
     const reviewGuide = "https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md";
     const cards = [
         ["Catalog version", index.catalog_version, null, {
@@ -218,7 +222,12 @@ function mount(index) {
         ["Patterns", counts.patterns, "patterns.yaml"],
         ["SQIs", counts.instances, "instances.yaml"],
         ["Evaluation plans", counts.evaluations, "evaluations.yaml"],
-        ...Object.entries(index.evaluation_statuses).map(([status, count]) => [status, count, "evaluations.yaml"]),
+        ["Evaluations planned", evaluationFraction("planned"), "evaluations.yaml", {
+            description: "Planned evaluations describe a test and lack a runnable fixture and reference answer." + denominatorHelp,
+        }],
+        ["Synthetic evaluations run", evaluationFraction("executed-synthetic"), "evaluations.yaml", {
+            description: "These evaluations ran on synthetic fixtures. A synthetic run does not establish experimental validity or human scientific approval." + denominatorHelp,
+        }],
         ["SQs with instances", index.covered + " / " + counts.questions],
         ["Catalog review", index.status, null, {
             description: "This status applies to the catalog as a whole. Individual questions and instances can have different review statuses.",
@@ -242,8 +251,7 @@ function mount(index) {
             const control = element("summary", "Help", details);
             control.setAttribute("aria-label", title + " help");
             element("p", help.description, details);
-            const link = element("a", help.label, details);
-            link.href = reviewGuide + "#" + help.section;
+            if (help.section) element("a", help.label, details).href = reviewGuide + "#" + help.section;
         }
     }
 
