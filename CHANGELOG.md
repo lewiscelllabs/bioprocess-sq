@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Organize the Benchmark Explorer around scientific families, distinct SQ and SQI coverage, and dataset-level design diagnostics.
+
 - Add a Benchmark Explorer with bounded fixture previews, design summaries, and revision-checked synthetic evidence.
 
 - Add explorer contribution links and a structured GitHub form for catalog feedback.

@@ -50,12 +50,41 @@
 <section id="benchmark" aria-labelledby="benchmark-heading">
 <h2 id="benchmark-heading">Benchmark Explorer</h2>
 <p><a href="#browser">Back to the SQ Explorer</a></p>
-<p>Assess which datasets and evaluation designs support each scientific question. Synthetic tests check fixture behavior. Scientific qualification requires human review.</p>
+<p>Review which scientific questions have data, what the datasets measure, and how the evaluations performed. The current synthetic fixtures are computational tests. Scientific qualification requires human review.</p>
 <dl class="cards" id="benchmark-cards"></dl>
+<dl class="benchmark-evidence-strip" id="benchmark-evidence-strip" aria-label="Evaluation evidence"></dl>
+<div class="benchmark-dashboard">
+  <section aria-labelledby="benchmark-families-heading">
+    <h3 id="benchmark-families-heading">Scientific data families</h3>
+    <p>Datasets can support multiple families. Unit counts cover datasets with documented keys and may include the same underlying run across files.</p>
+    <div id="benchmark-families"></div>
+  </section>
+  <section aria-labelledby="benchmark-coverage-heading">
+    <h3 id="benchmark-coverage-heading">Scientific question coverage</h3>
+    <p>Available dataset links / catalog records. Multi-domain records appear in multiple cells. Select a cell to inspect datasets or gaps.</p>
+    <label>Coverage level<select id="benchmark-level"><option value="sq">Canonical SQs</option><option value="sqi">Concrete SQIs</option></select></label>
+    <div id="benchmark-matrix" class="matrix" role="region" aria-label="Benchmark coverage matrix" tabindex="0"></div>
+  </section>
+</div>
+<details id="benchmark-completeness"><summary>Inspect dataset completeness</summary>
+<p>Blank observations, absent columns, and missing metadata are reported separately. No values are pooled across datasets.</p>
+<div id="benchmark-missingness"></div>
+</details>
+<nav class="benchmark-views" aria-label="Benchmark views">
+<button type="button" data-view="datasets" aria-pressed="true">Datasets</button>
+<button type="button" data-view="evaluations" aria-pressed="false">Evaluations with data</button>
+<button type="button" data-view="gaps" aria-pressed="false">Coverage gaps</button>
+</nav>
 <form id="benchmark-filters" class="filters">
-<label>Search datasets and evaluations<input type="search" id="benchmark-query" placeholder="Dataset, SQI, question or domain"></label>
+<label>Search datasets and evaluations<input type="search" id="benchmark-query" placeholder="Title, variable, question, or ID"></label>
+<label>Family<select id="benchmark-family"><option value="">All families</option></select></label>
+<label>Objective<select id="benchmark-objective"><option value="">All objectives</option></select></label>
+<label>Domain<select id="benchmark-domain"><option value="">All domains</option></select></label>
 <label>Evaluation evidence<select id="benchmark-status"><option value="">All evidence</option></select></label>
 <label>Source<select id="benchmark-source"><option value="">All sources</option></select></label>
+<label>Qualification<select id="benchmark-qualification"><option value="">All statuses</option></select></label>
+<button type="reset">Clear filters</button>
+<p class="benchmark-search-note">Lexical search across scientific titles, metadata, questions, and IDs.</p>
 </form>
 <p id="benchmark-count" role="status"></p>
 <div id="benchmark-results"></div>

@@ -79,3 +79,22 @@ Share a fragment such as `#benchmark-fixture-SQI-0001` or
 The same build command and **Catalog validation** artifact include this view.
 See the [benchmark manifest and evidence guide](../benchmarks/README.md) for
 data access, provenance, and how to refresh results after changing inputs.
+
+The dashboard starts with dataset types, family bars and a switchable SQ /
+SQI coverage matrix. The numerator counts catalog questions with an
+available linked dataset independently of execution status. The denominator
+counts all catalog questions in the cell. Multi-domain membership and
+multi-family dataset tags are non-additive. Select a family or matrix cell
+to browse matching datasets and gaps. The dataset cards show observed
+variables, design, independent-unit counts where known, and available
+evidence. Expand a card for full statistics, the bounded observation
+preview, provenance and links back to the SQ Explorer.
+
+Use **Evaluations with data** for recorded or missing execution evidence on
+available datasets and **Coverage gaps** for planned evaluations and those
+without available data. Search matches all entered terms across the
+catalog and manifest text using case-insensitive lexical matching. The
+completeness view compares column presence with datasets in the same
+families, and reports missing cells and undeclared unit metadata.
+
+[Review screenshots](../docs/images/benchmark-dashboard-review.jpg) show the previous landing page, the redesigned dashboard, and two fixture drill-downs.

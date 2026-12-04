@@ -12,6 +12,10 @@ import yaml
 from benchmark_evidence import checksum, evidence
 
 PREVIEW_LIMIT = 100
+HISTOGRAM_BINS = 8
+TRAJECTORY_SERIES = 12
+TRAJECTORY_POINTS = 24
+PRIVATE_ROLES = {"latent-truth", "hidden-oracle"}
 DESIGN_LIMIT = 1000
 RUNNERS = {
     "baseline": ("scripts/run_benchmarks.py", "benchmarks/results.json"),
@@ -31,15 +35,16 @@ def number(value):
 
 
 def summarize(path, manifest):
-    """Read all rows once, retaining only bounded samples and design tallies."""
+    """Compute full-file descriptive statistics with bounded retained rows."""
     preview = []
-    columns = {}
     groups = defaultdict(lambda: {"rows": 0, "units": set()})
     units = set()
     schedule = set()
+    series_counts = {}
     unit_key = manifest.get("unit_key")
     time_key = manifest.get("time_key")
     group_keys = manifest.get("group_keys", [])
+    variables = manifest.get("variables", {})
     row_count = missing_units = 0
     with path.open(newline="", encoding="utf-8") as stream:
         reader = csv.reader(stream, strict=True)
@@ -49,20 +54,29 @@ def summarize(path, manifest):
         for key in chain(filter(None, (unit_key, time_key)), group_keys, manifest.get("variables", {})):
             if key not in headers:
                 raise ValueError(f"{path}: unknown manifest column {key!r}")
-        columns = {key: {"missing": 0, "numeric": 0, "min": None, "max": None} for key in headers}
+        raw_headers = headers
+        headers = [key for key in raw_headers if variables.get(key, {}).get("role") not in PRIVATE_ROLES]
+        if set(filter(None, (unit_key, time_key, *group_keys))) - set(headers):
+            raise ValueError(f"{path}: design keys must be visible")
+        columns = {key: {"missing": 0, "numeric": 0, "min": None, "max": None,
+                         "mean": None, "m2": 0.0} for key in headers}
         for row_count, values in enumerate(reader, 1):
-            if len(values) != len(headers):
+            if len(values) != len(raw_headers):
                 raise ValueError(f"{path}: incorrect column count on CSV line {reader.line_num}")
-            row = dict(zip(headers, values))
+            row = dict(zip(raw_headers, values))
             if row_count <= PREVIEW_LIMIT:
-                preview.append(values)
+                preview.append([row[key] for key in headers])
             unit = row.get(unit_key, "").strip()
             if unit_key and not unit:
                 missing_units += 1
             if unit and len(units) <= DESIGN_LIMIT:
                 units.add(unit)
-            if time_key and row[time_key].strip() and len(schedule) <= DESIGN_LIMIT:
-                schedule.add(row[time_key])
+            if time_key and row[time_key].strip():
+                if len(schedule) <= DESIGN_LIMIT:
+                    schedule.add(row[time_key])
+                series = unit if unit_key else ""
+                if series in series_counts or len(series_counts) < TRAJECTORY_SERIES:
+                    series_counts[series] = series_counts.get(series, 0) + 1
             if group_keys:
                 key = tuple(row[k] for k in group_keys)
                 if key in groups or len(groups) <= DESIGN_LIMIT:
@@ -70,7 +84,8 @@ def summarize(path, manifest):
                     group["rows"] += 1
                     if unit and len(group["units"]) <= DESIGN_LIMIT:
                         group["units"].add(unit)
-            for key, value in row.items():
+            for key in headers:
+                value = row[key]
                 summary = columns[key]
                 if not value.strip():
                     summary["missing"] += 1
@@ -78,15 +93,31 @@ def summarize(path, manifest):
                 numeric = number(value)
                 if numeric is not None:
                     summary["numeric"] += 1
+                    if summary["mean"] is None:
+                        summary["mean"] = numeric
+                    else:
+                        delta = numeric - summary["mean"]
+                        summary["mean"] += delta / summary["numeric"]
+                        summary["m2"] += delta * (numeric - summary["mean"])
                     summary["min"] = numeric if summary["min"] is None else min(summary["min"], numeric)
                     summary["max"] = numeric if summary["max"] is None else max(summary["max"], numeric)
     for key, summary in columns.items():
         summary["quantitative"] = (
             summary["numeric"] > 0 and summary["numeric"] + summary["missing"] == row_count
             and key not in {unit_key, time_key, *group_keys}
-            and manifest.get("variables", {}).get(key, {}).get("role", "quantitative") == "quantitative"
+            and variables.get(key, {}).get("role", "quantitative") in {"quantitative", "reference-outcome", "prediction"}
         )
+        m2 = summary.pop("m2")
+        n = summary["numeric"]
+        mean = summary["mean"]
+        summary["mean"] = mean if summary["quantitative"] and math.isfinite(mean) else None
+        summary["variance"] = max(0.0, m2 / (n - 1)) if summary["quantitative"] and n > 1 and math.isfinite(m2) else None
+    histogram_columns = {key: columns[key] for key in headers
+                         if columns[key]["quantitative"] and columns[key]["numeric"] >= 3}
+    trajectory_counts = series_counts if time_key and row_count > PREVIEW_LIMIT else {}
+    chart_rows = chart_summaries(path, histogram_columns, headers, unit_key, time_key, trajectory_counts)
     return {
+        "chart_rows": chart_rows,
         "columns": columns, "headers": headers, "preview": preview, "row_count": row_count,
         "unit_count": len(units) if unit_key and len(units) <= DESIGN_LIMIT and not missing_units else None,
         "missing_unit_rows": missing_units,
@@ -98,6 +129,40 @@ def summarize(path, manifest):
             for key, tally in sorted(groups.items())
         ] if len(groups) <= DESIGN_LIMIT else None,
     }
+
+
+def chart_summaries(path, columns, headers, unit_key, time_key, series_counts):
+    """Second streaming pass for exact bins and even file-order samples within series."""
+    if not columns and not series_counts:
+        return []
+    samples = []
+    positions = dict.fromkeys(series_counts, 0)
+    selected = {key: {i * (count - 1) // max(1, min(TRAJECTORY_POINTS, count) - 1)
+                      for i in range(min(TRAJECTORY_POINTS, count))}
+                for key, count in series_counts.items()}
+    for summary in columns.values():
+        summary["bins"] = [0] * (1 if summary["min"] == summary["max"] else HISTOGRAM_BINS)
+        summary["beyond_three_sd"] = 0 if summary["variance"] is not None else None
+    with path.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream, strict=True):
+            series = row.get(unit_key, "").strip()
+            if series in positions and row[time_key].strip():
+                if positions[series] in selected[series]:
+                    samples.append([row[key] for key in headers])
+                positions[series] += 1
+            for key, summary in columns.items():
+                value = number(row[key])
+                if value is None:
+                    continue
+                low, high = summary["min"], summary["max"]
+                span = high - low
+                position = 0 if span == 0 else ((value - low) / span if math.isfinite(span)
+                                                else (value / 2 - low / 2) / (high / 2 - low / 2))
+                bins = summary["bins"]
+                bins[min(len(bins) - 1, int(position * len(bins)))] += 1
+                if summary["beyond_three_sd"] is not None:
+                    summary["beyond_three_sd"] += abs(value - summary["mean"]) > 3 * math.sqrt(summary["variance"])
+    return samples
 
 
 def load_datasets(root):
@@ -125,6 +190,16 @@ def load_datasets(root):
             keys = entry.get("group_keys", [])
             if not isinstance(keys, list) or not all(isinstance(key, str) for key in keys):
                 raise ValueError(f"{dataset_id}: group_keys must be a list of column names")
+            for name in ("title", "description", "design", "featured_variable"):
+                if name in entry and (not isinstance(entry[name], str) or not entry[name].strip()):
+                    raise ValueError(f"{dataset_id}: {name} must be nonempty text")
+            families = entry.get("families", [])
+            if not isinstance(families, list) or not all(isinstance(name, str) and name.strip() for name in families):
+                raise ValueError(f"{dataset_id}: families must be a list of names")
+            allowed_types = ({"computational-fixture", "synthetic-simulation"} if entry["source_type"] == "synthetic"
+                             else {"experimental-dataset"})
+            if "dataset_type" in entry and entry["dataset_type"] not in allowed_types:
+                raise ValueError(f"{dataset_id}: dataset_type must agree with source_type")
             variables = entry.get("variables", {})
             if not isinstance(variables, dict) or not all(isinstance(value, dict) for value in variables.values()):
                 raise ValueError(f"{dataset_id}: variables must map column names to metadata")
@@ -140,14 +215,21 @@ def load_datasets(root):
         dataset.update({key: entry[key] for key in (
             "path", "source_ref", "access_conditions", "generation_method", "seed", "design",
             "variables", "time_key", "unit_key", "group_keys", "assumptions", "reference_truth",
-            "limitations", "qualification_status",
+            "limitations", "qualification_status", "title", "description", "families", "dataset_type",
+            "featured_variable", "intended_use",
         ) if key in entry})
+        dataset["variables"] = {key: value for key, value in variables.items()
+                                if value.get("role") not in PRIVATE_ROLES}
+        if dataset.get("featured_variable") in set(variables) - set(dataset["variables"]):
+            raise ValueError(f"{dataset_id}: featured_variable must be visible")
         if path_ref:
             path = (root / path_ref).resolve()
             if Path(path_ref).is_absolute() or not path.is_relative_to(root.resolve()) or path.suffix != ".csv":
                 raise ValueError(f"{dataset_id}: expected a repository-relative CSV path")
             if path.is_file():
                 dataset.update(available=True, sha256=checksum(path), **summarize(path, entry))
+                if "featured_variable" in dataset and dataset["featured_variable"] not in dataset["columns"]:
+                    raise ValueError(f"{dataset_id}: featured_variable must identify a CSV column")
     return datasets, refs
 
 
@@ -219,7 +301,7 @@ def build_benchmark_index(root, questions):
             entries.append({
                 "question_id": question["id"], "instance_id": instance["id"], "dataset_id": dataset_id,
                 "objective_id": question["objective_id"], "domain_ids": question["domain_ids"],
-                "question": instance.get("question"),
+                "question": instance.get("question"), "canonical_question": question.get("question"),
                 "bindings": None if redacted else instance.get("bindings"),
                 "review_status": instance.get("review_status"), "evaluation": evaluation_view,
                 "result": None,
@@ -230,7 +312,8 @@ def build_benchmark_index(root, questions):
         if evaluation["execution_status"] == "executed-synthetic":
             entry["result"] = results.get(evaluation.get("runner"), {}).get(entry["instance_id"])
     return {
-        "version": 1, "datasets": datasets, "evaluations": entries,
+        "version": 2, "datasets": datasets, "evaluations": entries,
+        "coverage": coverage_index(questions, datasets, entries),
         "counts": {
             "Datasets": len(datasets),
             "Browsable datasets": sum(row["available"] for row in datasets.values()),
@@ -239,4 +322,28 @@ def build_benchmark_index(root, questions):
             "Synthetic executions listed": sum(row["evaluation"]["execution_status"] == "executed-synthetic" for row in entries),
             "Recorded synthetic passes": sum((row["result"] or {}).get("status") == "Synthetic test passed" for row in entries),
         },
+    }
+
+
+def coverage_index(questions, datasets, entries):
+    """Distinct catalog members and available dataset links by objective and domain."""
+    available = [row for row in entries if datasets.get(row["dataset_id"], {}).get("available")]
+    covered_sqs = {row["question_id"] for row in available}
+    covered_sqis = {row["instance_id"] for row in available}
+    cells = {}
+    for question in questions:
+        objective = cells.setdefault(question["objective_id"], {})
+        for domain in set(question["domain_ids"]):
+            cell = objective.setdefault(domain, {kind: [set(), set()] for kind in ("sq", "sqi")})
+            cell["sq"][1].add(question["id"])
+            if question["id"] in covered_sqs:
+                cell["sq"][0].add(question["id"])
+            ids = {instance["id"] for instance in question["instances"]}
+            cell["sqi"][1].update(ids)
+            cell["sqi"][0].update(ids & covered_sqis)
+    return {
+        "sq": [len(covered_sqs), len({question["id"] for question in questions})],
+        "sqi": [len(covered_sqis), len({instance["id"] for question in questions for instance in question["instances"]})],
+        "cells": {objective: {domain: {kind: list(map(len, sets)) for kind, sets in cell.items()}
+                              for domain, cell in domains.items()} for objective, domains in cells.items()},
     }

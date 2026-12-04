@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from generate_benchmark_index import PREVIEW_LIMIT, build_benchmark_index, load_datasets, summarize
+from generate_benchmark_index import PREVIEW_LIMIT, build_benchmark_index, coverage_index, load_datasets, summarize
 from generate_catalog_explorer import build_index, render
 
 
@@ -31,7 +31,15 @@ class BenchmarkIndexTests(unittest.TestCase):
         self.assertEqual(dataset["row_count"], 6)
         self.assertEqual(dataset["unit_count"], 1)
         self.assertEqual(dataset["columns"]["vcd"]["max"], 8)
-        self.assertNotIn("vcd", dataset["variables"])
+        self.assertEqual(dataset["variables"]["vcd"]["unit"], "10^6 cells/mL")
+        self.assertNotIn("unit", dataset["variables"].get("titer", {}))
+        self.assertTrue(all(dataset["title"] and dataset["description"] and dataset["families"]
+                            for dataset in index["datasets"].values()))
+        self.assertEqual(index["coverage"]["sq"][1], self.catalog["counts"]["questions"])
+        self.assertEqual(index["coverage"]["sqi"], [len(fixtures), self.catalog["counts"]["instances"]])
+        for sq in self.catalog["questions"]:
+            for domain in sq["domain_ids"]:
+                self.assertGreater(index["coverage"]["cells"][sq["objective_id"]][domain]["sq"][1], 0)
         self.assertIsNone(index["datasets"]["fixture-SQI-0015"]["unit_count"])
 
     def test_shared_dataset_and_stale_evidence(self):
@@ -49,6 +57,7 @@ class BenchmarkIndexTests(unittest.TestCase):
             index = build_benchmark_index(root, questions)
             linked = [row for row in index["evaluations"] if row["dataset_id"] == "fixture-SQI-0001"]
             self.assertCountEqual(["SQI-0001", "SQI-0002"], [row["instance_id"] for row in linked])
+            self.assertEqual(index["coverage"]["sqi"][0], 25)
             self.assertTrue(all(row["result"]["status"] == "Stale or unverified result" for row in linked))
             self.assertTrue(all(row["result"]["observed"] is None for row in linked))
             self.assertEqual(index["counts"]["Datasets"], len(list((root / "synthetic/generated").glob("*.csv"))))
@@ -64,6 +73,9 @@ class BenchmarkIndexTests(unittest.TestCase):
             self.assertEqual(len(summary["preview"]), PREVIEW_LIMIT)
             self.assertEqual(summary["columns"]["v"]["missing"], 200)
             self.assertEqual(summary["columns"]["v"]["max"], 399)
+            self.assertEqual(summary["columns"]["v"]["mean"], 200)
+            self.assertAlmostEqual(summary["columns"]["v"]["variance"], 13400)
+            self.assertEqual(sum(summary["columns"]["v"]["bins"]), 200)
             self.assertEqual(summary["groups"], [[["A"], 400, 200]])
             path.write_text("v,run\n1\n")
             with self.assertRaisesRegex(ValueError, "incorrect column count"):
@@ -100,3 +112,32 @@ class BenchmarkIndexTests(unittest.TestCase):
             (root / "benchmarks/datasets.yaml").write_text(yaml.safe_dump(manifest))
             with self.assertRaisesRegex(ValueError, "repository-relative"):
                 load_datasets(root)
+
+    def test_coverage_counts_shared_contexts_and_multiple_domains(self):
+        questions = [{"id": "SQ-1", "objective_id": "describe", "domain_ids": ["growth", "growth", "quality"],
+                      "instances": [{"id": "SQI-1"}, {"id": "SQI-2"}, {"id": "SQI-3"}]}]
+        datasets = {"d1": {"available": True}, "d2": {"available": True}, "d3": {"available": False}}
+        entries = [{"question_id": "SQ-1", "instance_id": sqi, "dataset_id": dataset}
+                   for sqi, dataset in [("SQI-1", "d1"), ("SQI-1", "d2"), ("SQI-2", "d1"), ("SQI-3", "d3")]]
+        coverage = coverage_index(questions, datasets, entries)
+        self.assertEqual(coverage["sq"], [1, 1])
+        self.assertEqual(coverage["sqi"], [2, 3])
+        self.assertEqual(coverage["cells"]["describe"], {
+            "growth": {"sq": [1, 1], "sqi": [2, 3]},
+            "quality": {"sq": [1, 1], "sqi": [2, 3]},
+        })
+
+    def test_large_trajectory_sample_and_hidden_columns(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "profile.csv"
+            path.write_text("run,day,v,secret\n" + "".join(
+                f"R{run},{day},{day},unpublished\n" for run in range(15) for day in range(150)
+            ))
+            summary = summarize(path, {"unit_key": "run", "time_key": "day",
+                                       "variables": {"secret": {"role": "latent-truth"}}})
+            self.assertEqual(summary["row_count"], 2250)
+            self.assertEqual(len(summary["preview"]), 100)
+            self.assertEqual(len(summary["chart_rows"]), 12 * 24)
+            self.assertEqual(summary["chart_rows"][23], ["R0", "149", "149"])
+            self.assertNotIn("unpublished", json.dumps(summary))
+            self.assertNotIn("secret", summary["columns"])
