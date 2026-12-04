@@ -1,5 +1,7 @@
 # Scientific question admission
 
+For review of existing catalog records and release decisions, see the [catalog review and release guide](catalog-review.md).
+
 Three GitHub issue forms provide a low-barrier contribution interface. SQ is the primary entry point; an SQ proposal includes one example SQI. Use the separate SQI form to add testable instances of existing canonical questions, and the SQP form only when existing language patterns are inadequate. Contributors need not assign permanent identifiers or write YAML.
 
 ## Review workflow
