@@ -10,13 +10,13 @@ A machine-readable catalog of scientific questions for mammalian cell bioprocess
 
 - 10 scientific objectives, 22 domain terms, 48 language patterns.
 - 214 canonical scientific questions (196 upstream, 18 extension), all with provisional structured signatures and pattern references.
-- 214 concrete instance designs and 214 linked evaluation plans, one per canonical question. Original SQ and SQI identifiers preserved. The supporting model-evaluation question SQ-0138 remains outside the canonical count.
-- 25 executable synthetic fixtures (14 inherited, 11 added); all 25 pass. The other 189 are protocol-only designs, without materialized test datasets or numeric/categorical reference answers. They are not executed benchmarks.
+- 222 concrete instance designs and 222 linked evaluation plans across 214 canonical questions. See the [catalog summary](catalog/README.md) for the distribution. Original SQ and SQI identifiers preserved. The supporting model-evaluation question SQ-0138 remains outside the canonical count.
+- 25 executable synthetic fixtures (14 inherited, 11 added); all 25 pass. The other 197 are protocol-only designs, without materialized test datasets or numeric/categorical reference answers. They are not executed benchmarks.
 - 57 preliminary scientific equivalence pair assessments inherited from v0.3; no new independent review or exhaustive equivalence adjudication. No human scientific approval claimed.
 
 ## Files
 
-`catalog/` contains authoritative YAML objectives, domains, patterns, questions (including signatures), instances, evaluations and supporting question dispositions. `schemas/` contains JSON Schema contracts. `synthetic/generated/` contains small benchmark CSV fixtures; `benchmarks/` contains test results. `review/` contains provisional pair assessments and coverage checks. `docs/instance_index.tsv` is a generated, human-readable index, not an authoritative catalog. `scripts/` contains validation, local benchmark execution and candidate question retrieval.
+`catalog/` contains authoritative YAML objectives, domains, patterns, questions (including signatures), instances, evaluations and supporting question dispositions. `schemas/` contains JSON Schema contracts. `synthetic/generated/` contains small benchmark CSV fixtures; `benchmarks/` contains test results. `review/` contains provisional pair assessments and the [per-SQ coverage plan](review/instance_coverage_plan.yaml). `docs/instance_index.tsv` is a generated, human-readable index, not an authoritative catalog. `scripts/` contains validation, local benchmark execution and candidate question retrieval.
 
 ## Validate locally
 

@@ -1,0 +1,3154 @@
+catalog_version: 0.4.0-review
+assessment: advisory author/critic by one agent
+status: human-review-pending
+review_method:
+  author: Compare parent estimand and existing examples, then propose a binding that changes the analysis or evidence.
+  critic: Check parent alignment and rule out changes limited to algorithms, repeats, or replicate counts.
+  adjudication: Pending human review. Candidate levels can be alternatives or boundary cases and require concrete design before admission.
+  refresh: Update the affected SQ entry when admitting or reviewing a candidate. Keep existing instance and tranche references traceable.
+questions:
+  SQ-0001:
+    existing_instance_ids:
+    - SQI-0001
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: maximum observed viable-cell density
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: &id001
+      - irregular sampling
+      - no threshold crossing where applicable
+  SQ-0002:
+    existing_instance_ids:
+    - SQI-0015
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: elapsed time to observed VCD maximum
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0003:
+    existing_instance_ids:
+    - SQI-0016
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: maximum estimated net specific growth rate
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0004:
+    existing_instance_ids:
+    - SQI-0017
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: integral of viable-cell density
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0005:
+    existing_instance_ids:
+    - SQI-0018
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: net specific growth rate
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0006:
+    existing_instance_ids:
+    - SQI-0019
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: specific cell death rate
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0007:
+    existing_instance_ids:
+    - SQI-0020
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: duration above viability threshold
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0008:
+    existing_instance_ids:
+    - SQI-0003
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: harvest viability
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0009:
+    existing_instance_ids:
+    - SQI-0021
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: time to observed metabolite threshold
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0010:
+    existing_instance_ids:
+    - SQI-0022
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: time of net lactate production-to-consumption transition
+    rationale: The baseline binds a single-run estimand or threshold. Add a variant when sampling changes identifiability
+      or censoring.
+    remaining_gap:
+      axis: sampling and boundary cases
+      candidate_levels: *id001
+  SQ-0011:
+    existing_instance_ids:
+    - SQI-0023
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: cell-specific uptake or secretion rate of a specified metabolite
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: &id002
+      - closed batch
+      - perfusion or repeated additions where applicable
+    candidate_bindings:
+      target: cell-specific uptake or secretion rate of a specified metabolite
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0012:
+    existing_instance_ids:
+    - SQI-0024
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: oxygen uptake rate
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: oxygen uptake rate
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0013:
+    existing_instance_ids:
+    - SQI-0025
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: carbon dioxide evolution rate
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: carbon dioxide evolution rate
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0014:
+    existing_instance_ids:
+    - SQI-0002
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: harvest titer
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0015:
+    existing_instance_ids:
+    - SQI-0026
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: elapsed time to observed titer maximum
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: elapsed time to observed titer maximum
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0016:
+    existing_instance_ids:
+    - SQI-0027
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: total product mass recovered from a culture run
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: total product mass recovered from a culture run
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0017:
+    existing_instance_ids:
+    - SQI-0028
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: average cell-specific productivity
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: average cell-specific productivity
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0018:
+    existing_instance_ids:
+    - SQI-0029
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: volumetric productivity
+    rationale: Material balances and denominator definitions can change with additions or continuous removal.
+    remaining_gap:
+      axis: culture mode and mass balance
+      candidate_levels: *id002
+    candidate_bindings:
+      target: volumetric productivity
+      culture mode and mass balance: perfusion or repeated additions where applicable
+  SQ-0019:
+    existing_instance_ids:
+    - SQI-0030
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified product quality attribute
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: &id003
+      - sparse observations
+      - values near qualified limits
+  SQ-0020:
+    existing_instance_ids:
+    - SQI-0031
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: out-of-range product quality observation
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0021:
+    existing_instance_ids:
+    - SQI-0032
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: duration outside process parameter range
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0022:
+    existing_instance_ids:
+    - SQI-0033
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: measured minus setpoint trajectory
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0023:
+    existing_instance_ids:
+    - SQI-0034
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: How much does a specified process variable fluctuate within a defined process stage
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0024:
+    existing_instance_ids:
+    - SQI-0035
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified genetic or phenotypic cell-line property
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0025:
+    existing_instance_ids:
+    - SQI-0036
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: between-lot composition variability
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0026:
+    existing_instance_ids:
+    - SQI-0037
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: fraction of tested lots failing criterion
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0027:
+    existing_instance_ids:
+    - SQI-0038
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: distance from acceptance limit
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0028:
+    existing_instance_ids:
+    - SQI-0039
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: fraction of runs meeting harvest criterion
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0029:
+    existing_instance_ids:
+    - SQI-0040
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: material consumed per unit recovered product
+    rationale: The baseline suffices to illustrate the calculation. Further cases need evidence that the sampling,
+      limits or analytical method change interpretation.
+    remaining_gap:
+      axis: measurement and acceptance
+      candidate_levels: *id003
+  SQ-0030:
+    existing_instance_ids:
+    - SQI-0041
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: &id004
+      - paired within block
+      - imbalanced contexts with overlapping support
+    candidate_bindings:
+      target: harvest titer
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0031:
+    existing_instance_ids:
+    - SQI-0042
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: maximum viable-cell density
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: maximum viable-cell density
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0032:
+    existing_instance_ids:
+    - SQI-0043
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: cell-specific productivity
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: cell-specific productivity
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0033:
+    existing_instance_ids:
+    - SQI-0044
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified growth or viability metric
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: a specified growth or viability metric
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0034:
+    existing_instance_ids:
+    - SQI-0045
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: harvest titer
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0035:
+    existing_instance_ids:
+    - SQI-0046
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: harvest titer
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0036:
+    existing_instance_ids:
+    - SQI-0047
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: a specified culture outcome
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0037:
+    existing_instance_ids:
+    - SQI-0048
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified product quality attribute
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: a specified product quality attribute
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0038:
+    existing_instance_ids:
+    - SQI-0049
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: molecular features
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: molecular features
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0039:
+    existing_instance_ids:
+    - SQI-0050
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: molecular features
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: molecular features
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0040:
+    existing_instance_ids:
+    - SQI-0051
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: pathways
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: pathways
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0041:
+    existing_instance_ids:
+    - SQI-0005
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: supplier-reported and independently measured composition values
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: supplier-reported and independently measured composition values
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0042:
+    existing_instance_ids:
+    - SQI-0052
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: a specified culture outcome
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0043:
+    existing_instance_ids:
+    - SQI-0053
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: How much do paired measurements of a specified property differ between analytical methods or instruments
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: How much do paired measurements of a specified property differ between analytical methods or
+        instruments
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0044:
+    existing_instance_ids:
+    - SQI-0054
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified process trajectory
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: a specified process trajectory
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0045:
+    existing_instance_ids:
+    - SQI-0055
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: Assess whether matching or pairing is feasible when moving across products, analytical methods,
+      or process contexts.
+    remaining_gap:
+      axis: comparison and matching
+      candidate_levels: *id004
+    candidate_bindings:
+      target: a specified outcome
+      comparison and matching: imbalanced contexts with overlapping support
+  SQ-0046:
+    existing_instance_ids:
+    - SQI-0056
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: &id005
+      - matched production campaign
+      - independent campaign with differing passage history
+    candidate_bindings:
+      target: a specified culture outcome
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0047:
+    existing_instance_ids:
+    - SQI-0057
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified expression outcome
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: a specified expression outcome
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0048:
+    existing_instance_ids:
+    - SQI-0058
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: recombinant expression yield
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: recombinant expression yield
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0049:
+    existing_instance_ids:
+    - SQI-0059
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified production-run outcome
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: a specified production-run outcome
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0050:
+    existing_instance_ids:
+    - SQI-0060
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified production-run outcome
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: a specified production-run outcome
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0051:
+    existing_instance_ids:
+    - SQI-0061
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: elapsed time to a specified viable-cell density
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: elapsed time to a specified viable-cell density
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0052:
+    existing_instance_ids:
+    - SQI-0062
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: a specified culture outcome
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0053:
+    existing_instance_ids:
+    - SQI-0063
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified production-run outcome
+    rationale: Clone identity and seed-train history can confound between-context estimates.
+    remaining_gap:
+      axis: biological and seed-train context
+      candidate_levels: *id005
+    candidate_bindings:
+      target: a specified production-run outcome
+      biological and seed-train context: independent campaign with differing passage history
+  SQ-0054:
+    existing_instance_ids:
+    - SQI-0064
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Nutrient collinearity and time-dependent feed exposure may change which associations are estimable.
+    remaining_gap:
+      axis: exposure design
+      candidate_levels: &id006
+      - controlled variation with overlap
+      - correlated formulation or schedule changes
+    candidate_bindings:
+      target: a specified culture outcome
+      exposure design: correlated formulation or schedule changes
+  SQ-0055:
+    existing_instance_ids:
+    - SQI-0065
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified acceptable outcome
+    rationale: Nutrient collinearity and time-dependent feed exposure may change which associations are estimable.
+    remaining_gap:
+      axis: exposure design
+      candidate_levels: *id006
+    candidate_bindings:
+      target: a specified acceptable outcome
+      exposure design: correlated formulation or schedule changes
+  SQ-0056:
+    existing_instance_ids:
+    - SQI-0006
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Nutrient collinearity and time-dependent feed exposure may change which associations are estimable.
+    remaining_gap:
+      axis: exposure design
+      candidate_levels: *id006
+    candidate_bindings:
+      target: a specified culture outcome
+      exposure design: correlated formulation or schedule changes
+  SQ-0057:
+    existing_instance_ids:
+    - SQI-0007
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified metabolic or production outcome
+    rationale: Nutrient collinearity and time-dependent feed exposure may change which associations are estimable.
+    remaining_gap:
+      axis: exposure design
+      candidate_levels: *id006
+    candidate_bindings:
+      target: a specified metabolic or production outcome
+      exposure design: correlated formulation or schedule changes
+  SQ-0058:
+    existing_instance_ids:
+    - SQI-0066
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Nutrient collinearity and time-dependent feed exposure may change which associations are estimable.
+    remaining_gap:
+      axis: exposure design
+      candidate_levels: *id006
+    candidate_bindings:
+      target: a specified culture outcome
+      exposure design: correlated formulation or schedule changes
+  SQ-0059:
+    existing_instance_ids:
+    - SQI-0067
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Nutrient collinearity and time-dependent feed exposure may change which associations are estimable.
+    remaining_gap:
+      axis: exposure design
+      candidate_levels: *id006
+    candidate_bindings:
+      target: a specified culture outcome
+      exposure design: correlated formulation or schedule changes
+  SQ-0060:
+    existing_instance_ids:
+    - SQI-0068
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified product quality attribute
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: &id007
+      - lot reused across runs
+      - multiple preparations nested within lot
+    candidate_bindings:
+      target: a specified product quality attribute
+      material provenance: multiple preparations nested within lot
+  SQ-0061:
+    existing_instance_ids:
+    - SQI-0069
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: a specified culture outcome
+      material provenance: multiple preparations nested within lot
+  SQ-0062:
+    existing_instance_ids:
+    - SQI-0070
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified physical material property
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: a specified physical material property
+      material provenance: multiple preparations nested within lot
+  SQ-0063:
+    existing_instance_ids:
+    - SQI-0071
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: subsequent culture performance
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: subsequent culture performance
+      material provenance: multiple preparations nested within lot
+  SQ-0064:
+    existing_instance_ids:
+    - SQI-0072
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified component concentration
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: a specified component concentration
+      material provenance: multiple preparations nested within lot
+  SQ-0065:
+    existing_instance_ids:
+    - SQI-0073
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: a specified culture outcome
+      material provenance: multiple preparations nested within lot
+  SQ-0066:
+    existing_instance_ids:
+    - SQI-0074
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified subsequent culture outcome
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: a specified subsequent culture outcome
+      material provenance: multiple preparations nested within lot
+  SQ-0067:
+    existing_instance_ids:
+    - SQI-0075
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: the probability of meeting a specified quality target without compensating intervention
+    rationale: Shared lots and preparation histories change the independent unit and effective replication.
+    remaining_gap:
+      axis: material provenance
+      candidate_levels: *id007
+    candidate_bindings:
+      target: the probability of meeting a specified quality target without compensating intervention
+      material provenance: multiple preparations nested within lot
+  SQ-0068:
+    existing_instance_ids:
+    - SQI-0076
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: &id008
+      - phase-aligned exposure summaries
+      - run-level exposure summaries when applicable
+    candidate_bindings:
+      target: a specified culture outcome
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0069:
+    existing_instance_ids:
+    - SQI-0077
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: a specified culture outcome
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0070:
+    existing_instance_ids:
+    - SQI-0078
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: a specified culture outcome
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0071:
+    existing_instance_ids:
+    - SQI-0079
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: a specified outcome
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0072:
+    existing_instance_ids:
+    - SQI-0080
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: growth-phase transitions
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: growth-phase transitions
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0073:
+    existing_instance_ids:
+    - SQI-0081
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: harvest titer
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0074:
+    existing_instance_ids:
+    - SQI-0082
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: accumulated product mass
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: accumulated product mass
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0075:
+    existing_instance_ids:
+    - SQI-0083
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: reduced growth or viability
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: reduced growth or viability
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0076:
+    existing_instance_ids:
+    - SQI-0084
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified product quality attribute
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: a specified product quality attribute
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0077:
+    existing_instance_ids:
+    - SQI-0085
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: subsequent changes in a specified product quality attribute
+    rationale: Check time alignment and whether an aggregate exposure conceals phase-specific associations.
+    remaining_gap:
+      axis: timing and process context
+      candidate_levels: *id008
+    candidate_bindings:
+      target: subsequent changes in a specified product quality attribute
+      timing and process context: run-level exposure summaries when applicable
+  SQ-0078:
+    existing_instance_ids:
+    - SQI-0086
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: recombinant protein productivity
+    rationale: Feature or context effects need coverage of correlated predictors and limited overlap.
+    remaining_gap:
+      axis: independent context
+      candidate_levels: &id009
+      - balanced within-clone design
+      - held-out clone or campaign
+    candidate_bindings:
+      target: recombinant protein productivity
+      independent context: held-out clone or campaign
+  SQ-0079:
+    existing_instance_ids:
+    - SQI-0087
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified growth or viability phenotype
+    rationale: Feature or context effects need coverage of correlated predictors and limited overlap.
+    remaining_gap:
+      axis: independent context
+      candidate_levels: *id009
+    candidate_bindings:
+      target: a specified growth or viability phenotype
+      independent context: held-out clone or campaign
+  SQ-0080:
+    existing_instance_ids:
+    - SQI-0088
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified product quality attribute
+    rationale: Feature or context effects need coverage of correlated predictors and limited overlap.
+    remaining_gap:
+      axis: independent context
+      candidate_levels: *id009
+    candidate_bindings:
+      target: a specified product quality attribute
+      independent context: held-out clone or campaign
+  SQ-0081:
+    existing_instance_ids:
+    - SQI-0089
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified medium component and a specified outcome
+    rationale: Feature or context effects need coverage of correlated predictors and limited overlap.
+    remaining_gap:
+      axis: independent context
+      candidate_levels: *id009
+    candidate_bindings:
+      target: a specified medium component and a specified outcome
+      independent context: held-out clone or campaign
+  SQ-0082:
+    existing_instance_ids:
+    - SQI-0090
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified quality attribute
+    rationale: Feature or context effects need coverage of correlated predictors and limited overlap.
+    remaining_gap:
+      axis: independent context
+      candidate_levels: *id009
+    candidate_bindings:
+      target: a specified quality attribute
+      independent context: held-out clone or campaign
+  SQ-0083:
+    existing_instance_ids:
+    - SQI-0091
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: &id010
+      - blocked intervention versus matched control
+      - boundary with incomplete response or feasibility
+    candidate_bindings:
+      target: a specified culture outcome
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0084:
+    existing_instance_ids:
+    - SQI-0092
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: recombinant product yield
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: recombinant product yield
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0085:
+    existing_instance_ids:
+    - SQI-0004
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: controlled medium-component dose-response
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: controlled medium-component dose-response
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0086:
+    existing_instance_ids:
+    - SQI-0093
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: factorial interaction effect on culture outcome
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: factorial interaction effect on culture outcome
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0087:
+    existing_instance_ids:
+    - SQI-0094
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: a specified culture outcome
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0088:
+    existing_instance_ids:
+    - SQI-0095
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: a specified culture outcome
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0089:
+    existing_instance_ids:
+    - SQI-0096
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome for a fixed basal medium
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: a specified culture outcome for a fixed basal medium
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0090:
+    existing_instance_ids:
+    - SQI-0097
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: cell-specific nutrient uptake or metabolite secretion
+    rationale: Changing the comparator or intervention design can change causal identification. Preserve the
+      parent contrast.
+    remaining_gap:
+      axis: intervention and comparator
+      candidate_levels: *id010
+    candidate_bindings:
+      target: cell-specific nutrient uptake or metabolite secretion
+      intervention and comparator: boundary with incomplete response or feasibility
+  SQ-0091:
+    existing_instance_ids:
+    - SQI-0098
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified production-run outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: &id011
+      - blocked intervention
+      - independent context with the same contrast
+    candidate_bindings:
+      target: a specified production-run outcome
+      causal evidence: independent context with the same contrast
+  SQ-0092:
+    existing_instance_ids:
+    - SQI-0099
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified culture outcome
+      causal evidence: independent context with the same contrast
+  SQ-0093:
+    existing_instance_ids:
+    - SQI-0100
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified culture outcome
+      causal evidence: independent context with the same contrast
+  SQ-0094:
+    existing_instance_ids:
+    - SQI-0101
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified culture outcome
+      causal evidence: independent context with the same contrast
+  SQ-0095:
+    existing_instance_ids:
+    - SQI-0102
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified culture outcome
+      causal evidence: independent context with the same contrast
+  SQ-0096:
+    existing_instance_ids:
+    - SQI-0103
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified culture outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified culture outcome
+      causal evidence: independent context with the same contrast
+  SQ-0097:
+    existing_instance_ids:
+    - SQI-0104
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified outcome
+      causal evidence: independent context with the same contrast
+  SQ-0098:
+    existing_instance_ids:
+    - SQI-0105
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: experimentally established growth/viability limiting concentration
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: experimentally established growth/viability limiting concentration
+      causal evidence: independent context with the same contrast
+  SQ-0099:
+    existing_instance_ids:
+    - SQI-0106
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which experimentally varied conditions induce a specified metabolic transition
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: Which experimentally varied conditions induce a specified metabolic transition
+      causal evidence: independent context with the same contrast
+  SQ-0100:
+    existing_instance_ids:
+    - SQI-0107
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which intracellular flux changes explain a specified extracellular metabolic phenotype under a
+      stated mechanistic model
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: Which intracellular flux changes explain a specified extracellular metabolic phenotype under
+        a stated mechanistic model
+      causal evidence: independent context with the same contrast
+  SQ-0101:
+    existing_instance_ids:
+    - SQI-0108
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which molecular pathways mediate a specified intervention's effect on productivity
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: Which molecular pathways mediate a specified intervention's effect on productivity
+      causal evidence: independent context with the same contrast
+  SQ-0102:
+    existing_instance_ids:
+    - SQI-0109
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which molecular mechanisms mediate a specified intervention's effect on product quality
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: Which molecular mechanisms mediate a specified intervention's effect on product quality
+      causal evidence: independent context with the same contrast
+  SQ-0103:
+    existing_instance_ids:
+    - SQI-0110
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified product quality attribute
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified product quality attribute
+      causal evidence: independent context with the same contrast
+  SQ-0104:
+    existing_instance_ids:
+    - SQI-0111
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified composition or performance endpoint
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified composition or performance endpoint
+      causal evidence: independent context with the same contrast
+  SQ-0105:
+    existing_instance_ids:
+    - SQI-0112
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified preparation or culture outcome
+    rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
+    remaining_gap:
+      axis: causal evidence
+      candidate_levels: *id011
+    candidate_bindings:
+      target: a specified preparation or culture outcome
+      causal evidence: independent context with the same contrast
+  SQ-0106:
+    existing_instance_ids:
+    - SQI-0113
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current growth phase
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: &id012
+      - concurrent independent reference
+      - delayed assay available only for scoring
+    candidate_bindings:
+      target: current growth phase
+      input availability: delayed assay available only for scoring
+  SQ-0107:
+    existing_instance_ids:
+    - SQI-0114
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current metabolic state
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: current metabolic state
+      input availability: delayed assay available only for scoring
+  SQ-0108:
+    existing_instance_ids:
+    - SQI-0115
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current viable-cell density
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: current viable-cell density
+      input availability: delayed assay available only for scoring
+  SQ-0109:
+    existing_instance_ids:
+    - SQI-0116
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current concentration of a specified extracellular metabolite
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: current concentration of a specified extracellular metabolite
+      input availability: delayed assay available only for scoring
+  SQ-0110:
+    existing_instance_ids:
+    - SQI-0117
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current product titer
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: current product titer
+      input availability: delayed assay available only for scoring
+  SQ-0111:
+    existing_instance_ids:
+    - SQI-0118
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current value of a specified quality attribute
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: current value of a specified quality attribute
+      input availability: delayed assay available only for scoring
+  SQ-0112:
+    existing_instance_ids:
+    - SQI-0119
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: current perfusion cell retention efficiency
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: current perfusion cell retention efficiency
+      input availability: delayed assay available only for scoring
+  SQ-0113:
+    existing_instance_ids:
+    - SQI-0120
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: inferred physiological-state cell fraction
+    rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
+    remaining_gap:
+      axis: input availability
+      candidate_levels: *id012
+    candidate_bindings:
+      target: inferred physiological-state cell fraction
+      input availability: delayed assay available only for scoring
+  SQ-0114:
+    existing_instance_ids:
+    - SQI-0121
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: &id013
+      - within product
+      - held-out clone or production campaign where applicable
+    candidate_bindings:
+      target: harvest titer
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0115:
+    existing_instance_ids:
+    - SQI-0122
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: later-stage productivity
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: later-stage productivity
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0116:
+    existing_instance_ids:
+    - SQI-0123
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: successful scale-up
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: successful scale-up
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0117:
+    existing_instance_ids:
+    - SQI-0124
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: subsequent loss of expression stability
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: subsequent loss of expression stability
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0118:
+    existing_instance_ids:
+    - SQI-0125
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: value of a specified product quality attribute
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: value of a specified product quality attribute
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0119:
+    existing_instance_ids:
+    - SQI-0126
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: production-run outcome
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: production-run outcome
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0120:
+    existing_instance_ids:
+    - SQI-0127
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: culture outcome
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: culture outcome
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0121:
+    existing_instance_ids:
+    - SQI-0128
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified productivity outcome
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: a specified productivity outcome
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0122:
+    existing_instance_ids:
+    - SQI-0129
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: quality outcome
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: quality outcome
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0123:
+    existing_instance_ids:
+    - SQI-0130
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: manufacturing-scale outcome
+    rationale: A distinct deployment scenario may require stricter pre-inoculation availability and grouping.
+    remaining_gap:
+      axis: deployment split
+      candidate_levels: *id013
+    candidate_bindings:
+      target: manufacturing-scale outcome
+      deployment split: held-out clone or production campaign where applicable
+  SQ-0124:
+    existing_instance_ids:
+    - SQI-0013
+    priority: high
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: viable-cell density
+    rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
+    remaining_gap:
+      axis: forecast availability
+      candidate_levels:
+      - fed-batch forecast under missing or delayed assay availability
+    critic_note: Both proposed cases preserve the VCD estimand. Freeze assay-availability timestamps and distinguish missing end points from failed forecasts.
+    tranche:
+    - instance_id: SQI-0215
+      evaluation_id: EVAL-0215
+      rationale: Transient recovery in perfusion differs from the existing fed-batch growth forecast.
+      bindings:
+        mode: perfusion
+        target: VCD in million viable cells/mL
+        origin: 2 hours after documented feed interruption
+        horizon_hours: 24
+        reference: last available off-line VCD at cutoff
+    - instance_id: SQI-0216
+      evaluation_id: EVAL-0216
+      rationale: A sparse early cutoff and batch nutrient limitation assess a different use case from the day-5
+        fed-batch forecast.
+      bindings:
+        mode: batch
+        target: day-4 VCD in million viable cells/mL
+        origin_day: 1
+        horizon_days: 3
+        reference: training-run median day-4 VCD
+  SQ-0125:
+    existing_instance_ids:
+    - SQI-0131
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: viability
+    rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
+    remaining_gap:
+      axis: forecast origin and horizon
+      candidate_levels: &id014
+      - early sparse observations
+      - later measurements with stricter release-time cutoff
+    candidate_bindings:
+      target: viability
+      forecast origin and horizon: later measurements with stricter release-time cutoff
+  SQ-0126:
+    existing_instance_ids:
+    - SQI-0008
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: concentration of a specified extracellular metabolite
+    rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
+    remaining_gap:
+      axis: forecast origin and horizon
+      candidate_levels: *id014
+    candidate_bindings:
+      target: concentration of a specified extracellular metabolite
+      forecast origin and horizon: later measurements with stricter release-time cutoff
+  SQ-0127:
+    existing_instance_ids:
+    - SQI-0132
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: product titer
+    rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
+    remaining_gap:
+      axis: forecast origin and horizon
+      candidate_levels: *id014
+    candidate_bindings:
+      target: product titer
+      forecast origin and horizon: later measurements with stricter release-time cutoff
+  SQ-0128:
+    existing_instance_ids:
+    - SQI-0133
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest titer
+    rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
+    remaining_gap:
+      axis: forecast origin and horizon
+      candidate_levels: *id014
+    candidate_bindings:
+      target: harvest titer
+      forecast origin and horizon: later measurements with stricter release-time cutoff
+  SQ-0129:
+    existing_instance_ids:
+    - SQI-0009
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: harvest value of a specified quality attribute
+    rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
+    remaining_gap:
+      axis: forecast origin and horizon
+      candidate_levels: *id014
+    candidate_bindings:
+      target: harvest value of a specified quality attribute
+      forecast origin and horizon: later measurements with stricter release-time cutoff
+  SQ-0130:
+    existing_instance_ids:
+    - SQI-0134
+    priority: high
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: predicted time to nutrient depletion
+    rationale: No-event runs and irregular measurements change how event times can be scored.
+    remaining_gap:
+      axis: event observation
+      candidate_levels: &id015
+      - interval-censored threshold crossing
+      - right-censored follow-up
+    critic_note: Threshold crossing is the event. Check that interval censoring and early harvest do not collapse to day-7 classification alone.
+    tranche:
+    - instance_id: SQI-0217
+      evaluation_id: EVAL-0217
+      rationale: A low-frequency assay makes the depletion event interval-censored, unlike a point forecast
+        from dense glucose sampling.
+      bindings:
+        mode: fed-batch
+        nutrient: extracellular phosphate
+        origin_day: 3
+        follow_up_day: 7
+        threshold: assay-qualified lower threshold frozen before fitting
+        event: first threshold crossing; interval censored by assay schedule
+  SQ-0131:
+    existing_instance_ids:
+    - SQI-0135
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: predicted time to inhibitory concentration threshold
+    rationale: No-event runs and irregular measurements change how event times can be scored.
+    remaining_gap:
+      axis: event observation
+      candidate_levels: *id015
+    candidate_bindings:
+      target: predicted time to inhibitory concentration threshold
+      event observation: right-censored follow-up
+  SQ-0132:
+    existing_instance_ids:
+    - SQI-0136
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: predicted time to viability threshold
+    rationale: No-event runs and irregular measurements change how event times can be scored.
+    remaining_gap:
+      axis: event observation
+      candidate_levels: *id015
+    candidate_bindings:
+      target: predicted time to viability threshold
+      event observation: right-censored follow-up
+  SQ-0133:
+    existing_instance_ids:
+    - SQI-0137
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: predicted time to harvest criterion
+    rationale: No-event runs and irregular measurements change how event times can be scored.
+    remaining_gap:
+      axis: event observation
+      candidate_levels: *id015
+    candidate_bindings:
+      target: predicted time to harvest criterion
+      event observation: right-censored follow-up
+  SQ-0134:
+    existing_instance_ids:
+    - SQI-0138
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified loss-of-control event
+    rationale: Event imbalance, overlapping windows and schedule availability are practical boundaries for
+      held-out forecasts.
+    remaining_gap:
+      axis: forecast deployment
+      candidate_levels: &id016
+      - stable reference campaign
+      - changed schedule with origins fixed before outcome
+    candidate_bindings:
+      target: a specified loss-of-control event
+      forecast deployment: changed schedule with origins fixed before outcome
+  SQ-0135:
+    existing_instance_ids:
+    - SQI-0139
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: failing a specified harvest acceptance criterion
+    rationale: Event imbalance, overlapping windows and schedule availability are practical boundaries for
+      held-out forecasts.
+    remaining_gap:
+      axis: forecast deployment
+      candidate_levels: *id016
+    candidate_bindings:
+      target: failing a specified harvest acceptance criterion
+      forecast deployment: changed schedule with origins fixed before outcome
+  SQ-0136:
+    existing_instance_ids:
+    - SQI-0140
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: Event imbalance, overlapping windows and schedule availability are practical boundaries for
+      held-out forecasts.
+    remaining_gap:
+      axis: forecast deployment
+      candidate_levels: *id016
+    candidate_bindings:
+      target: a specified outcome
+      forecast deployment: changed schedule with origins fixed before outcome
+  SQ-0137:
+    existing_instance_ids:
+    - SQI-0141
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: held-out forecasts of a specified culture outcome
+    rationale: Event imbalance, overlapping windows and schedule availability are practical boundaries for
+      held-out forecasts.
+    remaining_gap:
+      axis: forecast deployment
+      candidate_levels: *id016
+    candidate_bindings:
+      target: held-out forecasts of a specified culture outcome
+      forecast deployment: changed schedule with origins fixed before outcome
+  SQ-0139:
+    existing_instance_ids:
+    - SQI-0014
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: earliest divergence time from reference
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: &id017
+      - corroborated case
+      - insufficient independent evidence or unmatched context
+    candidate_bindings:
+      target: earliest divergence time from reference
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0140:
+    existing_instance_ids:
+    - SQI-0142
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which measured variables exhibit abnormal trajectories before a specified failure relative to successful
+      reference runs
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which measured variables exhibit abnormal trajectories before a specified failure relative to
+        successful reference runs
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0141:
+    existing_instance_ids:
+    - SQI-0143
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified failure
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: a specified failure
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0142:
+    existing_instance_ids:
+    - SQI-0144
+    priority: high
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: process excursion versus measurement error
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    critic_note: A second DO signal can share failure modes. Check channel independence and retain indeterminate episodes.
+    tranche:
+    - instance_id: SQI-0218
+      evaluation_id: EVAL-0218
+      rationale: The DO signal depends on gas transfer and actuator response, requiring different corroboration
+        from the pH assay case.
+      bindings:
+        mode: fed-batch
+        signal: dissolved oxygen
+        window: pre-alarm baseline through post-alarm recovery
+        comparator: independent calibrated DO channel where available, plus gas and actuator records
+        outcome: excursion, instrument artifact or indeterminate
+  SQ-0143:
+    existing_instance_ids:
+    - SQI-0145
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which differences between planned and executed material additions are associated with a specified
+      failure
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which differences between planned and executed material additions are associated with a specified
+        failure
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0144:
+    existing_instance_ids:
+    - SQI-0146
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which differences between planned and executed control operations are associated with a specified
+      failure
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which differences between planned and executed control operations are associated with a specified
+        failure
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0145:
+    existing_instance_ids:
+    - SQI-0010
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which material lot, supplier or composition pattern is shared disproportionately by runs with a
+      specified failure
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which material lot, supplier or composition pattern is shared disproportionately by runs with
+        a specified failure
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0146:
+    existing_instance_ids:
+    - SQI-0147
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which material or process measurements distinguish runs with a specified quality deviation from
+      matched successful runs
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which material or process measurements distinguish runs with a specified quality deviation from
+        matched successful runs
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0147:
+    existing_instance_ids:
+    - SQI-0148
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which seed-train deviations distinguish failed runs from matched successful runs
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which seed-train deviations distinguish failed runs from matched successful runs
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0148:
+    existing_instance_ids:
+    - SQI-0149
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: contamination-associated failure from non-contamination-associated culture stress
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: contamination-associated failure from non-contamination-associated culture stress
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0149:
+    existing_instance_ids:
+    - SQI-0150
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which recurring combinations of deviations distinguish runs with a specified failure from successful
+      runs
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which recurring combinations of deviations distinguish runs with a specified failure from successful
+        runs
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0150:
+    existing_instance_ids:
+    - SQI-0151
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: between-run variance component fraction
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: between-run variance component fraction
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0151:
+    existing_instance_ids:
+    - SQI-0152
+    priority: high
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: best-supported candidate cause of failure
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence standard
+      candidate_levels:
+      - multiple causes share timing and lack a discriminating independent observation
+    critic_note: Matched references and timing support ranking. Co-occurring changes may prevent causal attribution.
+    tranche:
+    - instance_id: SQI-0219
+      evaluation_id: EVAL-0219
+      rationale: Competing lot and timing explanations require triangulation beyond a feed deviation versus
+        sensor artifact.
+      bindings:
+        mode: CHO fed-batch
+        failure: elevated harvest high-mannose fraction
+        candidate_causes:
+        - material-lot change
+        - shift in harvest timing
+        reference: matched successful runs using the same clone, recipe and assay method
+        independent_evidence: retained-lot assay and separately documented harvest timing
+  SQ-0152:
+    existing_instance_ids:
+    - SQI-0153
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: historical recovery associated with corrective intervention
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: historical recovery associated with corrective intervention
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0153:
+    existing_instance_ids:
+    - SQI-0154
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: controlled effect on failure recurrence
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: controlled effect on failure recurrence
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0154:
+    existing_instance_ids:
+    - SQI-0155
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which early characteristics distinguish initially high-performing clones that subsequently fail
+      from those that remain productive
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: Which early characteristics distinguish initially high-performing clones that subsequently fail
+        from those that remain productive
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0155:
+    existing_instance_ids:
+    - SQI-0156
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: exposure of recipes/products/campaigns to known material risk
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: exposure of recipes/products/campaigns to known material risk
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0156:
+    existing_instance_ids:
+    - SQI-0157
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: adjusted association with failure
+    rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
+      of corroboration.
+    remaining_gap:
+      axis: evidence and matched reference
+      candidate_levels: *id017
+    candidate_bindings:
+      target: adjusted association with failure
+      evidence and matched reference: insufficient independent evidence or unmatched context
+  SQ-0157:
+    existing_instance_ids:
+    - SQI-0158
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified performance objective
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: &id018
+      - active constraint
+      - no feasible candidate; Pareto tradeoff only for multiobjective parents
+    candidate_bindings:
+      target: a specified performance objective
+      constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
+  SQ-0158:
+    existing_instance_ids:
+    - SQI-0159
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which cell-engineering intervention is predicted to improve a specified production objective subject
+      to specified constraints
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: *id018
+    candidate_bindings:
+      target: Which cell-engineering intervention is predicted to improve a specified production objective
+        subject to specified constraints
+      constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
+  SQ-0159:
+    existing_instance_ids:
+    - SQI-0160
+    priority: high
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: a specified culture objective
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: feasible set
+      candidate_levels:
+      - no formulation passes uncertainty-aware feasibility under an independent confirmation block
+    critic_note: Osmolality and viability are feasibility constraints around one productivity objective. An infeasible set is an allowed output.
+    tranche:
+    - instance_id: SQI-0220
+      evaluation_id: EVAL-0220
+      rationale: The objective requires viable-cell exposure and product mass, while two constraints permit
+        a no-feasible-candidate result.
+      bindings:
+        mode: CHO fed-batch
+        decision: levels of two basal-medium components within qualified bounds
+        objective: mean cell-specific productivity over production phase
+        constraints:
+        - upper osmolality limit
+        - lower harvest viability limit
+        comparator: incumbent basal medium under fixed feed
+  SQ-0160:
+    existing_instance_ids:
+    - SQI-0161
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: recovered product per unit medium cost
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: *id018
+    candidate_bindings:
+      target: recovered product per unit medium cost
+      constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
+  SQ-0161:
+    existing_instance_ids:
+    - SQI-0162
+    priority: high
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: Which feasible medium formulations are Pareto-optimal for growth and a specified quality objective
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: *id018
+    critic_note: Preserve simultaneous growth and quality objectives. Review whether assay uncertainty makes apparent dominance unstable.
+    tranche:
+    - instance_id: SQI-0221
+      evaluation_id: EVAL-0221
+      rationale: The second objective requires a charge assay and growth integration, preserving the parent's
+        two-objective structure.
+      bindings:
+        mode: CHO fed-batch
+        decision: prespecified feasible basal-medium formulations
+        objectives:
+        - maximize integrated VCD over production phase
+        - minimize harvest acidic charge-variant fraction
+        constraints:
+        - lower harvest viability limit
+        comparator: incumbent formulation
+  SQ-0162:
+    existing_instance_ids:
+    - SQI-0163
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: *id018
+    candidate_bindings:
+      target: a specified outcome
+      constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
+  SQ-0163:
+    existing_instance_ids:
+    - SQI-0164
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome across a defined distribution of cell lines and cultivation contexts
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: *id018
+    candidate_bindings:
+      target: a specified outcome across a defined distribution of cell lines and cultivation contexts
+      constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
+  SQ-0164:
+    existing_instance_ids:
+    - SQI-0165
+    priority: high
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: sensitivity of a specified outcome to plausible variation in component concentrations
+    rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
+      objective count.
+    remaining_gap:
+      axis: constraint regime
+      candidate_levels: *id018
+    candidate_bindings:
+      target: sensitivity of a specified outcome to plausible variation in component concentrations
+      constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
+  SQ-0165:
+    existing_instance_ids:
+    - SQI-0166
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: &id019
+      - nominal operating envelope
+      - binding feasibility limit
+    candidate_bindings:
+      target: a specified outcome
+      feasible set and endpoint: binding feasibility limit
+  SQ-0166:
+    existing_instance_ids:
+    - SQI-0011
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: specified metabolic and production acceptance criteria
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: specified metabolic and production acceptance criteria
+      feasible set and endpoint: binding feasibility limit
+  SQ-0167:
+    existing_instance_ids:
+    - SQI-0167
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: joint substrate limits
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: joint substrate limits
+      feasible set and endpoint: binding feasibility limit
+  SQ-0168:
+    existing_instance_ids:
+    - SQI-0168
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: a specified outcome
+      feasible set and endpoint: binding feasibility limit
+  SQ-0169:
+    existing_instance_ids:
+    - SQI-0169
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: a specified outcome
+      feasible set and endpoint: binding feasibility limit
+  SQ-0170:
+    existing_instance_ids:
+    - SQI-0170
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: a specified outcome
+      feasible set and endpoint: binding feasibility limit
+  SQ-0171:
+    existing_instance_ids:
+    - SQI-0171
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified expected outcome
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: a specified expected outcome
+      feasible set and endpoint: binding feasibility limit
+  SQ-0172:
+    existing_instance_ids:
+    - SQI-0172
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: outcome-supported process parameter limits
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: outcome-supported process parameter limits
+      feasible set and endpoint: binding feasibility limit
+  SQ-0173:
+    existing_instance_ids:
+    - SQI-0173
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: recovered product mass
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: recovered product mass
+      feasible set and endpoint: binding feasibility limit
+  SQ-0174:
+    existing_instance_ids:
+    - SQI-0174
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: cell-specific productivity
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: cell-specific productivity
+      feasible set and endpoint: binding feasibility limit
+  SQ-0175:
+    existing_instance_ids:
+    - SQI-0175
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: Which feasible cultivation conditions are Pareto-optimal for productivity, growth, viability, duration
+      and quality
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: Which feasible cultivation conditions are Pareto-optimal for productivity, growth, viability,
+        duration and quality
+      feasible set and endpoint: binding feasibility limit
+  SQ-0176:
+    existing_instance_ids:
+    - SQI-0176
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: all specified product quality acceptance criteria
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: all specified product quality acceptance criteria
+      feasible set and endpoint: binding feasibility limit
+  SQ-0177:
+    existing_instance_ids:
+    - SQI-0177
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified quality attribute
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: a specified quality attribute
+      feasible set and endpoint: binding feasibility limit
+  SQ-0178:
+    existing_instance_ids:
+    - SQI-0178
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: cost per unit of acceptable recovered product
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: cost per unit of acceptable recovered product
+      feasible set and endpoint: binding feasibility limit
+  SQ-0179:
+    existing_instance_ids:
+    - SQI-0179
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: water, energy or material use per unit of acceptable recovered product
+    rationale: The decision may change under tighter specifications or across operating contexts, even with
+      the same objective.
+    remaining_gap:
+      axis: feasible set and endpoint
+      candidate_levels: *id019
+    candidate_bindings:
+      target: water, energy or material use per unit of acceptable recovered product
+      feasible set and endpoint: binding feasibility limit
+  SQ-0180:
+    existing_instance_ids:
+    - SQI-0180
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: expected information gain about a specified unknown relationship
+    rationale: Competing designs may warrant a second example where measurement or experimental capacity limits
+      evidence.
+    remaining_gap:
+      axis: design and evidence
+      candidate_levels: &id020
+      - adequate candidate coverage
+      - restricted feasible design
+    candidate_bindings:
+      target: expected information gain about a specified unknown relationship
+      design and evidence: restricted feasible design
+  SQ-0181:
+    existing_instance_ids:
+    - SQI-0181
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: two specified causal hypotheses
+    rationale: Competing designs may warrant a second example where measurement or experimental capacity limits
+      evidence.
+    remaining_gap:
+      axis: design and evidence
+      candidate_levels: *id020
+    candidate_bindings:
+      target: two specified causal hypotheses
+      design and evidence: restricted feasible design
+  SQ-0182:
+    existing_instance_ids:
+    - SQI-0182
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: expected improvement in a specified objective
+    rationale: Competing designs may warrant a second example where measurement or experimental capacity limits
+      evidence.
+    remaining_gap:
+      axis: design and evidence
+      candidate_levels: *id020
+    candidate_bindings:
+      target: expected improvement in a specified objective
+      design and evidence: restricted feasible design
+  SQ-0183:
+    existing_instance_ids:
+    - SQI-0183
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: measurement burden
+    rationale: Competing designs may warrant a second example where measurement or experimental capacity limits
+      evidence.
+    remaining_gap:
+      axis: design and evidence
+      candidate_levels: *id020
+    candidate_bindings:
+      target: measurement burden
+      design and evidence: restricted feasible design
+  SQ-0184:
+    existing_instance_ids:
+    - SQI-0184
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: change in association estimate after adjustment
+    rationale: Competing designs may warrant a second example where measurement or experimental capacity limits
+      evidence.
+    remaining_gap:
+      axis: design and evidence
+      candidate_levels: *id020
+    candidate_bindings:
+      target: change in association estimate after adjustment
+      design and evidence: restricted feasible design
+  SQ-0185:
+    existing_instance_ids:
+    - SQI-0185
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified scientific effect
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: &id021
+      - matched independent context
+      - limited overlap or differing measurement convention
+    candidate_bindings:
+      target: a specified scientific effect
+      transport context: limited overlap or differing measurement convention
+  SQ-0186:
+    existing_instance_ids:
+    - SQI-0186
+    priority: medium
+    review_status: human-review-pending
+    disposition: tranche-proposed
+    target: a specified medium formulation's performance
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    critic_note: An incumbent controls baseline clone differences. Report variation in absolute candidate performance as well as the within-clone contrasts.
+    tranche:
+    - instance_id: SQI-0222
+      evaluation_id: EVAL-0222
+      rationale: A common incumbent helps distinguish clone baseline performance from transfer of formulation
+        benefit.
+      bindings:
+        mode: CHO fed-batch
+        context: multiple same-product CHO clones
+        formulation: candidate medium and common incumbent
+        target: harvest titer in g/L
+        comparison: within-clone formulation contrast and variation across clones
+  SQ-0187:
+    existing_instance_ids:
+    - SQI-0187
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified process intervention's effect
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: a specified process intervention's effect
+      transport context: limited overlap or differing measurement convention
+  SQ-0188:
+    existing_instance_ids:
+    - SQI-0012
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified material or process effect
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: a specified material or process effect
+      transport context: limited overlap or differing measurement convention
+  SQ-0189:
+    existing_instance_ids:
+    - SQI-0188
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified outcome
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: a specified outcome
+      transport context: limited overlap or differing measurement convention
+  SQ-0190:
+    existing_instance_ids:
+    - SQI-0189
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified large-scale gradient or failure phenotype
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: a specified large-scale gradient or failure phenotype
+      transport context: limited overlap or differing measurement convention
+  SQ-0191:
+    existing_instance_ids:
+    - SQI-0190
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified process outcome
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: a specified process outcome
+      transport context: limited overlap or differing measurement convention
+  SQ-0192:
+    existing_instance_ids:
+    - SQI-0191
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: the optimal operating condition
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: the optimal operating condition
+      transport context: limited overlap or differing measurement convention
+  SQ-0193:
+    existing_instance_ids:
+    - SQI-0192
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: a specified scientific relationship
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: a specified scientific relationship
+      transport context: limited overlap or differing measurement convention
+  SQ-0194:
+    existing_instance_ids:
+    - SQI-0193
+    priority: medium
+    review_status: human-review-pending
+    disposition: candidate-needed
+    target: change in effect estimate after harmonization
+    rationale: Transfer depends on aligned endpoints and independent contexts; sparse overlap can make a comparison
+      uninterpretable.
+    remaining_gap:
+      axis: transport context
+      candidate_levels: *id021
+    candidate_bindings:
+      target: change in effect estimate after harmonization
+      transport context: limited overlap or differing measurement convention
+  SQ-0195:
+    existing_instance_ids:
+    - SQI-0194
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: recovered product mass
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: &id022
+      - domain review needed to define a representative boundary case
+  SQ-0196:
+    existing_instance_ids:
+    - SQI-0195
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: yield
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0197:
+    existing_instance_ids:
+    - SQI-0196
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: Which upstream process observations predict downstream filtration performance or impurity burden
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0198:
+    existing_instance_ids:
+    - SQI-0197
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: entering product mass is lost in each downstream unit operation
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0199:
+    existing_instance_ids:
+    - SQI-0198
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: removal of a specified impurity or viral contaminant
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0200:
+    existing_instance_ids:
+    - SQI-0199
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: cost
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0201:
+    existing_instance_ids:
+    - SQI-0200
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: product stability
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0202:
+    existing_instance_ids:
+    - SQI-0201
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified degradation rate
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0203:
+    existing_instance_ids:
+    - SQI-0202
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: Which initial product attributes predict a specified degradation endpoint during storage
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0204:
+    existing_instance_ids:
+    - SQI-0203
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified product quality attribute
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0205:
+    existing_instance_ids:
+    - SQI-0204
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified formulation stability endpoint
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0206:
+    existing_instance_ids:
+    - SQI-0205
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: all specified quality attributes over a specified shelf life
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0207:
+    existing_instance_ids:
+    - SQI-0206
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified viral-vector potency or yield endpoint
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0208:
+    existing_instance_ids:
+    - SQI-0207
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: viral-vector or recombinant-product yield
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0209:
+    existing_instance_ids:
+    - SQI-0208
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: Which cell and process attributes predict a specified vaccine potency or antigen quality endpoint
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0210:
+    existing_instance_ids:
+    - SQI-0209
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: Which donor and culture characteristics predict a specified cell-therapy potency endpoint
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0211:
+    existing_instance_ids:
+    - SQI-0210
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified cell-therapy potency endpoint
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0212:
+    existing_instance_ids:
+    - SQI-0211
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: a specified cultivated-cell biomass, composition, differentiation or food-quality endpoint
+    rationale: A single example provisionally illustrates the extension signature. Revisit with domain reviewers
+      and representative evidence.
+    remaining_gap:
+      axis: scope and evidence
+      candidate_levels: *id022
+  SQ-0213:
+    existing_instance_ids:
+    - SQI-0212
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: maximum observed product titer
+    rationale: The baseline illustrates the stated estimand. Add a case only if measurement availability or
+      causal assumptions change the inference.
+    remaining_gap:
+      axis: evidence availability
+      candidate_levels: &id023
+      - full reference measurements
+      - restricted reference information
+  SQ-0214:
+    existing_instance_ids:
+    - SQI-0213
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: production-run outcome association with inoculation density
+    rationale: The baseline illustrates the stated estimand. Add a case only if measurement availability or
+      causal assumptions change the inference.
+    remaining_gap:
+      axis: evidence availability
+      candidate_levels: *id023
+  SQ-0215:
+    existing_instance_ids:
+    - SQI-0214
+    priority: deferred
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: candidate pre-exposure confounders
+    rationale: The baseline illustrates the stated estimand. Add a case only if measurement availability or
+      causal assumptions change the inference.
+    remaining_gap:
+      axis: evidence availability
+      candidate_levels: *id023

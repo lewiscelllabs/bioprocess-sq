@@ -1,0 +1,79 @@
+import csv
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import yaml
+
+from scripts.generate_catalog_summary import build_summary, build_instance_index
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class InstanceCoverageTests(unittest.TestCase):
+    def test_multiple_children_generate_complete_index(self):
+        catalog = ROOT / "catalog"
+        rows = list(csv.DictReader(build_instance_index(catalog).splitlines(), delimiter="\t"))
+        records = yaml.safe_load((catalog / "instances.yaml").read_text())["instances"]
+        self.assertCountEqual([row["SQI"] for row in rows], [row["id"] for row in records])
+        forecast = [row for row in rows if row["SQ"] == "SQ-0124"]
+        self.assertGreaterEqual(len(forecast), 3)
+        self.assertIn("executed-synthetic", {row["Evaluation execution status"] for row in forecast})
+        self.assertIn("planned", {row["Evaluation execution status"] for row in forecast})
+        self.assertIn("2–5 (", build_summary(catalog))
+
+    def test_plan_covers_current_parents_and_tranche_links(self):
+        catalog = ROOT / "catalog"
+        questions = yaml.safe_load((catalog / "questions.yaml").read_text())["questions"]
+        instances = yaml.safe_load((catalog / "instances.yaml").read_text())["instances"]
+        plan = yaml.safe_load((ROOT / "review/instance_coverage_plan.yaml").read_text())["questions"]
+        self.assertEqual(set(plan), {question["id"] for question in questions})
+        by_id = {instance["id"]: instance for instance in instances}
+        for parent, entry in plan.items():
+            for instance_id in entry["existing_instance_ids"]:
+                self.assertEqual(by_id[instance_id]["question_id"], parent)
+            for candidate in entry.get("tranche", []):
+                instance = by_id[candidate["instance_id"]]
+                self.assertEqual(instance["question_id"], parent)
+                self.assertEqual(instance["bindings"], candidate["bindings"])
+                self.assertEqual(instance["evaluation_id"], candidate["evaluation_id"])
+                self.assertEqual(instance["design_status"], "protocol-only")
+
+    def test_validator_accepts_distinct_siblings_and_checks_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for directory in ("catalog", "schemas", "review", "synthetic"):
+                shutil.copytree(ROOT / directory, root / directory)
+            script = root / "scripts" / "validate_catalog.py"
+            script.parent.mkdir()
+            shutil.copy(ROOT / "scripts" / script.name, script)
+            path = root / "catalog" / "instances.yaml"
+            original = path.read_text()
+            cases = [
+                (None, None, None),
+                ("id", "SQI-0001", "Duplicate ID"),
+                ("question_id", "SQ-9999", "unknown parent"),
+                ("pattern_ids", ["SQP-999"], "pattern outside parent"),
+                ("evaluation_id", "EVAL-0001", "broken evaluation link"),
+                ("bindings", None, "Review duplicate scientific bindings"),
+            ]
+            for key, value, expected in cases:
+                with self.subTest(field=key):
+                    document = yaml.safe_load(original)
+                    rows = document["instances"]
+                    variant = next(row for row in rows if row["id"] == "SQI-0215")
+                    if key == "bindings":
+                        baseline = next(row for row in rows if row["id"] == "SQI-0013")
+                        value = dict(reversed(list(baseline["bindings"].items())))
+                        value["mode"] = "  FED-BATCH "
+                    if key is not None:
+                        variant[key] = value
+                    path.write_text(yaml.safe_dump(document, sort_keys=False))
+                    result = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+                    self.assertEqual(result.returncode == 0, key in (None, "bindings"), result.stderr)
+                    if expected:
+                        self.assertIn(expected, result.stdout + result.stderr)

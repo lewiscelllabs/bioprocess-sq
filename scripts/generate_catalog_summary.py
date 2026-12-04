@@ -1,10 +1,13 @@
 """Generate or check the summary in the authoritative catalog README."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+import csv
+import io
 from pathlib import Path
 import re
 import sys
+from statistics import median
 
 import yaml
 
@@ -72,14 +75,14 @@ def build_summary(catalog):
         required_string(row, "execution_status", f"evaluations.yaml {record_id}")
         for record_id, row in collections["evaluations"].items()
     )
-    covered = set()
-    for record_id, row in collections["instances"].items():
-        location = f"instances.yaml {record_id}"
-        question_id = required_string(row, "question_id", location)
-        if question_id not in questions:
-            raise ValueError(f"{location}: unknown canonical question {question_id!r}")
-        covered.add(question_id)
-
+    children = group_instances(collections)
+    counts = [len(children[question_id]) for question_id in questions]
+    buckets = Counter(
+        "1" if count == 1 else "2–5" if count <= 5 else "6–10" if count <= 10 else ">10"
+        for count in counts if count
+    )
+    distribution = ", ".join(f"{label} ({buckets[label]})" for label in ("1", "2–5", "6–10", ">10"))
+    covered = sum(count > 0 for count in counts)
     lines = [
         "## Catalog summary",
         "",
@@ -98,10 +101,49 @@ def build_summary(catalog):
     lines.extend([
         "",
         f"- **Canonical SQs by scope:** {breakdown(scopes)}.",
-        f"- **Canonical SQs with at least one linked instance:** {len(covered)} / {len(questions)}.",
+        f"- **Canonical SQs with at least one linked instance:** {covered} / {len(questions)}.",
+        f"- **Canonical SQs by number of instances:** {distribution}; 0 ({counts.count(0)}).",
+        f"- **SQIs per canonical SQ (min / median / max):** "
+        f"{min(counts, default=0)} / {median(counts) if counts else 0:g} / {max(counts, default=0)}.",
         f"- **Evaluation plans by execution status:** {breakdown(statuses)}.",
     ])
     return "\n".join(lines)
+
+
+def group_instances(collections):
+    children = defaultdict(list)
+    for instance_id, row in collections["instances"].items():
+        location = f"instances.yaml {instance_id}"
+        question_id = required_string(row, "question_id", location)
+        if question_id not in collections["questions"]:
+            raise ValueError(f"{location}: unknown canonical question {question_id!r}")
+        children[question_id].append(row)
+    return children
+
+
+def build_instance_index(catalog):
+    collections, _ = load_catalog(catalog)
+    children = group_instances(collections)
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, delimiter="\t")
+    writer.writerow(["SQ", "Objective", "Domain", "Canonical question", "SQI", "Instance",
+                     "Evaluation", "Design status", "Review status", "Evaluation execution status"])
+    for question_id, question in sorted(collections["questions"].items()):
+        parent = [question_id, question["objective_id"], ", ".join(question["domain_ids"]),
+                  question["question"]]
+        for instance in sorted(children[question_id], key=lambda row: row["id"]):
+            evaluation_id = instance["evaluation_id"]
+            evaluation = collections["evaluations"].get(evaluation_id)
+            if evaluation_id and (evaluation is None or evaluation["instance_id"] != instance["id"]):
+                raise ValueError(f"{instance['id']}: broken evaluation link {evaluation_id!r}")
+            writer.writerow(parent + [
+                instance["id"], instance["question"], evaluation_id,
+                instance["design_status"], instance["review_status"],
+                evaluation["execution_status"] if evaluation else "",
+            ])
+        if not children[question_id]:
+            writer.writerow(parent + [""] * 6)
+    return output.getvalue()
 
 
 def replace_summary(readme, summary):
@@ -114,7 +156,7 @@ def replace_summary(readme, summary):
     return readme[:start.end()] + "\n" + summary.replace("\n", newline) + newline + readme[finish.start():]
 
 
-def main(argv=None, *, catalog=CATALOG):
+def main(argv=None, *, catalog=CATALOG, index_path=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed summary without editing it")
     args = parser.parse_args(argv)
@@ -122,11 +164,18 @@ def main(argv=None, *, catalog=CATALOG):
     try:
         original = path.read_bytes().decode("utf-8")
         generated = replace_summary(original, build_summary(catalog))
-        if original != generated:
+        outputs = {path: generated.encode("utf-8")}
+        if index_path is not None:
+            outputs[index_path] = build_instance_index(catalog).encode("utf-8")
+        for target, contents in outputs.items():
+            previous = target.read_bytes() if target.exists() else None
+            if previous == contents:
+                continue
             if args.check:
-                print("Catalog summary is stale. Run python scripts/generate_catalog_summary.py.", file=sys.stderr)
+                label = "Catalog summary" if target == path else "Instance index"
+                print(f"{label} is stale. Run python scripts/generate_catalog_summary.py.", file=sys.stderr)
                 return 1
-            path.write_bytes(generated.encode("utf-8"))
+            target.write_bytes(contents)
     except (OSError, ValueError) as exc:
         print(f"Catalog summary: {exc}", file=sys.stderr)
         return 1
@@ -134,4 +183,4 @@ def main(argv=None, *, catalog=CATALOG):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(index_path=CATALOG.parent / "docs" / "instance_index.tsv"))

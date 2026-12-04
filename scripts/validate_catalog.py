@@ -1,4 +1,8 @@
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
+from itertools import combinations
 from pathlib import Path
+import unicodedata
 import json, re, yaml
 from jsonschema import Draft202012Validator
 root = Path(__file__).resolve().parents[1]
@@ -26,13 +30,15 @@ for q in records['questions'].values():
     for pid in q['pattern_ids']:
         assert records['patterns'][pid]['objective_id']==q['objective_id']
 for i in records['instances'].values():
-    assert i['question_id'] in records['questions']
+    assert i['question_id'] in records['questions'], f"{i['id']}: unknown parent {i['question_id']}"
     if i['status'] != 'illustrative':
         assert i['bindings'] and i['evaluation_id']
     if i['evaluation_id']:
-        assert records['evaluations'][i['evaluation_id']]['instance_id']==i['id']
+        evaluation = records['evaluations'].get(i['evaluation_id'])
+        assert evaluation and evaluation['instance_id'] == i['id'], f"{i['id']}: broken evaluation link"
 for e in records['evaluations'].values():
-    assert records['instances'][e['instance_id']]['evaluation_id']==e['id']
+    instance = records['instances'].get(e['instance_id'])
+    assert instance and instance['evaluation_id'] == e['id'], f"{e['id']}: broken instance link"
 print('Structural and reference checks passed:', ', '.join(f'{k}={len(records[k])}' for k in keys))
 print('Pending pattern assignments:',sum(not q['pattern_ids'] for q in records['questions'].values()))
 print('Illustrative instances:',sum(i['status']=='illustrative' for i in records['instances'].values()))
@@ -44,12 +50,11 @@ for row in review['assessments']:
     assert row['relation'] in {'equivalent','narrower','broader','partial_overlap','distinct'}
 print('Pair-review references checked:', len(review['assessments']))
 
-from collections import Counter
 coverage = Counter(i['question_id'] for i in records['instances'].values())
 assert set(coverage) == set(records['questions']), 'Not all canonical SQs have instances'
 for i in records['instances'].values():
     q = records['questions'][i['question_id']]
-    assert set(i['pattern_ids']) <= set(q['pattern_ids'])
+    assert set(i['pattern_ids']) <= set(q['pattern_ids']), f"{i['id']}: pattern outside parent"
     e = records['evaluations'][i['evaluation_id']]
     assert (i['design_status'] == 'executable-fixture') == (e['execution_status'] == 'executed-synthetic')
     if e['execution_status'] == 'executed-synthetic':
@@ -60,3 +65,30 @@ for i in records['instances'].values():
 assert len({q['question'] for q in records['questions'].values()}) == len(records['questions'])
 print('Canonical SQ coverage:', len(coverage), '/', len(records['questions']))
 print('Evaluation plans:', Counter(e['execution_status'] for e in records['evaluations'].values()))
+
+
+def normalized_text(value):
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+
+def normalized_binding(value):
+    if isinstance(value, str):
+        return normalized_text(value)
+    if isinstance(value, dict):
+        return {key: normalized_binding(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [normalized_binding(item) for item in value]
+    return value
+
+
+siblings = defaultdict(list)
+for instance in records["instances"].values():
+    siblings[instance["question_id"]].append(instance)
+
+for parent, instances in siblings.items():
+    for left, right in combinations(instances, 2):
+        label = f"{parent} {left['id']} / {right['id']}"
+        if left["bindings"] and normalized_binding(left["bindings"]) == normalized_binding(right["bindings"]):
+            print(f"Review duplicate scientific bindings: {label}")
+        elif SequenceMatcher(None, normalized_text(left["question"]), normalized_text(right["question"])).ratio() >= 0.9:
+            print(f"Review possible semantic duplicate: {label}")
