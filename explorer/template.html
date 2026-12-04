@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioprocess SQ catalog explorer</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#browser">Skip to question browser</a>
+<main>
+<header><h1>Bioprocess SQ catalog explorer</h1>
+<p>Explore scientific questions, concrete instances and their evaluation plans.</p></header>
+<section aria-labelledby="overview-heading"><h2 id="overview-heading">Catalog overview</h2>
+<dl id="cards" class="cards"></dl>
+<p>Evaluation plans describe proposed or executed synthetic evaluations. Scientific approval requires human review.</p>
+<div id="charts" class="charts"></div>
+<details open><summary>Objective × domain coverage</summary>
+<p id="matrix-note">Each cell counts unique canonical SQ IDs. A question with multiple domains appears in multiple cells, so counts across domains can exceed the number of questions. Darker cells have higher counts. Select a nonzero count to filter the browser.</p>
+<div id="matrix" class="matrix" tabindex="0" role="region" aria-label="Scrollable objective by domain coverage"></div>
+</details></section>
+<section id="browser" aria-labelledby="browser-heading"><h2 id="browser-heading">Question browser</h2>
+<form id="filters">
+<label class="search">Search canonical questions<input id="query" type="search" placeholder="Can I predict when glucose will run out?" aria-describedby="search-mode"></label>
+<p id="search-mode">Lexical search with scientific synonyms. Searches locally and ranks catalog records.</p>
+<div id="selects" class="filters"></div>
+<button type="button" id="clear">Clear search and filters</button>
+</form>
+<p id="count" role="status"></p>
+<div id="results"></div>
+</section>
+<section aria-labelledby="support-heading"><h2 id="support-heading">Supporting questions</h2>
+<p>Supporting questions are excluded from canonical counts.</p>
+<div id="support"></div>
+</section>
+<noscript>Enable JavaScript to browse this local catalog.</noscript>
+</main>
+<script id="catalog-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

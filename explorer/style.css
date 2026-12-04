@@ -1,0 +1,41 @@
+:root { font: 100%/1.5 system-ui, sans-serif; color: #182b2b; background: #f6f8f6; }
+body { margin: 0; }
+main { max-width: 84rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header { border-bottom: 3px solid #1a6357; }
+h1, h2, h3, p { margin: 0 0 .65rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; }
+section { margin: 1.5rem 0; }
+a { color: #15594f; }
+.skip { position: absolute; left: 1rem; top: -6rem; background: white; padding: .5rem; }
+.skip:focus { top: 0; }
+:focus-visible { outline: 3px solid #a84317; outline-offset: 2px; }
+.cards, .charts, .filters { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-bottom: .8rem; }
+.cards > div, .charts > div, details, form { background: white; border: 1px solid #c4d4cf; border-radius: .45rem; padding: .65rem .85rem; }
+.cards dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; margin-bottom: .25rem; }
+.bar button { text-align: left; }
+progress { width: 4rem; accent-color: #1a6357; }
+.matrix { overflow: auto; max-height: 25rem; margin-top: .5rem; }
+table { border-collapse: separate; border-spacing: 1px; width: 100%; }
+th, td { background: white; padding: .3rem; text-align: center; }
+thead th { position: sticky; top: 0; z-index: 1; }
+tbody th { position: sticky; left: 0; text-align: left; }
+caption { text-align: left; font-weight: 700; }
+td button { min-width: 2.4rem; min-height: 2.4rem; }
+button, select, input { font: inherit; color: inherit; border: 1px solid #64867e; border-radius: .3rem; padding: .3rem .5rem; background: white; }
+button { cursor: pointer; }
+button:hover { border-color: #142e29; box-shadow: inset 0 0 0 1px #142e29; }
+label, input, select { display: block; }
+input, select { box-sizing: border-box; width: 100%; }
+.filters { margin: .75rem 0; }
+#count { margin: .75rem 0; }
+details { margin-bottom: .4rem; overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+summary small { display: block; margin-left: 1rem; color: #3b5650; }
+.details-body { margin: .5rem 0 0 1rem; }
+.details-body dl { margin: .5rem 0; }
+.details-body dt { font-weight: 650; }
+.details-body dd { margin: 0 0 .25rem; white-space: pre-wrap; }
+mark { background: #ffe39a; color: #362500; }
+.evidence { color: #34534d; font-size: .92rem; margin: .35rem 0 .35rem 1rem; }

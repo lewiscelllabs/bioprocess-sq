@@ -6,6 +6,7 @@ on:
       - 'schemas/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'explorer/**'
       - '.github/workflows/catalog-summary-refresh.yml'
       - 'synthetic/**'
       - 'benchmarks/**'
@@ -29,3 +30,15 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python scripts/run_benchmarks.py
       - run: python scripts/run_characterization_benchmarks.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/generate_catalog_explorer.py --output /tmp/catalog-explorer/index.html
+      - run: node tests/catalog_explorer.cjs /tmp/catalog-explorer/index.html
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-explorer
+          path: /tmp/catalog-explorer/index.html

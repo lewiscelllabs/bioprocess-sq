@@ -1,0 +1,43 @@
+"use strict";
+const assert = require("node:assert/strict");
+const {pathToFileURL} = require("node:url");
+const {chromium} = require("playwright");
+
+async function test() {
+    const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+    try {
+        const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: true});
+        const errors = [];
+        page.on("pageerror", error => errors.push(error.message));
+        const url = pathToFileURL(process.argv[2] || "explorer/index.html").href;
+        await page.goto(url + "#SQI-0134");
+        const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        assert(await page.locator("#SQ-0130[open] #SQI-0134[open]").isVisible());
+        assert(await page.getByText("Evaluation plan", {exact: true}).first().isVisible());
+        assert.equal(await page.locator("#results details[id^=SQ-]").count(), index.counts.questions);
+        assert.equal(await page.locator("#support details").count(), index.counts.supporting);
+        assert.equal(await page.getByRole("table").count(), 1);
+        const cell = page.getByRole("table").getByRole("button").first();
+        const expected = Number(await cell.textContent());
+        await cell.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await page.locator("#results details").count(), expected);
+        await page.getByRole("button", {name: "Clear search and filters"}).click();
+        await page.getByLabel("Browse by").selectOption("domain");
+        assert.equal(await page.locator("#results details").count(), index.counts.questions);
+        const search = page.getByRole("searchbox");
+        await search.fill("glucose through day 5 and follow-up to day 10");
+        assert.equal(await page.locator("#results details").first().getAttribute("id"), "SQ-0130");
+        assert(await page.locator("#results mark").first().isVisible());
+        await search.fill("SQ-0001");
+        assert.equal(await page.locator("#count").textContent(), "1 of " + index.counts.questions + " canonical questions");
+        await search.fill("zzzxxyy");
+        assert(await page.getByText("No matching questions.").isVisible());
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        assert.deepEqual(errors, []);
+        console.log("Offline Chromium checks passed at 390 px.");
+    } finally {
+        await browser.close();
+    }
+}
+test().catch(error => { console.error(error); process.exitCode = 1; });

@@ -41,3 +41,7 @@ No legacy crosswalk, collaborator source CQ collection, MIAYBE field definitions
 ## Import
 
 Unpack into a checkout of the private `lewiscelllabs/bioprocess-sq` repository on a review branch. The package includes a revised README and files under existing scaffold directories; keep the existing contribution and citation files. Validate before committing. Do not replace the current MIAYBE specification. The repository's original `benchmarks/synthetic/` directory is a placeholder; the v0.4 runners retain the existing v0.3 fixture path `synthetic/generated/` for compatibility.
+
+## Catalog explorer
+
+[Build or download the offline catalog explorer](explorer/README.md) to browse questions, instances and evaluation plans.
