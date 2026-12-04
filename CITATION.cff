@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: Please cite the versioned scientific question catalog once released.
+title: Bioprocess SQ
+type: dataset
+authors:
+  - name: Lewis Cell Labs
+repository-code: https://github.com/lewiscelllabs/bioprocess-sq
