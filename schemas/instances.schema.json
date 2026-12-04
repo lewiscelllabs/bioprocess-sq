@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "status",
+    "instances"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SQI-[0-9]{4,}$"
+          },
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "binding_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bindings": {
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "illustrative",
+              "specified",
+              "validated"
+            ]
+          },
+          "evaluation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pattern_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^SQP-[0-9]+$"
+            }
+          },
+          "review_status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          },
+          "design_status": {
+            "enum": [
+              "protocol-only",
+              "executable-fixture"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "question_id",
+          "question",
+          "binding_notes",
+          "bindings",
+          "status",
+          "evaluation_id",
+          "pattern_ids",
+          "review_status",
+          "design_status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "instance_id": "SQI-0015",
+    "question_id": "SQ-0002",
+    "actual": 4.0,
+    "expected": 4,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0016",
+    "question_id": "SQ-0003",
+    "actual": 0.6931471805599453,
+    "expected": 0.6931471805599453,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0017",
+    "question_id": "SQ-0004",
+    "actual": 17.5,
+    "expected": 17.5,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0018",
+    "question_id": "SQ-0005",
+    "actual": 0.6931471805599453,
+    "expected": 0.6931471805599453,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0020",
+    "question_id": "SQ-0007",
+    "actual": 6.5,
+    "expected": 6.5,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0021",
+    "question_id": "SQ-0009",
+    "actual": 6.5,
+    "expected": 6.5,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0022",
+    "question_id": "SQ-0010",
+    "actual": 3.0,
+    "expected": 3,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0026",
+    "question_id": "SQ-0015",
+    "actual": 8.0,
+    "expected": 8,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0029",
+    "question_id": "SQ-0018",
+    "actual": 0.3,
+    "expected": 0.3,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0119",
+    "question_id": "SQ-0112",
+    "actual": 0.98,
+    "expected": 0.98,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0212",
+    "question_id": "SQ-0213",
+    "actual": 2.5,
+    "expected": 2.5,
+    "passed": true
+  }
+]

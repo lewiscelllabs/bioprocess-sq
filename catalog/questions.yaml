@@ -1,0 +1,4633 @@
+schema_version: 0.4.0
+catalog_version: 0.4.0-review
+status: human-review-pending
+questions:
+- id: SQ-0001
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: What is the maximum observed viable-cell density within a culture run?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: maximum observed viable-cell density
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0002
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: At what elapsed culture time is maximum observed viable-cell density reached?
+  pattern_ids:
+  - SQP-002
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: elapsed time to observed VCD maximum
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0003
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: What is the maximum estimated net specific growth rate within a culture run?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: maximum estimated net specific growth rate
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0004
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: What is the integral of viable-cell density over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: integral of viable-cell density
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0005
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: What is the net specific growth rate over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: net specific growth rate
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0006
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: What is the specific cell death rate over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: specific cell death rate
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0007
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: How long does culture viability remain above a specified threshold?
+  pattern_ids:
+  - SQP-024
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: duration above viability threshold
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0008
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - growth
+  question: What is the viability at harvest?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: harvest viability
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0009
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - metabolism
+  question: At what elapsed culture time does a specified extracellular metabolite reach a specified concentration threshold?
+  pattern_ids:
+  - SQP-002
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: time to observed metabolite threshold
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0010
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - metabolism
+  question: At what elapsed culture time does net lactate production transition to net consumption?
+  pattern_ids:
+  - SQP-002
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: time of net lactate production-to-consumption transition
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0011
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - metabolism
+  - feeding
+  question: What is the cell-specific uptake or secretion rate of a specified metabolite over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: cell-specific uptake or secretion rate of a specified metabolite
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0012
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - metabolism
+  - process-control
+  question: What is the oxygen uptake rate over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: oxygen uptake rate
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0013
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - metabolism
+  - process-control
+  question: What is the carbon dioxide evolution rate over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: carbon dioxide evolution rate
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0014
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: What is the product titer at harvest?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: harvest titer
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0015
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: At what elapsed culture time is maximum observed product titer reached?
+  pattern_ids:
+  - SQP-002
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: elapsed time to observed titer maximum
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0016
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: What is the total product mass recovered from a culture run?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: total product mass recovered from a culture run
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0017
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: What is the average cell-specific productivity over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: average cell-specific productivity
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0018
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: What is the volumetric productivity over a specified culture interval?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: volumetric productivity
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: specified culture interval
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0019
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - product-quality
+  question: How does a specified product quality attribute change over elapsed culture time?
+  pattern_ids:
+  - SQP-003
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0020
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - product-quality
+  question: Did a measured product quality attribute fall outside its specified acceptance range during a defined culture
+    stage?
+  pattern_ids:
+  - SQP-023
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: out-of-range product quality observation
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0021
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - process-control
+  question: What is the duration of exposure outside a specified process parameter range?
+  pattern_ids:
+  - SQP-024
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: duration outside process parameter range
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0022
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - process-control
+  question: What is the deviation of the measured process trajectory from its setpoint over time?
+  pattern_ids:
+  - SQP-003
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: measured minus setpoint trajectory
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0023
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - process-control
+  question: How much does a specified process variable fluctuate within a defined process stage?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: How much does a specified process variable fluctuate within a defined process stage
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0024
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - cell-engineering
+  question: How does a specified genetic or phenotypic cell-line property change across passages?
+  pattern_ids:
+  - SQP-003
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: a specified genetic or phenotypic cell-line property
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0025
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - raw-materials
+  question: What is the between-lot variability of a specified material composition attribute?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: between-lot composition variability
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0026
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - raw-materials
+  question: What fraction of tested material lots fail a specified acceptance criterion?
+  pattern_ids:
+  - SQP-004
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: fraction of tested lots failing criterion
+    experimental_unit: material lot
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0027
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - raw-materials
+  question: How does a measured material composition attribute differ from its specified acceptance limit?
+  pattern_ids:
+  - SQP-024
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: distance from acceptance limit
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0028
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  - process-control
+  question: What proportion of culture runs meet a specified harvest acceptance criterion?
+  pattern_ids:
+  - SQP-004
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: fraction of runs meeting harvest criterion
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0029
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - economics
+  question: What is the material consumption per unit of recovered product?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: material consumed per unit recovered product
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0030
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - cell-engineering
+  - productivity
+  question: How does harvest titer differ among clones producing the same product under matched cultivation conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: harvest titer
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0031
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - cell-engineering
+  - growth
+  question: How does maximum viable-cell density differ among host cell lines under matched cultivation conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: maximum viable-cell density
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0032
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - cell-engineering
+  - productivity
+  question: How does cell-specific productivity differ among clones under matched cultivation conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: cell-specific productivity
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0033
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - growth
+  - process-control
+  question: How does a specified growth or viability metric differ between cultivation conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: a specified growth or viability metric
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0034
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - media-design
+  - productivity
+  question: How does harvest titer differ between basal-medium formulations for a specified cell line and product?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: harvest titer
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0035
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - feeding
+  - productivity
+  question: How does harvest titer differ between feed formulations for a specified cell line and product?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: harvest titer
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0036
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - process-mode
+  question: How does a specified culture outcome differ among batch, fed-batch and perfusion cultures under comparable
+    conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0037
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - process-control
+  - product-quality
+  question: How does a specified product quality attribute differ among cultivation conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0038
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - omics
+  - productivity
+  question: Which molecular features differ between high- and low-productivity clones?
+  pattern_ids:
+  - SQP-043
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: molecular features
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0039
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - omics
+  - growth
+  question: Which molecular features differ between high- and low-viability cultures?
+  pattern_ids:
+  - SQP-043
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: molecular features
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0040
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - omics
+  - process-mode
+  question: Which pathways differ in activity among cultivation modes?
+  pattern_ids:
+  - SQP-043
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: pathways
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0041
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - raw-materials
+  - measurement
+  question: How closely do supplier-reported and independently measured composition values agree for the same material
+    lots?
+  pattern_ids:
+  - SQP-006
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: supplier-reported and independently measured composition values
+    experimental_unit: material lot
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0042
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - raw-materials
+  - media-design
+  question: How does a specified culture outcome differ between physical formats of the same medium formulation?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0043
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - measurement
+  question: How much do paired measurements of a specified property differ between analytical methods or instruments?
+  pattern_ids:
+  - SQP-006
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: How much do paired measurements of a specified property differ between analytical methods or
+      instruments
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0044
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - process-scale
+  question: How does a specified process trajectory differ across cultivation scales for matched biological and recipe
+    contexts?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: a specified process trajectory
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0045
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - productivity
+  - product-quality
+  question: How does a specified outcome vary among biological replicate runs under matched conditions?
+  pattern_ids:
+  - SQP-005
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: a specified outcome
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: comparative evidence; matched or explicitly modeled groups
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0046
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - cell-engineering
+  question: Which genetic modifications are associated with a specified culture outcome across comparable clones?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: genetic modifications
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0047
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - cell-engineering
+  question: How are construct properties, integration loci or transgene copy number associated with a specified expression
+    outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified expression outcome
+    experimental_unit: null
+    explanatory_variables: construct properties, integration loci or transgene copy number
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0048
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - cell-engineering
+  question: How is product sequence or molecular architecture associated with recombinant expression yield?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: recombinant expression yield
+    experimental_unit: null
+    explanatory_variables: product sequence or molecular architecture
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0049
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - seed-train
+  question: How is passage number associated with a specified production-run outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified production-run outcome
+    experimental_unit: null
+    explanatory_variables: passage number
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0050
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - seed-train
+  question: How is inoculum viability associated with a specified production-run outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified production-run outcome
+    experimental_unit: null
+    explanatory_variables: inoculum viability
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0051
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - seed-train
+  - growth
+  question: How is inoculation density associated with elapsed time to a specified viable-cell density?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: elapsed time to a specified viable-cell density
+    experimental_unit: null
+    explanatory_variables: inoculation density
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0052
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - seed-train
+  question: How is elapsed time from thaw to production inoculation associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: elapsed time from thaw to production inoculation
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0053
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - seed-train
+  question: Which seed-train conditions are associated with a specified production-run outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified production-run outcome
+    experimental_unit: null
+    explanatory_variables: seed-train conditions
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0054
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - media-design
+  question: Which medium-component concentrations are associated with a specified culture outcome after adjustment for
+    relevant cultivation context?
+  pattern_ids:
+  - SQP-008
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0055
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - media-design
+  question: What concentration range of a specified medium component is associated with a specified acceptable outcome?
+  pattern_ids:
+  - SQP-041
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified acceptable outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0056
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - media-design
+  question: Which pairs of medium-component concentrations exhibit statistical interactions for a specified culture outcome?
+  pattern_ids:
+  - SQP-009
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0057
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - feeding
+  question: How is feed addition rate associated with a specified metabolic or production outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified metabolic or production outcome
+    experimental_unit: null
+    explanatory_variables: feed addition rate
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0058
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - feeding
+  question: How are feed-event timing, amount and frequency associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: feed-event timing, amount and frequency
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0059
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - feeding
+  question: How is feed delivery mode associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: feed delivery mode
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0060
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How is the measured composition of an input material lot associated with a specified product quality attribute?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: the measured composition of an input material lot
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0061
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How is the distance of an accepted lot's composition from its acceptance limit associated with a specified
+    culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: the distance of an accepted lot's composition from its acceptance limit
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0062
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How is material dissolution behavior associated with a specified physical material property?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified physical material property
+    experimental_unit: null
+    explanatory_variables: material dissolution behavior
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0063
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How are intermediate medium quality indicators associated with subsequent culture performance?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: subsequent culture performance
+    experimental_unit: null
+    explanatory_variables: intermediate medium quality indicators
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0064
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How are medium storage duration and temperature associated with a specified component concentration?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified component concentration
+    experimental_unit: null
+    explanatory_variables: medium storage duration and temperature
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0065
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How is prepared-medium hold time associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: prepared-medium hold time
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0066
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How are medium storage conditions associated with a specified subsequent culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified subsequent culture outcome
+    experimental_unit: null
+    explanatory_variables: medium storage conditions
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0067
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - raw-materials
+  question: How is input material supplier associated with the probability of meeting a specified quality target without
+    compensating intervention?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: the probability of meeting a specified quality target without compensating intervention
+    experimental_unit: null
+    explanatory_variables: input material supplier
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0068
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - process-control
+  question: How are measured pH, dissolved oxygen, temperature and osmolality associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: measured pH, dissolved oxygen, temperature and osmolality
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0069
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - process-control
+  question: How are agitation, gas flow and vessel geometry associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: agitation, gas flow and vessel geometry
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0070
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - process-control
+  question: How is oxygen-transfer capacity associated with a specified culture outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: oxygen-transfer capacity
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0071
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - process-control
+  question: How is the duration or magnitude of a process excursion associated with a specified outcome?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: the duration or magnitude of a process excursion
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0072
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - growth
+  - metabolism
+  question: Which nutrient and metabolite trajectories are associated with growth-phase transitions?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: growth-phase transitions
+    experimental_unit: null
+    explanatory_variables: nutrient and metabolite trajectories
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0073
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - growth
+  - productivity
+  question: How is peak viable-cell density associated with harvest titer across comparable runs?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: harvest titer
+    experimental_unit: null
+    explanatory_variables: peak viable-cell density
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0074
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - growth
+  - productivity
+  question: How is integrated viable-cell density associated with accumulated product mass?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: accumulated product mass
+    experimental_unit: null
+    explanatory_variables: integrated viable-cell density
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0075
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - metabolism
+  - growth
+  question: Which extracellular metabolite concentrations are associated with reduced growth or viability?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: reduced growth or viability
+    experimental_unit: null
+    explanatory_variables: extracellular metabolite concentrations
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0076
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - metabolism
+  - product-quality
+  question: How are metabolite trajectories associated with a specified product quality attribute?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: metabolite trajectories
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0077
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - product-quality
+  - process-control
+  question: Which earlier process changes are associated with subsequent changes in a specified product quality attribute?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: subsequent changes in a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: earlier process changes
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0078
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - omics
+  - productivity
+  question: Which molecular features are associated with recombinant protein productivity?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: recombinant protein productivity
+    experimental_unit: null
+    explanatory_variables: molecular features
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0079
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - omics
+  - growth
+  question: Which molecular features are associated with a specified growth or viability phenotype?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified growth or viability phenotype
+    experimental_unit: null
+    explanatory_variables: molecular features
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0080
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - omics
+  - product-quality
+  question: Which molecular features are associated with a specified product quality attribute?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: molecular features
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0081
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - media-design
+  - cell-engineering
+  question: How does the association between a specified medium component and a specified outcome differ among cell lines
+    or culture phases?
+  pattern_ids:
+  - SQP-026
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified medium component and a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0082
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - process-control
+  - product-quality
+  question: Which measured factors are independently associated with a specified quality attribute within a matched recipe
+    context?
+  pattern_ids:
+  - SQP-008
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0083
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - cell-engineering
+  question: What is the effect of a specified genetic modification on a specified culture outcome relative to an appropriate
+    control?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: a specified genetic modification
+    comparator: an appropriate control
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0084
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - cell-engineering
+  question: What is the effect of a specified construct or expression-system intervention on recombinant product yield?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: recombinant product yield
+    experimental_unit: null
+    explanatory_variables: a specified construct or expression-system intervention
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0085
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - media-design
+  question: What is the dose-response relationship between a controlled medium-component concentration and a specified
+    culture outcome?
+  pattern_ids:
+  - SQP-044
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: controlled medium-component dose-response
+    experimental_unit: null
+    explanatory_variables: a controlled medium-component concentration
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0086
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - media-design
+  question: What is the interaction effect of two experimentally varied medium components on a specified culture outcome?
+  pattern_ids:
+  - SQP-045
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: factorial interaction effect on culture outcome
+    experimental_unit: null
+    explanatory_variables: two experimentally varied medium components
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0087
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - media-design
+  question: What is the effect of omitting a specified medium component on a specified culture outcome relative to the
+    complete formulation?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: omitting a specified medium component
+    comparator: the complete formulation
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0088
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - media-design
+  question: What is the effect of replacing a specified nutrient with an alternative on a specified culture outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: replacing a specified nutrient with an alternative
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0089
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - media-design
+  - feeding
+  question: What is the effect of a controlled change in feed formulation on a specified culture outcome for a fixed
+    basal medium?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome for a fixed basal medium
+    experimental_unit: null
+    explanatory_variables: a controlled change in feed formulation
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0090
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - media-design
+  - metabolism
+  question: What is the effect of an experimentally varied medium formulation on cell-specific nutrient uptake or metabolite
+    secretion?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: cell-specific nutrient uptake or metabolite secretion
+    experimental_unit: null
+    explanatory_variables: an experimentally varied medium formulation
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0091
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - seed-train
+  question: What is the effect of a controlled seed-train intervention on a specified production-run outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified production-run outcome
+    experimental_unit: null
+    explanatory_variables: a controlled seed-train intervention
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0092
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - feeding
+  question: What is the effect of a controlled change in feed rate or schedule on a specified culture outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: a controlled change in feed rate or schedule
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0093
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - process-control
+  question: What is the effect of a controlled change in temperature-shift timing and magnitude on a specified culture
+    outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: a controlled change in temperature-shift timing and magnitude
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0094
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - process-control
+  question: What is the effect of a controlled change in pH-control strategy on a specified culture outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: a controlled change in pH-control strategy
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0095
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - process-control
+  question: What is the effect of a controlled change in dissolved-oxygen-control strategy on a specified culture outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: a controlled change in dissolved-oxygen-control strategy
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0096
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - process-control
+  question: What is the effect of controlled hydrodynamic stress on a specified culture outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: controlled hydrodynamic stress
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0097
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - process-control
+  question: How does the effect of a controlled perturbation on a specified outcome depend on culture phase?
+  pattern_ids:
+  - SQP-030
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: a controlled perturbation
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0098
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - metabolism
+  question: At what experimentally established extracellular concentration does a specified metabolite limit growth or
+    viability?
+  pattern_ids:
+  - SQP-029
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: experimentally established growth/viability limiting concentration
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0099
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - metabolism
+  question: Which experimentally varied conditions induce a specified metabolic transition?
+  pattern_ids:
+  - SQP-044
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: Which experimentally varied conditions induce a specified metabolic transition
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0100
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - metabolism
+  - omics
+  question: Which intracellular flux changes explain a specified extracellular metabolic phenotype under a stated mechanistic
+    model?
+  pattern_ids:
+  - SQP-011
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: Which intracellular flux changes explain a specified extracellular metabolic phenotype under
+      a stated mechanistic model
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0101
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - omics
+  - productivity
+  question: Which molecular pathways mediate a specified intervention's effect on productivity?
+  pattern_ids:
+  - SQP-011
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: Which molecular pathways mediate a specified intervention's effect on productivity
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0102
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - omics
+  - product-quality
+  question: Which molecular mechanisms mediate a specified intervention's effect on product quality?
+  pattern_ids:
+  - SQP-011
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: Which molecular mechanisms mediate a specified intervention's effect on product quality
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0103
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - process-control
+  - product-quality
+  question: What is the causal effect of a specified process deviation on a specified product quality attribute?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: a specified process deviation
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0104
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - raw-materials
+  question: What is the effect of a controlled material storage excursion on a specified composition or performance endpoint?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified composition or performance endpoint
+    experimental_unit: null
+    explanatory_variables: a controlled material storage excursion
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0105
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids:
+  - raw-materials
+  question: What is the effect of a controlled change in material physical format on a specified preparation or culture
+    outcome?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified preparation or culture outcome
+    experimental_unit: null
+    explanatory_variables: a controlled change in material physical format
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0106
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - growth
+  question: What is the current growth phase inferred from observations available at a specified culture time?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current growth phase
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0107
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - metabolism
+  question: What is the current metabolic state inferred from process and metabolite observations?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current metabolic state
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0108
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - growth
+  - measurement
+  question: What is the current viable-cell density inferred from in-line sensor measurements?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current viable-cell density
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0109
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - metabolism
+  - measurement
+  question: What is the current concentration of a specified extracellular metabolite inferred from in-line sensor measurements?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current concentration of a specified extracellular metabolite
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0110
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - productivity
+  - measurement
+  question: What is the current product titer inferred from available indirect process measurements?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current product titer
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0111
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - product-quality
+  - measurement
+  question: What is the current value of a specified quality attribute inferred from available indirect measurements?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current value of a specified quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0112
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - process-mode
+  - growth
+  question: What is the current cell retention efficiency in a perfusion culture inferred from paired culture and permeate
+    cell concentrations?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: current perfusion cell retention efficiency
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0113
+  scope: core-upstream
+  objective_id: state-estimation
+  domain_ids:
+  - omics
+  - growth
+  question: What proportion of cells occupy a specified physiological state inferred from single-cell measurements?
+  pattern_ids:
+  - SQP-012
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: state-estimation
+    target_or_estimand: inferred physiological-state cell fraction
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: paired reference or identifiable measurement/model
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0114
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - cell-engineering
+  - productivity
+  question: What harvest titer is predicted before inoculation from cell-line and planned cultivation information?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: harvest titer
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0115
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - cell-engineering
+  - productivity
+  question: Which early clone-screening phenotypes predict later-stage productivity?
+  pattern_ids:
+  - SQP-031
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: later-stage productivity
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0116
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - cell-engineering
+  - process-scale
+  question: Which clone-screening features predict successful scale-up?
+  pattern_ids:
+  - SQP-031
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: successful scale-up
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0117
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - cell-engineering
+  question: Which early clone characteristics predict subsequent loss of expression stability?
+  pattern_ids:
+  - SQP-031
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: subsequent loss of expression stability
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0118
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - cell-engineering
+  - product-quality
+  question: What value of a specified product quality attribute is predicted from host and product characteristics before
+    inoculation?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: value of a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0119
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - seed-train
+  question: What production-run outcome is predicted from seed-train observations available before inoculation?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: production-run outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0120
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - media-design
+  question: What culture outcome is predicted for an untested medium formulation in a specified biological context?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: culture outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0121
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - omics
+  - productivity
+  question: Which molecular measurements taken before production predict a specified productivity outcome?
+  pattern_ids:
+  - SQP-031
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: a specified productivity outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0122
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - raw-materials
+  question: What quality outcome is predicted from incoming material lot measurements before culture initiation?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: quality outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0123
+  scope: core-upstream
+  objective_id: prediction
+  domain_ids:
+  - process-scale
+  question: What manufacturing-scale outcome is predicted from matched smaller-scale experiments?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: manufacturing-scale outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0124
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - growth
+  question: What viable-cell density is predicted at a specified future culture time from observations available up to
+    a defined forecast origin?
+  pattern_ids:
+  - SQP-014
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: viable-cell density
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0125
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - growth
+  question: What viability is predicted at a specified future culture time from observations available up to a defined
+    forecast origin?
+  pattern_ids:
+  - SQP-014
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: viability
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0126
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - metabolism
+  question: What concentration of a specified extracellular metabolite is predicted at a specified future culture time
+    from observations available up to a defined forecast origin?
+  pattern_ids:
+  - SQP-014
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: concentration of a specified extracellular metabolite
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0127
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - productivity
+  question: What product titer is predicted at a specified future culture time from observations available up to a defined
+    forecast origin?
+  pattern_ids:
+  - SQP-014
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: product titer
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0128
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - productivity
+  question: What harvest titer is predicted from observations available up to a defined forecast origin?
+  pattern_ids:
+  - SQP-014
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: harvest titer
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0129
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - product-quality
+  question: What harvest value of a specified quality attribute is predicted from observations available up to a defined
+    forecast origin?
+  pattern_ids:
+  - SQP-014
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: harvest value of a specified quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0130
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - metabolism
+  question: When is a specified nutrient predicted to cross its depletion threshold from observations available up to
+    a defined forecast origin?
+  pattern_ids:
+  - SQP-015
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: predicted time to nutrient depletion
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0131
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - metabolism
+  question: When is a specified inhibitory metabolite predicted to cross its concentration threshold from observations
+    available up to a defined forecast origin?
+  pattern_ids:
+  - SQP-015
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: predicted time to inhibitory concentration threshold
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0132
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - growth
+  question: When is viability predicted to fall below a specified threshold from observations available up to a defined
+    forecast origin?
+  pattern_ids:
+  - SQP-015
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: predicted time to viability threshold
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0133
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - productivity
+  - product-quality
+  question: What is the predicted time to reach a specified harvest criterion from observations available up to a defined
+    forecast origin?
+  pattern_ids:
+  - SQP-015
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: predicted time to harvest criterion
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0134
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - process-control
+  question: What is the probability of a specified loss-of-control event within a future interval from observations available
+    up to a defined forecast origin?
+  pattern_ids:
+  - SQP-016
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: a specified loss-of-control event
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0135
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - product-quality
+  - productivity
+  question: What is the probability of failing a specified harvest acceptance criterion from observations available up
+    to a defined forecast origin?
+  pattern_ids:
+  - SQP-016
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: failing a specified harvest acceptance criterion
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0136
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - process-control
+  - feeding
+  question: What future trajectory of a specified outcome is predicted from observations through a defined forecast origin
+    under a specified future control or feed schedule?
+  pattern_ids:
+  - SQP-033
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0137
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - omics
+  question: How much does adding time-resolved molecular observations improve held-out forecasts of a specified culture
+    outcome over process observations alone?
+  pattern_ids:
+  - SQP-032
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: forecasting
+    target_or_estimand: held-out forecasts of a specified culture outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: forecast origin and future horizon to bind; no future leakage
+    constraints: null
+    evidence_standard: held-out runs; inputs available at forecast origin only
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0139
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: At what elapsed culture time does an atypical run first diverge from a matched reference trajectory?
+  pattern_ids:
+  - SQP-017
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: earliest divergence time from reference
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0140
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which measured variables exhibit abnormal trajectories before a specified failure relative to successful
+    reference runs?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which measured variables exhibit abnormal trajectories before a specified failure relative to
+      successful reference runs
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: successful reference runs
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0141
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which alarms, deviations or interventions precede a specified failure within a defined time window?
+  pattern_ids:
+  - SQP-034
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: a specified failure
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0142
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - measurement
+  question: What evidence distinguishes a genuine process excursion from sensor drift or analytical error?
+  pattern_ids:
+  - SQP-035
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: process excursion versus measurement error
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0143
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - raw-materials
+  - feeding
+  question: Which differences between planned and executed material additions are associated with a specified failure?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which differences between planned and executed material additions are associated with a specified
+      failure
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0144
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which differences between planned and executed control operations are associated with a specified failure?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which differences between planned and executed control operations are associated with a specified
+      failure
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0145
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - raw-materials
+  question: Which material lot, supplier or composition pattern is shared disproportionately by runs with a specified
+    failure?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which material lot, supplier or composition pattern is shared disproportionately by runs with
+      a specified failure
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0146
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - raw-materials
+  - product-quality
+  question: Which material or process measurements distinguish runs with a specified quality deviation from matched successful
+    runs?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which material or process measurements distinguish runs with a specified quality deviation from
+      matched successful runs
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0147
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - seed-train
+  question: Which seed-train deviations distinguish failed runs from matched successful runs?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which seed-train deviations distinguish failed runs from matched successful runs
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0148
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - growth
+  question: Which observations distinguish contamination-associated failure from non-contamination-associated culture
+    stress?
+  pattern_ids:
+  - SQP-035
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: contamination-associated failure from non-contamination-associated culture stress
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0149
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which recurring combinations of deviations distinguish runs with a specified failure from successful runs?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which recurring combinations of deviations distinguish runs with a specified failure from successful
+      runs
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0150
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: What fraction of between-run outcome variance is associated with a specified grouping factor under a stated
+    variance model?
+  pattern_ids:
+  - SQP-042
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: between-run variance component fraction
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0151
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which candidate causal factor is best supported by temporally ordered observations and independent evidence
+    for a specified failure?
+  pattern_ids:
+  - SQP-019
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: best-supported candidate cause of failure
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0152
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which corrective intervention is associated with historical recovery of a specified process outcome to its
+    acceptable range?
+  pattern_ids:
+  - SQP-036
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: historical recovery associated with corrective intervention
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0153
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: What is the effect of correcting a suspected causal factor on recurrence of a specified failure relative
+    to an appropriate comparison?
+  pattern_ids:
+  - SQP-037
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: controlled effect on failure recurrence
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: an appropriate comparison
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0154
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - cell-engineering
+  question: Which early characteristics distinguish initially high-performing clones that subsequently fail from those
+    that remain productive?
+  pattern_ids:
+  - SQP-018
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: Which early characteristics distinguish initially high-performing clones that subsequently fail
+      from those that remain productive
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0155
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - raw-materials
+  question: Which recipes, products or campaigns are exposed to a specified known material composition risk?
+  pattern_ids:
+  - SQP-025
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: exposure of recipes/products/campaigns to known material risk
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0156
+  scope: core-upstream
+  objective_id: diagnosis
+  domain_ids:
+  - process-control
+  question: Which factors remain associated with a specified failure relative to matched successful runs after adjustment
+    for measured confounders?
+  pattern_ids:
+  - SQP-046
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: diagnosis
+    target_or_estimand: adjusted association with failure
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: matched successful runs after adjustment for measured confounders
+    temporal_scope: null
+    constraints: null
+    evidence_standard: matched reference and temporal evidence; causal claim requires independent support
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0157
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - cell-engineering
+  question: Which clone maximizes a specified performance objective subject to specified growth, quality and stability
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified performance objective
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified growth, quality and stability constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0158
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - cell-engineering
+  question: Which cell-engineering intervention is predicted to improve a specified production objective subject to specified
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: Which cell-engineering intervention is predicted to improve a specified production objective
+      subject to specified constraints
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0159
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - media-design
+  question: Which medium-component concentrations maximize a specified culture objective subject to specified feasibility
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified culture objective
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified feasibility constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0160
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - media-design
+  question: Which feasible medium formulation maximizes recovered product per unit medium cost?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: recovered product per unit medium cost
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0161
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - media-design
+  question: Which feasible medium formulations are Pareto-optimal for growth and a specified quality objective?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: Which feasible medium formulations are Pareto-optimal for growth and a specified quality objective
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0162
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - media-design
+  question: Which phase-specific medium formulation maximizes a specified outcome subject to specified constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0163
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - media-design
+  question: Which formulation maximizes a specified outcome across a defined distribution of cell lines and cultivation
+    contexts?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified outcome across a defined distribution of cell lines and cultivation contexts
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0164
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - media-design
+  question: Which formulation minimizes sensitivity of a specified outcome to plausible variation in component concentrations?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: sensitivity of a specified outcome to plausible variation in component concentrations
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0165
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - feeding
+  question: Which feed-event schedule maximizes a specified outcome subject to specified nutrient, viability and quality
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified nutrient, viability and quality constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0166
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - feeding
+  question: What is the maximum feed addition rate consistent with specified metabolic and production acceptance criteria?
+  pattern_ids:
+  - SQP-039
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: specified metabolic and production acceptance criteria
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0167
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - feeding
+  question: Which joint substrate concentration limits maintain a specified outcome within acceptance criteria?
+  pattern_ids:
+  - SQP-039
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: joint substrate limits
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0168
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - process-control
+  question: Which feasible process setpoints maximize a specified outcome subject to specified constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0169
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - process-control
+  question: Which temperature-shift schedule maximizes a specified outcome while meeting specified growth and quality
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified growth and quality constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0170
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - process-control
+  question: Which feasible pH and dissolved oxygen control policy maximizes a specified outcome subject to specified
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0171
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - process-control
+  question: Which feasible future control action maximizes a specified expected outcome given the current culture state?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified expected outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0172
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - process-control
+  question: What process parameter limits are supported by outcome data for maintaining a specified acceptable outcome?
+  pattern_ids:
+  - SQP-039
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: outcome-supported process parameter limits
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0173
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - productivity
+  question: Which harvest time maximizes recovered product mass subject to specified quality constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: recovered product mass
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: harvest event (definition to bind)
+    constraints: specified quality constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0174
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - productivity
+  question: Which feasible process conditions maximize cell-specific productivity subject to specified constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: cell-specific productivity
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0175
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - productivity
+  - product-quality
+  question: Which feasible cultivation conditions are Pareto-optimal for productivity, growth, viability, duration and
+    quality?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: Which feasible cultivation conditions are Pareto-optimal for productivity, growth, viability,
+      duration and quality
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0176
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - product-quality
+  question: Which feasible cell-line and process combination meets all specified product quality acceptance criteria?
+  pattern_ids:
+  - SQP-038
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: all specified product quality acceptance criteria
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0177
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - product-quality
+  question: Which feasible intervention improves a specified quality attribute while meeting other quality and productivity
+    constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified quality attribute
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: other quality and productivity constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0178
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - economics
+  question: Which feasible culture strategy minimizes cost per unit of acceptable recovered product?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: cost per unit of acceptable recovered product
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0179
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - economics
+  question: Which feasible culture strategy minimizes water, energy or material use per unit of acceptable recovered
+    product?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: water, energy or material use per unit of acceptable recovered product
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0180
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - experimental-design
+  question: Which next experiment maximizes expected information gain about a specified unknown relationship?
+  pattern_ids:
+  - SQP-021
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: expected information gain about a specified unknown relationship
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0181
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - experimental-design
+  question: Which controlled experiment best distinguishes two specified causal hypotheses?
+  pattern_ids:
+  - SQP-021
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: two specified causal hypotheses
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0182
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - experimental-design
+  question: Which next experiment maximizes expected improvement in a specified objective given existing experimental
+    evidence?
+  pattern_ids:
+  - SQP-021
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: expected improvement in a specified objective
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0183
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - measurement
+  question: Which sampling schedule minimizes measurement burden while retaining specified estimation or forecasting
+    performance?
+  pattern_ids:
+  - SQP-021
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: measurement burden
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0184
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - experimental-design
+  question: How does a specified association change after adjustment for measured cultivation and analytical covariates?
+  pattern_ids:
+  - SQP-027
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: change in association estimate after adjustment
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0185
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - experimental-design
+  question: How closely is a specified scientific effect reproduced in an independent experiment or dataset?
+  pattern_ids:
+  - SQP-047
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified scientific effect
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0186
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - cell-engineering
+  - media-design
+  question: How does a specified medium formulation's performance change across host cell lines or clones?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified medium formulation's performance
+    experimental_unit: clone (confirm at instantiation)
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0187
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - productivity
+  - cell-engineering
+  question: How does a specified process intervention's effect change across products or host cell lines?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified process intervention's effect
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0188
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - process-scale
+  question: How does a specified material or process effect change between small-scale and large-scale cultivation?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified material or process effect
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0189
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - process-scale
+  question: How does a specified outcome differ among equipment platforms or manufacturing sites under matched conditions?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: matched reference/group; matching definition to bind
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0190
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - process-scale
+  question: Which scale-down system most closely reproduces a specified large-scale gradient or failure phenotype?
+  pattern_ids:
+  - SQP-040
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified large-scale gradient or failure phenotype
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0191
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - process-scale
+  question: How does a specified scale-up criterion relate to preservation of a specified process outcome across scales?
+  pattern_ids:
+  - SQP-048
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified process outcome
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0192
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - process-scale
+  question: How does the optimal operating condition change across scales, vessels, sites or equipment platforms?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: the optimal operating condition
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0193
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - process-mode
+  question: How does a specified scientific relationship change across culture modes?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: a specified scientific relationship
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0194
+  scope: core-upstream
+  objective_id: transfer
+  domain_ids:
+  - experimental-design
+  - measurement
+  question: How does a specified effect estimate change after harmonizing measurement methods across studies?
+  pattern_ids:
+  - SQP-022
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: transfer
+    target_or_estimand: change in effect estimate after harmonization
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: independent contexts; aligned estimand and measurement conventions
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+- id: SQ-0195
+  scope: extension
+  objective_id: optimization
+  domain_ids:
+  - downstream
+  question: Which clarification conditions maximize recovered product mass subject to specified impurity constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: recovered product mass
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified impurity constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0196
+  scope: extension
+  objective_id: optimization
+  domain_ids:
+  - downstream
+  question: Which chromatography operating conditions maximize yield subject to specified purity constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: yield
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified purity constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0197
+  scope: extension
+  objective_id: prediction
+  domain_ids:
+  - downstream
+  - process-control
+  question: Which upstream process observations predict downstream filtration performance or impurity burden?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: Which upstream process observations predict downstream filtration performance or impurity burden
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0198
+  scope: extension
+  objective_id: characterization
+  domain_ids:
+  - downstream
+  question: What fraction of entering product mass is lost in each downstream unit operation?
+  pattern_ids:
+  - SQP-004
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: entering product mass is lost in each downstream unit operation
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0199
+  scope: extension
+  objective_id: association
+  domain_ids:
+  - downstream
+  question: How are downstream process parameters associated with removal of a specified impurity or viral contaminant?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: removal of a specified impurity or viral contaminant
+    experimental_unit: null
+    explanatory_variables: downstream process parameters
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0200
+  scope: extension
+  objective_id: optimization
+  domain_ids:
+  - downstream
+  - economics
+  question: Which feasible downstream process sequence minimizes cost while meeting purity, recovery and throughput constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: cost
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: purity, recovery and throughput constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0201
+  scope: extension
+  objective_id: optimization
+  domain_ids:
+  - formulation
+  question: Which excipient concentrations maximize product stability subject to specified formulation constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: product stability
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified formulation constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0202
+  scope: extension
+  objective_id: explanation
+  domain_ids:
+  - formulation
+  question: What is the effect of a controlled storage or handling condition on a specified degradation rate?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified degradation rate
+    experimental_unit: null
+    explanatory_variables: a controlled storage or handling condition
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0203
+  scope: extension
+  objective_id: prediction
+  domain_ids:
+  - formulation
+  question: Which initial product attributes predict a specified degradation endpoint during storage?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: Which initial product attributes predict a specified degradation endpoint during storage
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0204
+  scope: extension
+  objective_id: explanation
+  domain_ids:
+  - formulation
+  question: What is the effect of a controlled container-closure or delivery-device change on a specified product quality
+    attribute?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified product quality attribute
+    experimental_unit: null
+    explanatory_variables: a controlled container-closure or delivery-device change
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0205
+  scope: extension
+  objective_id: association
+  domain_ids:
+  - formulation
+  - downstream
+  question: How is upstream or downstream process history associated with a specified formulation stability endpoint?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified formulation stability endpoint
+    experimental_unit: null
+    explanatory_variables: upstream or downstream process history
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0206
+  scope: extension
+  objective_id: optimization
+  domain_ids:
+  - formulation
+  question: Which storage and handling conditions maintain all specified quality attributes over a specified shelf life?
+  pattern_ids:
+  - SQP-038
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: all specified quality attributes over a specified shelf life
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0207
+  scope: extension
+  objective_id: optimization
+  domain_ids:
+  - viral-vector
+  question: Which process conditions maximize a specified viral-vector potency or yield endpoint subject to specified
+    vector quality constraints?
+  pattern_ids:
+  - SQP-020
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: a specified viral-vector potency or yield endpoint
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: specified vector quality constraints
+    evidence_standard: specified objective, feasible decisions, constraints and validation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0208
+  scope: extension
+  objective_id: explanation
+  domain_ids:
+  - viral-vector
+  question: What is the effect of a controlled transfection parameter on viral-vector or recombinant-product yield?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: viral-vector or recombinant-product yield
+    experimental_unit: null
+    explanatory_variables: a controlled transfection parameter
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0209
+  scope: extension
+  objective_id: prediction
+  domain_ids:
+  - vaccine
+  question: Which cell and process attributes predict a specified vaccine potency or antigen quality endpoint?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: Which cell and process attributes predict a specified vaccine potency or antigen quality endpoint
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0210
+  scope: extension
+  objective_id: prediction
+  domain_ids:
+  - cell-therapy
+  question: Which donor and culture characteristics predict a specified cell-therapy potency endpoint?
+  pattern_ids:
+  - SQP-013
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: prediction
+    target_or_estimand: Which donor and culture characteristics predict a specified cell-therapy potency endpoint
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: held-out new experimental units; no outcome leakage
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0211
+  scope: extension
+  objective_id: explanation
+  domain_ids:
+  - cell-therapy
+  question: What is the effect of a controlled expansion, activation or differentiation condition on a specified cell-therapy
+    potency endpoint?
+  pattern_ids:
+  - SQP-010
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: a specified cell-therapy potency endpoint
+    experimental_unit: null
+    explanatory_variables: a controlled expansion, activation or differentiation condition
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: controlled intervention or explicit causal identification; mechanistic evidence where applicable
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0212
+  scope: extension
+  objective_id: association
+  domain_ids:
+  - cultivated-cells
+  question: Which process variables are associated with a specified cultivated-cell biomass, composition, differentiation
+    or food-quality endpoint?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: a specified cultivated-cell biomass, composition, differentiation or food-quality endpoint
+    experimental_unit: null
+    explanatory_variables: process variables
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+- id: SQ-0213
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids:
+  - productivity
+  question: What is the maximum observed product titer within a culture run?
+  pattern_ids:
+  - SQP-001
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: maximum observed product titer
+    experimental_unit: culture run
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: descriptive measurement or calculation
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Added in
+    gap review.'
+- id: SQ-0214
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - seed-train
+  - growth
+  - productivity
+  question: How is inoculation density associated with a specified production-run outcome across comparable runs?
+  pattern_ids:
+  - SQP-007
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: production-run outcome association with inoculation density
+    experimental_unit: null
+    explanatory_variables: inoculation density
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Added in
+    gap review.'
+- id: SQ-0215
+  scope: core-upstream
+  objective_id: association
+  domain_ids:
+  - experimental-design
+  question: Which measured pre-exposure covariates could confound a specified exposure–outcome association under a stated
+    causal model?
+  pattern_ids:
+  - SQP-028
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: association
+    target_or_estimand: candidate pre-exposure confounders
+    experimental_unit: null
+    explanatory_variables: null
+    comparator: null
+    temporal_scope: null
+    constraints: null
+    evidence_standard: observational association; no causal inference
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Added in
+    gap review.'

@@ -1,0 +1,7 @@
+run,day,vcd,titer,viability,harvest
+R01,0,0.5,0.1,99,False
+R01,1,2,0.3,98,False
+R01,2,5,0.7,98,False
+R01,3,8,1.1,97,False
+R01,4,7,1.9,95,False
+R01,5,6,2.4,91,True

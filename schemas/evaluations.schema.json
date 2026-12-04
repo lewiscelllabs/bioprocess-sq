@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "status",
+    "evaluations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "instance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataset_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "eligibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "analysis_plan": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_output": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance_criterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "oracle": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "split_policy": {
+            "type": "string"
+          },
+          "execution_status": {
+            "enum": [
+              "planned",
+              "executed-synthetic"
+            ]
+          },
+          "oracle_status": {
+            "enum": [
+              "not-materialized",
+              "numeric-or-categorical-fixture"
+            ]
+          },
+          "runner": {
+            "enum": [
+              "baseline",
+              "characterization"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "instance_id",
+          "dataset_ref",
+          "eligibility",
+          "analysis_plan",
+          "expected_output",
+          "metric",
+          "acceptance_criterion",
+          "oracle",
+          "tolerance",
+          "split_policy",
+          "execution_status",
+          "oracle_status"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "execution_status": {
+                  "const": "executed-synthetic"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "dataset_ref": {
+                  "type": "string"
+                },
+                "oracle": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "tolerance": {
+                  "type": "number"
+                },
+                "oracle_status": {
+                  "const": "numeric-or-categorical-fixture"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "oracle_status": {
+                  "const": "not-materialized"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

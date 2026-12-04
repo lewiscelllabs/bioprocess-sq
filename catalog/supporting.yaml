@@ -1,0 +1,15 @@
+supporting:
+- id: SQ-0138
+  scope: core-upstream
+  objective_id: forecasting
+  domain_ids:
+  - process-control
+  question: How does forecast error for a specified outcome vary with forecast horizon and observed history length?
+  pattern_ids: []
+  pattern_review_status: pending
+  review_status: pending
+  disposition: supporting model validation; excluded from scientific counts
+  reason: Forecast-error sensitivity is an evaluation of a forecasting method, not a bioprocess outcome.
+schema_version: 0.4.0
+catalog_version: 0.4.0-review
+status: human-review-pending

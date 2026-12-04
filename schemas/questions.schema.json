@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "status",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SQ-[0-9]{4,}$"
+          },
+          "scope": {
+            "enum": [
+              "core-upstream",
+              "extension"
+            ]
+          },
+          "objective_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pattern_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "pattern_review_status": {
+            "enum": [
+              "pending",
+              "proposed",
+              "reviewed"
+            ]
+          },
+          "review_status": {
+            "enum": [
+              "pending",
+              "reviewed",
+              "approved"
+            ]
+          },
+          "signature": {
+            "type": "object",
+            "required": [
+              "objective_id",
+              "target_or_estimand",
+              "experimental_unit",
+              "explanatory_variables",
+              "comparator",
+              "temporal_scope",
+              "constraints",
+              "evidence_standard",
+              "signature_status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "objective_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target_or_estimand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "experimental_unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "explanatory_variables": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "comparator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "temporal_scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "constraints": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_standard": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "signature_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "review_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "objective_id",
+          "domain_ids",
+          "question",
+          "pattern_ids",
+          "pattern_review_status",
+          "review_status",
+          "signature",
+          "review_note"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

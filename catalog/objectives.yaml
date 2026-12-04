@@ -1,0 +1,34 @@
+schema_version: 0.4.0
+catalog_version: 0.4.0-review
+status: human-review-pending
+objectives:
+- id: characterization
+  label: Characterization
+  definition: Describe measured or derived properties of a defined experimental unit.
+- id: comparison
+  label: Comparison
+  definition: Quantify differences or agreement between defined groups or measurements.
+- id: association
+  label: Association
+  definition: Estimate statistical relationships without asserting causality.
+- id: explanation
+  label: Causal and mechanistic explanation
+  definition: Assess controlled effects, causal evidence or biological mechanisms.
+- id: state-estimation
+  label: State estimation
+  definition: Infer a present or latent process state from available observations.
+- id: prediction
+  label: Prediction
+  definition: Predict an outcome for an unseen experimental unit from available inputs.
+- id: forecasting
+  label: Forecasting
+  definition: Predict a future state or event from a defined information cutoff.
+- id: diagnosis
+  label: Diagnosis and RCA
+  definition: Identify deviations, candidate causes and evidence for failure or recovery.
+- id: optimization
+  label: Optimization and experimental design
+  definition: Select feasible interventions, operating conditions or informative experiments.
+- id: transfer
+  label: Generalization and transfer
+  definition: Assess reproducibility and transfer across experimental contexts.

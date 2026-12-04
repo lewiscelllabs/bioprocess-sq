@@ -1,0 +1,100 @@
+[
+  {
+    "instance_id": "SQI-0001",
+    "actual": 8.0,
+    "expected": 8.0,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0002",
+    "actual": 2.4,
+    "expected": 2.4,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0003",
+    "actual": 91.0,
+    "expected": 91.0,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0004",
+    "actual": 0.40000000000000013,
+    "expected": 0.4,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0005",
+    "actual": 0.2,
+    "expected": 0.2,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0006",
+    "actual": 6.0,
+    "expected": 6.0,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0007",
+    "actual": 0.2999999999999998,
+    "expected": 0.3,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0008",
+    "actual": 2.383232787117382e-15,
+    "expected": 0.0,
+    "baseline_rmse": 0.7155417527999326,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0009",
+    "actual": 7.944109290391273e-16,
+    "expected": 0.0,
+    "baseline_rmse": 2.4094297172775136,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0010",
+    "actual": "B",
+    "expected": "B",
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0011",
+    "actual": 3.0,
+    "expected": 3,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0012",
+    "actual": -0.2999999999999998,
+    "expected": -0.3,
+    "baseline_rmse": null,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0013",
+    "actual": 6.58091663042722e-15,
+    "expected": 0.0,
+    "baseline_rmse": 1.7888543819998317,
+    "passed": true
+  },
+  {
+    "instance_id": "SQI-0014",
+    "actual": 3.0,
+    "expected": 3,
+    "baseline_rmse": null,
+    "passed": true
+  }
+]

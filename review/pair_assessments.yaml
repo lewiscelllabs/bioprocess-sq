@@ -1,0 +1,352 @@
+status: preliminary-not-independent
+assessments:
+- left_id: SQ-0125
+  right_id: SQ-0127
+  relation: distinct
+  rationale: 'Different forecast targets: viability versus titer.'
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0124
+  right_id: SQ-0125
+  relation: distinct
+  rationale: VCD versus viability.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0034
+  right_id: SQ-0035
+  relation: distinct
+  rationale: Basal medium versus feed formulation.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0053
+  right_id: SQ-0091
+  relation: distinct
+  rationale: Observational association versus controlled intervention.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0127
+  right_id: SQ-0128
+  relation: partial_overlap
+  rationale: A fixed future time can coincide with harvest, but harvest may be event-defined.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0124
+  right_id: SQ-0127
+  relation: distinct
+  rationale: VCD versus titer.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0125
+  right_id: SQ-0126
+  relation: distinct
+  rationale: Viability versus extracellular metabolite.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0002
+  right_id: SQ-0015
+  relation: distinct
+  rationale: Different peak endpoints.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0128
+  right_id: SQ-0129
+  relation: distinct
+  rationale: Harvest titer versus quality attribute.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0126
+  right_id: SQ-0127
+  relation: distinct
+  rationale: Metabolite versus product titer.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0130
+  right_id: SQ-0131
+  relation: partial_overlap
+  rationale: Nutrient and inhibitory metabolite may coincide, but depletion and accumulation
+    criteria differ.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0110
+  right_id: SQ-0111
+  relation: distinct
+  rationale: Titer versus quality attribute.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0038
+  right_id: SQ-0039
+  relation: distinct
+  rationale: Productivity versus viability groups; clone versus run context.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0128
+  right_id: SQ-0133
+  relation: distinct
+  rationale: Harvest value versus time to criterion.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0057
+  right_id: SQ-0166
+  relation: distinct
+  rationale: Association versus constrained decision.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0001
+  right_id: SQ-0002
+  relation: distinct
+  rationale: Peak magnitude versus peak time.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0178
+  right_id: SQ-0179
+  relation: distinct
+  rationale: Cost versus resource consumption objective.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0124
+  right_id: SQ-0126
+  relation: distinct
+  rationale: VCD versus metabolite.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0125
+  right_id: SQ-0128
+  relation: distinct
+  rationale: Viability versus harvest titer.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0160
+  right_id: SQ-0178
+  relation: partial_overlap
+  rationale: Medium cost versus total acceptable-product cost; objectives may align
+    only in restricted context.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0108
+  right_id: SQ-0109
+  relation: distinct
+  rationale: Different state targets.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0143
+  right_id: SQ-0144
+  relation: partial_overlap
+  rationale: Material additions may also be control operations; distinguish planned
+    recipe from control actions.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0015
+  right_id: SQ-0213
+  relation: distinct
+  rationale: Time versus magnitude.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0053
+  right_id: SQ-0119
+  relation: distinct
+  rationale: Association versus new-run prediction.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0125
+  right_id: SQ-0133
+  relation: distinct
+  rationale: Future viability value versus event time.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0094
+  right_id: SQ-0095
+  relation: distinct
+  rationale: pH versus DO intervention.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0101
+  right_id: SQ-0102
+  relation: distinct
+  rationale: Productivity versus quality mechanism.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0001
+  right_id: SQ-0213
+  relation: distinct
+  rationale: VCD versus titer.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0129
+  right_id: SQ-0133
+  relation: distinct
+  rationale: Quality outcome versus event time.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0011
+  right_id: SQ-0012
+  relation: partial_overlap
+  rationale: Cell-specific uptake and volumetric oxygen uptake differ; oxygen may
+    be a selected metabolite.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0127
+  right_id: SQ-0133
+  relation: distinct
+  rationale: Titer value versus time to criterion.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0002
+  right_id: SQ-0051
+  relation: distinct
+  rationale: Peak time versus association with time to a specified VCD.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0133
+  right_id: SQ-0135
+  relation: distinct
+  rationale: Event time versus failure probability.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0124
+  right_id: SQ-0128
+  relation: distinct
+  rationale: VCD versus harvest titer.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0005
+  right_id: SQ-0006
+  relation: distinct
+  rationale: Net growth versus death rate.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0186
+  right_id: SQ-0187
+  relation: distinct
+  rationale: Medium performance versus process-intervention effect.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0003
+  right_id: SQ-0005
+  relation: distinct
+  rationale: Maximum estimated rate versus interval rate.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0091
+  right_id: SQ-0119
+  relation: distinct
+  rationale: Controlled effect versus prediction.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0125
+  right_id: SQ-0129
+  relation: distinct
+  rationale: Viability versus product quality.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0006
+  right_id: SQ-0011
+  relation: distinct
+  rationale: Death rate versus metabolite flux.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0126
+  right_id: SQ-0128
+  relation: distinct
+  rationale: Metabolite versus harvest titer.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0124
+  right_id: SQ-0133
+  relation: distinct
+  rationale: VCD value versus event time.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0125
+  right_id: SQ-0132
+  relation: distinct
+  rationale: Viability value versus time to threshold.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0168
+  right_id: SQ-0174
+  relation: partial_overlap
+  rationale: Setpoints and conditions may overlap; outcome must be bound to cell-specific
+    productivity before matching.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0130
+  right_id: SQ-0132
+  relation: distinct
+  rationale: Nutrient depletion versus viability threshold.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0053
+  right_id: SQ-0214
+  relation: partial_overlap
+  rationale: Inoculation density can be part of seed-train context, but production
+    inoculation density is not necessarily a seed-stage condition.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0054
+  right_id: SQ-0085
+  relation: distinct
+  rationale: Association after adjustment versus controlled dose-response.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0056
+  right_id: SQ-0086
+  relation: distinct
+  rationale: Observational statistical interaction versus controlled interaction effect.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0055
+  right_id: SQ-0098
+  relation: distinct
+  rationale: Associated acceptable range versus experimentally established limiting
+    concentration.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0114
+  right_id: SQ-0128
+  relation: distinct
+  rationale: Pre-inoculation prediction versus forecast during culture.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0082
+  right_id: SQ-0156
+  relation: partial_overlap
+  rationale: Quality deviation may define a failure; comparison and confounding requirements
+    differ.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0184
+  right_id: SQ-0215
+  relation: distinct
+  rationale: Adjusted estimate versus identification of potential confounders.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0185
+  right_id: SQ-0194
+  relation: distinct
+  rationale: Independent replication versus effect change after harmonization.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0001
+  right_id: SQ-0031
+  relation: distinct
+  rationale: Within-run descriptive maximum versus between-host comparison.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0139
+  right_id: SQ-0140
+  relation: distinct
+  rationale: Earliest divergence time versus abnormal-variable identification.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0151
+  right_id: SQ-0153
+  relation: distinct
+  rationale: Evidence supporting cause versus intervention effect on recurrence.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
+- left_id: SQ-0120
+  right_id: SQ-0159
+  relation: distinct
+  rationale: Predict untested formulation outcome versus select optimal concentrations.
+  reviewer: LLM preliminary critic (same model)
+  human_decision: null
