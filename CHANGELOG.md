@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep explorer coverage labels readable in a horizontally scrollable matrix with a pinned objective column.
 - Show planned and synthetic evaluation counts as fractions in the catalog explorer, with accessible help on both tiles.
 - Document scientific review and scoped releases, and add explorer help for catalog version and review status.
 - Link explorer overview counts to their source YAML on GitHub, using the build commit when available.

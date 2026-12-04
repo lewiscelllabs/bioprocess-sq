@@ -6,6 +6,63 @@ const {once} = require("node:events");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 
+async function assertCoverageMatrix(page, index) {
+    const matrix = page.getByRole("region", {name: "Scrollable objective by domain coverage"});
+    const table = matrix.getByRole("table");
+    const objective = Object.keys(index.objectives)[0];
+    const [domain, count] = Object.entries(index.coverage[objective]).filter(([, total]) => total > 0).at(-1);
+    const objectiveLabel = index.objectives[objective].label;
+    const domainLabel = index.domains[domain].label;
+    const cell = table.getByRole("button", {name: objectiveLabel + ", " + domainLabel + ": " + count, exact: true});
+    const expectedIds = index.questions.filter(sq => sq.objective_id === objective && sq.domain_ids.includes(domain))
+        .map(sq => sq.id).sort();
+
+    for (const [width, key] of [[1280, "Enter"], [320, "Space"]]) {
+        await page.setViewportSize({width, height: 850});
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            "The page should fit at " + width + " px");
+        assert(await matrix.evaluate(node => node.scrollWidth > node.clientWidth),
+            "The matrix should scroll locally at " + width + " px");
+
+        const splitWords = await table.locator("th").evaluateAll(headers => headers.flatMap(header => {
+            const label = header.firstChild;
+            return Array.from(label.textContent.matchAll(/\S+/g)).filter(word => {
+                const range = document.createRange();
+                range.setStart(label, word.index);
+                range.setEnd(label, word.index + word[0].length);
+                return range.getClientRects().length !== 1;
+            }).map(word => word[0]);
+        }));
+        assert.deepEqual(splitWords, [], "Header words should stay intact at " + width + " px");
+
+        await matrix.evaluate(node => { node.scrollLeft = 0; node.scrollTop = 0; });
+        await matrix.focus();
+        await page.keyboard.press("ArrowRight");
+        await page.waitForFunction(() => document.getElementById("matrix").scrollLeft > 0);
+        await page.keyboard.press("Tab");
+        assert(await table.getByRole("button").first().evaluate(button => button === document.activeElement));
+
+        await cell.focus();
+        const rowHeader = table.getByRole("rowheader", {name: objectiveLabel, exact: true});
+        const columnHeader = table.getByRole("columnheader", {name: domainLabel, exact: true});
+        const frame = await matrix.boundingBox();
+        const pinned = await rowHeader.boundingBox();
+        const column = await columnHeader.boundingBox();
+        const button = await cell.boundingBox();
+        assert(Math.abs(pinned.x - frame.x) <= 2, "The objective label should stay at the left edge");
+        assert(button.x >= pinned.x + pinned.width && button.x + button.width <= frame.x + frame.width,
+            "Keyboard focus should bring the count into view beside the pinned label");
+        assert(button.x >= column.x && button.x + button.width <= column.x + column.width,
+            "The count should be aligned with its domain header");
+
+        await page.keyboard.press(key);
+        assert.deepEqual(await page.locator("#results details[id^=SQ-]").evaluateAll(nodes =>
+            nodes.map(node => node.id).sort()), expectedIds);
+        await page.getByRole("button", {name: "Clear search and filters"}).click();
+    }
+    await page.setViewportSize({width: 390, height: 850});
+}
+
 async function test() {
     const file = process.argv[2] || "explorer/index.html";
     const sourceBase = process.env.CATALOG_SOURCE_BASE;
@@ -132,12 +189,7 @@ async function test() {
         assert.equal(await page.locator("#results details[id^=SQ-]").count(), index.counts.questions);
         assert.equal(await page.locator("#support details").count(), index.counts.supporting);
         assert.equal(await page.getByRole("table").count(), 1);
-        const cell = page.getByRole("table").getByRole("button").first();
-        const expected = Number(await cell.textContent());
-        await cell.focus();
-        await page.keyboard.press("Enter");
-        assert.equal(await page.locator("#results details").count(), expected);
-        await page.getByRole("button", {name: "Clear search and filters"}).click();
+        await assertCoverageMatrix(page, index);
         await page.getByLabel("Browse by").selectOption("domain");
         assert.equal(await page.locator("#results details").count(), index.counts.questions);
         const search = page.getByRole("searchbox");
@@ -170,7 +222,7 @@ async function test() {
         }
         assert.deepEqual(errors, []);
         assert.deepEqual(network, sourceBase ? [url] : []);
-        console.log(`Chromium checks passed at 390 px (${sourceBase ? projectPath : "offline"}).`);
+        console.log(`Chromium checks passed at 320, 390, and 1280 px (${sourceBase ? projectPath : "offline"}).`);
     } finally {
         await browser?.close();
         server?.close();
