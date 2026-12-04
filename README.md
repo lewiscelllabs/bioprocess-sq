@@ -34,6 +34,8 @@ The validator checks schema compliance, stable identifiers, references, objectiv
 
 ## Scientific review
 
+See the [catalog review and release guide](docs/catalog-review.md) for recording scientific decisions and releasing an approved scope.
+
 Candidate retrieval and LLM equivalence proposals should be followed by a critic pass and human adjudication (equivalent, narrower, broader, partial overlap, distinct). The included lexical retrieval tool is a prototype, not a deployed LLM service. Preserve stable IDs and document changes in meaning. Reuse a narrower question as an instance only when its intended evidence and estimand align with the canonical question. Structural checks and synthetic answers are not human scientific approval. Test scientific utility using representative experimental data separately.
 
 ## Deferred

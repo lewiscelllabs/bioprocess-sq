@@ -13,6 +13,9 @@ a { color: #15594f; }
 .charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-bottom: .8rem; }
 .cards > div, .charts > div, details, form { background: white; border: 1px solid #c4d4cf; border-radius: .45rem; padding: .65rem .85rem; }
 .cards dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.cards .card-help { border: 0; padding: 0; margin: .25rem 0 0; font-size: .9rem; font-weight: 400; }
+.card-help summary { width: fit-content; min-height: 24px; color: #15594f; }
+.card-help p { margin: .25rem 0; }
 .bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; margin-bottom: .25rem; }
 .bar button { text-align: left; }
 progress { width: 4rem; accent-color: #1a6357; }
