@@ -1,23 +1,61 @@
 "use strict";
 const assert = require("node:assert/strict");
+const {readFileSync} = require("node:fs");
+const {createServer} = require("node:http");
+const {once} = require("node:events");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 
 async function test() {
-    const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+    const file = process.argv[2] || "explorer/index.html";
+    const sourceBase = process.env.CATALOG_SOURCE_BASE;
+    const projectPath = "/bioprocess-sq/";
+    let server;
+    let browser;
     try {
-        const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: true});
+        let url = pathToFileURL(file).href;
+        if (sourceBase) {
+            const html = readFileSync(file);
+            server = createServer((request, response) => {
+                if (request.url !== projectPath) {
+                    response.writeHead(404).end();
+                    return;
+                }
+                response.writeHead(200, {"Content-Type": "text/html; charset=utf-8"}).end(html);
+            });
+            server.listen(0, "127.0.0.1");
+            await once(server, "listening");
+            url = `http://127.0.0.1:${server.address().port}${projectPath}`;
+        }
+        browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+        const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: !sourceBase});
         const errors = [];
         const network = [];
         page.on("request", request => {
             if (/^https?:/.test(request.url())) network.push(request.url());
         });
         page.on("pageerror", error => errors.push(error.message));
-        const url = pathToFileURL(process.argv[2] || "explorer/index.html").href;
         await page.goto(url + "#SQI-0134");
+        const expectedSha = process.env.EXPECTED_BUILD_SHA;
+        if (expectedSha) {
+            assert.equal(await page.locator("#build-provenance code").textContent(), expectedSha);
+            assert.match(await page.locator("#build-provenance").textContent(), /release tag:/i);
+        }
         const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        assert(await page.locator("#cards").getByText(index.catalog_version, {exact: true}).isVisible());
         assert(await page.locator("#SQ-0130[open] #SQI-0134[open]").isVisible());
         assert(await page.locator("#SQI-0134").getByRole("heading", {name: "Evaluation plan", exact: true}).isVisible());
+        const expectedBase = sourceBase || "../catalog/";
+        const question = page.locator("#SQ-0130");
+        const instance = page.locator("#SQI-0134");
+        assert.equal(await question.getByRole("link", {name: "Source YAML", exact: true}).first().getAttribute("href"),
+            expectedBase + "questions.yaml");
+        assert.equal(await instance.getByRole("link", {name: "Source YAML", exact: true}).getAttribute("href"),
+            expectedBase + "instances.yaml");
+        assert.equal(await instance.getByRole("link", {name: "Evaluation source YAML", exact: true}).getAttribute("href"),
+            expectedBase + "evaluations.yaml");
+        await instance.getByRole("link", {name: "Link to SQI-0134"}).click();
+        assert.equal(page.url(), url + "#SQI-0134");
         assert.equal(await page.locator("#results details[id^=SQ-]").count(), index.counts.questions);
         assert.equal(await page.locator("#support details").count(), index.counts.supporting);
         assert.equal(await page.getByRole("table").count(), 1);
@@ -33,6 +71,7 @@ async function test() {
         await search.fill("glucose through day 5 and follow-up to day 10");
         assert.equal(await page.locator("#results details").first().getAttribute("id"), "SQ-0130");
         assert(await page.locator("#results mark").first().isVisible());
+        if (sourceBase) assert.equal(index.semantic?.version, 1);
         if (index.semantic) {
             assert.match(await page.locator("#search-mode").textContent(), /Semantic and lexical/);
             await search.fill("Foresee food supply disappearance");
@@ -48,10 +87,11 @@ async function test() {
         assert(await page.getByText("No matching questions.").isVisible());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.deepEqual(errors, []);
-        assert.deepEqual(network, []);
-        console.log("Offline Chromium checks passed at 390 px.");
+        assert.deepEqual(network, sourceBase ? [url] : []);
+        console.log(`Chromium checks passed at 390 px (${sourceBase ? projectPath : "offline"}).`);
     } finally {
-        await browser.close();
+        await browser?.close();
+        server?.close();
     }
 }
 test().catch(error => { console.error(error); process.exitCode = 1; });

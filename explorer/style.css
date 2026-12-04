@@ -39,3 +39,5 @@ summary small { display: block; margin-left: 1rem; color: #3b5650; }
 .details-body dd { margin: 0 0 .25rem; white-space: pre-wrap; }
 mark { background: #ffe39a; color: #362500; }
 .evidence { color: #34534d; font-size: .92rem; margin: .35rem 0 .35rem 1rem; }
+
+#build-provenance code { overflow-wrap: anywhere; }

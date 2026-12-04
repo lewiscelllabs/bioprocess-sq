@@ -29,3 +29,30 @@ A supplied index with a mismatched input digest, revision, format, or vector int
 ## Retrieval benchmark
 
 Run `node tests/catalog_explorer.cjs` after building the explorer. It reports embedded index size, warmed per-query Node latency, and Recall@5 for the six original lexical fixtures and four curated paraphrases. Two paraphrases share no words with their canonical question. These targeted regression fixtures measure expected behavior on this catalog snapshot. Representative query accuracy still needs independent evaluation.
+
+## GitHub Pages release
+
+**Catalog validation** builds the project site on pull requests and tests it at the `/bioprocess-sq/` path. Both the site and the offline artifact rebuild the semantic search index from the current catalog and embed it in a self-contained `index.html`. Hosted source links point to the corresponding YAML at the build commit on GitHub. The downloadable `catalog-explorer` artifact retains local source links.
+
+The overview shows the version declared in the catalog YAML. Builds from a Git checkout also show the full checkout SHA and the nearest reachable version tag (names starting with a digit or with `v` followed by a digit). When the tag points to an earlier commit, the explorer labels it as the previous release. Local builds can include uncommitted edits.
+
+### One-time setup for repository administrators
+
+Complete this checklist once, after the lab approves public release. The workflow and the approved rights notice must be on `main` before the first deployment can succeed.
+
+1. Confirm the repository contents and history are cleared for public release. Confirm the formal rights holders, years, attribution to Lewis CellLabs and the University of Georgia in Athens, and wording for copyright and reuse with the lab and the appropriate UGA office. Add the approved plain-text notice in `explorer/rights.txt` for the code, catalog, documentation, and generated explorer as applicable. The generator includes the notice in the footer. Preserve third-party notices and have the authorized maintainer add any approved license. [UGA intellectual property policy](https://research.uga.edu/documents/intellectual-property/)
+2. In **Settings → General → Danger Zone → Change repository visibility**, select **Public** and complete GitHub's confirmation. Private Pages is unavailable for this repository. If organization policy blocks the change, ask an organization owner.
+3. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. If this option is unavailable, ask an organization owner to check **Organization Settings → Member privileges → Pages creation** and the Actions policy. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. In **Settings → Secrets and variables → Actions → Variables**, add the repository variable `PUBLISH_EXPLORER` with the value `true`. In **Settings → Environments → github-pages**, restrict deployments to `main` if available and configure any required reviewers.
+
+### Verify the first deployment
+
+Once setup is complete, merging the workflow to `main` triggers the first deployment. If the workflow was already merged before setup was complete, open **Actions → Catalog validation → Run workflow**, select `main`, and run it. A designated reviewer can approve the `github-pages` deployment if required.
+
+In **Settings → Pages → Visit site**, open the explorer signed out. Check search, filters, record fragments, and source links. Confirm the catalog version and commit SHA agree with the build recorded in Actions. The deployment job provides the site URL.
+
+### Routine updates and recovery
+
+Catalog changes merged to `main` rebuild and redeploy automatically after validation passes. If validation requires a generated summary or instance index refresh, merging the refresh triggers another run. If a release tag is pushed after deployment, or if you need to rebuild the latest catalog, dispatch **Catalog validation** on `main`.
+
+Add **Open catalog explorer** to the repository README when the lab clears the announcement. The deployed project URL is publicly accessible and may be indexed.

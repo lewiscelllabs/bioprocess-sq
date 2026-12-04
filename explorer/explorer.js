@@ -148,6 +148,7 @@ function matches(sq, filters) {
 }
 
 function mount(index) {
+    const catalogSourceBase = index.catalog_source_base || "../catalog/";
     const byId = id => document.getElementById(id);
     function element(tag, text, parent) {
         const node = document.createElement(tag);
@@ -182,6 +183,15 @@ function mount(index) {
         for (const value of available) option(select, value, label(key, value));
     }
 
+    const provenance = index.build_provenance;
+    if (provenance) {
+        const details = byId("build-provenance");
+        const tag = provenance.release_tag;
+        const release = tag ? (provenance.at_release ? "Release tag: " : "Previous release tag: ") + tag
+            : "Release tag: none found";
+        details.append(release + " · Commit: ");
+        element("code", provenance.sha, details);
+    }
     const counts = index.counts;
     const cards = [
         ["Catalog version", index.catalog_version], ["Canonical SQs", counts.questions],
@@ -266,7 +276,7 @@ function mount(index) {
         const nav = element("p", null, parent);
         link(nav, "Link to " + record.id, "#" + record.id);
         nav.append(" · ");
-        link(nav, "Source YAML", "../catalog/" + collection + ".yaml");
+        link(nav, "Source YAML", catalogSourceBase + collection + ".yaml");
     }
     function highlight(parent, text, words) {
         // Token normalization provides highlighting for acronyms and single-word synonyms.
@@ -325,7 +335,7 @@ function mount(index) {
                 element("h3", "Evaluation plan", section);
                 if (evaluation) {
                     fields(section, evaluation);
-                    link(section, "Evaluation source YAML", "../catalog/evaluations.yaml");
+                    link(section, "Evaluation source YAML", catalogSourceBase + "evaluations.yaml");
                 } else {
                     element("p", "No linked evaluation plan.", section);
                 }

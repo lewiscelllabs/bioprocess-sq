@@ -49,6 +49,12 @@ class CatalogExplorerTests(unittest.TestCase):
         payload = first.split('type="application/json">', 1)[1].split("</script>", 1)[0]
         self.assertEqual(json.loads(payload)["questions"][0]["question"], hostile)
 
+    def test_approved_rights_notice_is_rendered_as_text(self):
+        notice = "Copyright © Example <example@example.org>"
+        result = render(self.index, rights_notice=notice)
+        self.assertIn("<footer><p>Copyright © Example &lt;example@example.org&gt;</p></footer>", result)
+        self.assertNotIn("<footer>", render(self.index))
+
     def test_broken_reference(self):
         with tempfile.TemporaryDirectory() as temp:
             catalog = Path(temp) / "catalog"

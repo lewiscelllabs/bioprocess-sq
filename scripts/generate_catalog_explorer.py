@@ -1,9 +1,11 @@
 """Build a standalone read-only HTML view of the authoritative catalog."""
 import argparse
 from collections import Counter
+from html import escape
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 from jsonschema import Draft202012Validator
@@ -78,27 +80,46 @@ def build_index(catalog=CATALOG, schemas=ROOT / "schemas"):
     }
 
 
-def render(index):
+def build_provenance(root=ROOT):
+    if not (root / ".git").exists():
+        return None
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    description = subprocess.run(
+        ["git", "describe", "--tags", "--long", "--match", "v[0-9]*", "--match", "[0-9]*", sha],
+        cwd=root, text=True, capture_output=True, check=False,
+    )
+    if description.returncode != 0:
+        return {"sha": sha, "release_tag": None, "at_release": False}
+    tag, distance, _ = description.stdout.strip().rsplit("-", 2)
+    return {"sha": sha, "release_tag": tag, "at_release": distance == "0"}
+
+
+def render(index, *, source_base=None, rights_notice=""):
+    if source_base:
+        index = {**index, "catalog_source_base": source_base.rstrip("/") + "/"}
     data = json.dumps(index, ensure_ascii=True, allow_nan=False).replace("<", r"\u003c")
     assets = {
         "DATA": data,
+        "RIGHTS": f"<footer><p>{escape(rights_notice)}</p></footer>" if rights_notice else "",
         "STYLE": (SOURCES / "style.css").read_text(encoding="utf-8"),
         "SCRIPT": (SOURCES / "explorer.js").read_text(encoding="utf-8"),
     }
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
-    return re.sub(r"@@(DATA|STYLE|SCRIPT)@@", lambda match: assets[match[1]], template)
+    return re.sub(r"@@(DATA|STYLE|SCRIPT|RIGHTS)@@", lambda match: assets[match[1]], template)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
+    parser.add_argument("--catalog-source-base",
+                        help="Base URL for links to the hosted catalog YAML files")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
     parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
-        index = build_index()
+        index = {**build_index(), "build_provenance": build_provenance()}
         if not args.lexical_only:
             try:
                 cache = None
@@ -116,10 +137,12 @@ def main():
                 if args.write_semantic_index:
                     args.write_semantic_index.write_text(json.dumps(semantic, separators=(",", ":")) + "\n",
                                                         encoding="utf-8")
-        html = render(index)
+        notice_path = SOURCES / "rights.txt"
+        rights_notice = notice_path.read_text(encoding="utf-8").strip() if notice_path.is_file() else ""
+        html = render(index, source_base=args.catalog_source_base, rights_notice=rights_notice)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8", newline="\n")
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Catalog explorer: {exc}\n")
     print(f"Wrote {args.output}")
 
