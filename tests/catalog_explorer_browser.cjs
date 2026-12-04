@@ -92,6 +92,33 @@ async function test() {
         await page.locator('summary[aria-label="Catalog review help"]').tap();
         assert.equal(await reviewLink.count(), 0);
         const expectedBase = sourceBase || "../catalog/";
+        const githubBase = "https://github.com/lewiscelllabs/bioprocess-sq/blob/";
+        const fallbackText = /Overview source links use the default branch/;
+        async function assertOverviewSources(overviewBase, fallback) {
+            const cards = page.locator("#cards");
+            const sources = [
+                ["Canonical SQs", "questions.yaml"], ["Objectives", "objectives.yaml"],
+                ["Domains", "domains.yaml"], ["Patterns", "patterns.yaml"],
+                ["SQIs", "instances.yaml"], ["Evaluation plans", "evaluations.yaml"],
+                ["Evaluations planned", "evaluations.yaml"], ["Synthetic evaluations run", "evaluations.yaml"],
+            ];
+            for (const [title, file] of sources) {
+                const link = cards.getByRole("link", {name: title + " (" + file + ")", exact: true});
+                assert(await link.isVisible());
+                assert.equal(await link.getAttribute("href"), overviewBase + file);
+            }
+            for (const file of ["questions.yaml", "instances.yaml"]) {
+                const link = cards.getByRole("link", {name: file + " (SQs with instances)", exact: true});
+                assert.equal(await link.getAttribute("href"), overviewBase + file);
+            }
+            await cards.getByRole("link", {name: "Canonical SQs (questions.yaml)", exact: true}).focus();
+            await page.keyboard.press("Tab");
+            assert(await cards.getByRole("link", {name: "Objectives (objectives.yaml)", exact: true})
+                .evaluate(node => document.activeElement === node));
+            assert.equal(await page.getByText(fallbackText).isVisible(), fallback);
+        }
+        await assertOverviewSources(sourceBase || githubBase + (index.build_provenance?.sha || "main") + "/catalog/",
+            !sourceBase && !index.build_provenance?.sha);
         const question = page.locator("#SQ-0130");
         const instance = page.locator("#SQI-0134");
         assert.equal(await question.getByRole("link", {name: "Source YAML", exact: true}).first().getAttribute("href"),
@@ -132,6 +159,15 @@ async function test() {
         await search.fill("zzzxxyy");
         assert(await page.getByText("No matching questions.").isVisible());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        if (!sourceBase && index.build_provenance?.sha) {
+            const html = readFileSync(file, "utf8").replace(
+                /(<script id="catalog-data" type="application\/json">)([^<]*)/,
+                (_, open, json) => open + JSON.stringify({...JSON.parse(json), build_provenance: null})
+                    .replaceAll("<", "\\u003c"));
+            await page.goto("about:blank");
+            await page.setContent(html);
+            await assertOverviewSources(githubBase + "main/catalog/", true);
+        }
         assert.deepEqual(errors, []);
         assert.deepEqual(network, sourceBase ? [url] : []);
         console.log(`Chromium checks passed at 390 px (${sourceBase ? projectPath : "offline"}).`);

@@ -192,6 +192,19 @@ function mount(index) {
         details.append(release + " · Commit: ");
         element("code", provenance.sha, details);
     }
+    const overviewSourceBase = index.catalog_source_base ||
+        "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + (provenance?.sha || "main") + "/catalog/";
+    const overview = byId("cards");
+    if (!index.catalog_source_base && !provenance?.sha) {
+        overview.before(element("p",
+            "Overview source links use the default branch (main) because the build commit is unavailable."));
+    }
+    function overviewLink(parent, text, file, name) {
+        const link = element("a", text, parent);
+        link.href = overviewSourceBase + file;
+        link.setAttribute("aria-label", name);
+    }
+
     const counts = index.counts;
     function evaluationFraction(status) {
         return (index.evaluation_statuses[status] ?? 0) + " / " + counts.evaluations;
@@ -199,27 +212,39 @@ function mount(index) {
     const denominatorHelp = " The denominator is all evaluation records.";
     const reviewGuide = "https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md";
     const cards = [
-        ["Catalog version", index.catalog_version, {
+        ["Catalog version", index.catalog_version, null, {
             description: "The -review suffix identifies a catalog candidate awaiting scientific approval.",
             label: "Release checklist", section: "release-checklist",
-        }], ["Canonical SQs", counts.questions],
-        ["Objectives", counts.objectives], ["Domains", counts.domains], ["Patterns", counts.patterns],
-        ["SQIs", counts.instances], ["Evaluation plans", counts.evaluations],
-        ["Evaluations planned", evaluationFraction("planned"), {
+        }],
+        ["Canonical SQs", counts.questions, "questions.yaml"],
+        ["Objectives", counts.objectives, "objectives.yaml"],
+        ["Domains", counts.domains, "domains.yaml"],
+        ["Patterns", counts.patterns, "patterns.yaml"],
+        ["SQIs", counts.instances, "instances.yaml"],
+        ["Evaluation plans", counts.evaluations, "evaluations.yaml"],
+        ["Evaluations planned", evaluationFraction("planned"), "evaluations.yaml", {
             description: "Planned evaluations describe a test and lack a runnable fixture and reference answer." + denominatorHelp,
         }],
-        ["Synthetic evaluations run", evaluationFraction("executed-synthetic"), {
+        ["Synthetic evaluations run", evaluationFraction("executed-synthetic"), "evaluations.yaml", {
             description: "These evaluations ran on synthetic fixtures. A synthetic run does not establish experimental validity or human scientific approval." + denominatorHelp,
         }],
-        ["SQs with instances", index.covered + " / " + counts.questions], ["Catalog review", index.status, {
+        ["SQs with instances", index.covered + " / " + counts.questions],
+        ["Catalog review", index.status, null, {
             description: "This status applies to the catalog as a whole. Individual questions and instances can have different review statuses.",
             label: "Review scope and decisions", section: "review-scope-and-decisions",
         }],
     ];
-    for (const [title, value, help] of cards) {
-        const card = element("div", null, byId("cards"));
-        element("dt", title, card);
+    for (const [title, value, file, help] of cards) {
+        const card = element("div", null, overview);
+        const label = element("dt", file ? null : title, card);
+        if (file) overviewLink(label, title, file, title + " (" + file + ")");
         element("dd", value, card);
+        if (title === "SQs with instances") {
+            const sources = element("dd", "Sources: ", card);
+            overviewLink(sources, "questions.yaml", "questions.yaml", "questions.yaml (SQs with instances)");
+            sources.append(" and ");
+            overviewLink(sources, "instances.yaml", "instances.yaml", "instances.yaml (SQs with instances)");
+        }
         if (help) {
             const details = element("details", null, element("dd", null, card));
             details.className = "card-help";

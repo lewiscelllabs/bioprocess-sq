@@ -9,7 +9,7 @@ python scripts/generate_catalog_explorer.py
 
 Open `explorer/index.html` directly. The file bundles the catalog and can be used offline without a server. It includes the catalog content from the checkout it was generated from, so keep it within the same access boundary as the repository. After changing YAML, rebuild it. Do not commit the generated HTML. CI builds it for each run.
 
-Click an objective or scope bar or a coverage cell to set browser filters. Use **Browse by** to switch between the objective and domain groupings. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Source YAML links are relative to the local checkout and require that directory structure.
+Click an objective or scope bar or a coverage cell to set browser filters. Use **Browse by** to switch between the objective and domain groupings. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Per-record source YAML links are relative to the local checkout and require that directory structure.
 
 The overview shows **Evaluations planned** and **Synthetic evaluations run** as fractions of all evaluation records. Open the help on either tile with a click, tap, or Enter or Space while focused.
 
@@ -34,7 +34,7 @@ Run `node tests/catalog_explorer.cjs` after building the explorer. It reports em
 
 ## GitHub Pages release
 
-**Catalog validation** builds the project site on pull requests and tests it at the `/bioprocess-sq/` path. Both the site and the offline artifact rebuild the semantic search index from the current catalog and embed it in a self-contained `index.html`. Hosted source links point to the corresponding YAML at the build commit on GitHub. The downloadable `catalog-explorer` artifact retains local source links.
+**Catalog validation** builds the project site on pull requests and tests it at the `/bioprocess-sq/` path. Both the site and the offline artifact rebuild the semantic search index from the current catalog and embed it in a self-contained `index.html`. Overview tile labels link to the corresponding YAML on GitHub. The coverage tile links to both the questions and instances YAML files. Hosted and downloaded builds use the build commit for overview links when available. A build without commit metadata labels its default-branch fallback. In downloaded builds, per-record source links remain relative to the local checkout.
 
 The overview shows the version declared in the catalog YAML. Builds from a Git checkout also show the full checkout SHA and the nearest reachable version tag (names starting with a digit or with `v` followed by a digit). When the tag points to an earlier commit, the explorer labels it as the previous release. Local builds can include uncommitted edits.
 
