@@ -28,7 +28,7 @@ async function test() {
             url = `http://127.0.0.1:${server.address().port}${projectPath}`;
         }
         browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
-        const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: !sourceBase, hasTouch: true});
+        const page = await browser.newPage({viewport: {width: 390, height: 850}, hasTouch: true, offline: !sourceBase});
         const errors = [];
         const network = [];
         page.on("request", request => {
@@ -51,10 +51,10 @@ async function test() {
         ]) {
             const tile = page.locator("#cards > div").filter({has: page.getByText(title, {exact: true})});
             const expectedCount = evaluations.filter(evaluation => evaluation.execution_status === status).length;
-            assert.equal(await tile.locator("dd > span").textContent(), `${expectedCount} / ${evaluations.length}`);
+            assert.equal(await tile.locator("dd").first().textContent(), `${expectedCount} / ${evaluations.length}`);
             const help = tile.locator("summary");
             const text = tile.locator(".card-help p");
-            assert.equal(await help.textContent(), "About " + title.toLowerCase());
+            assert.equal(await help.getAttribute("aria-label"), title + " help");
             assert.equal(await text.isVisible(), false);
             await help.focus();
             await page.keyboard.press("Enter");
@@ -70,6 +70,27 @@ async function test() {
         }
         assert(await page.locator("#SQ-0130[open] #SQI-0134[open]").isVisible());
         assert(await page.locator("#SQI-0134").getByRole("heading", {name: "Evaluation plan", exact: true}).isVisible());
+        const guide = "https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md";
+        const versionHelp = page.locator('summary[aria-label="Catalog version help"]');
+        const releaseLink = page.getByRole("link", {name: "Release checklist"});
+        assert.equal(await releaseLink.count(), 0);
+        await versionHelp.focus();
+        await page.keyboard.press("Enter");
+        assert(await releaseLink.isVisible());
+        await page.keyboard.press("Tab");
+        assert(await releaseLink.evaluate(link => link === document.activeElement));
+        assert.equal(await releaseLink.getAttribute("href"), guide + "#release-checklist");
+        await versionHelp.click();
+        assert.equal(await releaseLink.count(), 0);
+        await versionHelp.click();
+        assert(await releaseLink.isVisible());
+        await versionHelp.click();
+        await page.locator('summary[aria-label="Catalog review help"]').tap();
+        const reviewLink = page.getByRole("link", {name: "Review scope and decisions"});
+        assert(await reviewLink.isVisible());
+        assert.equal(await reviewLink.getAttribute("href"), guide + "#review-scope-and-decisions");
+        await page.locator('summary[aria-label="Catalog review help"]').tap();
+        assert.equal(await reviewLink.count(), 0);
         const expectedBase = sourceBase || "../catalog/";
         const question = page.locator("#SQ-0130");
         const instance = page.locator("#SQI-0134");
