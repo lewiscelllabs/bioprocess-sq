@@ -76,6 +76,60 @@ function makeSearch(index) {
     };
 }
 
+function makeSemanticSearch(index) {
+    const semantic = index.semantic;
+    if (semantic?.version !== 1) return null;
+    const normalize = text => " " + (text.toLowerCase().match(/[a-z0-9]+/g) || []).join(" ") + " ";
+    const axes = semantic.axes.map(terms => terms.map(normalize));
+    const records = index.questions.map(sq => ({
+        sq,
+        fields: semantic.rows[sq.id].map((vector, position) => {
+            const instance = sq.instances[position - 1];
+            return {
+                vector,
+                norm: Math.sqrt(vector.reduce((sum, bit) => sum + bit, 0)),
+                text: instance?.question ?? sq.question,
+                child: instance?.id,
+            };
+        }),
+    }));
+    return query => {
+        const text = normalize(query);
+        const vector = axes.map(terms => Number(terms.some(term => text.includes(term))));
+        const norm = Math.sqrt(vector.reduce((sum, bit) => sum + bit, 0));
+        if (!norm) return [];
+        return records.flatMap(({sq, fields}) => {
+            let best;
+            for (const field of fields) {
+                if (!field.norm) continue;
+                const overlap = vector.reduce((sum, bit, i) => sum + bit * field.vector[i], 0);
+                const score = overlap / (norm * field.norm);
+                if (score > (best?.score ?? 0)) best = {text: field.text, child: field.child, score};
+            }
+            return best ? [{sq, score: best.score, evidence: [best]}] : [];
+        }).sort((a, b) => b.score - a.score || a.sq.id.localeCompare(b.sq.id));
+    };
+}
+
+function makeExplorerSearch(index) {
+    const lexical = makeSearch(index);
+    const semantic = makeSemanticSearch(index);
+    if (!semantic) return lexical;
+    return query => {
+        const matches = lexical(query);
+        if (!query.trim() || /^SQI?-\d+$/i.test(query.trim())) return matches;
+        const byId = new Map(matches.map((result, rank) => [
+            result.sq.id, {result, score: 1 / (5 + rank)},
+        ]));
+        semantic(query).forEach((result, rank) => {
+            const combined = byId.get(result.sq.id) ?? {result, score: 0};
+            combined.score += 0.6 * result.score / (5 + rank);
+            byId.set(result.sq.id, combined);
+        });
+        return [...byId.values()].sort((a, b) => b.score - a.score).map(({result}) => result);
+    };
+}
+
 const multiplicity = sq => sq.instances.length > 1 ? "2+" : String(sq.instances.length);
 const evaluationStatus = sqi => sqi.evaluation?.execution_status ?? "no evaluation plan";
 
@@ -101,7 +155,10 @@ function mount(index) {
         if (parent) parent.append(node);
         return node;
     }
-    const search = makeSearch(index);
+    const search = makeExplorerSearch(index);
+    if (index.semantic?.version === 1) {
+        byId("search-mode").textContent = "Semantic and lexical search. Queries stay in this browser.";
+    }
     const query = byId("query");
     const selects = {};
     const results = byId("results");
@@ -348,5 +405,5 @@ function mount(index) {
     reveal(location.hash.slice(1).toUpperCase());
 }
 
-if (typeof module !== "undefined") module.exports = {makeSearch, matches};
+if (typeof module !== "undefined") module.exports = {makeSearch, makeExplorerSearch, matches};
 else mount(JSON.parse(document.getElementById("catalog-data").textContent));

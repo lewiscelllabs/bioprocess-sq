@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from catalog_semantic_index import build_semantic_index
 from generate_catalog_explorer import build_index, render
 
 
@@ -56,3 +58,31 @@ class CatalogExplorerTests(unittest.TestCase):
                                                     "evaluation_id: EVAL-9999", 1))
             with self.assertRaisesRegex(ValueError, "SQI-0001:.*EVAL-9999"):
                 build_index(catalog)
+
+    def test_stale_index_falls_back_to_lexical_html(self):
+        semantic = build_semantic_index(self.index["questions"])
+        self.assertEqual(semantic, build_semantic_index(self.index["questions"], semantic))
+        modified = copy.deepcopy(self.index["questions"])
+        modified[0]["instances"][0]["question"] += " revised"
+        with self.assertRaisesRegex(ValueError, "stale semantic index"):
+            build_semantic_index(modified, semantic)
+
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp) / "semantic.json"
+            html = Path(temp) / "index.html"
+            cache.write_text(json.dumps({**semantic, "model_revision": "old"}))
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/generate_catalog_explorer.py"),
+                 "--semantic-index", str(cache), "--output", str(html)],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertIn("stale semantic index", result.stderr)
+            payload = html.read_text().split('type="application/json">', 1)[1].split("</script>", 1)[0]
+            self.assertNotIn("semantic", json.loads(payload))
+
+    def test_corrupted_index_vectors_are_rejected(self):
+        semantic = build_semantic_index(self.index["questions"])
+        vector = next(iter(semantic["rows"].values()))[0]
+        vector[0] = 1 - vector[0]
+        with self.assertRaisesRegex(ValueError, "integrity check"):
+            build_semantic_index(self.index["questions"], semantic)
