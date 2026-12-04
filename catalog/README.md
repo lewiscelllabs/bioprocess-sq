@@ -1,5 +1,7 @@
 # Authoritative catalog
 
+[![Catalog summary refresh](https://github.com/lewiscelllabs/bioprocess-sq/actions/workflows/catalog-summary-refresh.yml/badge.svg?branch=main&event=push)](https://github.com/lewiscelllabs/bioprocess-sq/actions/workflows/catalog-summary-refresh.yml)
+
 The versioned YAML files below are the authoritative catalog. Structured signatures live in each canonical question. Evaluation plans live in the catalog, and benchmark datasets and results live under [benchmarks](../benchmarks/).
 
 <!-- BEGIN GENERATED CATALOG SUMMARY -->
@@ -50,4 +52,4 @@ python scripts/generate_catalog_summary.py
 python scripts/generate_catalog_summary.py --check
 ```
 
-Catalog validation checks the committed summary and index on pull requests and relevant pushes. When authoritative YAML changes land on the default branch, the refresh workflow opens or updates a bot pull request if regeneration produces a diff. Maintainers can also dispatch the workflow manually on the default branch. The workflow uses the repository's Actions token and requires permission to push the bot branch and allow GitHub Actions to create pull requests. If repository or organization policy blocks either operation, use the local commands above and submit the generated changes for review.
+Catalog validation checks the committed summary and index on pull requests and relevant pushes. Every push to the default branch that changes files under `catalog/` runs the refresh workflow. If both generated files are current, the run succeeds without opening a pull request. If regeneration changes either file, the workflow opens or updates a bot pull request for review. The badge shows the latest push-triggered refresh result and links to the workflow logs. Maintainers can also dispatch the workflow manually on the default branch. The workflow uses the repository's Actions token and requires permission to push the bot branch and allow GitHub Actions to create pull requests. If repository or organization policy blocks either operation, use the local commands above and submit the generated changes for review.

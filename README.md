@@ -6,6 +6,8 @@ A machine-readable catalog of scientific questions for mammalian cell bioprocess
 
 ## Status
 
+[![Catalog summary refresh](https://github.com/lewiscelllabs/bioprocess-sq/actions/workflows/catalog-summary-refresh.yml/badge.svg?branch=main&event=push)](https://github.com/lewiscelllabs/bioprocess-sq/actions/workflows/catalog-summary-refresh.yml)
+
 - 10 scientific objectives, 22 domain terms, 48 language patterns.
 - 214 canonical scientific questions (196 upstream, 18 extension), all with provisional structured signatures and pattern references.
 - 222 concrete instance designs and 222 linked evaluation plans across 214 canonical questions. See the [catalog summary](catalog/README.md) for the distribution. Original SQ and SQI identifiers preserved. The supporting model-evaluation question SQ-0138 remains outside the canonical count.
