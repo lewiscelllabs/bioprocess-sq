@@ -1,0 +1,104 @@
+"""Build a standalone read-only HTML view of the authoritative catalog."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+
+from jsonschema import Draft202012Validator
+
+from generate_catalog_summary import CATALOG, group_instances, load_catalog
+
+ROOT = CATALOG.parent
+SOURCES = ROOT / "explorer"
+
+
+def build_index(catalog=CATALOG, schemas=ROOT / "schemas"):
+    collections, metadata = load_catalog(catalog)
+    for name, rows in collections.items():
+        if name == "supporting":
+            continue
+        schema = json.loads((schemas / f"{name}.schema.json").read_text(encoding="utf-8"))
+        error = next(Draft202012Validator(schema).iter_errors({**metadata, name: list(rows.values())}), None)
+        if error:
+            raise ValueError(f"{name}.yaml {error.json_path}: {error.message}")
+
+    def reference(collection, key, origin):
+        try:
+            return collections[collection][key]
+        except KeyError:
+            raise ValueError(f"{origin}: unknown {collection} reference {key!r}") from None
+
+    children = group_instances(collections)
+    coverage = {objective: dict.fromkeys(collections["domains"], 0)
+                for objective in collections["objectives"]}
+    attached = set()
+    questions = []
+    for sq in collections["questions"].values():
+        sq_id = sq["id"]
+        objective = sq["objective_id"]
+        reference("objectives", objective, sq_id)
+        for domain in set(sq["domain_ids"]):
+            reference("domains", domain, sq_id)
+            coverage[objective][domain] += 1
+        for pattern in sq["pattern_ids"]:
+            if reference("patterns", pattern, sq_id)["objective_id"] != objective:
+                raise ValueError(f"{sq_id}: incompatible pattern {pattern}")
+        instances = []
+        for instance in children[sq_id]:
+            sqi_id = instance["id"]
+            if set(instance["pattern_ids"]) - set(sq["pattern_ids"]):
+                raise ValueError(f"{sqi_id}: instance pattern outside parent")
+            evaluation = None
+            if instance["evaluation_id"]:
+                evaluation = reference("evaluations", instance["evaluation_id"], sqi_id)
+                if evaluation["instance_id"] != sqi_id:
+                    raise ValueError(f"{sqi_id}: evaluation {evaluation['id']} belongs to another instance")
+                attached.add(evaluation["id"])
+            instances.append({**instance, "evaluation": evaluation})
+        questions.append({**sq, "instances": instances})
+
+    orphaned = collections["evaluations"].keys() - attached
+    if orphaned:
+        raise ValueError(f"Unlinked evaluations: {', '.join(sorted(orphaned))}")
+    return {
+        "index_version": 1,
+        **metadata,
+        "counts": {name: len(rows) for name, rows in collections.items()},
+        "evaluation_statuses": Counter(row["execution_status"] for row in collections["evaluations"].values()),
+        "covered": sum(bool(sq["instances"]) for sq in questions),
+        "coverage": coverage,
+        "objectives": collections["objectives"],
+        "domains": collections["domains"],
+        "patterns": collections["patterns"],
+        "questions": questions,
+        "supporting": list(collections["supporting"].values()),
+    }
+
+
+def render(index):
+    data = json.dumps(index, ensure_ascii=True, allow_nan=False).replace("<", r"\u003c")
+    assets = {
+        "DATA": data,
+        "STYLE": (SOURCES / "style.css").read_text(encoding="utf-8"),
+        "SCRIPT": (SOURCES / "explorer.js").read_text(encoding="utf-8"),
+    }
+    template = (SOURCES / "template.html").read_text(encoding="utf-8")
+    return re.sub(r"@@(DATA|STYLE|SCRIPT)@@", lambda match: assets[match[1]], template)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
+    args = parser.parse_args()
+    try:
+        html = render(build_index())
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(html, encoding="utf-8", newline="\n")
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"Catalog explorer: {exc}\n")
+    print(f"Wrote {args.output}")
+
+
+if __name__ == "__main__":
+    main()

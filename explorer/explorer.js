@@ -1,0 +1,352 @@
+"use strict";
+
+const stopWords = new Set("a an and are at be can could did do does for from how i in is it my of on or that the this to was were what when where which why will with would".split(" "));
+const vocabulary = [
+    [/\b(vcd|viable[ -]cell density|live cell concentration)\b/g, "viablecelldensity"],
+    [/\b(run(?:s|ning)? out|deplet\w*|exhaust\w*)\b/g, "depletion"],
+    [/\b(forecast\w*|anticipat\w*|predict\w*)\b/g, "forecast"],
+    [/\b(lose viability|viability loss|cell death|viability drop)\b/g, "viability decline"],
+    [/\b(rca|root[ -]cause analysis|troubleshoot\w*)\b/g, "diagnosis"],
+    [/\b(fed[ -]batch|fedbatch)\b/g, "fedbatch"],
+];
+
+function tokens(text) {
+    let normalized = text.normalize("NFKC").toLowerCase();
+    for (const [pattern, replacement] of vocabulary) normalized = normalized.replace(pattern, replacement);
+    return new Set((normalized.match(/[\p{L}\p{N}]+/gu) || []).filter(word => !stopWords.has(word)));
+}
+
+function strings(value) {
+    if (Array.isArray(value)) return value.flatMap(strings);
+    if (value && typeof value === "object") return Object.values(value).flatMap(strings);
+    return value == null ? [] : [String(value)];
+}
+
+function makeSearch(index) {
+    const frequency = new Map();
+    const records = index.questions.map(sq => {
+        const fields = [
+            [sq.question, 3],
+            ...strings(sq.signature).map(text => [text, 1.4]),
+            [index.objectives[sq.objective_id].label, 1],
+            ...sq.domain_ids.map(id => [index.domains[id].label, 1]),
+            ...sq.pattern_ids.map(id => [index.patterns[id].template, .6]),
+            ...sq.instances.flatMap(sqi => [
+                [sqi.question, 2.6, sqi.id],
+                ...strings(sqi.bindings).map(text => [text, 1.3, sqi.id]),
+            ]),
+        ].map(([text, weight, child]) => ({text, weight, child, words: tokens(text)}));
+        for (const word of new Set(fields.flatMap(field => [...field.words]))) {
+            frequency.set(word, (frequency.get(word) || 0) + 1);
+        }
+        return {sq, fields};
+    });
+
+    return query => {
+        const exact = query.trim().toUpperCase();
+        if (!exact) return records.map(({sq}) => ({sq, evidence: []}));
+        if (/^SQI?-\d+$/.test(exact)) {
+            return records.flatMap(({sq}) => {
+                if (sq.id === exact) return [{sq, evidence: []}];
+                const instance = sq.instances.find(child => child.id === exact);
+                return instance ? [{sq, evidence: [{text: instance.question, child: exact}]}] : [];
+            });
+        }
+        const words = [...tokens(query)];
+        return records.flatMap(({sq, fields}) => {
+            const weights = new Map();
+            const evidence = [];
+            for (const field of fields) {
+                let score = 0;
+                for (const word of words) {
+                    if (!field.words.has(word)) continue;
+                    const weight = field.weight * Math.log1p(records.length / frequency.get(word));
+                    weights.set(word, Math.max(weights.get(word) || 0, weight));
+                    score += weight;
+                }
+                if (score) evidence.push({...field, score});
+            }
+            const score = [...weights.values()].reduce((sum, weight) => sum + weight, 0);
+            if (!score) return [];
+            evidence.sort((a, b) => b.score - a.score);
+            const best = [...new Map(evidence.slice().reverse().map(item => [item.child || "parent", item])).values()];
+            best.sort((a, b) => b.score - a.score);
+            return [{sq, score, evidence: best.slice(0, 4)}];
+        }).sort((a, b) => b.score - a.score || a.sq.id.localeCompare(b.sq.id));
+    };
+}
+
+const multiplicity = sq => sq.instances.length > 1 ? "2+" : String(sq.instances.length);
+const evaluationStatus = sqi => sqi.evaluation?.execution_status ?? "no evaluation plan";
+
+const facets = {
+    objective: ["Objective", sq => [sq.objective_id]],
+    domain: ["Domain", sq => sq.domain_ids],
+    scope: ["Scope", sq => [sq.scope]],
+    pattern: ["Pattern", sq => sq.pattern_ids],
+    review: ["SQ review status", sq => [sq.review_status]],
+    evaluation: ["Evaluation status", sq => sq.instances.length ? sq.instances.map(evaluationStatus) : ["no evaluation plan"]],
+    instances: ["Instances per SQ", sq => [multiplicity(sq)]],
+};
+
+function matches(sq, filters) {
+    return Object.entries(filters).every(([key, value]) => !value || facets[key][1](sq).includes(value));
+}
+
+function mount(index) {
+    const byId = id => document.getElementById(id);
+    function element(tag, text, parent) {
+        const node = document.createElement(tag);
+        if (text != null) node.textContent = text;
+        if (parent) parent.append(node);
+        return node;
+    }
+    const search = makeSearch(index);
+    const query = byId("query");
+    const selects = {};
+    const results = byId("results");
+    const labels = {
+        objective: id => index.objectives[id].label,
+        domain: id => index.domains[id].label,
+    };
+    const label = (key, id) => labels[key]?.(id) ?? id;
+    const groupBy = element("select", null, element("label", "Browse by", byId("selects")));
+    function option(select, value, caption) {
+        element("option", caption, select).value = value;
+    }
+    for (const key of ["objective", "domain"]) option(groupBy, key, facets[key][0]);
+    for (const [key, [title, values]] of Object.entries(facets)) {
+        const select = element("select", null, element("label", title, byId("selects")));
+        selects[key] = select;
+        option(select, "", "All");
+        const available = key === "objective" ? Object.keys(index.objectives)
+            : key === "domain" ? Object.keys(index.domains)
+            : [...new Set(index.questions.flatMap(values))].sort();
+        for (const value of available) option(select, value, label(key, value));
+    }
+
+    const counts = index.counts;
+    const cards = [
+        ["Catalog version", index.catalog_version], ["Canonical SQs", counts.questions],
+        ["Objectives", counts.objectives], ["Domains", counts.domains], ["Patterns", counts.patterns],
+        ["SQIs", counts.instances], ["Evaluation plans", counts.evaluations],
+        ...Object.entries(index.evaluation_statuses).map(([status, count]) => [status, count]),
+        ["SQs with instances", index.covered + " / " + counts.questions], ["Catalog review", index.status],
+    ];
+    for (const [title, value] of cards) {
+        const card = element("div", null, byId("cards"));
+        element("dt", title, card);
+        element("dd", value, card);
+    }
+
+    function selectFilters(changes) {
+        for (const [key, select] of Object.entries(selects)) select.value = changes[key] || "";
+        update();
+        query.focus();
+        byId("browser").scrollIntoView();
+    }
+
+    for (const key of ["objective", "scope", "instances"]) {
+        const panel = element("div", null, byId("charts"));
+        element("h3", facets[key][0], panel);
+        const values = {};
+        for (const sq of index.questions) {
+            for (const value of facets[key][1](sq)) values[value] = (values[value] || 0) + 1;
+        }
+        for (const [value, count] of Object.entries(values)) {
+            const row = element("div", null, panel);
+            row.className = "bar";
+            const button = element("button", label(key, value) + " (" + count + ")", row);
+            button.addEventListener("click", () => selectFilters({[key]: value}));
+            const bar = element("progress", null, row);
+            bar.max = counts.questions;
+            bar.value = count;
+            bar.setAttribute("aria-hidden", "true");
+        }
+    }
+
+    const table = element("table", null, byId("matrix"));
+    element("caption", "Canonical SQs by objective and domain", table);
+    table.setAttribute("aria-describedby", "matrix-note");
+    const columns = element("tr", null, element("thead", null, table));
+    element("th", "Objective", columns).scope = "col";
+    for (const domain of Object.values(index.domains)) element("th", domain.label, columns).scope = "col";
+    const tbody = element("tbody", null, table);
+    const maxCount = Math.max(1, ...Object.values(index.coverage).flatMap(Object.values));
+    for (const [objective, cells] of Object.entries(index.coverage)) {
+        const row = element("tr", null, tbody);
+        element("th", label("objective", objective), row).scope = "row";
+        for (const [domain, count] of Object.entries(cells)) {
+            const cell = element("td", count ? null : "0", row);
+            if (!count) continue;
+            const button = element("button", count, cell);
+            const lightness = 97 - 63 * count / maxCount;
+            button.style.backgroundColor = "hsl(165 45% " + lightness + "%)";
+            if (lightness < 50) button.style.color = "white";
+            button.setAttribute("aria-label", label("objective", objective) + ", " + label("domain", domain) + ": " + count);
+            button.addEventListener("click", () => selectFilters({objective, domain}));
+        }
+    }
+
+    function link(parent, caption, href) {
+        element("a", caption, parent).href = href;
+    }
+    function fields(parent, record) {
+        const list = element("dl", null, parent);
+        for (const [key, value] of Object.entries(record)) {
+            element("dt", key.replaceAll("_", " "), list);
+            element("dd", value == null ? "null (unbound or unspecified)"
+                : typeof value === "object" ? JSON.stringify(value, null, 2) : String(value), list);
+        }
+    }
+    function detail(parent, record) {
+        const node = element("details", null, parent);
+        node.id = record.id;
+        const summary = element("summary", record.id + " · " + record.question, node);
+        return {node, summary};
+    }
+    function showRecords(parent, collection, record) {
+        const nav = element("p", null, parent);
+        link(nav, "Link to " + record.id, "#" + record.id);
+        nav.append(" · ");
+        link(nav, "Source YAML", "../catalog/" + collection + ".yaml");
+    }
+    function highlight(parent, text, words) {
+        // Token normalization provides highlighting for acronyms and single-word synonyms.
+        for (const chunk of text.split(/([\p{L}\p{N}]+(?:[- ][\p{L}\p{N}]+){0,2})/gu)) {
+            if (!chunk) continue;
+            const normalized = [...tokens(chunk)];
+            if (normalized.length && normalized.every(word => words.has(word))) element("mark", chunk, parent);
+            else for (const part of chunk.split(/(\p{L}+|\p{N}+)/gu)) {
+                if ([...tokens(part)].some(word => words.has(word))) element("mark", part, parent);
+                else parent.append(part);
+            }
+        }
+    }
+    function renderQuestion(sq, evidence, parent) {
+        const {node, summary} = detail(parent, sq);
+        const tags = [label("objective", sq.objective_id), ...sq.domain_ids.map(id => label("domain", id)), sq.scope];
+        const statuses = new Map();
+        for (const sqi of sq.instances) {
+            const status = evaluationStatus(sqi);
+            statuses.set(status, (statuses.get(status) || 0) + 1);
+        }
+        element("small", [...tags, sq.instances.length + " SQI", "Review: " + sq.review_status,
+            ...Array.from(statuses, ([status, count]) => count + " " + status)].join(" · "), summary);
+        const words = tokens(query.value);
+        for (const match of evidence) {
+            const line = element("p", null, parent);
+            line.className = "evidence";
+            if (match.child) {
+                link(line, match.child, "#" + match.child);
+                line.append(" · ");
+            }
+            highlight(line, match.text, words);
+        }
+
+        // Expand on demand to keep the initial full-catalog view small.
+        let body;
+        function expand() {
+            if (body) return body;
+            body = element("div", null, node);
+            body.className = "details-body";
+            showRecords(body, "questions", sq);
+            element("h3", "Scientific signature", body);
+            fields(body, sq.signature);
+            element("h3", "Language patterns", body);
+            fields(body, Object.fromEntries(sq.pattern_ids.map(id => [id, index.patterns[id].template])));
+            element("h3", "Question instances", body);
+            if (!sq.instances.length) element("p", "No linked instances.", body);
+            for (const sqi of sq.instances) {
+                const child = detail(body, sqi);
+                element("small", evaluationStatus(sqi) + " · Review: " + sqi.review_status, child.summary);
+                const section = element("div", null, child.node);
+                section.className = "details-body";
+                showRecords(section, "instances", sqi);
+                const {evaluation, ...instance} = sqi;
+                fields(section, instance);
+                element("h3", "Evaluation plan", section);
+                if (evaluation) {
+                    fields(section, evaluation);
+                    link(section, "Evaluation source YAML", "../catalog/evaluations.yaml");
+                } else {
+                    element("p", "No linked evaluation plan.", section);
+                }
+            }
+            return body;
+        }
+        node.addEventListener("toggle", () => { if (node.open) expand(); });
+        return expand;
+    }
+
+    const expanders = new Map();
+    function update() {
+        const filters = Object.fromEntries(Object.entries(selects).map(([key, select]) => [key, select.value]));
+        const ranked = search(query.value).filter(({sq}) => matches(sq, filters));
+        byId("count").textContent = ranked.length + " of " + counts.questions + " canonical questions";
+        results.replaceChildren();
+        expanders.clear();
+        if (!ranked.length) element("p", "No matching questions.", results);
+        const groups = new Map();
+        for (const {sq, evidence} of ranked) {
+            // Keep ranks global when searching. In browse mode, assign multi-domain
+            // questions to each group with links back to a single canonical card.
+            const keys = groupBy.value === "objective" ? [sq.objective_id] : sq.domain_ids;
+            const primary = filters.domain && groupBy.value === "domain" ? filters.domain : keys[0];
+            const destinations = query.value.trim() ? [null] : filters.domain && groupBy.value === "domain" ? [primary] : keys;
+            for (const key of destinations) {
+                if (!groups.has(key)) {
+                    const section = element("div", null, results);
+                    if (key) element("h3", label(groupBy.value, key), section);
+                    groups.set(key, section);
+                }
+                const section = groups.get(key);
+                if (key === null || key === primary) expanders.set(sq.id, renderQuestion(sq, evidence, section));
+                else link(element("p", null, section), sq.id + " · " + sq.question, "#" + sq.id);
+            }
+        }
+    }
+
+    for (const record of index.supporting) {
+        const {node} = detail(byId("support"), record);
+        showRecords(node, "supporting", record);
+        fields(node, record);
+    }
+    function reveal(id) {
+        if (!/^SQI?-\d+$/.test(id)) return;
+        const parent = index.questions.find(sq => sq.id === id || sq.instances.some(sqi => sqi.id === id));
+        if (parent) {
+            if (!expanders.has(parent.id)) {
+                byId("filters").reset();
+                update();
+            }
+            expanders.get(parent.id)();
+            byId(parent.id).open = true;
+        }
+        const target = byId(id);
+        if (target) {
+            target.open = true;
+            target.scrollIntoView();
+            target.querySelector("summary").focus({preventScroll: true});
+        }
+    }
+    window.addEventListener("hashchange", () => reveal(location.hash.slice(1).toUpperCase()));
+    // Clicking the same fragment again does not dispatch hashchange.
+    document.addEventListener("click", event => {
+        const href = event.target.closest("a")?.getAttribute("href");
+        if (href && href === location.hash) reveal(href.slice(1));
+    });
+    byId("filters").addEventListener("submit", event => { event.preventDefault(); update(); });
+    query.addEventListener("input", update);
+    byId("filters").addEventListener("change", update);
+    byId("clear").addEventListener("click", () => {
+        byId("filters").reset();
+        update();
+        query.focus();
+    });
+    update();
+    reveal(location.hash.slice(1).toUpperCase());
+}
+
+if (typeof module !== "undefined") module.exports = {makeSearch, matches};
+else mount(JSON.parse(document.getElementById("catalog-data").textContent));
