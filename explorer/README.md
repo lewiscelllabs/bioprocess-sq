@@ -11,13 +11,28 @@ Open `explorer/index.html` directly. The file bundles the catalog and can be use
 
 Click an objective or scope bar or a coverage cell to set browser filters. Use **Browse by** to switch between the objective and domain groupings. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Source YAML links are relative to the local checkout and require that directory structure.
 
-Search uses weighted lexical matching with scientific synonyms, including VCD and viable-cell density. Results are ranked by canonical SQ, with evidence from matching instances shown beneath their parents. Search runs entirely in the browser. The explorer reports lexical search explicitly. Offline embedding-based retrieval is tracked in [issue #8](https://github.com/lewiscelllabs/bioprocess-sq/issues/8).
+## Offline search
 
-Try `SQI-0134`, `peak VCD`, or “Can I predict when glucose will run out in a fed-batch culture?” The six targeted cases in [the retrieval test](../tests/catalog_explorer.cjs) achieved mean Recall@5 of 1.00 on the initial catalog snapshot. The hand-selected sample checks expected behavior and does not estimate accuracy on unfamiliar queries. Unlisted paraphrases may fail when they share no normalized terms.
+The explorer combines weighted lexical search with a small domain-specific concept embedding model. Exact SQ and SQI lookups and lexical evidence continue to work. The model maps curated phrases to shared concept dimensions and ranks canonical questions and their linked instance text by cosine similarity. It has no external weights, inference dependencies, or network requests. Coverage depends on the curated vocabulary, including for paraphrases that use unfamiliar terminology.
+
+The embedded index records the format version, model license status, SHA-256 model revision, and SHA-256 digest of the indexed question and instance text. The repository model is under the repository's copyright terms, with public licensing pending institutional approval.
+
+To save and reuse an index locally:
+
+```sh
+python scripts/generate_catalog_explorer.py --write-semantic-index /tmp/bioprocess-semantic.json
+python scripts/generate_catalog_explorer.py --semantic-index /tmp/bioprocess-semantic.json
+```
+
+A supplied index with a mismatched input digest, revision, format, or vector integrity check triggers a warning and lexical search. Rebuild without the cache to refresh it. Use `--lexical-only` to generate the lexical explorer directly.
+
+## Retrieval benchmark
+
+Run `node tests/catalog_explorer.cjs` after building the explorer. It reports embedded index size, warmed per-query Node latency, and Recall@5 for the six original lexical fixtures and four curated paraphrases. Two paraphrases share no words with their canonical question. These targeted regression fixtures measure expected behavior on this catalog snapshot. Representative query accuracy still needs independent evaluation.
 
 ## GitHub Pages release
 
-**Catalog validation** builds the project site on pull requests and tests it at the `/bioprocess-sq/` path. The site contains one self-contained `index.html`. Hosted source links point to the corresponding YAML at the build commit on GitHub. The downloadable `catalog-explorer` artifact retains local source links.
+**Catalog validation** builds the project site on pull requests and tests it at the `/bioprocess-sq/` path. Both the site and the offline artifact rebuild the semantic search index from the current catalog and embed it in a self-contained `index.html`. Hosted source links point to the corresponding YAML at the build commit on GitHub. The downloadable `catalog-explorer` artifact retains local source links.
 
 The overview shows the version declared in the catalog YAML. Builds from a Git checkout also show the full checkout SHA and the nearest reachable version tag (names starting with a digit or with `v` followed by a digit). When the tag points to an earlier commit, the explorer labels it as the previous release. Local builds can include uncommitted edits. If a release tag is pushed after the site was built, dispatch a new run on `main` to refresh the displayed tag.
 

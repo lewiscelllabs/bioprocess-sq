@@ -30,6 +30,10 @@ async function test() {
         browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
         const page = await browser.newPage({viewport: {width: 390, height: 850}, offline: !sourceBase});
         const errors = [];
+        const network = [];
+        page.on("request", request => {
+            if (/^https?:/.test(request.url())) network.push(request.url());
+        });
         page.on("pageerror", error => errors.push(error.message));
         await page.goto(url + "#SQI-0134");
         const expectedSha = process.env.EXPECTED_BUILD_SHA;
@@ -67,12 +71,23 @@ async function test() {
         await search.fill("glucose through day 5 and follow-up to day 10");
         assert.equal(await page.locator("#results details").first().getAttribute("id"), "SQ-0130");
         assert(await page.locator("#results mark").first().isVisible());
+        if (sourceBase) assert.equal(index.semantic?.version, 1);
+        if (index.semantic) {
+            assert.match(await page.locator("#search-mode").textContent(), /Semantic and lexical/);
+            await search.fill("Foresee food supply disappearance");
+            const topFive = await page.locator("#results details[id^=SQ-]").evaluateAll(nodes =>
+                nodes.slice(0, 5).map(node => node.id));
+            assert(topFive.includes("SQ-0130"));
+        } else {
+            assert.match(await page.locator("#search-mode").textContent(), /Lexical search/);
+        }
         await search.fill("SQ-0001");
         assert.equal(await page.locator("#count").textContent(), "1 of " + index.counts.questions + " canonical questions");
         await search.fill("zzzxxyy");
         assert(await page.getByText("No matching questions.").isVisible());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.deepEqual(errors, []);
+        assert.deepEqual(network, sourceBase ? [url] : []);
         console.log(`Chromium checks passed at 390 px (${sourceBase ? projectPath : "offline"}).`);
     } finally {
         await browser?.close();

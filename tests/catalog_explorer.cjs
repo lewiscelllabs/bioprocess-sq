@@ -1,7 +1,8 @@
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const {makeSearch, matches} = require("../explorer/explorer");
+const {performance} = require("node:perf_hooks");
+const {makeSearch, makeExplorerSearch, matches} = require("../explorer/explorer");
 const file = process.argv[2] || "explorer/index.html";
 const html = fs.readFileSync(file, "utf8");
 const index = JSON.parse(html.split('type="application/json">')[1].split("</script>")[0]);
@@ -32,3 +33,43 @@ const multi = index.questions.find(sq => sq.domain_ids.length > 1);
 for (const domain of multi.domain_ids) assert(matches(multi, {domain, objective: multi.objective_id}));
 assert(!matches(multi, {domain: "absent", objective: multi.objective_id}));
 assert(!matches(multi, {scope: "absent"}));
+
+const hybrid = makeExplorerSearch(index);
+if (index.semantic) {
+    const paraphrases = [
+        ["peak density without canonical terms", "Topmost living cells per milliliter", "SQ-0001"],
+        ["depletion without canonical terms", "Foresee food supply disappearance", "SQ-0130"],
+        ["harvest titer", "Antibody concentration at collection", "SQ-0014"],
+        ["lactate switch", "Lactic acid consumed versus secreted", "SQ-0010"],
+    ];
+    const recall = (retrieve, fixtures) => fixtures.filter(([, query, id]) =>
+        retrieve(query).slice(0, 5).some(({sq}) => sq.id === id)).length / fixtures.length;
+    for (const [name, query, id] of paraphrases.slice(0, 2)) {
+        const canonical = index.questions.find(sq => sq.id === id).question;
+        const terms = canonical.toLowerCase().match(/[a-z]+/g);
+        assert(query.toLowerCase().match(/[a-z]+/g).every(word => !terms.includes(word)), name);
+        assert(!search(query).slice(0, 5).some(({sq}) => sq.id === id), name);
+    }
+    for (const [name, fixtures] of [["lexical fixtures", cases], ["paraphrases", paraphrases]]) {
+        const baseline = recall(search, fixtures);
+        const augmented = recall(hybrid, fixtures);
+        console.log(`${name} Recall@5: lexical ${baseline.toFixed(2)}, hybrid ${augmented.toFixed(2)}`);
+        assert.equal(augmented, 1);
+    }
+    assert.deepEqual(hybrid("sqi-0134"), search("sqi-0134"));
+    assert.deepEqual(hybrid("zzzxxyy"), []);
+    assert.equal(hybrid(cases[5][1])[0].sq.id, "SQ-0130");
+    console.log("Embedded semantic index bytes:", Buffer.byteLength(JSON.stringify(index.semantic)));
+    for (const [name, retrieve] of [["lexical", search], ["hybrid", hybrid]]) {
+        const queries = [...cases, ...paraphrases].map(([, query]) => query);
+        for (const query of queries) retrieve(query);
+        const times = Array.from({length: 20}, () => queries.map(query => {
+            const start = performance.now();
+            retrieve(query);
+            return performance.now() - start;
+        })).flat().sort((a, b) => a - b);
+        console.log(`${name} query latency (Node, 200 samples): p50 ${times[99].toFixed(2)} ms, p95 ${times[189].toFixed(2)} ms`);
+    }
+} else {
+    for (const [, query] of cases) assert.deepEqual(hybrid(query), search(query));
+}

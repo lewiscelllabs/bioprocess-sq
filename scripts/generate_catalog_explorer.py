@@ -6,9 +6,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from jsonschema import Draft202012Validator
 
+from catalog_semantic_index import build_semantic_index
 from generate_catalog_summary import CATALOG, group_instances, load_catalog
 
 ROOT = CATALOG.parent
@@ -111,11 +113,32 @@ def main():
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
     parser.add_argument("--catalog-source-base",
                         help="Base URL for links to the hosted catalog YAML files")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
+    modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
+    parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
+        index = {**build_index(), "build_provenance": build_provenance()}
+        if not args.lexical_only:
+            try:
+                cache = None
+                if args.semantic_index:
+                    cache = json.loads(args.semantic_index.read_text(encoding="utf-8"))
+                    if not isinstance(cache, dict):
+                        raise ValueError("invalid semantic index")
+                semantic = build_semantic_index(index["questions"], cache)
+            except (OSError, ValueError) as exc:
+                if not args.semantic_index:
+                    raise
+                print(f"Semantic index unavailable: {exc}. Using lexical search.", file=sys.stderr)
+            else:
+                index["semantic"] = semantic
+                if args.write_semantic_index:
+                    args.write_semantic_index.write_text(json.dumps(semantic, separators=(",", ":")) + "\n",
+                                                        encoding="utf-8")
         notice_path = SOURCES / "rights.txt"
         rights_notice = notice_path.read_text(encoding="utf-8").strip() if notice_path.is_file() else ""
-        index = {**build_index(), "build_provenance": build_provenance()}
         html = render(index, source_base=args.catalog_source_base, rights_notice=rights_notice)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8", newline="\n")
