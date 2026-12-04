@@ -387,6 +387,7 @@ function mount(index) {
                 element("h3", "Evaluation plan", section);
                 if (evaluation) {
                     fields(section, evaluation);
+                    if (index.benchmark) link(section, "Inspect benchmark evidence", "#benchmark-" + evaluation.id);
                     link(section, "Evaluation source YAML", catalogSourceBase + "evaluations.yaml");
                 } else {
                     element("p", "No linked evaluation plan.", section);

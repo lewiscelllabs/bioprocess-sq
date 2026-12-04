@@ -223,7 +223,7 @@ async function test() {
         await assertCoverageMatrix(page, index);
         await page.getByLabel("Browse by").selectOption("domain");
         assert.equal(await page.locator("#results details").count(), index.counts.questions);
-        const search = page.getByRole("searchbox");
+        const search = page.getByRole("searchbox", {name: "Search canonical questions"});
         const searchHelp = page.locator('#search-help summary[aria-label="Search help"]');
         const searchHelpText = page.locator("#search-help-text");
         assert.equal(await searchHelpText.isVisible(), false);
@@ -262,6 +262,39 @@ async function test() {
         await search.fill("zzzxxyy");
         assert(await page.getByText("No matching questions.").isVisible());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        const benchmark = page.getByRole("region", {name: "Benchmark Explorer"});
+        const benchmarkSearch = benchmark.getByRole("searchbox");
+        await page.getByRole("link", {name: "Open Benchmark Explorer"}).click();
+        assert.equal(page.url(), url + "#benchmark");
+        await benchmark.getByLabel("Evaluation evidence").selectOption("Planned");
+        assert.equal(await benchmark.locator("#benchmark-more").isVisible(), true);
+        await benchmark.getByRole("button", {name: "Show more"}).click();
+        assert.equal(await benchmark.locator("#benchmark-results > details").count(), 40);
+        await benchmarkSearch.fill("SQI-0001");
+        assert.equal(await benchmark.locator("#benchmark-count").textContent(), "0 matching records");
+        await benchmark.getByLabel("Evaluation evidence").selectOption("Synthetic test passed");
+        await benchmark.getByLabel("Source").selectOption("synthetic");
+        const dataset = benchmark.locator("#benchmark-fixture-SQI-0001");
+        await dataset.locator(":scope > summary").focus();
+        await page.keyboard.press("Enter");
+        await dataset.getByRole("table", {name: /Data preview/}).waitFor();
+        assert.match(await dataset.locator("figcaption").textContent(), /titer|vcd|viability/);
+        await dataset.getByLabel("Plot variable").selectOption("vcd");
+        assert.match(await dataset.locator("figcaption").textContent(), /vcd/);
+        assert.equal(await dataset.getByRole("table", {name: /Data preview/}).locator("tbody tr").count(), 6);
+        await dataset.locator("#benchmark-EVAL-0001 > summary").click();
+        await dataset.getByRole("link", {name: "Open SQI-0001 in SQ Explorer"}).click();
+        assert.equal(page.url(), url + "#SQI-0001");
+        await page.locator("#SQI-0001").getByRole("link", {name: "Inspect benchmark evidence"}).click();
+        assert(await dataset.locator("#benchmark-EVAL-0001[open]").isVisible());
+        assert.match(await dataset.locator("#benchmark-EVAL-0001").textContent(), /Synthetic test passed/);
+        await page.setViewportSize({width: 320, height: 850});
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.goto(url + "#benchmark-fixture-SQI-0004");
+        const intervention = benchmark.locator("#benchmark-fixture-SQI-0004[open]");
+        await intervention.getByRole("table", {name: "Design balance"}).waitFor();
+        assert.match(await intervention.locator(".benchmark-histogram").textContent(), /distribution/);
+        await page.setViewportSize({width: 390, height: 850});
         if (!sourceBase && index.build_provenance?.sha) {
             const html = readFileSync(file, "utf8").replace(
                 /(<script id="catalog-data" type="application\/json">)([^<]*)/,

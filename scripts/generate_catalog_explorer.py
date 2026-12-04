@@ -8,9 +8,13 @@ import re
 import subprocess
 import sys
 
+import csv
+import yaml
+
 from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
+from generate_benchmark_index import build_benchmark_index
 from generate_catalog_summary import CATALOG, group_instances, load_catalog
 
 ROOT = CATALOG.parent
@@ -102,10 +106,11 @@ def render(index, *, source_base=None, rights_notice=""):
         "DATA": data,
         "RIGHTS": f"<footer><p>{escape(rights_notice)}</p></footer>" if rights_notice else "",
         "STYLE": (SOURCES / "style.css").read_text(encoding="utf-8"),
+        "BENCHMARK_SCRIPT": (SOURCES / "benchmark.js").read_text(encoding="utf-8"),
         "SCRIPT": (SOURCES / "explorer.js").read_text(encoding="utf-8"),
     }
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
-    return re.sub(r"@@(DATA|STYLE|SCRIPT|RIGHTS)@@", lambda match: assets[match[1]], template)
+    return re.sub(r"@@(DATA|STYLE|SCRIPT|RIGHTS|BENCHMARK_SCRIPT)@@", lambda match: assets[match[1]], template)
 
 
 def main():
@@ -120,6 +125,7 @@ def main():
     args = parser.parse_args()
     try:
         index = {**build_index(), "build_provenance": build_provenance()}
+        index["benchmark"] = build_benchmark_index(ROOT, index["questions"])
         if not args.lexical_only:
             try:
                 cache = None
@@ -142,7 +148,7 @@ def main():
         html = render(index, source_base=args.catalog_source_base, rights_notice=rights_notice)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8", newline="\n")
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, csv.Error, yaml.YAMLError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Catalog explorer: {exc}\n")
     print(f"Wrote {args.output}")
 

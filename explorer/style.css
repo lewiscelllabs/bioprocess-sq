@@ -63,3 +63,22 @@ mark { background: #ffe39a; color: #362500; }
 .evidence { color: #34534d; font-size: .92rem; margin: .35rem 0 .35rem 1rem; }
 
 #build-provenance code { overflow-wrap: anywhere; }
+
+#benchmark details dl { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .25rem .75rem; }
+#benchmark details dd { margin: 0; white-space: pre-wrap; min-width: 0; }
+#benchmark details dt { font-weight: 650; }
+#benchmark details > details { margin-top: .5rem; }
+#benchmark figure { margin: 1rem 0; max-width: 40rem; }
+#benchmark figure svg { display: block; width: 100%; background: #f6f8f6; border: 1px solid #c4d4cf; }
+#benchmark figure ul { display: flex; flex-wrap: wrap; gap: .35rem .8rem; list-style: none; padding: 0; }
+#benchmark figure li { border-inline-start: .35rem solid; padding-inline-start: .35rem; }
+.benchmark-table { overflow: auto; margin: .75rem 0; max-height: 25rem; }
+.benchmark-table table { border-collapse: collapse; min-width: 100%; }
+.benchmark-table caption { text-align: left; font-weight: 700; }
+.benchmark-table th, .benchmark-table td { text-align: start; border-bottom: 1px solid #c4d4cf; padding: .25rem .5rem; }
+.benchmark-table th { position: sticky; top: 0; background: #f6f8f6; }
+.benchmark-histogram { margin: 1rem 0; }
+@media (max-width: 36rem) {
+    #benchmark details dl { display: block; }
+    #benchmark details dd { margin-bottom: .45rem; }
+}

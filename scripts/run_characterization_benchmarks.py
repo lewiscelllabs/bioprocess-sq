@@ -1,5 +1,6 @@
 """Independent, small deterministic characterization fixtures. No MIS field mapping."""
 from pathlib import Path
+from benchmark_evidence import write_evidence
 import csv,json,math,yaml,numpy as np
 R=Path(__file__).resolve().parents[1]
 # Explicit fixtures and independent expected outputs, not biological recommendations.
@@ -31,5 +32,8 @@ def run():
         sq=int(i['question_id'][3:]); actual=compute(sq,rows); passed=abs(actual-e['oracle'])<=e['tolerance']
         results.append(dict(instance_id=i['id'],question_id=i['question_id'],actual=actual,expected=e['oracle'],passed=passed))
     (R/'benchmarks/characterization_results.json').write_text(json.dumps(results,indent=2)+'\n')
-    print(f'{sum(x["passed"] for x in results)}/{len(results)} additional characterization tests passed'); assert all(x['passed'] for x in results)
+    print(f'{sum(x["passed"] for x in results)}/{len(results)} additional characterization tests passed')
+    write_evidence(R, "scripts/run_characterization_benchmarks.py", R/"benchmarks/characterization_results.json",
+        [e for e in E if e.get("runner") == "characterization"])
+    assert all(x["passed"] for x in results)
 if __name__=='__main__': run()

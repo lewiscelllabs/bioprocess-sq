@@ -22,6 +22,7 @@
 </ul>
 </section>
 <section aria-labelledby="overview-heading"><h2 id="overview-heading">Catalog overview</h2>
+<p><a href="#benchmark">Open Benchmark Explorer</a></p>
 <dl id="cards" class="cards"></dl>
 <p>Evaluation plans describe proposed or executed synthetic evaluations. Scientific approval requires human review.</p>
 <div id="charts" class="charts"></div>
@@ -46,10 +47,25 @@
 <p>Supporting questions are excluded from canonical counts.</p>
 <div id="support"></div>
 </section>
+<section id="benchmark" aria-labelledby="benchmark-heading">
+<h2 id="benchmark-heading">Benchmark Explorer</h2>
+<p><a href="#browser">Back to the SQ Explorer</a></p>
+<p>Assess which datasets and evaluation designs support each scientific question. Synthetic tests check fixture behavior. Scientific qualification requires human review.</p>
+<dl class="cards" id="benchmark-cards"></dl>
+<form id="benchmark-filters" class="filters">
+<label>Search datasets and evaluations<input type="search" id="benchmark-query" placeholder="Dataset, SQI, question or domain"></label>
+<label>Evaluation evidence<select id="benchmark-status"><option value="">All evidence</option></select></label>
+<label>Source<select id="benchmark-source"><option value="">All sources</option></select></label>
+</form>
+<p id="benchmark-count" role="status"></p>
+<div id="benchmark-results"></div>
+<button type="button" id="benchmark-more" hidden>Show more</button>
+</section>
 <noscript>Enable JavaScript to browse this local catalog.</noscript>
 @@RIGHTS@@
 </main>
 <script id="catalog-data" type="application/json">@@DATA@@</script>
 <script>@@SCRIPT@@</script>
+<script>@@BENCHMARK_SCRIPT@@</script>
 </body>
 </html>
