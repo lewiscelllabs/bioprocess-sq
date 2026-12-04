@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add explorer contribution links and a structured GitHub form for catalog feedback.
 - Add inline search help that reflects the catalog explorer’s active search mode.
 - Keep explorer coverage labels readable in a horizontally scrollable matrix with a pinned objective column.
 - Show planned and synthetic evaluation counts as fractions in the catalog explorer, with accessible help on both tiles.

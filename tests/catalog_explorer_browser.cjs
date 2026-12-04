@@ -6,6 +6,36 @@ const {once} = require("node:events");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 
+async function assertContributionLinks(page) {
+    const repo = "https://github.com/lewiscelllabs/bioprocess-sq";
+    const links = [
+        ["contribution guide", repo + "/blob/main/CONTRIBUTING.md"],
+        ["Propose a scientific question (SQ)", repo + "/issues/new?template=scientific_question.yml"],
+        ["Propose a question instance (SQI)", repo + "/issues/new?template=question_instance.yml"],
+        ["Propose a question pattern (SQP)", repo + "/issues/new?template=question_pattern.yml"],
+        ["Give catalog feedback", repo + "/issues/new?template=catalog_feedback.yml"],
+    ];
+    const section = page.getByRole("region", {name: "Contribute to the catalog"});
+    assert(await section.evaluate(node => node.previousElementSibling.contains(document.querySelector("#build-provenance"))
+        && node.nextElementSibling.getAttribute("aria-labelledby") === "overview-heading"));
+    assert.equal(await section.getByRole("link").count(), links.length);
+    assert.equal(await section.getByRole("listitem").count(), links.length - 1);
+    for (const width of [1280, 320]) {
+        await page.setViewportSize({width, height: 850});
+        await page.getByRole("link", {name: "Skip to question browser"}).focus();
+        for (const [name, href] of links) {
+            const link = section.getByRole("link", {name, exact: true});
+            assert(await link.isVisible());
+            assert.equal(await link.evaluate(node => node.href), href);
+            await page.keyboard.press("Tab");
+            assert(await link.evaluate(node => node === document.activeElement), name + " should be next in Tab order");
+            const box = await link.boundingBox();
+            assert(box.x >= 0 && box.x + box.width <= width, name + " should fit at " + width + " px");
+        }
+    }
+    await page.setViewportSize({width: 390, height: 850});
+}
+
 async function assertCoverageMatrix(page, index) {
     const matrix = page.getByRole("region", {name: "Scrollable objective by domain coverage"});
     const table = matrix.getByRole("table");
@@ -99,6 +129,7 @@ async function test() {
             assert.match(await page.locator("#build-provenance").textContent(), /release tag:/i);
         }
         const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        await assertContributionLinks(page);
         assert(await page.locator("#cards").getByText(index.catalog_version, {exact: true}).isVisible());
         const evaluations = index.questions.flatMap(sq => sq.instances.map(sqi => sqi.evaluation).filter(Boolean));
         for (const [status, title, explanation] of [

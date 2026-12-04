@@ -1,0 +1,31 @@
+name: Give catalog feedback
+description: Suggest a change or clarification to the catalog or explorer.
+title: "[Catalog feedback] "
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What does your feedback concern?
+      options:
+        - Domains
+        - Objectives
+        - Existing patterns
+        - Catalog entries
+        - Catalog explorer or documentation
+        - Catalog overall or other
+    validations:
+      required: true
+  - type: input
+    id: affected_entry
+    attributes:
+      label: Affected entry or page
+      description: Share a catalog ID, entry name, or page link if you know it. Leave this blank for catalog-wide feedback.
+    validations:
+      required: false
+  - type: textarea
+    id: requested_change
+    attributes:
+      label: What change or clarification would help?
+      description: Describe what you found and what you would change or clarify.
+    validations:
+      required: true

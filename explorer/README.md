@@ -15,6 +15,8 @@ Scroll within the coverage matrix to see more domains while keeping objective la
 
 The overview shows **Evaluations planned** and **Synthetic evaluations run** as fractions of all evaluation records. Open the help on either tile with a click, tap, or Enter or Space while focused.
 
+Use **Contribute to the catalog** above the overview to open the contribution guide or the appropriate GitHub issue form. These links require internet access from both the hosted explorer and downloaded HTML.
+
 ## Offline search
 
 Open **Help** beside the search mode for a short explanation of the search available in your build.
