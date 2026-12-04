@@ -1,3 +1,5 @@
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/ea805c58-fd67-4e64-b984-8d39125d3843" />
+
 # Bioprocess SQ
 
 A machine-readable scientific question catalog for mammalian cell bioprocessing, developed independently of the MIAYBE minimum information specification (MIS).
