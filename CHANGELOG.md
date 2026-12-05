@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add objective navigation to the SQ Explorer with matching canonical SQ counts and collapsible objective groups.
+
 - Organize the Benchmark Explorer around scientific families, distinct SQ and SQI coverage, and dataset-level design diagnostics.
 
 - Add a Benchmark Explorer with bounded fixture previews, design summaries, and revision-checked synthetic evidence.

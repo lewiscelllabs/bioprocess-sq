@@ -166,6 +166,12 @@ function mount(index) {
     const query = byId("query");
     const selects = {};
     const results = byId("results");
+    const resultsHeading = byId("results-heading");
+    const objectiveToggle = byId("objective-toggle");
+    const objectiveList = byId("objective-list");
+    const objectiveIds = Object.keys(index.objectives);
+    let selectedObjective = "";
+    const collapsedObjectives = new Set();
     const labels = {
         objective: id => index.objectives[id].label,
         domain: id => index.domains[id].label,
@@ -177,13 +183,41 @@ function mount(index) {
     }
     for (const key of ["objective", "domain"]) option(groupBy, key, facets[key][0]);
     for (const [key, [title, values]] of Object.entries(facets)) {
+        if (key === "objective") continue;
         const select = element("select", null, element("label", title, byId("selects")));
         selects[key] = select;
         option(select, "", "All");
-        const available = key === "objective" ? Object.keys(index.objectives)
-            : key === "domain" ? Object.keys(index.domains)
+        const available = key === "domain" ? Object.keys(index.domains)
             : [...new Set(index.questions.flatMap(values))].sort();
         for (const value of available) option(select, value, label(key, value));
+    }
+
+    const objectiveButtons = new Map();
+    function setDrawer(open) {
+        objectiveToggle.setAttribute("aria-expanded", String(open));
+    }
+    objectiveToggle.addEventListener("click", () => {
+        setDrawer(objectiveToggle.getAttribute("aria-expanded") === "false");
+    });
+    objectiveList.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || !objectiveToggle.getClientRects().length) return;
+        setDrawer(false);
+        objectiveToggle.focus();
+    });
+    for (const id of ["", ...objectiveIds]) {
+        const row = element("li", null, byId("objective-options"));
+        const button = element("button", null, row);
+        button.type = "button";
+        element("span", id ? label("objective", id) : "All objectives", button);
+        const count = element("span", null, button);
+        objectiveButtons.set(id, {button, count});
+        button.addEventListener("click", () => {
+            selectedObjective = id;
+            setDrawer(false);
+            update();
+            resultsHeading.focus({preventScroll: true});
+            resultsHeading.scrollIntoView({block: "nearest"});
+        });
     }
 
     const provenance = index.build_provenance;
@@ -259,6 +293,7 @@ function mount(index) {
     }
 
     function selectFilters(changes) {
+        selectedObjective = changes.objective || "";
         for (const [key, select] of Object.entries(selects)) select.value = changes[key] || "";
         update();
         query.focus();
@@ -410,26 +445,59 @@ function mount(index) {
     function update() {
         clearLinkedRecord();
         const filters = Object.fromEntries(Object.entries(selects).map(([key, select]) => [key, select.value]));
-        const ranked = search(query.value).filter(({sq}) => matches(sq, filters));
+        const eligible = search(query.value).filter(({sq}) => matches(sq, filters));
+        const byObjective = new Map(objectiveIds.map(id => [id, []]));
+        for (const result of eligible) byObjective.get(result.sq.objective_id).push(result);
+        for (const [id, {button, count}] of objectiveButtons) {
+            const matchingQuestions = id ? byObjective.get(id) : eligible;
+            const total = new Set(matchingQuestions.map(({sq}) => sq.id)).size;
+            count.textContent = total;
+            const unit = total === 1 ? " canonical SQ" : " canonical SQs";
+            button.setAttribute("aria-label", button.firstElementChild.textContent + ", " + total + unit);
+            button.setAttribute("aria-pressed", String(id === selectedObjective));
+        }
+        const ranked = selectedObjective ? byObjective.get(selectedObjective) : eligible;
+        resultsHeading.textContent = selectedObjective ? label("objective", selectedObjective) : "All objectives";
         byId("count").textContent = ranked.length + " of " + counts.questions + " canonical questions";
         results.replaceChildren();
         expanders.clear();
         if (!ranked.length) element("p", "No matching questions.", results);
+        // Keep relevance ranks global during search.
+        if (selectedObjective || query.value.trim()) {
+            for (const {sq, evidence} of ranked) expanders.set(sq.id, renderQuestion(sq, evidence, results));
+            return;
+        }
+        if (groupBy.value === "objective") {
+            for (const id of objectiveIds) {
+                const group = byObjective.get(id);
+                if (!group.length) continue;
+                const section = element("details", null, results);
+                section.className = "objective-group";
+                section.open = !collapsedObjectives.has(id);
+                element("summary", label("objective", id) + " (" + group.length + ")", section);
+                section.addEventListener("toggle", () => {
+                    if (!section.isConnected) return;
+                    if (section.open) collapsedObjectives.delete(id);
+                    else collapsedObjectives.add(id);
+                });
+                const body = element("div", null, section);
+                for (const {sq, evidence} of group) expanders.set(sq.id, renderQuestion(sq, evidence, body));
+            }
+            return;
+        }
         const groups = new Map();
         for (const {sq, evidence} of ranked) {
-            // Keep ranks global when searching. In browse mode, assign multi-domain
-            // questions to each group with links back to a single canonical card.
-            const keys = groupBy.value === "objective" ? [sq.objective_id] : sq.domain_ids;
-            const primary = filters.domain && groupBy.value === "domain" ? filters.domain : keys[0];
-            const destinations = query.value.trim() ? [null] : filters.domain && groupBy.value === "domain" ? [primary] : keys;
+            // Link secondary domain groups back to a single canonical card.
+            const primary = filters.domain || sq.domain_ids[0];
+            const destinations = filters.domain ? [primary] : sq.domain_ids;
             for (const key of destinations) {
                 if (!groups.has(key)) {
                     const section = element("div", null, results);
-                    if (key) element("h3", label(groupBy.value, key), section);
+                    element("h3", label("domain", key), section);
                     groups.set(key, section);
                 }
                 const section = groups.get(key);
-                if (key === null || key === primary) expanders.set(sq.id, renderQuestion(sq, evidence, section));
+                if (key === primary) expanders.set(sq.id, renderQuestion(sq, evidence, section));
                 else link(element("p", null, section), sq.id + " · " + sq.question, "#" + sq.id);
             }
         }
@@ -453,16 +521,21 @@ function mount(index) {
             expand = renderQuestion(parent, [], linkedRecord);
         }
         expand();
-        byId(parent.id).open = true;
+        const question = byId(parent.id);
+        const group = question.closest(".objective-group");
+        if (group) group.open = true;
+        question.open = true;
         const target = byId(id);
         target.open = true;
         return target;
     }
     byId("filters").addEventListener("submit", event => { event.preventDefault(); update(); });
     query.addEventListener("input", update);
-    byId("filters").addEventListener("change", update);
+    byId("selects").addEventListener("change", update);
     byId("clear").addEventListener("click", () => {
         byId("filters").reset();
+        selectedObjective = "";
+        setDrawer(false);
         update();
         query.focus();
     });

@@ -46,11 +46,24 @@
 <div id="selects" class="filters"></div>
 <button type="button" id="clear">Clear search and filters</button>
 </form>
+<div class="objective-layout">
+<div class="objective-navigation">
+<button type="button" id="objective-toggle" aria-controls="objective-list" aria-expanded="false">Browse by objective</button>
+<nav id="objective-list" aria-label="Scientific objectives">
+<h3>Browse by objective</h3>
+<p>Matching canonical SQs</p>
+<ul id="objective-options"></ul>
+</nav>
+</div>
+<div class="question-pane">
 <div id="sq-browse-results">
+<h3 id="results-heading" tabindex="-1">All objectives</h3>
 <p id="count" role="status"></p>
 <div id="results"></div>
 </div>
 <div id="sq-linked-record" hidden></div>
+</div>
+</div>
 </section>
 <section aria-labelledby="support-heading"><h2 id="support-heading">Supporting questions</h2>
 <p>Supporting questions are excluded from canonical counts.</p>
