@@ -16,13 +16,15 @@ async function assertContributionLinks(page) {
         ["Give catalog feedback", repo + "/issues/new?template=catalog_feedback.yml"],
     ];
     const section = page.getByRole("region", {name: "Contribute to the catalog"});
-    assert(await section.evaluate(node => node.previousElementSibling.contains(document.querySelector("#build-provenance"))
+    assert(await section.evaluate(node => node.closest("main").querySelector("header").contains(document.querySelector("#build-provenance"))
         && node.nextElementSibling.getAttribute("aria-labelledby") === "overview-heading"));
     assert.equal(await section.getByRole("link").count(), links.length);
     assert.equal(await section.getByRole("listitem").count(), links.length - 1);
     for (const width of [1280, 320]) {
         await page.setViewportSize({width, height: 850});
         await page.getByRole("link", {name: "Skip to question browser"}).focus();
+        await page.keyboard.press("Tab"); // Active explorer tab.
+        await page.keyboard.press("Tab"); // Active explorer panel.
         for (const [name, href] of links) {
             const link = section.getByRole("link", {name, exact: true});
             assert(await link.isVisible());
@@ -93,6 +95,92 @@ async function assertCoverageMatrix(page, index) {
     await page.setViewportSize({width: 390, height: 850});
 }
 
+async function assertExplorerTabs(page, url) {
+    const sq = page.getByRole("tab", {name: "SQ Explorer", exact: true});
+    const benchmark = page.getByRole("tab", {name: "Benchmark Explorer", exact: true});
+    async function active(tab, other) {
+        const panel = page.locator("#" + await tab.getAttribute("aria-controls"));
+        assert.equal(await tab.getAttribute("aria-selected"), "true");
+        assert.equal(await other.getAttribute("aria-selected"), "false");
+        assert.equal(await other.getAttribute("tabindex"), "-1");
+        assert(await panel.isVisible());
+        assert.equal(await page.locator("#" + await other.getAttribute("aria-controls")).isVisible(), false);
+    }
+    async function headingInView(id) {
+        assert(await page.locator(id).evaluate(node => {
+            const tabs = document.querySelector(".explorer-tabs").getBoundingClientRect();
+            const heading = node.getBoundingClientRect();
+            return heading.top >= tabs.bottom - 1 && heading.bottom < innerHeight;
+        }));
+    }
+    await page.goto(url);
+    await active(sq, benchmark);
+    const search = page.locator("#query");
+    const grouping = page.getByLabel("Browse by");
+    const benchmarkSearch = page.locator("#benchmark-query");
+    const level = page.getByLabel("Coverage level");
+    await search.fill("zzzxxyy");
+    await grouping.selectOption("domain");
+    for (const width of [1280, 320]) {
+        await page.setViewportSize({width, height: 850});
+        await page.locator("#support").evaluate(node => node.scrollIntoView());
+        assert(await sq.evaluate(node => node.getBoundingClientRect().top < 20));
+        await sq.focus();
+        await page.keyboard.press("ArrowRight");
+        await active(benchmark, sq);
+        assert.equal(page.url(), url + "#benchmark");
+        assert(await benchmark.evaluate(node => node === document.activeElement && node.matches(":focus-visible")));
+        await headingInView("#benchmark-heading");
+        if (width === 1280) {
+            await benchmarkSearch.fill("zzzxxyy");
+            await level.selectOption("sqi");
+            await page.getByRole("button", {name: "Coverage gaps", exact: true}).click();
+        }
+        assert.equal(await benchmarkSearch.inputValue(), "zzzxxyy");
+        assert.equal(await level.inputValue(), "sqi");
+        assert.equal(await page.getByRole("button", {name: "Coverage gaps", exact: true}).getAttribute("aria-pressed"), "true");
+        await benchmark.focus();
+        await page.keyboard.press("Home");
+        await active(sq, benchmark);
+        await headingInView("#sq-heading");
+        assert.equal(await search.inputValue(), "zzzxxyy");
+        assert.equal(await grouping.inputValue(), "domain");
+    }
+    await page.goBack();
+    await active(benchmark, sq);
+    await page.goForward();
+    await active(sq, benchmark);
+    await page.evaluate(() => { location.hash = "SQI-0001"; });
+    const instance = page.locator("#SQI-0001[open]");
+    await instance.waitFor();
+    await instance.getByRole("link", {name: "Inspect benchmark evidence"}).click();
+    const evaluation = page.locator("#benchmark-EVAL-0001[open]");
+    await evaluation.waitFor();
+    await active(benchmark, sq);
+    await page.goBack();
+    await instance.waitFor();
+    await active(sq, benchmark);
+    assert.equal(await search.inputValue(), "zzzxxyy");
+    await page.goForward();
+    await evaluation.waitFor();
+    assert.equal(await benchmarkSearch.inputValue(), "zzzxxyy");
+    await page.reload();
+    await evaluation.waitFor();
+    await active(benchmark, sq);
+    await page.goto(url + "#benchmark-fixture-SQI-0004");
+    await page.locator("#benchmark-fixture-SQI-0004[open]").getByRole("table", {name: "Design balance"}).waitFor();
+    await sq.tap();
+    await active(sq, benchmark);
+    await headingInView("#sq-heading");
+    await benchmark.tap();
+    await active(benchmark, sq);
+    await headingInView("#benchmark-heading");
+    await page.goto(url + "#SQ-0001");
+    await page.locator("#SQ-0001[open]").waitFor();
+    await active(sq, benchmark);
+    await page.setViewportSize({width: 390, height: 850});
+}
+
 async function test() {
     const file = process.argv[2] || "explorer/index.html";
     const sourceBase = process.env.CATALOG_SOURCE_BASE;
@@ -122,6 +210,8 @@ async function test() {
             if (/^https?:/.test(request.url())) network.push(request.url());
         });
         page.on("pageerror", error => errors.push(error.message));
+        await assertExplorerTabs(page, url);
+        await page.goto("about:blank");
         await page.goto(url + "#SQI-0134");
         const expectedSha = process.env.EXPECTED_BUILD_SHA;
         if (expectedSha) {
@@ -321,7 +411,8 @@ async function test() {
             await assertOverviewSources(githubBase + "main/catalog/", true);
         }
         assert.deepEqual(errors, []);
-        assert.deepEqual(network, sourceBase ? [url] : []);
+        if (sourceBase) assert(network.length > 0 && network.every(request => request === url));
+        else assert.deepEqual(network, []);
         console.log(`Chromium checks passed at 320, 390, and 1280 px (${sourceBase ? projectPath : "offline"}).`);
     } finally {
         await browser?.close();

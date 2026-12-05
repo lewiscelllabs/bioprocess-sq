@@ -278,6 +278,8 @@ function mountBenchmarks(catalog) {
     const domain = byId("benchmark-domain");
     const qualification = byId("benchmark-qualification");
     const output = byId("benchmark-results");
+    const browseResults = byId("benchmark-browse-results");
+    const linkedRecord = byId("benchmark-linked-record");
     const more = byId("benchmark-more");
     const datasets = Object.values(index.datasets);
     const available = datasets.filter(dataset => dataset.available);
@@ -470,7 +472,13 @@ function mountBenchmarks(catalog) {
             (!objective.value || objective.value === entry.objective_id) &&
             (!domain.value || entry.domain_ids.includes(domain.value)) && textMatches(dataset, entry, terms);
     }
+    function clearLinkedRecord() {
+        browseResults.hidden = false;
+        linkedRecord.hidden = true;
+        linkedRecord.replaceChildren();
+    }
     function update() {
+        clearLinkedRecord();
         output.replaceChildren();
         const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
         if (view === "datasets") {
@@ -512,33 +520,37 @@ function mountBenchmarks(catalog) {
         more.hidden = filtered.length <= limit;
     }
     function refresh() { limit = 12; update(); }
-    function reveal() {
-        const fragment = location.hash.slice(1);
+    function reveal(fragment) {
+        clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
         const target = fragment.slice("benchmark-".length);
         const entry = index.evaluations.find(row => row.evaluation.id === target);
         const dataset = index.datasets[target];
         if (!entry && !dataset) return;
-        output.replaceChildren();
-        form.reset();
-        type = "";
-        if (dataset?.available) {
-            const detail = datasetCard(output, dataset, linked.get(dataset.id) ?? []);
-            detail.populate();
-        } else if (dataset) {
-            const detail = datasetDetail(output, dataset, linked.get(dataset.id) ?? []);
-            detail.populate();
-        } else {
-            evaluation(output, entry);
+
+        let item = byId(fragment);
+        if (!item) {
+            browseResults.hidden = true;
+            linkedRecord.hidden = false;
+            if (dataset) {
+                const detail = dataset.available
+                    ? datasetCard(linkedRecord, dataset, linked.get(dataset.id) ?? [])
+                    : datasetDetail(linkedRecord, dataset, linked.get(dataset.id) ?? []);
+                detail.populate();
+            } else {
+                evaluation(linkedRecord, entry);
+            }
+            item = linkedRecord.querySelector("#" + CSS.escape(fragment));
         }
-        view = entry ? (isGap(entry) ? "gaps" : "evaluations") : "datasets";
-        viewButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.view === view));
-        byId("benchmark-count").textContent = entry ? "1 linked evaluation" : "1 linked dataset";
-        more.hidden = true;
-        const item = byId(fragment);
+        for (let parent = item.parentElement; parent && parent !== output; parent = parent.parentElement) {
+            if (parent.matches("details")) parent.open = true;
+            if (parent.hidden && parent.id.startsWith("benchmark-family-results-")) {
+                parent.hidden = false;
+                parent.previousElementSibling.querySelector("button").setAttribute("aria-expanded", "true");
+            }
+        }
         item.open = true;
-        item.scrollIntoView();
-        item.querySelector("summary").focus({preventScroll: true});
+        return item;
     }
     form.addEventListener("submit", event => event.preventDefault());
     form.querySelector('button[type="reset"]').addEventListener("click", () => { type = ""; queueMicrotask(refresh); });
@@ -546,13 +558,6 @@ function mountBenchmarks(catalog) {
     form.addEventListener("change", event => { if (event.target !== query) refresh(); });
     viewButtons.forEach(button => button.addEventListener("click", () => { type = ""; selectView(button.dataset.view); }));
     more.addEventListener("click", () => { limit += 12; update(); });
-    window.addEventListener("hashchange", reveal);
-    document.addEventListener("click", event => {
-        const href = event.target.closest("a")?.getAttribute("href");
-        if (href && href === location.hash) reveal();
-    });
     update();
-    reveal();
+    return reveal;
 }
-
-mountBenchmarks(JSON.parse(document.getElementById("catalog-data").textContent));

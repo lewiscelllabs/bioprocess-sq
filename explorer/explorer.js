@@ -400,7 +400,15 @@ function mount(index) {
     }
 
     const expanders = new Map();
+    const browseResults = byId("sq-browse-results");
+    const linkedRecord = byId("sq-linked-record");
+    function clearLinkedRecord() {
+        browseResults.hidden = false;
+        linkedRecord.hidden = true;
+        linkedRecord.replaceChildren();
+    }
     function update() {
+        clearLinkedRecord();
         const filters = Object.fromEntries(Object.entries(selects).map(([key, select]) => [key, select.value]));
         const ranked = search(query.value).filter(({sq}) => matches(sq, filters));
         byId("count").textContent = ranked.length + " of " + counts.questions + " canonical questions";
@@ -433,29 +441,23 @@ function mount(index) {
         fields(node, record);
     }
     function reveal(id) {
+        clearLinkedRecord();
         if (!/^SQI?-\d+$/.test(id)) return;
         const parent = index.questions.find(sq => sq.id === id || sq.instances.some(sqi => sqi.id === id));
-        if (parent) {
-            if (!expanders.has(parent.id)) {
-                byId("filters").reset();
-                update();
-            }
-            expanders.get(parent.id)();
-            byId(parent.id).open = true;
+        if (!parent) return;
+
+        let expand = expanders.get(parent.id);
+        if (!expand) {
+            browseResults.hidden = true;
+            linkedRecord.hidden = false;
+            expand = renderQuestion(parent, [], linkedRecord);
         }
+        expand();
+        byId(parent.id).open = true;
         const target = byId(id);
-        if (target) {
-            target.open = true;
-            target.scrollIntoView();
-            target.querySelector("summary").focus({preventScroll: true});
-        }
+        target.open = true;
+        return target;
     }
-    window.addEventListener("hashchange", () => reveal(location.hash.slice(1).toUpperCase()));
-    // Clicking the same fragment again does not dispatch hashchange.
-    document.addEventListener("click", event => {
-        const href = event.target.closest("a")?.getAttribute("href");
-        if (href && href === location.hash) reveal(href.slice(1));
-    });
     byId("filters").addEventListener("submit", event => { event.preventDefault(); update(); });
     query.addEventListener("input", update);
     byId("filters").addEventListener("change", update);
@@ -465,8 +467,7 @@ function mount(index) {
         query.focus();
     });
     update();
-    reveal(location.hash.slice(1).toUpperCase());
+    return reveal;
 }
 
 if (typeof module !== "undefined") module.exports = {makeSearch, makeExplorerSearch, matches};
-else mount(JSON.parse(document.getElementById("catalog-data").textContent));

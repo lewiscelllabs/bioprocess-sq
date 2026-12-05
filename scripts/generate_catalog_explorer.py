@@ -106,11 +106,12 @@ def render(index, *, source_base=None, rights_notice=""):
         "DATA": data,
         "RIGHTS": f"<footer><p>{escape(rights_notice)}</p></footer>" if rights_notice else "",
         "STYLE": (SOURCES / "style.css").read_text(encoding="utf-8"),
+        "NAVIGATION_SCRIPT": (SOURCES / "navigation.js").read_text(encoding="utf-8"),
         "BENCHMARK_SCRIPT": (SOURCES / "benchmark.js").read_text(encoding="utf-8"),
         "SCRIPT": (SOURCES / "explorer.js").read_text(encoding="utf-8"),
     }
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
-    return re.sub(r"@@(DATA|STYLE|SCRIPT|RIGHTS|BENCHMARK_SCRIPT)@@", lambda match: assets[match[1]], template)
+    return re.sub(r"@@(DATA|STYLE|SCRIPT|RIGHTS|BENCHMARK_SCRIPT|NAVIGATION_SCRIPT)@@", lambda match: assets[match[1]], template)
 
 
 def main():
