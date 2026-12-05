@@ -11,6 +11,12 @@
 <main>
 <header><h1>Bioprocess SQ catalog explorer</h1>
 <p>Explore scientific questions, concrete instances and their evaluation plans.</p><div id="build-provenance"></div></header>
+<div class="explorer-tabs" role="tablist" aria-label="Explorers">
+<button type="button" role="tab" id="sq-tab" aria-controls="sq-explorer" aria-selected="true">SQ Explorer</button>
+<button type="button" role="tab" id="benchmark-tab" aria-controls="benchmark" aria-selected="false" tabindex="-1">Benchmark Explorer</button>
+</div>
+<div id="sq-explorer" role="tabpanel" aria-labelledby="sq-tab" tabindex="0">
+<h2 id="sq-heading">SQ Explorer</h2>
 <section aria-labelledby="contribute-heading">
 <h2 id="contribute-heading">Contribute to the catalog</h2>
 <p>Read the <a href="https://github.com/lewiscelllabs/bioprocess-sq/blob/main/CONTRIBUTING.md">contribution guide</a> before submitting. Maintainers review proposals before they enter an approved release.</p>
@@ -40,14 +46,19 @@
 <div id="selects" class="filters"></div>
 <button type="button" id="clear">Clear search and filters</button>
 </form>
+<div id="sq-browse-results">
 <p id="count" role="status"></p>
 <div id="results"></div>
+</div>
+<div id="sq-linked-record" hidden></div>
 </section>
 <section aria-labelledby="support-heading"><h2 id="support-heading">Supporting questions</h2>
 <p>Supporting questions are excluded from canonical counts.</p>
 <div id="support"></div>
 </section>
-<section id="benchmark" aria-labelledby="benchmark-heading">
+</div>
+<div id="benchmark" role="tabpanel" aria-labelledby="benchmark-tab" tabindex="0" hidden>
+<section aria-labelledby="benchmark-heading">
 <h2 id="benchmark-heading">Benchmark Explorer</h2>
 <p><a href="#browser">Back to the SQ Explorer</a></p>
 <p>Review which scientific questions have data, what the datasets measure, and how the evaluations performed. The current synthetic fixtures are computational tests. Scientific qualification requires human review.</p>
@@ -86,15 +97,20 @@
 <button type="reset">Clear filters</button>
 <p class="benchmark-search-note">Lexical search across scientific titles, metadata, questions, and IDs.</p>
 </form>
+<div id="benchmark-browse-results">
 <p id="benchmark-count" role="status"></p>
 <div id="benchmark-results"></div>
 <button type="button" id="benchmark-more" hidden>Show more</button>
+</div>
+<div id="benchmark-linked-record" hidden></div>
 </section>
+</div>
 <noscript>Enable JavaScript to browse this local catalog.</noscript>
 @@RIGHTS@@
 </main>
 <script id="catalog-data" type="application/json">@@DATA@@</script>
 <script>@@SCRIPT@@</script>
 <script>@@BENCHMARK_SCRIPT@@</script>
+<script>@@NAVIGATION_SCRIPT@@</script>
 </body>
 </html>
