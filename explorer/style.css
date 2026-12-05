@@ -113,3 +113,19 @@ mark { background: #ffe39a; color: #362500; }
 .benchmark-evidence-strip { display: flex; gap: .45rem 1.2rem; flex-wrap: wrap; }
 .benchmark-evidence-strip > div { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
 .benchmark-evidence-strip dd { margin: 0; }
+
+html { scroll-padding-top: 5rem; }
+.explorer-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: .5rem;
+    padding: .4rem 0;
+    background: #f6f8f6;
+    border-bottom: 1px solid #c4d4cf;
+}
+.explorer-tabs button { min-height: 2.75rem; font-weight: 650; }
+.explorer-tabs [aria-selected="true"] { color: white; background: #15594f; }
+.explorer-tabs + [role="tabpanel"], #benchmark > section { margin-top: .75rem; }
+.skip:focus { position: fixed; z-index: 6; }

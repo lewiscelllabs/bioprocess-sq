@@ -67,8 +67,14 @@ Add **Open catalog explorer** to the repository README when the lab clears the a
 
 ## Benchmark Explorer
 
-Choose **Open Benchmark Explorer** from the catalog overview or **Inspect
-benchmark evidence** from an SQI. Search by dataset, SQ, SQI, evaluation ID,
+Use the sticky **SQ Explorer** and **Benchmark Explorer** tabs to switch views.
+Use Left/Right or Home/End while a tab has keyboard focus. Both explorers keep
+their search and filters as you switch. Existing SQ, SQI, dataset and evaluation
+fragments select the relevant tab and open the linked record, even if the current
+filters exclude it. Back and Forward revisit those links and tab selections.
+
+You can also choose **Open Benchmark Explorer** from the catalog overview or
+**Inspect benchmark evidence** from an SQI. Search by dataset, SQ, SQI, evaluation ID,
 question, objective or domain, then filter by evidence and source. Expand a
 dataset for observations, design balance, variable ranges and missingness.
 Plots and raw rows use a bounded preview, and tables report full-file summary
