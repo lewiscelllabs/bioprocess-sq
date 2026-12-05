@@ -82,3 +82,34 @@ mark { background: #ffe39a; color: #362500; }
     #benchmark details dl { display: block; }
     #benchmark details dd { margin-bottom: .45rem; }
 }
+
+.benchmark-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.2rem; }
+.benchmark-dashboard section { margin: 0 0 1rem; }
+.benchmark-dashboard .matrix { border: 1px solid #c4d4cf; }
+.benchmark-dashboard .matrix button { white-space: nowrap; }
+.benchmark-gap { color: #803e28; background: #fff4ec; }
+.benchmark-covered { color: #153e34; }
+.benchmark-family { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .2rem .5rem; padding: .4rem 0; border-bottom: 1px solid #c4d4cf; }
+.benchmark-family button { text-align: start; }
+.benchmark-family small { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.benchmark-views { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .5rem; }
+.benchmark-views [aria-pressed="true"] { background: #15594f; color: white; }
+.benchmark-search-note { grid-column: 1 / -1; margin: 0; font-size: .9rem; }
+.benchmark-group > h3 button { font-weight: 700; }
+.benchmark-group > div[hidden] { display: none; }
+.benchmark-group > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: .75rem; margin-top: .65rem; }
+.benchmark-dataset { background: white; border: 1px solid #c4d4cf; border-radius: .45rem; padding: .75rem; min-width: 0; overflow-wrap: anywhere; }
+.benchmark-dataset h4 { font-size: 1.1rem; color: #15594f; margin: 0 0 .4rem; }
+.benchmark-dataset p, .benchmark-mini { font-size: .9rem; }
+.benchmark-mini { max-width: 28rem; }
+#benchmark .benchmark-mini figure, #benchmark .benchmark-mini .benchmark-histogram { margin: .5rem 0; }
+#benchmark .benchmark-mini h4 { font-size: .9rem; }
+#benchmark .benchmark-mini svg { max-height: 6rem; }
+#benchmark-completeness { margin-top: .5rem; }
+@media (max-width: 55rem) { .benchmark-dashboard { grid-template-columns: minmax(0, 1fr); } }
+#benchmark-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+#benchmark-cards dt { font-size: .92rem; }
+#benchmark-cards dd button, .benchmark-evidence-strip dd button { font-weight: 700; }
+.benchmark-evidence-strip { display: flex; gap: .45rem 1.2rem; flex-wrap: wrap; }
+.benchmark-evidence-strip > div { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.benchmark-evidence-strip dd { margin: 0; }

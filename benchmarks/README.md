@@ -48,3 +48,50 @@ for interpretation. Small numerical differences can occur across environments.
 A missing or mismatched fingerprint leaves the result unverified in the explorer.
 Human qualification is recorded independently of synthetic execution and
 descriptive statistics.
+
+### Scientific dashboard metadata
+
+Public manifests can add `title`, `description`, `dataset_type`,
+`families`, `featured_variable`, and `intended_use`. The 25 current
+datasets are `computational-fixture` records. The other types are
+`synthetic-simulation` and `experimental-dataset`. Families tag scientific
+use cases drawn from the dataset design and linked SQIs. The first family
+is the default browsing group, and any family can be selected as a filter.
+Families and objectives describe different aspects of a dataset. An
+untagged record appears under Unclassified.
+
+A variable with role `reference-outcome` or `prediction` is labeled as
+such on plots. Roles `latent-truth` and `hidden-oracle` omit the column
+and its metadata from explorer data and summaries. Keep hidden truth
+and restricted records in separate protected assets. Manifest
+`qualification_status` remains a description of supplied review status.
+Future scoped qualification records belong to [#32](https://github.com/lewiscelllabs/bioprocess-sq/issues/32).
+
+The generator computes whole-file counts, observed ranges, sample variance
+and means using streaming updates. An additional pass counts observations
+in eight equal-width bins across each numeric column's observed range (one
+bin when constant), and counts values more than three sample standard
+deviations from their mean as a descriptive screening statistic. No
+biological thresholds or pooled cross-dataset statistics are applied.
+These are row-level results. Repeated measures can contribute multiple
+rows per run. Unit counts are reported separately, and summed unit counts
+across files may include the same underlying run more than once.
+
+The raw preview shows up to the first 100 rows. For larger longitudinal
+files, trajectories retain up to 24 evenly spaced observations in file
+order per series, across the first 12 series. Missing numeric values are
+excluded from plotted points. Declare a unit key and sort each series by
+time for representative downsampling. Schedules or group unit totals that
+exceed the existing design cap are unknown. The completeness view reports
+blank cells, absent columns, and undeclared units distinctly. It uses no
+MIAYBE fields.
+
+The dashboard joins dataset and evaluation records by their persistent
+IDs and counts available datasets, questions and instances distinctly.
+Multiple evaluation records can refer to one dataset. New execution
+contexts can reuse this join by supplying separate evaluation IDs and
+the same SQI ID. The current catalog's reciprocal link and current
+runner interface are still required for generating execution evidence.
+See [#33](https://github.com/lewiscelllabs/bioprocess-sq/issues/33) for multiple protocol and execution contexts,
+[#30](https://github.com/lewiscelllabs/bioprocess-sq/issues/30) for richer simulations, and [#31](https://github.com/lewiscelllabs/bioprocess-sq/issues/31)
+for experimental data acquisition.
