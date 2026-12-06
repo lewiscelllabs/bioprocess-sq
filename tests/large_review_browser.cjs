@@ -33,13 +33,13 @@ async function main() {
             assert(statSync(large).size > 5 * 1024 * 1024);
             await page.goto(url + "#scientific-review");
             await page.locator("#review-packet").setInputFiles(large);
-            await page.getByRole("status").filter({hasText: /exceeds 5 MiB.*--offline-batches/}).waitFor();
+            await page.getByRole("status").filter({hasText: /exceeds 5 MiB.*Load catalog.*--offline-batches.*Open review packet/}).waitFor();
             await page.route("**/review/index.json", async route => {
                 const stale = JSON.parse(JSON.stringify(index));
                 stale.session.source_sha = "f".repeat(40);
                 await route.fulfill({json: stale});
             }, {times: 1});
-            const load = page.getByRole("button", {name: "Load hosted review"});
+            const load = page.getByRole("button", {name: "Load catalog"});
             await load.click();
             await page.getByText("Could not load a hosted review", {exact: false}).waitFor();
             await load.click();

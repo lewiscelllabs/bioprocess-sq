@@ -222,6 +222,7 @@ function mountScientificReview(explorer) {
         });
         get("unsaved").textContent = dirty ? message("review.unsaved") :
             decisions.length ? message("review.in-memory") : "";
+        get("submit").disabled = !decisions.length;
         get("export").disabled = get("save").disabled = decisions.length === 0;
     }
 
@@ -566,6 +567,7 @@ function mountScientificReview(explorer) {
                 return;
             }
             packet = data;
+            get("submit").hidden = !hosted;
             rows = nextRows;
             drafts.clear();
             showValidation = false;
@@ -586,7 +588,8 @@ function mountScientificReview(explorer) {
             route(location.hash.slice(1));
         } catch (error) {
             if (request !== loadRequest) return;
-            feedback(error instanceof OversizedReview ? message("review.packet-too-large") :
+            feedback(error instanceof OversizedReview ? (get("hosted").hidden ?
+                message("review.packet-too-large") : message("review.packet-too-large-hosted")) :
                 hosted ? message("review.index-error") : message("review.packet-error"));
         }
     }
@@ -600,7 +603,64 @@ function mountScientificReview(explorer) {
 
     const hosted = get("hosted");
     hosted.hidden = !explorer.hosted_review || !window.isSecureContext || location.protocol === "file:";
+    get("hosted-help").hidden = hosted.hidden;
     hosted.addEventListener("click", () => openPacket(() => fetchReview("index.json"), true));
+
+    const dialog = get("submit-dialog");
+    const confirmSubmission = get("submit-confirm");
+    const submissionStatus = get("submit-feedback");
+
+    get("submit").addEventListener("click", () => {
+        const list = get("submit-records");
+        list.replaceChildren();
+        for (const id of [...drafts.keys()].sort()) {
+            const label = element("label");
+            const input = element("input");
+            input.type = "checkbox";
+            input.value = id;
+            input.checked = true;
+            label.append(input, " " + id + " · " + (drafts.get(id).decision || message("review.missing")));
+            const item = element("li");
+            item.append(label);
+            list.append(item);
+        }
+        submissionStatus.replaceChildren();
+        dialog.showModal();
+    });
+
+    confirmSubmission.addEventListener("click", () => {
+        const ids = [...get("submit-records").querySelectorAll("input:checked")].map(input => input.value);
+        if (!ids.length) {
+            submissionStatus.textContent = message("review.submit-select");
+            return;
+        }
+        const decisions = ids.map(id => normalizeDraft(drafts.get(id)));
+        showValidation = true;
+        if (!validationSummary(decisions)) {
+            dialog.close();
+            show(active);
+            feedback(message("review.submit-fields"));
+            get("validation-summary").focus();
+            return;
+        }
+        const {source_sha, catalog_version} = identity();
+        const payload = JSON.stringify({source_sha, catalog_version, scope_ids: ids, decisions});
+        const url = new URL("https://github.com/lewiscelllabs/bioprocess-sq/issues/new");
+        url.searchParams.set("template", "scientific_review.yml");
+        url.searchParams.set("title", "[Scientific review] " + ids.slice(0, 3).join(", ") +
+            (ids.length > 3 ? " and more" : ""));
+        url.searchParams.set("review-decisions", payload);
+        // Bound the encoded URL to leave room for GitHub's sign-in redirect.
+        if (url.href.length > 6000) {
+            submissionStatus.textContent = message("review.submit-too-large");
+            return;
+        }
+        const issueLink = link(message("review.submit-issue"), url.href);
+        issueLink.target = "_blank";
+        issueLink.rel = "noopener noreferrer";
+        submissionStatus.replaceChildren(document.createTextNode(message("review.submit-next") + " "), issueLink);
+        issueLink.click();
+    });
 
     get("import").addEventListener("change", async event => {
         const input = event.target;

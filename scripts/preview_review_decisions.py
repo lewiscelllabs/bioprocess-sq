@@ -172,7 +172,7 @@ def file_patch(path, old, new):
     ))
 
 
-def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_bytes=None):
+def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_bytes=None, *, submission_issue=None):
     manifest = yaml.load(manifest_bytes, Loader=ManifestLoader)
     export = load_json(export_bytes)
     validate_export(export)
@@ -206,6 +206,8 @@ def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_b
         "advisory_findings": review["advisory_findings"],
         "preflight": review["preflight"],
     }
+    if submission_issue is not None:
+        audit_data["submission_issue"] = submission_issue
     # JSON inside a Markdown code block keeps reviewer text inert.
     content = "# Scientific review decision record\n\n"
     content += "Use the associated GitHub pull request to verify reviewer identity and authorization.\n\n"

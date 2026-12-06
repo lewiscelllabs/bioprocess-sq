@@ -212,3 +212,7 @@ node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
 Run the browser checks with `--lexical-only` on the generator to exercise the
 alternative search help. The Catalog validation workflow also exercises the
 Pages project path and revision-pinned links.
+
+### Hosted scientific review
+
+On GitHub Pages, open **Scientific Review** and click **Load catalog** to open the pending SQ and SQI queue for the deployed commit. Select your decisions with **Submit for review**, then create the prefilled GitHub issue. An Action validates the decisions and posts the pull request link or validation feedback. See the [review workflow and repository setup](../docs/catalog-review.md#review-the-current-catalog-on-github-pages).

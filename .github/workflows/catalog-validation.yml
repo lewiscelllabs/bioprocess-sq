@@ -82,6 +82,15 @@ jobs:
           path: |
             ${{ runner.temp }}/release-screenshots/*.png
             ${{ runner.temp }}/release-inspection/readiness.json
+      - name: Test hosted catalog submission from the Pages project path
+        run: |
+          site="$RUNNER_TEMP/hosted-review-test"
+          python scripts/build_hosted_review.py "$site/review"
+          if [[ -f "$site/review/index.json" ]]; then
+            python scripts/generate_catalog_explorer.py --lexical-only --hosted-review \
+              --output "$site/index.html"
+            node tests/hosted_review_browser.cjs "$site"
+          fi
       - name: Test lexical-only explorer
         run: |
           python scripts/generate_catalog_explorer.py --lexical-only --output /tmp/catalog-explorer/lexical.html
@@ -92,8 +101,14 @@ jobs:
           path: /tmp/catalog-explorer/index.html
       - name: Build Pages entry point
         run: |
-          python scripts/generate_catalog_explorer.py \
-            --output "$RUNNER_TEMP/explorer-pages/index.html" \
+          site="$RUNNER_TEMP/explorer-pages"
+          python scripts/build_hosted_review.py "$site/review" --source "$GITHUB_SHA"
+          review_args=()
+          if [[ -f "$site/review/index.json" ]]; then
+            review_args+=(--hosted-review)
+          fi
+          python scripts/generate_catalog_explorer.py "${review_args[@]}" \
+            --output "$site/index.html" \
             --catalog-source-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/catalog/"
       - name: Test Pages project path
         run: node tests/catalog_explorer_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html"

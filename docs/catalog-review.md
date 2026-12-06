@@ -1,5 +1,19 @@
 # Scientific review and catalog releases
 
+## Review the current catalog on GitHub Pages
+
+1. Open **Scientific Review** and click **Load catalog**. Check the version and commit above the queue. Open an SQ or SQI to load its pinned evidence and findings. Record a disposition, rationale and evidence reference for each item you review.
+2. Click **Submit for review**, check the IDs and dispositions, then click **Open GitHub issue**. Sign in to GitHub with repository write access if prompted and click **Create issue**. The issue and its contents are public. If the encoded handoff is too large, select fewer records and try again.
+3. Follow the issue for a PR link or validation feedback. For a transient failure, reopen a prefilled issue with the same decisions to recover the same PR. For stale evidence, reload the current catalog and review the new evidence before submitting. Drafts stay in the explorer tab.
+
+The Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes pending public SQs and SQIs, with independent dispositions. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
+
+### Enable hosted submission
+
+In the repository's **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**, subject to organization policy. The submission workflow creates a PR with its scoped `GITHUB_TOKEN`. A maintainer may need to approve the PR's workflow runs from the PR page. Maintain the usual branch protection and human review on `main`.
+
+Once the feature is deployed, have a maintainer submit an existing pending SQ and SQI from different chunks. Check the issue for the PR link and inspect the resulting diff, original issue provenance, authenticated reviewer, and digests. Submit the same decisions again to verify both issues point to the same PR. Use the release checklist below to prepare a release from reviewed decisions.
+
 ## Review scope and decisions
 
 Before starting, choose a review name and record the declared catalog version, the full source commit SHA, and the exact canonical question (SQ) and instance (SQI) IDs in scope. Use a versioned manifest if the list is large. A lab maintainer names the reviewers and records the approved subset and any exclusions. Preserve existing approvals and explicitly leave unreviewed candidates at `pending`. Review each instance separately, including when the parent is already approved.
@@ -100,7 +114,7 @@ python scripts/generate_review_packets.py /path/to/review-manifest.yaml \
   --preflight --hosted-bundle /tmp/review-site/review
 ```
 
-Serve `index.html` and its sibling `review/` directory together over HTTPS. In Scientific Review, choose **Load hosted review**. The index contains the pinned SHA, full scope, queue and findings. Selecting a record fetches its evidence file and verifies its digest. Each file is bounded independently at 5 MiB, with structural limits applied during generation and loading. Importing drafts fetches evidence for the imported records as needed. Drafts from different evidence files share one scope and export through the existing v1 decision workflow. Publication and GitHub submission remain separate steps.
+Serve `index.html` and its sibling `review/` directory together over HTTPS. In Scientific Review, choose **Load catalog**. The index contains the pinned SHA, full scope, queue and findings. Selecting a record fetches its evidence file and verifies its digest. Each file is bounded independently at 5 MiB, with structural limits applied during generation and loading. Importing drafts fetches evidence for the imported records as needed. Drafts from different evidence files share one scope and export through the existing v1 decision workflow. For separately scoped bundles, use the offline export and preview workflow below.
 
 ### Generate explicitly scoped offline batches
 
@@ -126,9 +140,9 @@ Open each `batch-NNN-packet.json` using **Open review packet** in a local explor
 | Approved | SQ and SQI | Sets the selected record's status to `approved` after explicit human acceptance. |
 | Rejected | SQI | Sets the instance's status to `rejected` and records the decision to decline its design. |
 
-## Submit scoped decisions through GitHub
+## Submit scoped decisions from an offline export
 
-Load the hosted review or an **unfiltered** packet for the chosen manifest, then use **Download draft JSON** to export validated decisions. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference, including for a deferral. An omitted row appears in the audit as having no submitted decision and retains its current status. Review each SQI independently of the parent SQ.
+Load an **unfiltered** packet for the chosen manifest, then use **Download draft JSON** to export validated decisions. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference, including for a deferral. An omitted row appears in the audit as having no submitted decision and retains its current status. Review each SQI independently of the parent SQ.
 
 For an equivalence decision, use an existing pair visible in the pinned packet. An included SQ can assess a contextual candidate unless the candidate was explicitly excluded. The decision applies only to the pair. Record `narrower` and `broader` from the perspective of the submitting SQ, which is stored as `subject_id`. Deferred and disputed pairs retain the preliminary assessment and remain open in preflight. A later review of that same pair links to the previous decision record. Refer existing approvals, settled pair revisions, and material edits to scientific meaning, IDs, or supersession to the [question admission process](question-admission.md) for explicit adjudication.
 
