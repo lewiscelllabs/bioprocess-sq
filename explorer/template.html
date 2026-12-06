@@ -130,23 +130,27 @@
 </div>
 <section id="scientific-review" role="tabpanel" aria-labelledby="review-tab" tabindex="0" hidden>
   <h2>@@MSG:review.title@@</h2>
-  <p>@@MSG:review.help@@ <a href="https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md#release-checklist">@@MSG:catalog.release-checklist@@</a></p>
+  <p id="review-local-help">@@MSG:review.help@@ <a href="https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md#release-checklist">@@MSG:catalog.release-checklist@@</a></p>
   <p id="review-hosted-help" hidden>@@MSG:review.hosted-help@@</p>
   <div class="review-controls">
     <button id="review-hosted" type="button" hidden>@@MSG:review.hosted@@</button>
-    <label>@@MSG:review.packet@@ <input id="review-packet" type="file" accept=".json,application/json"></label>
-    <label>@@MSG:review.import@@ <input id="review-import" type="file" accept=".json,application/json" disabled></label>
     <button id="review-save" type="button" disabled>@@MSG:review.save@@</button>
     <button id="review-submit" type="button" hidden disabled>@@MSG:review.submit@@</button>
+  </div>
+  <details id="review-debug" hidden><summary>@@MSG:review.debug@@</summary></details>
+  <div id="review-manual-controls" class="review-controls">
+    <label>@@MSG:review.packet@@ <input id="review-packet" type="file" accept=".json,application/json"></label>
+    <label>@@MSG:review.import@@ <input id="review-import" type="file" accept=".json,application/json" disabled></label>
     <button id="review-export" type="button" disabled>@@MSG:review.export@@</button>
   </div>
+  <div id="review-raw-sources"></div>
   <section id="review-validation-summary" tabindex="-1" aria-labelledby="review-validation-title" aria-describedby="review-validation-list" hidden>
     <h3 id="review-validation-title">@@MSG:review.validation-title@@</h3>
     <ul id="review-validation-list"></ul>
   </section>
   <dialog id="review-submit-dialog" aria-labelledby="review-submit-title">
     <h3 id="review-submit-title">@@MSG:review.submit@@</h3>
-    <p>@@MSG:review.submit-selection@@</p>
+    <p id="review-submit-selection"></p>
     <ul id="review-submit-records"></ul>
     <p id="review-submit-feedback" role="status"></p>
     <button id="review-submit-confirm" type="button">@@MSG:review.submit-confirm@@</button>
@@ -158,10 +162,18 @@
     <h3 id="review-session"></h3>
     <p id="review-source"></p>
     <p id="review-revision"></p>
-    <p id="review-progress" aria-live="polite"></p>
     <div id="review-filters" class="review-controls"></div>
     <div class="review-layout">
-      <nav aria-label="@@MSG:review.queue@@"><ul id="review-queue"></ul></nav>
+      <nav aria-label="@@MSG:review.queue@@">
+        <section class="review-progress" aria-labelledby="review-progress-title">
+          <h4 id="review-progress-title">@@MSG:review.progress-title@@</h4>
+          <div id="review-progress" aria-live="polite"></div>
+        </section>
+        <fieldset id="review-queue-types" class="review-queue-types">
+          <legend>@@MSG:review.queue-type@@</legend>
+        </fieldset>
+        <ul id="review-queue"></ul>
+      </nav>
       <article id="review-detail" tabindex="-1"></article>
     </div>
   </div>

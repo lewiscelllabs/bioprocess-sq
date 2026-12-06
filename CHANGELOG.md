@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Improve Scientific Review with question-first details, separate SQ and SQI queues and progress counts, a visible draft editor, and a hosted GitHub account picker and Debug disclosure.
+
 - Compare structured sibling SQIs and evaluation plans in local candidate batches and scoped scientific review preflight.
 
 - Publish the pending Scientific Review queue with commit-pinned evidence on Pages and support authenticated submissions as scoped catalog pull requests through GitHub Issues and Actions.

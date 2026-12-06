@@ -90,6 +90,9 @@ jobs:
             python scripts/generate_catalog_explorer.py --lexical-only --hosted-review \
               --output "$site/index.html"
             node tests/hosted_review_browser.cjs "$site"
+            python scripts/generate_catalog_explorer.py --lexical-only --hosted-review \
+              --review-intake-repo lewiscelllabs/bioprocess-sq-review-intake --output "$site/index.html"
+            node tests/hosted_review_browser.cjs "$site" lewiscelllabs/bioprocess-sq-review-intake
           fi
       - name: Test lexical-only explorer
         run: |
@@ -100,12 +103,17 @@ jobs:
           name: catalog-explorer
           path: /tmp/catalog-explorer/index.html
       - name: Build Pages entry point
+        env:
+          REVIEW_INTAKE_REPO: ${{ vars.REVIEW_INTAKE_REPO }}
         run: |
           site="$RUNNER_TEMP/explorer-pages"
           python scripts/build_hosted_review.py "$site/review" --source "$GITHUB_SHA"
           review_args=()
           if [[ -f "$site/review/index.json" ]]; then
             review_args+=(--hosted-review)
+            if [[ -n "$REVIEW_INTAKE_REPO" ]]; then
+              review_args+=(--review-intake-repo "$REVIEW_INTAKE_REPO")
+            fi
           fi
           python scripts/generate_catalog_explorer.py "${review_args[@]}" \
             --output "$site/index.html" \

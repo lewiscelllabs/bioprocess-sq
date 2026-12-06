@@ -24,7 +24,7 @@ class HostedReviewTest(unittest.TestCase):
     def request(self, *pairs):
         return {"source_sha": self.sha, "catalog_version": self.manifest["catalog_version"],
                 "scope_ids": sorted(key for key, _ in pairs), "decisions": [
-            {"record_id": key, "record_type": key.split("-")[0], "reviewer": "spoofed",
+            {"record_id": key, "record_type": key.split("-")[0], "reviewer": "@selected-account",
              "date": "2026-12-06", "decision": status, "rationale": "Synthetic smoke-test decision.",
              "evidence": "Commit-pinned public packet.", "exclusions": "", "objections": "", "equivalence": []}
             for key, status in pairs
@@ -49,7 +49,7 @@ class HostedReviewTest(unittest.TestCase):
         self.assertEqual(patch.count("diff --git"), 1)
         self.assertIn('"decision": "deferred"', patch)
         self.assertIn('"reviewer": "reviewer"', patch)
-        self.assertNotIn("spoofed", patch)
+        self.assertNotIn("@selected-account", patch)
 
     def test_permissions_checked_before_any_git_write(self):
         def api(path, token, data=None):
