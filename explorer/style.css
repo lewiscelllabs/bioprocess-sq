@@ -144,8 +144,8 @@ mark { background: #ffe39a; color: #362500; }
 #benchmark-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 #benchmark-cards dt { font-size: .92rem; }
 #benchmark-cards dd button, .benchmark-evidence-strip dd button { font-weight: 700; }
-.benchmark-evidence-strip { display: flex; gap: .45rem 1.2rem; flex-wrap: wrap; }
-.benchmark-evidence-strip > div { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.benchmark-evidence-strip { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.benchmark-evidence-strip > div { border-top: 1px solid #c4d4cf; padding-top: .45rem; font-size: .9rem; }
 .benchmark-evidence-strip dd { margin: 0; }
 
 html { scroll-padding-top: 5rem; }

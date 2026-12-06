@@ -281,6 +281,82 @@ async function assertExplorerTabs(page, url) {
     await page.setViewportSize({width: 390, height: 850});
 }
 
+async function assertBenchmarkOverview(page, index) {
+    const {datasets, evaluations, coverage} = index.benchmark;
+    const available = Object.values(datasets).filter(dataset => dataset.available);
+    const contributing = available.filter(dataset => dataset.unit_count !== null);
+    const units = contributing.reduce((sum, dataset) => sum + dataset.unit_count, 0);
+    const count = page.locator("#benchmark-count");
+    const tiles = page.locator("#benchmark-cards > div, #benchmark-evidence-strip > div");
+    const withStatus = status => evaluations.filter(entry => entry.result?.status === status);
+    const missingData = evaluations.filter(entry => !datasets[entry.dataset_id]?.available);
+    const missingResults = evaluations.filter(entry =>
+        entry.evaluation.execution_status === "executed-synthetic" && !entry.result);
+    const planned = evaluations.filter(entry => entry.evaluation.execution_status === "planned");
+    const checks = [
+        ["Available datasets", available.length, available.length, "datasets"],
+        ...[["Computational fixtures", "computational-fixture"], ["Synthetic simulations", "synthetic-simulation"],
+            ["Experimental datasets", "experimental-dataset"]].map(([label, type]) => {
+            const total = available.filter(dataset => dataset.dataset_type === type).length;
+            return [label, total, total, "datasets"];
+        }),
+        ["SQs with available data", coverage.sq.join(" / "), coverage.sq[0], "SQs"],
+        ["SQIs with available data", coverage.sqi.join(" / "), coverage.sqi[0], "SQIs"],
+        ["Runs, lots or other units counted across files",
+            (contributing.length ? units : "Unknown") + " · " + contributing.length +
+            (contributing.length === 1 ? " file" : " files"), contributing.length, "datasets"],
+        ...[
+            ["Verified passes", withStatus("Synthetic test passed")],
+            ["Verified failures", withStatus("Synthetic test failed")],
+            ["Stale or unverified", withStatus("Stale or unverified result")],
+            ["Planned evaluations", planned],
+            ["Evaluations without available data", missingData],
+            ["Runs listed without saved results", missingResults],
+        ].map(([label, rows]) => [label, rows.length, rows.length, "evaluations", rows]),
+    ];
+    assert.equal(await tiles.count(), checks.length);
+    for (const [label, value, total, noun, rows] of checks) {
+        const tile = tiles.filter({has: page.getByText(label, {exact: true})});
+        const help = tile.locator("summary");
+        const explanation = tile.locator(".explorer-help p");
+        assert.equal(await help.getAttribute("aria-label"), label + " help");
+        const drillDown = tile.getByRole("button", {name: label + ": " + value, exact: true});
+        await drillDown.focus();
+        await page.keyboard.press("Tab");
+        assert(await help.evaluate(node => node === document.activeElement));
+        assert.equal(await explanation.isVisible(), false);
+        await page.keyboard.press("Enter");
+        assert(await explanation.isVisible());
+        await page.keyboard.press("Space");
+        assert.equal(await explanation.isVisible(), false);
+        await page.locator("#benchmark-query").fill("no-match-query");
+        await drillDown.press("Space");
+        assert.equal(await count.textContent(), total + " matching " + noun);
+        if (rows) {
+            assert.deepEqual(await page.locator("#benchmark-results > details").evaluateAll(nodes =>
+                nodes.map(node => node.id)), rows.slice(0, 12).map(entry => "benchmark-" + entry.evaluation.id));
+        }
+        if (noun === "SQs" || noun === "SQIs") {
+            const key = noun === "SQs" ? "question_id" : "instance_id";
+            const expected = [...new Set(evaluations.filter(entry => datasets[entry.dataset_id]?.available)
+                .map(entry => "#" + entry[key]))].slice(0, 12);
+            assert.deepEqual(await page.locator("#benchmark-results li > a").evaluateAll(nodes =>
+                nodes.map(node => node.getAttribute("href"))), expected);
+        }
+        if (label.startsWith("Runs, lots") && contributing.length) {
+            const details = page.locator("#benchmark-results #benchmark-" + contributing[0].id);
+            await details.locator(":scope > summary").click();
+            await details.getByText("Distinct independent units", {exact: true}).waitFor();
+        }
+    }
+    const unitHelp = page.locator('summary[aria-label="Runs, lots or other units counted across files help"]');
+    await unitHelp.tap();
+    assert(await page.getByRole("link", {name: "Benchmark data and evidence guide"}).isVisible());
+    await unitHelp.click();
+    await page.getByRole("button", {name: "Clear filters", exact: true}).click();
+    assert.equal(await count.textContent(), available.length + " matching datasets");
+}
+
 async function test() {
     const file = process.argv[2] || "explorer/index.html";
     const sourceBase = process.env.CATALOG_SOURCE_BASE;
@@ -460,6 +536,7 @@ async function test() {
         assert.equal(await benchmark.locator("#benchmark-count").textContent(), "25 matching datasets");
         assert.equal(await benchmark.locator(".benchmark-dataset").count(), 12);
         assert.equal(await benchmark.locator("#benchmark-results > [id^=benchmark-EVAL]").count(), 0);
+        await assertBenchmarkOverview(page, index);
         const matrix = benchmark.getByRole("region", {name: "Benchmark coverage matrix"});
         await benchmark.getByLabel("Coverage level").selectOption("sqi");
         const covered = matrix.locator(".benchmark-covered").first();
@@ -511,6 +588,29 @@ async function test() {
             await page.setContent(html);
             await assertOverviewSources(githubBase + "main/catalog/", true);
         }
+        // Exercise unavailable data, absent evidence, and zero contributing files.
+        const mixed = readFileSync(file, "utf8").replace(
+            /(<script id="catalog-data" type="application\/json">)([^<]*)/,
+            (_, open, json) => {
+                const modified = JSON.parse(json);
+                const {datasets, evaluations, coverage} = modified.benchmark;
+                const executed = evaluations.filter(entry => entry.evaluation.execution_status === "executed-synthetic");
+                datasets[executed[0].dataset_id].available = false;
+                executed[0].result = null;
+                executed[1].result = null;
+                executed[2].result.status = "Synthetic test failed";
+                executed[3].result.status = "Stale or unverified result";
+                for (const dataset of Object.values(datasets)) dataset.unit_count = null;
+                const covered = evaluations.filter(entry => datasets[entry.dataset_id]?.available);
+                coverage.sq[0] = new Set(covered.map(entry => entry.question_id)).size;
+                coverage.sqi[0] = new Set(covered.map(entry => entry.instance_id)).size;
+                return open + JSON.stringify(modified).replaceAll("<", "\\u003c");
+            });
+        await page.goto("about:blank");
+        await page.setContent(mixed);
+        const modified = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        await page.getByRole("tab", {name: "Benchmark Explorer", exact: true}).click();
+        await assertBenchmarkOverview(page, modified);
         assert.deepEqual(errors, []);
         if (sourceBase) assert(network.length > 0 && network.every(request => request === url));
         else assert.deepEqual(network, []);

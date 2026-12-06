@@ -1,6 +1,7 @@
 "use strict";
 
 function mountBenchmarks(catalog) {
+    const missingResult = "Synthetic execution listed · evidence unavailable";
     const index = catalog.benchmark;
     if (!index) return;
     const byId = id => document.getElementById(id);
@@ -51,7 +52,7 @@ function mountBenchmarks(catalog) {
     function status(entry) {
         if (entry.result) return entry.result.status;
         if (entry.evaluation.execution_status === "planned") return "Planned";
-        if (entry.evaluation.execution_status === "executed-synthetic") return "Synthetic execution listed · evidence unavailable";
+        if (entry.evaluation.execution_status === "executed-synthetic") return missingResult;
         return entry.evaluation.execution_status;
     }
     function evaluation(parent, entry) {
@@ -290,7 +291,7 @@ function mountBenchmarks(catalog) {
     const hasData = entry => Boolean(index.datasets[entry.dataset_id]?.available);
     const isGap = entry => !hasData(entry) || entry.evaluation.execution_status === "planned";
     let view = "datasets";
-    let type = "";
+    let scope = null;
     let limit = 12;
 
     function typeLabel(dataset) {
@@ -311,64 +312,95 @@ function mountBenchmarks(catalog) {
         if (!linked.has(entry.dataset_id)) linked.set(entry.dataset_id, []);
         linked.get(entry.dataset_id).push(entry);
     }
-    function navigate(next, settings = {}) {
+    function navigate(next, settings = {}, overview = null) {
         form.reset();
         Object.entries(settings).forEach(([key, val]) => { byId("benchmark-" + key).value = val; });
-        type = "";
+        scope = overview;
         selectView(next);
         query.focus();
     }
     function selectView(next) {
         view = next;
-        viewButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.view === view));
+        viewButtons.forEach(button => button.setAttribute("aria-pressed",
+            !scope && button.dataset.view === view));
         refresh();
     }
-    function tile(label, count, action, parent = "benchmark-cards") {
+    function tile(parent, label, count, help, action, guide = false) {
         const card = element("div", byId(parent));
-        const title = element("dt", card, label);
+        element("dt", card, label);
         const value = element("dd", card);
-        if (action) {
-            const button = element("button", value, String(count));
-            button.setAttribute("aria-label", label + ": " + count);
-            button.addEventListener("click", action);
-        } else {
-            value.textContent = count;
+        const button = element("button", value, String(count));
+        button.setAttribute("aria-label", label + ": " + count);
+        button.addEventListener("click", action);
+
+        const details = element("details", element("dd", card));
+        details.className = "explorer-help";
+        element("summary", details, "Help").setAttribute("aria-label", label + " help");
+        element("p", details, help);
+        if (guide) {
+            const revision = catalog.build_provenance?.sha ?? "main";
+            link(details, "Benchmark data and evidence guide",
+                "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + revision + "/benchmarks/README.md");
         }
     }
-    tile("Available datasets", available.length, () => navigate("datasets"));
-    for (const [code, label] of [["computational-fixture", "Computational fixtures"],
-        ["synthetic-simulation", "Synthetic simulations"], ["experimental-dataset", "Experimental datasets"]]) {
-        tile(label, available.filter(dataset => dataset.dataset_type === code).length, () => {
-            navigate("datasets");
-            type = code;
-            refresh();
-        });
+
+    const overview = "benchmark-cards";
+    const evidenceStrip = "benchmark-evidence-strip";
+    const documented = available.filter(dataset => dataset.unit_count != null);
+    const withUnitCount = dataset => dataset.unit_count != null;
+    const fileCount = documented.length + (documented.length === 1 ? " file" : " files");
+    const unitCount = documented.reduce((sum, dataset) => sum + dataset.unit_count, 0);
+    const coverageHelp = "A record is covered when it links through an evaluation to a dataset available in this build, regardless of execution status. SQ and SQI coverage can look similar when most questions have one instance. Zero covered means no available links.";
+    const verification = "Verification checks saved fingerprints against the current result file, runner, evidence writer, evaluation, SQI and input file.";
+    const evaluationHelp = "An evaluation specifies how to check an SQI, including its method, expected output and acceptance criterion.";
+
+    tile(overview, "Available datasets", available.length,
+        "Dataset files you can inspect in this build, including computational fixtures. Restricted files and files missing from the build are excluded.",
+        () => navigate("datasets"));
+    for (const [code, label, help] of [
+        ["computational-fixture", "Computational fixtures",
+            "Small test datasets with known reference answers for checking a computation. These files are included in Available datasets."],
+        ["synthetic-simulation", "Synthetic simulations",
+            "Model-generated datasets that represent process behavior under stated assumptions. Computational fixtures are designed around checking specific expected answers."],
+        ["experimental-dataset", "Experimental datasets",
+            "Available datasets with observations from experiments. Availability and scientific qualification are tracked separately."],
+    ]) {
+        const matches = dataset => dataset.dataset_type === code;
+        tile(overview, label, available.filter(matches).length, help + " Zero means no available files of this type.",
+            () => navigate("datasets", {}, {label, matches}));
     }
-    tile("SQs with available data", index.coverage.sq.join(" / "), () => navigate("datasets"));
-    tile("SQIs with available data", index.coverage.sqi.join(" / "), () => navigate("evaluations"));
-    const documented = available.filter(dataset => dataset.unit_count !== null);
-    tile("Units summed across files with known keys", documented.length ?
-        documented.reduce((sum, dataset) => sum + dataset.unit_count, 0) + " · " + documented.length + " files" : "Unknown");
-    for (const [label, value] of [["Verified passes", "Synthetic test passed"], ["Verified failures", "Synthetic test failed"],
-        ["Stale or unverified", "Stale or unverified result"]]) {
-        const rows = index.evaluations.filter(entry => status(entry) === value);
-        tile(label, rows.length, () => navigate("evaluations", {status: optionValue(filter, value)}), "benchmark-evidence-strip");
+    for (const [kind, label, denominator] of [
+        ["sq", "SQs with available data", "all canonical scientific questions (SQs) in the catalog"],
+        ["sqi", "SQIs with available data", "all concrete scientific question instances (SQIs) in the catalog"],
+    ]) {
+        tile(overview, label, index.coverage[kind].join(" / "),
+            "The numerator counts distinct " + kind.toUpperCase() + " records with available data. The denominator counts " +
+            denominator + ". " + coverageHelp,
+            () => navigate(kind, {}, {label, matches: hasData}));
     }
-    function optionValue(select, value) {
-        if (![...select.options].some(option => option.value === value)) {
-            element("option", select, value).value = value;
-        }
-        return value;
+    const unitLabel = "Runs, lots or other units counted across files";
+    tile(overview, unitLabel, (documented.length ? unitCount : "Unknown") + " · " + fileCount,
+        "Rows with the same run, lot or other unit ID count once per file. A unit can count again in another file. Only available files with a documented unit ID and a complete count within the build limit contribute. Unknown means no file supplied a complete count. Zero units means contributing files contained no units.",
+        () => navigate("datasets", {}, {label: unitLabel, matches: withUnitCount}), true);
+
+    for (const [label, matches, help, guide] of [
+        ["Verified passes", entry => status(entry) === "Synthetic test passed",
+            "Saved synthetic runs that met the evaluation criterion. " + verification, true],
+        ["Verified failures", entry => status(entry) === "Synthetic test failed",
+            "Saved synthetic runs that missed the evaluation criterion. " + verification, false],
+        ["Stale or unverified", entry => status(entry) === "Stale or unverified result",
+            "A saved result exists, but its verification fingerprints are missing or do not match this build.", false],
+        ["Planned evaluations", entry => entry.evaluation.execution_status === "planned",
+            evaluationHelp + " These plans are listed as planned in the catalog.", false],
+        ["Evaluations without available data", entry => !hasData(entry),
+            "Evaluations with no inspectable linked dataset in this build. A link may be absent, restricted or point to a file missing from the build. This count includes any execution status.", false],
+        ["Runs listed without saved results", entry => status(entry) === missingResult,
+            "The catalog lists a synthetic run as executed, but this build has no matching saved result to verify. Planned runs have a separate status. Verified failures and stale or unverified results both have a saved result.", false],
+    ]) {
+        tile(evidenceStrip, label, index.evaluations.filter(matches).length,
+            help + " Zero means no matching evaluations in this build.",
+            () => navigate("all-evaluations", {}, {label, matches}), guide);
     }
-    tile("Planned evaluations", index.counts["Planned evaluations"],
-        () => navigate("gaps", {status: optionValue(filter, "Planned")}), "benchmark-evidence-strip");
-    tile("Evaluations without available data", index.evaluations.filter(entry => !hasData(entry)).length,
-        () => navigate("gaps"), "benchmark-evidence-strip");
-    tile("Executions without recorded evidence", index.evaluations.filter(entry =>
-        status(entry) === "Synthetic execution listed · evidence unavailable").length, () => {
-        const value = "Synthetic execution listed · evidence unavailable";
-        navigate("evaluations", {status: optionValue(filter, value)});
-    }, "benchmark-evidence-strip");
 
     for (const name of familyNames) {
         const rows = available.filter(dataset => families(dataset).includes(name));
@@ -455,7 +487,6 @@ function mountBenchmarks(catalog) {
 
     function datasetMatches(dataset) {
         return (!source.value || source.value === dataset?.source_type) &&
-            (!type || type === dataset?.dataset_type) &&
             (!family.value || (dataset?.available && families(dataset).includes(family.value))) &&
             (!qualification.value || (dataset?.available && qualification.value === (dataset.qualification_status ?? "Unknown")));
     }
@@ -480,9 +511,12 @@ function mountBenchmarks(catalog) {
     function update() {
         clearLinkedRecord();
         output.replaceChildren();
+        const scopeLabel = byId("benchmark-result-scope");
+        scopeLabel.hidden = !scope;
+        scopeLabel.textContent = scope?.label ?? "";
         const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
         if (view === "datasets") {
-            const filtered = available.filter(dataset => datasetMatches(dataset) &&
+            const filtered = available.filter(dataset => (!scope || scope.matches(dataset)) && datasetMatches(dataset) &&
                 ((linked.get(dataset.id) ?? []).some(entry => matches(entry, dataset, terms)) ||
                     (!filter.value && !objective.value && !domain.value && textMatches(dataset, null, terms))));
             const sections = new Map();
@@ -505,16 +539,32 @@ function mountBenchmarks(catalog) {
                 }
                 datasetCard(sections.get(name), dataset, linked.get(dataset.id) ?? []);
             }
-            byId("benchmark-count").textContent = filtered.length + " matching datasets" +
-                (type ? " · " + typeLabel({dataset_type: type}) : "");
+            byId("benchmark-count").textContent = filtered.length + " matching datasets";
             more.hidden = filtered.length <= limit;
             return;
         }
         const filtered = index.evaluations.filter(entry => {
             const dataset = index.datasets[entry.dataset_id];
-            return (view === "gaps" ? isGap(entry) : hasData(entry) && !isGap(entry)) &&
+            return (!scope || scope.matches(entry)) &&
+                (view !== "gaps" || isGap(entry)) && (view !== "evaluations" || !isGap(entry)) &&
                 datasetMatches(dataset) && matches(entry, dataset, terms);
         });
+        if (view === "sq" || view === "sqi") {
+            const records = new Map();
+            for (const entry of filtered) {
+                const canonical = view === "sq";
+                const id = canonical ? entry.question_id : entry.instance_id;
+                const question = canonical ? entry.canonical_question : entry.question;
+                records.set(id, question);
+            }
+            const list = element("ul", output);
+            for (const [id, question] of [...records].slice(0, limit)) {
+                link(element("li", list), id + " · " + question, "#" + id);
+            }
+            byId("benchmark-count").textContent = records.size + " matching " + view.toUpperCase() + "s";
+            more.hidden = records.size <= limit;
+            return;
+        }
         filtered.slice(0, limit).forEach(entry => evaluation(output, entry));
         byId("benchmark-count").textContent = filtered.length + " matching evaluations";
         more.hidden = filtered.length <= limit;
@@ -553,10 +603,17 @@ function mountBenchmarks(catalog) {
         return item;
     }
     form.addEventListener("submit", event => event.preventDefault());
-    form.querySelector('button[type="reset"]').addEventListener("click", () => { type = ""; queueMicrotask(refresh); });
+    form.querySelector('button[type="reset"]').addEventListener("click", () => queueMicrotask(() => {
+        if (scope) {
+            scope = null;
+            selectView("datasets");
+        } else {
+            refresh();
+        }
+    }));
     query.addEventListener("input", refresh);
     form.addEventListener("change", event => { if (event.target !== query) refresh(); });
-    viewButtons.forEach(button => button.addEventListener("click", () => { type = ""; selectView(button.dataset.view); }));
+    viewButtons.forEach(button => button.addEventListener("click", () => { scope = null; selectView(button.dataset.view); }));
     more.addEventListener("click", () => { limit += 12; update(); });
     update();
     return reveal;
