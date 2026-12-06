@@ -31,10 +31,7 @@ function mountScientificReview(explorer) {
     let packet, rows, active, dirty = false, loadRequest = 0;
     let showValidation = false;
     let queueType = "SQ";
-    let selectedHandle = "";
-    let accountRequest = 0;
     const queueTypes = {};
-    const profileNames = new Map();
     const githubHandle = /^@[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
     const today = () => new Date().toISOString().slice(0, 10);
     const typeLabel = (kind, count) => kind === "SQ" ?
@@ -376,59 +373,6 @@ function mountScientificReview(explorer) {
         return !list.childElementCount;
     }
 
-    function accountHeader(reviewer, selectAccount) {
-        const account = element("header");
-        account.className = "review-account";
-        const title = element("strong");
-        title.setAttribute("aria-live", "polite");
-        function display(handle) {
-            const name = profileNames.get(handle.toLowerCase());
-            title.textContent = githubHandle.test(handle) ?
-                formatMessage("review.github-selection", {account: name ? name + " (" + handle + ")" : handle}) :
-                message("review.github-unselected");
-        }
-        display(reviewer);
-        const picker = element("details");
-        picker.append(element("summary", message("review.github-account")), element("p", message("review.github-account-help")));
-        const form = element("form");
-        const label = element("label", message("review.github-handle"));
-        const input = element("input");
-        input.autocomplete = "off";
-        input.maxLength = 40;
-        input.required = true;
-        input.value = githubHandle.test(reviewer) ? reviewer : "";
-        input.addEventListener("input", () => input.setCustomValidity(""));
-        label.append(input);
-        form.append(label, element("button", message("review.github-select")));
-        form.addEventListener("submit", async event => {
-            event.preventDefault();
-            const handle = "@" + input.value.trim().replace(/^@/, "");
-            if (!githubHandle.test(handle)) {
-                input.setCustomValidity(message("review.github-invalid"));
-                input.reportValidity();
-                return;
-            }
-            const request = ++accountRequest;
-            selectedHandle = handle;
-            selectAccount(handle);
-            display(handle);
-            try {
-                const response = await fetch("https://api.github.com/users/" + encodeURIComponent(handle.slice(1)),
-                    {credentials: "omit", redirect: "error", referrerPolicy: "no-referrer"});
-                if (!response.ok) return;
-                const profile = await response.json();
-                if (typeof profile.login !== "string" || ("@" + profile.login).toLowerCase() !== handle.toLowerCase()) return;
-                if (nonempty(profile.name)) profileNames.set(handle.toLowerCase(), profile.name);
-                if (request === accountRequest) display(handle);
-            } catch {
-                // The selected handle is usable when the public profile cannot be resolved.
-            }
-        });
-        picker.append(form);
-        account.append(title, picker);
-        return account;
-    }
-
     function decisionForm(row) {
         const initial = drafts.get(row.id);
         const form = element("div");
@@ -471,23 +415,16 @@ function mountScientificReview(explorer) {
         more.append(element("summary", message("review.more-fields")));
         const additional = element("div");
         more.append(additional);
-        const reviewer = initial?.reviewer || (packet.chunks ? selectedHandle : "") || packet.session.reviewers[0];
-        if (packet.chunks) {
-            const input = element("input");
-            input.readOnly = true;
-            fields.reviewer = field(additional, "reviewer", input, reviewer, "reviewer");
-            form.append(accountHeader(reviewer, handle => {
-                fields.reviewer.value = handle;
-                if (drafts.has(row.id)) fields.reviewer.dispatchEvent(new Event("input", {bubbles: true}));
-            }));
-        } else {
-            fields.reviewer = select(additional, "reviewer", packet.session.reviewers, reviewer, "reviewer", false);
+        const metadata = {
+            reviewer: initial?.reviewer ?? packet.session.reviewers[0],
+            date: initial?.date ?? today(),
+        };
+        if (!packet.chunks) {
+            fields.reviewer = select(additional, "reviewer", packet.session.reviewers, metadata.reviewer, "reviewer", false);
+            const date = element("input");
+            date.type = "date";
+            fields.date = field(additional, "date", date, metadata.date, "date");
         }
-        const date = element("input");
-        date.type = "date";
-        date.readOnly = Boolean(packet.chunks);
-        fields.date = field(additional, "date", date, initial?.date ?? today(), "date");
-        if (packet.chunks) additional.append(element("p", message("review.github-date-help")));
         form.append(element("h4", message("review.draft")), element("p", message("review.draft-help")));
         fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision, "decision");
         const descriptions = element("ul");
@@ -544,9 +481,8 @@ function mountScientificReview(explorer) {
                 }
             }
         }
-        form.addEventListener("input", event => {
-            if (event.target.closest("form")) return;
-            const draft = Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value]));
+        form.addEventListener("input", () => {
+            const draft = {...metadata, ...Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value]))};
             draft.record_id = row.id;
             draft.record_type = row.kind;
             draft.equivalence = pairs.map(({id, relation, rationale}) => ({
