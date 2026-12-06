@@ -14,6 +14,7 @@
 <div class="explorer-tabs" role="tablist" aria-label="@@MSG:navigation.explorers@@">
 <button type="button" role="tab" id="sq-tab" aria-controls="sq-explorer" aria-selected="true">@@MSG:shared.sq-explorer@@</button>
 <button type="button" role="tab" id="benchmark-tab" aria-controls="benchmark" aria-selected="false" tabindex="-1">@@MSG:shared.benchmark-explorer@@</button>
+<button type="button" role="tab" id="review-tab" aria-controls="scientific-review" aria-selected="false" tabindex="-1">@@MSG:review.tab@@</button>
 </div>
 <div id="sq-explorer" role="tabpanel" aria-labelledby="sq-tab" tabindex="0">
 <h2 id="sq-heading">@@MSG:shared.sq-explorer@@</h2>
@@ -127,6 +128,28 @@
 <div id="benchmark-linked-record" hidden></div>
 </section>
 </div>
+<section id="scientific-review" role="tabpanel" aria-labelledby="review-tab" tabindex="0" hidden>
+  <h2>@@MSG:review.title@@</h2>
+  <p>@@MSG:review.help@@</p>
+  <div class="review-controls">
+    <label>@@MSG:review.packet@@ <input id="review-packet" type="file" accept=".json,application/json"></label>
+    <label>@@MSG:review.import@@ <input id="review-import" type="file" accept=".json,application/json" disabled></label>
+    <button id="review-export" type="button" disabled>@@MSG:review.export@@</button>
+  </div>
+  <p id="review-feedback" role="status"></p>
+  <p id="review-unsaved" role="status"></p>
+  <div id="review-workspace" hidden>
+    <h3 id="review-session"></h3>
+    <p id="review-source"></p>
+    <p id="review-revision"></p>
+    <p id="review-progress" aria-live="polite"></p>
+    <div id="review-filters" class="review-controls"></div>
+    <div class="review-layout">
+      <nav aria-label="@@MSG:review.queue@@"><ul id="review-queue"></ul></nav>
+      <article id="review-detail" tabindex="-1"></article>
+    </div>
+  </div>
+</section>
 <noscript>@@MSG:navigation.javascript-required@@</noscript>
 @@RIGHTS@@
 </main>
@@ -135,6 +158,7 @@
 <script>@@MESSAGE_SCRIPT@@</script>
 <script>@@SCRIPT@@</script>
 <script>@@BENCHMARK_SCRIPT@@</script>
+<script>@@REVIEW_SCRIPT@@</script>
 <script>@@NAVIGATION_SCRIPT@@</script>
 </body>
 </html>

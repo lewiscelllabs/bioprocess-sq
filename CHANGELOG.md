@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a static Scientific Review Explorer for commit-pinned evidence packets, scoped review queues, and portable decision drafts.
+
 - Add offline scientific review preflight findings and explicit local advisory imports for scoped review packets.
 
 - Add versioned scientific review manifests and a local CLI for scoped queues, commit-pinned evidence packets, and drift checks.

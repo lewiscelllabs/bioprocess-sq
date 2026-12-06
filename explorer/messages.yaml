@@ -497,3 +497,78 @@ shared:
       value: text
 validation:
   instance-withheld: Instance details withheld in this build.
+review:
+  title: Scientific Review Explorer
+  tab: Scientific Review
+  skip: Skip to scientific review
+  help: Open a locally generated review packet. Use an offline copy for packets with restricted content. Drafts live in this tab until you download them.
+  packet: Open review packet
+  import: Import draft JSON
+  export: Download draft JSON
+  queue: Scoped review queue
+  objective: Objective
+  domain: Domain
+  status: Catalog status
+  finding: Finding rule
+  reviewer: Reviewer
+  date: Decision date
+  decision: Proposed disposition
+  rationale: Rationale
+  evidence: Evidence references
+  objections: Objections
+  exclusions: Exclusions
+  relation: Proposed relation
+  invalid: Invalid review JSON
+  all: All
+  no-findings: No findings
+  no-matches: No matching records.
+  unsaved: Draft changes are in this tab. Download them before closing or replacing the packet.
+  in-memory: Drafts remain available in this tab.
+  missing: Missing or unspecified
+  choose: Choose a disposition
+  draft: Draft decision
+  draft-help: Record your proposed decision and cite the pinned evidence. A reviewer name records attribution only. Authorized maintainers adjudicate decisions through Git review.
+  select-record: Choose a record from the review queue.
+  context: Review rationale, limitations and prior decision
+  limitations: Catalog notes and limitations
+  prior: Prior decision
+  signature: Canonical scientific signature
+  open-instance: Review this instance separately
+  findings: Advisory and preflight findings
+  replace: Replace the review packet and discard draft changes from this tab?
+  drift: The comparison revision changes the evidence. Inspect the pinned packet and regenerate it for the intended revision before drafting decisions.
+  loaded: Review packet opened.
+  packet-error: Could not open this packet. Check the packet version, scope, revision, and 5 MiB size limit.
+  mismatch: Draft source, review name, scope or format version differs from the open packet.
+  imported: Drafts imported.
+  import-error: Could not import drafts. Check the record scope, allowed dispositions, size, and conflicts with drafts already in this tab.
+  exported: Draft download requested. Keep the file within the authorized review audience.
+  export-error: Could not export drafts. Check their format and the 5 MiB size limit.
+  catalog-link:
+    text: Open {id} in SQ Explorer
+    parameters: {id: text}
+  progress:
+    text: "{total} scoped · {pending} catalog pending · {drafts} drafted · {deferred} deferred in drafts"
+    parameters: {total: number, pending: number, drafts: number, deferred: number}
+  pair:
+    text: Draft equivalence decision with {id}
+    parameters: {id: text}
+  classification:
+    text: "{objective} · {domains} · Catalog status {status}"
+    parameters: {objective: text, domains: text, status: text}
+  related:
+    text: "Related question and pair assessment · {id}"
+    parameters: {id: text}
+  instance:
+    text: "{id} · Evaluation evidence {status}"
+    parameters: {id: text, status: text}
+  source:
+    text: "Pinned catalog {version} · {sha}"
+    parameters: {version: text, sha: text}
+  revision:
+    text: "Revision check · {status}"
+    parameters: {status: text}
+  withheld: Evidence for this instance is withheld or unavailable. Open an authorized packet with its evidence before drafting a decision.
+  vocabulary: Objective, domains and question patterns
+  patterns: Question patterns
+  pair-rationale: Equivalence rationale
