@@ -6,6 +6,7 @@ body:
     attributes:
       value: |
         Submit one scientific proposal per issue. Do not include confidential, proprietary, or third-party material without permission. Maintainers assign permanent identifiers after review. No knowledge of YAML is required.
+        See the [question admission guide](https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/question-admission.md) for submission and review criteria.
   - type: textarea
     id: pattern
     attributes:
