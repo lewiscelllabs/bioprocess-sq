@@ -45,7 +45,8 @@ jobs:
       - run: |
           npm install --prefix "$RUNNER_TEMP/explorer-deps" --no-save --no-package-lock playwright@1.58.2
           echo "NODE_PATH=$RUNNER_TEMP/explorer-deps/node_modules" >> "$GITHUB_ENV"
-      - run: "$RUNNER_TEMP/explorer-deps/node_modules/.bin/playwright" install --with-deps chromium
+      - run: |
+          "$RUNNER_TEMP/explorer-deps/node_modules/.bin/playwright" install --with-deps chromium
       - run: node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
       - name: Test scientific review workspace
         run: |
