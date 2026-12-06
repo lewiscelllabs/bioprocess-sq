@@ -60,6 +60,12 @@ jobs:
           fi
           node tests/scientific_review_browser.cjs /tmp/catalog-explorer/index.html /tmp/catalog-explorer/review.json \
             "$RUNNER_TEMP/release-screenshots" "${release_args[@]}"
+      - name: Test large review across hosted chunks
+        run: |
+          site="$RUNNER_TEMP/large-review-site"
+          python scripts/generate_catalog_explorer.py --output "$site/index.html" --hosted-review
+          python tests/large_review_fixture.py "$site"
+          node tests/large_review_browser.cjs "$site"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

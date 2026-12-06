@@ -50,6 +50,22 @@ async function main() {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.screenshot({path: screenshots + "/scientific-review-queue.png"});
         }
+        async function checkHelp(dispositions) {
+            for (const [label, help] of Object.entries({
+                "Evidence references": /source or packet section/,
+                "Rationale": /how the evidence led/,
+                "Exclusions": /leaves out and why/,
+            })) {
+                const control = detail.getByLabel(label, {exact: true});
+                const id = await control.getAttribute("aria-describedby");
+                assert.match(await detail.locator("#" + id).textContent(), help);
+            }
+            const control = detail.getByLabel("Proposed disposition");
+            const id = await control.getAttribute("aria-describedby");
+            assert.deepEqual(await detail.locator("#" + id + " li").allTextContents()
+                .then(help => help.map(item => item.split(" ")[0].toLowerCase())), dispositions);
+        }
+        await checkHelp(["pending", "reviewed", "approved", "deferred"]);
         await detail.getByLabel("Proposed disposition").selectOption("reviewed");
         await detail.getByLabel("Rationale", {exact: true}).fill("Compare fixed and event-defined horizons.");
         const downloadButton = review.getByRole("button", {name: "Download draft JSON"});
@@ -88,6 +104,7 @@ async function main() {
         }
         await detail.getByText("SQI-0132 · Evaluation evidence planned", {exact: true}).click();
         await detail.getByRole("link", {name: "Review this instance separately"}).click();
+        await checkHelp(["pending", "approved", "rejected", "deferred"]);
         await status("Evaluation evidence planned");
         const decision = detail.getByLabel("Proposed disposition");
         assert.equal(await decision.locator("option[value=reviewed]").count(), 0);
@@ -219,7 +236,7 @@ async function main() {
         await clean.locator("#review-packet").setInputFiles({
             name: "oversize.json", mimeType: "application/json", buffer: Buffer.alloc(5 * 1024 * 1024 + 1),
         });
-        await clean.getByText("Could not open this packet.", {exact: false}).waitFor();
+        await clean.getByText(/exceeds 5 MiB.*--offline-batches/).waitFor();
         packet.revision.status = "evidence-drift";
         packet.preflight.revision_status = "evidence-drift";
         packet.advisory_findings.push({code: "evidence-drift"}, {id: "SQI-0001", code: "missing"});

@@ -504,6 +504,7 @@ review:
   tab: Scientific Review
   skip: Skip to scientific review
   help: Open a locally generated review packet. Use an offline copy for packets with restricted content. Save progress to resume incomplete drafts later. Download draft JSON produces a validated file for patch preview.
+  hosted: Load hosted review
   packet: Open review packet
   import: Import draft JSON
   save: Save progress
@@ -534,8 +535,14 @@ review:
   choose: Choose a disposition
   draft: Draft decision
   draft-help: Record your proposed decision. Fields marked with an asterisk are required. A reviewer name records attribution only. Authorized maintainers adjudicate decisions through Git review.
-  rationale-help: Explain why you chose this disposition, including when deferring a decision.
-  evidence-help: 'Name the source or section you inspected, for example “SQ-0127 review packet, forecast target and temporal scope.” Cite SQ-0128 only if your decision relies on comparing the pair.'
+  rationale-help: 'Explain how the evidence led to your disposition. For example, “The forecast target and horizon are clear enough to review; approval awaits validation.” For a deferral, say what needs to be resolved.'
+  evidence-help: 'Name the source or packet section you inspected. For an SQ reviewed on its own, write “SQ-0127 review packet, forecast target and temporal scope.” Cite a related record only when you relied on it.'
+  exclusions-help: Explain what this decision leaves out and why, such as linked instances awaiting separate review.
+  pending-help: 'Pending leaves the current catalog status in place. Use it to record that the item remains unadjudicated.'
+  deferred-help: 'Deferred leaves the current catalog status in place. Use it to record a decision to revisit the item and explain what is needed.'
+  reviewed-help: 'Reviewed sets the SQ status to reviewed after human assessment, with approval still withheld.'
+  approved-help: 'Approved sets this record’s status to approved after explicit human acceptance. Related records keep their own statuses.'
+  rejected-help: 'Rejected sets the SQI status to rejected and records the decision to decline the instance design.'
   select-record: Choose a record from the review queue.
   context: Review rationale, limitations and prior decision
   limitations: Catalog notes and limitations
@@ -544,15 +551,23 @@ review:
   open-instance: Review this instance separately
   findings: Advisory and preflight findings
   replace: Replace the review packet and discard draft changes from this tab?
+  replace-canceled: Current review and drafts kept.
   drift: The comparison revision changes the evidence. Inspect the pinned packet and regenerate it for the intended revision before drafting decisions.
   loaded: Review packet opened.
-  packet-error: Could not open this packet. Check the packet version, scope, revision, and 5 MiB size limit.
+  packet-error: Could not open this packet. Check the packet version, scope and revision.
+  packet-too-large: This review input exceeds 5 MiB per file. Use Load hosted review for a chunked review, or regenerate with --offline-batches and open one batch packet at a time.
+  draft-too-large: This draft file exceeds 5 MiB. Shorten the draft text and try again. For future large reviews, generate explicitly scoped offline batches before drafting.
+  loading-index: Loading the hosted review queue…
+  index-error: Could not load a hosted review for this explorer revision. Reload the site or open an offline packet.
+  loading-evidence: Loading evidence for this record…
+  chunk-error: Could not verify or open the evidence for this record. Retry, or use an offline packet from the same catalog revision.
+  retry-evidence: Retry evidence
   mismatch: Draft source, review name, scope or format version differs from the open packet.
   imported: Drafts imported.
   import-error: Could not import drafts. Check the record scope, allowed dispositions, size, and conflicts with drafts already in this tab.
   saved: Progress download requested. Import this file with the same packet to resume work.
   exported: Validated decision download requested. Keep the file within the authorized review audience.
-  export-error: Could not export drafts. Check their format and the 5 MiB size limit.
+  export-error: Could not export drafts. Check their format.
   catalog-link:
     text: Open {id} in SQ Explorer
     parameters: {id: text}
