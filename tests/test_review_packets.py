@@ -122,14 +122,16 @@ class ReviewPacketsTest(unittest.TestCase):
         next(row for row in entries if row["instance_id"] == "SQI-0001")["actual"] = 999
         results.write_text(json.dumps(entries))
         self.manifest["source_sha"] = self.commit(repo)
-        review = build_review(repo, self.manifest)
+        review = build_review(repo, self.manifest, preflight=True)
         record = review["packets"]["SQI-0001"]["catalog_records"]["instances"][0]
         self.assertEqual(record["execution"], {"status": "unverified"})
+        self.assertIn("execution-unverified", {item["rule"] for item in review["preflight"]["findings"]})
         results.unlink()
         self.manifest["source_sha"] = self.commit(repo)
-        review = build_review(repo, self.manifest)
+        review = build_review(repo, self.manifest, preflight=True)
         record = review["packets"]["SQI-0001"]["catalog_records"]["instances"][0]
         self.assertEqual(record["execution"], {"status": "missing"})
+        self.assertIn("execution-missing", {item["rule"] for item in review["preflight"]["findings"]})
 
     def test_restricted_and_unknown_dataset_refs_are_redacted(self):
         repo = self.make_repo()
@@ -148,7 +150,7 @@ class ReviewPacketsTest(unittest.TestCase):
                     data["datasets"].pop(0)
                 datasets.write_text(yaml.safe_dump(data))
                 self.manifest["source_sha"] = self.commit(repo)
-                review = build_review(repo, self.manifest)
+                review = build_review(repo, self.manifest, preflight=True)
                 packet = review["packets"]["SQI-0001"]
                 instance = packet["catalog_records"]["instances"][0]
                 self.assertEqual(instance["execution"], {"status": "withheld"})
@@ -159,3 +161,80 @@ class ReviewPacketsTest(unittest.TestCase):
                     for token in ("SECRET", "synthetic/generated/SQI-0001.csv", "Find peak observed",
                                   "catalog/instances.yaml", "catalog/evaluations.yaml"):
                         self.assertNotIn(token, value)
+
+    def test_preflight_clean_and_ambiguous_current_cases(self):
+        plain = build_review(ROOT, self.manifest)
+        review = build_review(ROOT, self.manifest, preflight=True)
+        self.assertEqual({key: value for key, value in review.items() if key != "preflight"}, plain)
+        self.assertEqual(review["preflight"]["source_sha"], self.manifest["source_sha"])
+        findings = review["preflight"]["findings"]
+        self.assertFalse(any(row["record_id"] in {"SQ-0001", "SQI-0001"} for row in findings))
+        self.assertFalse(any(row["rule"] in {"forecast-cutoff", "independent-unit-split"}
+                             for row in findings))
+        overlap = next(row for row in findings if row["rule"] == "recorded-overlap")
+        self.assertEqual(overlap["record_id"], "SQ-0127")
+        self.assertEqual(overlap["evidence"]["candidate_id"], "SQ-0128")
+        self.assertEqual(overlap["category"], "scientific")
+        self.assertEqual(review, build_review(ROOT, self.manifest, preflight=True))
+        filtered = filter_queue(review, SimpleNamespace(
+            kind="SQI", objective="forecasting", domain=None, review_status=None
+        ))
+        self.assertEqual(filtered["preflight"]["findings"], [])
+        self.assertIn("No preflight findings", markdown(filtered))
+
+    def test_preflight_reports_structural_changes_and_possible_leakage(self):
+        repo = self.make_repo()
+        pinned = self.manifest["source_sha"]
+        path = repo / "catalog/questions.yaml"
+        path.write_text(path.read_text().replace("    objective_id: characterization", "    objective_id: prediction", 1))
+        path = repo / "catalog/evaluations.yaml"
+        data = load_yaml(path)
+        forecast = next(row for row in data["evaluations"] if row["id"] == "EVAL-0132")
+        forecast.update(analysis_plan="Fit using features from future time points.", split_policy="Random split rows",
+                        metric="TBD")
+        data["evaluations"][0]["oracle"] = None
+        path.write_text(yaml.safe_dump(data))
+        (repo / "benchmarks/results.json").unlink()
+        changed = self.commit(repo)
+        review = build_review(repo, {**self.manifest, "source_sha": changed}, preflight=True)
+        findings = {(row["id"], row["rule"]): row for row in review["preflight"]["findings"]}
+        self.assertEqual(findings["SQ-0001", "signature-objective"]["severity"], "error")
+        self.assertEqual(findings["SQI-0001", "catalog-schema"]["category"], "structural")
+        self.assertEqual(findings["SQI-0001", "execution-missing"]["category"], "execution")
+        self.assertEqual(findings["SQI-0001", "synthetic-evidence-inputs"]["evidence"]["fields"], ["oracle"])
+        for rule in ("forecast-cutoff", "independent-unit-split", "evaluation-gaps"):
+            self.assertEqual(findings["SQI-0132", rule]["category"], "scientific")
+        packet = review["packets"]["SQI-0132"]["catalog_records"]["instances"][0]
+        self.assertEqual(packet["execution"], {"status": "planned"})
+        self.assertEqual(packet["instance"]["review_status"], "pending")
+        self.assertFalse(self.git(repo, "status", "--porcelain"))
+        stale = build_review(repo, self.manifest, preflight=True)["preflight"]
+        self.assertEqual(stale["revision_status"], "evidence-drift")
+        self.assertEqual(stale["source_sha"], pinned)
+        self.assertEqual([row["rule"] for row in stale["findings"]], ["recorded-overlap"])
+
+    def test_preflight_explicit_assessment_import(self):
+        assessment = {
+            "record_id": "SQ-0127", "candidate_id": "SQ-0128", "relation": "partial_overlap",
+            "role": "critic", "model": "Example local model v1",
+            "evidence_fields": ["/catalog_records/question/signature/target_or_estimand"],
+            "uncertainty": "High", "limitations": "Text only", "rationale": "Compare time anchors.",
+            "suggested_action": "Inspect both temporal scopes.",
+        }
+        imported = {"schema_version": 1, "source_sha": self.manifest["source_sha"], "assessments": [assessment]}
+        review = build_review(ROOT, self.manifest, assessments=imported)
+        row = next(row for row in review["preflight"]["findings"] if row["rule"] == "imported-advisory")
+        self.assertEqual(row["assessment"]["model"], "Example local model v1")
+        self.assertEqual(row["category"], "scientific")
+        self.assertEqual(review["packets"], build_review(ROOT, self.manifest)["packets"])
+        cases = (
+            ({**imported, "source_sha": "0" * 40}, "stale"),
+            ({**imported, "assessments": [assessment, assessment]}, "duplicate"),
+            ({**imported, "assessments": [{**assessment, "review_status": "approved"}]}, "invalid advisory input"),
+            ({**imported, "assessments": [{**assessment, "candidate_id": "SQ-0002"}]}, "absent from"),
+            ({**imported, "assessments": [{**assessment, "evidence_fields": [
+                "/catalog_records/question/signature/missing"]}]}, "unavailable"),
+        )
+        for document, message in cases:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                build_review(ROOT, self.manifest, assessments=document)
