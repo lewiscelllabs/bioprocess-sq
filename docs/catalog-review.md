@@ -73,6 +73,54 @@ The scientific rules are deliberately conservative. Lexical retrieval proposes a
 
 For the maintainer checkpoint, inspect `SQ-0001` and `SQI-0001` alongside `SQ-0127` and `SQI-0132` in the Markdown report. The first pair has no preflight findings and a verified synthetic pass. `SQ-0127` has `recorded-overlap` with `SQ-0128` because a fixed future time can coincide with harvest. `SQI-0132` has a planned run and declares a grouped split and information cutoff. The regression test `test_preflight_reports_structural_changes_and_possible_leakage` uses a disposable copy of these records with a signature mismatch, missing oracle/result, and row-level split and post-origin inputs. Inspect the example and propose changes to rule priorities or wording in the pull request before the static Scientific Review Explorer consumes this export.
 
+### Compare sibling SQIs
+
+Run the local comparison from the repository root. The first command scans
+existing siblings. The second checks a candidate batch against the baseline
+catalog and compares candidates within that batch.
+
+```sh
+python scripts/check_sqi_siblings.py
+python scripts/check_sqi_siblings.py --batch-dir /path/to/candidate-batch
+```
+
+The batch directory contains `instances.yaml` and `evaluations.yaml` with
+the usual catalog headers and schema-valid collections containing only the new
+records. Use unique instance and evaluation IDs, existing parent SQ IDs and
+reciprocal evaluation links. Use an empty `evaluations` list if the plans are
+still missing. Keep the baseline separate from the candidate records. Use
+`--catalog-dir` to point to a clean baseline checkout's `catalog/` directory
+if the working catalog already contains the proposed additions.
+
+The JSON report names both SQIs, their parent and evaluation IDs, and the
+matching, differing and unresolved field paths. It compares the declared
+bindings, including any endpoint, comparator, timing or evidence-standard
+bindings, alongside eligibility, analysis plan, expected output, metric,
+acceptance criterion and split policy. It ignores classification-only bindings,
+question wording, binding notes and execution metadata such as fixture and oracle
+values. Mapping order and whitespace are normalized. Case, units and list order
+are preserved, and the check does not infer aliases or convert units.
+
+- `sqi-structured-match` means all compared fields agree.
+- `sqi-potential-overlap` means the bindings agree and the evaluation protocol differs.
+- `sqi-insufficient-comparison` identifies missing or unresolved values, differing
+  binding keys, incompatible value shapes or missing reciprocal plans. Review
+  any known matches and differences alongside the unresolved fields.
+- `binding_differences` lists comparable pairs with differing bindings for
+  reviewers who want to inspect the scientific rationale for separate designs.
+
+Review preflight shows the first three findings on parent SQ packets when both
+siblings are visible in that packet. Excluded or withheld records do not
+participate in packet comparisons. The standalone command reads the local files,
+so share its findings only with an audience cleared for those records. Both
+paths are advisory and leave records and statuses untouched.
+
+For the coverage expansion in [#13](https://github.com/lewiscelllabs/bioprocess-sq/issues/13),
+run the batch command before opening each PR. Include the flagged pairs and the
+scientific rationale for keeping any flagged overlaps. One batch PR is sufficient
+for this check.
+
+
 #### Optional local proposer and critic input
 
 An authorized reviewer can import local JSON with `--assessments /path/to/assessments.json`. The [schema](../schemas/review-assessments.schema.json) requires the exact source SHA, selected record, proposer or critic role, model identity, uncertainty, limitations, rationale, suggested action, and evidence fields as JSON Pointers into the distributable packet. An optional relation uses the admission vocabulary and must reference a question already linked in the packet's pair context. Roles can use the same model and provide no evidence of independent review. Keep the advisory file and its free text inside the authorized audience boundary.

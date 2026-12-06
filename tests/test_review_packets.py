@@ -162,6 +162,39 @@ class ReviewPacketsTest(unittest.TestCase):
                                   "catalog/instances.yaml", "catalog/evaluations.yaml"):
                         self.assertNotIn(token, value)
 
+    def test_preflight_compares_visible_siblings_in_parent_packet(self):
+        repo = self.make_repo()
+        instances = repo / "catalog/instances.yaml"
+        evaluations = repo / "catalog/evaluations.yaml"
+        for path, name, original, changes in (
+            (instances, "instances", "SQI-0001", {"id": "SQI-9001", "evaluation_id": "EVAL-9001"}),
+            (evaluations, "evaluations", "EVAL-0001", {"id": "EVAL-9001", "instance_id": "SQI-9001"}),
+        ):
+            document = load_yaml(path)
+            record = next(row for row in document[name] if row["id"] == original)
+            document[name].append({**record, **changes})
+            path.write_text(yaml.safe_dump(document))
+
+        def findings():
+            review = build_review(repo, self.manifest, preflight=True)
+            return [row for row in review["preflight"]["findings"] if row["rule"].startswith("sqi-")]
+
+        self.manifest["source_sha"] = self.commit(repo)
+        match, = findings()
+        self.assertEqual((match["id"], match["record_id"], match["rule"], match["severity"]),
+                         ("SQ-0001", "SQI-0001", "sqi-structured-match", "review"))
+        self.assertEqual(match["evidence"]["candidate_id"], "SQI-9001")
+
+        self.manifest["scope"]["exclude"] = [{"id": "SQI-9001", "rationale": "Out of scope"}]
+        self.assertEqual(findings(), [])
+        self.manifest["scope"]["exclude"] = []
+
+        document = load_yaml(evaluations)
+        document["evaluations"][-1]["dataset_ref"] = "restricted.csv"
+        evaluations.write_text(yaml.safe_dump(document))
+        self.manifest["source_sha"] = self.commit(repo)
+        self.assertEqual(findings(), [])
+
     def test_preflight_clean_and_ambiguous_current_cases(self):
         plain = build_review(ROOT, self.manifest)
         review = build_review(ROOT, self.manifest, preflight=True)

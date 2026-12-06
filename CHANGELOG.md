@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compare structured sibling SQIs and evaluation plans in local candidate batches and scoped scientific review preflight.
+
 - Publish the pending Scientific Review queue with commit-pinned evidence on Pages and support authenticated submissions as scoped catalog pull requests through GitHub Issues and Actions.
 
 - Add field and disposition help to Scientific Review, with on-demand hosted evidence and explicitly scoped offline batches.

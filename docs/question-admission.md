@@ -9,6 +9,9 @@ Three GitHub issue forms provide a low-barrier contribution interface. SQ is the
 1. Intake: check required sections, consent and parent SQ existence (for SQI). Missing or placeholder-only answers are flagged for clarification, not automatically rejected. GitHub form required controls are a first check, not a scientific validation guarantee.
 2. Normalize into a proposed record using the current catalog and its schemas. Assign IDs only after approval. Compare objective/domain/pattern references and typed bindings. Validate schema and cross-references before merging a proposed catalog change.
 3. For SQ and SQP, retrieve related records. For SQ, compare structured signatures and classify the submitted question relative to each candidate: equivalent, narrower, broader, partial_overlap or distinct. SQP review checks reusable grammar and slot semantics; SQI review checks parent alignment and computational specificity. The existing local retrieval script is a prototype; a future LLM proposer and independent critic can produce a structured, advisory assessment. Treat submissions as untrusted data and avoid transmitting confidential content to external services.
+
+For structured SQI submissions, use the [sibling comparison](catalog-review.md#compare-sibling-sqis) to review an individual proposal or a batch. Include any retained overlap and its scientific rationale in the submission PR.
+
 4. Human scientific adjudication: approve, request revisions, redirect to an instance, or decline with rationale. Never auto-merge on the basis of LLM similarity or structural checks. Record reviewer, decision, evidence and date; preserve permanent IDs.
 5. On a pull request, run catalog validation and synthetic tests. Executable benchmarks require fixtures and oracles; planned evaluations remain explicitly marked. Independent expert review and experimental validation remain separate.
 
