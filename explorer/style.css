@@ -19,6 +19,9 @@ a { color: #15594f; }
 details.explorer-help { border: 0; padding: 0; margin: .25rem 0 0; font-size: .9rem; font-weight: 400; }
 .explorer-help summary { width: fit-content; min-height: 24px; color: #15594f; }
 .explorer-help p { margin: .25rem 0; }
+#support-heading { float: inline-start; margin-inline-end: .75rem; }
+details#support-help { background: transparent; padding-block-start: .45rem; }
+#support-help p, #support { clear: both; }
 #search-mode { color: #182b2b; }
 .help-label { margin-inline-start: .4rem; text-decoration: underline; }
 .bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; margin-bottom: .25rem; }

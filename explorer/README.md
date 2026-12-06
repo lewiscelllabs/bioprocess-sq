@@ -15,6 +15,8 @@ Click an objective or scope bar or a coverage cell to set browser filters. Expan
 
 Scroll within the coverage matrix to see more domains while keeping objective labels in view. Focus the matrix region and use the arrow keys to scroll, or tab to a count and press Enter or Space to apply its objective and domain filters.
 
+Open **Help** beside **Supporting questions** to see an example and learn why these questions have no Objective label and are counted separately from canonical SQs.
+
 The overview shows **Evaluations planned** and **Synthetic evaluations run** as fractions of all evaluation records. Open the help on either tile with a click, tap, or Enter or Space while focused.
 
 Use **Contribute to the catalog** above the overview to open the contribution guide or the appropriate GitHub issue form. These links require internet access from both the hosted explorer and downloaded HTML.
