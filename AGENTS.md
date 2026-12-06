@@ -97,6 +97,17 @@ Use GitHub milestones and issues as the authoritative execution plan. [ROADMAP.m
 - Before accepting a ticket for implementation, check its milestone and prerequisites; flag unresolved dependencies rather than beginning blocked work. When adding follow-up tickets, assess their placement and whether a new intermediate milestone is needed. If milestone creation or assignment is unavailable through the current tools, tell the maintainer exactly what to create or move; never claim a milestone change that has not occurred.
 - Keep milestone changes proportional to actual dependencies. Do not duplicate GitHub Projects or Issues with another planning system.
 
+## Maintain operational documentation across M1–M4
+
+At milestone kickoff and closeout in each M1–M4 cycle, check the
+[maintainer manual](docs/maintainer-manual.md), [qualified-install protocol](docs/qualified-install.md),
+[catalog review guide](docs/catalog-review.md), and [admission guide](docs/question-admission.md)
+against the workflows and settings in use. Keep GitHub milestones and issues as the execution plan.
+
+- Update the relevant guide in the same PR when changing reviewer access, branch protections, Actions or App permissions, issue forms, catalog or intake repositories, explorer deployment, or release procedures.
+- Keep the maintainer manual focused on routine operations and the qualified-install protocol focused on prerequisites, configuration, migration, smoke tests and rollback. Link between guides where details already exist.
+- Distinguish proposed settings from verified settings, and record the tested environment, commit, evidence, and remaining qualification gaps. Requalify affected steps when the platform, runners, credentials or permissions, or release workflow change. Keep secrets out of documentation and evidence.
+
 ## Collaboration and release discipline
 
 - Make focused, reviewable changes with descriptive commits and follow the required issue-to-PR workflow above.
