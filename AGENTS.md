@@ -18,6 +18,7 @@ The catalog is independent of MIAYBE, the minimum information specification (MIS
 - `scripts/` contains validation, candidate retrieval, and benchmark runners; `tests/` contains regression tests. Inspect existing implementations before introducing new tooling.
 - `.github/ISSUE_TEMPLATE/` contains structured SQ, SQI and SQP submission forms; `.github/workflows/` contains automated checks.
 - Keep generated indexes, counts, results, README, and CHANGELOG consistent with authoritative YAML. Preserve the README overview figure.
+- Put new explorer UI copy, including accessibility labels and help, in `explorer/messages.yaml`. Keep scientific record text in its source data and keep stable filter codes, links, and markup in application code.
 
 ## Scientific catalog rules
 

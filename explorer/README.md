@@ -121,3 +121,54 @@ completeness view compares column presence with datasets in the same
 families, and reports missing cells and undeclared unit metadata.
 
 [Review screenshots](../docs/images/benchmark-dashboard-review.jpg) show the previous landing page, the redesigned dashboard, and two fixture drill-downs.
+
+## Edit explorer copy
+
+Edit [messages.yaml](messages.yaml) to revise English UI copy for both
+explorers. Rebuild the HTML to see the changes. The Catalog validation
+workflow watches `explorer/**` and rebuilds both the downloadable artifact and
+the Pages entry point when the catalog changes.
+
+Use a stable `topic.purpose` key based on where the message is used. Keep help
+copy concise and put longer explanations in the
+[catalog review guide](../docs/catalog-review.md),
+[methodology](../docs/methodology.md), or
+[benchmark evidence guide](../benchmarks/README.md). Keep link destinations and
+markup in the template or browser code. External guide links require connectivity.
+
+- For plain text, add a YAML string. Reference it with `@@MSG:topic.purpose@@`
+  in a template text node or quoted label attribute, or with
+  `message("topic.purpose")` in JavaScript.
+- For dynamic text, use a `text` value with named slots such as `{count}` and a
+  `parameters` mapping such as `{count: number}`. Use `formatMessage` with
+  a named argument object. Supported types are `text` and finite `number`.
+  Use separate singular and plural messages where the existing UI inflects
+  counts. Keep the corresponding case selection in JavaScript.
+- Keep keys literal at call sites so the builder can check every reference.
+  Render text through `textContent`, text-node insertion, or safe attribute
+  assignment. The build validates YAML structure, duplicate keys, slots,
+  missing references, and unused entries. The formatter checks arguments at runtime.
+
+The refactor adds readable SQ evaluation status labels and singular SQ/SQI
+count labels where those counts are displayed. Evidence filter option values
+use stable codes. An evaluation plan, a listed execution, a verified pass,
+dataset qualification, and human catalog approval describe different evidence.
+The build still draws scientific records and vocabulary, dataset metadata,
+review and qualification values, schema-derived field names, and identifiers
+from their source data. Numeric ranges and separators remain presentation
+syntax. The approved legal footer remains in `rights.txt`.
+
+From the repository root:
+
+```sh
+python -m unittest discover -s tests
+python scripts/generate_catalog_explorer.py --output /tmp/catalog-explorer/index.html
+node tests/catalog_explorer.cjs /tmp/catalog-explorer/index.html
+npm install --no-save --no-package-lock playwright@1.58.2
+npx playwright install chromium
+node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
+```
+
+Run the browser checks with `--lexical-only` on the generator to exercise the
+alternative search help. The Catalog validation workflow also exercises the
+Pages project path and revision-pinned links.

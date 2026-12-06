@@ -9,6 +9,8 @@ import re
 
 import yaml
 
+from explorer_messages import load_messages
+
 from benchmark_evidence import checksum, evidence
 
 PREVIEW_LIMIT = 100
@@ -260,8 +262,8 @@ def read_results(root, runner, evaluations):
             current["inputs"][key] == saved.get("inputs", {}).get(key)
         )
         output[key] = {
-            "status": ("Synthetic test passed" if record["passed"] else "Synthetic test failed")
-            if verified else "Stale or unverified result",
+            "status": ("verified-pass" if record["passed"] else "verified-fail")
+            if verified else "unverified",
             "observed": record["actual"] if verified else None,
             "recorded_reference": record["expected"] if verified else None,
             "baseline_rmse": record.get("baseline_rmse") if verified else None,
@@ -272,7 +274,10 @@ def read_results(root, runner, evaluations):
     return output
 
 
-def build_benchmark_index(root, questions):
+REDACTED_QUESTION_KEY = "validation.instance-withheld"
+
+
+def build_benchmark_index(root, questions, *, messages=None):
     datasets, refs = load_datasets(root)
     entries = []
     runner_inputs = defaultdict(list)
@@ -289,12 +294,17 @@ def build_benchmark_index(root, questions):
             evaluation_view = dict(evaluation)
             evaluation_view.pop("dataset_ref", None)
             if redacted:
+                if messages is None:
+                    messages = load_messages(Path(__file__).resolve().parents[1] / "explorer" / "messages.yaml")
                 evaluation_view = {"id": evaluation["id"], "execution_status": evaluation["execution_status"]}
+                withheld = messages.get(REDACTED_QUESTION_KEY)
+                if not isinstance(withheld, str):
+                    raise ValueError(f"Expected plain explorer message {REDACTED_QUESTION_KEY!r}")
                 # The companion SQ view uses these same records.
                 instance["evaluation"] = evaluation_view
                 instance["bindings"] = {}
                 instance["binding_notes"] = None
-                instance["question"] = "Instance details withheld in this build."
+                instance["question"] = withheld
             runner = evaluation.get("runner")
             if dataset and dataset["available"] and runner in RUNNERS and evaluation.get("dataset_ref") == dataset["path"]:
                 runner_inputs[runner].append(evaluation)
@@ -320,7 +330,7 @@ def build_benchmark_index(root, questions):
             "Linked SQIs with datasets": len({row["instance_id"] for row in entries if row["dataset_id"]}),
             "Planned evaluations": sum(row["evaluation"]["execution_status"] == "planned" for row in entries),
             "Synthetic executions listed": sum(row["evaluation"]["execution_status"] == "executed-synthetic" for row in entries),
-            "Recorded synthetic passes": sum((row["result"] or {}).get("status") == "Synthetic test passed" for row in entries),
+            "Recorded synthetic passes": sum((row["result"] or {}).get("status") == "verified-pass" for row in entries),
         },
     }
 

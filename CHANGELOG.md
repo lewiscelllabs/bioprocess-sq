@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Centralize SQ and Benchmark Explorer copy in a shared, validated message catalog and use stable codes for evaluation evidence filters.
 - Show matching canonical SQ and linked SQI counts in the SQ Explorer objective sidebar and mobile drawer.
 
 - Link SQI evaluation dataset paths to their GitHub source at the explorer’s build revision.
