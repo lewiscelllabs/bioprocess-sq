@@ -35,23 +35,26 @@ or deployment you are investigating.
 ## Access and protection for main
 
 **Verified December 6, 2026.** GitHub's effective rules for `main` list the
-active **Protect main** ruleset, one approving review, required Code Owner review,
-dismissal of stale approvals, and the required `validate` check from GitHub Actions.
+active **Protect main** ruleset, a pull request requirement, and the required
+`validate` check. Required approving reviews are set to **0** and **Require review
+from Code Owners** is off. This is the interim policy while the
+[catalog-only sign-off check](https://github.com/lewiscelllabs/bioprocess-sq/issues/84)
+is being implemented.
 An administrator still needs to verify team visibility and access, bypass settings,
 and enforcement on a test PR. Organization Actions policy and repository Actions
 and Pages settings require verification by the appropriate owners described below.
 
 ### Configuration and verification
 
-1. The repository-wide [CODEOWNERS rule](../.github/CODEOWNERS) assigns
-   ownership to `@lewiscelllabs/active-lab-members`, including workflow files and
-   CODEOWNERS itself. An organization owner verifies team visibility in the team's
+1. The [CODEOWNERS rule](../.github/CODEOWNERS) routes changes under `catalog/`
+   to `@lewiscelllabs/active-lab-members` for review. An organization owner verifies team visibility in the team's
    settings. A repository administrator verifies that the team has **Write** access
    or higher under **Settings → Collaborators and teams**. If needed, grant access
    on this repository. Once the file is on `main`, check GitHub's
    [CODEOWNERS errors endpoint](https://api.github.com/repos/lewiscelllabs/bioprocess-sq/codeowners/errors?ref=main)
    for an empty errors list. Then open a ready-for-review PR against `main` with
-   a small change and confirm GitHub requests review from the team.
+   a small catalog change and confirm GitHub requests review from the team. A
+   docs-only PR should be outside that routing scope.
    [GitHub CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
 2. Onboard reviewers through team membership and verify their effective repository
    access in **Settings → Collaborators and teams**. For offboarding, remove them
@@ -61,16 +64,16 @@ and Pages settings require verification by the appropriate owners described belo
    Review issue handler accepts any author with effective Write or higher.
 3. A repository admin opens **Settings → Rules → Rulesets** and **Settings →
    Branches**. Check that an active rule (including inherited organization rules) or
-   classic protection targets `main`. Require a PR and at least one approving
-   review, enable **Require review from Code Owners**, dismiss stale approvals on
-   new changes, and require the `validate` status check from GitHub Actions. Compare
+   classic protection targets `main`. Confirm the pull request requirement and
+   require the `validate` status check from GitHub Actions. Compare
    the rule's check name and source with the PR's latest Checks tab. A successful
    Actions run alone does not establish a merge requirement.
 4. Inspect ruleset bypass lists and classic protection exceptions, including roles,
    users, teams and GitHub Apps. Keep automation off the bypass lists for `main`.
    For classic protection, enforce the rule for administrators and other roles with
    bypass privileges. On a small PR to `main`, confirm the merge box blocks merging
-   until the human Code Owner has approved and the latest required check has passed.
+   until the latest required check has passed. After the catalog-only sign-off
+   check is deployed, confirm it also blocks catalog PRs without valid sign-off.
    [GitHub rulesets documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 5. The organization owner checks **Organization Settings → Actions → General** for
    allowed Actions and the PR creation policy. A repository admin checks the
@@ -79,7 +82,7 @@ and Pages settings require verification by the appropriate owners described belo
    grants in the workflow table. Enable **Allow GitHub Actions to create and approve
    pull requests** only where the bot PR workflow needs it and higher-level policy
    permits it. The setting permits both operations. The catalog workflows use it
-   for PR creation, and merge rules enforce human review.
+   for PR creation. Maintainers inspect the proposed decisions before merging.
    [GitHub organization Actions policy](https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization)
 
 ## Pages Scientific Review handoff
