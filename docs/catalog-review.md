@@ -36,6 +36,56 @@ The sample shows `SQ-0001` and `SQI-0001` with a verified synthetic pass, `SQ-01
 - `revision.status` is `current`, `different-commit-same-evidence`, or `evidence-drift`. The CLI compares the pinned catalog, pair assessments, decision records, benchmark metadata, runners, results, and pinned public fixtures against committed `HEAD` by default. Use `--compare-to origin/main` or a proposed commit to inspect another revision. Commit any proposed evidence edits before comparing. The CLI ignores worktree edits, rejects an unavailable source SHA or catalog version mismatch, and keeps packets pinned when the comparison detects drift.
 - Keep the manifest and previews within the authorized catalog audience. Write scope rationales, prior decisions, and free-text records in terms cleared for that audience. The CLI withholds instance and evaluation details tied to restricted or unregistered datasets and omits their manifest rationales and prior decisions. It omits shared instance and evaluation links when those files include a withheld row. The preview includes verified result summaries and their checksums. Raw fixture rows, aggregate result files, sidecars, and dataset access details stay outside the export. Keep this local preview out of Pages distribution pending the repository's publication clearance.
 
+### Run scientific preflight
+
+Use the same manifest to generate an offline, read-only preflight preview.
+
+```sh
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight --format markdown > /tmp/scientific-preflight.md
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/scientific-preflight.json
+```
+
+The preview adds an optional `preflight` object with `version`, `source_sha`, `revision_status`, and `findings`. It uses the same scope, redaction and queue filters as the review packets. A finding has a queue `id` and a subject `record_id`. A linked SQI can appear under its own queue row and its parent's row. `rule`, `category`, `severity`, `evidence`, `uncertainty`, `suggested_action`, and `tool` give consumers enough information to group findings and trace them to packet fields and commit-pinned sources. Consumers should render all imported text as plain text.
+
+| Category | Severity | Evidence used |
+| --- | --- | --- |
+| Structural | Error | Catalog JSON Schema and pinned classification, binding, or execution-status fields |
+| Scientific | Review | Signature fields, existing pair assessments, local admission retrieval, and protocol or binding fields |
+| Execution | Warning | Fixture and oracle declarations and the existing benchmark result and provenance verifier |
+
+Run `python scripts/validate_catalog.py` for repository-wide structural checks. Invalid parent or evaluation references can prevent packet assembly and are reported by the packet generator. Preflight reports selected-record issues after assembly and does not edit the catalog or run benchmarks. A missing, stale, or failing execution has no bearing on the recorded human decision, and a planned evaluation stays planned.
+
+The scientific rules are deliberately conservative. Lexical retrieval proposes at most three extra candidates per question with high normalized similarity, or moderate similarity and a matching target. Read both signatures before interpreting the relation. Leakage checks recognize some grouped split and cutoff wording and flag some explicit conflicts, such as row-level random splits or post-origin features. Inspect actual partitions and feature timestamps to adjudicate these prompts. Older bindings often embed endpoints, units, comparators, and timing in prose. Review the eligibility and analysis text where a field is absent, and inspect known false positives such as deterministic descriptive fixtures, unitless or categorical outputs, and legitimate comparators documented only in a protocol.
+
+For the maintainer checkpoint, inspect `SQ-0001` and `SQI-0001` alongside `SQ-0127` and `SQI-0132` in the Markdown report. The first pair has no preflight findings and a verified synthetic pass. `SQ-0127` has `recorded-overlap` with `SQ-0128` because a fixed future time can coincide with harvest. `SQI-0132` has a planned run and declares a grouped split and information cutoff. The regression test `test_preflight_reports_structural_changes_and_possible_leakage` uses a disposable copy of these records with a signature mismatch, missing oracle/result, and row-level split and post-origin inputs. Inspect the example and propose changes to rule priorities or wording in the pull request before the static Scientific Review Explorer consumes this export.
+
+#### Optional local proposer and critic input
+
+An authorized reviewer can import local JSON with `--assessments /path/to/assessments.json`. The [schema](../schemas/review-assessments.schema.json) requires the exact source SHA, selected record, proposer or critic role, model identity, uncertainty, limitations, rationale, suggested action, and evidence fields as JSON Pointers into the distributable packet. An optional relation uses the admission vocabulary and must reference a question already linked in the packet's pair context. Roles can use the same model and provide no evidence of independent review. Keep the advisory file and its free text inside the authorized audience boundary.
+
+For example, save this JSON and pass its path with the example manifest above.
+
+```json
+{
+  "schema_version": 1,
+  "source_sha": "8707f3da1c16b40dd6fcb59828c3884ec3ce2dbf",
+  "assessments": [{
+    "record_id": "SQ-0127",
+    "role": "critic",
+    "model": "Example model identifier",
+    "candidate_id": "SQ-0128",
+    "relation": "partial_overlap",
+    "evidence_fields": ["/catalog_records/question/signature/temporal_scope", "/catalog_records/related_questions"],
+    "rationale": "A fixed target day can coincide with harvest.",
+    "uncertainty": "Depends on whether the harvest event is defined by time.",
+    "limitations": "Illustrative input based on pinned catalog text.",
+    "suggested_action": "Compare target timing and the definition of harvest."
+  }]
+}
+```
+
+The tool makes no external calls. An assessment pinned to a different SHA is rejected. If the comparison revision changes the evidence, the export carries `evidence-drift` and remains pinned to the original SHA.
+
 ## Worked example
 
 This hypothetical pass uses current catalog IDs. Copy the table into the decision record and replace the example metadata and evidence with the actual review details.

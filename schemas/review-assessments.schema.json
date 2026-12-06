@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_sha", "assessments"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "assessments": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record_id", "role", "model", "evidence_fields", "uncertainty", "limitations", "rationale", "suggested_action"],
+        "properties": {
+          "record_id": {"type": "string", "pattern": "^SQI?-\\d{4,}$"},
+          "role": {"enum": ["proposer", "critic"]},
+          "model": {"$ref": "#/$defs/text"},
+          "evidence_fields": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {"type": "string", "maxLength": 200, "pattern": "^/(?:catalog_records|sources)/"}
+          },
+          "uncertainty": {"$ref": "#/$defs/text"},
+          "limitations": {"$ref": "#/$defs/text"},
+          "rationale": {"$ref": "#/$defs/text"},
+          "suggested_action": {"$ref": "#/$defs/text"},
+          "candidate_id": {"type": "string", "pattern": "^SQ-\\d{4,}$"},
+          "relation": {"enum": ["equivalent", "narrower", "broader", "partial_overlap", "distinct"]}
+        },
+        "dependentRequired": {"relation": ["candidate_id"], "candidate_id": ["relation"]}
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "pattern": "\\S", "maxLength": 2000}}
+}

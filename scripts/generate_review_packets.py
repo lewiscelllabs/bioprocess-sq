@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 import yaml
 
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
+import review_preflight
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,7 +97,7 @@ def validate_manifest(manifest, records):
     return included, excluded
 
 
-def build_review(repo, manifest, compare_to="HEAD"):
+def build_review(repo, manifest, compare_to="HEAD", *, preflight=False, assessments=None):
     schema = json.loads((ROOT / "schemas/review-manifest.schema.json").read_text(encoding="utf-8"))
     error = next(Draft202012Validator(schema).iter_errors(manifest), None)
     if error:
@@ -116,12 +117,20 @@ def build_review(repo, manifest, compare_to="HEAD"):
         # Check only the selected, distributable inputs. The result verifier
         # still checks the digests for the complete recorded result batch.
         review = assemble(root, manifest, catalog, datasets, refs)
+        if preflight or assessments is not None:
+            schema_dir = ROOT / "schemas"
+            findings = review_preflight.collect(review, catalog, schema_dir)
+            if assessments is not None:
+                findings.extend(review_preflight.import_assessments(review, assessments, schema_dir))
+            review["preflight"] = {"version": 1, "source_sha": sha, "findings": findings}
 
     paths = ["catalog", PAIRS, "review/decisions", *sorted(BENCHMARK_FILES | fixtures)]
     drift = bool(git(repo, "diff", "--name-only", sha, comparison, "--", *paths))
     revision_status = ("current" if sha == comparison else
                        "evidence-drift" if drift else "different-commit-same-evidence")
     review["revision"] = {"comparison_sha": comparison, "status": revision_status}
+    if "preflight" in review:
+        review["preflight"]["revision_status"] = revision_status
     if drift:
         review["advisory_findings"].append({"code": "evidence-drift"})
     return review
@@ -271,10 +280,17 @@ def filter_queue(review, args):
         and (args.review_status is None or row["review_status"] == args.review_status)
     ]
     ids = {row["id"] for row in queue}
-    return {
+    result = {
         **review, "queue": queue, "packets": {key: review["packets"][key] for key in sorted(ids)},
         "advisory_findings": [row for row in review["advisory_findings"] if "id" not in row or row["id"] in ids],
     }
+
+    if "preflight" in review:
+        result["preflight"] = {
+            **review["preflight"],
+            "findings": [item for item in review["preflight"]["findings"] if item["id"] in ids],
+        }
+    return result
 
 
 def json_text(data):
@@ -294,6 +310,18 @@ def markdown(review):
         lines.append("| " + " | ".join(cells) + " |")
     if not review["queue"]:
         lines.extend(("", "No records match the selected filters."))
+    if "preflight" in review:
+        preflight = review["preflight"]
+        lines.extend(("", "## Preflight findings", "", f"Evidence revision `{preflight['source_sha']}`",
+                      f"Revision status **{preflight['revision_status']}**", ""))
+        if not preflight["findings"]:
+            lines.append("No preflight findings for this selection.")
+        for item in preflight["findings"]:
+            lines.append(f"- **{item['record_id']} · {item['rule']}** "
+                         f"({item['category']}, {item['uncertainty']}). {item['suggested_action']}"
+                         if item["rule"] != "imported-advisory" else
+                         f"- **{item['record_id']} · imported advisory**. See structured input below.")
+        lines.extend(("", *("    " + line for line in json_text(preflight).splitlines())))
     sections = [("Session", review["session"]), ("Revision", review["revision"]),
                 ("Advisory findings", review["advisory_findings"]), *review["packets"].items()]
     for title, section in sections:
@@ -318,13 +346,20 @@ def main():
     parser.add_argument("manifest", type=Path, help="YAML or JSON review manifest")
     parser.add_argument("--compare-to", default="HEAD", help="Git revision to check for drift (default: HEAD)")
     parser.add_argument("--format", choices=("json", "markdown"), default="json")
+    parser.add_argument("--preflight", action="store_true", help="Run offline checks for the pinned scope")
+    parser.add_argument("--assessments", type=Path, help="Explicitly import a local advisory JSON file")
     parser.add_argument("--kind", choices=("SQ", "SQI"))
     parser.add_argument("--objective")
     parser.add_argument("--domain")
     parser.add_argument("--review-status", choices=("pending", "reviewed", "approved", "rejected"))
     args = parser.parse_args()
     try:
-        review = filter_queue(build_review(ROOT, load_yaml(args.manifest), args.compare_to), args)
+        options = {"preflight": args.preflight}
+        if args.assessments:
+            options["assessments"] = json.loads(args.assessments.read_text(encoding="utf-8"))
+            if options["assessments"] is None:
+                raise ValueError("Expected an advisory JSON object")
+        review = filter_queue(build_review(ROOT, load_yaml(args.manifest), args.compare_to, **options), args)
         print(markdown(review) if args.format == "markdown" else json_text(review))
     except (KeyError, OSError, ValueError, yaml.YAMLError) as error:
         parser.exit(2, f"Review preview failed: {error}\n")
