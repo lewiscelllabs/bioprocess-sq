@@ -60,6 +60,7 @@ class ReviewPacketsTest(unittest.TestCase):
         self.assertIn("| SQI-0132 | forecasting | productivity | pending | planned |", markdown(filtered))
 
     def test_deterministic_and_prior_decision_is_metadata(self):
+        baseline = build_review(ROOT, self.manifest)["packets"]["SQ-0001"]
         self.manifest["prior_decisions"].append({
             "id": "SQ-0001", "reviewer": "Earlier reviewer", "decision": "deferred", "rationale": "Await review",
         })
@@ -69,7 +70,7 @@ class ReviewPacketsTest(unittest.TestCase):
         self.assertEqual(json_text(first), json_text(build_review(ROOT, reordered)))
         packet = first["packets"]["SQ-0001"]
         self.assertEqual(packet["prior_decision"]["decision"], "deferred")
-        self.assertEqual(packet["catalog_records"]["question"]["review_status"], "pending")
+        self.assertEqual(packet["catalog_records"], baseline["catalog_records"])
 
     def test_invalid_scope_and_source(self):
         baseline = self.manifest
