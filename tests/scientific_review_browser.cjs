@@ -32,9 +32,11 @@ async function main() {
         await status("Review packet opened.");
         assert.match(await page.locator("#review-source").textContent(), new RegExp(packet.session.source_sha));
         const queue = page.locator("#review-queue");
-        assert.equal(await queue.getByRole("link").count(), 4);
-        await review.getByLabel("Objective", {exact: true}).selectOption("forecasting");
+        const switchQueue = kind => page.locator(`#review-queue-types input[value="${kind}"] + span`).click();
+        assert(await review.getByText("Open review packet").isVisible());
         assert.equal(await queue.getByRole("link").count(), 2);
+        await review.getByLabel("Objective", {exact: true}).selectOption("forecasting");
+        assert.equal(await queue.getByRole("link").count(), 1);
         await review.getByLabel("Domain", {exact: true}).selectOption("growth");
         assert.equal(await queue.getByRole("link").count(), 0);
         await review.getByLabel("Domain", {exact: true}).selectOption("");
@@ -83,7 +85,8 @@ async function main() {
         assert(await detail.locator("label").filter({has: page.getByLabel("Evidence references")}).locator(".review-validation").isVisible());
         assert.equal(downloadCount, 0);
         await evidence.fill("Pinned temporal scope and pair assessment.");
-        const pair = detail.locator("details").filter({has: page.getByText("Draft equivalence decision with SQ-0128", {exact: true})});
+        const pair = detail.locator(".review-more-fields details").filter({has: page.getByText("Draft equivalence decision with SQ-0128", {exact: true})});
+        await detail.getByText("More decision fields", {exact: true}).click();
         await pair.locator("summary").click();
         const relation = pair.getByLabel("Proposed relation");
         const pairRationale = pair.getByLabel("Equivalence rationale");
@@ -93,7 +96,9 @@ async function main() {
         assert.equal(await relation.getAttribute("aria-invalid"), "true");
         await relation.selectOption("disputed");
         await pairRationale.fill("   ");
+        await detail.getByText("More decision fields", {exact: true}).click();
         await downloadButton.click();
+        assert(await pairRationale.isVisible());
         assert.match(await summary.textContent(), /Equivalence rationale \(SQ-0128\)/);
         assert.equal(await pairRationale.getAttribute("aria-invalid"), "true");
         assert.equal(downloadCount, 0);
@@ -105,6 +110,7 @@ async function main() {
         await detail.getByText("SQI-0132 · Evaluation evidence planned", {exact: true}).click();
         await detail.getByRole("link", {name: "Review this instance separately"}).click();
         await checkHelp(["pending", "approved", "rejected", "deferred"]);
+        assert(await page.getByRole("radio", {name: "SQIs (2)"}).isChecked());
         await status("Evaluation evidence planned");
         const decision = detail.getByLabel("Proposed disposition");
         assert.equal(await decision.locator("option[value=reviewed]").count(), 0);
@@ -139,6 +145,7 @@ async function main() {
 
         // A complete draft with a filtered-out error in another record still blocks export.
         await detail.getByLabel("Rationale", {exact: true}).fill("Await evidence.");
+        await switchQueue("SQ");
         await queue.getByRole("link", {name: "SQ-0127", exact: true}).click();
         await evidence.fill("");
         await downloadButton.click();
@@ -152,10 +159,11 @@ async function main() {
             "Compare fixed and event-defined horizons.");
         await evidence.fill("Pinned temporal scope and pair assessment.");
         assert(!(await summary.isVisible()));
-        await status("1 deferred in drafts");
+        await status("deferred 1");
         await status("Draft changes are in this tab.");
         await review.getByLabel("Finding rule").selectOption("");
         await review.getByLabel("Objective", {exact: true}).selectOption("");
+        await switchQueue("SQI");
         await queue.getByRole("link", {name: "SQI-0001", exact: true}).click();
         await status("Evaluation evidence verified-pass");
         await status("executed-synthetic");
@@ -217,6 +225,7 @@ async function main() {
         await status("Could not import drafts.");
         await upload("import", draft);
         await status("Drafts imported.");
+        await switchQueue("SQI");
         await queue.getByRole("link", {name: "SQI-0132", exact: true}).click();
         assert.equal(await decision.inputValue(), "deferred");
         await detail.getByRole("link", {name: "Open SQI-0132 in SQ Explorer"}).click();

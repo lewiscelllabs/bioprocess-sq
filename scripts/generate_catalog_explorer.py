@@ -139,12 +139,19 @@ def main():
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
+    parser.add_argument("--review-intake-repo", metavar="OWNER/REPO",
+                        help="Use the private moderator issue form in this GitHub repository")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
     parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
+        if args.review_intake_repo and (
+                not args.hosted_review or not re.fullmatch(
+                    r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.review_intake_repo)
+                or args.review_intake_repo.split("/")[1] in {".", ".."}):
+            raise ValueError("Private review intake requires --hosted-review and a GitHub OWNER/REPO")
         provenance = build_provenance()
         if args.candidate_patch_sha256:
             if (not provenance or args.catalog_source_base
@@ -157,6 +164,8 @@ def main():
             if not provenance:
                 raise ValueError("Hosted review requires a Git checkout")
             index["hosted_review"] = True
+            if args.review_intake_repo:
+                index["review_intake_repo"] = args.review_intake_repo
         messages = load_messages(SOURCES / "messages.yaml")
         index["benchmark"] = build_benchmark_index(ROOT, index["questions"], messages=messages)
         if not args.lexical_only:
