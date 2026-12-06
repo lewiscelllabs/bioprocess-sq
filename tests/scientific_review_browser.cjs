@@ -76,13 +76,15 @@ async function main() {
                 const id = await control.getAttribute("aria-describedby");
                 assert.match(await detail.locator("#" + id).textContent(), help);
             }
-            const control = detail.getByLabel("Proposed disposition");
+            const control = detail.getByLabel("Proposed status");
             const id = await control.getAttribute("aria-describedby");
+            assert.deepEqual(await control.locator("option[value]:not([value=\"\"])").evaluateAll(
+                options => options.map(option => option.value)), dispositions);
             assert.deepEqual(await detail.locator("#" + id + " li").allTextContents()
                 .then(help => help.map(item => item.split(" ")[0].toLowerCase())), dispositions);
         }
-        await checkHelp(["pending", "reviewed", "approved", "deferred"]);
-        await detail.getByLabel("Proposed disposition").selectOption("reviewed");
+        await checkHelp(["pending", "reviewed", "deferred", "approved", "rejected"]);
+        await detail.getByLabel("Proposed status").selectOption("reviewed");
         await detail.getByLabel("Rationale", {exact: true}).fill("Compare fixed and event-defined horizons.");
         const downloadButton = review.getByRole("button", {name: "Download draft JSON"});
         const summary = page.locator("#review-validation-summary");
@@ -123,11 +125,11 @@ async function main() {
         }
         await detail.getByText("SQI-0132 · Evaluation evidence planned", {exact: true}).click();
         await detail.getByRole("link", {name: "Review this instance separately"}).click();
-        await checkHelp(["pending", "approved", "rejected", "deferred"]);
+        await checkHelp(["pending", "reviewed", "deferred", "approved", "rejected"]);
         assert(await page.getByRole("radio", {name: "SQIs (2)"}).isChecked());
         await status("Evaluation evidence planned");
-        const decision = detail.getByLabel("Proposed disposition");
-        assert.equal(await decision.locator("option[value=reviewed]").count(), 0);
+        const decision = detail.getByLabel("Proposed status");
+        assert.equal(await decision.locator("option[value=reviewed]").count(), 1);
         assert.equal(await decision.locator("option[value=rejected]").count(), 1);
         assert.equal(await decision.inputValue(), "");
         await decision.selectOption("deferred");
@@ -154,7 +156,7 @@ async function main() {
         await resumed.locator("#review-import").setInputFiles(progressPath);
         await resumed.getByText("Drafts imported.").waitFor();
         assert.equal(await resumed.getByLabel("Evidence references").inputValue(), "   ");
-        assert.equal(await resumed.getByLabel("Proposed disposition").inputValue(), "deferred");
+        assert.equal(await resumed.getByLabel("Proposed status").inputValue(), "deferred");
         await resumed.close();
 
         // A complete draft with a filtered-out error in another record still blocks export.
@@ -198,7 +200,7 @@ async function main() {
         ]);
         assert.match(patch.toString(), /diff --git a\/review\/decisions\/existing-catalog-inspection.md/);
         assert.match(patch.toString(), /\+ {2}review_status: reviewed/);
-        assert.doesNotMatch(patch.toString(), /diff --git a\/catalog\/instances.yaml/);
+        assert.match(patch.toString(), /\+ {2}review_status: deferred/);
 
         if (releaseInspection) {
             execFileSync(process.env.PYTHON || "python", [
@@ -273,7 +275,7 @@ async function main() {
         assert(await clean.getByText("<img src=x onerror=alert(1)>", {exact: true}).first().isVisible());
         assert.equal(await clean.locator("#review-detail img, #review-detail a[href^='javascript:']").count(), 0);
         assert(await clean.locator("#review-import").isDisabled());
-        assert.equal(await clean.getByLabel("Proposed disposition").count(), 0);
+        assert.equal(await clean.getByLabel("Proposed status").count(), 0);
         assert.deepEqual(errors, []);
         assert.deepEqual(requests, [url, url]);
         console.log("Scientific review browser flows passed.");

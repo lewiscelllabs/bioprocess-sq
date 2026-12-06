@@ -12,7 +12,7 @@ async function main() {
     const template = privateRepo ? "moderator-review.yml" : "scientific_review.yml";
     const paths = [];
     const index = JSON.parse(readFileSync(join(directory, "review", "index.json")));
-    const [sq, sqi] = ["SQ", "SQI"].map(kind => index.queue.find(row => row.kind === kind).id);
+    const [sq, sqi] = ["SQ", "SQI"].map(kind => index.queue.find(row => row.kind === kind && row.review_status === "pending").id);
     const server = createServer((req, res) => {
         const path = req.url.replace(/^\/bioprocess-sq\//, "");
         paths.push(path);
@@ -60,8 +60,17 @@ async function main() {
             assert(await page.getByRole("button", {name: "Save progress"}).isVisible());
             assert(await page.locator("#review-queue .review-preview").first().isVisible());
             const progress = page.locator("#review-progress");
-            assert.match(await progress.textContent(), /Saved catalog.*pending [1-9]/);
-            assert.doesNotMatch(await progress.textContent(), /approved 0|deferred 0/);
+            const queue = page.locator("#review-queue");
+            for (const kind of ["SQ", "SQI"]) {
+                const report = progress.locator(":scope > div").nth(kind === "SQ" ? 0 : 1);
+                for (const status of ["Pending", "Reviewed", "Deferred", "Approved", "Rejected"]) {
+                    const expected = index.queue.filter(row => row.kind === kind && row.review_status === status.toLowerCase());
+                    await report.getByRole("button", {name: status + " " + expected.length, exact: true}).click();
+                    assert.deepEqual(await queue.getByRole("link").allTextContents(), expected.map(row => row.id));
+                }
+            }
+            const sqReport = progress.locator(":scope > div").first();
+            await sqReport.getByRole("button", {name: /^Pending /}).click();
             for (const [id, disposition] of [[sq, "reviewed"], [sqi, "deferred"]]) {
                 if (id === sqi) {
                     await page.getByRole("radio", {name: /^SQs/}).focus();
@@ -81,7 +90,7 @@ async function main() {
                 assert.equal(await detail.getByLabel("Reviewer", {exact: true}).count(), 0);
                 assert.equal(await detail.getByLabel("Decision date").count(), 0);
                 await detail.getByText("More decision fields", {exact: true}).click();
-                await detail.getByLabel("Proposed disposition").selectOption(disposition);
+                await detail.getByLabel("Proposed status").selectOption(disposition);
                 await detail.getByLabel("Evidence references").fill(id + " pinned packet");
                 await detail.getByLabel("Rationale", {exact: true}).fill("Maintainer test for the hosted workflow.");
             }
@@ -162,6 +171,13 @@ async function main() {
             await dialog.getByText("This submission is too large", {exact: false}).waitFor();
             assert.equal(requests.length, 3);
             assert(await second.isChecked());
+            await dialog.getByRole("button", {name: "Close"}).click();
+            const matching = index.queue.filter(row => row.kind === "SQI" && row.review_status === "pending");
+            await queue.getByRole("link", {name: matching[0].id, exact: true}).click();
+            await page.getByRole("link", {name: "Next matching record"}).click();
+            await page.waitForURL(url => url.hash === "#review-" + matching[1].id);
+            await page.getByRole("button", {name: "Return to filtered list"}).click();
+            assert.equal(await queue.locator("a:focus").textContent(), matching[1].id);
             assert.deepEqual(errors, []);
             console.log("Hosted Pages mixed and one-record issue handoff, retry, and size check passed.");
         } finally {

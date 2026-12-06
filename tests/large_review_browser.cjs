@@ -50,7 +50,7 @@ async function main() {
             const detail = page.locator("#review-detail");
             const select = id => page.locator("#review-queue").getByRole("link", {name: id, exact: true}).click();
             const edit = async (id, disposition) => {
-                await detail.getByLabel("Proposed disposition").selectOption(disposition);
+                await detail.getByLabel("Proposed status").selectOption(disposition);
                 await detail.getByLabel("Evidence references").fill(`${id} review packet, target and eligibility.`);
                 await detail.getByLabel("Rationale", {exact: true}).fill("The target is clear. Validation is pending.");
             };
@@ -58,7 +58,7 @@ async function main() {
             await page.route("**/" + index.chunks[sq] + ".json", route => route.fulfill({json: {packet: {}}}), {times: 1});
             await select(sq);
             await detail.getByText("Could not verify or open the evidence", {exact: false}).waitFor();
-            assert.equal(await detail.getByLabel("Proposed disposition").count(), 0);
+            assert.equal(await detail.getByLabel("Proposed status").count(), 0);
             await detail.getByRole("button", {name: "Retry evidence"}).click();
             await edit(sq, "reviewed");
             await page.locator('#review-queue-types input[value="SQI"] + span').click();
@@ -80,7 +80,7 @@ async function main() {
                 "scripts/preview_review_decisions.py", join(directory, "large-manifest.json"), draftPath,
             ], {encoding: "utf8", maxBuffer: 16 * 1024 * 1024});
             assert.match(patch, /\+ {2}review_status: reviewed/);
-            assert.doesNotMatch(patch, /diff --git a\/catalog\/instances.yaml/);
+            assert.match(patch, /\+ {2}review_status: deferred/);
             console.log(`Two-decision browser export: ${statSync(draftPath).size.toLocaleString("en-US")} bytes`);
 
             await page.goto(url + "#scientific-review");
@@ -89,7 +89,7 @@ async function main() {
             await page.locator("#review-import").setInputFiles(draftPath);
             await page.getByText("Drafts imported.", {exact: true}).waitFor();
             await select(sq);
-            assert.equal(await detail.getByLabel("Proposed disposition").inputValue(), "reviewed");
+            assert.equal(await detail.getByLabel("Proposed status").inputValue(), "reviewed");
             assert.deepEqual(errors, []);
             console.log("Large review browser and decision preview passed.");
         } finally {

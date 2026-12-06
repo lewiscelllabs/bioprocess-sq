@@ -506,10 +506,10 @@ review:
   skip: Skip to scientific review
   help: Open a locally generated review packet. Use an offline copy for packets with restricted content. Save progress to resume incomplete drafts later. Download draft JSON produces a validated file for patch preview.
   hosted: Load catalog
-  hosted-help: Load the pending catalog to draft a disposition for each SQ or SQI. To restore a saved progress file, load its matching catalog or packet and use Debug → Import draft JSON.
+  hosted-help: Load the catalog to browse public SQs and SQIs by review status. To restore a saved progress file, load its matching catalog or packet and use Debug → Import draft JSON.
   debug: Debug
   raw-sources: Raw catalog sources for this record
-  disposition-guide: Disposition guide
+  disposition-guide: Status guide
   more-fields: More decision fields
   queue-type: Record type
   sq-count:
@@ -519,7 +519,7 @@ review:
     text: "SQIs ({count})"
     parameters: {count: number}
   progress-title: Review progress
-  saved-statuses: Saved catalog
+  saved-statuses: Records in the loaded scope
   draft-statuses: Local draft dispositions
   no-dispositions: None
   disposition-count:
@@ -546,11 +546,21 @@ review:
   queue: Scoped review queue
   objective: Objective
   domain: Domain
-  status: Catalog status
+  status: Review status
+  status-pending: Pending
+  status-reviewed: Reviewed
+  status-deferred: Deferred
+  status-approved: Approved
+  status-rejected: Rejected
+  approval-protected: Changing a prior approval requires separate human adjudication.
+  record-navigation: Filtered review navigation
+  return-to-list: Return to filtered list
+  previous-record: Previous matching record
+  next-record: Next matching record
   finding: Finding rule
   reviewer: Reviewer
   date: Decision date
-  decision: Proposed disposition
+  decision: Proposed status
   rationale: Rationale
   evidence: Evidence references
   objections: Objections
@@ -563,17 +573,17 @@ review:
   unsaved: Draft changes are in this tab. Save or download them before closing or replacing the packet.
   in-memory: Drafts remain available in this tab.
   missing: Missing or unspecified
-  choose: Choose a disposition
+  choose: Choose a status
   draft: Draft decision
   draft-help: Record your proposed decision. Fields marked with an asterisk are required. A reviewer name records attribution only. Authorized maintainers adjudicate decisions through Git review.
   rationale-help: 'Explain how the evidence led to your disposition. For example, “The forecast target and horizon are clear enough to review; approval awaits validation.” For a deferral, say what needs to be resolved.'
   evidence-help: 'Name the source or packet section you inspected. For an SQ reviewed on its own, write “SQ-0127 review packet, forecast target and temporal scope.” Cite a related record only when you relied on it.'
   exclusions-help: Explain what this decision leaves out and why, such as linked instances awaiting separate review.
-  pending-help: 'Pending leaves the current catalog status in place. Use it to record that the item remains unadjudicated.'
-  deferred-help: 'Deferred leaves the current catalog status in place. Use it to record a decision to revisit the item and explain what is needed.'
-  reviewed-help: 'Reviewed sets the SQ status to reviewed after human assessment, with approval still withheld.'
+  pending-help: 'Pending marks the record as awaiting scientific assessment.'
+  deferred-help: 'Deferred pauses review. Explain in the rationale what evidence or work would allow review to resume.'
+  reviewed-help: 'Reviewed records completed scientific assessment while approval is outstanding.'
   approved-help: 'Approved sets this record’s status to approved after explicit human acceptance. Related records keep their own statuses.'
-  rejected-help: 'Rejected sets the SQI status to rejected and records the decision to decline the instance design.'
+  rejected-help: 'Rejected records the decision to decline this record.'
   select-record: Choose a record from the review queue.
   context: Review rationale, limitations and prior decision
   limitations: Catalog notes and limitations
@@ -607,7 +617,7 @@ review:
     text: Draft equivalence decision with {id}
     parameters: {id: text}
   classification:
-    text: "{objective} · {domains} · Catalog status {status}"
+    text: "{objective} · {domains} · Review status {status}"
     parameters: {objective: text, domains: text, status: text}
   related:
     text: "Related question and pair assessment · {id}"

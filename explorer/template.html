@@ -172,9 +172,12 @@
         <fieldset id="review-queue-types" class="review-queue-types">
           <legend>@@MSG:review.queue-type@@</legend>
         </fieldset>
-        <ul id="review-queue"></ul>
+        <ul id="review-queue" tabindex="-1"></ul>
       </nav>
-      <article id="review-detail" tabindex="-1"></article>
+      <div>
+        <nav id="review-record-navigation" aria-label="@@MSG:review.record-navigation@@"></nav>
+        <article id="review-detail" tabindex="-1"></article>
+      </div>
     </div>
   </div>
 </section>

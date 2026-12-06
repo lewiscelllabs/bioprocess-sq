@@ -24,7 +24,13 @@ function mountScientificReview(explorer) {
     const maxBytes = 5 * 1024 * 1024;
     const recordId = /^SQI?-\d{4,}$/;
     const sha = /^[0-9a-f]{40}$/;
-    const statuses = {SQ: ["pending", "reviewed", "approved"], SQI: ["pending", "approved", "rejected"]};
+    const statuses = ["pending", "reviewed", "deferred", "approved", "rejected"];
+    const kinds = ["SQ", "SQI"];
+    const statusLabels = {
+        pending: message("review.status-pending"), reviewed: message("review.status-reviewed"),
+        deferred: message("review.status-deferred"), approved: message("review.status-approved"),
+        rejected: message("review.status-rejected"),
+    };
     const relations = ["equivalent", "narrower", "broader", "partial_overlap", "distinct", "deferred", "disputed"];
     const drafts = new Map();
     const filters = {};
@@ -140,7 +146,7 @@ function mountScientificReview(explorer) {
         const validated = new Map();
         assert(Array.isArray(data.queue) && data.queue.length > 0 && data.queue.length <= 1000);
         for (const row of data.queue) {
-            const allowed = Object.hasOwn(statuses, row.kind) && statuses[row.kind].includes(row.review_status);
+            const allowed = kinds.includes(row.kind) && statuses.includes(row.review_status);
             assert(recordId.test(row.id) && row.id.startsWith(row.kind + "-") && allowed &&
                 included.has(row.id) && !excluded.has(row.id) && !validated.has(row.id) &&
                 recordId.test(row.question_id) && nonempty(row.objective_id) &&
@@ -180,14 +186,15 @@ function mountScientificReview(explorer) {
     function options(select, values, blank) {
         select.replaceChildren();
         if (blank) select.add(new Option(blank, ""));
-        for (const value of values) select.add(new Option(value, value));
+        for (const value of values) select.add(new Option(
+            select === filters.status ? statusLabels[value] : value, value));
     }
 
     function setFilters() {
         const choices = {
             objective: [...rows.values()].map(row => row.objective_id),
             domain: [...rows.values()].flatMap(row => row.domain_ids),
-            status: [...rows.values()].map(row => row.review_status),
+            status: statuses,
             finding: [...rows.keys()].flatMap(id => findings(id).map(item => item.rule ?? item.code)),
         };
         for (const [key, values] of Object.entries(choices)) {
@@ -215,15 +222,17 @@ function mountScientificReview(explorer) {
         const [objective, domain, status, finding] = Object.values(filters).map(input => input.value);
         const list = get("queue");
         list.replaceChildren();
-        for (const row of rows.values()) {
+        const matching = [...rows.values()].filter(row => {
             const rules = findings(row.id).map(item => item.rule ?? item.code);
-            if (row.kind !== queueType || (objective && row.objective_id !== objective) || (domain && !row.domain_ids.includes(domain)) ||
-                (status && row.review_status !== status) ||
-                (finding && (finding === "@none" ? rules.length : !rules.includes(finding)))) continue;
+            return row.kind === queueType && (!objective || row.objective_id === objective)
+                && (!domain || row.domain_ids.includes(domain)) && (!status || row.review_status === status)
+                && (!finding || (finding === "@none" ? !rules.length : rules.includes(finding)));
+        });
+        for (const row of matching) {
             const item = element("li");
             const anchor = link(row.id, "#review-" + row.id);
             if (active === row.id) anchor.setAttribute("aria-current", "true");
-            item.append(anchor, " · " + row.review_status);
+            item.append(anchor, " · " + statusLabels[row.review_status]);
             const question = row.question_preview ?? questionText(row, packet.packets[row.id]?.catalog_records);
             if (nonempty(question)) {
                 const preview = element("span", question.length >= 160 ? question.slice(0, 157) + "…" : question);
@@ -233,30 +242,58 @@ function mountScientificReview(explorer) {
             list.append(item);
         }
         if (!list.childElementCount) list.append(element("li", message("review.no-matches")));
+        const navigation = get("record-navigation");
+        navigation.replaceChildren();
+        if (!rows.has(active)) return;
+        const back = element("button", message("review.return-to-list"));
+        back.type = "button";
+        back.addEventListener("click", () => {
+            const target = list.querySelector('[aria-current="true"]') || list.querySelector("a") || list;
+            target.focus();
+        });
+        navigation.append(back);
+        const index = matching.findIndex(row => row.id === active);
+        if (index < 0) return;
+        for (const [offset, label] of [[-1, message("review.previous-record")], [1, message("review.next-record")]]) {
+            const adjacent = matching[index + offset];
+            if (adjacent) navigation.append(" ", link(label, "#review-" + adjacent.id));
+        }
     }
 
     function updateProgress() {
         const decisions = [...drafts.values()];
         const progress = get("progress");
         progress.replaceChildren();
-        for (const kind of Object.keys(statuses)) {
+        for (const kind of kinds) {
             const records = [...rows.values()].filter(row => row.kind === kind);
             const summary = element("div");
             summary.append(element("strong", typeLabel(kind, records.length)));
-            for (const [label, dispositions] of [
-                [message("review.saved-statuses"), records.map(row => row.review_status)],
-                [message("review.draft-statuses"), decisions.filter(row => row.record_type === kind).map(row => row.decision)],
-            ]) {
-                const counts = new Map();
-                for (const disposition of dispositions) {
-                    if (disposition) counts.set(disposition, (counts.get(disposition) ?? 0) + 1);
-                }
-                const group = element("div", label);
-                const totals = [...counts].map(([disposition, count]) =>
-                    formatMessage("review.disposition-count", {disposition, count}));
-                group.append(element("small", totals.join(" · ") || message("review.no-dispositions")));
-                summary.append(group);
+            const report = element("div", message("review.saved-statuses"));
+            for (const disposition of statuses) {
+                const count = records.filter(row => row.review_status === disposition).length;
+                const button = element("button", formatMessage("review.disposition-count", {
+                    disposition: statusLabels[disposition], count,
+                }));
+                button.type = "button";
+                button.addEventListener("click", () => {
+                    queueType = kind;
+                    queueTypes[kind].input.checked = true;
+                    for (const filter of Object.values(filters)) filter.value = "";
+                    filters.status.value = disposition;
+                    updateQueue();
+                    get("queue").focus();
+                });
+                report.append(" ", button);
             }
+            const counts = new Map();
+            for (const decision of decisions.filter(row => row.record_type === kind)) {
+                if (decision.decision) counts.set(decision.decision, (counts.get(decision.decision) ?? 0) + 1);
+            }
+            const draftSummary = element("div", message("review.draft-statuses"));
+            const totals = [...counts].map(([disposition, count]) =>
+                formatMessage("review.disposition-count", {disposition, count}));
+            draftSummary.append(element("small", totals.join(" · ") || message("review.no-dispositions")));
+            summary.append(report, draftSummary);
             progress.append(summary);
         }
         get("unsaved").textContent = dirty ? message("review.unsaved") :
@@ -317,7 +354,7 @@ function mountScientificReview(explorer) {
         assert(row && canDraft(row) && draft.record_type === row.kind && (packet.session.reviewers.includes(draft.reviewer) ||
                 (packet.chunks && typeof draft.reviewer === "string" && githubHandle.test(draft.reviewer))) &&
             typeof draft.date === "string" && (/^\d{4}-\d\d-\d\d$/.test(draft.date) || !draft.date) &&
-            [...statuses[row.kind], "deferred", ""].includes(draft.decision) &&
+            [...statuses, ""].includes(draft.decision) &&
             ["rationale", "evidence", "exclusions", "objections"].every(key =>
                 typeof draft[key] === "string" && draft[key].length <= 4000) &&
             Array.isArray(draft.equivalence));
@@ -345,6 +382,9 @@ function mountScientificReview(explorer) {
             if (!nonempty(value)) errors.set(key, message("review.required-error"));
         };
         for (const key of ["reviewer", "decision", "rationale", "evidence"]) requireText(key, draft[key]);
+        if (rows.get(draft.record_id).review_status === "approved" && draft.decision !== "approved") {
+            errors.set("decision", message("review.approval-protected"));
+        }
         if (!validDate(draft.date)) {
             errors.set("date", message("review.date-error"));
         }
@@ -426,10 +466,15 @@ function mountScientificReview(explorer) {
             fields.date = field(additional, "date", date, metadata.date, "date");
         }
         form.append(element("h4", message("review.draft")), element("p", message("review.draft-help")));
-        fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision, "decision");
+        fields.decision = select(form, "decision", statuses, initial?.decision, "decision");
+        for (const option of fields.decision.options) {
+            if (!option.value) continue;
+            option.textContent = statusLabels[option.value];
+            option.disabled = row.review_status === "approved" && option.value !== "approved";
+        }
         const descriptions = element("ul");
         descriptions.id = "review-help-decision";
-        for (const disposition of [...statuses[row.kind], "deferred"]) {
+        for (const disposition of statuses) {
             descriptions.append(element("li", dispositionHelp[disposition]));
         }
 
@@ -446,6 +491,9 @@ function mountScientificReview(explorer) {
         }
         const guidance = element("details");
         guidance.append(element("summary", message("review.disposition-guide")), descriptions);
+        if (row.review_status === "approved") {
+            descriptions.append(element("li", message("review.approval-protected")));
+        }
         form.append(guidance, more);
         const pairs = candidates(row).map(id => {
             const previous = initial?.equivalence.find(pair => pair.candidate_id === id);
@@ -541,7 +589,7 @@ function mountScientificReview(explorer) {
         record.append(element("span", id), " · ", catalogLink(id));
         if (row.kind === "SQI") record.append(" · ", catalogLink(row.question_id));
         detail.append(heading, record, element("p", formatMessage("review.classification", {
-            objective: row.objective_id, domains: row.domain_ids.join(", "), status: row.review_status,
+            objective: row.objective_id, domains: row.domain_ids.join(", "), status: statusLabels[row.review_status],
         })));
         const body = element("div");
         body.className = "review-record-body";
@@ -629,7 +677,7 @@ function mountScientificReview(explorer) {
         get("filters").append(label);
     }
 
-    for (const kind of Object.keys(statuses)) {
+    for (const kind of kinds) {
         const label = element("label");
         const input = element("input");
         input.type = "radio";
