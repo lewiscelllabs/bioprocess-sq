@@ -139,7 +139,7 @@ async function main() {
                 await open.click();
                 await next.waitFor();
                 if (privateRepo) {
-                    assert(await dialog.getByText("Confirm publication clearance", {exact: false}).isVisible());
+                    assert(await dialog.getByRole("status").getByText("Confirm publication clearance", {exact: false}).isVisible());
                     assert(await dialog.getByText("ask a maintainer for access", {exact: false}).isVisible());
                 }
                 const tab = await popup;
