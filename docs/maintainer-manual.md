@@ -137,7 +137,7 @@ private. The current workflow rejects events from a public intake repo.
 
 ### Legacy public intake
 
-The static Pages explorer cannot see a visitor's session on `github.com`. The account picker sends only the selected handle to the public GitHub profile API without credentials. Display names and draft handles are informational. Intake overwrites the draft Reviewer with the authorized issue author's login before building the PR and audit. Detecting the signed-in account before issue creation would require a separate authenticated GitHub integration and a maintainer design decision.
+The hosted editor uses the manifest’s Reviewer label for new drafts and accepts reviewer values from existing saved progress files. Intake overwrites the draft Reviewer with the authorized issue author's login before building the PR and audit.
 
 
 1. A reviewer loads the current catalog on Pages, inspects the pinned evidence and
