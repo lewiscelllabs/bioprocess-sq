@@ -95,6 +95,106 @@ async function assertCoverageMatrix(page, index) {
     await page.setViewportSize({width: 390, height: 850});
 }
 
+async function assertObjectiveNavigation(page, url, index) {
+    await page.goto("about:blank");
+    await page.goto(url + "#browser");
+    const nav = page.getByRole("navigation", {name: "Scientific objectives"});
+    const toggle = page.getByRole("button", {name: "Browse by objective", exact: true});
+    const results = page.locator("#results");
+    const cards = results.locator("details[id^=SQ-]");
+    const heading = page.locator("#results-heading");
+    const search = page.locator("#query");
+    const objectives = Object.entries(index.objectives);
+    const first = index.questions.find(sq => sq.instances.length && sq.objective_id === objectives[0][0]);
+    const [secondId, {label: secondLabel}] = objectives[1];
+    const secondName = new RegExp("^" + secondLabel + ", ");
+    const group = results.locator(".objective-group").first();
+
+    await page.setViewportSize({width: 1280, height: 850});
+    assert(await nav.isVisible());
+    assert.equal(await toggle.isVisible(), false);
+    const countLabel = (label, count) => label + ", " + count + (count === 1 ? " canonical SQ" : " canonical SQs");
+    const objectiveCounts = objectives.map(([id, {label}]) =>
+        countLabel(label, new Set(index.questions.filter(sq => sq.objective_id === id).map(sq => sq.id)).size));
+    assert.deepEqual(await nav.getByRole("button").evaluateAll(buttons =>
+        buttons.map(button => button.getAttribute("aria-label"))),
+        ["All objectives, " + index.counts.questions + " canonical SQs", ...objectiveCounts]);
+
+    await group.locator(":scope > summary").focus();
+    await page.keyboard.press("Space");
+    assert.equal(await group.getAttribute("open"), null);
+    assert.equal(await page.locator("#" + first.id).isVisible(), false);
+    await page.evaluate(id => { location.hash = id; }, first.id);
+    await page.locator("#" + first.id + "[open]").waitFor();
+    assert(await group.getAttribute("open") !== null);
+
+    for (const [width, key] of [[1280, "Enter"], [320, "Space"]]) {
+        await page.setViewportSize({width, height: 850});
+        const mobile = width === 320;
+        if (mobile) {
+            assert.equal(await nav.isVisible(), false);
+            await toggle.focus();
+            await page.keyboard.press("Enter");
+            assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+            await page.keyboard.press("Tab");
+            assert(await nav.getByRole("button").first().evaluate(node =>
+                node === document.activeElement && node.matches(":focus-visible")));
+            await page.keyboard.press("Escape");
+            assert.equal(await nav.isVisible(), false);
+            assert(await toggle.evaluate(node => node === document.activeElement));
+            await toggle.tap();
+        }
+        const second = nav.getByRole("button", {name: secondName});
+        await second.focus();
+        await page.keyboard.press(key);
+        assert.equal(await heading.textContent(), secondLabel);
+        assert(await heading.evaluate(node => {
+            const box = node.getBoundingClientRect();
+            return document.activeElement === node && box.top >=
+                document.querySelector(".explorer-tabs").getBoundingClientRect().bottom && box.bottom < innerHeight;
+        }));
+        assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.id).sort()),
+            index.questions.filter(sq => sq.objective_id === secondId).map(sq => sq.id).sort());
+        const firstResult = cards.first();
+        await firstResult.locator(":scope > summary").click();
+        const resultId = await firstResult.getAttribute("id");
+        const instanceId = index.questions.find(sq => sq.id === resultId).instances[0].id;
+        await firstResult.locator("#" + instanceId + " > summary").click();
+        assert.equal(await firstResult.getByRole("link", {name: "Link to " + instanceId}).getAttribute("href"),
+            "#" + instanceId);
+
+        await search.fill(first.id);
+        assert(await results.getByText("No matching questions.").isVisible());
+        await page.evaluate(id => { location.hash = id; }, first.instances[0].id);
+        await page.locator("#sq-linked-record #" + first.instances[0].id + "[open]").waitFor();
+        await page.getByRole("tab", {name: "Benchmark Explorer", exact: true}).click();
+        await page.getByRole("tab", {name: "SQ Explorer", exact: true}).click();
+        assert.equal(await heading.textContent(), secondLabel);
+        assert.equal(await search.inputValue(), first.id);
+        if (mobile) {
+            assert.equal(await nav.isVisible(), false);
+            await toggle.tap();
+        }
+        assert.equal(await second.getAttribute("aria-pressed"), "true");
+        assert.equal(await second.getAttribute("aria-label"), secondLabel + ", 0 canonical SQs");
+        await nav.getByRole("button", {name: "All objectives, 1 canonical SQ", exact: true}).click();
+        assert.equal(await cards.first().getAttribute("id"), first.id);
+        await search.fill("");
+        const {scope} = index.questions[0];
+        await page.locator("#selects").getByLabel("Scope").selectOption(scope);
+        if (mobile) await toggle.tap();
+        const scoped = index.questions.filter(sq => sq.scope === scope && sq.objective_id === secondId).length;
+        assert.equal(await second.getAttribute("aria-label"), countLabel(secondLabel, scoped));
+        await page.getByRole("button", {name: "Clear search and filters"}).click();
+        assert.equal(await heading.textContent(), "All objectives");
+        assert.equal(await cards.count(), index.counts.questions);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await page.setViewportSize({width: 390, height: 850});
+    await page.goto("about:blank");
+    await page.goto(url + "#SQI-0134");
+}
+
 async function assertExplorerTabs(page, url) {
     const sq = page.getByRole("tab", {name: "SQ Explorer", exact: true});
     const benchmark = page.getByRole("tab", {name: "Benchmark Explorer", exact: true});
@@ -219,6 +319,7 @@ async function test() {
             assert.match(await page.locator("#build-provenance").textContent(), /release tag:/i);
         }
         const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        await assertObjectiveNavigation(page, url, index);
         await assertContributionLinks(page);
         assert(await page.locator("#cards").getByText(index.catalog_version, {exact: true}).isVisible());
         const evaluations = index.questions.flatMap(sq => sq.instances.map(sqi => sqi.evaluation).filter(Boolean));

@@ -9,7 +9,9 @@ python scripts/generate_catalog_explorer.py
 
 Open `explorer/index.html` directly. The file bundles the catalog and can be used offline without a server. It includes the catalog content from the checkout it was generated from, so keep it within the same access boundary as the repository. After changing YAML, rebuild it. Do not commit the generated HTML. CI builds it for each run.
 
-Click an objective or scope bar or a coverage cell to set browser filters. Use **Browse by** to switch between the objective and domain groupings. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Per-record source YAML links are relative to the local checkout and require that directory structure.
+Select an objective in the sidebar, or open **Browse by objective** on a narrow screen. Each row counts distinct canonical SQs that match the current search and filters. **All objectives** clears the objective selection and restores the collapsible objective groups when browsing. Use **Browse by** for an alternate domain grouping. Search results retain their relevance order. On mobile, press Escape inside the drawer to close it and return focus to the toggle.
+
+Click an objective or scope bar or a coverage cell to set browser filters. Expand an SQ to inspect its signature, patterns and linked instances. Use the SQ or SQI fragment to share a link to a record within a copy of the explorer. Per-record source YAML links are relative to the local checkout and require that directory structure.
 
 Scroll within the coverage matrix to see more domains while keeping objective labels in view. Focus the matrix region and use the arrow keys to scroll, or tab to a count and press Enter or Space to apply its objective and domain filters.
 
