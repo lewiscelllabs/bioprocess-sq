@@ -7,7 +7,9 @@ const {join} = require("node:path");
 const {chromium} = require("playwright");
 
 async function main() {
-    const [directory] = process.argv.slice(2);
+    const [directory, privateRepo] = process.argv.slice(2);
+    const target = `https://github.com/${privateRepo || "lewiscelllabs/bioprocess-sq"}/issues/new`;
+    const template = privateRepo ? "moderator-review.yml" : "scientific_review.yml";
     const paths = [];
     const index = JSON.parse(readFileSync(join(directory, "review", "index.json")));
     const [sq, sqi] = ["SQ", "SQI"].map(kind => index.queue.find(row => row.kind === kind).id);
@@ -28,10 +30,13 @@ async function main() {
         try {
             const context = await browser.newContext();
             const requests = [];
-            await context.route("https://github.com/lewiscelllabs/bioprocess-sq/issues/new?*", route => {
+            await context.route("https://github.com/**/issues/new?*", route => {
                 const url = new URL(route.request().url());
-                assert.equal(url.searchParams.get("template"), "scientific_review.yml");
-                requests.push(JSON.parse(url.searchParams.get("review-decisions")));
+                assert.equal(url.origin + url.pathname, target);
+                assert.equal(url.searchParams.get("template"), template);
+                const payload = JSON.parse(url.searchParams.get("review-decisions"));
+                assert.equal(url.searchParams.get("title"), "[Scientific review] " + payload.scope_ids.join(", "));
+                requests.push(payload);
                 return route.fulfill({body: "Prefilled GitHub issue"});
             });
             await context.route("https://api.github.com/users/octocat", route =>
@@ -74,10 +79,10 @@ async function main() {
                     await detail.getByText("GitHub account", {exact: true}).click();
                     await detail.getByLabel("GitHub handle").fill("ghost");
                     await detail.getByRole("button", {name: "Select account"}).click();
-                    await detail.getByText("Selected account · @ghost", {exact: true}).waitFor();
+                    await detail.getByText("Selected account · @ghost (unverified)", {exact: true}).waitFor();
                     await detail.getByLabel("GitHub handle").fill("octocat");
                     await detail.getByRole("button", {name: "Select account"}).click();
-                    await detail.getByText("Selected account · The Octocat (@octocat)", {exact: true}).waitFor();
+                    await detail.getByText("Selected account · The Octocat (@octocat) (unverified)", {exact: true}).waitFor();
                 }
                 await detail.getByText("More decision fields", {exact: true}).click();
                 const reviewer = detail.getByLabel("Reviewer", {exact: true});
@@ -115,10 +120,14 @@ async function main() {
             await restored.getByText("More decision fields", {exact: true}).click();
             assert.equal(await restored.getByLabel("Decision date").inputValue(), "2024-02-29");
             assert.equal(await restored.getByLabel("Reviewer", {exact: true}).inputValue(), "@octocat");
-            assert(await restored.getByText("Selected account · @octocat", {exact: true}).isVisible());
+            assert(await restored.getByText("Selected account · @octocat (unverified)", {exact: true}).isVisible());
             await restored.close({runBeforeUnload: false});
             await page.getByRole("button", {name: "Submit for review"}).click();
+            assert.equal(requests.length, 0);
             const dialog = page.getByRole("dialog");
+            const guidance = dialog.getByText(privateRepo ? "You need access to the private repository" :
+                "The submission issue and its contents are public", {exact: false});
+            assert(await guidance.isVisible());
             const first = dialog.getByRole("checkbox", {name: sq + " · reviewed"});
             const second = dialog.getByRole("checkbox", {name: sqi + " · deferred"});
             assert(await first.isChecked());
@@ -129,6 +138,10 @@ async function main() {
                 const popup = context.waitForEvent("page");
                 await open.click();
                 await next.waitFor();
+                if (privateRepo) {
+                    assert(await dialog.getByText("Confirm publication clearance", {exact: false}).isVisible());
+                    assert(await dialog.getByText("ask a maintainer for access", {exact: false}).isVisible());
+                }
                 const tab = await popup;
                 await tab.getByText("Prefilled GitHub issue").waitFor();
                 await tab.close();
@@ -139,6 +152,7 @@ async function main() {
             assert.equal(requests[0].source_sha, index.session.source_sha);
             assert.equal(requests[0].catalog_version, index.session.catalog_version);
             assert.deepEqual(requests[0].scope_ids, [sq, sqi]);
+            assert.deepEqual(requests[0].decisions, JSON.parse(readFileSync(await (await download).path())).progress.decisions);
             assert.deepEqual(requests[0].decisions.map(row => [row.record_id, row.decision]), [[sq, "reviewed"], [sqi, "deferred"]]);
             await first.uncheck();
             await handoff();

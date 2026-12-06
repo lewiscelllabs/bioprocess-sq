@@ -87,6 +87,15 @@ and Pages settings require verification by the appropriate owners described belo
 
 ## Pages Scientific Review handoff
 
+### Private moderator intake rollout
+
+1. Enable Issues and Actions in the private intake repository. Grant `active-lab-members` and invited outside reviewers **Read** access. Check inherited access as well as direct grants. Anyone who can open an intake issue can propose a review. Limit workflow editing and secret administration to maintainers.
+2. Install the organization-owned catalog review GitHub App on the public catalog repository with **Contents** and **Pull requests** read/write access. In the private repo's Actions settings, set the `CATALOG_REVIEW_APP_ID` variable and `CATALOG_REVIEW_APP_PRIVATE_KEY` secret.
+3. For a test build, add `--hosted-review --review-intake-repo lewiscelllabs/bioprocess-sq-review-intake` when generating the explorer and serve it with the matching hosted review bundle. Test a cleared deferral from the prefilled form using a team reviewer and confirm an invited outside reviewer can use the form with Read access. Confirm the private reply, the issue author's login in the public audit, and the absence of the private issue URL in the public PR and audit. Resubmit the same payload as the same issue author and check that both replies point to one PR. Close the smoke-test PR after inspection.
+4. After these checks pass, set the public repository Actions variable `REVIEW_INTAKE_REPO` to `lewiscelllabs/bioprocess-sq-review-intake` and run the Pages build from `main`. Verify the deployed form, then retire the legacy public issue template and intake workflow in the same rollout. With the variable unset, the explorer still uses the legacy route.
+
+### Legacy public intake
+
 The static Pages explorer cannot see a visitor's session on `github.com`. The account picker sends only the selected handle to the public GitHub profile API without credentials. Display names and draft handles are informational. Intake overwrites the draft Reviewer with the authorized issue author's login before building the PR and audit. Detecting the signed-in account before issue creation would require a separate authenticated GitHub integration and a maintainer design decision.
 
 

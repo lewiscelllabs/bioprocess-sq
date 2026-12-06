@@ -6,13 +6,17 @@
 2. Click **Submit for review**, check the IDs and dispositions, then click **Open GitHub issue**. Sign in to GitHub with repository write access if prompted and click **Create issue**. The issue and its contents are public. If the encoded handoff is too large, select fewer records and try again.
 3. Follow the issue for a PR link or validation feedback. For a transient failure, reopen a prefilled issue with the same decisions to recover the same PR. For stale evidence, reload the current catalog and review the new evidence before submitting. Drafts stay in the explorer tab.
 
-The Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes pending public SQs and SQIs, with independent dispositions. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
+For the legacy public route, the Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes pending public SQs and SQIs, with independent dispositions. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
 
 The earlier Reviewer field used the name or handle supplied by the packet manifest. The public Pages manifest defaults to `GitHub reviewer`. In the hosted editor, open **GitHub account** and select a handle to show it in the read-only Reviewer field. The explorer looks up the public display name on GitHub and shows the handle by itself when the lookup is unavailable or the profile has no name. This is a selected account. The read-only draft date is set in UTC and preserved in saved progress. Legacy hosted drafts with an empty or invalid date receive the current UTC date when imported.
 
 Use **Save progress** for incomplete work. To resume, load the matching catalog or packet and choose **Debug → Import draft JSON**. **Debug** also contains **Open review packet**, **Download draft JSON** and raw catalog source links for the open record. Offline builds show the file controls directly and continue to use the packet's assigned reviewers and editable decision dates.
 
-### Enable hosted submission
+### Use private moderator intake when configured
+
+Open **Submit for review → Open GitHub issue** and sign in with an account that can access the private intake repo. If GitHub shows a 404, check the signed-in account or ask a maintainer for access. Confirm that the selected decisions, rationale and evidence references are cleared to appear in the public catalog and audit, then click **Create issue**. Check the private issue for the public PR link or validation feedback. The workflow uses the issue author as the verified reviewer. The selected profile in the explorer is unverified and for display. **Save progress** downloads a local file and does not submit an issue.
+
+### Enable legacy public submission
 
 In the repository's **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**, subject to organization policy. The submission workflow creates a PR with its scoped `GITHUB_TOKEN`. A maintainer may need to approve the PR's workflow runs from the PR page. Maintain the usual branch protection and human review on `main`.
 
