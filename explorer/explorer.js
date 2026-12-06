@@ -229,8 +229,9 @@ function mount(index) {
         details.append(release + " · Commit: ");
         element("code", provenance.sha, details);
     }
-    const overviewSourceBase = index.catalog_source_base ||
-        "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + (provenance?.sha || "main") + "/catalog/";
+    const repositorySourceBase =
+        "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + (provenance?.sha || "main") + "/";
+    const overviewSourceBase = index.catalog_source_base || repositorySourceBase + "catalog/";
     const overview = byId("cards");
     if (!index.catalog_source_base && !provenance?.sha) {
         overview.before(element("p",
@@ -349,8 +350,18 @@ function mount(index) {
         const list = element("dl", null, parent);
         for (const [key, value] of Object.entries(record)) {
             element("dt", key.replaceAll("_", " "), list);
-            element("dd", value == null ? "null (unbound or unspecified)"
-                : typeof value === "object" ? JSON.stringify(value, null, 2) : String(value), list);
+            const description = element("dd", null, list);
+            if (key === "dataset_ref") {
+                if (value) {
+                    const path = value.split("/").map(encodeURIComponent).join("/");
+                    link(description, value, repositorySourceBase + path);
+                } else {
+                    description.textContent = "No dataset linked";
+                }
+            } else {
+                description.textContent = value == null ? "null (unbound or unspecified)"
+                    : typeof value === "object" ? JSON.stringify(value, null, 2) : String(value);
+            }
         }
     }
     function detail(parent, record) {
