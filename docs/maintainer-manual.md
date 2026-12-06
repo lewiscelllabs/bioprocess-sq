@@ -85,7 +85,48 @@ and Pages settings require verification by the appropriate owners described belo
    for PR creation. Maintainers inspect the proposed decisions before merging.
    [GitHub organization Actions policy](https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization)
 
-## Pages Scientific Review handoff
+## Moderator access and private review intake
+
+The [private intake repository](https://github.com/lewiscelllabs/bioprocess-sq-review-intake)
+is the planned destination for moderator submissions. The public explorer still
+uses the legacy public form until the private workflow passes its live test and
+[#85](https://github.com/lewiscelllabs/bioprocess-sq/issues/85) switches the link.
+
+1. In the **private intake repository**, open **Settings → Collaborators and
+   teams**. Grant `lewiscelllabs/active-lab-members` **Read** access. Invite
+   external reviewers individually with **Read** access and confirm they accept.
+   Review inherited and direct grants. Anyone who can open issues in the private
+   repo can submit a proposal. Keep workflow editing and secret administration
+   with maintainers.
+2. Use an organization-owned GitHub App installed on the public catalog repository.
+   Configure the App ID and private-key secret in the intake repo as described
+   in the [intake setup guide](https://github.com/lewiscelllabs/bioprocess-sq-review-intake#configure-the-github-app).
+   Keep the App's repository permissions scoped to the catalog. The intake uses
+   the issue author's GitHub identity and needs no organization membership lookup.
+3. To verify before cutover, copy the draft JSON from the explorer's prefilled
+   form into **Moderator catalog review** in the private repo without posting
+   the public form. Confirm publication clearance and submit one deferral.
+   Verify the private reply, public PR, reviewer attribution, and duplicate retry.
+   Check that the public PR and audit contain only cleared material. The private
+   issue URL stays in the intake repo. A maintainer decides whether to merge.
+4. To revoke access, remove the team membership or direct collaborator grant and
+   check other grants that could still let the reviewer open issues. Public
+   `CODEOWNERS` continues to route catalog PRs independently of private intake.
+
+### Future public crowdsourcing
+
+Public crowdsourcing is an option. Before making intake public, decide whether
+external contributions are advisory submissions or can request a catalog PR.
+Replace the current private-repository gate with a reviewed public intake policy
+before changing visibility. For example, allow public suggestions and trigger
+PR creation only after an authorized moderator records an explicit approval.
+Plan for moderation, spam, and rate limits. Use a fresh public intake repository
+unless the existing repo's issues, comments, logs, and history have been cleared
+for public release. Until this policy and workflow are in place, keep intake
+private. The current workflow rejects events from a public intake repo.
+
+## Pages Scientific Review handoff (legacy public route)
+
 
 1. A reviewer loads the current catalog on Pages, inspects the pinned evidence and
    submits the decisions through the prefilled public GitHub issue. Issue content is
