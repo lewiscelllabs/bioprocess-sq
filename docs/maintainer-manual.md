@@ -1,0 +1,121 @@
+# Bioprocess SQ maintainer manual
+
+Maintain the catalog through pull requests to `main`. Use the
+[contribution guide](../CONTRIBUTING.md) for submission conventions, the
+[question admission guide](question-admission.md) for scientific fit and equivalence,
+and the [catalog review guide](catalog-review.md) for recording decisions. The
+[release checklist](catalog-review.md#release-checklist) covers scoped publication.
+The [v0.4 release notes](release-v0.4.md) describe the imported review candidate.
+
+## Repository and publication map
+
+| Location | Role |
+| --- | --- |
+| [`catalog/`](../catalog/) and [`schemas/`](../schemas/) | Authoritative YAML for objectives, domains, patterns (SQP), canonical questions (SQ), instances (SQI), and evaluations. JSON Schemas define the record contracts. |
+| [`review/`](../review/) | Review scope and evidence inputs, pair assessments, and decision audit records. |
+| [Catalog summary](../catalog/README.md) and [instance index](instance_index.tsv) | Generated from catalog YAML by `python scripts/generate_catalog_summary.py`. Commit both when regeneration changes them. |
+| [`synthetic/generated/`](../synthetic/generated/) and [`benchmarks/`](../benchmarks/) | Synthetic fixtures and benchmark results. CI runs benchmarks in a separate worktree. |
+| [Issue forms](../.github/ISSUE_TEMPLATE/) | SQ, SQP and SQI proposals receive automated intake feedback. Catalog feedback is for maintainer triage. Scientific Review accepts the structured Pages handoff. |
+| [`explorer/`](../explorer/) and [GitHub Pages](https://lewiscelllabs.github.io/bioprocess-sq/) | Static explorer assets and configuration. CI builds the site and, when public review scope is available, includes the manifest and chunked review bundle under `review/`. The build pins catalog source links to the deployed SHA. |
+
+## GitHub Actions
+
+Open the [Actions tab](https://github.com/lewiscelllabs/bioprocess-sq/actions), select the
+workflow and event, and expand the job and failing step. Match the run's SHA to the PR
+or deployment you are investigating.
+
+| Workflow and job | Trigger and inputs | Outputs and failure investigation | Token permissions and role |
+| --- | --- | --- | --- |
+| [Catalog validation](../.github/workflows/catalog-validation.yml), `validate` | Every PR, manual dispatch, and pushes matching the YAML path filters. Reads the checked-out catalog, schemas, fixtures, scripts and explorer assets. | Runs the catalog validator, generated-summary drift check, Python tests, both benchmark runners, and Node/Chromium explorer and review tests. Uploads `catalog-explorer` and available `scoped-release-inspection-demo` files. Open the first failing step. A summary drift error calls for regenerating the summary and index on the PR branch. | `contents: read`. Recommended required PR check. Select the exact check name GitHub shows for this job on a recent PR. |
+| [Catalog validation](../.github/workflows/catalog-validation.yml), `deploy-pages` | Successful `validate` on a push or manual dispatch at `main`, with `PUBLISH_EXPLORER=true`. Consumes the Pages artifact that `validate` uploads after checking `explorer/rights.txt`. | Deploys to the `github-pages` environment and reports the site URL. Inspect the artifact upload, deployment job and environment rules. | `pages: write`, `id-token: write`. Deployment only. |
+| [Refresh catalog summary](../.github/workflows/catalog-summary-refresh.yml), `refresh` | Push changing `catalog/**` on `main` or manual dispatch. The job runs only on the default branch and regenerates from its catalog YAML. | If there is drift, pushes the summary and index to `automation/catalog-summary` and opens a PR if one is absent. Inspect **Publish summary for review** for branch or PR permission failures. | `contents: write`, `pull-requests: write`. Maintenance workflow. |
+| [Scientific submission intake](../.github/workflows/submission-intake.yml), `intake` | Issue opened with an SQ, SQP or SQI title prefix. Reads form headings and confirmation. Checks SQI parent IDs against `catalog/questions.yaml`. | Comments with missing fields or basic intake success. Inspect the GitHub Script step and issue comments. Scientific assessment follows the admission guide. | `contents: read`, `issues: write`. Issue workflow. |
+| [Apply scientific review submission](../.github/workflows/scientific-review-intake.yml), `submit` | Issue opened by a user with the `[Scientific review] ` title prefix. Checks out `main` and reads the issue event and encoded handoff. | Comments with a review PR link or validation feedback. Inspect the issue comment and the `scripts/intake_review_issue.py` step. | Workflow default `contents: read`. Job grants `contents: write`, `issues: write`, `pull-requests: write`. Issue workflow. |
+
+## Access and protection for main
+
+**Observed December 6, 2026.** GitHub's branch API reported `main` as unprotected and
+its required status check list was empty. The repository ruleset API returned an empty
+list, and the inspected `main` tree (`7d7e86b`) had no CODEOWNERS file. A repository
+admin should verify effective rules, including any inherited rules, in Settings.
+Organization Actions policy, team grants, and repository Actions and Pages settings
+require verification by the appropriate owners described below.
+
+### Recommended configuration and verification
+
+1. An organization owner manages a dedicated visible LewisCellLabs team for code
+   owners. Grant the team explicit **Write** access to this repository. Use
+   `@lewiscelllabs/<team-slug>` in `.github/CODEOWNERS` on `main`, with a
+   repository-wide rule covering the CODEOWNERS file itself and workflow files.
+   GitHub resolves organization teams by slug. Organization membership alone does
+   not assign code ownership. Verify the team resolves on the base branch and
+   receives a review request on a ready-for-review PR.
+   [GitHub CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+2. Onboard reviewers through team membership and verify their effective repository
+   access in **Settings → Collaborators and teams**. For offboarding, remove them
+   from the team and audit direct collaborator grants, outside collaborator access,
+   other teams, and organization base permissions. Remove any independent grants
+   that still confer write access. Recheck effective access because the Scientific
+   Review issue handler accepts any author with effective Write or higher.
+3. A repository admin opens **Settings → Rules → Rulesets** and **Settings →
+   Branches**. Check that an active rule (including inherited organization rules) or
+   classic protection targets `main`. Require a PR and at least one approving
+   review, enable **Require review from Code Owners**, dismiss stale approvals on
+   new changes, and require the `validate` status check from GitHub Actions. Compare
+   the rule's check name and source with the PR's latest Checks tab. A successful
+   Actions run alone does not establish a merge requirement.
+4. Inspect ruleset bypass lists and classic protection exceptions, including roles,
+   users, teams and GitHub Apps. Keep automation off the bypass lists for `main`.
+   For classic protection, enforce the rule for administrators and other roles with
+   bypass privileges. On a small PR to `main`, confirm the merge box blocks merging
+   until the human Code Owner has approved and the latest required check has passed.
+   [GitHub rulesets documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+5. The organization owner checks **Organization Settings → Actions → General** for
+   allowed Actions and the PR creation policy. A repository admin checks the
+   corresponding repository page and can verify Pages source, repository Actions
+   variables and environment rules. Keep read-only defaults and use the job-level
+   grants in the workflow table. Enable **Allow GitHub Actions to create and approve
+   pull requests** only where the bot PR workflow needs it and higher-level policy
+   permits it. The setting permits both operations. The catalog workflows use it
+   for PR creation, and merge rules enforce human review.
+   [GitHub organization Actions policy](https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization)
+
+## Pages Scientific Review handoff
+
+1. A reviewer loads the current catalog on Pages, inspects the pinned evidence and
+   submits the decisions through the prefilled public GitHub issue. Issue content is
+   public, including encoded data. Use only public evidence and rationale.
+2. Intake checks the issue author's current repository permission. The submission
+   code rebuilds the public scope from Git, checks the pinned evidence for drift
+   against current `main`, validates the selected SQ/SQI dispositions using the
+   decision preview, and validates the resulting catalog.
+3. The job uses its scoped `GITHUB_TOKEN` to push a
+   `scientific-review/<digest>` branch, open or recover a PR, and comment on the
+   issue. The PR includes the scoped changes, any generated updates, and a decision
+   audit with authenticated reviewer, issue provenance and digests.
+4. A maintainer compares the PR diff and audit with the submission, verifies
+   scientific decisions and check results, then decides whether to approve and
+   merge. **Approve workflows to run** allows CI to execute. GitHub can require this
+   for external fork PRs under the fork approval policy and separately for PRs
+   opened with `GITHUB_TOKEN`, including bot PRs from this repository. PR review
+   approval is recorded separately under **Files changed → Review changes**.
+   [GitHub token and workflow triggers](https://docs.github.com/en/actions/concepts/security/github_token)
+
+After deployment, run the [maintainer smoke test](catalog-review.md#enable-hosted-submission)
+with one pending SQ and one pending SQI from different chunks. Confirm the issue
+links to the bot PR and inspect the scope, authenticated reviewer, original issue
+and digests. Resubmit identical decisions as the same reviewer to confirm both
+issues link to the same PR. Leave the proposal open for human review.
+
+## Troubleshooting
+
+| Symptom | Where to look |
+| --- | --- |
+| PR creation setting is grayed out | Confirm repository admin access. Ask the organization owner to check the organization policy and any inherited enterprise restrictions. A repository admin cannot override a higher-level restriction. Also check the intake run for PR creation denial. |
+| Required check is blocked or missing | Open the PR merge box and Checks tab. If workflow approval is pending, inspect the PR before allowing the run. If validation failed, inspect its job logs and rerun after correcting the cause. If the run passed but GitHub still expects a check, compare the exact name and source in the rule with the current PR job. |
+| Stale submission | Reload the current catalog, review the new evidence and submit a fresh issue. Intake triggers on issue creation. For a transient failure with unchanged evidence, submit the same decisions again as the same reviewer to recover the original PR. |
+| Pages is missing or stale | Verify **Settings → Pages → Source** uses GitHub Actions, the repository Actions variable `PUBLISH_EXPLORER` is `true`, and the `github-pages` environment allows deployment from `main`. Check that the push matched the workflow filters, validation and the rights check passed, and the upload and deployment succeeded. If the change missed the push filters, dispatch **Catalog validation** on `main`. Compare the deployed build SHA with the expected commit. |
+
+When changing workflows, issue forms, publishing gates, or repository access rules,
+update this manual in the same PR or settings review. Check job names, permissions,
+triggers and outputs against the YAML and label live settings with the date verified.
