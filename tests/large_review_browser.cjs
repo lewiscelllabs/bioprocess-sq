@@ -78,6 +78,7 @@ async function main() {
 
             const patch = execFileSync(process.env.PYTHON || "python", [
                 "scripts/preview_review_decisions.py", join(directory, "large-manifest.json"), draftPath,
+                "--compare-to", index.session.source_sha,
             ], {encoding: "utf8", maxBuffer: 16 * 1024 * 1024});
             assert.match(patch, /\+ {2}review_status: reviewed/);
             assert.match(patch, /\+ {2}review_status: deferred/);
