@@ -122,6 +122,46 @@ families, and reports missing cells and undeclared unit metadata.
 
 [Review screenshots](../docs/images/benchmark-dashboard-review.jpg) show the previous landing page, the redesigned dashboard, and two fixture drill-downs.
 
+## Scientific Review Explorer
+
+Build the explorer and generate the repository's four-record inspection packet from the same checkout.
+
+```sh
+python scripts/generate_catalog_explorer.py --output /tmp/catalog-explorer/index.html
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/catalog-explorer/review.json
+```
+
+Open `index.html` directly and select **Scientific Review**, then **Open review packet**. Use a local offline copy for nonpublic packets and drafts. Both the Pages and downloadable builds ship the workspace with an empty queue. The file picker reads the packet into memory. No packet or draft is uploaded or written into the catalog. Keep the JSON files outside the published site and its artifact. Generate a new packet using the [review guide](../docs/catalog-review.md) for a different scope or revision.
+
+### Maintainer inspection checkpoint
+
+1. Open the sample packet and confirm its named session, catalog version, full pinned SHA, and four pending records. Filter by `forecasting` or by the `recorded-overlap` finding rule. The progress counts cover the loaded queue even when filters hide a row.
+2. Open `SQ-0127` from the queue. Compare its canonical signature and the `SQ-0128` preliminary assessment. Try setting a disputed relation and entering a rationale. Open **Review this instance separately** to inspect `SQI-0132` and its planned evaluation. Set a draft deferral and add a rationale.
+3. Inspect `SQI-0001` separately and compare its executed-synthetic result with the planned evaluation. Select **Download draft JSON**, reload the explorer, reopen the packet, and import the draft. Verify the restored deferral and disputed pair. The `#review-SQI-0132` fragment opens that record once the matching packet is loaded, including when the current filters hide it.
+4. Share feedback about the evidence, decision controls, or export contract on the pull request before [#61](https://github.com/lewiscelllabs/bioprocess-sq/issues/61) integrates validated decision application. Keep draft files with the authorized reviewers.
+
+[Queue screenshot](../docs/images/scientific-review-queue.png) · [Decision controls screenshot](../docs/images/scientific-review-decision.png)
+
+### Draft exchange with decision application
+
+The workspace accepts the v1 JSON preview from the packet generator, including its optional preflight results. A packet with evidence drift opens for inspection with decision controls disabled. Decisions for an SQI with withheld evidence are disabled. The browser uses the revision check recorded by the generator. Regenerate the packet from Git to check for subsequent repository changes.
+
+The proposed v1 draft envelope for #61 has the following fields.
+
+| Field | Value |
+| --- | --- |
+| `schema_version` | `1` |
+| `review_name`, `catalog_version`, `source_sha` | Exact packet session name, catalog version and full source SHA |
+| `scope_ids` | Sorted IDs of the loaded queue, including for a packet filtered at generation time |
+| `decisions` | Array of entries sorted by record ID |
+| Decision entry | `record_id`, `record_type` (`SQ` or `SQI`), `reviewer`, `date` (ISO date), `decision`, `rationale`, `evidence`, `exclusions`, `objections`, `equivalence` |
+| `decision` | SQ supports `pending`, `reviewed`, `approved`. SQI supports `pending`, `approved`, `rejected`. Both support `deferred` as a workflow disposition. |
+| `equivalence` | An SQ-only array of `candidate_id`, `relation` and `rationale` for related SQs. Relation can use the admission vocabulary, `deferred` or `disputed`. |
+
+Rationale, evidence references, exclusions and objections are plain text fields. Draft exports can contain empty fields so a reviewer can resume unfinished work. Import checks the envelope, record types, named reviewers, dispositions and pair membership. It adds drafts together when entries are disjoint or identical and rejects conflicting edits without replacing them. A reviewer name records attribution. #61 will define validation for complete decisions, Git-backed audit records and authorized application. Keep decisions within the intended audience and use the original manifest to verify authority and scope.
+
+Both inputs are capped at 5 MiB with bounded JSON depth, value count and individual strings. The queue supports up to 1,000 rows. Drafts stay in memory across tab navigation. Download them before closing or replacing the packet.
+
 ## Edit explorer copy
 
 Edit [messages.yaml](messages.yaml) to revise English UI copy for both

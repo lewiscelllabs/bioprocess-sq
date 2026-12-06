@@ -4,6 +4,7 @@ function mountExplorerNavigation() {
     const index = JSON.parse(document.getElementById("catalog-data").textContent);
     const revealQuestion = mount(index);
     const revealBenchmark = mountBenchmarks(index);
+    const revealReview = mountScientificReview();
     const tabs = [...document.querySelectorAll(".explorer-tabs [role=tab]")];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
     const skip = document.querySelector(".skip");
@@ -11,25 +12,26 @@ function mountExplorerNavigation() {
     function route(focusDestination = false) {
         const fragment = location.hash.slice(1);
         const benchmark = fragment === "benchmark" || fragment.startsWith("benchmark-");
-        const active = Number(benchmark);
-        const focusWasInOtherPanel = panels[1 - active].contains(document.activeElement);
-        const focusWasOnOtherTab = tabs[1 - active] === document.activeElement;
+        const review = fragment === "scientific-review" || fragment.startsWith("review-");
+        const active = review ? 2 : Number(benchmark);
+        const focusWasInOtherPanel = panels.some((panel, index) => index !== active && panel.contains(document.activeElement));
+        const focusWasOnOtherTab = tabs.some((tab, index) => index !== active && tab === document.activeElement);
         tabs.forEach((tab, index) => {
             const selected = index === active;
             tab.setAttribute("aria-selected", String(selected));
             tab.tabIndex = selected ? 0 : -1;
             panels[index].hidden = !selected;
         });
-        skip.href = benchmark ? "#benchmark" : "#browser";
-        skip.textContent = benchmark ? message("shared.skip-benchmark") : message("shared.skip-questions");
+        skip.href = review ? "#scientific-review" : benchmark ? "#benchmark" : "#browser";
+        skip.textContent = review ? message("review.skip") : benchmark ? message("shared.skip-benchmark") : message("shared.skip-questions");
 
-        const record = benchmark ? revealBenchmark?.(fragment) : revealQuestion(fragment.toUpperCase());
+        const record = review ? revealReview(fragment) : benchmark ? revealBenchmark?.(fragment) : revealQuestion(fragment.toUpperCase());
         const target = record ?? document.getElementById(fragment);
         if (!fragment) window.scrollTo(0, 0);
         else target?.scrollIntoView();
 
         if (record) {
-            record.querySelector("summary").focus({preventScroll: true});
+            (review ? record : record.querySelector("summary")).focus({preventScroll: true});
         } else if (focusDestination || focusWasInOtherPanel) {
             const destination = target ?? panels[active];
             if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;

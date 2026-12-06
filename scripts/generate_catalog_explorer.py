@@ -103,6 +103,7 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
     if messages is None:
         messages = load_messages(SOURCES / "messages.yaml")
     script_files = {
+        "REVIEW_SCRIPT": "review.js",
         "MESSAGE_SCRIPT": "messages.js",
         "NAVIGATION_SCRIPT": "navigation.js",
         "BENCHMARK_SCRIPT": "benchmark.js",

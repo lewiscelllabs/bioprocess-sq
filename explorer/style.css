@@ -170,3 +170,21 @@ html { scroll-padding-top: 5rem; }
 .explorer-tabs [aria-selected="true"] { color: white; background: #15594f; }
 .explorer-tabs + [role="tabpanel"], #benchmark > section { margin-top: .75rem; }
 .skip:focus { position: fixed; z-index: 6; }
+
+#scientific-review { padding: var(--space, 1rem); overflow-wrap: anywhere; }
+.review-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.review-controls label, .review-form label { display: grid; gap: .25rem; }
+.review-controls input, .review-controls select { max-width: 100%; }
+.review-layout { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); gap: 1.5rem; }
+#review-queue { padding-inline-start: 1.25rem; }
+#review-queue li { margin-block: .5rem; }
+#review-queue [aria-current] { font-weight: bold; }
+.review-form { display: grid; gap: .75rem; margin-block: 1rem; }
+.review-form textarea { box-sizing: border-box; width: 100%; min-height: 4rem; }
+#review-detail dt { font-weight: bold; }
+#review-detail dd { margin: 0 0 .5rem 1rem; }
+#review-detail details { margin-block: .75rem; }
+@media (max-width: 650px) {
+  .explorer-tabs button { min-width: 0; line-height: 1.2; }
+  .review-layout { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}
