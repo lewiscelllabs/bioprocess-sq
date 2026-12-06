@@ -38,7 +38,7 @@ Git repository history and platform state need separate migration plans. Invento
 3. **Configure permissions and merge checks.** Grant approved reviewers Read access to intake and restrict workflow changes and credential management to maintainers. Verify inherited grants and access for any external test reviewer. Require catalog PRs and the catalog validation check on the target default branch. Record the sign-off policy actually enabled and keep the publication App off bypass lists.
 The private workflow checks out the catalog’s trusted default branch for its shared validator and logs the resolved commit. Each submission still pins the evidence revision in its payload.
 
-4. **Provision the publication App.** Use an organization-owned GitHub App on the destination. Install it only on the catalog repository, with Contents and Pull requests Read and write. The private workflow uses the intake token for replies. Set `CATALOG_REVIEW_APP_ID` as a variable and `CATALOG_REVIEW_APP_PRIVATE_KEY` as a secret in destination intake. Generate destination credentials through the approved process. Record the secret location and owner in the installation record.
+4. **Provision the publication App.** Use an organization-owned GitHub App on the destination. Install it only on the catalog repository, with Contents and Pull requests Read and write, and Actions Read. The private workflow uses the intake token for replies. Set `CATALOG_REVIEW_APP_ID` as a variable and `CATALOG_REVIEW_APP_PRIVATE_KEY` as a secret in destination intake. Generate destination credentials through the approved process. Record the secret location and owner in the installation record.
 5. **Qualify build and publishing.** Verify the runner can reach approved Git, API, action, package, and browser dependency sources. Run catalog validation. Enable the approved publishing configuration and deploy to staging. Confirm the publication serves the pinned review bundle, evidence links, and expected visibility.
 6. **Qualify the handoff before cutover.** Run the checks below using a staging target and public-cleared or synthetic examples suitable for that target. Switch the explorer to the destination intake form only after the checks pass. Disable the superseded automated intake route at cutover to prevent duplicate processing.
 
@@ -59,9 +59,11 @@ The catalog workflow must include the private routing support from PR #86 before
    Developer settings → GitHub Apps → New GitHub App**. Use the intake repository
    as the homepage, leave callback details blank, turn off the active webhook, and
    select **Only on this account** for installation.
-2. Grant repository **Contents: Read and write** and **Pull requests: Read and
-   write**. Leave organization permissions unset. The private intake workflow
-   already uses its local `GITHUB_TOKEN` to reply on the intake issue.
+2. Grant repository **Contents: Read and write**, **Pull requests: Read and
+   write**, and **Actions: Read-only**. Leave organization permissions unset.
+   The private intake uses Contents and Pull requests to create catalog proposals,
+   Actions read access to reconcile validation results, and its local
+   `GITHUB_TOKEN` to update and close private intake issues.
 3. **Install the registered App.** In the App settings sidebar, choose **Install
    App**. Click **Install** next to `lewiscelllabs`, choose **Only select
    repositories**, select the public catalog repository `bioprocess-sq`, then
@@ -80,11 +82,34 @@ The catalog workflow must include the private routing support from PR #86 before
    both exact names, their variable/secret types, and that they are set in
    the intake repository. If token creation ran and failed, check the matching
    App ID and private key, the installation's target repo, and granted permissions.
-6. Run a fresh cleared deferral from a reviewer with only intake **Read**
+6. **Approve permission changes on existing installations.** Saving permissions
+   in the App registration starts a separate approval for each existing
+   installation. In the destination organization, an owner opens
+   **Settings → Third-party Access → GitHub Apps → Configure** for the installed
+   App and approves the pending permission request. If it is not visible,
+   check the organization owner's GitHub notification. Confirm the installation
+   includes the catalog repository and shows **Actions: Read**. For a fresh
+   installation, review and grant these permissions at install time.
+   If **reconcile** fails to create its token with “The permissions requested
+   are not granted to this installation,” check the installed permissions
+   before retrying. The reconciliation token requests **Actions: Read** and
+   **Pull requests: Read**.
+7. Run a fresh cleared deferral from a reviewer with only intake **Read**
    access after configuring the App. Use a current catalog revision. Verify
    the private reply and public audit attribution, then resubmit identical
    decisions as the same account and confirm both replies link to the same PR.
    Keep the existing submission route active until these checks pass.
+8. **Qualify reconciliation separately.** Leave a successful private intake
+   issue open, merge its catalog PR, then manually run **Process moderator
+   catalog review** from the default branch in the private repository's Actions
+   tab. Verify that **reconcile** succeeds, its bot receipt reports the merge,
+   and the issue is closed as completed. Record the workflow run and the result
+   for the destination installation.
+
+On GitHub.com, the permissions approval was verified on December 6, 2026.
+Reconciliation closed private intake issue #8 after the organization approved
+the added Actions read permission. Repeat this check for each new installation
+or deployment target.
 
 **Baseline checkpoint:** The first live private smoke test reached intake and
 received the GitHub App configuration message. **Create public catalog token**
