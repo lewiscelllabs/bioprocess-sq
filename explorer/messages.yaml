@@ -507,21 +507,14 @@ review:
   hosted: Load catalog
   hosted-help: Load the pending catalog and open evidence as you review each record. Draft a disposition for each SQ or SQI you want to submit.
   submit: Submit for review
-  submit-selection: Select the draft decisions to include in the pull request.
-  submit-sign-in: Sign in with GitHub
-  submit-confirm: Create pull request
+  submit-selection: Select the draft decisions to include. The submission issue and its contents are public.
+  submit-confirm: Open GitHub issue
   submit-close: Close
-  submit-wait: Submitting decisions to GitHub…
-  submit-auth-wait: Complete sign-in in the GitHub window.
-  submit-auth-popup: Allow the sign-in popup in your browser, then try again.
   submit-fields: Complete the marked decision fields and try again.
   submit-select: Select at least one record.
-  submit-error: The review service could not finish. Your drafts are still in this tab. Retry the same selection.
-  submit-pr: View review pull request
-  submit-account:
-    text: 'Signed in as {login}.'
-    parameters:
-      login: text
+  submit-too-large: This submission is too large for the GitHub issue link. Select fewer records or shorten the draft text, then try again. Your drafts are still in this tab.
+  submit-next: Click Create issue in GitHub. Check the issue for the pull request link or validation feedback.
+  submit-issue: Reopen prefilled GitHub issue
   packet: Open review packet
   import: Import draft JSON
   save: Save progress

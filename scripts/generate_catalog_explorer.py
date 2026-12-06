@@ -139,7 +139,6 @@ def main():
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
-    parser.add_argument("--review-service-url", help="HTTPS base URL of the hosted review submission service")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
@@ -158,12 +157,6 @@ def main():
             if not provenance:
                 raise ValueError("Hosted review requires a Git checkout")
             index["hosted_review"] = True
-        if args.review_service_url:
-            if not args.hosted_review or not re.fullmatch(
-                r"https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/[a-zA-Z0-9_-]+)*/?", args.review_service_url
-            ):
-                raise ValueError("Review submission requires a hosted bundle and an HTTPS service URL")
-            index["review_service_url"] = args.review_service_url.rstrip("/")
         messages = load_messages(SOURCES / "messages.yaml")
         index["benchmark"] = build_benchmark_index(ROOT, index["questions"], messages=messages)
         if not args.lexical_only:

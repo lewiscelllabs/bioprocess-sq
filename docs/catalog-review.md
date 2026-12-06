@@ -2,26 +2,17 @@
 
 ## Review the current catalog on GitHub Pages
 
-1. Open **Scientific Review** and click **Load catalog**. Check the catalog version and commit above the queue. Open an SQ or SQI to load its pinned evidence and findings. Record a disposition, rationale and evidence reference for each item you review.
-2. Click **Submit for review**, check the IDs and dispositions listed, and select the drafts to include. Sign in with a GitHub account that has repository write access, then click **Create pull request**. Use publishable wording throughout. GitHub records the PR under your account and the audit records your login, source commit and input digests.
-3. Open **View review pull request**. A maintainer inspects the diff and decides whether to merge. For a transient failure, retry with the same decisions to recover the same PR. If the evidence is stale, preserve any notes you need, reload the current catalog, and review the new evidence before resubmitting. Drafts stay in the tab on errors.
+1. Open **Scientific Review** and click **Load catalog**. Check the version and commit above the queue. Open an SQ or SQI to load its pinned evidence and findings. Record a disposition, rationale and evidence reference for each item you review.
+2. Click **Submit for review**, check the IDs and dispositions, then click **Open GitHub issue**. Sign in to GitHub with repository write access if prompted and click **Create issue**. The issue and its contents are public. If the encoded handoff is too large, select fewer records and try again.
+3. Follow the issue for a PR link or validation feedback. For a transient failure, reopen a prefilled issue with the same decisions to recover the same PR. For stale evidence, reload the current catalog and review the new evidence before submitting. Drafts stay in the explorer tab.
 
-The Pages workflow generates `review/manifest.yml` and a chunked bundle from the deployed commit. The queue includes pending SQs and pending SQIs whose evidence is in the public scope. Restricted dataset-linked SQIs and their evidence are excluded. SQ and SQI statuses remain independent. The service reconstructs the public scope from Git, then validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. Use the release checklist below to prepare a release from reviewed decisions.
+The Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes pending public SQs and SQIs, with independent dispositions. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
 
 ### Enable hosted submission
 
-The Pages catalog is available after deployment. **Submit for review** is enabled when the repository's Actions variable `REVIEW_SERVICE_URL` points to the HTTPS service described below.
+In the repository's **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**, subject to organization policy. The submission workflow creates a PR with its scoped `GITHUB_TOKEN`. A maintainer may need to approve the PR's workflow runs from the PR page. Maintain the usual branch protection and human review on `main`.
 
-1. Register a GitHub OAuth App for the lab, set its homepage to the Pages site, and set the callback to the service's HTTPS `/callback` endpoint. Approve the app under any applicable GitHub organization OAuth restrictions. The app requests GitHub's `public_repo` scope and checks write access to `lewiscelllabs/bioprocess-sq` at sign-in and at each submission. Allow authorized reviewers to create `scientific-review/*` branches and PRs while retaining normal protection on `main`.
-2. Deploy the reviewed repository revision on a Python host with Git and network access to GitHub. Install `requirements.txt` and Gunicorn. Set `REVIEW_PAGES_ORIGIN=https://lewiscelllabs.github.io`, `REVIEW_OAUTH_CALLBACK=https://YOUR-SERVICE/callback`, and `REVIEW_OAUTH_CLIENT_ID` and `REVIEW_OAUTH_CLIENT_SECRET` from the OAuth App. Keep the client secret in the host's secret store. Run from the repo root behind an HTTPS reverse proxy:
-
-   ```sh
-   gunicorn --chdir scripts --workers 1 --threads 4 --timeout 300 \
-     --bind 127.0.0.1:8000 hosted_review_service:application
-   ```
-
-   Use one worker and one replica because sign-in state and session tokens are held in memory. Restarting the service requires sign-in again. Give the proxy a request timeout compatible with validation, cap request bodies at 5 MiB, and omit OAuth callback query strings and authorization headers from logs. The explorer receives only a short-lived service session handle. GitHub tokens stay on the service and are used for the reviewer-authorized push and PR.
-3. Set the Actions variable `REVIEW_SERVICE_URL` to the deployed HTTPS base URL and run **Catalog validation** on `main` with Pages publishing enabled. With a maintainer, load a pending SQ and SQI from different chunks, submit both (a deferral can exercise the audit without a status change), and inspect the resulting PR for the selected IDs, authenticated reviewer, digests, and expected catalog changes. Retry without editing to verify the same PR URL. Leave the pilot PR for maintainer disposition.
+Once the feature is deployed, have a maintainer submit an existing pending SQ and SQI from different chunks. Check the issue for the PR link and inspect the resulting diff, original issue provenance, authenticated reviewer, and digests. Submit the same decisions again to verify both issues point to the same PR. Use the release checklist below to prepare a release from reviewed decisions.
 
 ## Review scope and decisions
 

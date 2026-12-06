@@ -24,28 +24,15 @@ async function main() {
     try {
         await new Promise(resolve => server.once("listening", resolve));
         const origin = `http://127.0.0.1:${server.address().port}`;
-        const service = "https://review-test.invalid";
         const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
         try {
             const context = await browser.newContext();
             const requests = [];
-            await context.route(service + "/login", route => route.fulfill({
-                contentType: "text/html",
-                body: `<script>window.opener.postMessage({session:"test",login:"maintainer"},${JSON.stringify(origin)});window.close()</script>`,
-            }));
-            await context.route(service + "/submit", route => {
-                const headers = {
-                    "Access-Control-Allow-Origin": origin,
-                    "Access-Control-Allow-Methods": "POST",
-                    "Access-Control-Allow-Headers": "Authorization, Content-Type",
-                };
-                if (route.request().method() === "OPTIONS") return route.fulfill({status: 204, headers});
-                assert.equal(route.request().headers().authorization, "Bearer test");
-                requests.push(route.request().postDataJSON());
-                if (requests.length === 1) {
-                    return route.fulfill({status: 400, headers, json: {error: "Pinned review evidence is stale."}});
-                }
-                return route.fulfill({headers, json: {url: "https://github.com/lewiscelllabs/bioprocess-sq/pull/1"}});
+            await context.route("https://github.com/lewiscelllabs/bioprocess-sq/issues/new?*", route => {
+                const url = new URL(route.request().url());
+                const body = url.searchParams.get("body");
+                requests.push(JSON.parse(body.split("\n")[1]));
+                return route.fulfill({body: "Prefilled GitHub issue"});
             });
             const page = await context.newPage();
             const errors = [];
@@ -71,23 +58,36 @@ async function main() {
             const second = dialog.getByRole("checkbox", {name: sqi + " · deferred"});
             assert(await first.isChecked());
             assert(await second.isChecked());
-            await dialog.getByRole("button", {name: "Sign in with GitHub"}).click();
-            await dialog.getByText("Signed in as maintainer.").waitFor();
-            await dialog.getByRole("button", {name: "Create pull request"}).click();
-            await dialog.getByText("Pinned review evidence is stale.").waitFor();
-            assert(await first.isChecked() && await second.isChecked());
-            await dialog.getByRole("button", {name: "Create pull request"}).click();
-            await dialog.getByRole("link", {name: "View review pull request"}).waitFor();
+            const open = dialog.getByRole("button", {name: "Open GitHub issue"});
+            const next = dialog.getByRole("link", {name: "Reopen prefilled GitHub issue"});
+            async function handoff() {
+                const popup = context.waitForEvent("page");
+                await open.click();
+                await next.waitFor();
+                const tab = await popup;
+                await tab.getByText("Prefilled GitHub issue").waitFor();
+                await tab.close();
+            }
+            await handoff();
+            await handoff();
             assert.deepEqual(requests[0], requests[1]);
             assert.equal(requests[0].source_sha, index.session.source_sha);
             assert.equal(requests[0].catalog_version, index.session.catalog_version);
+            assert.deepEqual(requests[0].scope_ids, [sq, sqi]);
             assert.deepEqual(requests[0].decisions.map(row => [row.record_id, row.decision]), [[sq, "reviewed"], [sqi, "deferred"]]);
             await first.uncheck();
-            await dialog.getByRole("button", {name: "Create pull request"}).click();
-            await dialog.getByRole("link", {name: "View review pull request"}).waitFor();
+            await handoff();
             assert.deepEqual(requests[2].decisions.map(row => row.record_id), [sqi]);
+
+            await dialog.getByRole("button", {name: "Close"}).click();
+            await page.locator("#review-detail").getByLabel("Rationale", {exact: true}).fill("é".repeat(1000));
+            await page.getByRole("button", {name: "Submit for review"}).click();
+            await open.click();
+            await dialog.getByText("This submission is too large", {exact: false}).waitFor();
+            assert.equal(requests.length, 3);
+            assert(await second.isChecked());
             assert.deepEqual(errors, []);
-            console.log("Hosted Pages selection, sign-in, stale error, retry, and one-record submission passed.");
+            console.log("Hosted Pages mixed and one-record issue handoff, retry, and size check passed.");
         } finally {
             await browser.close();
         }

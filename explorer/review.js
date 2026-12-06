@@ -567,7 +567,7 @@ function mountScientificReview(explorer) {
                 return;
             }
             packet = data;
-            get("submit").hidden = !hosted || !explorer.review_service_url;
+            get("submit").hidden = !hosted;
             rows = nextRows;
             drafts.clear();
             showValidation = false;
@@ -606,11 +606,9 @@ function mountScientificReview(explorer) {
     get("hosted-help").hidden = hosted.hidden;
     hosted.addEventListener("click", () => openPacket(() => fetchReview("index.json"), true));
 
-    const service = explorer.review_service_url;
     const dialog = get("submit-dialog");
     const confirmSubmission = get("submit-confirm");
     const submissionStatus = get("submit-feedback");
-    let signIn, session, submitting = false;
 
     get("submit").addEventListener("click", () => {
         const list = get("submit-records");
@@ -626,24 +624,11 @@ function mountScientificReview(explorer) {
             item.append(label);
             list.append(item);
         }
-        submissionStatus.textContent = session ? formatMessage("review.submit-account", {login: session.login}) : "";
+        submissionStatus.replaceChildren();
         dialog.showModal();
     });
 
-    window.addEventListener("message", event => {
-        if (!service || !signIn || event.origin !== new URL(service).origin || event.source !== signIn) return;
-        signIn = undefined;
-        if (typeof event.data?.session === "string" && typeof event.data?.login === "string") {
-            session = event.data;
-            confirmSubmission.textContent = message("review.submit-confirm");
-            submissionStatus.textContent = formatMessage("review.submit-account", {login: session.login});
-        } else {
-            submissionStatus.textContent = event.data?.error || message("review.submit-error");
-        }
-    });
-
-    confirmSubmission.addEventListener("click", async () => {
-        if (submitting) return;
+    confirmSubmission.addEventListener("click", () => {
         const ids = [...get("submit-records").querySelectorAll("input:checked")].map(input => input.value);
         if (!ids.length) {
             submissionStatus.textContent = message("review.submit-select");
@@ -658,43 +643,23 @@ function mountScientificReview(explorer) {
             get("validation-summary").focus();
             return;
         }
-        if (!session) {
-            signIn = window.open(service + "/login", "scientific-review-sign-in", "popup,width=600,height=720");
-            submissionStatus.textContent = signIn ? message("review.submit-auth-wait") : message("review.submit-auth-popup");
+        const {source_sha, catalog_version} = identity();
+        const payload = JSON.stringify({source_sha, catalog_version, scope_ids: ids, decisions});
+        const url = new URL("https://github.com/lewiscelllabs/bioprocess-sq/issues/new");
+        url.searchParams.set("template", "scientific_review.md");
+        url.searchParams.set("title", "[Scientific review] " + ids.slice(0, 3).join(", ") +
+            (ids.length > 3 ? " and more" : ""));
+        url.searchParams.set("body", "```json\n" + payload + "\n```");
+        // Bound the encoded URL to leave room for GitHub's sign-in redirect.
+        if (url.href.length > 6000) {
+            submissionStatus.textContent = message("review.submit-too-large");
             return;
         }
-        submitting = confirmSubmission.disabled = true;
-        submissionStatus.textContent = message("review.submit-wait");
-        const currentPacket = packet;
-        try {
-            const {source_sha, catalog_version} = identity();
-            const response = await fetch(service + "/submit", {
-                method: "POST", redirect: "error", credentials: "omit",
-                headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.session},
-                body: JSON.stringify({source_sha, catalog_version, decisions}),
-            });
-            const result = await response.json();
-            if (response.status === 401) {
-                session = undefined;
-                confirmSubmission.textContent = message("review.submit-sign-in");
-            }
-            if (!response.ok) {
-                submissionStatus.textContent = result.error || message("review.submit-error");
-                return;
-            }
-            const url = new URL(result.url);
-            assert(url.origin === "https://github.com" &&
-                /^\/lewiscelllabs\/bioprocess-sq\/pull\/\d+$/.test(url.pathname));
-            const pullLink = link(message("review.submit-pr"), url.href);
-            pullLink.target = "_blank";
-            pullLink.rel = "noopener noreferrer";
-            submissionStatus.replaceChildren(pullLink);
-            if (packet === currentPacket) get("feedback").replaceChildren(pullLink.cloneNode(true));
-        } catch (error) {
-            submissionStatus.textContent = message("review.submit-error");
-        } finally {
-            submitting = confirmSubmission.disabled = false;
-        }
+        const issueLink = link(message("review.submit-issue"), url.href);
+        issueLink.target = "_blank";
+        issueLink.rel = "noopener noreferrer";
+        submissionStatus.replaceChildren(document.createTextNode(message("review.submit-next") + " "), issueLink);
+        issueLink.click();
     });
 
     get("import").addEventListener("change", async event => {

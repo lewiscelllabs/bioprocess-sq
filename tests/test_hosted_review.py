@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from build_hosted_review import public_manifest
+from intake_review_issue import process, read_submission
 from generate_review_packets import ROOT, git
 from submit_hosted_review import SubmissionError, make_patch, prepare_inputs, submit
 
@@ -21,7 +22,8 @@ class HostedReviewTest(unittest.TestCase):
         cls.sqi = next(key for key in ids if key.startswith("SQI-"))
 
     def request(self, *pairs):
-        return {"source_sha": self.sha, "catalog_version": self.manifest["catalog_version"], "decisions": [
+        return {"source_sha": self.sha, "catalog_version": self.manifest["catalog_version"],
+                "scope_ids": sorted(key for key, _ in pairs), "decisions": [
             {"record_id": key, "record_type": key.split("-")[0], "reviewer": "spoofed",
              "date": "2026-12-06", "decision": status, "rationale": "Synthetic smoke-test decision.",
              "evidence": "Commit-pinned public packet.", "exclusions": "", "objections": "", "equivalence": []}
@@ -51,10 +53,41 @@ class HostedReviewTest(unittest.TestCase):
 
     def test_permissions_checked_before_any_git_write(self):
         def api(path, token, data=None):
-            return {"login": "reviewer"} if path == "/user" else {
-                "private": False, "default_branch": "main", "permissions": {"push": False}}
+            self.assertTrue(path.endswith("/collaborators/reviewer/permission"))
+            return {"permission": "read"}
         with self.assertRaisesRegex(SubmissionError, "write access"):
-            submit("token", self.request((self.sq, "reviewed")), api=api, remote="/nonexistent")
+            submit("token", self.request((self.sq, "reviewed")), "reviewer", 123, api=api, remote="/nonexistent")
+
+    def test_issue_intake_uses_event_author_and_posts_result(self):
+        payload = self.request((self.sq, "reviewed"))
+        issue = {
+            "title": "[Scientific review] SQ",
+            "user": {"login": "actual-reviewer", "type": "User"},
+            "number": 123,
+            "body": "```json\n" + json.dumps(payload) + "\n```",
+        }
+        event = {"action": "opened", "repository": {"full_name": "lewiscelllabs/bioprocess-sq",
+                 "private": False, "default_branch": "main"}, "issue": issue}
+        comments = []
+
+        def api(path, token, data):
+            self.assertTrue(path.endswith("/issues/123/comments"))
+            comments.append(data["body"])
+
+        def submitter(token, request, login, number, *, api):
+            self.assertEqual((token, request, login, number), ("token", payload, "actual-reviewer", 123))
+            return "https://github.com/lewiscelllabs/bioprocess-sq/pull/2"
+
+        self.assertTrue(process(event, "token", api=api, submitter=submitter))
+        self.assertIn("/pull/2", comments[-1])
+        issue["body"] = "Edited, incomplete payload"
+        self.assertFalse(process(event, "token", api=api, submitter=submitter))
+        self.assertIn("fresh prefilled issue", comments[-1])
+        with self.assertRaisesRegex(SubmissionError, "smaller batch"):
+            read_submission("a" * 60_001)
+        payload["scope_ids"] = []
+        with self.assertRaisesRegex(SubmissionError, "Selected IDs"):
+            prepare_inputs(payload, "actual-reviewer")
 
     def test_mixed_submission_pr_failure_retry_and_stale_evidence(self):
         with TemporaryDirectory() as directory:
@@ -68,10 +101,8 @@ class HostedReviewTest(unittest.TestCase):
 
             def api(path, token, data=None):
                 nonlocal fail
-                if path == "/user":
-                    return {"login": "reviewer"}
-                if path.endswith("/bioprocess-sq"):
-                    return {"private": False, "default_branch": "main", "permissions": {"push": True}}
+                if path.endswith("/collaborators/reviewer/permission"):
+                    return {"permission": "write"}
                 if data is None:
                     return prs
                 if fail:
@@ -84,9 +115,10 @@ class HostedReviewTest(unittest.TestCase):
 
             request = self.request((self.sq, "reviewed"), (self.sqi, "approved"))
             with self.assertRaisesRegex(SubmissionError, "Simulated PR failure"):
-                submit("token", request, api=api, remote=str(remote))
-            self.assertEqual(submit("token", request, api=api, remote=str(remote)), url)
-            self.assertEqual(submit("token", request, api=api, remote=str(remote)), url)
+                submit("token", request, "reviewer", 123, api=api, remote=str(remote))
+            self.assertEqual(submit("token", request, "reviewer", 123, api=api, remote=str(remote)), url)
+            self.assertEqual(submit("token", request, "reviewer", 123, api=api, remote=str(remote)), url)
+            self.assertEqual(submit("token", request, "reviewer", 124, api=api, remote=str(remote)), url)
             self.assertEqual(len(prs), 1)
             paths = git(remote, "diff", "--name-only", "main", "refs/pull/1/head").decode().splitlines()
             self.assertEqual({path for path in paths if not path.startswith("review/decisions/")},
@@ -96,6 +128,7 @@ class HostedReviewTest(unittest.TestCase):
             record = json.loads(content.split("```json\n")[1].split("\n```")[0])
             self.assertEqual({row["record_id"]: row["proposed_status"] for row in record["decisions"]},
                              {self.sq: "reviewed", self.sqi: "approved"})
+            self.assertTrue(record["submission_issue"].endswith("/issues/123"))
             self.assertRegex(record["manifest_sha256"], "[a-f0-9]{64}")
             self.assertRegex(record["export_sha256"], "[a-f0-9]{64}")
 
@@ -108,7 +141,7 @@ class HostedReviewTest(unittest.TestCase):
             git(checkout, "push", "origin", "main")
             prs.clear()
             with self.assertRaisesRegex(ValueError, "evidence is stale"):
-                submit("token", self.request((self.sq, "deferred")), api=api, remote=str(remote))
+                submit("token", self.request((self.sq, "deferred")), "reviewer", 125, api=api, remote=str(remote))
 
 
 if __name__ == "__main__":

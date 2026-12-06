@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Publish the pending Scientific Review queue with commit-pinned evidence on Pages and support authenticated submissions as scoped catalog pull requests when the review service is configured.
+- Publish the pending Scientific Review queue with commit-pinned evidence on Pages and support authenticated submissions as scoped catalog pull requests through GitHub Issues and Actions.
 
 - Add field and disposition help to Scientific Review, with on-demand hosted evidence and explicitly scoped offline batches.
 

@@ -1,4 +1,4 @@
-"""Validate public review decisions and open a pull request as the GitHub reviewer."""
+"""Validate public review decisions and open a pull request for an authenticated GitHub issue author."""
 
 import base64
 from hashlib import sha256
@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 
 from build_hosted_review import public_manifest
 from generate_review_packets import git
-from preview_review_decisions import load_json, preview, validate_export
+from preview_review_decisions import audit_path, load_json, preview, validate_export
 
 REPOSITORY = "lewiscelllabs/bioprocess-sq"
 REMOTE = f"https://github.com/{REPOSITORY}.git"
@@ -30,8 +30,8 @@ class SubmissionError(ValueError):
     pass
 
 
-def github(path, token=None, data=None, *, oauth=False):
-    host = "https://github.com" if oauth else "https://api.github.com"
+def github(path, token=None, data=None):
+    host = "https://api.github.com"
     headers = {"Accept": "application/json", "User-Agent": "bioprocess-sq-review"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -43,7 +43,7 @@ def github(path, token=None, data=None, *, oauth=False):
             return load_json(response.read())
     except HTTPError as error:
         if error.code in (401, 403, 404):
-            raise SubmissionError("GitHub denied access. Sign in again with repository write access and check organization authorization.") from None
+            raise SubmissionError("GitHub denied access. Check reviewer access and the repository’s Actions permissions.") from None
         if error.code == 422:
             raise SubmissionError("GitHub rejected the branch or pull request. Check repository rules and try again.") from None
         raise SubmissionError("GitHub is unavailable. Try the same submission again.") from None
@@ -51,20 +51,17 @@ def github(path, token=None, data=None, *, oauth=False):
         raise SubmissionError("GitHub is unavailable. Try the same submission again.") from None
 
 
-def require_reviewer(token, api=github):
-    user = api("/user", token)
-    repo = api(f"/repos/{REPOSITORY}", token)
-    login = user.get("login")
-    if (not isinstance(login, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,39}", login)
-            or repo.get("private") is not False or repo.get("default_branch") != BASE
-            or repo.get("permissions", {}).get("push") is not True):
-        raise SubmissionError("Sign in with a GitHub account that has write access to the public catalog repository.")
-    return login
+def require_reviewer(login, token, api=github):
+    if not isinstance(login, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,39}", login):
+        raise SubmissionError("The submission needs an authenticated GitHub issue author.")
+    permission = api(f"/repos/{REPOSITORY}/collaborators/{login}/permission", token)
+    if permission.get("permission") not in {"write", "maintain", "admin"}:
+        raise SubmissionError("Submit from a GitHub account with write access to the catalog repository.")
 
 
 def prepare_inputs(request, login):
     # Validate the incoming shape before reading a revision or constructing paths.
-    if not isinstance(request, dict) or request.keys() != {"source_sha", "catalog_version", "decisions"}:
+    if not isinstance(request, dict) or request.keys() != {"source_sha", "catalog_version", "scope_ids", "decisions"}:
         raise SubmissionError("Invalid decision submission.")
     sha, version, rows = (request[key] for key in ("source_sha", "catalog_version", "decisions"))
     if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
@@ -76,6 +73,8 @@ def prepare_inputs(request, login):
         raise SubmissionError("Invalid decision record ID.")
     decisions.sort(key=lambda row: row["record_id"])
     ids = [row["record_id"] for row in decisions]
+    if request["scope_ids"] != ids:
+        raise SubmissionError("Selected IDs must match the submitted decisions in sorted order.")
     identity = {"source_sha": sha, "catalog_version": version, "decisions": decisions}
     digest = sha256(encoded(identity)).hexdigest()
     name = f"Hosted review {digest}"
@@ -84,7 +83,7 @@ def prepare_inputs(request, login):
     return export, digest
 
 
-def make_patch(repo, export, login, comparison):
+def make_patch(repo, export, login, comparison, issue_url=None):
     try:
         git(repo, "merge-base", "--is-ancestor", export["source_sha"], comparison)
     except ValueError:
@@ -96,7 +95,7 @@ def make_patch(repo, export, login, comparison):
     manifest["scope"]["include"] = [row for row in manifest["scope"]["include"] if row["id"] in selected]
     if len(manifest["scope"]["include"]) != len(selected):
         raise SubmissionError("One or more records are outside the public pending queue. Reload the catalog.")
-    return preview(repo, encoded(manifest), encoded(export), comparison)
+    return preview(repo, encoded(manifest), encoded(export), comparison, submission_issue=issue_url)
 
 
 def apply_and_validate(repo, patch):
@@ -110,14 +109,20 @@ def apply_and_validate(repo, patch):
 
 
 def verify_branch(repo, ref, export, login):
-    """Compare a retry's published tree against the independently regenerated proposal."""
+    """Verify a retry and return the issue recorded by the original branch."""
     try:
         ancestry = git(repo, "rev-list", "--parents", "-n", "1", ref).decode().split()
         if len(ancestry) != 2:
             raise ValueError("Expected a single review commit")
         commit, parent = ancestry
         git(repo, "merge-base", "--is-ancestor", parent, f"origin/{BASE}")
-        patch = make_patch(repo, export, login, parent)
+        audit = git(repo, "show", f"{commit}:{audit_path(export['review_name'])}").decode()
+        original_issue = load_json(audit.split("```json\n", 1)[1].rsplit("\n```", 1)[0])["submission_issue"]
+        if not isinstance(original_issue, str) or not re.fullmatch(
+            rf"https://github\.com/{REPOSITORY}/issues/[1-9][0-9]*", original_issue
+        ):
+            raise ValueError("Invalid review issue")
+        patch = make_patch(repo, export, login, parent, original_issue)
         with TemporaryDirectory(prefix="verify-review-") as directory:
             checkout = Path(directory) / "checkout"
             git(repo, "worktree", "add", "--quiet", "--detach", str(checkout), parent)
@@ -128,12 +133,16 @@ def verify_branch(repo, ref, export, login):
                     raise ValueError("Branch tree differs")
             finally:
                 git(repo, "worktree", "remove", "--force", str(checkout))
-    except (ValueError, subprocess.SubprocessError):
+        return original_issue
+    except (ValueError, KeyError, IndexError, subprocess.SubprocessError):
         raise SubmissionError("An existing review branch differs from this submission. Ask a maintainer to inspect it.") from None
 
 
-def submit(token, request, *, api=github, remote=REMOTE):
-    login = require_reviewer(token, api)
+def submit(token, request, login, issue_number, *, api=github, remote=REMOTE):
+    require_reviewer(login, token, api)
+    if type(issue_number) is not int or issue_number < 1:
+        raise SubmissionError("Invalid GitHub issue number.")
+    issue_url = f"https://github.com/{REPOSITORY}/issues/{issue_number}"
     export, digest = prepare_inputs(request, login)
     branch = f"scientific-review/{digest}"
     pulls = f"/repos/{REPOSITORY}/pulls"
@@ -153,7 +162,7 @@ def submit(token, request, *, api=github, remote=REMOTE):
             verify_branch(repo, "FETCH_HEAD", export, login)
             return existing[0]["html_url"]
 
-        patch = make_patch(repo, export, login, comparison)
+        patch = make_patch(repo, export, login, comparison, issue_url)
         apply_and_validate(repo, patch)
         git(repo, "add", "--", "catalog", "review", "docs/instance_index.tsv")
         git(repo, "-c", "user.name=Scientific Review", "-c", "user.email=scientific-review@users.noreply.github.com",
@@ -176,13 +185,13 @@ def submit(token, request, *, api=github, remote=REMOTE):
                 git(repo, "fetch", "--quiet", "origin", f"refs/heads/{branch}")
             except ValueError:
                 raise SubmissionError("GitHub could not create the review branch. Check write permission and repository rules, then retry.") from None
-            verify_branch(repo, "FETCH_HEAD", export, login)
+            issue_url = verify_branch(repo, "FETCH_HEAD", export, login)
         try:
             return api(pulls, token, {
                 "head": branch, "base": BASE,
                 "title": "Scientific review decisions for " + ", ".join(export["scope_ids"][:5])
                          + (" and more" if len(export["scope_ids"]) > 5 else ""),
-                "body": f"Submitted by @{login} from catalog commit `{export['source_sha']}`. "
+                "body": f"Submitted by @{login} in {issue_url} from catalog commit `{export['source_sha']}`. "
                         "See the decision record for scope, evidence and rationale. Maintainer review is required.",
             })["html_url"]
         except SubmissionError:
