@@ -1,0 +1,20 @@
+schema_version: 1
+name: Existing catalog inspection
+catalog_version: 0.4.0-review
+source_sha: 8707f3da1c16b40dd6fcb59828c3884ec3ce2dbf
+reviewers:
+- Maintainer (replace with the assigned reviewer's name)
+scope:
+  include:
+  - id: SQ-0001
+    rationale: Inspect a descriptive signature and the linked synthetic execution.
+  - id: SQI-0001
+    rationale: Inspect the executed instance as a separate review item.
+  - id: SQ-0127
+    rationale: Compare a fixed-horizon forecast with an event-defined harvest forecast.
+  - id: SQI-0132
+    rationale: Inspect a forecast protocol with no recorded execution.
+  exclude:
+  - id: SQ-0002
+    rationale: Peak timing is outside this inspection.
+prior_decisions: []

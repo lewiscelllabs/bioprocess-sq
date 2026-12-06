@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scientific review manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "catalog_version", "source_sha", "reviewers", "scope", "prior_decisions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"$ref": "#/$defs/text"},
+    "catalog_version": {"$ref": "#/$defs/text"},
+    "source_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "reviewers": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/text"}
+    },
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["include", "exclude"],
+      "properties": {
+        "include": {"$ref": "#/$defs/selection", "minItems": 1},
+        "exclude": {"$ref": "#/$defs/selection"}
+      }
+    },
+    "prior_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "reviewer", "decision", "rationale"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "reviewer": {"$ref": "#/$defs/text"},
+          "decision": {"enum": ["pending", "reviewed", "approved", "rejected", "deferred"]},
+          "rationale": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^SQI?-[0-9]{4,}$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "selection": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "rationale"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "rationale": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add versioned scientific review manifests and a local CLI for scoped queues, commit-pinned evidence packets, and drift checks.
+
 - Centralize SQ and Benchmark Explorer copy in a shared, validated message catalog and use stable codes for evaluation evidence filters.
 - Show matching canonical SQ and linked SQI counts in the SQ Explorer objective sidebar and mobile drawer.
 
