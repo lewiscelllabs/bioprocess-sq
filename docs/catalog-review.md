@@ -12,6 +12,30 @@ For an SQ in [questions.yaml](../catalog/questions.yaml), use `pending` for an u
 
 Create one Markdown decision record per named review under `review/decisions/`, for example `review/decisions/characterization-subset.md`. Include review name, reviewer name or GitHub handle, date, source version and commit, in-scope IDs, decisions, rationale, evidence links, and deferred or disputed items. Commit the record with the YAML updates and link it from the release notes. Use only evidence cleared for the repository audience and summarize any restricted rationale in publishable terms.
 
+## Generate a review queue and evidence packets
+
+Use the [v1 manifest schema](../schemas/review-manifest.schema.json) and the [inspection manifest](../review/example-review-manifest.yaml). Replace the sample reviewer with the assigned reviewer's name or handle and choose exact IDs from the pinned catalog. Include a rationale for each included or explicitly excluded record. IDs absent from the inclusion list have no queue row. An SQ and its SQIs are independently selectable. A packet may show linked SQIs, the parent SQ, and related SQs as context. Explicit exclusions suppress those records from context. An excluded parent can still supply classification to its independently selected SQI.
+
+Record a prior decision only for an included ID, with the earlier reviewer's name, decision, and rationale. Supply the latest applicable prior decision per ID and retain complete history in the original decision records. The preview reports prior decisions separately from catalog statuses and uses neither to apply scientific changes.
+
+From a checkout with the pinned commit available locally, run:
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --format markdown > /tmp/scientific-review.md
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --kind SQI --objective forecasting --domain productivity --review-status pending > /tmp/scientific-review.json
+```
+
+The sample shows `SQ-0001` and `SQI-0001` with a verified synthetic pass, `SQ-0127` and `SQI-0132` with a planned evaluation, and the preliminary `SQ-0127` / `SQ-0128` overlap assessment. Inspect the signature, related signatures, bindings, evaluation plan, and the recorded synthetic result with its runner provenance. Copy the sample, edit the included and excluded IDs and their rationales, and rerun the commands to inspect a different subset. Ask for adjustments in the pull request before the static reviewer interface consumes the contract.
+
+### Preview contract
+
+- `session` holds the manifest metadata, including exact scope and prior decisions. `queue` has one row per included ID with kind, parent SQ ID, objective, domain IDs, pattern IDs, and catalog review status. CLI filters narrow the queue and corresponding packets and findings by intersection while retaining the complete session scope.
+- `packets` is keyed by queue ID. Each packet contains catalog records, applicable prior decision metadata, and commit-pinned source links. Related records include the recorded assessment status and any recorded human decision. Preliminary relations remain advisory. Links resolve only for audiences authorized to access the repository.
+- `execution.status` distinguishes `planned`, `missing` (no matching usable result inputs or recorded result), `unverified` (a result exists but its provenance fails verification), `verified-pass`, `verified-fail`, and `withheld`. Verification checks the stored result batch and its input digests against the pinned snapshot. Synthetic verification measures computational recovery under fixture assumptions. `advisory_findings` separately surfaces execution gaps, failures, redaction, and revision drift.
+- `revision.status` is `current`, `different-commit-same-evidence`, or `evidence-drift`. The CLI compares the pinned catalog, pair assessments, decision records, benchmark metadata, runners, results, and pinned public fixtures against committed `HEAD` by default. Use `--compare-to origin/main` or a proposed commit to inspect another revision. Commit any proposed evidence edits before comparing. The CLI ignores worktree edits, rejects an unavailable source SHA or catalog version mismatch, and keeps packets pinned when the comparison detects drift.
+- Keep the manifest and previews within the authorized catalog audience. Write scope rationales, prior decisions, and free-text records in terms cleared for that audience. The CLI withholds instance and evaluation details tied to restricted or unregistered datasets and omits their manifest rationales and prior decisions. It omits shared instance and evaluation links when those files include a withheld row. The preview includes verified result summaries and their checksums. Raw fixture rows, aggregate result files, sidecars, and dataset access details stay outside the export. Keep this local preview out of Pages distribution pending the repository's publication clearance.
+
 ## Worked example
 
 This hypothetical pass uses current catalog IDs. Copy the table into the decision record and replace the example metadata and evidence with the actual review details.
