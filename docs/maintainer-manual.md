@@ -34,22 +34,24 @@ or deployment you are investigating.
 
 ## Access and protection for main
 
-**Observed December 6, 2026.** GitHub's branch API reported `main` as unprotected and
-its required status check list was empty. The repository ruleset API returned an empty
-list, and the inspected `main` tree (`7d7e86b`) had no CODEOWNERS file. A repository
-admin should verify effective rules, including any inherited rules, in Settings.
-Organization Actions policy, team grants, and repository Actions and Pages settings
-require verification by the appropriate owners described below.
+**Verified December 6, 2026.** GitHub's effective rules for `main` list the
+active **Protect main** ruleset, one approving review, required Code Owner review,
+dismissal of stale approvals, and the required `validate` check from GitHub Actions.
+An administrator still needs to verify team visibility and access, bypass settings,
+and enforcement on a test PR. Organization Actions policy and repository Actions
+and Pages settings require verification by the appropriate owners described below.
 
-### Recommended configuration and verification
+### Configuration and verification
 
-1. An organization owner manages a dedicated visible LewisCellLabs team for code
-   owners. Grant the team explicit **Write** access to this repository. Use
-   `@lewiscelllabs/<team-slug>` in `.github/CODEOWNERS` on `main`, with a
-   repository-wide rule covering the CODEOWNERS file itself and workflow files.
-   GitHub resolves organization teams by slug. Organization membership alone does
-   not assign code ownership. Verify the team resolves on the base branch and
-   receives a review request on a ready-for-review PR.
+1. The repository-wide [CODEOWNERS rule](../.github/CODEOWNERS) assigns
+   ownership to `@lewiscelllabs/active-lab-members`, including workflow files and
+   CODEOWNERS itself. An organization owner verifies team visibility in the team's
+   settings. A repository administrator verifies that the team has **Write** access
+   or higher under **Settings → Collaborators and teams**. If needed, grant access
+   on this repository. Once the file is on `main`, check GitHub's
+   [CODEOWNERS errors endpoint](https://api.github.com/repos/lewiscelllabs/bioprocess-sq/codeowners/errors?ref=main)
+   for an empty errors list. Then open a ready-for-review PR against `main` with
+   a small change and confirm GitHub requests review from the team.
    [GitHub CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
 2. Onboard reviewers through team membership and verify their effective repository
    access in **Settings → Collaborators and teams**. For offboarding, remove them
