@@ -486,6 +486,29 @@ async function test() {
         assert.equal(page.url(), url + "#SQI-0134");
         assert.equal(await page.locator("#results details[id^=SQ-]").count(), index.counts.questions);
         assert.equal(await page.locator("#support details").count(), index.counts.supporting);
+        const supportSection = page.getByRole("region", {name: "Supporting questions", exact: true});
+        const supportHelp = supportSection.locator("#support-help summary");
+        const supportExample = supportSection.getByText(/Which runs have daily titer measurements through day 8/);
+        const supportObjective = supportSection.getByText(/They have no scientific Objective label/);
+        assert.equal(await supportHelp.getAttribute("aria-label"), "Supporting questions help");
+        assert.equal(await supportExample.isVisible(), false);
+        await page.locator("#support summary").first().focus();
+        await page.keyboard.press("Shift+Tab");
+        assert(await supportHelp.evaluate(node => node === document.activeElement
+            && node.matches(":focus-visible") && getComputedStyle(node).outlineStyle !== "none"
+            && parseFloat(getComputedStyle(node).outlineWidth) > 0));
+        for (const toggle of [
+            () => page.keyboard.press("Enter"),
+            () => supportHelp.click(),
+            () => supportHelp.tap(),
+        ]) {
+            await toggle();
+            assert(await supportExample.isVisible());
+            assert.match(await supportObjective.textContent(), /counts them separately from canonical scientific questions/);
+            assert(await supportObjective.isVisible());
+            await toggle();
+            assert.equal(await supportExample.isVisible(), false);
+        }
         assert.equal(await page.locator("#matrix").getByRole("table").count(), 1);
         await assertCoverageMatrix(page, index);
         await page.getByLabel("Browse by").selectOption("domain");
