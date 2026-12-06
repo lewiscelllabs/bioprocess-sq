@@ -86,6 +86,10 @@
   <section aria-labelledby="benchmark-coverage-heading">
     <h3 id="benchmark-coverage-heading">Scientific question coverage</h3>
     <p>Available dataset links / catalog records. Multi-domain records appear in multiple cells. Select a cell to inspect datasets or gaps.</p>
+    <details class="explorer-help">
+      <summary aria-label="Coverage matrix help">Help</summary>
+      <p>Each cell counts distinct SQs or SQIs with available linked data out of all records of that level in the objective and domain. SQ and SQI counts can look similar when most questions have one instance. Zero means no available links. A dash means the cell has no catalog records.</p>
+    </details>
     <label>Coverage level<select id="benchmark-level"><option value="sq">Canonical SQs</option><option value="sqi">Concrete SQIs</option></select></label>
     <div id="benchmark-matrix" class="matrix" role="region" aria-label="Benchmark coverage matrix" tabindex="0"></div>
   </section>
@@ -111,6 +115,7 @@
 <p class="benchmark-search-note">Lexical search across scientific titles, metadata, questions, and IDs.</p>
 </form>
 <div id="benchmark-browse-results">
+<h3 id="benchmark-result-scope" hidden></h3>
 <p id="benchmark-count" role="status"></p>
 <div id="benchmark-results"></div>
 <button type="button" id="benchmark-more" hidden>Show more</button>

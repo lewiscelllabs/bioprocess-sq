@@ -98,6 +98,13 @@ variables, design, independent-unit counts where known, and available
 evidence. Expand a card for full statistics, the bounded observation
 preview, provenance and links back to the SQ Explorer.
 
+Open **Help** under an overview tile to see how its count is calculated.
+Select the count to browse the matching records. Coverage counts open distinct
+SQ or SQI links. The unit count opens only the files that contributed to it,
+with the unit identifier and count in each dataset's design details. Evidence
+counts can include evaluations with unavailable datasets. Use **Clear
+filters** or a view button to leave the tile's results.
+
 Use **Evaluations with data** for recorded or missing execution evidence on
 available datasets and **Coverage gaps** for planned evaluations and those
 without available data. Search matches all entered terms across the
