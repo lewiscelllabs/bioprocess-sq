@@ -146,7 +146,7 @@ Open `index.html` directly and select **Scientific Review**, then **Open review 
 
 The workspace accepts the v1 JSON preview from the packet generator, including its optional preflight results. A packet with evidence drift opens for inspection with decision controls disabled. Decisions for an SQI with withheld evidence are disabled. The browser uses the revision check recorded by the generator. Regenerate the packet from Git to check for subsequent repository changes.
 
-The proposed v1 draft envelope for #61 has the following fields.
+The v1 draft envelope has the following fields.
 
 | Field | Value |
 | --- | --- |
@@ -158,7 +158,7 @@ The proposed v1 draft envelope for #61 has the following fields.
 | `decision` | SQ supports `pending`, `reviewed`, `approved`. SQI supports `pending`, `approved`, `rejected`. Both support `deferred` as a workflow disposition. |
 | `equivalence` | An SQ-only array of `candidate_id`, `relation` and `rationale` for related SQs. Relation can use the admission vocabulary, `deferred` or `disputed`. |
 
-Rationale, evidence references, exclusions and objections are plain text fields. Draft exports can contain empty fields so a reviewer can resume unfinished work. Import checks the envelope, record types, named reviewers, dispositions and pair membership. It adds drafts together when entries are disjoint or identical and rejects conflicting edits without replacing them. A reviewer name records attribution. #61 will define validation for complete decisions, Git-backed audit records and authorized application. Keep decisions within the intended audience and use the original manifest to verify authority and scope.
+Rationale, evidence references, exclusions and objections are plain text fields. Draft exports can contain empty fields so a reviewer can resume unfinished work. Import checks the envelope, record types, named reviewers, dispositions and pair membership. It adds drafts together when entries are disjoint or identical and rejects conflicting edits without replacing them. A reviewer name records attribution. The [catalog review guide](../docs/catalog-review.md#submit-scoped-decisions-through-github) covers validation, Git-backed audit records, and authorized application. Keep decisions within the intended audience and use the original manifest to verify authority and scope.
 
 Both inputs are capped at 5 MiB with bounded JSON depth, value count and individual strings. The queue supports up to 1,000 rows. Drafts stay in memory across tab navigation. Download them before closing or replacing the packet.
 

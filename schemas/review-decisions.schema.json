@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Complete scientific review decisions v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "review_name", "catalog_version", "source_sha", "scope_ids", "decisions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "review_name": {"$ref": "#/$defs/text"},
+    "catalog_version": {"$ref": "#/$defs/text"},
+    "source_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "scope_ids": {
+      "type": "array", "minItems": 1, "maxItems": 1000, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/id"}
+    },
+    "decisions": {"type": "array", "minItems": 1, "maxItems": 1000, "items": {"$ref": "#/$defs/decision"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^SQI?-[0-9]{4,}$"},
+    "text": {"type": "string", "maxLength": 4000, "pattern": "\\S"},
+    "note": {"type": "string", "maxLength": 4000},
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_id", "record_type", "reviewer", "date", "decision", "rationale", "evidence", "exclusions", "objections", "equivalence"],
+      "properties": {
+        "record_id": {"$ref": "#/$defs/id"},
+        "record_type": {"enum": ["SQ", "SQI"]},
+        "reviewer": {"$ref": "#/$defs/text"},
+        "date": {"type": "string", "format": "date"},
+        "decision": {"enum": ["pending", "reviewed", "approved", "rejected", "deferred"]},
+        "rationale": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/text"},
+        "exclusions": {"$ref": "#/$defs/note"},
+        "objections": {"$ref": "#/$defs/note"},
+        "equivalence": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["candidate_id", "relation", "rationale"],
+            "properties": {
+              "candidate_id": {"type": "string", "pattern": "^SQ-[0-9]{4,}$"},
+              "relation": {"enum": ["equivalent", "narrower", "broader", "partial_overlap", "distinct", "deferred", "disputed"]},
+              "rationale": {"$ref": "#/$defs/text"}
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"record_type": {"const": "SQ"}}},
+          "then": {"properties": {"record_id": {"pattern": "^SQ-"}, "decision": {"enum": ["pending", "reviewed", "approved", "deferred"]}}},
+          "else": {"properties": {"record_id": {"pattern": "^SQI-"}, "decision": {"enum": ["pending", "approved", "rejected", "deferred"]}, "equivalence": {"maxItems": 0}}}
+        }
+      ]
+    }
+  }
+}

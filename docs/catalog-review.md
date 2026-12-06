@@ -86,6 +86,29 @@ For example, save this JSON and pass its path with the example manifest above.
 
 The tool makes no external calls. An assessment pinned to a different SHA is rejected. If the comparison revision changes the evidence, the export carries `evidence-drift` and remains pinned to the original SHA.
 
+## Submit scoped decisions through GitHub
+
+Export drafts from the Scientific Review Explorer loaded with an **unfiltered** packet for the chosen manifest. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). If you want a smaller review, update the manifest and regenerate the packet before drafting. Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference. Use commit-pinned references cleared for this audience. Use the exclusions and objections fields to record their disposition in publishable terms. An omitted row remains unchanged and appears in the audit as having no submitted decision. `pending` and `deferred` also leave the current status in place. Assess each SQI independently. An approved SQ alone changes no SQI.
+
+For an equivalence decision, use an existing pair visible in the pinned packet. An included SQ can assess a contextual candidate unless the candidate was explicitly excluded. The decision applies only to the pair. Record `narrower` and `broader` from the perspective of the submitting SQ, which is stored as `subject_id`. Deferred and disputed pairs retain the preliminary assessment and remain open in preflight. A later review of that same pair links to the previous decision record. Refer existing approvals, settled pair revisions, and material edits to scientific meaning, IDs, or supersession to the [question admission process](question-admission.md) for explicit adjudication.
+
+1. **Submit for adjudication.** Use a GitHub PR containing the manifest and export, or attach them to an issue where the audience is authorized to see them. As the assigned reviewer, confirm the submission from your GitHub account and identify the exact export or commit you endorse. Before uploading, replace sensitive rationale with a cleared summary and check the manifest, evidence references, objections, and any proposer or critic input. Keep restricted inputs, patches and audit records within their authorized audience.
+2. **Validate the submission.** A maintainer checks the review assignment and confirms the reviewer's GitHub identity and authority for this scope. Check repository access and collaborator permissions in GitHub. Confirm any submitted decisions from other named reviewers with those reviewers' own GitHub accounts. A draft reviewer field, file author, or successful CI check is insufficient evidence of authority. Record the adjudication in the PR against the exact export and source SHA. If scope or evidence changed, regenerate and re-review instead of editing the source SHA on an old draft.
+3. **Preview and inspect.** On a clean branch cut from the current target, generate the patch against committed `HEAD`. The CLI prints a unified diff containing only scoped YAML value edits and a new Markdown audit with any applicable advisory findings. Pass the same optional `--assessments` file used for preflight if it was part of the review. Preview reads the pinned snapshot and compares committed evidence. It leaves the index and working tree untouched. Inspect the patch and run `git apply --check` from the same base. Keep the patch outside the repository until authorization is recorded.
+4. **Apply and request review.** Once the assigned human reviewers have explicitly authorized the decisions in GitHub and the maintainer has verified the base is current, apply the inspected patch with `git apply /path/to/review.patch`. Regenerate the catalog summary and instance index and run the catalog validator and regression tests. Commit the updates together. Link the adjudication and authorization in the resulting PR. A maintainer inspects the exact diff, scope, audit, objections, deferred items, and source before approving and merging. If the target changes, regenerate the preview and re-check for drift before merging. Follow the release checklist for versioning and release notes.
+
+### Maintainer inspection checkpoint
+
+The example export contains illustrative decisions. Run this preview on the tool branch and inspect it without applying it.
+
+```sh
+python scripts/preview_review_decisions.py review/example-review-manifest.yaml review/example-review-decisions.json > /tmp/bioprocess-review.patch
+git apply --check /tmp/bioprocess-review.patch
+git diff --exit-code
+```
+
+The preview proposes `reviewed` for `SQ-0127`, records its dispute with `SQ-0128`, and lists `SQI-0132` as deferred in `review/decisions/existing-catalog-inspection.md`. It proposes no instance status change. For the actual checkpoint, assign the reviewers in a newly named manifest, pin the current evidence, and inspect a real proposed decision record and YAML diff for a small SQ/SQI subset. Record the outcome in GitHub before applying any scientific approval.
+
 ## Worked example
 
 This hypothetical pass uses current catalog IDs. Copy the table into the decision record and replace the example metadata and evidence with the actual review details.

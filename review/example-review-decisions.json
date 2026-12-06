@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "review_name": "Existing catalog inspection",
+  "catalog_version": "0.4.0-review",
+  "source_sha": "8707f3da1c16b40dd6fcb59828c3884ec3ce2dbf",
+  "scope_ids": ["SQ-0001", "SQ-0127", "SQI-0001", "SQI-0132"],
+  "decisions": [
+    {
+      "record_id": "SQ-0127",
+      "record_type": "SQ",
+      "reviewer": "Maintainer (replace with the assigned reviewer's name)",
+      "date": "2026-12-05",
+      "decision": "reviewed",
+      "rationale": "Illustrative withholding of approval while target timing is examined.",
+      "evidence": "Pinned SQ-0127 temporal scope and the SQ-0127 / SQ-0128 pair assessment.",
+      "exclusions": "SQ-0128 remains contextual.",
+      "objections": "Inspect event-defined harvest timing.",
+      "equivalence": [
+        {
+          "candidate_id": "SQ-0128",
+          "relation": "disputed",
+          "rationale": "Illustrative disagreement about whether a fixed day is comparable with event-defined harvest."
+        }
+      ]
+    },
+    {
+      "record_id": "SQI-0132",
+      "record_type": "SQI",
+      "reviewer": "Maintainer (replace with the assigned reviewer's name)",
+      "date": "2026-12-05",
+      "decision": "deferred",
+      "rationale": "Illustrative deferral while the evaluation design is inspected.",
+      "evidence": "Pinned SQI-0132 binding and linked evaluation plan.",
+      "exclusions": "",
+      "objections": "",
+      "equivalence": []
+    }
+  ]
+}
