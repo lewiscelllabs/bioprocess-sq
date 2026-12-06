@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from generate_review_packets import PAIRS, snapshot
 from preview_review_decisions import INSTANCES, QUESTIONS, preview
+from prepare_catalog_release import update_metadata
 
 
 class DecisionPreviewTest(unittest.TestCase):
@@ -46,11 +47,22 @@ class DecisionPreviewTest(unittest.TestCase):
         return {row["id"]: row for row in rows}
 
     def test_mixed_decisions_apply_exact_diff_only_after_preview(self):
-        self.question["decision"] = "approved"
+        # One disposable fixture covers newly approved, previously approved,
+        # withheld, rejected, deferred, excluded, and disputed records.
+        path = self.repo / QUESTIONS
+        text = path.read_text()
+        path.write_text(text.replace("review_status: pending", "review_status: approved", 1))
+        self.pin()
+        self.question["decision"] = "reviewed"
         self.instance["decision"] = "rejected"
         self.export["decisions"].append({
             **self.instance, "record_id": "SQI-0001", "decision": "deferred",
         })
+        self.export["decisions"].append({
+            **self.instance, "record_id": "SQI-0002", "decision": "approved",
+        })
+        self.manifest["scope"]["include"].append({"id": "SQI-0002", "rationale": "Fixture approval"})
+        self.export["scope_ids"] = sorted([*self.export["scope_ids"], "SQI-0002"])
         questions_before = self.records(QUESTIONS, "questions")
         instances_before = self.records(INSTANCES, "instances")
         pairs_before = yaml.safe_load((self.repo / PAIRS).read_bytes())
@@ -66,10 +78,14 @@ class DecisionPreviewTest(unittest.TestCase):
         self.assertIn('"manifest_sha256"', audit.read_text())
         self.assertIn('"no_decision_submitted": [\n    "SQ-0001"', audit.read_text())
         questions_before["SQ-0127"].update(
-            review_status="approved",
+            review_status="reviewed",
             review_note="Human decision and rationale recorded in review/decisions/existing-catalog-inspection.md.",
         )
         instances_before["SQI-0132"]["review_status"] = "rejected"
+        instances_before["SQI-0002"]["review_status"] = "approved"
+        update_metadata(self.repo / "catalog", "0.4.0", "approved-subset")
+        self.assertEqual(questions_before["SQ-0001"]["review_status"], "approved")
+        self.assertEqual(questions_before["SQ-0002"]["review_status"], "pending")
         self.assertEqual(questions_before, self.records(QUESTIONS, "questions"))
         self.assertEqual(instances_before, self.records(INSTANCES, "instances"))
         pairs = yaml.safe_load((self.repo / PAIRS).read_bytes())

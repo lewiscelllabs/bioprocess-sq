@@ -42,13 +42,31 @@ jobs:
           node-version: '22'
       - run: python scripts/generate_catalog_explorer.py --output /tmp/catalog-explorer/index.html
       - run: node tests/catalog_explorer.cjs /tmp/catalog-explorer/index.html
-      - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/explorer-deps" --no-save --no-package-lock playwright@1.58.2
+          echo "NODE_PATH=$RUNNER_TEMP/explorer-deps/node_modules" >> "$GITHUB_ENV"
+      - run: "$RUNNER_TEMP/explorer-deps/node_modules/.bin/playwright" install --with-deps chromium
       - run: node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
       - name: Test scientific review workspace
         run: |
           python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/catalog-explorer/review.json
-          node tests/scientific_review_browser.cjs /tmp/catalog-explorer/index.html /tmp/catalog-explorer/review.json
+          release_args=("$RUNNER_TEMP/release-inspection")
+          if [[ "$(jq -r .revision.status /tmp/catalog-explorer/review.json)" == evidence-drift ]]; then
+            echo "The demonstration review is historical. Exercise its browser flow against pinned evidence."
+            source_sha=$(jq -r .session.source_sha /tmp/catalog-explorer/review.json)
+            python scripts/generate_review_packets.py review/example-review-manifest.yaml \
+              --preflight --compare-to "$source_sha" > /tmp/catalog-explorer/review.json
+            release_args=()
+          fi
+          node tests/scientific_review_browser.cjs /tmp/catalog-explorer/index.html /tmp/catalog-explorer/review.json \
+            "$RUNNER_TEMP/release-screenshots" "${release_args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-release-inspection-demo
+          path: |
+            ${{ runner.temp }}/release-screenshots/*.png
+            ${{ runner.temp }}/release-inspection/readiness.json
       - name: Test lexical-only explorer
         run: |
           python scripts/generate_catalog_explorer.py --lexical-only --output /tmp/catalog-explorer/lexical.html
