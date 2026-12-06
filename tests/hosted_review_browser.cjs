@@ -165,6 +165,7 @@ async function main() {
             await dialog.getByText("This submission is too large", {exact: false}).waitFor();
             assert.equal(requests.length, 3);
             assert(await second.isChecked());
+            await dialog.getByRole("button", {name: "Close"}).click();
             const matching = index.queue.filter(row => row.kind === "SQI" && row.review_status === "pending");
             await queue.getByRole("link", {name: matching[0].id, exact: true}).click();
             await page.getByRole("link", {name: "Next matching record"}).click();
