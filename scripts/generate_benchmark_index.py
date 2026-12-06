@@ -1,6 +1,7 @@
 """Build a distribution-safe benchmark index for the standalone explorer."""
 from collections import defaultdict
 import csv
+from hashlib import sha256
 from itertools import chain
 import json
 import math
@@ -252,15 +253,30 @@ def read_results(root, runner, evaluations):
         "version", "runner", "runner_sha256", "evidence_writer_sha256", "results_sha256",
     ))
     output = {}
+    instances = None
     for record in records:
         if not isinstance(record, dict) or not isinstance(record.get("instance_id"), str):
             raise ValueError(f"{filename}: each result needs an instance ID")
         key = record["instance_id"]
         if key in output or type(record.get("passed")) is not bool or "actual" not in record or "expected" not in record:
             raise ValueError(f"{filename}: invalid or duplicate result for {key}")
-        verified = verified_batch and key in current["inputs"] and (
-            current["inputs"][key] == saved.get("inputs", {}).get(key)
-        )
+        recorded = saved.get("inputs", {}).get(key)
+        inputs = current["inputs"].get(key)
+        verified = verified_batch and inputs is not None and inputs == recorded
+        if (not verified and verified_batch and inputs and isinstance(recorded, dict) and
+                {**recorded, "instance_sha256": inputs["instance_sha256"]} == inputs):
+            # Existing sidecars hash the whole instance. Accept an exact match
+            # under its former review status while retaining every other digest.
+            if instances is None:
+                catalog = yaml.safe_load((root / "catalog/instances.yaml").read_text(encoding="utf-8"))
+                instances = {row["id"]: row for row in catalog["instances"]}
+            instance = instances[key]
+            verified = any(
+                sha256(json.dumps({**instance, "review_status": status},
+                                  sort_keys=True, allow_nan=False).encode()).hexdigest()
+                == recorded.get("instance_sha256")
+                for status in ("pending", "reviewed", "deferred", "approved", "rejected")
+            )
         output[key] = {
             "status": ("verified-pass" if record["passed"] else "verified-fail")
             if verified else "unverified",
