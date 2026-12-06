@@ -415,19 +415,16 @@ function mountScientificReview(explorer) {
         more.append(element("summary", message("review.more-fields")));
         const additional = element("div");
         more.append(additional);
-        const reviewer = initial?.reviewer ?? packet.session.reviewers[0];
-        if (packet.chunks) {
-            const input = element("input");
-            input.readOnly = true;
-            fields.reviewer = field(additional, "reviewer", input, reviewer, "reviewer");
-        } else {
-            fields.reviewer = select(additional, "reviewer", packet.session.reviewers, reviewer, "reviewer", false);
+        const metadata = {
+            reviewer: initial?.reviewer ?? packet.session.reviewers[0],
+            date: initial?.date ?? today(),
+        };
+        if (!packet.chunks) {
+            fields.reviewer = select(additional, "reviewer", packet.session.reviewers, metadata.reviewer, "reviewer", false);
+            const date = element("input");
+            date.type = "date";
+            fields.date = field(additional, "date", date, metadata.date, "date");
         }
-        const date = element("input");
-        date.type = "date";
-        date.readOnly = Boolean(packet.chunks);
-        fields.date = field(additional, "date", date, initial?.date ?? today(), "date");
-        if (packet.chunks) additional.append(element("p", message("review.github-date-help")));
         form.append(element("h4", message("review.draft")), element("p", message("review.draft-help")));
         fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision, "decision");
         const descriptions = element("ul");
@@ -485,7 +482,7 @@ function mountScientificReview(explorer) {
             }
         }
         form.addEventListener("input", () => {
-            const draft = Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value]));
+            const draft = {...metadata, ...Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value]))};
             draft.record_id = row.id;
             draft.record_type = row.kind;
             draft.equivalence = pairs.map(({id, relation, rationale}) => ({

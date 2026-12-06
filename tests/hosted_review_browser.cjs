@@ -56,7 +56,6 @@ async function main() {
             const progress = page.locator("#review-progress");
             assert.match(await progress.textContent(), /Saved catalog.*pending [1-9]/);
             assert.doesNotMatch(await progress.textContent(), /approved 0|deferred 0/);
-            const dates = [];
             for (const [id, disposition] of [[sq, "reviewed"], [sqi, "deferred"]]) {
                 if (id === sqi) {
                     await page.getByRole("radio", {name: /^SQs/}).focus();
@@ -73,13 +72,8 @@ async function main() {
                 assert.equal(await detail.locator(".review-form").evaluate(form => form.firstElementChild.textContent), "Draft decision");
                 assert.equal(await detail.getByText("GitHub account", {exact: true}).count(), 0);
                 await detail.getByText("More decision fields", {exact: true}).click();
-                const reviewer = detail.getByLabel("Reviewer", {exact: true});
-                const date = detail.getByLabel("Decision date");
-                assert.equal(await reviewer.inputValue(), index.session.reviewers[0]);
-                assert(!(await reviewer.isEditable()));
-                assert(!(await date.isEditable()));
-                dates.push(await date.inputValue());
-                assert.match(dates.at(-1), /^\d{4}-\d{2}-\d{2}$/);
+                assert.equal(await detail.getByLabel("Reviewer", {exact: true}).count(), 0);
+                assert.equal(await detail.getByLabel("Decision date").count(), 0);
                 await detail.getByText("More decision fields", {exact: true}).click();
                 await detail.getByLabel("Proposed disposition").selectOption(disposition);
                 await detail.getByLabel("Evidence references").fill(id + " pinned packet");
@@ -92,7 +86,10 @@ async function main() {
             const download = page.waitForEvent("download");
             await page.getByRole("button", {name: "Save progress"}).click();
             const saved = JSON.parse(readFileSync(await (await download).path()));
-            assert.equal(saved.progress.decisions[1].date, dates[1]);
+            for (const draft of saved.progress.decisions) {
+                assert.match(draft.date, /^\d{4}-\d{2}-\d{2}$/);
+                assert.equal(draft.reviewer, index.session.reviewers[0]);
+            }
             const legacy = structuredClone(saved);
             legacy.progress.decisions[1].date = "2024-02-29";
             legacy.progress.decisions[1].reviewer = "@octocat";
@@ -107,9 +104,14 @@ async function main() {
                 name: "progress.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(legacy)),
             });
             await restored.getByText("Drafts imported.", {exact: true}).waitFor();
-            await restored.getByText("More decision fields", {exact: true}).click();
-            assert.equal(await restored.getByLabel("Decision date").inputValue(), "2024-02-29");
-            assert.equal(await restored.getByLabel("Reviewer", {exact: true}).inputValue(), "@octocat");
+            await restored.getByLabel("Rationale", {exact: true}).fill("Edited the restored draft.");
+            const resavedDownload = restored.waitForEvent("download");
+            await restored.getByRole("button", {name: "Save progress"}).click();
+            const resaved = JSON.parse(readFileSync(await (await resavedDownload).path()));
+            const draft = resaved.progress.decisions.find(decision => decision.record_id === sqi);
+            assert.equal(draft.date, "2024-02-29");
+            assert.equal(draft.reviewer, "@octocat");
+            assert.equal(draft.rationale, "Edited the restored draft.");
             await restored.close({runBeforeUnload: false});
             await page.getByRole("button", {name: "Submit for review"}).click();
             assert.equal(requests.length, 0);

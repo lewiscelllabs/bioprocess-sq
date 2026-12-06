@@ -524,7 +524,6 @@ review:
   disposition-count:
     text: "{disposition} {count}"
     parameters: {disposition: text, count: number}
-  github-date-help: The explorer sets the draft date in UTC.
   submit: Submit for review
   submit-selection: Select the draft decisions to include. The submission issue and its contents are public.
   submit-selection-private: Select the drafts to send to private intake. You need access to the private repository. The selected decisions, rationale and evidence references may appear in the public pull request and audit after you confirm publication clearance on GitHub.
