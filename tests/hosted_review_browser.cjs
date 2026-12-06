@@ -45,7 +45,13 @@ async function main() {
             await page.goto(origin + "/bioprocess-sq/index.html#scientific-review");
             await page.getByRole("button", {name: "Load catalog"}).click();
             await page.getByText("Review packet opened.", {exact: true}).waitFor();
-            assert.match(await page.locator("#review-source").textContent(), new RegExp(index.session.source_sha));
+            const pinned = page.locator("#review-source details");
+            assert.equal(await pinned.locator("summary code").textContent(), index.session.source_sha.slice(0, 7));
+            assert(!(await pinned.locator(":scope > code").isVisible()));
+            await pinned.locator("summary").click();
+            assert(await pinned.locator(":scope > code").isVisible());
+            assert.equal(await pinned.locator(":scope > code").textContent(), index.session.source_sha);
+            await pinned.locator("summary").click();
             assert.equal(await page.locator("#review-queue a").count(), index.queue.filter(row => row.kind === "SQ").length);
             assert.deepEqual(paths.filter(path => path.startsWith("review/")), ["review/index.json"]);
             const debug = page.locator("#review-debug");

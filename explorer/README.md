@@ -46,7 +46,7 @@ Run `node tests/catalog_explorer.cjs` after building the explorer. It reports em
 
 **Catalog validation** builds the project site on pull requests and tests it at the `/bioprocess-sq/` path. Both the site and the offline artifact rebuild the semantic search index from the current catalog and embed it in a self-contained `index.html`. Overview tile labels link to the corresponding YAML on GitHub. The coverage tile links to both the questions and instances YAML files. Hosted and downloaded builds use the build commit for overview links when available. A build without commit metadata labels its default-branch fallback. In downloaded builds, per-record source links remain relative to the local checkout.
 
-The overview shows the version declared in the catalog YAML. Builds from a Git checkout also show the full checkout SHA and the nearest reachable version tag (names starting with a digit or with `v` followed by a digit). When the tag points to an earlier commit, the explorer labels it as the previous release. Local builds can include uncommitted edits.
+The overview shows the version declared in the catalog YAML. Builds from a Git checkout also show the seven-character checkout SHA and the nearest reachable version tag (names starting with a digit or with `v` followed by a digit). When the tag points to an earlier commit, the explorer labels it as the previous release. Local builds can include uncommitted edits. Expand the commit line in the shared header or the pinned-catalog line in Scientific Review to select the full SHA, including offline.
 
 ### One-time setup for repository administrators
 
@@ -135,7 +135,7 @@ Open `index.html` directly and select **Scientific Review**, then **Open review 
 
 ### Maintainer inspection checkpoint
 
-1. Open the sample packet and confirm its named session, catalog version, full pinned SHA, and four pending records. Filter by `forecasting` or by the `recorded-overlap` finding rule. The progress counts cover the loaded queue even when filters hide a row.
+1. Open the sample packet and confirm its named session, catalog version, seven-character pinned SHA, and four pending records. Expand the pinned-catalog line to verify the full SHA. Filter by `forecasting` or by the `recorded-overlap` finding rule. The progress counts cover the loaded queue even when filters hide a row.
 2. Open `SQ-0127` from the queue. Compare its canonical signature and the `SQ-0128` preliminary assessment. Try setting a disputed relation and entering a rationale. Open **Review this instance separately** to inspect `SQI-0132` and its planned evaluation. Set a draft deferral and add a rationale.
 3. Inspect `SQI-0001` separately and compare its executed-synthetic result with the planned evaluation. Select **Download draft JSON**, reload the explorer, reopen the packet, and import the draft. Verify the restored deferral and disputed pair. The `#review-SQI-0132` fragment opens that record once the matching packet is loaded, including when the current filters hide it.
 4. Share feedback about the evidence, decision controls, or export contract on the pull request before [#61](https://github.com/lewiscelllabs/bioprocess-sq/issues/61) integrates validated decision application. Keep draft files with the authorized reviewers.

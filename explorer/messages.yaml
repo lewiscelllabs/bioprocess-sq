@@ -291,7 +291,7 @@ catalog:
   canonical-sqs-by-objective-and-domain: Canonical SQs by objective and domain
   catalog-overview: Catalog overview
   candidate-base: 'Offline release preview · Base commit: '
-  candidate-patch: ' · Candidate patch SHA-256: '
+  candidate-patch: 'Candidate patch SHA-256: '
   catalog-review: Catalog review
   catalog-version: Catalog version
   contribute-to-the-catalog: Contribute to the catalog
@@ -436,6 +436,7 @@ search:
   search-help: Search help
   sq-review-status: SQ review status
 shared:
+  full-commit-sha: 'Full commit SHA: '
   all-objectives: All objectives
   benchmark-explorer: Benchmark Explorer
   canonical-sqs: Canonical SQs
@@ -625,8 +626,8 @@ review:
     text: "{id} · Evaluation evidence {status}"
     parameters: {id: text, status: text}
   source:
-    text: "Pinned catalog {version} · {sha}"
-    parameters: {version: text, sha: text}
+    text: "Pinned catalog {version} · Commit: "
+    parameters: {version: text}
   revision:
     text: "Revision check · {status}"
     parameters: {status: text}

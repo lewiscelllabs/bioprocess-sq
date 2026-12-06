@@ -1,5 +1,17 @@
 "use strict";
 
+function commitDisclosure(prefix, sha) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    const abbreviation = document.createElement("code");
+    abbreviation.textContent = sha.slice(0, 7);
+    summary.append(prefix, abbreviation);
+    const fullSha = document.createElement("code");
+    fullSha.textContent = sha;
+    details.append(summary, message("shared.full-commit-sha"), fullSha);
+    return details;
+}
+
 const stopWords = new Set("a an and are at be can could did do does for from how i in is it my of on or that the this to was were what when where which why will with would".split(" "));
 const vocabulary = [
     [/\b(vcd|viable[ -]cell density|live cell concentration)\b/g, "viablecelldensity"],
@@ -234,13 +246,11 @@ function mount(index) {
             : formatMessage("catalog.previous-release-tag", {tag: tag}))
             : message("catalog.release-tag-missing");
         if (provenance.candidate_patch_sha256) {
-            details.append(message("catalog.candidate-base"));
-            element("code", provenance.sha, details);
+            details.append(commitDisclosure(message("catalog.candidate-base"), provenance.sha));
             details.append(message("catalog.candidate-patch"));
             element("code", provenance.candidate_patch_sha256, details);
         } else {
-            details.append(formatMessage("catalog.provenance", {release: release}));
-            element("code", provenance.sha, details);
+            details.append(commitDisclosure(formatMessage("catalog.provenance", {release: release}), provenance.sha));
         }
     }
     const repositorySourceBase =

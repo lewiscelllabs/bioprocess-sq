@@ -23,6 +23,11 @@ async function assertContributionLinks(page) {
     for (const width of [1280, 320]) {
         await page.setViewportSize({width, height: 850});
         await page.getByRole("link", {name: "Skip to question browser"}).focus();
+        const buildSummary = page.locator("#build-provenance summary");
+        if (await buildSummary.count()) {
+            await page.keyboard.press("Tab");
+            assert(await buildSummary.evaluate(node => node === document.activeElement));
+        }
         await page.keyboard.press("Tab"); // Active explorer tab.
         await page.keyboard.press("Tab"); // Active explorer panel.
         for (const [name, href] of links) {
@@ -208,6 +213,25 @@ async function assertObjectiveNavigation(page, url, index) {
     await page.setViewportSize({width: 390, height: 850});
     await page.goto("about:blank");
     await page.goto(url + "#SQI-0134");
+}
+
+async function assertBuildProvenance(page, sha) {
+    const disclosure = page.locator("#build-provenance details");
+    const summary = disclosure.locator("summary");
+    const full = disclosure.locator(":scope > code");
+    for (const tab of ["SQ Explorer", "Benchmark Explorer", "Scientific Review"]) {
+        await page.getByRole("tab", {name: tab, exact: true}).click();
+        assert(await summary.isVisible());
+        assert.equal(await summary.locator("code").textContent(), sha.slice(0, 7));
+        assert(!(await full.isVisible()));
+        await summary.focus();
+        await page.keyboard.press("Enter");
+        assert(await full.isVisible());
+        assert.equal(await full.textContent(), sha);
+        assert(await full.evaluate(node => node.getBoundingClientRect().right <= innerWidth));
+        await page.keyboard.press("Space");
+        assert(!(await full.isVisible()));
+    }
 }
 
 async function assertExplorerTabs(page, url) {
@@ -429,12 +453,19 @@ async function test() {
         await assertExplorerTabs(page, url);
         await page.goto("about:blank");
         await page.goto(url + "#SQI-0134");
+        const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
         const expectedSha = process.env.EXPECTED_BUILD_SHA;
         if (expectedSha) {
-            assert.equal(await page.locator("#build-provenance code").textContent(), expectedSha);
+            assert.equal(index.build_provenance.sha, expectedSha);
             assert.match(await page.locator("#build-provenance").textContent(), /release tag:/i);
         }
-        const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+        if (index.build_provenance?.sha) {
+            await page.setViewportSize({width: 320, height: 850});
+            await assertBuildProvenance(page, index.build_provenance.sha);
+            await page.setViewportSize({width: 390, height: 850});
+            await page.goto("about:blank");
+            await page.goto(url + "#SQI-0134");
+        }
         await assertObjectiveNavigation(page, url, index);
         await assertContributionLinks(page);
         assert(await page.locator("#cards").getByText(index.catalog_version, {exact: true}).isVisible());
