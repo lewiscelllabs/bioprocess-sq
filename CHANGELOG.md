@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Validate edited Scientific Review decisions before export and save incomplete progress separately.
+
 - Prepare and verify scoped catalog release candidates with an offline patch, explorer, and readiness report.
 
 - Validate scoped scientific review exports and preview Git-backed decision audits and catalog patches for maintainer adjudication.

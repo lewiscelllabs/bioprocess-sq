@@ -52,11 +52,36 @@ async function main() {
         }
         await detail.getByLabel("Proposed disposition").selectOption("reviewed");
         await detail.getByLabel("Rationale", {exact: true}).fill("Compare fixed and event-defined horizons.");
-        await detail.getByLabel("Evidence references").fill("Pinned temporal scope and pair assessment.");
+        const downloadButton = review.getByRole("button", {name: "Download draft JSON"});
+        const summary = page.locator("#review-validation-summary");
+        const evidence = detail.getByLabel("Evidence references");
+        let downloadCount = 0;
+        page.on("download", () => downloadCount++);
+        await downloadButton.click();
+        assert(await summary.isVisible());
+        assert(await summary.evaluate(node => node === document.activeElement));
+        assert.deepEqual(await summary.getByRole("link").allTextContents(), ["SQ-0127"]);
+        assert.match(await summary.textContent(), /Evidence references/);
+        assert.equal(await evidence.getAttribute("aria-invalid"), "true");
+        assert(await evidence.evaluate(node => node.required));
+        assert(await detail.locator("label").filter({has: page.getByLabel("Evidence references")}).locator(".review-validation").isVisible());
+        assert.equal(downloadCount, 0);
+        await evidence.fill("Pinned temporal scope and pair assessment.");
         const pair = detail.locator("details").filter({has: page.getByText("Draft equivalence decision with SQ-0128", {exact: true})});
         await pair.locator("summary").click();
-        await pair.getByLabel("Proposed relation").selectOption("disputed");
-        await pair.getByLabel("Equivalence rationale").fill("Target timing requires maintainer adjudication.");
+        const relation = pair.getByLabel("Proposed relation");
+        const pairRationale = pair.getByLabel("Equivalence rationale");
+        assert(!(await relation.evaluate(node => node.required)));
+        await pairRationale.fill("Target timing requires maintainer adjudication.");
+        assert(await relation.evaluate(node => node.required));
+        assert.equal(await relation.getAttribute("aria-invalid"), "true");
+        await relation.selectOption("disputed");
+        await pairRationale.fill("   ");
+        await downloadButton.click();
+        assert.match(await summary.textContent(), /Equivalence rationale \(SQ-0128\)/);
+        assert.equal(await pairRationale.getAttribute("aria-invalid"), "true");
+        assert.equal(downloadCount, 0);
+        await pairRationale.fill("Target timing requires maintainer adjudication.");
         if (screenshots) {
             await pair.scrollIntoViewIfNeeded();
             await page.screenshot({path: screenshots + "/scientific-review-decision.png"});
@@ -69,8 +94,47 @@ async function main() {
         assert.equal(await decision.locator("option[value=rejected]").count(), 1);
         assert.equal(await decision.inputValue(), "");
         await decision.selectOption("deferred");
-        await detail.getByLabel("Rationale").fill("Await evidence.");
-        await detail.getByLabel("Evidence references").fill("Pinned SQI binding and evaluation plan.");
+        await evidence.fill("   ");
+        await downloadButton.click();
+        assert.deepEqual(await summary.getByRole("link").allTextContents(), ["SQI-0132"]);
+        assert.match(await summary.textContent(), /Rationale, Evidence references/);
+        assert.equal(downloadCount, 0);
+
+        // A portable save preserves incomplete work and is rejected as a patch input.
+        const [progressDownload] = await Promise.all([
+            page.waitForEvent("download"), review.getByRole("button", {name: "Save progress"}).click(),
+        ]);
+        const progressPath = await progressDownload.path();
+        const progress = JSON.parse(readFileSync(progressPath, "utf8"));
+        assert.equal(progress.progress.decisions[1].evidence, "   ");
+        assert.throws(() => execFileSync(process.env.PYTHON || "python", [
+            "scripts/preview_review_decisions.py", "review/example-review-manifest.yaml", progressPath,
+            "--compare-to", packet.revision.comparison_sha,
+        ], {stdio: "pipe"}), /invalid or incomplete decision export/);
+        const resumed = await browser.newPage({offline: true});
+        await resumed.goto(url + "#review-SQI-0132");
+        await resumed.locator("#review-packet").setInputFiles(packetPath);
+        await resumed.locator("#review-import").setInputFiles(progressPath);
+        await resumed.getByText("Drafts imported.").waitFor();
+        assert.equal(await resumed.getByLabel("Evidence references").inputValue(), "   ");
+        assert.equal(await resumed.getByLabel("Proposed disposition").inputValue(), "deferred");
+        await resumed.close();
+
+        // A complete draft with a filtered-out error in another record still blocks export.
+        await detail.getByLabel("Rationale", {exact: true}).fill("Await evidence.");
+        await queue.getByRole("link", {name: "SQ-0127", exact: true}).click();
+        await evidence.fill("");
+        await downloadButton.click();
+        assert.deepEqual(await summary.getByRole("link").allTextContents(), ["SQ-0127", "SQI-0132"]);
+        await summary.getByRole("link", {name: "SQI-0132"}).click();
+        assert.equal(await decision.inputValue(), "deferred");
+        assert.equal(await evidence.getAttribute("aria-invalid"), "true");
+        await evidence.fill("Pinned SQI binding and evaluation plan.");
+        await summary.getByRole("link", {name: "SQ-0127"}).click();
+        assert.equal(await detail.getByLabel("Rationale", {exact: true}).inputValue(),
+            "Compare fixed and event-defined horizons.");
+        await evidence.fill("Pinned temporal scope and pair assessment.");
+        assert(!(await summary.isVisible()));
         await status("1 deferred in drafts");
         await status("Draft changes are in this tab.");
         await review.getByLabel("Finding rule").selectOption("");
