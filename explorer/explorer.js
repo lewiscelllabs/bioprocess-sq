@@ -461,10 +461,12 @@ function mount(index) {
         for (const result of eligible) byObjective.get(result.sq.objective_id).push(result);
         for (const [id, {button, count}] of objectiveButtons) {
             const matchingQuestions = id ? byObjective.get(id) : eligible;
-            const total = new Set(matchingQuestions.map(({sq}) => sq.id)).size;
-            count.textContent = total;
-            const unit = total === 1 ? " canonical SQ" : " canonical SQs";
-            button.setAttribute("aria-label", button.firstElementChild.textContent + ", " + total + unit);
+            const sqCount = new Set(matchingQuestions.map(({sq}) => sq.id)).size;
+            const sqiCount = new Set(matchingQuestions.flatMap(({sq}) => sq.instances.map(sqi => sqi.id))).size;
+            const sqLabel = sqCount + (sqCount === 1 ? " SQ" : " SQs");
+            const sqiLabel = sqiCount + (sqiCount === 1 ? " SQI" : " SQIs");
+            count.textContent = sqLabel + " · " + sqiLabel;
+            button.setAttribute("aria-label", button.firstElementChild.textContent + ", " + sqLabel + ", " + sqiLabel);
             button.setAttribute("aria-pressed", String(id === selectedObjective));
         }
         const ranked = selectedObjective ? byObjective.get(selectedObjective) : eligible;

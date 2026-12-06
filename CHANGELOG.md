@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show matching canonical SQ and linked SQI counts in the SQ Explorer objective sidebar and mobile drawer.
+
 - Link SQI evaluation dataset paths to their GitHub source at the explorer’s build revision.
 
 - Explain supporting questions, their separate counts, and why they have no Objective label in the SQ Explorer.

@@ -113,12 +113,24 @@ async function assertObjectiveNavigation(page, url, index) {
     await page.setViewportSize({width: 1280, height: 850});
     assert(await nav.isVisible());
     assert.equal(await toggle.isVisible(), false);
-    const countLabel = (label, count) => label + ", " + count + (count === 1 ? " canonical SQ" : " canonical SQs");
-    const objectiveCounts = objectives.map(([id, {label}]) =>
-        countLabel(label, new Set(index.questions.filter(sq => sq.objective_id === id).map(sq => sq.id)).size));
-    assert.deepEqual(await nav.getByRole("button").evaluateAll(buttons =>
-        buttons.map(button => button.getAttribute("aria-label"))),
-        ["All objectives, " + index.counts.questions + " canonical SQs", ...objectiveCounts]);
+    async function assertCounts(questions) {
+        const rows = [["", {label: "All objectives"}], ...objectives];
+        const buttons = nav.getByRole("button");
+        assert.equal(await buttons.count(), rows.length);
+        for (const [id, {label}] of rows) {
+            const matching = id ? questions.filter(sq => sq.objective_id === id) : questions;
+            const sqTotal = new Set(matching.map(sq => sq.id)).size;
+            const sqiTotal = new Set(matching.flatMap(sq => sq.instances.map(sqi => sqi.id))).size;
+            const sqLabel = sqTotal + (sqTotal === 1 ? " SQ" : " SQs");
+            const sqiLabel = sqiTotal + (sqiTotal === 1 ? " SQI" : " SQIs");
+            const button = nav.getByRole("button", {name: label + ", " + sqLabel + ", " + sqiLabel, exact: true});
+            assert(await button.isVisible());
+            assert.equal(await button.locator("span").last().textContent(), sqLabel + " · " + sqiLabel);
+        }
+    }
+    const multi = index.questions.find(sq => sq.instances.length > 1 && sq.objective_id !== secondId);
+    assert(multi, "Expected a canonical SQ with multiple SQIs outside the selected objective");
+    await assertCounts(index.questions);
 
     await group.locator(":scope > summary").focus();
     await page.keyboard.press("Space");
@@ -144,6 +156,7 @@ async function assertObjectiveNavigation(page, url, index) {
             assert(await toggle.evaluate(node => node === document.activeElement));
             await toggle.tap();
         }
+        await assertCounts(index.questions);
         const second = nav.getByRole("button", {name: secondName});
         await second.focus();
         await page.keyboard.press(key);
@@ -163,28 +176,30 @@ async function assertObjectiveNavigation(page, url, index) {
         assert.equal(await firstResult.getByRole("link", {name: "Link to " + instanceId}).getAttribute("href"),
             "#" + instanceId);
 
-        await search.fill(first.id);
+        await search.fill(multi.instances[0].id);
         assert(await results.getByText("No matching questions.").isVisible());
-        await page.evaluate(id => { location.hash = id; }, first.instances[0].id);
-        await page.locator("#sq-linked-record #" + first.instances[0].id + "[open]").waitFor();
+        await page.evaluate(id => { location.hash = id; }, multi.instances[0].id);
+        await page.locator("#sq-linked-record #" + multi.instances[0].id + "[open]").waitFor();
         await page.getByRole("tab", {name: "Benchmark Explorer", exact: true}).click();
         await page.getByRole("tab", {name: "SQ Explorer", exact: true}).click();
         assert.equal(await heading.textContent(), secondLabel);
-        assert.equal(await search.inputValue(), first.id);
+        assert.equal(await search.inputValue(), multi.instances[0].id);
         if (mobile) {
             assert.equal(await nav.isVisible(), false);
             await toggle.tap();
         }
         assert.equal(await second.getAttribute("aria-pressed"), "true");
-        assert.equal(await second.getAttribute("aria-label"), secondLabel + ", 0 canonical SQs");
-        await nav.getByRole("button", {name: "All objectives, 1 canonical SQ", exact: true}).click();
-        assert.equal(await cards.first().getAttribute("id"), first.id);
-        await search.fill("");
-        const {scope} = index.questions[0];
-        await page.locator("#selects").getByLabel("Scope").selectOption(scope);
+        await assertCounts([multi]);
         if (mobile) await toggle.tap();
-        const scoped = index.questions.filter(sq => sq.scope === scope && sq.objective_id === secondId).length;
-        assert.equal(await second.getAttribute("aria-label"), countLabel(secondLabel, scoped));
+        const scope = page.locator("#selects").getByLabel("Scope");
+        await scope.selectOption(multi.scope);
+        if (mobile) await toggle.tap();
+        await assertCounts([multi]);
+        await nav.getByRole("button", {name: /^All objectives, /}).click();
+        assert.equal(await cards.first().getAttribute("id"), multi.id);
+        await search.fill("");
+        if (mobile) await toggle.tap();
+        await assertCounts(index.questions.filter(sq => sq.scope === multi.scope));
         await page.getByRole("button", {name: "Clear search and filters"}).click();
         assert.equal(await heading.textContent(), "All objectives");
         assert.equal(await cards.count(), index.counts.questions);

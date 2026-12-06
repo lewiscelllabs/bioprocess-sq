@@ -76,6 +76,10 @@ input, select { box-sizing: border-box; width: 100%; }
     min-height: 2.75rem;
     text-align: start;
 }
+#objective-options button > span:last-child { flex-shrink: 0; font-size: .85em; }
+@media (width > 55rem) {
+    #objective-options button { flex-direction: column; align-items: start; gap: .15rem; }
+}
 #objective-options [aria-pressed="true"] { color: white; background: #15594f; }
 .objective-group > summary { font-weight: 700; }
 .objective-group > div { margin-top: .5rem; }
