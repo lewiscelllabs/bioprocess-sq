@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show seven-character commit SHAs in the explorer build header and Scientific Review, with the full SHA available in an offline disclosure.
+
 - Improve Scientific Review with question-first details, separate SQ and SQI queues and progress counts, a visible draft editor, and a hosted GitHub account picker and Debug disclosure.
 
 - Compare structured sibling SQIs and evaluation plans in local candidate batches and scoped scientific review preflight.

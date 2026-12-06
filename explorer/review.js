@@ -675,7 +675,9 @@ function mountScientificReview(explorer) {
             updateProgress();
             const {name, catalog_version, source_sha} = packet.session;
             get("session").textContent = name;
-            get("source").textContent = formatMessage("review.source", {version: catalog_version, sha: source_sha});
+            get("source").replaceChildren(
+                commitDisclosure(formatMessage("review.source", {version: catalog_version}), source_sha)
+            );
             const drift = packet.revision.status === "evidence-drift";
             get("revision").textContent = drift ? message("review.drift") :
                 formatMessage("review.revision", {status: packet.revision.status});

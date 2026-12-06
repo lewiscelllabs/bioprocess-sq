@@ -11,7 +11,7 @@ async function main() {
     const packet = JSON.parse(readFileSync(packetPath, "utf8"));
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
     try {
-        const page = await browser.newPage({viewport: {width: 1280, height: 920}});
+        const page = await browser.newPage({offline: true, viewport: {width: 1280, height: 920}});
         page.setDefaultTimeout(7000);
         const errors = [];
         const requests = [];
@@ -30,7 +30,21 @@ async function main() {
         const status = text => review.getByText(text, {exact: false}).waitFor();
         await upload("packet", packet);
         await status("Review packet opened.");
-        assert.match(await page.locator("#review-source").textContent(), new RegExp(packet.session.source_sha));
+        const pinned = page.locator("#review-source details");
+        const summaryLine = pinned.locator("summary");
+        const exactSha = pinned.locator(":scope > code");
+        await page.setViewportSize({width: 320, height: 920});
+        assert((await summaryLine.textContent()).includes(packet.session.catalog_version));
+        assert.equal(await summaryLine.locator("code").textContent(), packet.session.source_sha.slice(0, 7));
+        assert(!(await exactSha.isVisible()));
+        await summaryLine.focus();
+        await page.keyboard.press("Space");
+        assert(await exactSha.isVisible());
+        assert.equal(await exactSha.textContent(), packet.session.source_sha);
+        assert(await exactSha.evaluate(node => node.getBoundingClientRect().right <= innerWidth));
+        await page.keyboard.press("Enter");
+        assert(!(await exactSha.isVisible()));
+        await page.setViewportSize({width: 1280, height: 920});
         const queue = page.locator("#review-queue");
         const switchQueue = kind => page.locator(`#review-queue-types input[value="${kind}"] + span`).click();
         assert(await review.getByText("Open review packet").isVisible());
@@ -204,7 +218,7 @@ async function main() {
             await candidate.goto(pathToFileURL(releaseInspection + "/index.html").href);
             const source = candidate.locator("#build-provenance");
             assert.deepEqual(await source.locator("code").allTextContents(),
-                [readiness.base_sha, readiness.artifacts["release.patch"]]);
+                [readiness.base_sha.slice(0, 7), readiness.base_sha, readiness.artifacts["release.patch"]]);
             assert(await candidate.locator("#cards").getByText("0.0.0-issue62-demo", {exact: true}).isVisible());
             assert(await candidate.locator("#cards").getByText("review-demo", {exact: true}).isVisible());
             if (screenshots) {
@@ -217,7 +231,7 @@ async function main() {
         await upload("packet", packet);
         await status("Review packet opened.");
         await status("Evaluation evidence verified-pass");
-        await upload("import", {...draft, source_sha: "f".repeat(40)});
+        await upload("import", {...draft, source_sha: packet.session.source_sha.slice(0, 7)});
         await status("differs from the open packet");
         await upload("import", {...draft, catalog_version: "wrong"});
         await status("differs from the open packet");
