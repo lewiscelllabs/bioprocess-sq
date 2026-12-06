@@ -343,7 +343,7 @@ def coverage_index(questions, datasets, entries):
     cells = {}
     for question in questions:
         objective = cells.setdefault(question["objective_id"], {})
-        for domain in set(question["domain_ids"]):
+        for domain in sorted(set(question["domain_ids"])):
             cell = objective.setdefault(domain, {kind: [set(), set()] for kind in ("sq", "sqi")})
             cell["sq"][1].add(question["id"])
             if question["id"] in covered_sqs:

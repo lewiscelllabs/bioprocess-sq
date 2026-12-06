@@ -137,25 +137,55 @@ Scientific approval concerns the question and design. Evaluation execution is re
 
 ## Release checklist
 
-1. The responsible release maintainer verifies the signed-off scope and exclusions, the decision records, and any rights or publication authorization needed for the intended audience. Track repository publication rights in [#14](https://github.com/lewiscelllabs/bioprocess-sq/issues/14).
-2. On a review branch, apply the record decisions. Update the declared `catalog_version` and shared `status` consistently in all seven catalog collections: objectives, domains, patterns, questions, instances, evaluations, and supporting. Keep `schema_version` unless the structural contract changes. For example, a maintainer may promote `0.4.0-review` to `0.4.0` with a shared status such as `approved-subset`, once scope and authority are recorded. Document the version, catalog-wide status, approved IDs and exclusions in the changelog and release notes. In a mixed-status catalog, consult the individual record and named decision record for approval.
-3. From the repository root, regenerate the catalog summary and instance index, verify the committed copies, run validation and benchmarks, and build the explorer.
+### Preview a scoped release
 
-   ```sh
-   python -m pip install -r requirements.txt
-   python scripts/generate_catalog_summary.py
-   python scripts/generate_catalog_summary.py --check
-   python scripts/validate_catalog.py
-   python -m unittest discover -s tests
-   python scripts/run_benchmarks.py
-   python scripts/run_characterization_benchmarks.py
-   python scripts/generate_catalog_explorer.py
-   node tests/catalog_explorer.cjs
-   ```
+Use a clean checkout of the exact target branch, with Python dependencies and Node.js installed. Fetch the intended remote's tags first. Keep the review manifest, decision export and generated artifacts outside the checkout. Use the same optional `--assessments` JSON provided for adjudication. The release preview validates and applies the approved-looking changes only in a disposable checkout. It never authorizes them.
 
-   Check the generated `catalog/README.md` and `docs/instance_index.tsv` diffs. [Explorer build and deployment](../explorer/README.md) describes the artifacts and Pages workflow.
-4. Submit the change for review and merge after maintainer approval and passing checks. From the exact merged commit, create and push the approved annotated version tag, for example `v0.4.0`, and publish the release notes when authorized. The declared version comes from YAML, the Git tag identifies a release commit, and the explorer's build SHA identifies the checkout used to build that page.
-5. Where Pages publication is authorized and enabled, verify the deployment on **Actions → Catalog validation**. If the tag was pushed after the build, dispatch a new run on `main`. Check the site's declared version, review status, tag, build SHA, and both help links. Also check both guide links from the downloadable HTML while online.
+This example uses **illustrative decisions on existing records**. The output shows withheld approval for `SQ-0127`, deferral for `SQI-0132`, its related disputed SQ pair, and exclusion of `SQ-0002`. It grants no approval. Choose your own unused candidate version and output path for a real review.
+
+```sh
+python -m pip install -r requirements.txt
+git fetch --tags origin
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/scoped-review-packet.json
+inspection=$(mktemp -d)
+python scripts/prepare_catalog_release.py dry-run \
+  review/example-review-manifest.yaml review/example-review-decisions.json \
+  --version 0.4.0 --status approved-subset --tag v0.4.0 --output "$inspection/candidate"
+git apply --check "$inspection/candidate/release.patch"
+git diff --exit-code
+```
+
+Open the generated `index.html` offline. For the reviewer walkthrough, load the packet in the original explorer at the base revision, inspect the queue and findings and draft decisions. Download the draft JSON, then pass it as the second input to `dry-run` in a fresh output directory. Use the candidate HTML to inspect the proposed catalog version, shared status and individual decisions. Its header identifies the **base** commit and the patch SHA-256. GitHub source links point to the base. The candidate contents correspond to the patch in the same artifact folder.
+
+- `release.patch` contains the scoped YAML value edits, audit, synchronized collection metadata, changelog and generated files. Check the patch against the reported base. Regenerated benchmark fixtures, results or evidence may change with inputs or the local toolchain. Inspect any such diffs before committing.
+- `release-notes.md` gives exact newly and previously approved IDs, exclusions, decision record and evidence links, and workflow component revisions. Resolve the decision link from the repository root after applying the patch. Review deferred and disputed items in the audit.
+- `readiness.json` lists check commands by stage, results, artifact hashes and outstanding human gates. A successful exit means technical checks passed. Each run uses a new output directory. When repeating the same inputs at the same base with the same toolchain, compare patch hashes. A stale evidence error requires generating a fresh packet and obtaining decisions against that evidence.
+- `index.html` is an offline inspection artifact. Keep all four files within the authorized review audience.
+
+### Record the maintainer pilot for #13
+
+In the PR, record the maintainer's GitHub handle, date, pinned SHA and manifest, exact SQ/SQI IDs inspected, draft export or its digest, release patch digest, screenshots cleared for that audience, and findings and fixes. The maintainer should exercise the queue, findings, decision export and dry-run diff with actual existing records. Capture the maintainer's acceptance or list the remaining blockers. A test fixture, illustrated decision and passing automation do not record that acceptance. Keep #23 open until its acceptance criteria are fulfilled and reviewed PRs are merged. #13 does not require a release or #14 clearance.
+
+### Tag and publish after authorization
+
+An authorized release maintainer records scientific sign-off for the scoped decisions, passing checks, and rights clearance from [#14](https://github.com/lewiscelllabs/bioprocess-sq/issues/14). For a release preparation PR incorporating the scoped changes, inspect the patch, its decision audit and the authorization against the exact inputs. Apply it only from the reported base. Follow the normal review and merge workflow. If another decision PR merged first, evaluate the merged changes and their audited decisions before preparing release metadata. Reusing an already-applied export as new decisions will fail the stale-evidence or duplicate-audit check.
+
+After the release preparation PR merges, identify the approved full merged SHA in GitHub. From a clean checkout of that exact commit, verify the declared version, shared status and release notes. The following commands are a separate maintainer action after authorization. Set `APPROVED_RELEASE_SHA` to the recorded merged SHA and `RELEASE_VERSION` to the approved YAML version.
+
+```sh
+git fetch --tags origin
+git switch --detach "$APPROVED_RELEASE_SHA"
+python scripts/prepare_catalog_release.py verify-tag --before-tag \
+  --approved-sha "$APPROVED_RELEASE_SHA" --version "$RELEASE_VERSION" --tag "v$RELEASE_VERSION"
+git tag -a "v$RELEASE_VERSION" "$APPROVED_RELEASE_SHA" -m "Bioprocess SQ catalog $RELEASE_VERSION"
+python scripts/prepare_catalog_release.py verify-tag \
+  --approved-sha "$APPROVED_RELEASE_SHA" --version "$RELEASE_VERSION" --tag "v$RELEASE_VERSION"
+git push origin "refs/tags/v$RELEASE_VERSION"
+```
+
+After the verifier passes and the tag is visible in GitHub, a maintainer can publish the reviewed release notes against the existing tag in GitHub Releases. Use a commit-pinned GitHub link to the decision audit in the published notes.
+
+Where Pages publication is authorized and enabled, check **Actions → Catalog validation**. Tag pushes do not rebuild Pages. If the tag was pushed after the build, dispatch the workflow on `main` and check the deployed declared version, shared status, scoped record statuses, tag, full build SHA, source links and both review help links. An exact release badge requires building the tagged commit. If `main` has advanced, the site will show its own build SHA and the previous release tag. Verify downloaded HTML against the hosted binary and retain the Actions run URL and artifact digest. The CI project-path test checks hosted rendering and GitHub link targets before deployment.
 
 ## Candidate version history
 

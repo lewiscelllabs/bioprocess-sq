@@ -7,7 +7,7 @@ const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 
 async function main() {
-    const [html, packetPath, screenshots] = process.argv.slice(2);
+    const [html, packetPath, screenshots, releaseInspection] = process.argv.slice(2);
     const packet = JSON.parse(readFileSync(packetPath, "utf8"));
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
     try {
@@ -96,6 +96,33 @@ async function main() {
         assert.match(patch.toString(), /diff --git a\/review\/decisions\/existing-catalog-inspection.md/);
         assert.match(patch.toString(), /\+ {2}review_status: reviewed/);
         assert.doesNotMatch(patch.toString(), /diff --git a\/catalog\/instances.yaml/);
+
+        if (releaseInspection) {
+            execFileSync(process.env.PYTHON || "python", [
+                "scripts/prepare_catalog_release.py", "dry-run", "review/example-review-manifest.yaml",
+                draftPath, "--version", "0.0.0-issue62-demo", "--status", "review-demo",
+                "--tag", "v0.0.0-issue62-demo", "--output", releaseInspection,
+            ]);
+            const readiness = JSON.parse(readFileSync(releaseInspection + "/readiness.json", "utf8"));
+            const releaseDiff = readFileSync(releaseInspection + "/release.patch", "utf8");
+            assert.equal(readiness.technical_checks_passed, true);
+            assert(readiness.release_blockers.length > 0);
+            assert.equal(readiness.evidence_sha, packet.session.source_sha);
+            assert.equal(readiness.base_sha, packet.revision.comparison_sha);
+            assert.deepEqual(readiness.newly_approved_ids, []);
+            assert.match(releaseDiff, /\+ {2}review_status: reviewed/);
+            const candidate = await browser.newPage({offline: true});
+            await candidate.goto(pathToFileURL(releaseInspection + "/index.html").href);
+            const source = candidate.locator("#build-provenance");
+            assert.deepEqual(await source.locator("code").allTextContents(),
+                [readiness.base_sha, readiness.artifacts["release.patch"]]);
+            assert(await candidate.locator("#cards").getByText("0.0.0-issue62-demo", {exact: true}).isVisible());
+            assert(await candidate.locator("#cards").getByText("review-demo", {exact: true}).isVisible());
+            if (screenshots) {
+                await candidate.screenshot({path: screenshots + "/scoped-release-preview.png"});
+            }
+            await candidate.close();
+        }
 
         await page.reload();
         await upload("packet", packet);

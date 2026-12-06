@@ -290,6 +290,8 @@ catalog:
   and: ' and '
   canonical-sqs-by-objective-and-domain: Canonical SQs by objective and domain
   catalog-overview: Catalog overview
+  candidate-base: 'Offline release preview · Base commit: '
+  candidate-patch: ' · Candidate patch SHA-256: '
   catalog-review: Catalog review
   catalog-version: Catalog version
   contribute-to-the-catalog: Contribute to the catalog

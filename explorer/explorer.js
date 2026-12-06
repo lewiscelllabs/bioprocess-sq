@@ -233,8 +233,15 @@ function mount(index) {
             ? formatMessage("catalog.release-tag", {tag: tag})
             : formatMessage("catalog.previous-release-tag", {tag: tag}))
             : message("catalog.release-tag-missing");
-        details.append(formatMessage("catalog.provenance", {release: release}));
-        element("code", provenance.sha, details);
+        if (provenance.candidate_patch_sha256) {
+            details.append(message("catalog.candidate-base"));
+            element("code", provenance.sha, details);
+            details.append(message("catalog.candidate-patch"));
+            element("code", provenance.candidate_patch_sha256, details);
+        } else {
+            details.append(formatMessage("catalog.provenance", {release: release}));
+            element("code", provenance.sha, details);
+        }
     }
     const repositorySourceBase =
         "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + (provenance?.sha || "main") + "/";
