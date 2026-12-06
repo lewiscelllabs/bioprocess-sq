@@ -15,6 +15,7 @@ import yaml
 
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
 import review_preflight
+from sqi_comparison import instance_groups
 
 
 MAX_BROWSER_BYTES = 5 * 1024 * 1024
@@ -144,7 +145,7 @@ def assemble(root, manifest, catalog, datasets, refs):
     records = questions | instances
     included, excluded = validate_manifest(manifest, records)
     prior = {row["id"]: row for row in manifest["prior_decisions"]}
-    by_question = defaultdict(list)
+    by_question = instance_groups(instances.values())
     by_instance = {}
     withheld = set()
     for instance_id, instance in sorted(instances.items()):
@@ -152,7 +153,6 @@ def assemble(root, manifest, catalog, datasets, refs):
         evaluation = evaluations.get(instance["evaluation_id"])
         if question_id not in questions or evaluation is None or evaluation["instance_id"] != instance_id:
             raise ValueError(f"Invalid parent or reciprocal evaluation reference for {instance_id}")
-        by_question[question_id].append(instance_id)
         by_instance[instance_id] = evaluation
         ref = evaluation.get("dataset_ref")
         if ref and datasets.get(refs.get(ref), {}).get("distribution") != "public":
@@ -169,7 +169,7 @@ def assemble(root, manifest, catalog, datasets, refs):
 
     selected = set(included) & instances.keys()
     for question_id in included.keys() & questions.keys():
-        selected.update(by_question[question_id])
+        selected.update(item["id"] for item in by_question[question_id])
     selected.difference_update(excluded)
 
     runner_inputs = defaultdict(list)
@@ -237,7 +237,7 @@ def assemble(root, manifest, catalog, datasets, refs):
             for other, pair in sorted(pairs[question_id], key=lambda match: match[0])
             if other not in excluded
         ]
-        packet_instances = by_question[question_id] if is_question else [record_id]
+        packet_instances = [item["id"] for item in by_question[question_id]] if is_question else [record_id]
         linked = [instance_packets[key] for key in packet_instances if key in instance_packets]
         packet_sources = {
             "classification": {key: link(f"catalog/{key}.yaml") for key in ("objectives", "domains", "patterns")},

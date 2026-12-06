@@ -6,6 +6,7 @@ import re
 from jsonschema import Draft202012Validator
 
 from propose_question import CandidateIndex
+from sqi_comparison import RULES as SQI_RULES, sibling_comparisons, unspecified
 
 
 TOOL = {"name": "scientific-review-preflight", "version": 1}
@@ -16,13 +17,6 @@ GROUP_SPLIT = rf"\b(?:group(?:ed)?|disjoint|leave[- ]one[- ]{BIOLOGICAL_UNITS}[-
 ROW_SPLIT = r"\b(?:row[- ]level|random(?:ly)? (?:split )?(?:rows|time[ -]?points|measurements))\b"
 CUTOFF = r"\b(?:cutoff|cut-off|forecast origin|declared origin|as of|available at (?:the )?origin)\b"
 POST_ORIGIN_INPUT = r"\b(?:features?|inputs?) (?:include|use|from) (?:post[- ]origin|future|all time points)\b"
-PLACEHOLDER = re.compile(r"^(?:tbd|todo|unknown|unspecified|pending|to be (?:defined|specified|determined))\b", re.I)
-
-
-def unspecified(value):
-    return value is None or (isinstance(value, str) and (
-        not value.strip() or PLACEHOLDER.match(value.strip())
-    ))
 
 
 def normalized(value):
@@ -182,6 +176,13 @@ def collect(review, catalog, schema_dir):
                 if pattern["objective_id"] != row["objective_id"]:
                     emit_question("pattern-objective", "structural", {"pattern_id": pattern["id"]},
                                   "Reconcile the pattern and classified objective.", "deterministic")
+        visible = [item for item in packet["instances"] if item["execution"]["status"] != "withheld"]
+        visible_evaluations = {item["evaluation"]["id"]: item["evaluation"] for item in visible}
+        for record_id, rule, evidence in sibling_comparisons(
+                (item["instance"] for item in visible), visible_evaluations):
+            if rule != "sqi-binding-differences":
+                emit(record_id, rule, "scientific", evidence, SQI_RULES[rule])
+
         for item in packet["instances"]:
             instance = item["instance"]
             status = item["execution"]["status"]
