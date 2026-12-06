@@ -87,6 +87,9 @@ and Pages settings require verification by the appropriate owners described belo
 
 ## Pages Scientific Review handoff
 
+The static Pages explorer cannot see a visitor's session on `github.com`. The account picker sends only the selected handle to the public GitHub profile API without credentials. Display names and draft handles are informational. Intake overwrites the draft Reviewer with the authorized issue author's login before building the PR and audit. Detecting the signed-in account before issue creation would require a separate authenticated GitHub integration and a maintainer design decision.
+
+
 1. A reviewer loads the current catalog on Pages, inspects the pinned evidence and
    submits the decisions through the prefilled public GitHub issue. Issue content is
    public, including encoded data. Use only public evidence and rationale.

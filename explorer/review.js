@@ -30,6 +30,20 @@ function mountScientificReview(explorer) {
     const filters = {};
     let packet, rows, active, dirty = false, loadRequest = 0;
     let showValidation = false;
+    let queueType = "SQ";
+    let selectedHandle = "";
+    let accountRequest = 0;
+    const queueTypes = {};
+    const profileNames = new Map();
+    const githubHandle = /^@[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
+    const today = () => new Date().toISOString().slice(0, 10);
+    const typeLabel = (kind, count) => kind === "SQ" ?
+        formatMessage("review.sq-count", {count}) : formatMessage("review.sqi-count", {count});
+
+    function validDate(value) {
+        const date = new Date(value + "T00:00:00Z");
+        return Number.isFinite(date.getTime()) && !value.startsWith("0000") && date.toISOString().slice(0, 10) === value;
+    }
 
     function element(tag, value) {
         const node = document.createElement(tag);
@@ -195,19 +209,30 @@ function mountScientificReview(explorer) {
         return link(formatMessage("review.catalog-link", {id}), "#" + id);
     }
 
+    function questionText(row, records) {
+        return row.kind === "SQ" ? records?.question?.question :
+            records?.instances.find(item => item.instance?.id === row.id)?.instance?.question;
+    }
+
     function updateQueue() {
         const [objective, domain, status, finding] = Object.values(filters).map(input => input.value);
         const list = get("queue");
         list.replaceChildren();
         for (const row of rows.values()) {
             const rules = findings(row.id).map(item => item.rule ?? item.code);
-            if ((objective && row.objective_id !== objective) || (domain && !row.domain_ids.includes(domain)) ||
+            if (row.kind !== queueType || (objective && row.objective_id !== objective) || (domain && !row.domain_ids.includes(domain)) ||
                 (status && row.review_status !== status) ||
                 (finding && (finding === "@none" ? rules.length : !rules.includes(finding)))) continue;
             const item = element("li");
             const anchor = link(row.id, "#review-" + row.id);
             if (active === row.id) anchor.setAttribute("aria-current", "true");
             item.append(anchor, " · " + row.review_status);
+            const question = row.question_preview ?? questionText(row, packet.packets[row.id]?.catalog_records);
+            if (nonempty(question)) {
+                const preview = element("span", question.length >= 160 ? question.slice(0, 157) + "…" : question);
+                preview.className = "review-preview";
+                item.append(preview);
+            }
             list.append(item);
         }
         if (!list.childElementCount) list.append(element("li", message("review.no-matches")));
@@ -215,11 +240,28 @@ function mountScientificReview(explorer) {
 
     function updateProgress() {
         const decisions = [...drafts.values()];
-        const deferred = decisions.filter(item => item.decision === "deferred").length;
-        const pending = [...rows.values()].filter(row => row.review_status === "pending").length;
-        get("progress").textContent = formatMessage("review.progress", {
-            total: rows.size, drafts: decisions.length, deferred, pending,
-        });
+        const progress = get("progress");
+        progress.replaceChildren();
+        for (const kind of Object.keys(statuses)) {
+            const records = [...rows.values()].filter(row => row.kind === kind);
+            const summary = element("div");
+            summary.append(element("strong", typeLabel(kind, records.length)));
+            for (const [label, dispositions] of [
+                [message("review.saved-statuses"), records.map(row => row.review_status)],
+                [message("review.draft-statuses"), decisions.filter(row => row.record_type === kind).map(row => row.decision)],
+            ]) {
+                const counts = new Map();
+                for (const disposition of dispositions) {
+                    if (disposition) counts.set(disposition, (counts.get(disposition) ?? 0) + 1);
+                }
+                const group = element("div", label);
+                const totals = [...counts].map(([disposition, count]) =>
+                    formatMessage("review.disposition-count", {disposition, count}));
+                group.append(element("small", totals.join(" · ") || message("review.no-dispositions")));
+                summary.append(group);
+            }
+            progress.append(summary);
+        }
         get("unsaved").textContent = dirty ? message("review.unsaved") :
             decisions.length ? message("review.in-memory") : "";
         get("submit").disabled = !decisions.length;
@@ -275,7 +317,8 @@ function mountScientificReview(explorer) {
 
     function normalizeDraft(draft) {
         const row = rows.get(draft.record_id);
-        assert(row && canDraft(row) && draft.record_type === row.kind && packet.session.reviewers.includes(draft.reviewer) &&
+        assert(row && canDraft(row) && draft.record_type === row.kind && (packet.session.reviewers.includes(draft.reviewer) ||
+                (packet.chunks && typeof draft.reviewer === "string" && githubHandle.test(draft.reviewer))) &&
             typeof draft.date === "string" && (/^\d{4}-\d\d-\d\d$/.test(draft.date) || !draft.date) &&
             [...statuses[row.kind], "deferred", ""].includes(draft.decision) &&
             ["rationale", "evidence", "exclusions", "objections"].every(key =>
@@ -289,7 +332,8 @@ function mountScientificReview(explorer) {
             seen.add(pair.candidate_id);
         }
         return {
-            record_id: row.id, record_type: row.kind, reviewer: draft.reviewer, date: draft.date,
+            record_id: row.id, record_type: row.kind, reviewer: draft.reviewer,
+            date: packet.chunks && !validDate(draft.date) ? today() : draft.date,
             decision: draft.decision, rationale: draft.rationale, evidence: draft.evidence,
             exclusions: draft.exclusions, objections: draft.objections,
             equivalence: draft.equivalence.map(({candidate_id, relation, rationale}) => ({candidate_id, relation, rationale})),
@@ -304,9 +348,7 @@ function mountScientificReview(explorer) {
             if (!nonempty(value)) errors.set(key, message("review.required-error"));
         };
         for (const key of ["reviewer", "decision", "rationale", "evidence"]) requireText(key, draft[key]);
-        const date = new Date(draft.date + "T00:00:00Z");
-        if (!Number.isFinite(date.getTime()) || draft.date.startsWith("0000") ||
-            date.toISOString().slice(0, 10) !== draft.date) {
+        if (!validDate(draft.date)) {
             errors.set("date", message("review.date-error"));
         }
         for (const pair of draft.equivalence) {
@@ -332,6 +374,59 @@ function mountScientificReview(explorer) {
         }
         get("validation-summary").hidden = !list.childElementCount;
         return !list.childElementCount;
+    }
+
+    function accountHeader(reviewer, selectAccount) {
+        const account = element("header");
+        account.className = "review-account";
+        const title = element("strong");
+        title.setAttribute("aria-live", "polite");
+        function display(handle) {
+            const name = profileNames.get(handle.toLowerCase());
+            title.textContent = githubHandle.test(handle) ?
+                formatMessage("review.github-selection", {account: name ? name + " (" + handle + ")" : handle}) :
+                message("review.github-unselected");
+        }
+        display(reviewer);
+        const picker = element("details");
+        picker.append(element("summary", message("review.github-account")), element("p", message("review.github-account-help")));
+        const form = element("form");
+        const label = element("label", message("review.github-handle"));
+        const input = element("input");
+        input.autocomplete = "off";
+        input.maxLength = 40;
+        input.required = true;
+        input.value = githubHandle.test(reviewer) ? reviewer : "";
+        input.addEventListener("input", () => input.setCustomValidity(""));
+        label.append(input);
+        form.append(label, element("button", message("review.github-select")));
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const handle = "@" + input.value.trim().replace(/^@/, "");
+            if (!githubHandle.test(handle)) {
+                input.setCustomValidity(message("review.github-invalid"));
+                input.reportValidity();
+                return;
+            }
+            const request = ++accountRequest;
+            selectedHandle = handle;
+            selectAccount(handle);
+            display(handle);
+            try {
+                const response = await fetch("https://api.github.com/users/" + encodeURIComponent(handle.slice(1)),
+                    {credentials: "omit", redirect: "error", referrerPolicy: "no-referrer"});
+                if (!response.ok) return;
+                const profile = await response.json();
+                if (typeof profile.login !== "string" || ("@" + profile.login).toLowerCase() !== handle.toLowerCase()) return;
+                if (nonempty(profile.name)) profileNames.set(handle.toLowerCase(), profile.name);
+                if (request === accountRequest) display(handle);
+            } catch {
+                // The selected handle is usable when the public profile cannot be resolved.
+            }
+        });
+        picker.append(form);
+        account.append(title, picker);
+        return account;
     }
 
     function decisionForm(row) {
@@ -371,28 +466,50 @@ function mountScientificReview(explorer) {
             control.maxLength = 4000;
             return field(container, key, control, value, validationKey);
         }
-        form.append(element("h3", message("review.draft")), element("p", message("review.draft-help")));
-        fields.reviewer = select(form, "reviewer", packet.session.reviewers, initial?.reviewer ?? packet.session.reviewers[0], "reviewer", false);
+        const more = element("details");
+        more.className = "review-more-fields";
+        more.append(element("summary", message("review.more-fields")));
+        const additional = element("div");
+        more.append(additional);
+        const reviewer = initial?.reviewer || (packet.chunks ? selectedHandle : "") || packet.session.reviewers[0];
+        if (packet.chunks) {
+            const input = element("input");
+            input.readOnly = true;
+            fields.reviewer = field(additional, "reviewer", input, reviewer, "reviewer");
+            form.append(accountHeader(reviewer, handle => {
+                fields.reviewer.value = handle;
+                if (drafts.has(row.id)) fields.reviewer.dispatchEvent(new Event("input", {bubbles: true}));
+            }));
+        } else {
+            fields.reviewer = select(additional, "reviewer", packet.session.reviewers, reviewer, "reviewer", false);
+        }
         const date = element("input");
         date.type = "date";
-        fields.date = field(form, "date", date, initial?.date ?? new Date().toISOString().slice(0, 10), "date");
+        date.readOnly = Boolean(packet.chunks);
+        fields.date = field(additional, "date", date, initial?.date ?? today(), "date");
+        if (packet.chunks) additional.append(element("p", message("review.github-date-help")));
+        form.append(element("h4", message("review.draft")), element("p", message("review.draft-help")));
         fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision, "decision");
         const descriptions = element("ul");
         descriptions.id = "review-help-decision";
         for (const disposition of [...statuses[row.kind], "deferred"]) {
             descriptions.append(element("li", dispositionHelp[disposition]));
         }
-        form.append(descriptions);
+
         for (const key of ["rationale", "evidence", "objections", "exclusions"]) {
             const required = ["rationale", "evidence"].includes(key);
-            fields[key] = area(form, key, initial?.[key], required ? key : undefined);
+            const container = required ? form : additional;
+            fields[key] = area(container, key, initial?.[key], required ? key : undefined);
             if (fieldHelp[key]) {
                 const help = element("p", fieldHelp[key]);
                 help.id = "review-help-" + key;
                 fields[key].setAttribute("aria-describedby", help.id);
-                form.append(help);
+                container.append(help);
             }
         }
+        const guidance = element("details");
+        guidance.append(element("summary", message("review.disposition-guide")), descriptions);
+        form.append(guidance, more);
         const pairs = candidates(row).map(id => {
             const previous = initial?.equivalence.find(pair => pair.candidate_id === id);
             const details = element("details");
@@ -401,7 +518,7 @@ function mountScientificReview(explorer) {
             details.open = Boolean(previous);
             const relation = select(details, "relation", relations, previous?.relation, id + ":relation");
             const rationale = area(details, "pairRationale", previous?.rationale, id + ":pairRationale");
-            form.append(details);
+            additional.append(details);
             return {id, relation, rationale, details};
         });
         function renderErrors(draft, reveal = false) {
@@ -421,12 +538,14 @@ function mountScientificReview(explorer) {
                 else control.removeAttribute("aria-invalid");
             }
             if (reveal) {
+                if ([...requiredFields].some(([key, field]) => errors.has(key) && more.contains(field.control))) more.open = true;
                 for (const {id, details} of pairs) {
                     if (errors.has(id + ":relation") || errors.has(id + ":pairRationale")) details.open = true;
                 }
             }
         }
-        form.addEventListener("input", () => {
+        form.addEventListener("input", event => {
+            if (event.target.closest("form")) return;
             const draft = Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value]));
             draft.record_id = row.id;
             draft.record_type = row.kind;
@@ -452,6 +571,7 @@ function mountScientificReview(explorer) {
     function show(id) {
         const detail = get("detail");
         detail.replaceChildren();
+        get("raw-sources").replaceChildren();
         const row = rows.get(id);
         if (!row) {
             detail.append(element("p", message("review.select-record")));
@@ -478,32 +598,42 @@ function mountScientificReview(explorer) {
             return;
         }
         const {catalog_records: records, prior_decision: prior, sources} = packet.packets[id];
-        const instance = records.instances.find(item => item.instance?.id === id);
-        const title = row.kind === "SQI" ? instance?.instance?.question : records.question?.question;
-        detail.append(element("h3", id), element("p", title ?? message("review.missing")), catalogLink(id));
-        if (row.kind === "SQI") {
-            detail.append(document.createTextNode(" · "), catalogLink(row.question_id));
-        }
-        detail.append(element("p", formatMessage("review.classification", {
+        const title = questionText(row, records);
+        const heading = element("h3", title ?? message("review.missing"));
+        heading.className = "review-question";
+        const record = element("div");
+        record.append(element("span", id), " · ", catalogLink(id));
+        if (row.kind === "SQI") record.append(" · ", catalogLink(row.question_id));
+        detail.append(heading, record, element("p", formatMessage("review.classification", {
             objective: row.objective_id, domains: row.domain_ids.join(", "), status: row.review_status,
         })));
+        const body = element("div");
+        body.className = "review-record-body";
+        const evidence = element("div");
+        evidence.className = "review-evidence";
+        if (canDraft(row)) body.append(decisionForm(row));
+        else if (packet.revision.status !== "evidence-drift") body.append(element("p", message("review.withheld")));
+        body.append(evidence);
+        detail.append(body);
+        const rawSources = element("div");
+        rawSources.append(element("h4", message("review.raw-sources")));
         const scope = packet.session.scope.include.find(item => item.id === id);
-        const note = row.kind === "SQI" ? instance?.instance?.binding_notes : records.question?.review_note;
-        detail.append(section(message("review.context"), {
+        const note = row.kind === "SQI" ? records.instances.find(item => item.instance?.id === id)?.instance?.binding_notes : records.question?.review_note;
+        evidence.append(section(message("review.context"), {
             [message("review.rationale")]: scope?.rationale,
             [message("review.limitations")]: note,
             [message("review.prior")]: prior,
         }, true));
-        detail.append(section(message("review.vocabulary"), {
+        evidence.append(section(message("review.vocabulary"), {
             [labels.objective]: records.objective, [labels.domain]: records.domains,
             [message("review.patterns")]: records.patterns,
         }));
-        detail.append(section(message("review.signature"), records.question?.signature, row.kind === "SQ"));
+        evidence.append(section(message("review.signature"), records.question?.signature, row.kind === "SQ"));
         for (const related of records.related_questions) {
             const relatedId = related.question?.id;
             const panel = section(formatMessage("review.related", {id: relatedId ?? ""}), related);
             if (/^SQ-\d+$/.test(relatedId)) panel.append(catalogLink(relatedId));
-            detail.append(panel);
+            evidence.append(panel);
         }
         for (const entry of records.instances) {
             const instanceId = entry.instance?.id ?? entry.id ?? id;
@@ -516,24 +646,32 @@ function mountScientificReview(explorer) {
                     panel.append(" · ", link(message("review.open-instance"), "#review-" + instanceId));
                 }
             }
-            panel.append(sourceLinks({...entry.sources, runner: entry.execution?.runner_source}));
-            detail.append(panel);
+            panel.append(sourceLinks({runner: entry.execution?.runner_source}));
+            const links = sourceLinks(entry.sources);
+            if (links.childElementCount) {
+                if (packet.chunks) rawSources.append(element("p", instanceId), links);
+                else panel.append(links);
+            }
+            evidence.append(panel);
         }
-        detail.append(section(message("review.findings"), findings(id)), sourceLinks(sources));
-        if (canDraft(row)) detail.append(decisionForm(row));
-        else if (packet.revision.status !== "evidence-drift") {
-            detail.append(element("p", message("review.withheld")));
-        }
+        evidence.append(section(message("review.findings"), findings(id)));
+        (packet.chunks ? rawSources : evidence).append(sourceLinks(sources));
+        if (packet.chunks) get("raw-sources").append(rawSources);
     }
 
     function route(fragment) {
         const id = fragment.startsWith("review-") ? fragment.slice("review-".length) : "";
         if (!packet) return undefined;
-        if (active !== id) {
-            active = id;
-            updateQueue();
-            show(id);
+        const kind = rows.get(id)?.kind;
+        const changed = active !== id;
+        const switchType = kind && queueType !== kind;
+        if (switchType) {
+            queueType = kind;
+            queueTypes[kind].input.checked = true;
         }
+        active = id;
+        if (changed || switchType) updateQueue();
+        if (changed) show(id);
         return rows.has(id) ? get("detail") : undefined;
     }
 
@@ -555,6 +693,22 @@ function mountScientificReview(explorer) {
         get("filters").append(label);
     }
 
+    for (const kind of Object.keys(statuses)) {
+        const label = element("label");
+        const input = element("input");
+        input.type = "radio";
+        input.name = "review-queue-type";
+        input.value = kind;
+        const caption = element("span");
+        label.append(input, caption);
+        get("queue-types").append(label);
+        queueTypes[kind] = {input, caption};
+        input.addEventListener("change", () => {
+            queueType = kind;
+            updateQueue();
+        });
+    }
+
     async function openPacket(load, hosted) {
         const request = ++loadRequest;
         try {
@@ -569,6 +723,13 @@ function mountScientificReview(explorer) {
             packet = data;
             get("submit").hidden = !hosted;
             rows = nextRows;
+            const counts = {SQ: 0, SQI: 0};
+            for (const row of rows.values()) counts[row.kind]++;
+            queueType = counts.SQ ? "SQ" : "SQI";
+            for (const [kind, {input, caption}] of Object.entries(queueTypes)) {
+                input.checked = kind === queueType;
+                caption.textContent = typeLabel(kind, counts[kind]);
+            }
             drafts.clear();
             showValidation = false;
             validationSummary([]);
@@ -604,6 +765,12 @@ function mountScientificReview(explorer) {
     const hosted = get("hosted");
     hosted.hidden = !explorer.hosted_review || !window.isSecureContext || location.protocol === "file:";
     get("hosted-help").hidden = hosted.hidden;
+    get("local-help").hidden = !hosted.hidden;
+    if (!hosted.hidden) {
+        const debug = get("debug");
+        debug.hidden = false;
+        debug.append(get("manual-controls"), get("raw-sources"));
+    }
     hosted.addEventListener("click", () => openPacket(() => fetchReview("index.json"), true));
 
     const dialog = get("submit-dialog");

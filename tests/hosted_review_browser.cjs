@@ -34,6 +34,10 @@ async function main() {
                 requests.push(JSON.parse(url.searchParams.get("review-decisions")));
                 return route.fulfill({body: "Prefilled GitHub issue"});
             });
+            await context.route("https://api.github.com/users/octocat", route =>
+                route.fulfill({json: {login: "octocat", name: "The Octocat"}}));
+            await context.route("https://api.github.com/users/ghost", route =>
+                route.fulfill({json: {login: "ghost", name: null}}));
             const page = await context.newPage();
             const errors = [];
             page.on("pageerror", error => errors.push(error.message));
@@ -41,17 +45,78 @@ async function main() {
             await page.getByRole("button", {name: "Load catalog"}).click();
             await page.getByText("Review packet opened.", {exact: true}).waitFor();
             assert.match(await page.locator("#review-source").textContent(), new RegExp(index.session.source_sha));
-            assert.equal(await page.locator("#review-queue a").count(), index.queue.length);
+            assert.equal(await page.locator("#review-queue a").count(), index.queue.filter(row => row.kind === "SQ").length);
             assert.deepEqual(paths.filter(path => path.startsWith("review/")), ["review/index.json"]);
+            const debug = page.locator("#review-debug");
+            assert(!(await debug.evaluate(node => node.open)));
+            assert(!(await page.getByText("Open review packet", {exact: true}).isVisible()));
+            assert(await page.getByRole("button", {name: "Save progress"}).isVisible());
+            assert(await page.locator("#review-queue .review-preview").first().isVisible());
+            const progress = page.locator("#review-progress");
+            assert.match(await progress.textContent(), /Saved catalog.*pending [1-9]/);
+            assert.doesNotMatch(await progress.textContent(), /approved 0|deferred 0/);
+            const dates = [];
             for (const [id, disposition] of [[sq, "reviewed"], [sqi, "deferred"]]) {
+                if (id === sqi) {
+                    await page.getByRole("radio", {name: /^SQs/}).focus();
+                    await page.keyboard.press("ArrowRight");
+                    assert(await page.getByRole("radio", {name: /^SQIs/}).isChecked());
+                }
                 await page.locator("#review-queue").getByRole("link", {name: id, exact: true}).click();
                 const detail = page.locator("#review-detail");
+                const heading = detail.getByRole("heading", {level: 3});
+                await heading.waitFor();
+                assert.notEqual(await heading.textContent(), id);
+                assert(await detail.getByRole("heading", {name: "Draft decision"}).isVisible());
+                assert(!(await detail.getByLabel("Reviewer", {exact: true}).isVisible()));
+                if (id === sq) {
+                    await detail.getByText("No GitHub account selected", {exact: true}).waitFor();
+                    await detail.getByText("GitHub account", {exact: true}).click();
+                    await detail.getByLabel("GitHub handle").fill("ghost");
+                    await detail.getByRole("button", {name: "Select account"}).click();
+                    await detail.getByText("Selected account · @ghost", {exact: true}).waitFor();
+                    await detail.getByLabel("GitHub handle").fill("octocat");
+                    await detail.getByRole("button", {name: "Select account"}).click();
+                    await detail.getByText("Selected account · The Octocat (@octocat)", {exact: true}).waitFor();
+                }
+                await detail.getByText("More decision fields", {exact: true}).click();
+                const reviewer = detail.getByLabel("Reviewer", {exact: true});
+                const date = detail.getByLabel("Decision date");
+                assert.equal(await reviewer.inputValue(), "@octocat");
+                assert(!(await reviewer.isEditable()));
+                assert(!(await date.isEditable()));
+                dates.push(await date.inputValue());
+                assert.match(dates.at(-1), /^\d{4}-\d{2}-\d{2}$/);
+                await detail.getByText("More decision fields", {exact: true}).click();
                 await detail.getByLabel("Proposed disposition").selectOption(disposition);
                 await detail.getByLabel("Evidence references").fill(id + " pinned packet");
                 await detail.getByLabel("Rationale", {exact: true}).fill("Maintainer test for the hosted workflow.");
             }
             assert.deepEqual(paths.filter(path => /^review\/[a-f0-9]{64}\.json$/.test(path)),
                 [sq, sqi].map(id => "review/" + index.chunks[id] + ".json"));
+            assert.match(await progress.textContent(), /Local draft dispositionsreviewed 1.*Local draft dispositionsdeferred 1/);
+            assert.equal(await page.locator('#review-detail a[href*="/catalog/"]').count(), 0);
+            const download = page.waitForEvent("download");
+            await page.getByRole("button", {name: "Save progress"}).click();
+            const saved = JSON.parse(readFileSync(await (await download).path()));
+            assert.equal(saved.progress.decisions[1].date, dates[1]);
+            saved.progress.decisions[1].date = "2024-02-29";
+            const restored = await context.newPage();
+            await restored.goto(origin + "/bioprocess-sq/index.html#review-" + sqi);
+            await restored.getByRole("button", {name: "Load catalog"}).click();
+            await restored.getByRole("heading", {name: "Draft decision"}).waitFor();
+            assert(await restored.getByRole("radio", {name: /^SQIs/}).isChecked());
+            await restored.locator("#review-debug summary").click();
+            assert(await restored.locator('#review-debug a[href*="/catalog/"]').first().isVisible());
+            await restored.getByLabel("Import draft JSON").setInputFiles({
+                name: "progress.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(saved)),
+            });
+            await restored.getByText("Drafts imported.", {exact: true}).waitFor();
+            await restored.getByText("More decision fields", {exact: true}).click();
+            assert.equal(await restored.getByLabel("Decision date").inputValue(), "2024-02-29");
+            assert.equal(await restored.getByLabel("Reviewer", {exact: true}).inputValue(), "@octocat");
+            assert(await restored.getByText("Selected account · @octocat", {exact: true}).isVisible());
+            await restored.close({runBeforeUnload: false});
             await page.getByRole("button", {name: "Submit for review"}).click();
             const dialog = page.getByRole("dialog");
             const first = dialog.getByRole("checkbox", {name: sq + " · reviewed"});

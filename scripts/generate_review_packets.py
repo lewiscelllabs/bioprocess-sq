@@ -231,6 +231,8 @@ def assemble(root, manifest, catalog, datasets, refs):
             "objective_id": objective_id, "domain_ids": domain_ids, "pattern_ids": pattern_ids,
             "review_status": records[record_id]["review_status"],
         }
+        if record_id not in withheld:
+            row["question_preview"] = " ".join(records[record_id]["question"].split())[:160]
         queue.append(row)
         related = [
             {"assessment": pair, "assessment_status": pair_document["status"], "question": questions[other]}

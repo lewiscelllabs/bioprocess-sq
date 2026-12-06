@@ -44,7 +44,7 @@ async function main() {
             await page.getByText("Could not load a hosted review", {exact: false}).waitFor();
             await load.click();
             await page.getByText("Review packet opened.", {exact: true}).waitFor();
-            assert.equal(await page.locator("#review-queue a").count(), index.queue.length);
+            assert.equal(await page.locator("#review-queue a").count(), index.queue.filter(row => row.kind === "SQ").length);
             assert.deepEqual(files.filter(path => path.startsWith("/review/")), ["/review/index.json"]);
 
             const detail = page.locator("#review-detail");
@@ -61,9 +61,11 @@ async function main() {
             assert.equal(await detail.getByLabel("Proposed disposition").count(), 0);
             await detail.getByRole("button", {name: "Retry evidence"}).click();
             await edit(sq, "reviewed");
+            await page.locator('#review-queue-types input[value="SQI"] + span').click();
             await select(sqi);
             await edit(sqi, "deferred");
             const download = page.waitForEvent("download");
+            await page.locator("#review-debug summary").click();
             await page.getByRole("button", {name: "Download draft JSON"}).click();
             const draftPath = join(directory, "large-draft.json");
             await (await download).saveAs(draftPath);
