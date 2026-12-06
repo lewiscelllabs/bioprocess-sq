@@ -12,13 +12,14 @@ function mountScientificReview() {
         pairRationale: message("review.pair-rationale"),
     };
     const maxBytes = 5 * 1024 * 1024;
-    const recordId = /^SQI?-\d+$/;
+    const recordId = /^SQI?-\d{4,}$/;
     const sha = /^[0-9a-f]{40}$/;
     const statuses = {SQ: ["pending", "reviewed", "approved"], SQI: ["pending", "approved", "rejected"]};
     const relations = ["equivalent", "narrower", "broader", "partial_overlap", "distinct", "deferred", "disputed"];
     const drafts = new Map();
     const filters = {};
     let packet, rows, active, dirty = false, loadRequest = 0;
+    let showValidation = false;
 
     function element(tag, value) {
         const node = document.createElement(tag);
@@ -98,7 +99,7 @@ function mountScientificReview() {
     function candidates(row) {
         if (row.kind !== "SQ") return [];
         const related = packet.packets[row.id].catalog_records.related_questions;
-        return [...new Set(related.map(item => item.question?.id).filter(id => /^SQ-\d+$/.test(id) && id !== row.id))];
+        return [...new Set(related.map(item => item.question?.id).filter(id => /^SQ-\d{4,}$/.test(id) && id !== row.id))];
     }
 
     function options(select, values, blank) {
@@ -157,7 +158,7 @@ function mountScientificReview() {
         });
         get("unsaved").textContent = dirty ? message("review.unsaved") :
             decisions.length ? message("review.in-memory") : "";
-        get("export").disabled = decisions.length === 0;
+        get("export").disabled = get("save").disabled = decisions.length === 0;
     }
 
     function values(value) {
@@ -207,7 +208,7 @@ function mountScientificReview() {
         return list;
     }
 
-    function validDecision(draft) {
+    function normalizeDraft(draft) {
         const row = rows.get(draft.record_id);
         assert(row && canDraft(row) && draft.record_type === row.kind && packet.session.reviewers.includes(draft.reviewer) &&
             typeof draft.date === "string" && (/^\d{4}-\d\d-\d\d$/.test(draft.date) || !draft.date) &&
@@ -230,48 +231,129 @@ function mountScientificReview() {
         };
     }
 
+    // Complete-decision rules from schemas/review-decisions.schema.json.
+    // Progress imports use normalizeDraft so incomplete work can be resumed.
+    function decisionErrors(draft) {
+        const errors = new Map();
+        const requireText = (key, value) => {
+            if (!nonempty(value)) errors.set(key, message("review.required-error"));
+        };
+        for (const key of ["reviewer", "decision", "rationale", "evidence"]) requireText(key, draft[key]);
+        const date = new Date(draft.date + "T00:00:00Z");
+        if (!Number.isFinite(date.getTime()) || draft.date.startsWith("0000") ||
+            date.toISOString().slice(0, 10) !== draft.date) {
+            errors.set("date", message("review.date-error"));
+        }
+        for (const pair of draft.equivalence) {
+            requireText(pair.candidate_id + ":relation", pair.relation);
+            requireText(pair.candidate_id + ":pairRationale", pair.rationale);
+        }
+        return errors;
+    }
+
+    function validationSummary(decisions) {
+        const list = get("validation-list");
+        list.replaceChildren();
+        for (const draft of decisions) {
+            const errors = decisionErrors(draft);
+            if (!errors.size) continue;
+            const fields = [...errors.keys()].map(key => {
+                const [id, field] = key.split(":");
+                return field ? labels[field] + " (" + id + ")" : labels[id];
+            });
+            const item = element("li");
+            item.append(link(draft.record_id, "#review-" + draft.record_id), " · " + fields.join(", "));
+            list.append(item);
+        }
+        get("validation-summary").hidden = !list.childElementCount;
+        return !list.childElementCount;
+    }
+
     function decisionForm(row) {
         const initial = drafts.get(row.id);
         const form = element("div");
         form.className = "review-form";
         const fields = {};
-        function field(container, key, control, value) {
-            const label = element("label", labels[key]);
+        const requiredFields = new Map();
+        function field(container, key, control, value, validationKey) {
+            const label = element("label");
+            const title = element("span", labels[key]);
             control.setAttribute("aria-label", labels[key]);
+            label.append(title);
+            if (validationKey) {
+                const marker = element("span", " *");
+                marker.className = "review-validation";
+                marker.setAttribute("aria-hidden", "true");
+                title.append(marker);
+                const error = element("span");
+                error.id = "review-error-" + validationKey.replace(":", "-");
+                error.className = "review-validation";
+                requiredFields.set(validationKey, {control, marker, error});
+            }
             control.value = value ?? "";
             label.append(control);
             container.append(label);
+            if (validationKey) container.append(requiredFields.get(validationKey).error);
             return control;
         }
-        function select(container, key, list, value, blank = true) {
+        function select(container, key, list, value, validationKey, blank = true) {
             const control = element("select");
             options(control, list, blank ? message("review.choose") : null);
-            return field(container, key, control, value);
+            return field(container, key, control, value, validationKey);
         }
-        function area(container, key, value) {
+        function area(container, key, value, validationKey) {
             const control = element("textarea");
             control.maxLength = 4000;
-            return field(container, key, control, value);
+            return field(container, key, control, value, validationKey);
         }
         form.append(element("h3", message("review.draft")), element("p", message("review.draft-help")));
-        fields.reviewer = select(form, "reviewer", packet.session.reviewers, initial?.reviewer ?? packet.session.reviewers[0], false);
+        fields.reviewer = select(form, "reviewer", packet.session.reviewers, initial?.reviewer ?? packet.session.reviewers[0], "reviewer", false);
         const date = element("input");
         date.type = "date";
-        fields.date = field(form, "date", date, initial?.date ?? new Date().toISOString().slice(0, 10));
-        fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision);
+        fields.date = field(form, "date", date, initial?.date ?? new Date().toISOString().slice(0, 10), "date");
+        fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision, "decision");
         for (const key of ["rationale", "evidence", "objections", "exclusions"]) {
-            fields[key] = area(form, key, initial?.[key]);
+            const required = ["rationale", "evidence"].includes(key);
+            fields[key] = area(form, key, initial?.[key], required ? key : undefined);
+            if (required) {
+                const help = element("p", key === "rationale" ? message("review.rationale-help") : message("review.evidence-help"));
+                help.id = "review-help-" + key;
+                form.append(help);
+            }
         }
         const pairs = candidates(row).map(id => {
             const previous = initial?.equivalence.find(pair => pair.candidate_id === id);
             const details = element("details");
-            details.append(element("summary", formatMessage("review.pair", {id})));
+            details.append(element("summary", formatMessage("review.pair", {id})),
+                element("p", message("review.pair-help")));
             details.open = Boolean(previous);
-            const relation = select(details, "relation", relations, previous?.relation);
-            const rationale = area(details, "pairRationale", previous?.rationale);
+            const relation = select(details, "relation", relations, previous?.relation, id + ":relation");
+            const rationale = area(details, "pairRationale", previous?.rationale, id + ":pairRationale");
             form.append(details);
-            return {id, relation, rationale};
+            return {id, relation, rationale, details};
         });
+        function renderErrors(draft, reveal = false) {
+            const errors = showValidation && draft ? decisionErrors(draft) : new Map();
+            const activePairs = new Set(draft?.equivalence.map(pair => pair.candidate_id));
+            for (const [key, {control, marker, error}] of requiredFields) {
+                const [id, pairField] = key.split(":");
+                control.required = !pairField || activePairs.has(id);
+                marker.hidden = !control.required;
+                error.textContent = errors.get(key) ?? "";
+                error.hidden = !errors.has(key);
+                const helpId = ["rationale", "evidence"].includes(key) ? "review-help-" + key : "";
+                const description = [helpId, errors.has(key) ? error.id : ""].filter(Boolean).join(" ");
+                if (description) control.setAttribute("aria-describedby", description);
+                else control.removeAttribute("aria-describedby");
+                if (errors.has(key)) control.setAttribute("aria-invalid", "true");
+                else control.removeAttribute("aria-invalid");
+            }
+            if (reveal) {
+                for (const {id, details} of pairs) {
+                    if (errors.has(id + ":relation") || errors.has(id + ":pairRationale")) details.open = true;
+                }
+            }
+        }
         form.addEventListener("input", () => {
             const draft = Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value]));
             draft.record_id = row.id;
@@ -282,7 +364,10 @@ function mountScientificReview() {
             drafts.set(row.id, draft);
             dirty = true;
             updateProgress();
+            renderErrors(draft);
+            if (showValidation) validationSummary([...drafts.values()]);
         });
+        renderErrors(initial, true);
         return form;
     }
 
@@ -389,6 +474,8 @@ function mountScientificReview() {
             packet = data;
             rows = nextRows;
             drafts.clear();
+            showValidation = false;
+            validationSummary([]);
             dirty = false;
             active = undefined;
             setFilters();
@@ -414,7 +501,8 @@ function mountScientificReview() {
         const input = event.target;
         const currentPacket = packet;
         try {
-            const data = await read(input.files[0]);
+            const file = await read(input.files[0]);
+            const data = file?.progress ?? file;
             assert(packet === currentPacket && packet.revision.status !== "evidence-drift");
             const expected = identity();
             if (Object.entries(expected).some(([key, value]) => JSON.stringify(data?.[key]) !== JSON.stringify(value))) {
@@ -424,15 +512,16 @@ function mountScientificReview() {
             assert(Array.isArray(data.decisions) && data.decisions.length <= rows.size);
             const imported = new Map();
             for (const dataRow of data.decisions) {
-                const draft = validDecision(dataRow);
+                const draft = normalizeDraft(dataRow);
                 assert(!imported.has(draft.record_id) && (!drafts.has(draft.record_id) ||
-                    JSON.stringify(validDecision(drafts.get(draft.record_id))) === JSON.stringify(draft)));
+                    JSON.stringify(normalizeDraft(drafts.get(draft.record_id))) === JSON.stringify(draft)));
                 imported.set(draft.record_id, draft);
             }
             for (const [id, draft] of imported) drafts.set(id, draft);
             if (imported.size) dirty = true;
             updateProgress();
             show(active);
+            if (showValidation) validationSummary([...drafts.values()]);
             feedback(message("review.imported"));
         } catch {
             feedback(message("review.import-error"));
@@ -441,25 +530,37 @@ function mountScientificReview() {
         }
     });
 
-    get("export").addEventListener("click", () => {
+    function download(progressOnly) {
         try {
-            const decisions = [...drafts.keys()].sort().map(id => validDecision(drafts.get(id)));
+            const decisions = [...drafts.keys()].sort().map(id => normalizeDraft(drafts.get(id)));
+            if (!progressOnly) {
+                showValidation = true;
+                if (!validationSummary(decisions)) {
+                    show(active);
+                    feedback("");
+                    get("validation-summary").focus();
+                    return;
+                }
+            }
             const data = {...identity(), decisions};
-            const file = new Blob([JSON.stringify(data, null, 2) + "\n"], {type: "application/json"});
+            const file = new Blob([JSON.stringify(progressOnly ? {progress: data} : data, null, 2) + "\n"], {type: "application/json"});
             assert(file.size <= maxBytes);
             const url = URL.createObjectURL(file);
             const anchor = link("", url);
-            anchor.download = "scientific-review-draft.json";
+            anchor.download = progressOnly ? "scientific-review-progress.json" : "scientific-review-draft.json";
             // The explorer router handles fragment links only.
             anchor.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             dirty = false;
             updateProgress();
-            feedback(message("review.exported"));
+            feedback(progressOnly ? message("review.saved") : message("review.exported"));
         } catch {
             feedback(message("review.export-error"));
         }
-    });
+    }
+
+    get("export").addEventListener("click", () => download(false));
+    get("save").addEventListener("click", () => download(true));
 
     window.addEventListener("beforeunload", event => {
         if (!dirty) return;

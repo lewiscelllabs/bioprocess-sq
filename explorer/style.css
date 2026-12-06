@@ -180,6 +180,9 @@ html { scroll-padding-top: 5rem; }
 #review-queue li { margin-block: .5rem; }
 #review-queue [aria-current] { font-weight: bold; }
 .review-form { display: grid; gap: .75rem; margin-block: 1rem; }
+.review-validation { color: #a12323; }
+.review-form [aria-invalid="true"] { outline: 2px solid #a12323; }
+#review-validation-summary { border: 2px solid #a12323; padding: .75rem; margin-block: 1rem; }
 .review-form textarea { box-sizing: border-box; width: 100%; min-height: 4rem; }
 #review-detail dt { font-weight: bold; }
 #review-detail dd { margin: 0 0 .5rem 1rem; }

@@ -503,10 +503,14 @@ review:
   title: Scientific Review Explorer
   tab: Scientific Review
   skip: Skip to scientific review
-  help: Open a locally generated review packet. Use an offline copy for packets with restricted content. Drafts live in this tab until you download them.
+  help: Open a locally generated review packet. Use an offline copy for packets with restricted content. Save progress to resume incomplete drafts later. Download draft JSON produces a validated file for patch preview.
   packet: Open review packet
   import: Import draft JSON
+  save: Save progress
   export: Download draft JSON
+  validation-title: Fix these review fields before downloading decisions
+  required-error: Enter a value.
+  date-error: Enter a valid decision date.
   queue: Scoped review queue
   objective: Objective
   domain: Domain
@@ -524,12 +528,14 @@ review:
   all: All
   no-findings: No findings
   no-matches: No matching records.
-  unsaved: Draft changes are in this tab. Download them before closing or replacing the packet.
+  unsaved: Draft changes are in this tab. Save or download them before closing or replacing the packet.
   in-memory: Drafts remain available in this tab.
   missing: Missing or unspecified
   choose: Choose a disposition
   draft: Draft decision
-  draft-help: Record your proposed decision and cite the pinned evidence. A reviewer name records attribution only. Authorized maintainers adjudicate decisions through Git review.
+  draft-help: Record your proposed decision. Fields marked with an asterisk are required. A reviewer name records attribution only. Authorized maintainers adjudicate decisions through Git review.
+  rationale-help: Explain why you chose this disposition, including when deferring a decision.
+  evidence-help: 'Name the source or section you inspected, for example “SQ-0127 review packet, forecast target and temporal scope.” Cite SQ-0128 only if your decision relies on comparing the pair.'
   select-record: Choose a record from the review queue.
   context: Review rationale, limitations and prior decision
   limitations: Catalog notes and limitations
@@ -544,7 +550,8 @@ review:
   mismatch: Draft source, review name, scope or format version differs from the open packet.
   imported: Drafts imported.
   import-error: Could not import drafts. Check the record scope, allowed dispositions, size, and conflicts with drafts already in this tab.
-  exported: Draft download requested. Keep the file within the authorized review audience.
+  saved: Progress download requested. Import this file with the same packet to resume work.
+  exported: Validated decision download requested. Keep the file within the authorized review audience.
   export-error: Could not export drafts. Check their format and the 5 MiB size limit.
   catalog-link:
     text: Open {id} in SQ Explorer
@@ -573,4 +580,5 @@ review:
   withheld: Evidence for this instance is withheld or unavailable. Open an authorized packet with its evidence before drafting a decision.
   vocabulary: Objective, domains and question patterns
   patterns: Question patterns
+  pair-help: Complete both fields if you record an equivalence decision for this pair.
   pair-rationale: Equivalence rationale
