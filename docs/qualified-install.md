@@ -40,6 +40,17 @@ Git repository history and platform state need separate migration plans. Invento
 5. **Qualify build and publishing.** Verify the runner can reach approved Git, API, action, package, and browser dependency sources. Run catalog validation. Enable the approved publishing configuration and deploy to staging. Confirm the publication serves the pinned review bundle, evidence links, and expected visibility.
 6. **Qualify the handoff before cutover.** Run the checks below using a staging target and public-cleared or synthetic examples suitable for that target. Switch the explorer to the destination intake form only after the checks pass. Disable the superseded automated intake route at cutover to prevent duplicate processing.
 
+## GitHub.com explorer deployment variables
+
+In the **public catalog repository**, go to **Settings → Secrets and variables → Actions → Variables**. Set these repository variables before running **Catalog validation** on `main`.
+
+| Variable | Value for Lewis CELL Labs | Effect |
+| --- | --- | --- |
+| `PUBLISH_EXPLORER` | `true` | Enables the workflow's GitHub Pages deployment from `main`. |
+| `REVIEW_INTAKE_REPO` | `lewiscelllabs/bioprocess-sq-review-intake` | Directs **Submit for review** to the configured private repository's **Moderator catalog review** form. Use the destination `owner/repository` for a transfer. An unset value leaves the legacy public form as the default. |
+
+The catalog workflow must include the private routing support from PR #86 before it can read `REVIEW_INTAKE_REPO`. After setting or changing either variable, run **Catalog validation** on `main` or verify a subsequent deployment from a push to `main`. Reload the deployed explorer and confirm **Submit for review** opens the configured intake repository and the expected form before submitting a review.
+
 ## GitHub.com publication App setup and troubleshooting
 
 1. As a `lewiscelllabs` organization owner, open **Organization settings →
