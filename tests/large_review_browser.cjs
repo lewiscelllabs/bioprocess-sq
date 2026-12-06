@@ -80,7 +80,7 @@ async function main() {
                 "scripts/preview_review_decisions.py", join(directory, "large-manifest.json"), draftPath,
             ], {encoding: "utf8", maxBuffer: 16 * 1024 * 1024});
             assert.match(patch, /\+ {2}review_status: reviewed/);
-            assert.doesNotMatch(patch, /diff --git a\/catalog\/instances.yaml/);
+            assert.match(patch, /\+ {2}review_status: deferred/);
             console.log(`Two-decision browser export: ${statSync(draftPath).size.toLocaleString("en-US")} bytes`);
 
             await page.goto(url + "#scientific-review");
