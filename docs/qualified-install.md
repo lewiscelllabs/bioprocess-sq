@@ -1,0 +1,67 @@
+# Qualified install proposal for Bioprocess SQ
+
+**Status:** Draft for IT review. Qualification is granted per installation after the acceptance checks pass and the evidence is signed off.
+
+## Scope
+
+Install or relocate two repositories and their review workflow. The catalog repository holds catalog source, validation, and the static explorer. The restricted intake repository holds moderator issue forms and the workflow that proposes catalog pull requests. The catalog may be public on GitHub.com or restricted on an internal installation. Keep intake private. See the [maintainer manual](maintainer-manual.md) for routine operations.
+
+## Deployment profiles
+
+| Profile | Intended use | Qualification boundary |
+| --- | --- | --- |
+| GitHub.com | Deployment or transfer within GitHub.com | Validate the destination repositories, Pages, issue form, Actions, GitHub App installation, and merge rules. Local intake tests have passed. Record a live test result for the destination. |
+| GitHub Enterprise Server or another behind-firewall platform | Internal catalog, intake, and explorer | Record the exact platform and release. Qualify Issues and form prefilling, Apps and installation tokens, Actions and runners, and authenticated static publishing. The current workflow contains GitHub.com hosts and repository names. Treat internal deployment as a port until those settings are configurable and the target passes this protocol. |
+
+For GitHub Enterprise Server, verify the target release's Actions, runner, artifact storage, and Pages capabilities. If using GitHub Connect to obtain public actions, verify outbound connectivity from the server and runners. For restricted egress, arrange approved internal copies of actions and dependency sources and qualify them on the intended runner. Document any approved alternate static hosting and verify its access controls. [GitHub Connect requirements](https://docs.github.com/en/enterprise-server@latest/admin/managing-github-actions-for-your-enterprise/managing-access-to-actions-from-githubcom/enabling-automatic-access-to-githubcom-actions-using-github-connect)
+
+## Installation record
+
+Capture these values without recording secret material.
+
+| Record | Values |
+| --- | --- |
+| Target | Environment name, platform and version, web/API/Git base URLs, site URL and visibility policy |
+| Repositories | Catalog and intake owner/name, visibility, default branches, baseline SHAs and release tags |
+| Access | Repository administrators, reviewer team and outside collaborator grants, effective intake access, CODEOWNERS, required checks and bypass rules |
+| Automation | Runner labels and versions, Git, Python, Node and Chromium versions, action refs, dependency mirrors, artifact storage and retention |
+| Integration | App owner and ID, installation ID and target repo, granted permissions, variable/secret **names**, rotation owner |
+| Data continuity | Which branches, tags, open PRs, issues, decision audits, artifacts, and issue-to-PR mappings must be retained. Record any known gaps. |
+| Execution | Installer, independent verifier, dates, approved change record, evidence location and rollback owner |
+
+Git repository history and platform state need separate migration plans. Inventory issues, PRs, settings, secrets, runner registrations, and App installations explicitly. Use the approved migration tooling for the target and verify its coverage before cutover.
+
+## Install and configure
+
+1. **Stage the repositories.** Create the destination repositories with their approved visibility. Keep incoming intake processing and publishing inactive while staging. Transfer approved refs and release tags, verify baseline SHAs, then import needed issue and PR history under the approved visibility policy. Retain a read-only source or an authorized backup for rollback.
+2. **Check destination configuration.** Review the explorer submission URL and template, catalog links, intake checkout repository and pinned validator SHA, trusted event repository ID or name, Git/API endpoints, App token target, Pages path, and runner labels. Record every override. Resolve source-specific assumptions before enabling automation. For an internal catalog, verify the validator can read the approved catalog during checkout and application, and verify what the audit and site may disclose.
+3. **Configure permissions and merge checks.** Grant approved reviewers Read access to intake and restrict workflow changes and credential management to maintainers. Verify inherited grants and access for any external test reviewer. Require catalog PRs and the catalog validation check on the target default branch. Record the sign-off policy actually enabled and keep the publication App off bypass lists.
+4. **Provision the publication App.** Use an organization-owned GitHub App on the destination. Install it only on the catalog repository, with Contents and Pull requests Read and write. The private workflow uses the intake token for replies. Set `CATALOG_REVIEW_APP_ID` as a variable and `CATALOG_REVIEW_APP_PRIVATE_KEY` as a secret in destination intake. Generate destination credentials through the approved process. Record the secret location and owner in the installation record.
+5. **Qualify build and publishing.** Verify the runner can reach approved Git, API, action, package, and browser dependency sources. Run catalog validation. Enable the approved publishing configuration and deploy to staging. Confirm the publication serves the pinned review bundle, evidence links, and expected visibility.
+6. **Qualify the handoff before cutover.** Run the checks below using a staging target and public-cleared or synthetic examples suitable for that target. Switch the explorer to the destination intake form only after the checks pass. Disable the superseded automated intake route at cutover to prevent duplicate processing.
+
+## Acceptance evidence
+
+Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SHA, and links to test runs or screenshots. Tests must run against the intended installation.
+
+| Check | Expected result |
+| --- | --- |
+| Catalog and site | Validation passes. The explorer loads the expected deployed commit and opens a pending SQ and SQI with their evidence. The site's access boundary matches policy. |
+| Access boundary | An authorized reviewer can open a private intake issue. An account without a grant cannot access that intake or create an issue there. |
+| Submission | The explorer prefills the destination issue form. Submitting a cleared deferral creates one catalog PR and returns its link in a private reply. The audit credits the GitHub issue author. |
+| Disclosure | The target PR contains only the cleared decisions and expected generated changes. Private issue URLs, unrelated issue text and credentials do not appear in PRs, artifacts or exposed logs. |
+| Idempotency | A repeat of the same decision by the same reviewer links to the same PR. |
+| Rejection | A stale or out-of-scope payload returns a useful private error and creates no new proposal. |
+| Merge boundary | Required checks and configured sign-off apply before merge. A test PR can be closed after inspection without changing the catalog. |
+| Restore and rollback | A saved review can be restored against its matching snapshot. The operator can restore the previous explorer route and pause destination automation using the documented rollback controls. |
+
+## Cutover and rollback record
+
+Before switching the live link, record the last known-good explorer build, prior intake route, and pending proposals. In case of failure, pause destination intake, restore the last known-good site and approved intake route, and inventory proposals created during the attempted cutover. Reconcile them before retrying so proposals are processed once. Revoke destination credentials if abandoning the installation.
+
+| Sign-off | Name | Date | Result or evidence |
+| --- | --- | --- | --- |
+| Installer |  |  |  |
+| Repository or security administrator |  |  |  |
+| Independent workflow verifier |  |  |  |
+| Release or service owner |  |  |  |
