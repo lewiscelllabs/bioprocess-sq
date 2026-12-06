@@ -70,6 +70,8 @@
           "review_status": {
             "enum": [
               "pending",
+              "reviewed",
+              "deferred",
               "approved",
               "rejected"
             ]

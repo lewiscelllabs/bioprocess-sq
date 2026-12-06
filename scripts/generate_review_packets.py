@@ -23,6 +23,7 @@ MAX_BROWSER_NODES = 150000
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/lewiscelllabs/bioprocess-sq"
 COLLECTIONS = ("objectives", "domains", "patterns", "questions", "instances", "evaluations", "supporting")
+REVIEW_STATUSES = ("pending", "reviewed", "deferred", "approved", "rejected")
 PAIRS = "review/pair_assessments.yaml"
 DATASETS = "benchmarks/datasets.yaml"
 BENCHMARK_FILES = {"scripts/benchmark_evidence.py", DATASETS}
@@ -95,9 +96,6 @@ def validate_manifest(manifest, records):
     for row in unique_index(manifest["prior_decisions"], "prior_decisions").values():
         if row["id"] not in included:
             raise ValueError(f"Prior decision outside included scope: {row['id']}")
-        if (row["id"].startswith("SQI-") and row["decision"] == "reviewed"
-                or row["id"].startswith("SQ-") and row["decision"] == "rejected"):
-            raise ValueError(f"Invalid prior decision for {row['id']}")
     return included, excluded
 
 
@@ -442,7 +440,7 @@ def main():
     parser.add_argument("--kind", choices=("SQ", "SQI"))
     parser.add_argument("--objective")
     parser.add_argument("--domain")
-    parser.add_argument("--review-status", choices=("pending", "reviewed", "approved", "rejected"))
+    parser.add_argument("--review-status", choices=REVIEW_STATUSES)
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--hosted-bundle", type=Path, metavar="DIR",
                         help="Write a hosted review index and on-demand evidence chunks to a new directory")

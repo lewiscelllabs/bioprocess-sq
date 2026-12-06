@@ -4,7 +4,7 @@
     "SQI-0001": {
       "dataset_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
       "evaluation_sha256": "055278613c3bb5caa439810de4f46a1f9b88a1a262ef91ad1561d749485622dc",
-      "instance_sha256": "e7a48dd97ad1490e2e0625f2d8f8b0efd116704b21fa4594b5d80a0c54a71420"
+      "instance_sha256": "41a3e52845acbf7585ead3bbd8aa1dbc7f37cb4b1958a5f9f3554baf4c4666d3"
     },
     "SQI-0002": {
       "dataset_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",

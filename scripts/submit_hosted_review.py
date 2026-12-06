@@ -83,19 +83,20 @@ def prepare_inputs(request, login):
     return export, digest
 
 
-def make_patch(repo, export, login, comparison, issue_url=None):
+def make_patch(repo, export, login, comparison, issue_url=None, *, legacy=False):
     try:
         git(repo, "merge-base", "--is-ancestor", export["source_sha"], comparison)
     except ValueError:
         raise SubmissionError("This catalog revision is unavailable on main. Reload the current catalog.") from None
-    manifest = public_manifest(repo, export["source_sha"], login, export["review_name"])
+    manifest = public_manifest(repo, export["source_sha"], login, export["review_name"], legacy=legacy)
     if manifest["catalog_version"] != export["catalog_version"]:
         raise SubmissionError("The submitted catalog version differs from the pinned revision. Reload the catalog.")
     selected = set(export["scope_ids"])
     manifest["scope"]["include"] = [row for row in manifest["scope"]["include"] if row["id"] in selected]
+    manifest["prior_decisions"] = [row for row in manifest["prior_decisions"] if row["id"] in selected]
     if len(manifest["scope"]["include"]) != len(selected):
-        raise SubmissionError("One or more records are outside the public pending queue. Reload the catalog.")
-    return preview(repo, encoded(manifest), encoded(export), comparison, submission_issue=issue_url)
+        raise SubmissionError("One or more records are outside the public review scope. Reload the catalog.")
+    return preview(repo, encoded(manifest), encoded(export), comparison, submission_issue=issue_url, legacy=legacy)
 
 
 def apply_and_validate(repo, patch):
@@ -117,12 +118,16 @@ def verify_branch(repo, ref, export, login):
         commit, parent = ancestry
         git(repo, "merge-base", "--is-ancestor", parent, f"origin/{BASE}")
         audit = git(repo, "show", f"{commit}:{audit_path(export['review_name'])}").decode()
-        original_issue = load_json(audit.split("```json\n", 1)[1].rsplit("\n```", 1)[0])["submission_issue"]
+        record = load_json(audit.split("```json\n", 1)[1].rsplit("\n```", 1)[0])
+        original_issue = record["submission_issue"]
         if not isinstance(original_issue, str) or not re.fullmatch(
             rf"https://github\.com/{REPOSITORY}/issues/[1-9][0-9]*", original_issue
         ):
             raise ValueError("Invalid review issue")
-        patch = make_patch(repo, export, login, parent, original_issue)
+        # Older retained PRs used an audit-only Pending/Deferred policy. Rebuild
+        # that tree only when verifying a retry, never for a new proposal.
+        patch = make_patch(repo, export, login, parent, original_issue,
+                           legacy="status_policy_version" not in record)
         with TemporaryDirectory(prefix="verify-review-") as directory:
             checkout = Path(directory) / "checkout"
             git(repo, "worktree", "add", "--quiet", "--detach", str(checkout), parent)

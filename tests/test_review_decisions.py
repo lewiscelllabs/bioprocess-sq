@@ -83,6 +83,7 @@ class DecisionPreviewTest(unittest.TestCase):
         )
         instances_before["SQI-0132"]["review_status"] = "rejected"
         instances_before["SQI-0002"]["review_status"] = "approved"
+        instances_before["SQI-0001"]["review_status"] = "deferred"
         update_metadata(self.repo / "catalog", "0.4.0", "approved-subset")
         self.assertEqual(questions_before["SQ-0001"]["review_status"], "approved")
         self.assertEqual(questions_before["SQ-0002"]["review_status"], "pending")
@@ -96,13 +97,15 @@ class DecisionPreviewTest(unittest.TestCase):
         self.assertEqual(human["subject_id"], "SQ-0127")
         self.assertEqual(pairs_before, pairs)
 
-    def test_withheld_approval_does_not_change_a_deferred_instance(self):
+    def test_deferral_persists_with_prior_status_in_the_audit(self):
         patch = self.preview()
         self.assertIn(b"+  review_status: reviewed", patch)
-        self.assertNotIn(b"diff --git a/catalog/instances.yaml", patch)
+        self.assertIn(b"+  review_status: deferred", patch)
+        self.assertIn(b'"status_before": "pending"', patch)
 
     def test_approval_does_not_propagate_to_child(self):
         self.question["decision"] = "approved"
+        self.export["decisions"] = [self.question]
         patch = self.preview()
         self.assertIn(b"+  review_status: approved", patch)
         self.assertNotIn(b"diff --git a/catalog/instances.yaml", patch)
@@ -112,7 +115,7 @@ class DecisionPreviewTest(unittest.TestCase):
             ("reviewer", "Unassigned reviewer", "not assigned"),
             ("record_id", "SQ-0002", "out-of-scope"),
             ("evidence", "  ", "incomplete"),
-            ("decision", "rejected", "invalid"),
+            ("decision", "invalid", "invalid"),
             ("date", "2026-02-30", "invalid"),
             ("supersedes", "SQ-0128", "additionalProperties"),
             ("equivalence", self.question["equivalence"] * 2, "conflicting"),
@@ -160,7 +163,11 @@ class DecisionPreviewTest(unittest.TestCase):
         self.pin()
         with self.assertRaisesRegex(ValueError, "Prior approval"):
             self.preview()
-        self.question["decision"] = "deferred"
+        for status in ("pending", "deferred", "rejected"):
+            self.question["decision"] = status
+            with self.assertRaisesRegex(ValueError, "Prior approval"):
+                self.preview()
+        self.question["decision"] = "approved"
         self.assertNotIn(b"diff --git a/catalog/questions.yaml", self.preview())
 
 
