@@ -14,7 +14,7 @@ Use **Save progress** for incomplete work. To resume, load the matching catalog 
 
 ### Use private moderator intake when configured
 
-Open **Submit for review → Open GitHub issue** and sign in with an account that can access the private intake repo. If GitHub shows a 404, check the signed-in account or ask a maintainer for access. Confirm that the selected decisions, rationale and evidence references are cleared to appear in the public catalog and audit, then click **Create issue**. Check the private issue for the public PR link or validation feedback. The workflow uses the issue author as the verified reviewer. **Save progress** downloads a local file and does not submit an issue.
+Open **Submit for review → Open GitHub issue** and sign in with an account that can access the private intake repo. If GitHub shows a 404, check the signed-in account or ask a maintainer for access. Confirm that the selected decisions, rationale and evidence references are cleared to appear in the public catalog and audit, then check the required **Publication confirmation** box and click **Create issue**. GitHub’s issue form requires the checkbox. If an issue reaches intake without the checked confirmation, the workflow replies privately with a validation error before creating any public PR. Check the private issue for the public PR link or validation feedback. The workflow uses the issue author as the verified reviewer. **Save progress** downloads a local file and does not submit an issue.
 
 ### Enable legacy public submission
 
