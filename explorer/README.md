@@ -69,6 +69,12 @@ Catalog changes merged to `main` rebuild and redeploy automatically after valida
 
 Add **Open catalog explorer** to the repository README when the lab clears the announcement. The deployed project URL is publicly accessible and may be indexed.
 
+In an SQI’s **Evaluation plan**, select the path beside **Dataset ref** to open
+the exact file on GitHub. The link uses the build commit when available and
+falls back to `main` otherwise. Opening GitHub requires an internet connection.
+The downloaded explorer itself works offline. Evaluations without a dataset
+show **No dataset linked**.
+
 ## Benchmark Explorer
 
 Use the sticky **SQ Explorer** and **Benchmark Explorer** tabs to switch views.

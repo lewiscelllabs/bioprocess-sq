@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Link SQI evaluation dataset paths to their GitHub source at the explorer’s build revision.
+
 - Explain supporting questions, their separate counts, and why they have no Objective label in the SQ Explorer.
 
 - Explain Benchmark Explorer overview counts with inline help and link each count to the matching datasets, questions, instances, or evaluations.

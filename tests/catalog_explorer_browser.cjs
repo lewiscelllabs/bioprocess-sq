@@ -357,6 +357,31 @@ async function assertBenchmarkOverview(page, index) {
     assert.equal(await count.textContent(), available.length + " matching datasets");
 }
 
+async function assertEvaluationDatasetLinks(page, revision) {
+    const datasetPath = "synthetic/generated/SQI-0008.csv";
+    await page.evaluate(() => { location.hash = "SQI-0008"; });
+    const instance = page.locator("#SQI-0008");
+    const dataset = instance.locator('dt:text-is("dataset ref") + dd');
+    const source = dataset.getByRole("link", {name: datasetPath, exact: true});
+    await source.waitFor();
+    assert.equal(await source.textContent(), datasetPath);
+    assert.equal(await source.evaluate(link => link.href),
+        "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + revision + "/" + datasetPath);
+    await instance.getByRole("link", {name: "Source YAML", exact: true}).focus();
+    await page.keyboard.press("Tab");
+    assert(await source.evaluate(link => link === document.activeElement
+        && link.matches(":focus-visible") && getComputedStyle(link).outlineStyle !== "none"));
+    await page.keyboard.press("Tab");
+    const evidence = instance.getByRole("link", {name: "Inspect benchmark evidence"});
+    assert(await evidence.evaluate(link => link === document.activeElement));
+
+    await page.evaluate(() => { location.hash = "SQI-0132"; });
+    const missing = page.locator('#SQI-0132 dt:text-is("dataset ref") + dd');
+    await missing.waitFor();
+    assert.equal(await missing.textContent(), "No dataset linked");
+    assert.equal(await missing.getByRole("link").count(), 0);
+}
+
 async function test() {
     const file = process.argv[2] || "explorer/index.html";
     const sourceBase = process.env.CATALOG_SOURCE_BASE;
@@ -602,6 +627,7 @@ async function test() {
         await benchmark.getByRole("table", {name: /Variable completeness/}).waitFor();
         assert.match(await benchmark.locator("#benchmark-missingness").textContent(), /Column absent/);
         await page.setViewportSize({width: 390, height: 850});
+        await assertEvaluationDatasetLinks(page, index.build_provenance?.sha || "main");
         if (!sourceBase && index.build_provenance?.sha) {
             const html = readFileSync(file, "utf8").replace(
                 /(<script id="catalog-data" type="application\/json">)([^<]*)/,
@@ -610,6 +636,7 @@ async function test() {
             await page.goto("about:blank");
             await page.setContent(html);
             await assertOverviewSources(githubBase + "main/catalog/", true);
+            await assertEvaluationDatasetLinks(page, "main");
         }
         // Exercise unavailable data, absent evidence, and zero contributing files.
         const mixed = readFileSync(file, "utf8").replace(
