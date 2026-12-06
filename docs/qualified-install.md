@@ -40,6 +40,42 @@ Git repository history and platform state need separate migration plans. Invento
 5. **Qualify build and publishing.** Verify the runner can reach approved Git, API, action, package, and browser dependency sources. Run catalog validation. Enable the approved publishing configuration and deploy to staging. Confirm the publication serves the pinned review bundle, evidence links, and expected visibility.
 6. **Qualify the handoff before cutover.** Run the checks below using a staging target and public-cleared or synthetic examples suitable for that target. Switch the explorer to the destination intake form only after the checks pass. Disable the superseded automated intake route at cutover to prevent duplicate processing.
 
+## GitHub.com publication App setup and troubleshooting
+
+1. As a `lewiscelllabs` organization owner, open **Organization settings →
+   Developer settings → GitHub Apps → New GitHub App**. Use the intake repository
+   as the homepage, leave callback details blank, turn off the active webhook, and
+   select **Only on this account** for installation.
+2. Grant repository **Contents: Read and write** and **Pull requests: Read and
+   write**. Leave organization permissions unset. Install the App on
+   **Only select repositories → bioprocess-sq**. The private intake workflow
+   already uses its local `GITHUB_TOKEN` to reply on the intake issue.
+3. In the App settings, copy **App ID** and generate a private key. In the
+   **private intake repository**, open **Settings → Secrets and variables →
+   Actions**. Add repository variable `CATALOG_REVIEW_APP_ID` with the App ID
+   and repository secret `CATALOG_REVIEW_APP_PRIVATE_KEY` with the full PEM.
+   Store the key through the approved secret-handling process and keep its
+   contents out of issues, PRs, logs, and installation evidence.
+4. If the issue reply says a maintainer must configure the catalog GitHub App,
+   inspect the intake Action. **Check GitHub App configuration** expects both
+   values to be nonempty. If **Create public catalog token** was skipped, verify
+   both exact names, their variable/secret types, and that they are set in
+   the intake repository. If token creation ran and failed, check the matching
+   App ID and private key, the installation's target repo, and granted permissions.
+5. Run a fresh cleared deferral from a reviewer with only intake **Read**
+   access after configuring the App. Use a current catalog revision. Verify
+   the private reply and public audit attribution, then resubmit identical
+   decisions as the same account and confirm both replies link to the same PR.
+   Keep the existing submission route active until these checks pass.
+
+**Baseline checkpoint:** The first live private smoke test reached intake and
+received the GitHub App configuration message. It produced no public PR.
+Private-repo Read access, the public audit, and identical-retry deduplication
+still require a successful live run before cutover.
+
+[GitHub App creation guide](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
+and [private key guide](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps).
+
 ## Acceptance evidence
 
 Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SHA, and links to test runs or screenshots. Tests must run against the intended installation.
