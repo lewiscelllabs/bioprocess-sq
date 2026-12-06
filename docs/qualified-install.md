@@ -47,29 +47,37 @@ Git repository history and platform state need separate migration plans. Invento
    as the homepage, leave callback details blank, turn off the active webhook, and
    select **Only on this account** for installation.
 2. Grant repository **Contents: Read and write** and **Pull requests: Read and
-   write**. Leave organization permissions unset. Install the App on
-   **Only select repositories → bioprocess-sq**. The private intake workflow
+   write**. Leave organization permissions unset. The private intake workflow
    already uses its local `GITHUB_TOKEN` to reply on the intake issue.
-3. In the App settings, copy **App ID** and generate a private key. In the
+3. **Install the registered App.** In the App settings sidebar, choose **Install
+   App**. Click **Install** next to `lewiscelllabs`, choose **Only select
+   repositories**, select the public catalog repository `bioprocess-sq`, then
+   click **Install** again to confirm. Verify that the installation lists
+   `bioprocess-sq`. Registration and key generation alone do not grant the App
+   repository access.
+4. In the App settings, copy **App ID** and generate a private key. In the
    **private intake repository**, open **Settings → Secrets and variables →
    Actions**. Add repository variable `CATALOG_REVIEW_APP_ID` with the App ID
    and repository secret `CATALOG_REVIEW_APP_PRIVATE_KEY` with the full PEM.
    Store the key through the approved secret-handling process and keep its
    contents out of issues, PRs, logs, and installation evidence.
-4. If the issue reply says a maintainer must configure the catalog GitHub App,
+5. If the issue reply says a maintainer must configure the catalog GitHub App,
    inspect the intake Action. **Check GitHub App configuration** expects both
    values to be nonempty. If **Create public catalog token** was skipped, verify
    both exact names, their variable/secret types, and that they are set in
    the intake repository. If token creation ran and failed, check the matching
    App ID and private key, the installation's target repo, and granted permissions.
-5. Run a fresh cleared deferral from a reviewer with only intake **Read**
+6. Run a fresh cleared deferral from a reviewer with only intake **Read**
    access after configuring the App. Use a current catalog revision. Verify
    the private reply and public audit attribution, then resubmit identical
    decisions as the same account and confirm both replies link to the same PR.
    Keep the existing submission route active until these checks pass.
 
 **Baseline checkpoint:** The first live private smoke test reached intake and
-received the GitHub App configuration message. It produced no public PR.
+received the GitHub App configuration message. **Create public catalog token**
+was skipped because the configuration check did not find both credential inputs.
+It produced no public PR. An uninstalled App is a separate blocker once token
+creation runs.
 Private-repo Read access, the public audit, and identical-retry deduplication
 still require a successful live run before cutover.
 
