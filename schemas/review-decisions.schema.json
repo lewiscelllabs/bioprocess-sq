@@ -49,8 +49,8 @@
       "allOf": [
         {
           "if": {"properties": {"record_type": {"const": "SQ"}}},
-          "then": {"properties": {"record_id": {"pattern": "^SQ-"}, "decision": {"enum": ["pending", "reviewed", "approved", "deferred"]}}},
-          "else": {"properties": {"record_id": {"pattern": "^SQI-"}, "decision": {"enum": ["pending", "approved", "rejected", "deferred"]}, "equivalence": {"maxItems": 0}}}
+          "then": {"properties": {"record_id": {"pattern": "^SQ-"}}},
+          "else": {"properties": {"record_id": {"pattern": "^SQI-"}, "equivalence": {"maxItems": 0}}}
         }
       ]
     }

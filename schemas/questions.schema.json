@@ -73,7 +73,9 @@
             "enum": [
               "pending",
               "reviewed",
-              "approved"
+              "deferred",
+              "approved",
+              "rejected"
             ]
           },
           "signature": {

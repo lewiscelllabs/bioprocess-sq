@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share five review statuses across SQs and SQIs, persist deferrals, and browse the commit-pinned catalog through clickable status counts. Restore the audited deferral for SQI-0001.
+
 - Improve Scientific Review with question-first details, separate SQ and SQI queues and progress counts, a visible draft editor, and a hosted GitHub account picker and Debug disclosure.
 
 - Compare structured sibling SQIs and evaluation plans in local candidate batches and scoped scientific review preflight.

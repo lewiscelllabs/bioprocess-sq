@@ -17,7 +17,7 @@ instances:
     - 5
   status: specified
   evaluation_id: EVAL-0001
-  review_status: pending
+  review_status: deferred
   design_status: executable-fixture
   pattern_ids:
   - SQP-001

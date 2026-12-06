@@ -63,7 +63,7 @@ def audit_path(name):
     return f"review/decisions/{slug}.md"
 
 
-def proposed_changes(export, review, audit):
+def proposed_changes(export, review, audit, *, legacy=False):
     queue = {row["id"]: row for row in review["queue"]}
     session = review["session"]
     if (export["scope_ids"] != sorted(queue)
@@ -91,7 +91,7 @@ def proposed_changes(export, review, audit):
 
         old = row["review_status"]
         requested = decision["decision"]
-        new = old if requested in {"pending", "deferred"} else requested
+        new = old if legacy and requested in {"pending", "deferred"} else requested
         if old == "approved" and new != old:
             raise ValueError(f"Prior approval on {record_id} requires separate human adjudication")
         if new != old:
@@ -172,7 +172,7 @@ def file_patch(path, old, new):
     ))
 
 
-def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_bytes=None, *, submission_issue=None):
+def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_bytes=None, *, submission_issue=None, legacy=False):
     manifest = yaml.load(manifest_bytes, Loader=ManifestLoader)
     export = load_json(export_bytes)
     validate_export(export)
@@ -189,7 +189,7 @@ def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_b
     audit = audit_path(manifest["name"])
     if git(repo, "ls-tree", comparison, "--", audit):
         raise ValueError(f"Decision record already exists: {audit}. Use a new named review.")
-    edits, notes, omitted = proposed_changes(export, review, audit)
+    edits, notes, omitted = proposed_changes(export, review, audit, legacy=legacy)
     audit_data = {
         "review_name": manifest["name"],
         "source_version": manifest["catalog_version"],
@@ -206,6 +206,8 @@ def preview(repo, manifest_bytes, export_bytes, compare_to="HEAD", assessments_b
         "advisory_findings": review["advisory_findings"],
         "preflight": review["preflight"],
     }
+    if not legacy:
+        audit_data["status_policy_version"] = 2
     if submission_issue is not None:
         audit_data["submission_issue"] = submission_issue
     # JSON inside a Markdown code block keeps reviewer text inert.

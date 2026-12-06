@@ -52,6 +52,20 @@ class BenchmarkIndexTests(unittest.TestCase):
             first = next(row for row in instances if row["id"] == "SQI-0001")
             second = next(row for row in instances if row["id"] == "SQI-0002")
             second["evaluation"]["dataset_ref"] = first["evaluation"]["dataset_ref"]
+            catalog_path = root / "catalog/instances.yaml"
+            catalog = yaml.safe_load(catalog_path.read_text())
+            instance = next(row for row in catalog["instances"] if row["id"] == first["id"])
+            instance["review_status"] = "rejected" if instance["review_status"] == "approved" else "approved"
+            catalog_path.write_text(yaml.safe_dump(catalog))
+            index = build_benchmark_index(root, questions)
+            result = next(row["result"] for row in index["evaluations"] if row["instance_id"] == first["id"])
+            self.assertEqual(result["status"], "verified-pass")
+
+            instance["question"] += " Changed scientific question."
+            catalog_path.write_text(yaml.safe_dump(catalog))
+            index = build_benchmark_index(root, questions)
+            result = next(row["result"] for row in index["evaluations"] if row["instance_id"] == first["id"])
+            self.assertEqual(result["status"], "unverified")
             path = root / first["evaluation"]["dataset_ref"]
             path.write_text(path.read_text().replace("R01", "R02"))
             index = build_benchmark_index(root, questions)

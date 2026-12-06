@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -8,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from build_hosted_review import public_manifest
 from intake_review_issue import process, read_submission
-from generate_review_packets import ROOT, git
+from generate_review_packets import ROOT, build_review, git
 from submit_hosted_review import SubmissionError, make_patch, prepare_inputs, submit
 
 
@@ -17,7 +18,8 @@ class HostedReviewTest(unittest.TestCase):
     def setUpClass(cls):
         cls.sha = git(ROOT, "rev-parse", "HEAD").decode().strip()
         cls.manifest = public_manifest(ROOT, cls.sha)
-        ids = [row["id"] for row in cls.manifest["scope"]["include"]]
+        review = build_review(ROOT, cls.manifest, cls.sha)
+        ids = [row["id"] for row in review["queue"] if row["review_status"] == "pending"]
         cls.sq = next(key for key in ids if key.startswith("SQ-"))
         cls.sqi = next(key for key in ids if key.startswith("SQI-"))
 
@@ -33,23 +35,53 @@ class HostedReviewTest(unittest.TestCase):
     def test_out_of_scope_version_and_invalid_disposition(self):
         request = self.request(("SQ-999999", "deferred"))
         export, _ = prepare_inputs(request, "reviewer")
-        with self.assertRaisesRegex(SubmissionError, "public pending queue"):
+        with self.assertRaisesRegex(SubmissionError, "public review scope"):
             make_patch(ROOT, export, "reviewer", self.sha)
         with self.assertRaisesRegex(ValueError, "invalid or incomplete"):
-            prepare_inputs(self.request((self.sq, "rejected")), "reviewer")
+            prepare_inputs(self.request((self.sq, "invalid")), "reviewer")
         request = self.request((self.sq, "reviewed"))
         request["catalog_version"] = "wrong-version"
         export, _ = prepare_inputs(request, "reviewer")
         with self.assertRaisesRegex(ValueError, "catalog version"):
             make_patch(ROOT, export, "reviewer", self.sha)
 
-    def test_single_record_deferral_has_only_audit(self):
+    def test_single_record_deferral_updates_catalog_and_audit(self):
         export, _ = prepare_inputs(self.request((self.sqi, "deferred")), "reviewer")
         patch = make_patch(ROOT, export, "reviewer", self.sha)
-        self.assertEqual(patch.count("diff --git"), 1)
+        self.assertEqual(patch.count("diff --git"), 2)
+        self.assertIn("+  review_status: deferred", patch)
         self.assertIn('"decision": "deferred"', patch)
         self.assertIn('"reviewer": "reviewer"', patch)
         self.assertNotIn("@selected-account", patch)
+
+    def test_audited_deferral_and_later_merged_decisions(self):
+        with TemporaryDirectory() as directory:
+            checkout = Path(directory)
+            git(checkout, "clone", "--quiet", "--no-local", str(ROOT), ".")
+            git(checkout, "checkout", "--detach", self.sha)
+            before = build_review(checkout, self.manifest, self.sha)
+            statuses = {row["id"]: row["review_status"] for row in before["queue"]}
+            self.assertEqual(statuses[self.sqi], "pending")
+            self.assertIsNone(before["packets"][self.sqi]["prior_decision"])
+
+            def apply(pairs, source, name):
+                request = self.request(*pairs)
+                request["source_sha"] = source
+                export, _ = prepare_inputs(request, "reviewer")
+                patch = make_patch(checkout, export, "reviewer", source)
+                subprocess.run(["git", "apply"], cwd=checkout, input=patch.encode(), check=True)
+                git(checkout, "add", ".")
+                git(checkout, "-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", name)
+                sha = git(checkout, "rev-parse", "HEAD").decode().strip()
+                review = build_review(checkout, public_manifest(checkout, sha), sha)
+                return sha, review
+
+            sha, first = apply([(self.sq, "reviewed"), (self.sqi, "deferred")], self.sha, "Initial review")
+            self.assertEqual(first["packets"][self.sqi]["prior_decision"]["decision"], "deferred")
+            _, later = apply([(self.sq, "approved"), (self.sqi, "rejected")], sha, "Review resumed")
+            self.assertEqual(later["packets"][self.sqi]["prior_decision"]["decision"], "rejected")
+            after = {row["id"]: row["review_status"] for row in later["queue"]}
+            self.assertEqual(after, {**statuses, self.sq: "approved", self.sqi: "rejected"})
 
     def test_permissions_checked_before_any_git_write(self):
         def api(path, token, data=None):

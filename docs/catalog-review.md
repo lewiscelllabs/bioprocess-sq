@@ -2,11 +2,11 @@
 
 ## Review the current catalog on GitHub Pages
 
-1. Open **Scientific Review** and click **Load catalog**. Check the version and commit above the queue. Use the **SQs** and **SQIs** queue controls to scan question previews. The progress card shows saved statuses and local draft dispositions for the entire loaded scope, independent of queue filters. Open a question to see **Draft decision** and the pinned evidence. Enter the disposition, rationale and evidence reference first. Objections, exclusions and applicable equivalence decisions are under **More decision fields**.
+1. Open **Scientific Review** and click **Load catalog**. Check the version and commit above the queue. The status report counts records in the loaded scope by record type and saved review status, including zero counts. Click a count to open its filtered list, or use the **SQs**, **SQIs** and **Review status** controls. Open a record and use **Previous matching record**, **Next matching record** or **Return to filtered list** to move through that list. The context panel shows the prior decision and rationale when available. Enter the proposed status, rationale and evidence reference in **Draft decision**. Objections, exclusions and applicable equivalence decisions are under **More decision fields**.
 2. Click **Submit for review**, check the IDs and dispositions, then click **Open GitHub issue**. Sign in to GitHub with repository write access if prompted and click **Create issue**. The issue and its contents are public. If the encoded handoff is too large, select fewer records and try again.
 3. Follow the issue for a PR link or validation feedback. For a transient failure, reopen a prefilled issue with the same decisions to recover the same PR. For stale evidence, reload the current catalog and review the new evidence before submitting. Drafts stay in the explorer tab.
 
-For the legacy public route, the Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes pending public SQs and SQIs, with independent dispositions. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
+For the legacy public route, the Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes public SQs and SQIs across all five review statuses. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
 
 Hosted review uses the manifest’s default Reviewer label for new drafts. GitHub records the submitting issue author, which intake uses as the reviewer of record. Hosted drafts store the UTC date and reviewer label as metadata. Saved progress preserves both values. Legacy hosted drafts with an empty or invalid date receive the current UTC date when imported.
 
@@ -34,7 +34,7 @@ Before starting, choose a review name and record the declared catalog version, t
 - **Concrete SQI.** Confirm that its parent, pattern and bindings align. Check required inputs, endpoints and units, eligibility, comparator, timing, and assumptions. Inspect the linked evaluation for the analysis, split policy, expected output, and acceptance criteria. Ask whether the design and available inputs can answer the bound question at the stated evidence standard. Check timing and grouping for leakage when applicable.
 - **Equivalence.** When reviewers adjudicate a pair or revise a relation because of a signature change, update [pair assessments](../review/pair_assessments.yaml). Record the human decision alongside the rationale and link the decision record. Preliminary proposer or critic assessments remain advisory. Record unresolved pairs as deferred.
 
-For an SQ in [questions.yaml](../catalog/questions.yaml), use `pending` for an unadjudicated question, `reviewed` after a human has assessed it but approval is still withheld, and `approved` after an authorized human reviewer explicitly accepts it within the documented scope. Use `review_note` for a concise rationale and the decision record path. For an SQI in [instances.yaml](../catalog/instances.yaml), use `pending` for a deferred or unreviewed decision, `approved` for an accepted instance design, and `rejected` for a recorded decision to decline it.
+SQs and SQIs share the five statuses listed below. Each record has its own status in [questions.yaml](../catalog/questions.yaml) or [instances.yaml](../catalog/instances.yaml). An SQ also uses `review_note` to point to its latest status change audit.
 
 Create one Markdown decision record per named review under `review/decisions/`, for example `review/decisions/characterization-subset.md`. Include review name, reviewer name or GitHub handle, date, source version and commit, in-scope IDs, decisions, rationale, evidence links, and deferred or disputed items. Commit the record with the YAML updates and link it from the release notes. Use only evidence cleared for the repository audience and summarize any restricted rationale in publishable terms.
 
@@ -192,13 +192,17 @@ Open each `batch-NNN-packet.json` using **Open review packet** in a local explor
 - **Exclusions** identify what the decision leaves out and why. For example, “The linked instances await separate review.” This note documents the decision. The manifest controls the scope.
 - **Objections** record objections and their resolution in publishable terms.
 
-| Proposed disposition | Applies to | Effect on catalog status |
-| --- | --- | --- |
-| Pending | SQ and SQI | Keeps the current status and records that adjudication is pending. |
-| Deferred | SQ and SQI | Keeps the current status and records a decision to revisit the item. |
-| Reviewed | SQ | Sets the status to `reviewed` after human assessment, with approval still withheld. |
-| Approved | SQ and SQI | Sets the selected record's status to `approved` after explicit human acceptance. |
-| Rejected | SQI | Sets the instance's status to `rejected` and records the decision to decline its design. |
+| Proposed status | Effect on an SQ or SQI after merge |
+| --- | --- |
+| Pending | Marks the record as awaiting scientific assessment. |
+| Reviewed | Records completed scientific assessment while approval is outstanding. |
+| Deferred | Pauses review. The required rationale explains what evidence or work would allow review to resume. |
+| Approved | Records explicit human acceptance of this record. |
+| Rejected | Records the decision to decline this record. |
+
+The regular workflow permits transitions among these statuses until approval. Once approved, a record can retain that status through this workflow. Changing it requires separate human adjudication. The audit records the submitted decision and previous status. Local drafts and open PRs leave deployed counts at their last merged values.
+
+The #101 catalog migration sets SQI-0001 to `deferred` based on the committed decision in PR #91, whose audit recorded the original `pending` status. An untouched Pending record remains Pending. For any other historical audit-only deferral, check the latest merged decision and catalog status before backfilling through a reviewed catalog PR. Hosted packets show the latest structured decision from the pinned first-parent history as context. The pinned catalog YAML supplies the current status, so a later merged status takes precedence over historical rationale. Offline packets use their pinned manifest for prior decision context. Decision and progress JSON retain their v1 shape and original commit checks.
 
 ## Submit scoped decisions from an offline export
 
@@ -223,7 +227,7 @@ git apply --check /tmp/bioprocess-review.patch
 git diff --exit-code
 ```
 
-The preview proposes `reviewed` for `SQ-0127`, records its dispute with `SQ-0128`, and lists `SQI-0132` as deferred in `review/decisions/existing-catalog-inspection.md`. It proposes no instance status change. For the actual checkpoint, assign the reviewers in a newly named manifest, pin the current evidence, and inspect a real proposed decision record and YAML diff for a small SQ/SQI subset. Record the outcome in GitHub before applying any scientific approval.
+The preview proposes `reviewed` for `SQ-0127`, records its dispute with `SQ-0128`, and lists `SQI-0132` as deferred in `review/decisions/existing-catalog-inspection.md`. It proposes a durable instance status of `deferred`. For the actual checkpoint, assign the reviewers in a newly named manifest, pin the current evidence, and inspect a real proposed decision record and YAML diff for a small SQ/SQI subset. Record the outcome in GitHub before applying any scientific approval.
 
 ## Worked example
 
