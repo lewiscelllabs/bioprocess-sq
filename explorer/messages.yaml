@@ -504,12 +504,29 @@ review:
   tab: Scientific Review
   skip: Skip to scientific review
   help: Open a locally generated review packet. Use an offline copy for packets with restricted content. Save progress to resume incomplete drafts later. Download draft JSON produces a validated file for patch preview.
-  hosted: Load hosted review
+  hosted: Load catalog
+  hosted-help: Load the pending catalog and open evidence as you review each record. Draft a disposition for each SQ or SQI you want to submit.
+  submit: Submit for review
+  submit-selection: Select the draft decisions to include in the pull request.
+  submit-sign-in: Sign in with GitHub
+  submit-confirm: Create pull request
+  submit-close: Close
+  submit-wait: Submitting decisions to GitHub…
+  submit-auth-wait: Complete sign-in in the GitHub window.
+  submit-auth-popup: Allow the sign-in popup in your browser, then try again.
+  submit-fields: Complete the marked decision fields and try again.
+  submit-select: Select at least one record.
+  submit-error: The review service could not finish. Your drafts are still in this tab. Retry the same selection.
+  submit-pr: View review pull request
+  submit-account:
+    text: 'Signed in as {login}.'
+    parameters:
+      login: text
   packet: Open review packet
   import: Import draft JSON
   save: Save progress
   export: Download draft JSON
-  validation-title: Fix these review fields before downloading decisions
+  validation-title: Fix these review fields before submitting or downloading decisions
   required-error: Enter a value.
   date-error: Enter a valid decision date.
   queue: Scoped review queue
@@ -555,7 +572,8 @@ review:
   drift: The comparison revision changes the evidence. Inspect the pinned packet and regenerate it for the intended revision before drafting decisions.
   loaded: Review packet opened.
   packet-error: Could not open this packet. Check the packet version, scope and revision.
-  packet-too-large: This review input exceeds 5 MiB per file. Use Load hosted review for a chunked review, or regenerate with --offline-batches and open one batch packet at a time.
+  packet-too-large: This review input exceeds 5 MiB per file. Generate smaller packets with --offline-batches and open each with Open review packet.
+  packet-too-large-hosted: This review input exceeds 5 MiB per file. Use Load catalog for the hosted queue, or generate smaller packets with --offline-batches and open each with Open review packet.
   draft-too-large: This draft file exceeds 5 MiB. Shorten the draft text and try again. For future large reviews, generate explicitly scoped offline batches before drafting.
   loading-index: Loading the hosted review queue…
   index-error: Could not load a hosted review for this explorer revision. Reload the site or open an offline packet.

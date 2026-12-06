@@ -1,5 +1,28 @@
 # Scientific review and catalog releases
 
+## Review the current catalog on GitHub Pages
+
+1. Open **Scientific Review** and click **Load catalog**. Check the catalog version and commit above the queue. Open an SQ or SQI to load its pinned evidence and findings. Record a disposition, rationale and evidence reference for each item you review.
+2. Click **Submit for review**, check the IDs and dispositions listed, and select the drafts to include. Sign in with a GitHub account that has repository write access, then click **Create pull request**. Use publishable wording throughout. GitHub records the PR under your account and the audit records your login, source commit and input digests.
+3. Open **View review pull request**. A maintainer inspects the diff and decides whether to merge. For a transient failure, retry with the same decisions to recover the same PR. If the evidence is stale, preserve any notes you need, reload the current catalog, and review the new evidence before resubmitting. Drafts stay in the tab on errors.
+
+The Pages workflow generates `review/manifest.yml` and a chunked bundle from the deployed commit. The queue includes pending SQs and pending SQIs whose evidence is in the public scope. Restricted dataset-linked SQIs and their evidence are excluded. SQ and SQI statuses remain independent. The service reconstructs the public scope from Git, then validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. Use the release checklist below to prepare a release from reviewed decisions.
+
+### Enable hosted submission
+
+The Pages catalog is available after deployment. **Submit for review** is enabled when the repository's Actions variable `REVIEW_SERVICE_URL` points to the HTTPS service described below.
+
+1. Register a GitHub OAuth App for the lab, set its homepage to the Pages site, and set the callback to the service's HTTPS `/callback` endpoint. Approve the app under any applicable GitHub organization OAuth restrictions. The app requests GitHub's `public_repo` scope and checks write access to `lewiscelllabs/bioprocess-sq` at sign-in and at each submission. Allow authorized reviewers to create `scientific-review/*` branches and PRs while retaining normal protection on `main`.
+2. Deploy the reviewed repository revision on a Python host with Git and network access to GitHub. Install `requirements.txt` and Gunicorn. Set `REVIEW_PAGES_ORIGIN=https://lewiscelllabs.github.io`, `REVIEW_OAUTH_CALLBACK=https://YOUR-SERVICE/callback`, and `REVIEW_OAUTH_CLIENT_ID` and `REVIEW_OAUTH_CLIENT_SECRET` from the OAuth App. Keep the client secret in the host's secret store. Run from the repo root behind an HTTPS reverse proxy:
+
+   ```sh
+   gunicorn --chdir scripts --workers 1 --threads 4 --timeout 300 \
+     --bind 127.0.0.1:8000 hosted_review_service:application
+   ```
+
+   Use one worker and one replica because sign-in state and session tokens are held in memory. Restarting the service requires sign-in again. Give the proxy a request timeout compatible with validation, cap request bodies at 5 MiB, and omit OAuth callback query strings and authorization headers from logs. The explorer receives only a short-lived service session handle. GitHub tokens stay on the service and are used for the reviewer-authorized push and PR.
+3. Set the Actions variable `REVIEW_SERVICE_URL` to the deployed HTTPS base URL and run **Catalog validation** on `main` with Pages publishing enabled. With a maintainer, load a pending SQ and SQI from different chunks, submit both (a deferral can exercise the audit without a status change), and inspect the resulting PR for the selected IDs, authenticated reviewer, digests, and expected catalog changes. Retry without editing to verify the same PR URL. Leave the pilot PR for maintainer disposition.
+
 ## Review scope and decisions
 
 Before starting, choose a review name and record the declared catalog version, the full source commit SHA, and the exact canonical question (SQ) and instance (SQI) IDs in scope. Use a versioned manifest if the list is large. A lab maintainer names the reviewers and records the approved subset and any exclusions. Preserve existing approvals and explicitly leave unreviewed candidates at `pending`. Review each instance separately, including when the parent is already approved.
@@ -100,7 +123,7 @@ python scripts/generate_review_packets.py /path/to/review-manifest.yaml \
   --preflight --hosted-bundle /tmp/review-site/review
 ```
 
-Serve `index.html` and its sibling `review/` directory together over HTTPS. In Scientific Review, choose **Load hosted review**. The index contains the pinned SHA, full scope, queue and findings. Selecting a record fetches its evidence file and verifies its digest. Each file is bounded independently at 5 MiB, with structural limits applied during generation and loading. Importing drafts fetches evidence for the imported records as needed. Drafts from different evidence files share one scope and export through the existing v1 decision workflow. Publication and GitHub submission remain separate steps.
+Serve `index.html` and its sibling `review/` directory together over HTTPS. In Scientific Review, choose **Load catalog**. The index contains the pinned SHA, full scope, queue and findings. Selecting a record fetches its evidence file and verifies its digest. Each file is bounded independently at 5 MiB, with structural limits applied during generation and loading. Importing drafts fetches evidence for the imported records as needed. Drafts from different evidence files share one scope and export through the existing v1 decision workflow. For separately scoped bundles, use the offline export and preview workflow below.
 
 ### Generate explicitly scoped offline batches
 
@@ -126,9 +149,9 @@ Open each `batch-NNN-packet.json` using **Open review packet** in a local explor
 | Approved | SQ and SQI | Sets the selected record's status to `approved` after explicit human acceptance. |
 | Rejected | SQI | Sets the instance's status to `rejected` and records the decision to decline its design. |
 
-## Submit scoped decisions through GitHub
+## Submit scoped decisions from an offline export
 
-Load the hosted review or an **unfiltered** packet for the chosen manifest, then use **Download draft JSON** to export validated decisions. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference, including for a deferral. An omitted row appears in the audit as having no submitted decision and retains its current status. Review each SQI independently of the parent SQ.
+Load an **unfiltered** packet for the chosen manifest, then use **Download draft JSON** to export validated decisions. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference, including for a deferral. An omitted row appears in the audit as having no submitted decision and retains its current status. Review each SQI independently of the parent SQ.
 
 For an equivalence decision, use an existing pair visible in the pinned packet. An included SQ can assess a contextual candidate unless the candidate was explicitly excluded. The decision applies only to the pair. Record `narrower` and `broader` from the perspective of the submitting SQ, which is stored as `subject_id`. Deferred and disputed pairs retain the preliminary assessment and remain open in preflight. A later review of that same pair links to the previous decision record. Refer existing approvals, settled pair revisions, and material edits to scientific meaning, IDs, or supersession to the [question admission process](question-admission.md) for explicit adjudication.
 
