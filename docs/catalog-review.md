@@ -1,5 +1,16 @@
 # Scientific review and catalog releases
 
+## Review one or more catalog records
+
+1. [Generate a review packet](#generate-a-review-queue-and-evidence-packets) from a manifest that lists the exact SQ and SQI IDs you want to review. For a small pass, include just those records.
+2. In the explorer's Scientific Review tab, click **Open review packet** and select the generated JSON. Inspect the evidence and findings, enter your decisions, and click **Download draft JSON**.
+3. [Submit the manifest and draft through GitHub](#submit-scoped-decisions-through-github). The maintainer validates the decisions, inspects the proposed catalog changes and audit entry, and requests PR review.
+4. When preparing a versioned release from reviewed decisions, follow the [release checklist](#release-checklist).
+
+### Planned GitHub Pages workflow
+
+[Issue #68](https://github.com/lewiscelllabs/bioprocess-sq/issues/68) tracks a browser workflow. **Load catalog** will open the public catalog's pending SQs and SQIs from the same Git commit as the explorer build. Review any subset and check the selected decisions before clicking **Submit for review**. An authenticated GitHub workflow will validate the submission against the reviewed commit, then return a link to a PR with the proposed catalog edits and decision audit. If the evidence has changed, reload and review the affected records before submitting again. A maintainer reviews the PR before merging. Use the packet workflow above until these controls ship.
+
 ## Review scope and decisions
 
 Before starting, choose a review name and record the declared catalog version, the full source commit SHA, and the exact canonical question (SQ) and instance (SQI) IDs in scope. Use a versioned manifest if the list is large. A lab maintainer names the reviewers and records the approved subset and any exclusions. Preserve existing approvals and explicitly leave unreviewed candidates at `pending`. Review each instance separately, including when the parent is already approved.
@@ -87,6 +98,8 @@ For example, save this JSON and pass its path with the example manifest above.
 The tool makes no external calls. An assessment pinned to a different SHA is rejected. If the comparison revision changes the evidence, the export carries `evidence-drift` and remains pinned to the original SHA.
 
 ## Submit scoped decisions through GitHub
+
+Use these steps to turn a downloaded draft into a catalog update PR. For release preparation, use the [scoped release preview](#preview-a-scoped-release).
 
 Export drafts from the Scientific Review Explorer loaded with an **unfiltered** packet for the chosen manifest. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). If you want a smaller review, update the manifest and regenerate the packet before drafting. Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference. Use commit-pinned references cleared for this audience. Use the exclusions and objections fields to record their disposition in publishable terms. An omitted row remains unchanged and appears in the audit as having no submitted decision. `pending` and `deferred` also leave the current status in place. Assess each SQI independently. An approved SQ alone changes no SQI.
 
