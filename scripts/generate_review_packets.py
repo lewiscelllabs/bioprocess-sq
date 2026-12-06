@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -16,6 +17,8 @@ from generate_benchmark_index import RUNNERS, load_datasets, read_results
 import review_preflight
 
 
+MAX_BROWSER_BYTES = 5 * 1024 * 1024
+MAX_BROWSER_NODES = 150000
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/lewiscelllabs/bioprocess-sq"
 COLLECTIONS = ("objectives", "domains", "patterns", "questions", "instances", "evaluations", "supporting")
@@ -279,6 +282,10 @@ def filter_queue(review, args):
         and (args.domain is None or args.domain in row["domain_ids"])
         and (args.review_status is None or row["review_status"] == args.review_status)
     ]
+    return select_queue(review, queue)
+
+
+def select_queue(review, queue):
     ids = {row["id"] for row in queue}
     result = {
         **review, "queue": queue, "packets": {key: review["packets"][key] for key in sorted(ids)},
@@ -295,6 +302,88 @@ def filter_queue(review, args):
 
 def json_text(data):
     return json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)
+
+
+def browser_payload(data):
+    """Encode JSON and enforce the same structural limits as the explorer."""
+    nodes = 0
+
+    def visit(value, depth=0):
+        nonlocal nodes
+        nodes += 1
+        if depth > 24 or nodes > MAX_BROWSER_NODES:
+            raise ValueError("Browser JSON exceeds its structural limit")
+        if isinstance(value, str) and len(value.encode("utf-16-le")) > 40000:
+            raise ValueError("Browser JSON contains a string longer than 20,000 code units")
+        if isinstance(value, (dict, list)):
+            for child in (value.values() if isinstance(value, dict) else value):
+                visit(child, depth + 1)
+
+    payload = (json_text(data) + "\n").encode("utf-8")
+    if len(payload) > MAX_BROWSER_BYTES:
+        raise ValueError("Browser JSON exceeds 5 MiB")
+    visit(data)
+    return payload
+
+
+def hosted_bundle(review):
+    """Keep the v1 session and queue in the index, with one complete packet per chunk."""
+    if review["revision"]["status"] != "current":
+        raise ValueError("Hosted review requires the pinned SHA to match the comparison commit")
+    if len(review["queue"]) > 1000:
+        raise ValueError("Browser review queue exceeds 1,000 records")
+    index = {key: value for key, value in review.items() if key != "packets"}
+    index["version"] = 2
+    index["chunks"] = {}
+    files = {}
+    for record_id, packet in review["packets"].items():
+        payload = browser_payload({"id": record_id, "source_sha": review["session"]["source_sha"],
+                                   "packet": packet})
+        digest = sha256(payload).hexdigest()
+        index["chunks"][record_id] = digest
+        files[f"{digest}.json"] = payload
+    files["index.json"] = browser_payload(index)
+    return files
+
+
+def offline_batches(review, manifest):
+    """Yield independent v1 manifests and packets with identical per-record evidence."""
+    def subset(queue, number):
+        ids = {row["id"] for row in queue}
+        batch = select_queue(review, queue)
+        def session(source):
+            return {
+                **source, "name": f"{source['name']} (batch {number})",
+                "scope": {**source["scope"],
+                          "include": [row for row in source["scope"]["include"] if row["id"] in ids]},
+                "prior_decisions": [row for row in source["prior_decisions"] if row["id"] in ids],
+            }
+
+        batch["session"] = session(review["session"])
+        return session(manifest), browser_payload(batch)
+
+    queue = review["queue"]
+    start = 0
+    number = 1
+    while start < len(queue):
+        # The size and node count grow monotonically as records are added.
+        low, high = start + 1, min(len(queue), start + 1000)
+        best = None
+        while low <= high:
+            end = (low + high) // 2
+            try:
+                best = subset(queue[start:end], number)
+            except ValueError:
+                high = end - 1
+            else:
+                low = end + 1
+        if best is None:
+            raise ValueError(f"Complete evidence for {queue[start]['id']} exceeds browser limits")
+        batch_manifest, payload = best
+        yield f"batch-{number:03d}-manifest.json", (json_text(batch_manifest) + "\n").encode("utf-8")
+        yield f"batch-{number:03d}-packet.json", payload
+        start += len(batch_manifest["scope"]["include"])
+        number += 1
 
 
 def markdown(review):
@@ -352,15 +441,31 @@ def main():
     parser.add_argument("--objective")
     parser.add_argument("--domain")
     parser.add_argument("--review-status", choices=("pending", "reviewed", "approved", "rejected"))
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--hosted-bundle", type=Path, metavar="DIR",
+                        help="Write a hosted review index and on-demand evidence chunks to a new directory")
+    output.add_argument("--offline-batches", type=Path, metavar="DIR",
+                        help="Write scoped manifest and packet pairs to a new directory")
     args = parser.parse_args()
+    destination = args.hosted_bundle or args.offline_batches
+    if destination and (args.format != "json" or any(
+            value is not None for value in (args.kind, args.objective, args.domain, args.review_status))):
+        parser.error("Bundles and batches require an unfiltered JSON review. Set the scope in the manifest.")
     try:
         options = {"preflight": args.preflight}
         if args.assessments:
             options["assessments"] = json.loads(args.assessments.read_text(encoding="utf-8"))
             if options["assessments"] is None:
                 raise ValueError("Expected an advisory JSON object")
-        review = filter_queue(build_review(ROOT, load_yaml(args.manifest), args.compare_to, **options), args)
-        print(markdown(review) if args.format == "markdown" else json_text(review))
+        manifest = load_yaml(args.manifest)
+        review = filter_queue(build_review(ROOT, manifest, args.compare_to, **options), args)
+        if destination:
+            files = hosted_bundle(review) if args.hosted_bundle else dict(offline_batches(review, manifest))
+            destination.mkdir(parents=True)
+            for name, payload in files.items():
+                (destination / name).write_bytes(payload)
+        else:
+            print(markdown(review) if args.format == "markdown" else json_text(review))
     except (KeyError, OSError, ValueError, yaml.YAMLError) as error:
         parser.exit(2, f"Review preview failed: {error}\n")
 

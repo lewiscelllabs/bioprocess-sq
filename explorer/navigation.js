@@ -4,7 +4,7 @@ function mountExplorerNavigation() {
     const index = JSON.parse(document.getElementById("catalog-data").textContent);
     const revealQuestion = mount(index);
     const revealBenchmark = mountBenchmarks(index);
-    const revealReview = mountScientificReview();
+    const revealReview = mountScientificReview(index);
     const tabs = [...document.querySelectorAll(".explorer-tabs [role=tab]")];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
     const skip = document.querySelector(".skip");

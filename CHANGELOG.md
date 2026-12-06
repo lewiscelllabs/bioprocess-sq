@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add field and disposition help to Scientific Review, with on-demand hosted evidence and explicitly scoped offline batches.
+
 - Validate edited Scientific Review decisions before export and save incomplete progress separately.
 
 - Prepare and verify scoped catalog release candidates with an offline patch, explorer, and readiness report.

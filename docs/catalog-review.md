@@ -86,9 +86,49 @@ For example, save this JSON and pass its path with the example manifest above.
 
 The tool makes no external calls. An assessment pinned to a different SHA is rejected. If the comparison revision changes the evidence, the export carries `evidence-drift` and remains pinned to the original SHA.
 
+## Review a large catalog scope
+
+A single-file review import has a 5 MiB limit. Evidence packets include the full linked records, evaluations, and pair context for each selected item. A pending-catalog measurement at `d1b2a5b` covered 436 SQs and SQIs. The single packet with preflight was 3,225,801 bytes. A representative draft with a decision for every record was 183,349 bytes. Evidence drives the limit, and additional records or prior-review notes can push a packet over it.
+
+### Host one logical review
+
+After publication clearance, build the explorer and its bundle from the same clean checkout. Use an unfiltered, audience-cleared manifest whose full source SHA is that checkout's `HEAD`. For a pending-catalog review, include each pending SQ and SQI explicitly. Use the actual reviewer assignments and clear the manifest text, prior decisions, and any optional preflight assessments for the same audience as the explorer.
+
+```sh
+python scripts/generate_catalog_explorer.py --hosted-review --output /tmp/review-site/index.html
+python scripts/generate_review_packets.py /path/to/review-manifest.yaml \
+  --preflight --hosted-bundle /tmp/review-site/review
+```
+
+Serve `index.html` and its sibling `review/` directory together over HTTPS. In Scientific Review, choose **Load hosted review**. The index contains the pinned SHA, full scope, queue and findings. Selecting a record fetches its evidence file and verifies its digest. Each file is bounded independently at 5 MiB, with structural limits applied during generation and loading. Importing drafts fetches evidence for the imported records as needed. Drafts from different evidence files share one scope and export through the existing v1 decision workflow. Publication and GitHub submission remain separate steps.
+
+### Generate explicitly scoped offline batches
+
+```sh
+python scripts/generate_review_packets.py /path/to/review-manifest.yaml \
+  --preflight --offline-batches /tmp/review-batches
+```
+
+Open each `batch-NNN-packet.json` using **Open review packet** in a local explorer copy. The generator preserves complete evidence per selected record, the original source SHA, and explicit exclusions. Each batch has its own name, included IDs, and matching `batch-NNN-manifest.json`. Import progress into its original batch. When previewing a decision patch, pass the matching manifest and draft to `preview_review_decisions.py`. Adjudicate each batch independently and recheck for evidence drift before applying a patch.
+
+## Fill in the decision form
+
+- **Evidence references** identify the source or packet section you inspected. For an SQ reviewed on its own, enter “SQ-0127 review packet, forecast target and temporal scope.” Cite a related record only if you relied on it. Use commit-pinned references cleared for the review audience.
+- **Rationale** explains how that evidence led to the disposition. For example, “The forecast target and horizon are clear enough to review. Approval awaits validation.” For a deferral, identify what needs to be resolved.
+- **Exclusions** identify what the decision leaves out and why. For example, “The linked instances await separate review.” This note documents the decision. The manifest controls the scope.
+- **Objections** record objections and their resolution in publishable terms.
+
+| Proposed disposition | Applies to | Effect on catalog status |
+| --- | --- | --- |
+| Pending | SQ and SQI | Keeps the current status and records that adjudication is pending. |
+| Deferred | SQ and SQI | Keeps the current status and records a decision to revisit the item. |
+| Reviewed | SQ | Sets the status to `reviewed` after human assessment, with approval still withheld. |
+| Approved | SQ and SQI | Sets the selected record's status to `approved` after explicit human acceptance. |
+| Rejected | SQI | Sets the instance's status to `rejected` and records the decision to decline its design. |
+
 ## Submit scoped decisions through GitHub
 
-Load an **unfiltered** packet for the chosen manifest in Scientific Review Explorer, then use **Download draft JSON** to export validated decisions. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). If you want a smaller review, update the manifest and regenerate the packet before drafting. Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference. The evidence field names what you inspected, for example “SQ-0127 review packet, forecast target and temporal scope.” Cite SQ-0128 only if your decision relies on that comparison. Use commit-pinned references cleared for this audience. The rationale field explains why you selected the disposition. Both fields are required for a deferral. An equivalence decision requires both a proposed relation and a pair rationale. Use the exclusions and objections fields to record their disposition in publishable terms. An omitted row remains unchanged and appears in the audit as having no submitted decision. `pending` and `deferred` also leave the current status in place. Assess each SQI independently. An approved SQ alone changes no SQI.
+Load the hosted review or an **unfiltered** packet for the chosen manifest, then use **Download draft JSON** to export validated decisions. You can also author JSON using the [v1 decision schema](../schemas/review-decisions.schema.json) and [example export](../review/example-review-decisions.json). Each submitted row requires an assigned reviewer, calendar date, explicit disposition, rationale, and evidence reference, including for a deferral. An omitted row appears in the audit as having no submitted decision and retains its current status. Review each SQI independently of the parent SQ.
 
 For an equivalence decision, use an existing pair visible in the pinned packet. An included SQ can assess a contextual candidate unless the candidate was explicitly excluded. The decision applies only to the pair. Record `narrower` and `broader` from the perspective of the submitting SQ, which is stored as `subject_id`. Deferred and disputed pairs retain the preliminary assessment and remain open in preflight. A later review of that same pair links to the previous decision record. Refer existing approvals, settled pair revisions, and material edits to scientific meaning, IDs, or supersession to the [question admission process](question-admission.md) for explicit adjudication.
 

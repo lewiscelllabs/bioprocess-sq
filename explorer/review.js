@@ -1,6 +1,6 @@
 "use strict";
 
-function mountScientificReview() {
+function mountScientificReview(explorer) {
     const get = id => document.getElementById("review-" + id);
     const labels = {
         objective: message("review.objective"), domain: message("review.domain"),
@@ -11,6 +11,16 @@ function mountScientificReview() {
         exclusions: message("review.exclusions"), relation: message("review.relation"),
         pairRationale: message("review.pair-rationale"),
     };
+    const fieldHelp = {
+        rationale: message("review.rationale-help"), evidence: message("review.evidence-help"),
+        exclusions: message("review.exclusions-help"),
+    };
+    const dispositionHelp = {
+        pending: message("review.pending-help"), deferred: message("review.deferred-help"),
+        reviewed: message("review.reviewed-help"), approved: message("review.approved-help"),
+        rejected: message("review.rejected-help"),
+    };
+    class OversizedReview extends Error {}
     const maxBytes = 5 * 1024 * 1024;
     const recordId = /^SQI?-\d{4,}$/;
     const sha = /^[0-9a-f]{40}$/;
@@ -40,23 +50,73 @@ function mountScientificReview() {
     }
 
     async function read(file) {
-        assert(file && file.size <= maxBytes);
-        const data = JSON.parse(await file.text());
+        assert(file);
+        if (file.size > maxBytes) throw new OversizedReview();
+        return parse(await file.text());
+    }
+
+    function parse(text) {
+        const data = JSON.parse(text);
         bounded(data);
         return data;
+    }
+
+    async function fetchReview(filename, digest) {
+        const response = await fetch(new URL("review/" + filename, location.href), {
+            redirect: "error", credentials: "same-origin",
+        });
+        assert(response.ok && response.body);
+        const reader = response.body.getReader();
+        const segments = [];
+        let size = 0;
+        while (true) {
+            const {done, value} = await reader.read();
+            if (done) break;
+            size += value.byteLength;
+            if (size > maxBytes) {
+                await reader.cancel();
+                throw new OversizedReview();
+            }
+            segments.push(value);
+        }
+        const content = new Blob(segments);
+        if (digest) {
+            const hash = await crypto.subtle.digest("SHA-256", await content.arrayBuffer());
+            assert(Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("") === digest);
+        }
+        return parse(await content.text());
+    }
+
+    function validateEvidence(evidence) {
+        const records = evidence?.catalog_records;
+        assert(Array.isArray(records?.instances) && Array.isArray(records.related_questions));
+    }
+
+    async function loadEvidence(current, id) {
+        if (Object.hasOwn(current.packets, id)) return;
+        const digest = current.chunks[id];
+        const chunk = await fetchReview(digest + ".json", digest);
+        assert(chunk.id === id && chunk.source_sha === current.session.source_sha);
+        validateEvidence(chunk.packet);
+        current.packets[id] = chunk.packet;
     }
 
     function nonempty(value) {
         return typeof value === "string" && Boolean(value.trim());
     }
 
-    function validatePacket(data) {
+    function validatePacket(data, hosted) {
         const session = data?.session;
-        assert(data?.version === 1 && session?.schema_version === 1 && sha.test(session.source_sha) &&
+        assert(data?.version === (hosted ? 2 : 1) && session?.schema_version === 1 && sha.test(session.source_sha) &&
             nonempty(session.name) && nonempty(session.catalog_version) &&
             Array.isArray(session.reviewers) && session.reviewers.length &&
             session.reviewers.every(nonempty) &&
             ["current", "different-commit-same-evidence", "evidence-drift"].includes(data.revision?.status));
+        if (hosted) {
+            assert(session.source_sha === explorer.build_provenance?.sha &&
+                session.catalog_version === explorer.catalog_version && data.revision.status === "current" &&
+                data.revision.comparison_sha === session.source_sha);
+        }
         const scopeIds = items => {
             assert(Array.isArray(items) && items.every(item => recordId.test(item.id)));
             const ids = new Set(items.map(item => item.id));
@@ -69,16 +129,20 @@ function mountScientificReview() {
         const validated = new Map();
         assert(Array.isArray(data.queue) && data.queue.length > 0 && data.queue.length <= 1000);
         for (const row of data.queue) {
-            const records = data.packets?.[row.id]?.catalog_records;
             const allowed = Object.hasOwn(statuses, row.kind) && statuses[row.kind].includes(row.review_status);
             assert(recordId.test(row.id) && row.id.startsWith(row.kind + "-") && allowed &&
                 included.has(row.id) && !excluded.has(row.id) && !validated.has(row.id) &&
                 recordId.test(row.question_id) && nonempty(row.objective_id) &&
-                Array.isArray(row.domain_ids) && row.domain_ids.every(nonempty) &&
-                Array.isArray(records?.instances) && Array.isArray(records.related_questions));
+                Array.isArray(row.domain_ids) && row.domain_ids.every(nonempty));
+            if (hosted) assert(/^[0-9a-f]{64}$/.test(data.chunks?.[row.id]));
+            else validateEvidence(data.packets?.[row.id]);
             validated.set(row.id, row);
         }
-        assert(Object.keys(data.packets).length === validated.size);
+        assert(Object.keys(hosted ? data.chunks : data.packets).length === validated.size);
+        if (hosted) {
+            assert(included.size === validated.size);
+            data.packets = Object.create(null);
+        }
         assert(Array.isArray(data.advisory_findings));
         for (const finding of data.advisory_findings) {
             assert(nonempty(finding.code) && (validated.has(finding.id) ||
@@ -312,12 +376,19 @@ function mountScientificReview() {
         date.type = "date";
         fields.date = field(form, "date", date, initial?.date ?? new Date().toISOString().slice(0, 10), "date");
         fields.decision = select(form, "decision", [...statuses[row.kind], "deferred"], initial?.decision, "decision");
+        const descriptions = element("ul");
+        descriptions.id = "review-help-decision";
+        for (const disposition of [...statuses[row.kind], "deferred"]) {
+            descriptions.append(element("li", dispositionHelp[disposition]));
+        }
+        form.append(descriptions);
         for (const key of ["rationale", "evidence", "objections", "exclusions"]) {
             const required = ["rationale", "evidence"].includes(key);
             fields[key] = area(form, key, initial?.[key], required ? key : undefined);
-            if (required) {
-                const help = element("p", key === "rationale" ? message("review.rationale-help") : message("review.evidence-help"));
+            if (fieldHelp[key]) {
+                const help = element("p", fieldHelp[key]);
                 help.id = "review-help-" + key;
+                fields[key].setAttribute("aria-describedby", help.id);
                 form.append(help);
             }
         }
@@ -341,7 +412,7 @@ function mountScientificReview() {
                 marker.hidden = !control.required;
                 error.textContent = errors.get(key) ?? "";
                 error.hidden = !errors.has(key);
-                const helpId = ["rationale", "evidence"].includes(key) ? "review-help-" + key : "";
+                const helpId = (fieldHelp[key] || key === "decision") ? "review-help-" + key : "";
                 const description = [helpId, errors.has(key) ? error.id : ""].filter(Boolean).join(" ");
                 if (description) control.setAttribute("aria-describedby", description);
                 else control.removeAttribute("aria-describedby");
@@ -383,6 +454,26 @@ function mountScientificReview() {
         const row = rows.get(id);
         if (!row) {
             detail.append(element("p", message("review.select-record")));
+            return;
+        }
+        if (!Object.hasOwn(packet.packets, id)) {
+            const current = packet;
+            detail.append(element("p", message("review.loading-evidence")));
+            loadEvidence(current, id).then(() => {
+                if (packet === current && active === id) show(id);
+            }).catch(error => {
+                if (packet !== current || active !== id) return;
+                const retry = element("button", message("review.retry-evidence"));
+                retry.type = "button";
+                retry.addEventListener("click", () => {
+                    show(id);
+                    detail.focus();
+                });
+                const status = element("p", error instanceof OversizedReview ?
+                    message("review.packet-too-large") : message("review.chunk-error"));
+                status.setAttribute("role", "status");
+                detail.replaceChildren(status, retry);
+            });
             return;
         }
         const {catalog_records: records, prior_decision: prior, sources} = packet.packets[id];
@@ -463,14 +554,17 @@ function mountScientificReview() {
         get("filters").append(label);
     }
 
-    get("packet").addEventListener("change", async event => {
-        const input = event.target;
+    async function openPacket(load, hosted) {
         const request = ++loadRequest;
         try {
-            assert(!dirty || window.confirm(message("review.replace")));
-            const data = await read(input.files[0]);
-            const nextRows = validatePacket(data);
+            if (hosted) feedback(message("review.loading-index"));
+            const data = await load();
+            const nextRows = validatePacket(data, hosted);
             if (request !== loadRequest) return;
+            if (dirty && !window.confirm(message("review.replace"))) {
+                feedback(message("review.replace-canceled"));
+                return;
+            }
             packet = data;
             rows = nextRows;
             drafts.clear();
@@ -490,12 +584,23 @@ function mountScientificReview() {
             get("workspace").hidden = false;
             feedback(message("review.loaded"));
             route(location.hash.slice(1));
-        } catch {
-            if (request === loadRequest) feedback(message("review.packet-error"));
-        } finally {
-            if (request === loadRequest) input.value = "";
+        } catch (error) {
+            if (request !== loadRequest) return;
+            feedback(error instanceof OversizedReview ? message("review.packet-too-large") :
+                hosted ? message("review.index-error") : message("review.packet-error"));
         }
+    }
+
+    get("packet").addEventListener("change", event => {
+        const input = event.target;
+        const file = input.files[0];
+        input.value = "";
+        if (file) void openPacket(() => read(file), false);
     });
+
+    const hosted = get("hosted");
+    hosted.hidden = !explorer.hosted_review || !window.isSecureContext || location.protocol === "file:";
+    hosted.addEventListener("click", () => openPacket(() => fetchReview("index.json"), true));
 
     get("import").addEventListener("change", async event => {
         const input = event.target;
@@ -512,10 +617,15 @@ function mountScientificReview() {
             assert(Array.isArray(data.decisions) && data.decisions.length <= rows.size);
             const imported = new Map();
             for (const dataRow of data.decisions) {
+                assert(rows.has(dataRow.record_id) && !imported.has(dataRow.record_id));
+                if (currentPacket.chunks) await loadEvidence(currentPacket, dataRow.record_id);
+                assert(packet === currentPacket);
                 const draft = normalizeDraft(dataRow);
-                assert(!imported.has(draft.record_id) && (!drafts.has(draft.record_id) ||
-                    JSON.stringify(normalizeDraft(drafts.get(draft.record_id))) === JSON.stringify(draft)));
                 imported.set(draft.record_id, draft);
+            }
+            for (const [id, draft] of imported) {
+                assert(!drafts.has(id) ||
+                    JSON.stringify(normalizeDraft(drafts.get(id))) === JSON.stringify(draft));
             }
             for (const [id, draft] of imported) drafts.set(id, draft);
             if (imported.size) dirty = true;
@@ -523,8 +633,9 @@ function mountScientificReview() {
             show(active);
             if (showValidation) validationSummary([...drafts.values()]);
             feedback(message("review.imported"));
-        } catch {
-            feedback(message("review.import-error"));
+        } catch (error) {
+            if (packet === currentPacket) feedback(error instanceof OversizedReview ?
+                message("review.draft-too-large") : message("review.import-error"));
         } finally {
             input.value = "";
         }
@@ -544,7 +655,8 @@ function mountScientificReview() {
             }
             const data = {...identity(), decisions};
             const file = new Blob([JSON.stringify(progressOnly ? {progress: data} : data, null, 2) + "\n"], {type: "application/json"});
-            assert(file.size <= maxBytes);
+            if (file.size > maxBytes) throw new OversizedReview();
+            bounded(progressOnly ? {progress: data} : data);
             const url = URL.createObjectURL(file);
             const anchor = link("", url);
             anchor.download = progressOnly ? "scientific-review-progress.json" : "scientific-review-draft.json";
@@ -554,8 +666,8 @@ function mountScientificReview() {
             dirty = false;
             updateProgress();
             feedback(progressOnly ? message("review.saved") : message("review.exported"));
-        } catch {
-            feedback(message("review.export-error"));
+        } catch (error) {
+            feedback(error instanceof OversizedReview ? message("review.draft-too-large") : message("review.export-error"));
         }
     }
 

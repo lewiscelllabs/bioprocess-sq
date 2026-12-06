@@ -137,6 +137,8 @@ def main():
     parser.add_argument("--catalog-source-base",
                         help="Base URL for links to the hosted catalog YAML files")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
+    parser.add_argument("--hosted-review", action="store_true",
+                        help="Enable loading a cleared review bundle served in the review/ subdirectory")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
@@ -146,11 +148,15 @@ def main():
         provenance = build_provenance()
         if args.candidate_patch_sha256:
             if (not provenance or args.catalog_source_base
-                    or not re.fullmatch(r"[0-9a-f]{64}", args.candidate_patch_sha256)):
+                    or args.hosted_review or not re.fullmatch(r"[0-9a-f]{64}", args.candidate_patch_sha256)):
                 raise ValueError("Candidate provenance needs a checkout, patch SHA-256, and an offline build")
             provenance = {"sha": provenance["sha"], "release_tag": None, "at_release": False,
                           "candidate_patch_sha256": args.candidate_patch_sha256}
         index = {**build_index(), "build_provenance": provenance}
+        if args.hosted_review:
+            if not provenance:
+                raise ValueError("Hosted review requires a Git checkout")
+            index["hosted_review"] = True
         messages = load_messages(SOURCES / "messages.yaml")
         index["benchmark"] = build_benchmark_index(ROOT, index["questions"], messages=messages)
         if not args.lexical_only:
