@@ -58,7 +58,9 @@ def question_findings(emit, question, related, candidates, excluded):
         other = item["question"]["id"]
         recorded_ids.add(other)
         assessment = item["assessment"]
-        if assessment["relation"] != "distinct" and not assessment.get("human_decision"):
+        human = assessment.get("human_decision")
+        unresolved = isinstance(human, dict) and human.get("relation") in {"deferred", "disputed"}
+        if unresolved or (assessment["relation"] != "distinct" and not human):
             emit("recorded-overlap", "scientific", {"candidate_id": other, "relation": assessment["relation"],
                  "field": "related_questions"}, "Compare the pinned signatures and adjudicate the relation.")
     for other, score in candidates.rank(question["question"], limit=3,

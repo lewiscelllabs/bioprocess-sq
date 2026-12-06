@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Validate scoped scientific review exports and preview Git-backed decision audits and catalog patches for maintainer adjudication.
+
 - Add a static Scientific Review Explorer for commit-pinned evidence packets, scoped review queues, and portable decision drafts.
 
 - Add offline scientific review preflight findings and explicit local advisory imports for scoped review packets.

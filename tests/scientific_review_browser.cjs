@@ -1,6 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const {execFileSync} = require("node:child_process");
 const {readFileSync, mkdirSync} = require("node:fs");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
@@ -51,6 +52,7 @@ async function main() {
         }
         await detail.getByLabel("Proposed disposition").selectOption("reviewed");
         await detail.getByLabel("Rationale", {exact: true}).fill("Compare fixed and event-defined horizons.");
+        await detail.getByLabel("Evidence references").fill("Pinned temporal scope and pair assessment.");
         const pair = detail.locator("details").filter({has: page.getByText("Draft equivalence decision with SQ-0128", {exact: true})});
         await pair.locator("summary").click();
         await pair.getByLabel("Proposed relation").selectOption("disputed");
@@ -68,6 +70,7 @@ async function main() {
         assert.equal(await decision.inputValue(), "");
         await decision.selectOption("deferred");
         await detail.getByLabel("Rationale").fill("Await evidence.");
+        await detail.getByLabel("Evidence references").fill("Pinned SQI binding and evaluation plan.");
         await status("1 deferred in drafts");
         await status("Draft changes are in this tab.");
         await review.getByLabel("Finding rule").selectOption("");
@@ -80,11 +83,19 @@ async function main() {
         const [download] = await Promise.all([
             page.waitForEvent("download"), review.getByRole("button", {name: "Download draft JSON"}).click(),
         ]);
-        const draft = JSON.parse(readFileSync(await download.path(), "utf8"));
+        const draftPath = await download.path();
+        const draft = JSON.parse(readFileSync(draftPath, "utf8"));
         assert.equal(draft.source_sha, packet.session.source_sha);
         assert.deepEqual(draft.decisions.map(row => [row.record_id, row.decision]),
             [["SQ-0127", "reviewed"], ["SQI-0132", "deferred"]]);
         assert.equal(draft.decisions[0].equivalence[0].relation, "disputed");
+        const patch = execFileSync(process.env.PYTHON || "python", [
+            "scripts/preview_review_decisions.py", "review/example-review-manifest.yaml", draftPath,
+            "--compare-to", packet.revision.comparison_sha,
+        ]);
+        assert.match(patch.toString(), /diff --git a\/review\/decisions\/existing-catalog-inspection.md/);
+        assert.match(patch.toString(), /\+ {2}review_status: reviewed/);
+        assert.doesNotMatch(patch.toString(), /diff --git a\/catalog\/instances.yaml/);
 
         await page.reload();
         await upload("packet", packet);
