@@ -88,12 +88,12 @@ This workflow applies to documentation-only tickets as well as code and catalog 
 
 ## Milestone management and execution order
 
-Use GitHub milestones and issues as the authoritative execution plan. Do not maintain a separate roadmap file, dependency registry, or scheduling automation.
+Use GitHub milestones and issues as the authoritative execution plan. [ROADMAP.md](ROADMAP.md) records the strategic V1, V2 and later scientific release cycles; consult it when scoping work. Do not duplicate the execution plan in a roadmap, dependency registry, or scheduling automation.
 
-- A milestone groups work that can be undertaken in parallel, without an unresolved major prerequisite within that milestone. Maintainers work through milestones in numerical order, not issue-number order.
+- A milestone groups work that can be undertaken in parallel, without an unresolved major prerequisite within that milestone. Maintainers work through milestones in version and numerical order, not issue-number order (M1–M4 for V1, V2M1–V2M4 for V2, and so on).
 - Assign new follow-up issues and subtickets to the current milestone when they can be worked in parallel with its remaining tasks. Link them to their parent or originating issue, and state any local prerequisites explicitly.
 - When a major dependency emerges, keep prerequisite/design work in the earlier milestone and create a subsequent intermediate milestone using decimal notation (e.g., M3.1, M3.2). Move dependent implementation tickets into the appropriate later milestone. Do not rename or renumber unrelated milestones, or create a milestone for every minor dependency.
-- For example, M3 issue #55 is the integrated synthetic corpus design gate; full generator implementation (#30) must follow that gate and belongs in M3.1. Independent acquisition or preparatory work may remain in M3. Record major prerequisites in the affected issue bodies, and use GitHub's native dependency links when available.
+- For example, M3 issue #55 is the integrated synthetic corpus design gate; full generator implementation (#30) must follow that gate and belongs in M3.1. Independent synthetic benchmark preparatory work may remain in M3; real experimental benchmark acquisition/curation (#31) is deferred to V2M3. Record major prerequisites in the affected issue bodies, and use GitHub's native dependency links when available.
 - Before accepting a ticket for implementation, check its milestone and prerequisites; flag unresolved dependencies rather than beginning blocked work. When adding follow-up tickets, assess their placement and whether a new intermediate milestone is needed. If milestone creation or assignment is unavailable through the current tools, tell the maintainer exactly what to create or move; never claim a milestone change that has not occurred.
 - Keep milestone changes proportional to actual dependencies. Do not duplicate GitHub Projects or Issues with another planning system.
 
