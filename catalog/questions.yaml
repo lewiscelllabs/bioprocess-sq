@@ -53,7 +53,7 @@ questions:
   pattern_ids:
   - SQP-001
   pattern_review_status: proposed
-  review_status: pending
+  review_status: reviewed
   signature:
     objective_id: characterization
     target_or_estimand: maximum estimated net specific growth rate
@@ -64,7 +64,7 @@ questions:
     constraints: null
     evidence_standard: descriptive measurement or calculation
     signature_status: provisional canonical signature; null means unbound or not adjudicated
-  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Wording clarified.'
+  review_note: "Human decision and rationale recorded in review/decisions/hosted-review-7011519d407585fde65f0439cf9c97da18bd28a4b664c706ce16d20a9ff3a37d.md."
 - id: SQ-0004
   scope: core-upstream
   objective_id: characterization
