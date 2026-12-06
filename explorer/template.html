@@ -3,61 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bioprocess SQ catalog explorer</title>
+<title>@@MSG:navigation.bioprocess-sq-catalog-explorer@@</title>
 <style>@@STYLE@@</style>
 </head>
 <body>
-<a class="skip" href="#browser">Skip to question browser</a>
+<a class="skip" href="#browser">@@MSG:shared.skip-questions@@</a>
 <main>
-<header><h1>Bioprocess SQ catalog explorer</h1>
-<p>Explore scientific questions, concrete instances and their evaluation plans.</p><div id="build-provenance"></div></header>
-<div class="explorer-tabs" role="tablist" aria-label="Explorers">
-<button type="button" role="tab" id="sq-tab" aria-controls="sq-explorer" aria-selected="true">SQ Explorer</button>
-<button type="button" role="tab" id="benchmark-tab" aria-controls="benchmark" aria-selected="false" tabindex="-1">Benchmark Explorer</button>
+<header><h1>@@MSG:navigation.bioprocess-sq-catalog-explorer@@</h1>
+<p>@@MSG:navigation.intro@@</p><div id="build-provenance"></div></header>
+<div class="explorer-tabs" role="tablist" aria-label="@@MSG:navigation.explorers@@">
+<button type="button" role="tab" id="sq-tab" aria-controls="sq-explorer" aria-selected="true">@@MSG:shared.sq-explorer@@</button>
+<button type="button" role="tab" id="benchmark-tab" aria-controls="benchmark" aria-selected="false" tabindex="-1">@@MSG:shared.benchmark-explorer@@</button>
 </div>
 <div id="sq-explorer" role="tabpanel" aria-labelledby="sq-tab" tabindex="0">
-<h2 id="sq-heading">SQ Explorer</h2>
+<h2 id="sq-heading">@@MSG:shared.sq-explorer@@</h2>
 <section aria-labelledby="contribute-heading">
-<h2 id="contribute-heading">Contribute to the catalog</h2>
-<p>Read the <a href="https://github.com/lewiscelllabs/bioprocess-sq/blob/main/CONTRIBUTING.md">contribution guide</a> before submitting. Maintainers review proposals before they enter an approved release.</p>
+<h2 id="contribute-heading">@@MSG:catalog.contribute-to-the-catalog@@</h2>
+<p>@@MSG:catalog.contribution-lead@@<a href="https://github.com/lewiscelllabs/bioprocess-sq/blob/main/CONTRIBUTING.md">@@MSG:catalog.contribution-guide@@</a>@@MSG:catalog.contribution-note@@</p>
 <ul class="contribution-links">
-<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=scientific_question.yml">Propose a scientific question (SQ)</a><span>A new scientific question for the catalog</span></li>
-<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=question_instance.yml">Propose a question instance (SQI)</a><span>A concrete case for an existing SQ</span></li>
-<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=question_pattern.yml">Propose a question pattern (SQP)</a><span>A reusable question structure missing from the catalog</span></li>
-<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=catalog_feedback.yml">Give catalog feedback</a><span>Feedback on domains, objectives, existing patterns, or the catalog overall</span></li>
+<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=scientific_question.yml">@@MSG:catalog.propose-a-scientific-question-sq@@</a><span>@@MSG:catalog.propose-question-description@@</span></li>
+<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=question_instance.yml">@@MSG:catalog.propose-a-question-instance-sqi@@</a><span>@@MSG:catalog.propose-instance-description@@</span></li>
+<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=question_pattern.yml">@@MSG:catalog.propose-a-question-pattern-sqp@@</a><span>@@MSG:catalog.propose-pattern-description@@</span></li>
+<li><a href="https://github.com/lewiscelllabs/bioprocess-sq/issues/new?template=catalog_feedback.yml">@@MSG:catalog.give-catalog-feedback@@</a><span>@@MSG:catalog.feedback-description@@</span></li>
 </ul>
 </section>
-<section aria-labelledby="overview-heading"><h2 id="overview-heading">Catalog overview</h2>
-<p><a href="#benchmark">Open Benchmark Explorer</a></p>
+<section aria-labelledby="overview-heading"><h2 id="overview-heading">@@MSG:catalog.catalog-overview@@</h2>
+<p><a href="#benchmark">@@MSG:catalog.open-benchmark-explorer@@</a></p>
 <dl id="cards" class="cards"></dl>
-<p>Evaluation plans describe proposed or executed synthetic evaluations. Scientific approval requires human review.</p>
+<p>@@MSG:catalog.overview-evaluation-note@@</p>
 <div id="charts" class="charts"></div>
-<details open><summary>Objective × domain coverage</summary>
-<p id="matrix-note">Each cell counts unique canonical SQ IDs. A question with multiple domains appears in multiple cells, so counts across domains can exceed the number of questions. Darker cells have higher counts. Select a nonzero count to filter the browser.</p>
-<div id="matrix" class="matrix" tabindex="0" role="region" aria-label="Scrollable objective by domain coverage"></div>
+<details open><summary>@@MSG:catalog.objective-domain-coverage@@</summary>
+<p id="matrix-note">@@MSG:catalog.coverage-matrix-description@@</p>
+<div id="matrix" class="matrix" tabindex="0" role="region" aria-label="@@MSG:catalog.scrollable-objective-by-domain-coverage@@"></div>
 </details></section>
-<section id="browser" aria-labelledby="browser-heading"><h2 id="browser-heading">Question browser</h2>
+<section id="browser" aria-labelledby="browser-heading"><h2 id="browser-heading">@@MSG:search.question-browser@@</h2>
 <form id="filters">
-<label class="search">Search canonical questions<input id="query" type="search" placeholder="Can I predict when glucose will run out?" aria-describedby="search-mode"></label>
+<label class="search">@@MSG:search.search-canonical-questions@@<input id="query" type="search" placeholder="@@MSG:search.query-placeholder@@" aria-describedby="search-mode"></label>
 <details class="explorer-help" id="search-help">
-<summary aria-label="Search help"><span id="search-mode">Lexical search</span> <span class="help-label">Help</span></summary>
-<p id="search-help-text">Lexical search matches the words you type and supports exact SQ and SQI IDs. It runs in your browser.</p>
+<summary aria-label="@@MSG:search.search-help@@"><span id="search-mode">@@MSG:search.lexical-search@@</span> <span class="help-label">@@MSG:shared.help@@</span></summary>
+<p id="search-help-text">@@MSG:search.lexical-help@@</p>
 </details>
 <div id="selects" class="filters"></div>
-<button type="button" id="clear">Clear search and filters</button>
+<button type="button" id="clear">@@MSG:search.clear-search-and-filters@@</button>
 </form>
 <div class="objective-layout">
 <div class="objective-navigation">
-<button type="button" id="objective-toggle" aria-controls="objective-list" aria-expanded="false">Browse by objective</button>
-<nav id="objective-list" aria-label="Scientific objectives">
-<h3>Browse by objective</h3>
-<p>Matching canonical SQs</p>
+<button type="button" id="objective-toggle" aria-controls="objective-list" aria-expanded="false">@@MSG:search.browse-by-objective@@</button>
+<nav id="objective-list" aria-label="@@MSG:search.scientific-objectives@@">
+<h3>@@MSG:search.browse-by-objective@@</h3>
+<p>@@MSG:search.matching-canonical-sqs@@</p>
 <ul id="objective-options"></ul>
 </nav>
 </div>
 <div class="question-pane">
 <div id="sq-browse-results">
-<h3 id="results-heading" tabindex="-1">All objectives</h3>
+<h3 id="results-heading" tabindex="-1">@@MSG:shared.all-objectives@@</h3>
 <p id="count" role="status"></p>
 <div id="results"></div>
 </div>
@@ -65,72 +65,74 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="support-heading"><h2 id="support-heading">Supporting questions</h2>
+<section aria-labelledby="support-heading"><h2 id="support-heading">@@MSG:catalog.supporting-questions@@</h2>
 <details class="explorer-help" id="support-help">
-<summary aria-label="Supporting questions help">Help</summary>
-<p>Supporting questions help you find, interpret, or assess the data needed to answer a scientific question. For example, “Which runs have daily titer measurements through day 8?” helps identify runs for “Can we forecast day-8 titer using measurements through day 5?”</p>
-<p>The <strong>Objective</strong> field classifies the scientific analysis, such as Forecasting or Diagnosis. Supporting questions serve purposes such as data discovery, provenance, or quality checks. They have no scientific Objective label, and the explorer counts them separately from canonical scientific questions (SQs).</p>
+<summary aria-label="@@MSG:catalog.supporting-questions-help@@">@@MSG:shared.help@@</summary>
+<p>@@MSG:catalog.supporting-question-example@@</p>
+<p>@@MSG:catalog.supporting-question-objective@@</p>
 </details>
 <div id="support"></div>
 </section>
 </div>
 <div id="benchmark" role="tabpanel" aria-labelledby="benchmark-tab" tabindex="0" hidden>
 <section aria-labelledby="benchmark-heading">
-<h2 id="benchmark-heading">Benchmark Explorer</h2>
-<p><a href="#browser">Back to the SQ Explorer</a></p>
-<p>Review which scientific questions have data, what the datasets measure, and how the evaluations performed. The current synthetic fixtures are computational tests. Scientific qualification requires human review.</p>
+<h2 id="benchmark-heading">@@MSG:shared.benchmark-explorer@@</h2>
+<p><a href="#browser">@@MSG:benchmark.back-to-the-sq-explorer@@</a></p>
+<p>@@MSG:benchmark.intro@@</p>
 <dl class="cards" id="benchmark-cards"></dl>
-<dl class="benchmark-evidence-strip" id="benchmark-evidence-strip" aria-label="Evaluation evidence"></dl>
+<dl class="benchmark-evidence-strip" id="benchmark-evidence-strip" aria-label="@@MSG:benchmark.evaluation-evidence@@"></dl>
 <div class="benchmark-dashboard">
   <section aria-labelledby="benchmark-families-heading">
-    <h3 id="benchmark-families-heading">Scientific data families</h3>
-    <p>Datasets can support multiple families. Unit counts cover datasets with documented keys and may include the same underlying run across files.</p>
+    <h3 id="benchmark-families-heading">@@MSG:benchmark.scientific-data-families@@</h3>
+    <p>@@MSG:benchmark.families-intro@@</p>
     <div id="benchmark-families"></div>
   </section>
   <section aria-labelledby="benchmark-coverage-heading">
-    <h3 id="benchmark-coverage-heading">Scientific question coverage</h3>
-    <p>Available dataset links / catalog records. Multi-domain records appear in multiple cells. Select a cell to inspect datasets or gaps.</p>
+    <h3 id="benchmark-coverage-heading">@@MSG:benchmark.scientific-question-coverage@@</h3>
+    <p>@@MSG:benchmark.coverage-intro@@</p>
     <details class="explorer-help">
-      <summary aria-label="Coverage matrix help">Help</summary>
-      <p>Each cell counts distinct SQs or SQIs with available linked data out of all records of that level in the objective and domain. SQ and SQI counts can look similar when most questions have one instance. Zero means no available links. A dash means the cell has no catalog records.</p>
+      <summary aria-label="@@MSG:benchmark.coverage-matrix-help@@">@@MSG:shared.help@@</summary>
+      <p>@@MSG:benchmark.coverage-matrix-description@@</p>
     </details>
-    <label>Coverage level<select id="benchmark-level"><option value="sq">Canonical SQs</option><option value="sqi">Concrete SQIs</option></select></label>
-    <div id="benchmark-matrix" class="matrix" role="region" aria-label="Benchmark coverage matrix" tabindex="0"></div>
+    <label>@@MSG:benchmark.coverage-level@@<select id="benchmark-level"><option value="sq">@@MSG:shared.canonical-sqs@@</option><option value="sqi">@@MSG:benchmark.concrete-sqis@@</option></select></label>
+    <div id="benchmark-matrix" class="matrix" role="region" aria-label="@@MSG:benchmark.benchmark-coverage-matrix@@" tabindex="0"></div>
   </section>
 </div>
-<details id="benchmark-completeness"><summary>Inspect dataset completeness</summary>
-<p>Blank observations, absent columns, and missing metadata are reported separately. No values are pooled across datasets.</p>
+<details id="benchmark-completeness"><summary>@@MSG:benchmark.inspect-dataset-completeness@@</summary>
+<p>@@MSG:benchmark.completeness-intro@@</p>
 <div id="benchmark-missingness"></div>
 </details>
-<nav class="benchmark-views" aria-label="Benchmark views">
-<button type="button" data-view="datasets" aria-pressed="true">Datasets</button>
-<button type="button" data-view="evaluations" aria-pressed="false">Evaluations with data</button>
-<button type="button" data-view="gaps" aria-pressed="false">Coverage gaps</button>
+<nav class="benchmark-views" aria-label="@@MSG:benchmark.benchmark-views@@">
+<button type="button" data-view="datasets" aria-pressed="true">@@MSG:benchmark.datasets@@</button>
+<button type="button" data-view="evaluations" aria-pressed="false">@@MSG:benchmark.evaluations-with-data@@</button>
+<button type="button" data-view="gaps" aria-pressed="false">@@MSG:benchmark.coverage-gaps@@</button>
 </nav>
 <form id="benchmark-filters" class="filters">
-<label>Search datasets and evaluations<input type="search" id="benchmark-query" placeholder="Title, variable, question, or ID"></label>
-<label>Family<select id="benchmark-family"><option value="">All families</option></select></label>
-<label>Objective<select id="benchmark-objective"><option value="">All objectives</option></select></label>
-<label>Domain<select id="benchmark-domain"><option value="">All domains</option></select></label>
-<label>Evaluation evidence<select id="benchmark-status"><option value="">All evidence</option></select></label>
-<label>Source<select id="benchmark-source"><option value="">All sources</option></select></label>
-<label>Qualification<select id="benchmark-qualification"><option value="">All statuses</option></select></label>
-<button type="reset">Clear filters</button>
-<p class="benchmark-search-note">Lexical search across scientific titles, metadata, questions, and IDs.</p>
+<label>@@MSG:benchmark.search-datasets-and-evaluations@@<input type="search" id="benchmark-query" placeholder="@@MSG:benchmark.search-placeholder@@"></label>
+<label>@@MSG:benchmark.family@@<select id="benchmark-family"><option value="">@@MSG:benchmark.all-families@@</option></select></label>
+<label>@@MSG:shared.objective@@<select id="benchmark-objective"><option value="">@@MSG:shared.all-objectives@@</option></select></label>
+<label>@@MSG:shared.domain@@<select id="benchmark-domain"><option value="">@@MSG:benchmark.all-domains@@</option></select></label>
+<label>@@MSG:benchmark.evaluation-evidence@@<select id="benchmark-status"><option value="">@@MSG:benchmark.all-evidence@@</option></select></label>
+<label>@@MSG:benchmark.source@@<select id="benchmark-source"><option value="">@@MSG:benchmark.all-sources@@</option></select></label>
+<label>@@MSG:benchmark.qualification@@<select id="benchmark-qualification"><option value="">@@MSG:benchmark.all-statuses@@</option></select></label>
+<button type="reset">@@MSG:benchmark.clear-filters@@</button>
+<p class="benchmark-search-note">@@MSG:benchmark.search-description@@</p>
 </form>
 <div id="benchmark-browse-results">
 <h3 id="benchmark-result-scope" hidden></h3>
 <p id="benchmark-count" role="status"></p>
 <div id="benchmark-results"></div>
-<button type="button" id="benchmark-more" hidden>Show more</button>
+<button type="button" id="benchmark-more" hidden>@@MSG:benchmark.show-more@@</button>
 </div>
 <div id="benchmark-linked-record" hidden></div>
 </section>
 </div>
-<noscript>Enable JavaScript to browse this local catalog.</noscript>
+<noscript>@@MSG:navigation.javascript-required@@</noscript>
 @@RIGHTS@@
 </main>
 <script id="catalog-data" type="application/json">@@DATA@@</script>
+<script id="explorer-messages" type="application/json">@@MESSAGES@@</script>
+<script>@@MESSAGE_SCRIPT@@</script>
 <script>@@SCRIPT@@</script>
 <script>@@BENCHMARK_SCRIPT@@</script>
 <script>@@NAVIGATION_SCRIPT@@</script>

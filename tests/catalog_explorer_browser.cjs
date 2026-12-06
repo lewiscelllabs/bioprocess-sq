@@ -321,9 +321,9 @@ async function assertBenchmarkOverview(page, index) {
             (contributing.length ? units : "Unknown") + " · " + contributing.length +
             (contributing.length === 1 ? " file" : " files"), contributing.length, "datasets"],
         ...[
-            ["Verified passes", withStatus("Synthetic test passed")],
-            ["Verified failures", withStatus("Synthetic test failed")],
-            ["Stale or unverified", withStatus("Stale or unverified result")],
+            ["Verified passes", withStatus("verified-pass")],
+            ["Verified failures", withStatus("verified-fail")],
+            ["Stale or unverified", withStatus("unverified")],
             ["Planned evaluations", planned],
             ["Evaluations without available data", missingData],
             ["Runs listed without saved results", missingResults],
@@ -653,6 +653,33 @@ async function test() {
             await assertOverviewSources(githubBase + "main/catalog/", true);
             await assertEvaluationDatasetLinks(page, "main");
         }
+        // Changing the displayed evidence label must preserve filter values and tile counts.
+        const renamed = 'Passed fixture <strong>as literal text</strong>';
+        const revisedCopy = readFileSync(file, "utf8").replace(
+            /(<script id="explorer-messages" type="application\/json">)([^<]*)/,
+            (_, open, json) => {
+                const messages = JSON.parse(json);
+                messages["evaluation.verified-pass"] = renamed;
+                return open + JSON.stringify(messages).replaceAll("<", "\\u003c");
+            });
+        await page.goto("about:blank");
+        await page.setContent(revisedCopy);
+        await page.locator("#benchmark-tab").click();
+        const evidenceFilter = page.locator("#benchmark-status");
+        assert.equal(await evidenceFilter.locator('option[value="verified-pass"]').textContent(), renamed);
+        assert.equal(await evidenceFilter.locator("strong").count(), 0);
+        await evidenceFilter.selectOption("verified-pass");
+        const passed = new Set(index.benchmark.evaluations
+            .filter(entry => entry.result?.status === "verified-pass").map(entry => entry.dataset_id));
+        assert.equal(await page.locator("#benchmark-count").textContent(), passed.size + " matching datasets");
+        await page.locator("#sq-tab").click();
+        assert.equal(await page.locator('#selects option[value="planned"]').textContent(), "Planned");
+        assert(await page.evaluate(() => sqCountLabel(1) === "1 SQ" && sqCountLabel(2) === "2 SQs"));
+        assert(await page.evaluate(() => {
+            try { formatMessage("shared.fraction", {count: "2", total: 3}); }
+            catch (error) { return error.message.includes("Invalid parameter count"); }
+            return false;
+        }));
         // Exercise unavailable data, absent evidence, and zero contributing files.
         const mixed = readFileSync(file, "utf8").replace(
             /(<script id="catalog-data" type="application\/json">)([^<]*)/,
@@ -663,8 +690,8 @@ async function test() {
                 datasets[executed[0].dataset_id].available = false;
                 executed[0].result = null;
                 executed[1].result = null;
-                executed[2].result.status = "Synthetic test failed";
-                executed[3].result.status = "Stale or unverified result";
+                executed[2].result.status = "verified-fail";
+                executed[3].result.status = "unverified";
                 for (const dataset of Object.values(datasets)) dataset.unit_count = null;
                 const covered = evaluations.filter(entry => datasets[entry.dataset_id]?.available);
                 coverage.sq[0] = new Set(covered.map(entry => entry.question_id)).size;

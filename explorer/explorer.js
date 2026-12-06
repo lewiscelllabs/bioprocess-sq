@@ -131,16 +131,16 @@ function makeExplorerSearch(index) {
 }
 
 const multiplicity = sq => sq.instances.length > 1 ? "2+" : String(sq.instances.length);
-const evaluationStatus = sqi => sqi.evaluation?.execution_status ?? "no evaluation plan";
+const evaluationStatus = sqi => sqi.evaluation?.execution_status ?? "missing-plan";
 
 const facets = {
-    objective: ["Objective", sq => [sq.objective_id]],
-    domain: ["Domain", sq => sq.domain_ids],
-    scope: ["Scope", sq => [sq.scope]],
-    pattern: ["Pattern", sq => sq.pattern_ids],
-    review: ["SQ review status", sq => [sq.review_status]],
-    evaluation: ["Evaluation status", sq => sq.instances.length ? sq.instances.map(evaluationStatus) : ["no evaluation plan"]],
-    instances: ["Instances per SQ", sq => [multiplicity(sq)]],
+    objective: [() => message("shared.objective"), sq => [sq.objective_id]],
+    domain: [() => message("shared.domain"), sq => sq.domain_ids],
+    scope: [() => message("search.scope"), sq => [sq.scope]],
+    pattern: [() => message("search.pattern"), sq => sq.pattern_ids],
+    review: [() => message("search.sq-review-status"), sq => [sq.review_status]],
+    evaluation: [() => message("search.evaluation-status"), sq => sq.instances.length ? sq.instances.map(evaluationStatus) : ["missing-plan"]],
+    instances: [() => message("search.instances-per-sq"), sq => [multiplicity(sq)]],
 };
 
 function matches(sq, filters) {
@@ -158,10 +158,8 @@ function mount(index) {
     }
     const search = makeExplorerSearch(index);
     if (index.semantic?.version === 1) {
-        byId("search-mode").textContent = "Semantic and lexical search";
-        byId("search-help-text").textContent = "Lexical search matches the words you type and supports exact SQ and SQI IDs. "
-            + "Semantic search helps find related questions even when they use different wording. "
-            + "For example, try “When will the culture run out of glucose?” Both run in your browser.";
+        byId("search-mode").textContent = message("search.hybrid-mode");
+        byId("search-help-text").textContent = message("search.hybrid-help");
     }
     const query = byId("query");
     const selects = {};
@@ -177,16 +175,23 @@ function mount(index) {
         domain: id => index.domains[id].label,
     };
     const label = (key, id) => labels[key]?.(id) ?? id;
-    const groupBy = element("select", null, element("label", "Browse by", byId("selects")));
+    const evaluationLabels = {
+        planned: message("evaluation.planned"),
+        "executed-synthetic": message("evaluation.executed-synthetic"),
+        "missing-plan": message("evaluation.missing-plan"),
+    };
+    const evaluationLabel = code => evaluationLabels[code];
+    labels.evaluation = evaluationLabel;
+    const groupBy = element("select", null, element("label", message("search.browse-by"), byId("selects")));
     function option(select, value, caption) {
         element("option", caption, select).value = value;
     }
-    for (const key of ["objective", "domain"]) option(groupBy, key, facets[key][0]);
+    for (const key of ["objective", "domain"]) option(groupBy, key, facets[key][0]());
     for (const [key, [title, values]] of Object.entries(facets)) {
         if (key === "objective") continue;
-        const select = element("select", null, element("label", title, byId("selects")));
+        const select = element("select", null, element("label", title(), byId("selects")));
         selects[key] = select;
-        option(select, "", "All");
+        option(select, "", message("search.all"));
         const available = key === "domain" ? Object.keys(index.domains)
             : [...new Set(index.questions.flatMap(values))].sort();
         for (const value of available) option(select, value, label(key, value));
@@ -208,7 +213,7 @@ function mount(index) {
         const row = element("li", null, byId("objective-options"));
         const button = element("button", null, row);
         button.type = "button";
-        element("span", id ? label("objective", id) : "All objectives", button);
+        element("span", id ? label("objective", id) : message("shared.all-objectives"), button);
         const count = element("span", null, button);
         objectiveButtons.set(id, {button, count});
         button.addEventListener("click", () => {
@@ -224,9 +229,11 @@ function mount(index) {
     if (provenance) {
         const details = byId("build-provenance");
         const tag = provenance.release_tag;
-        const release = tag ? (provenance.at_release ? "Release tag: " : "Previous release tag: ") + tag
-            : "Release tag: none found";
-        details.append(release + " · Commit: ");
+        const release = tag ? (provenance.at_release
+            ? formatMessage("catalog.release-tag", {tag: tag})
+            : formatMessage("catalog.previous-release-tag", {tag: tag}))
+            : message("catalog.release-tag-missing");
+        details.append(formatMessage("catalog.provenance", {release: release}));
         element("code", provenance.sha, details);
     }
     const repositorySourceBase =
@@ -235,7 +242,7 @@ function mount(index) {
     const overview = byId("cards");
     if (!index.catalog_source_base && !provenance?.sha) {
         overview.before(element("p",
-            "Overview source links use the default branch (main) because the build commit is unavailable."));
+            message("catalog.source-revision-unavailable")));
     }
     function overviewLink(parent, text, file, name) {
         const link = element("a", text, parent);
@@ -245,49 +252,49 @@ function mount(index) {
 
     const counts = index.counts;
     function evaluationFraction(status) {
-        return (index.evaluation_statuses[status] ?? 0) + " / " + counts.evaluations;
+        return fraction(index.evaluation_statuses[status] ?? 0, counts.evaluations);
     }
-    const denominatorHelp = " The denominator is all evaluation records.";
+    const denominatorHelp = message("evaluation.overview-denominator");
     const reviewGuide = "https://github.com/lewiscelllabs/bioprocess-sq/blob/main/docs/catalog-review.md";
     const cards = [
-        ["Catalog version", index.catalog_version, null, {
-            description: "The -review suffix identifies a catalog candidate awaiting scientific approval.",
-            label: "Release checklist", section: "release-checklist",
+        [message("catalog.catalog-version"), index.catalog_version, null, {
+            description: message("catalog.release-version-help"),
+            label: message("catalog.release-checklist"), section: "release-checklist",
         }],
-        ["Canonical SQs", counts.questions, "questions.yaml"],
-        ["Objectives", counts.objectives, "objectives.yaml"],
-        ["Domains", counts.domains, "domains.yaml"],
-        ["Patterns", counts.patterns, "patterns.yaml"],
-        ["SQIs", counts.instances, "instances.yaml"],
-        ["Evaluation plans", counts.evaluations, "evaluations.yaml"],
-        ["Evaluations planned", evaluationFraction("planned"), "evaluations.yaml", {
-            description: "Planned evaluations describe a test and lack a runnable fixture and reference answer." + denominatorHelp,
+        [message("shared.canonical-sqs"), counts.questions, "questions.yaml"],
+        [message("catalog.objectives"), counts.objectives, "objectives.yaml"],
+        [message("catalog.domains"), counts.domains, "domains.yaml"],
+        [message("catalog.patterns"), counts.patterns, "patterns.yaml"],
+        [message("catalog.sqis"), counts.instances, "instances.yaml"],
+        [message("evaluation.evaluation-plans"), counts.evaluations, "evaluations.yaml"],
+        [message("evaluation.evaluations-planned"), evaluationFraction("planned"), "evaluations.yaml", {
+            description: message("evaluation.planned-definition") + denominatorHelp,
         }],
-        ["Synthetic evaluations run", evaluationFraction("executed-synthetic"), "evaluations.yaml", {
-            description: "These evaluations ran on synthetic fixtures. A synthetic run does not establish experimental validity or human scientific approval." + denominatorHelp,
+        [message("evaluation.synthetic-evaluations-run"), evaluationFraction("executed-synthetic"), "evaluations.yaml", {
+            description: message("evaluation.execution-definition") + denominatorHelp,
         }],
-        ["SQs with instances", index.covered + " / " + counts.questions],
-        ["Catalog review", index.status, null, {
-            description: "This status applies to the catalog as a whole. Individual questions and instances can have different review statuses.",
-            label: "Review scope and decisions", section: "review-scope-and-decisions",
+        [message("catalog.sqs-with-instances"), fraction(index.covered, counts.questions), null, {showSources: true}],
+        [message("catalog.catalog-review"), index.status, null, {
+            description: message("catalog.review-status-help"),
+            label: message("catalog.review-scope-and-decisions"), section: "review-scope-and-decisions",
         }],
     ];
     for (const [title, value, file, help] of cards) {
         const card = element("div", null, overview);
         const label = element("dt", file ? null : title, card);
-        if (file) overviewLink(label, title, file, title + " (" + file + ")");
+        if (file) overviewLink(label, title, file, formatMessage("shared.source-link-name", {label: title, file: file}));
         element("dd", value, card);
-        if (title === "SQs with instances") {
-            const sources = element("dd", "Sources: ", card);
-            overviewLink(sources, "questions.yaml", "questions.yaml", "questions.yaml (SQs with instances)");
-            sources.append(" and ");
-            overviewLink(sources, "instances.yaml", "instances.yaml", "instances.yaml (SQs with instances)");
+        if (help?.showSources) {
+            const sources = element("dd", message("catalog.sources"), card);
+            overviewLink(sources, "questions.yaml", "questions.yaml", formatMessage("shared.coverage-source-link-name", {label: title, file: "questions.yaml"}));
+            sources.append(message("catalog.and"));
+            overviewLink(sources, "instances.yaml", "instances.yaml", formatMessage("shared.coverage-source-link-name", {label: title, file: "instances.yaml"}));
         }
-        if (help) {
+        if (help?.description) {
             const details = element("details", null, element("dd", null, card));
             details.className = "explorer-help";
-            const control = element("summary", "Help", details);
-            control.setAttribute("aria-label", title + " help");
+            const control = element("summary", message("shared.help"), details);
+            control.setAttribute("aria-label", helpName(title));
             element("p", help.description, details);
             if (help.section) element("a", help.label, details).href = reviewGuide + "#" + help.section;
         }
@@ -303,7 +310,7 @@ function mount(index) {
 
     for (const key of ["objective", "scope", "instances"]) {
         const panel = element("div", null, byId("charts"));
-        element("h3", facets[key][0], panel);
+        element("h3", facets[key][0](), panel);
         const values = {};
         for (const sq of index.questions) {
             for (const value of facets[key][1](sq)) values[value] = (values[value] || 0) + 1;
@@ -311,7 +318,7 @@ function mount(index) {
         for (const [value, count] of Object.entries(values)) {
             const row = element("div", null, panel);
             row.className = "bar";
-            const button = element("button", label(key, value) + " (" + count + ")", row);
+            const button = element("button", countLabel(label(key, value), count), row);
             button.addEventListener("click", () => selectFilters({[key]: value}));
             const bar = element("progress", null, row);
             bar.max = counts.questions;
@@ -321,10 +328,10 @@ function mount(index) {
     }
 
     const table = element("table", null, byId("matrix"));
-    element("caption", "Canonical SQs by objective and domain", table);
+    element("caption", message("catalog.canonical-sqs-by-objective-and-domain"), table);
     table.setAttribute("aria-describedby", "matrix-note");
     const columns = element("tr", null, element("thead", null, table));
-    element("th", "Objective", columns).scope = "col";
+    element("th", message("shared.objective"), columns).scope = "col";
     for (const domain of Object.values(index.domains)) element("th", domain.label, columns).scope = "col";
     const tbody = element("tbody", null, table);
     const maxCount = Math.max(1, ...Object.values(index.coverage).flatMap(Object.values));
@@ -338,7 +345,7 @@ function mount(index) {
             const lightness = 97 - 63 * count / maxCount;
             button.style.backgroundColor = "hsl(165 45% " + lightness + "%)";
             if (lightness < 50) button.style.color = "white";
-            button.setAttribute("aria-label", label("objective", objective) + ", " + label("domain", domain) + ": " + count);
+            button.setAttribute("aria-label", formatMessage("catalog.matrix-cell-name", {objective: label("objective", objective), domain: label("domain", domain), count: count}));
             button.addEventListener("click", () => selectFilters({objective, domain}));
         }
     }
@@ -356,10 +363,10 @@ function mount(index) {
                     const path = value.split("/").map(encodeURIComponent).join("/");
                     link(description, value, repositorySourceBase + path);
                 } else {
-                    description.textContent = "No dataset linked";
+                    description.textContent = message("evaluation.no-dataset-linked");
                 }
             } else {
-                description.textContent = value == null ? "null (unbound or unspecified)"
+                description.textContent = value == null ? message("catalog.null-unbound-or-unspecified")
                     : typeof value === "object" ? JSON.stringify(value, null, 2) : String(value);
             }
         }
@@ -372,9 +379,9 @@ function mount(index) {
     }
     function showRecords(parent, collection, record) {
         const nav = element("p", null, parent);
-        link(nav, "Link to " + record.id, "#" + record.id);
+        link(nav, formatMessage("navigation.record-link", {id: record.id}), "#" + record.id);
         nav.append(" · ");
-        link(nav, "Source YAML", catalogSourceBase + collection + ".yaml");
+        link(nav, message("catalog.source-yaml"), catalogSourceBase + collection + ".yaml");
     }
     function highlight(parent, text, words) {
         // Token normalization provides highlighting for acronyms and single-word synonyms.
@@ -396,8 +403,8 @@ function mount(index) {
             const status = evaluationStatus(sqi);
             statuses.set(status, (statuses.get(status) || 0) + 1);
         }
-        element("small", [...tags, sq.instances.length + " SQI", "Review: " + sq.review_status,
-            ...Array.from(statuses, ([status, count]) => count + " " + status)].join(" · "), summary);
+        element("small", [...tags, sqiCountLabel(sq.instances.length), reviewLabel(sq.review_status),
+            ...Array.from(statuses, ([status, count]) => formatMessage("evaluation.status-count", {count: count, status: evaluationLabel(status)}))].join(" · "), summary);
         const words = tokens(query.value);
         for (const match of evidence) {
             const line = element("p", null, parent);
@@ -416,27 +423,27 @@ function mount(index) {
             body = element("div", null, node);
             body.className = "details-body";
             showRecords(body, "questions", sq);
-            element("h3", "Scientific signature", body);
+            element("h3", message("catalog.scientific-signature"), body);
             fields(body, sq.signature);
-            element("h3", "Language patterns", body);
+            element("h3", message("catalog.language-patterns"), body);
             fields(body, Object.fromEntries(sq.pattern_ids.map(id => [id, index.patterns[id].template])));
-            element("h3", "Question instances", body);
-            if (!sq.instances.length) element("p", "No linked instances.", body);
+            element("h3", message("catalog.question-instances"), body);
+            if (!sq.instances.length) element("p", message("catalog.no-linked-instances"), body);
             for (const sqi of sq.instances) {
                 const child = detail(body, sqi);
-                element("small", evaluationStatus(sqi) + " · Review: " + sqi.review_status, child.summary);
+                element("small", [evaluationLabel(evaluationStatus(sqi)), reviewLabel(sqi.review_status)].join(" · "), child.summary);
                 const section = element("div", null, child.node);
                 section.className = "details-body";
                 showRecords(section, "instances", sqi);
                 const {evaluation, ...instance} = sqi;
                 fields(section, instance);
-                element("h3", "Evaluation plan", section);
+                element("h3", message("evaluation.evaluation-plan"), section);
                 if (evaluation) {
                     fields(section, evaluation);
-                    if (index.benchmark) link(section, "Inspect benchmark evidence", "#benchmark-" + evaluation.id);
-                    link(section, "Evaluation source YAML", catalogSourceBase + "evaluations.yaml");
+                    if (index.benchmark) link(section, message("evaluation.inspect-benchmark-evidence"), "#benchmark-" + evaluation.id);
+                    link(section, message("evaluation.evaluation-source-yaml"), catalogSourceBase + "evaluations.yaml");
                 } else {
-                    element("p", "No linked evaluation plan.", section);
+                    element("p", message("evaluation.no-linked-evaluation-plan"), section);
                 }
             }
             return body;
@@ -463,18 +470,18 @@ function mount(index) {
             const matchingQuestions = id ? byObjective.get(id) : eligible;
             const sqCount = new Set(matchingQuestions.map(({sq}) => sq.id)).size;
             const sqiCount = new Set(matchingQuestions.flatMap(({sq}) => sq.instances.map(sqi => sqi.id))).size;
-            const sqLabel = sqCount + (sqCount === 1 ? " SQ" : " SQs");
-            const sqiLabel = sqiCount + (sqiCount === 1 ? " SQI" : " SQIs");
+            const sqLabel = sqCountLabel(sqCount);
+            const sqiLabel = sqiCountLabel(sqiCount);
             count.textContent = sqLabel + " · " + sqiLabel;
-            button.setAttribute("aria-label", button.firstElementChild.textContent + ", " + sqLabel + ", " + sqiLabel);
+            button.setAttribute("aria-label", formatMessage("search.objective-button-name", {objective: button.firstElementChild.textContent, questions: sqLabel, instances: sqiLabel}));
             button.setAttribute("aria-pressed", String(id === selectedObjective));
         }
         const ranked = selectedObjective ? byObjective.get(selectedObjective) : eligible;
-        resultsHeading.textContent = selectedObjective ? label("objective", selectedObjective) : "All objectives";
-        byId("count").textContent = ranked.length + " of " + counts.questions + " canonical questions";
+        resultsHeading.textContent = selectedObjective ? label("objective", selectedObjective) : message("shared.all-objectives");
+        byId("count").textContent = formatMessage("search.result-count", {count: ranked.length, total: counts.questions});
         results.replaceChildren();
         expanders.clear();
-        if (!ranked.length) element("p", "No matching questions.", results);
+        if (!ranked.length) element("p", message("search.no-matching-questions"), results);
         // Keep relevance ranks global during search.
         if (selectedObjective || query.value.trim()) {
             for (const {sq, evidence} of ranked) expanders.set(sq.id, renderQuestion(sq, evidence, results));
@@ -487,7 +494,7 @@ function mount(index) {
                 const section = element("details", null, results);
                 section.className = "objective-group";
                 section.open = !collapsedObjectives.has(id);
-                element("summary", label("objective", id) + " (" + group.length + ")", section);
+                element("summary", countLabel(label("objective", id), group.length), section);
                 section.addEventListener("toggle", () => {
                     if (!section.isConnected) return;
                     if (section.open) collapsedObjectives.delete(id);

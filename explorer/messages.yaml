@@ -1,0 +1,499 @@
+benchmark:
+  coverage-definition: A record is covered when it links through an evaluation to a dataset available in
+    this build, regardless of execution status. SQ and SQI coverage can look similar when most questions have one
+    instance. Zero covered means no available links.
+  unverified-help: A saved result exists, but its verification fingerprints are missing or do not
+    match this build.
+  acceptance-criterion: Acceptance criterion
+  access-conditions: Access conditions
+  sq-coverage-denominator: all canonical scientific questions (SQs) in the catalog
+  sqi-coverage-denominator: all concrete scientific question instances (SQIs) in the catalog
+  all-domains: All domains
+  all-evidence: All evidence
+  all-families: All families
+  all-sources: All sources
+  all-statuses: All statuses
+  evaluation-definition: An evaluation specifies how to check an SQI, including its method, expected
+    output and acceptance criterion.
+  analysis-plan: Analysis plan
+  assumptions: Assumptions
+  coverage-intro: Available dataset links / catalog records. Multi-domain records
+    appear in multiple cells. Select a cell to inspect datasets or gaps.
+  available-datasets: Available datasets
+  experimental-datasets-help: Available datasets with observations from experiments.
+    Availability and scientific qualification are tracked separately.
+  back-to-the-sq-explorer: Back to the SQ Explorer
+  baseline-rmse: Baseline RMSE
+  benchmark-coverage-matrix: Benchmark coverage matrix
+  benchmark-data-and-evidence-guide: Benchmark data and evidence guide
+  benchmark-views: Benchmark views
+  bindings: Bindings
+  completeness-intro: Blank observations, absent columns, and missing metadata are reported
+    separately. No values are pooled across datasets.
+  canonical-question: Canonical question
+  canonical-sqs-with-available-data: Canonical SQs with available data
+  catalog-reference-oracle: Catalog reference (oracle)
+  clear-filters: Clear filters
+  column: Column
+  column-absent: Column absent
+  computational-fixture: Computational fixture
+  computational-fixtures: Computational fixtures
+  concrete-sqis: Concrete SQIs
+  concrete-sqis-with-available-data: Concrete SQIs with available data
+  coverage-gaps: Coverage gaps
+  coverage-help:
+    text: The numerator counts distinct {record} records with available data. The denominator counts {denominator}.
+      {definition}
+    parameters:
+      record: text
+      denominator: text
+      definition: text
+  coverage-level: Coverage level
+  coverage-matrix-help: Coverage matrix help
+  dataset-counts:
+    text: '{rows} observation rows · {units} independent units · {questions} · {instances}'
+    parameters:
+      rows: number
+      units: text
+      questions: text
+      instances: text
+  available-datasets-help: Dataset files you can inspect in this build, including computational fixtures.
+    Restricted files and files missing from the build are excluded.
+  dataset-for-completeness: Dataset for completeness
+  dataset-id: Dataset ID
+  observations-unavailable: Dataset observations unavailable in this build.
+  dataset-path: Dataset path
+  dataset-sha-256: Dataset SHA-256
+  datasets: Datasets
+  families-intro: Datasets can support multiple families. Unit counts cover datasets
+    with documented keys and may include the same underlying run across files.
+  description: Description
+  design-and-observations: Design and observations
+  design-balance: Design balance
+  design-unknown: Design unknown
+  distinct-independent-units: Distinct independent units
+  distinct-units: Distinct units
+  distribution: Distribution
+  coverage-matrix-description: Each cell counts distinct SQs or SQIs with available linked data out of all
+    records of that level in the objective and domain. SQ and SQI counts can look similar when most questions have
+    one instance. Zero means no available links. A dash means the cell has no catalog records.
+  eligibility: Eligibility
+  evaluation-evidence: Evaluation evidence
+  evaluations-with-data: Evaluations with data
+  missing-dataset-help: Evaluations with no inspectable linked dataset in this build.
+    A link may be absent, restricted or point to a file missing from the build. This count includes any execution
+    status.
+  evaluations-without-available-data: Evaluations without available data
+  execution-provenance: Execution provenance
+  expected-output: Expected output
+  experimental-dataset: Experimental dataset
+  experimental-datasets: Experimental datasets
+  experimental-design: Experimental design
+  family: Family
+  family-count:
+    text: '{family} · {count} datasets'
+    parameters:
+      family: text
+      count: number
+  family-summary:
+    text: '{units} · {longitudinal} longitudinal · {instances} · {passes} verified passes'
+    parameters:
+      units: text
+      longitudinal: number
+      instances: text
+      passes: number
+  file-count-many:
+    text: '{count} files'
+    parameters:
+      count: number
+  file-count-one:
+    text: '{count} file'
+    parameters:
+      count: number
+  fixture-suitability: 'Fixture observations and oracle evidence illustrate the
+    linked analysis under its stated assumptions. '
+  full-data-variable-statistics: Full-data variable statistics
+  generation-method: Generation method
+  group-keys: Group keys
+  histogram-bin:
+    text: '{range} · {count} rows '
+    parameters:
+      range: text
+      count: number
+  histogram-title:
+    text: '{variable} distribution · {count} rows in full file'
+    parameters:
+      variable: text
+      count: number
+  independent-unit-key: Independent unit key
+  independent-units-unknown: Independent units unknown
+  inspect-data-design-and-evidence: Inspect data, design and evidence
+  inspect-dataset-completeness: Inspect dataset completeness
+  intended-use: Intended use
+  known-units:
+    text: '{units} units across {files} files with known keys'
+    parameters:
+      units: number
+      files: number
+  search-description: Lexical search across scientific titles, metadata, questions,
+    and IDs.
+  limitations: Limitations
+  link-to-this-dataset: Link to this dataset
+  matching-datasets:
+    text: '{count} matching datasets'
+    parameters:
+      count: number
+  matching-evaluations:
+    text: '{count} matching evaluations'
+    parameters:
+      count: number
+  matching-instances:
+    text: '{count} matching SQIs'
+    parameters:
+      count: number
+  matching-questions:
+    text: '{count} matching SQs'
+    parameters:
+      count: number
+  matrix-cell-name:
+    text: '{objective}, {domain}: {covered} of {total}'
+    parameters:
+      objective: text
+      domain: text
+      covered: number
+      total: number
+  maximum: Maximum
+  mean: Mean
+  metric: Metric
+  minimum: Minimum
+  missing-rows: Missing rows
+  synthetic-simulations-help: Model-generated datasets that represent process behavior under
+    stated assumptions. Computational fixtures are designed around checking specific expected answers.
+  not-applicable: Not applicable
+  observation-rows: Observation rows
+  observations-missing: Observations missing
+  observed: Observed
+  planned-evaluations: Planned evaluations
+  plot-variable: Plot variable
+  prediction: prediction
+  preview-caption:
+    text: Data preview · {preview} of {total} rows
+    parameters:
+      preview: number
+      total: number
+  qualification: Qualification
+  qualification-status: Qualification status
+  qualification-unknown: Qualification unknown
+  quantitative-measurements-unavailable: Quantitative measurements unavailable
+  recorded-reference: Recorded reference
+  reference-outcome: reference outcome
+  reference-truth: Reference truth
+  suitability-description: Review eligibility, controls, replication and split policy
+    before using this dataset for an SQI.
+  intro: Review which scientific questions have data, what the datasets measure,
+    and how the evaluations performed. The current synthetic fixtures are computational tests. Scientific qualification
+    requires human review.
+  role: Role
+  rows-beyond-3-sd: Rows beyond 3 SD
+  unit-count-help: Rows with the same run, lot or other unit ID count once per file. A unit can count
+    again in another file. Only available files with a documented unit ID and a complete count within the build
+    limit contribute. Unknown means no file supplied a complete count. Zero units means contributing files contained
+    no units.
+  rows-without-unit-identifiers: Rows without unit identifiers
+  runs-listed-without-saved-results: Runs listed without saved results
+  runs-lots-or-other-units-counted: Runs, lots or other units counted across files
+  sample-variance: Sample variance
+  sampling-range:
+    text: '{count} distinct {variable} values · {start} to {end}'
+    parameters:
+      count: number
+      variable: text
+      start: text
+      end: text
+  sampling-schedule: Sampling schedule
+  verified-passes-help: 'Saved synthetic runs that met the evaluation criterion. '
+  verified-failures-help: 'Saved synthetic runs that missed the evaluation criterion. '
+  scientific-data-families: Scientific data families
+  scientific-description-unavailable: Scientific description unavailable.
+  scientific-question-coverage: Scientific question coverage
+  search-datasets-and-evaluations: Search datasets and evaluations
+  seed: Seed
+  show-more: Show more
+  computational-fixtures-help: Small test datasets with known reference answers for checking a computation.
+    These files are included in Available datasets.
+  source: Source
+  source-experimental: experimental
+  source-or-revision-reference: Source or revision reference
+  source-synthetic: synthetic
+  split-policy: Split policy
+  sqi-review-status: SQI review status
+  sqis-with-available-data: SQIs with available data
+  sqs-with-available-data: SQs with available data
+  stale-or-unverified: Stale or unverified
+  suitability-for-scientific-questions: Suitability for scientific questions
+  synthetic-simulation: Synthetic simulation
+  synthetic-simulations: Synthetic simulations
+  missing-result-help: The catalog lists a synthetic run as executed, but this build has no matching
+    saved result to verify. Planned runs have a separate status. Verified failures and stale or unverified results
+    both have a saved result.
+  plot-unavailable: The observation table provides the available data. A quantitative
+    plot needs at least three numeric observations.
+  planned-help: ' These plans are listed as planned in the catalog.'
+  distribution-unavailable: This variable has too few numeric observations for a distribution.
+  search-placeholder: Title, variable, question, or ID
+  trajectory-caption:
+    text: '{variable} ({ymin} to {ymax}) by {time} ({xmin} to {xmax}) · {scope}'
+    parameters:
+      variable: text
+      ymin: number
+      ymax: number
+      time: text
+      xmin: number
+      xmax: number
+      scope: text
+  trajectory-full:
+    text: all {count} rows
+    parameters:
+      count: number
+  trajectory-sample:
+    text: '{sample} sampled rows of {total} · up to 24 evenly spaced rows per series in file order, first 12 series'
+    parameters:
+      sample: number
+      total: number
+  type-unknown: Type unknown
+  unclassified: Unclassified
+  unit: Unit
+  unit-metadata: Unit metadata
+  unknown-applicability-unspecified: Unknown / applicability unspecified
+  unlabeled-series: Unlabeled series
+  variable: Variable
+  variable-completeness-compared-with-family-members: Variable completeness compared with family members
+  variable-unit:
+    text: '{variable} ({unit})'
+    parameters:
+      variable: text
+      unit: text
+  variable-unit-unknown:
+    text: '{variable} (unit unknown)'
+    parameters:
+      variable: text
+  verification-definition: Verification checks saved fingerprints against the current
+    result file, runner, evidence writer, evaluation, SQI and input file.
+  verified-failures: Verified failures
+  verified-passes: Verified passes
+  empty-dataset-type-help: ' Zero means no available files of this type.'
+  empty-evidence-help: ' Zero means no matching evaluations in this build.'
+catalog:
+  propose-instance-description: A concrete case for an existing SQ
+  propose-question-description: A new scientific question for the catalog
+  propose-pattern-description: A reusable question structure missing from the catalog
+  and: ' and '
+  canonical-sqs-by-objective-and-domain: Canonical SQs by objective and domain
+  catalog-overview: Catalog overview
+  catalog-review: Catalog review
+  catalog-version: Catalog version
+  contribute-to-the-catalog: Contribute to the catalog
+  contribution-guide: contribution guide
+  domains: Domains
+  coverage-matrix-description: Each cell counts unique canonical SQ IDs. A question with multiple domains
+    appears in multiple cells, so counts across domains can exceed the number of questions. Darker cells have higher
+    counts. Select a nonzero count to filter the browser.
+  overview-evaluation-note: Evaluation plans describe proposed or executed synthetic evaluations.
+    Scientific approval requires human review.
+  feedback-description: Feedback on domains, objectives, existing patterns, or the catalog
+    overall
+  give-catalog-feedback: Give catalog feedback
+  language-patterns: Language patterns
+  matrix-cell-name:
+    text: '{objective}, {domain}: {count}'
+    parameters:
+      objective: text
+      domain: text
+      count: number
+  no-linked-instances: No linked instances.
+  null-unbound-or-unspecified: null (unbound or unspecified)
+  objective-domain-coverage: Objective × domain coverage
+  objectives: Objectives
+  open-benchmark-explorer: Open Benchmark Explorer
+  source-revision-unavailable: Overview source links use the default branch (main) because the build commit
+    is unavailable.
+  patterns: Patterns
+  previous-release-tag:
+    text: 'Previous release tag: {tag}'
+    parameters:
+      tag: text
+  propose-a-question-instance-sqi: Propose a question instance (SQI)
+  propose-a-question-pattern-sqp: Propose a question pattern (SQP)
+  propose-a-scientific-question-sq: Propose a scientific question (SQ)
+  provenance:
+    text: '{release} · Commit: '
+    parameters:
+      release: text
+  question-instances: Question instances
+  contribution-lead: 'Read the '
+  contribution-note: ' before submitting. Maintainers review proposals before they enter an approved release.'
+  release-checklist: Release checklist
+  release-tag:
+    text: 'Release tag: {tag}'
+    parameters:
+      tag: text
+  release-tag-missing: 'Release tag: none found'
+  review-scope-and-decisions: Review scope and decisions
+  scientific-signature: Scientific signature
+  scrollable-objective-by-domain-coverage: Scrollable objective by domain coverage
+  source-yaml: Source YAML
+  sources: 'Sources: '
+  sqis: SQIs
+  sqs-with-instances: SQs with instances
+  supporting-questions: Supporting questions
+  supporting-questions-help: Supporting questions help
+  supporting-question-example: Supporting questions help you find, interpret, or assess the data
+    needed to answer a scientific question. For example, “Which runs have daily titer measurements through day 8?”
+    helps identify runs for “Can we forecast day-8 titer using measurements through day 5?”
+  supporting-question-objective: The Objective field classifies the scientific analysis, such as
+    Forecasting or Diagnosis. Supporting questions serve purposes such as data discovery, provenance, or quality
+    checks. They have no scientific Objective label, and the explorer counts them separately from canonical scientific
+    questions (SQs).
+  release-version-help: The -review suffix identifies a catalog candidate awaiting scientific
+    approval.
+  review-status-help: This status applies to the catalog as a whole. Individual questions and instances
+    can have different review statuses.
+evaluation:
+  evaluation-plan: Evaluation plan
+  evaluation-plans: Evaluation plans
+  evaluation-source-yaml: Evaluation source YAML
+  evaluations-planned: Evaluations planned
+  executed-synthetic: Executed on synthetic data
+  inspect-benchmark-evidence: Inspect benchmark evidence
+  missing-plan: No evaluation plan
+  missing-result: Synthetic execution listed · evidence unavailable
+  no-dataset-linked: No dataset linked
+  no-linked-evaluation-plan: No linked evaluation plan.
+  planned: Planned
+  planned-definition: Planned evaluations describe a test and lack a runnable fixture and reference
+    answer.
+  status-count:
+    text: '{count} {status}'
+    parameters:
+      count: number
+      status: text
+  synthetic-evaluations-run: Synthetic evaluations run
+  overview-denominator: ' The denominator is all evaluation records.'
+  execution-definition: These evaluations ran on synthetic fixtures. A synthetic run does
+    not establish experimental validity or human scientific approval.
+  unverified: Stale or unverified result
+  verified-fail: Synthetic test failed
+  verified-pass: Synthetic test passed
+navigation:
+  javascript-required: Enable JavaScript to browse this local catalog.
+  bioprocess-sq-catalog-explorer: Bioprocess SQ catalog explorer
+  intro: Explore scientific questions, concrete instances and their
+    evaluation plans.
+  explorers: Explorers
+  open-instance:
+    text: Open {id} in SQ Explorer
+    parameters:
+      id: text
+  record-link:
+    text: Link to {id}
+    parameters:
+      id: text
+search:
+  all: All
+  browse-by: Browse by
+  browse-by-objective: Browse by objective
+  query-placeholder: Can I predict when glucose will run out?
+  clear-search-and-filters: Clear search and filters
+  evaluation-status: Evaluation status
+  hybrid-help: Lexical search matches the words you type and supports exact SQ and SQI IDs. Semantic search helps
+    find related questions even when they use different wording. For example, try “When will the culture run out
+    of glucose?” Both run in your browser.
+  hybrid-mode: Semantic and lexical search
+  instances-per-sq: Instances per SQ
+  lexical-search: Lexical search
+  lexical-help: Lexical search matches the words you type and supports exact SQ and SQI
+    IDs. It runs in your browser.
+  matching-canonical-sqs: Matching canonical SQs
+  no-matching-questions: No matching questions.
+  objective-button-name:
+    text: '{objective}, {questions}, {instances}'
+    parameters:
+      objective: text
+      questions: text
+      instances: text
+  pattern: Pattern
+  question-browser: Question browser
+  result-count:
+    text: '{count} of {total} canonical questions'
+    parameters:
+      count: number
+      total: number
+  scientific-objectives: Scientific objectives
+  scope: Scope
+  search-canonical-questions: Search canonical questions
+  search-help: Search help
+  sq-review-status: SQ review status
+shared:
+  all-objectives: All objectives
+  benchmark-explorer: Benchmark Explorer
+  canonical-sqs: Canonical SQs
+  count-label:
+    text: '{label} ({count})'
+    parameters:
+      label: text
+      count: number
+  domain: Domain
+  fraction:
+    text: '{count} / {total}'
+    parameters:
+      count: number
+      total: number
+  help: Help
+  help-name:
+    text: '{label} help'
+    parameters:
+      label: text
+  objective: Objective
+  review-label:
+    text: 'Review: {status}'
+    parameters:
+      status: text
+  skip-benchmark: Skip to Benchmark Explorer
+  skip-questions: Skip to question browser
+  coverage-source-link-name:
+    text: '{file} ({label})'
+    parameters:
+      file: text
+      label: text
+  source-link-name:
+    text: '{label} ({file})'
+    parameters:
+      label: text
+      file: text
+  sq: SQ
+  sq-count-many:
+    text: '{count} SQs'
+    parameters:
+      count: number
+  sq-count-one:
+    text: '{count} SQ'
+    parameters:
+      count: number
+  sq-explorer: SQ Explorer
+  sqi: SQI
+  sqi-count-many:
+    text: '{count} SQIs'
+    parameters:
+      count: number
+  sqi-count-one:
+    text: '{count} SQI'
+    parameters:
+      count: number
+  unknown: Unknown
+  value-name:
+    text: '{label}: {value}'
+    parameters:
+      label: text
+      value: text
+validation:
+  instance-withheld: Instance details withheld in this build.

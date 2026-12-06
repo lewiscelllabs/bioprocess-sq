@@ -21,7 +21,7 @@ function mountExplorerNavigation() {
             panels[index].hidden = !selected;
         });
         skip.href = benchmark ? "#benchmark" : "#browser";
-        skip.textContent = benchmark ? "Skip to Benchmark Explorer" : "Skip to question browser";
+        skip.textContent = benchmark ? message("shared.skip-benchmark") : message("shared.skip-questions");
 
         const record = benchmark ? revealBenchmark?.(fragment) : revealQuestion(fragment.toUpperCase());
         const target = record ?? document.getElementById(fragment);

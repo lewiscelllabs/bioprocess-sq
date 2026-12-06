@@ -58,7 +58,7 @@ class BenchmarkIndexTests(unittest.TestCase):
             linked = [row for row in index["evaluations"] if row["dataset_id"] == "fixture-SQI-0001"]
             self.assertCountEqual(["SQI-0001", "SQI-0002"], [row["instance_id"] for row in linked])
             self.assertEqual(index["coverage"]["sqi"][0], 25)
-            self.assertTrue(all(row["result"]["status"] == "Stale or unverified result" for row in linked))
+            self.assertTrue(all(row["result"]["status"] == "unverified" for row in linked))
             self.assertTrue(all(row["result"]["observed"] is None for row in linked))
             self.assertEqual(index["counts"]["Datasets"], len(list((root / "synthetic/generated").glob("*.csv"))))
 
