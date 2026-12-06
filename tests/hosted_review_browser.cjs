@@ -30,8 +30,8 @@ async function main() {
             const requests = [];
             await context.route("https://github.com/lewiscelllabs/bioprocess-sq/issues/new?*", route => {
                 const url = new URL(route.request().url());
-                const body = url.searchParams.get("body");
-                requests.push(JSON.parse(body.split("\n")[1]));
+                assert.equal(url.searchParams.get("template"), "scientific_review.yml");
+                requests.push(JSON.parse(url.searchParams.get("review-decisions")));
                 return route.fulfill({body: "Prefilled GitHub issue"});
             });
             const page = await context.newPage();

@@ -15,7 +15,7 @@ TITLE = "[Scientific review] "
 def read_submission(body):
     if not isinstance(body, str) or len(body.encode()) > 60_000:
         raise SubmissionError("The issue needs a review payload within the size limit. Submit a smaller batch from Scientific Review.")
-    match = re.fullmatch(r"```json\r?\n([^\r\n]+)\r?\n```", body.strip())
+    match = re.fullmatch(r"### Review decisions\r?\n(?:\r?\n)?```json\r?\n([^\r\n]+)\r?\n```", body.strip())
     if not match:
         raise SubmissionError("Open a fresh prefilled issue from Scientific Review with the complete decision payload.")
     try:

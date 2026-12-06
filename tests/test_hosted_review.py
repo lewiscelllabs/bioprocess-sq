@@ -64,7 +64,7 @@ class HostedReviewTest(unittest.TestCase):
             "title": "[Scientific review] SQ",
             "user": {"login": "actual-reviewer", "type": "User"},
             "number": 123,
-            "body": "```json\n" + json.dumps(payload) + "\n```",
+            "body": "### Review decisions\n\n```json\n" + json.dumps(payload) + "\n```",
         }
         event = {"action": "opened", "repository": {"full_name": "lewiscelllabs/bioprocess-sq",
                  "private": False, "default_branch": "main"}, "issue": issue}

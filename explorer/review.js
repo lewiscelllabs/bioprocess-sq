@@ -646,10 +646,10 @@ function mountScientificReview(explorer) {
         const {source_sha, catalog_version} = identity();
         const payload = JSON.stringify({source_sha, catalog_version, scope_ids: ids, decisions});
         const url = new URL("https://github.com/lewiscelllabs/bioprocess-sq/issues/new");
-        url.searchParams.set("template", "scientific_review.md");
+        url.searchParams.set("template", "scientific_review.yml");
         url.searchParams.set("title", "[Scientific review] " + ids.slice(0, 3).join(", ") +
             (ids.length > 3 ? " and more" : ""));
-        url.searchParams.set("body", "```json\n" + payload + "\n```");
+        url.searchParams.set("review-decisions", payload);
         // Bound the encoded URL to leave room for GitHub's sign-in redirect.
         if (url.href.length > 6000) {
             submissionStatus.textContent = message("review.submit-too-large");
