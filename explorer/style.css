@@ -197,8 +197,7 @@ html { scroll-padding-top: 5rem; }
 .review-form { display: grid; gap: .45rem; padding: .85rem; border: 1px solid #c4d4cf; background: #f6f8f6; }
 .review-form h4, .review-form p { margin: 0; }
 .review-form p, .review-form li { font-size: .875rem; }
-.review-account { padding-bottom: .4rem; border-bottom: 1px solid #c4d4cf; }
-.review-account form, .review-more-fields > div { display: grid; gap: .45rem; margin-top: .4rem; }
+.review-more-fields > div { display: grid; gap: .45rem; margin-top: .4rem; }
 .review-record-body { display: grid; gap: 1rem; align-items: start; }
 @media (min-width: 1150px) and (min-height: 700px) {
   .review-record-body:has(.review-form) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
