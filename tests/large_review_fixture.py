@@ -1,4 +1,4 @@
-"""Generate a reproducible large review fixture from the current pending catalog."""
+"""Generate a reproducible large review fixture from a pinned pending catalog."""
 
 import json
 from pathlib import Path
@@ -11,9 +11,11 @@ from generate_review_packets import (  # noqa: E402
 
 import yaml
 
+from review_fixture import SOURCE_SHA
+
 
 def main(directory):
-    sha = git(ROOT, "rev-parse", "HEAD").decode().strip()
+    sha = SOURCE_SHA
     names = ("questions", "instances")
     catalog = {name: yaml.safe_load(git(ROOT, "show", f"{sha}:catalog/{name}.yaml")) for name in names}
     ids = sorted(record["id"] for name, collection in catalog.items()
@@ -25,7 +27,7 @@ def main(directory):
                               for record_id in ids], "exclude": []},
         "prior_decisions": [],
     }
-    review = build_review(ROOT, manifest, preflight=True)
+    review = build_review(ROOT, manifest, sha, preflight=True)
     print(f"Pending catalog ({len(ids)} SQ/SQI records) with preflight: {len(json_text(review).encode()) + 1:,} bytes")
     full_draft = {
         "schema_version": 1, "review_name": manifest["name"], "source_sha": sha,
@@ -48,7 +50,7 @@ def main(directory):
          "rationale": "Historical review observations are preserved with the selected record. " * 60}
         for record_id in ids
     ]
-    review = build_review(ROOT, manifest, preflight=True)
+    review = build_review(ROOT, manifest, sha, preflight=True)
     (directory / "large-manifest.json").write_text(json_text(manifest), encoding="utf-8")
     (directory / "large-packet.json").write_text(json_text(review), encoding="utf-8")
     bundle = hosted_bundle(review)
@@ -61,7 +63,7 @@ def main(directory):
     for name, payload in batches.items():
         (directory / "batches" / name).write_bytes(payload)
         if name.endswith("-manifest.json"):
-            batch = build_review(ROOT, json.loads(payload), preflight=True)
+            batch = build_review(ROOT, json.loads(payload), sha, preflight=True)
             assert batch == json.loads(batches[name.replace("-manifest.json", "-packet.json")])
             assert all(packet == review["packets"][key] for key, packet in batch["packets"].items())
             replayed.extend(batch["packets"])

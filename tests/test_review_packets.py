@@ -12,14 +12,16 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from generate_review_packets import build_review, filter_queue, json_text, load_yaml, markdown, snapshot
+from review_fixture import SOURCE_SHA
 
 
 class ReviewPacketsTest(unittest.TestCase):
     def setUp(self):
         self.manifest = load_yaml(ROOT / "review/example-review-manifest.yaml")
-        self.manifest["source_sha"] = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-        ).strip()
+        self.manifest["source_sha"] = SOURCE_SHA
+
+    def build(self, manifest=None, **kwargs):
+        return build_review(ROOT, manifest if manifest is not None else self.manifest, SOURCE_SHA, **kwargs)
 
     def make_repo(self):
         directory = TemporaryDirectory()
@@ -40,8 +42,8 @@ class ReviewPacketsTest(unittest.TestCase):
                  "commit", "-qm", "Fixture snapshot")
         return self.git(repo, "rev-parse", "HEAD")
 
-    def test_existing_queue_filters_and_packet_provenance(self):
-        review = build_review(ROOT, self.manifest)
+    def test_fixture_queue_filters_and_packet_provenance(self):
+        review = self.build()
         queue = {row["id"]: row for row in review["queue"]}
         self.assertEqual(set(queue), {"SQ-0001", "SQI-0001", "SQ-0127", "SQI-0132"})
         packets = review["packets"]
@@ -59,15 +61,41 @@ class ReviewPacketsTest(unittest.TestCase):
         self.assertEqual(list(filtered["packets"]), ["SQI-0132"])
         self.assertIn("| SQI-0132 | forecasting | productivity | pending | planned |", markdown(filtered))
 
+    def test_queue_filters_distinguish_persisted_statuses(self):
+        repo = self.make_repo()
+        path = repo / "catalog/instances.yaml"
+        document = load_yaml(path)
+        statuses = {"SQI-0001": "approved", "SQI-0132": "deferred"}
+        for instance in document["instances"]:
+            if instance["id"] in statuses:
+                instance["review_status"] = statuses[instance["id"]]
+        path.write_text(yaml.safe_dump(document))
+        self.manifest["source_sha"] = self.commit(repo)
+        review = build_review(repo, self.manifest)
+
+        cases = (
+            ("SQ", "pending", {"SQ-0001", "SQ-0127"}),
+            ("SQI", "pending", set()),
+            ("SQI", "approved", {"SQI-0001"}),
+            ("SQI", "deferred", {"SQI-0132"}),
+        )
+        for kind, status, expected in cases:
+            with self.subTest(kind=kind, status=status):
+                filtered = filter_queue(review, SimpleNamespace(
+                    kind=kind, objective=None, domain=None, review_status=status,
+                ))
+                self.assertEqual({row["id"] for row in filtered["queue"]}, expected)
+                self.assertEqual(set(filtered["packets"]), expected)
+
     def test_deterministic_and_prior_decision_is_metadata(self):
-        baseline = build_review(ROOT, self.manifest)["packets"]["SQ-0001"]
+        baseline = self.build()["packets"]["SQ-0001"]
         self.manifest["prior_decisions"].append({
             "id": "SQ-0001", "reviewer": "Earlier reviewer", "decision": "deferred", "rationale": "Await review",
         })
-        first = build_review(ROOT, self.manifest)
+        first = self.build()
         reordered = deepcopy(self.manifest)
         reordered["scope"]["include"].reverse()
-        self.assertEqual(json_text(first), json_text(build_review(ROOT, reordered)))
+        self.assertEqual(json_text(first), json_text(self.build(reordered)))
         packet = first["packets"]["SQ-0001"]
         self.assertEqual(packet["prior_decision"]["decision"], "deferred")
         self.assertEqual(packet["catalog_records"], baseline["catalog_records"])
@@ -88,7 +116,7 @@ class ReviewPacketsTest(unittest.TestCase):
         )
         for key, value, message in cases:
             with self.subTest(key=key, message=message), self.assertRaisesRegex(ValueError, message):
-                build_review(ROOT, {**baseline, key: value})
+                self.build({**baseline, key: value})
 
     def test_excluded_instance_and_related_question_are_omitted(self):
         self.manifest["scope"]["include"] = [{"id": "SQ-0127", "rationale": "Forecast review"}]
@@ -96,7 +124,7 @@ class ReviewPacketsTest(unittest.TestCase):
             {"id": "SQI-0132", "rationale": "Instance deferred"},
             {"id": "SQ-0128", "rationale": "Related question deferred"},
         ]
-        review = build_review(ROOT, self.manifest)
+        review = self.build()
         records = review["packets"]["SQ-0127"]["catalog_records"]
         self.assertEqual(records["instances"], [])
         self.assertFalse(any(row["question"]["id"] == "SQ-0128" for row in records["related_questions"]))
@@ -196,9 +224,9 @@ class ReviewPacketsTest(unittest.TestCase):
         self.manifest["source_sha"] = self.commit(repo)
         self.assertEqual(findings(), [])
 
-    def test_preflight_clean_and_ambiguous_current_cases(self):
-        plain = build_review(ROOT, self.manifest)
-        review = build_review(ROOT, self.manifest, preflight=True)
+    def test_preflight_clean_and_ambiguous_fixture_cases(self):
+        plain = self.build()
+        review = self.build(preflight=True)
         self.assertEqual({key: value for key, value in review.items() if key != "preflight"}, plain)
         self.assertEqual(review["preflight"]["source_sha"], self.manifest["source_sha"])
         findings = review["preflight"]["findings"]
@@ -209,7 +237,7 @@ class ReviewPacketsTest(unittest.TestCase):
         self.assertEqual(overlap["record_id"], "SQ-0127")
         self.assertEqual(overlap["evidence"]["candidate_id"], "SQ-0128")
         self.assertEqual(overlap["category"], "scientific")
-        self.assertEqual(review, build_review(ROOT, self.manifest, preflight=True))
+        self.assertEqual(review, self.build(preflight=True))
         filtered = filter_queue(review, SimpleNamespace(
             kind="SQI", objective="forecasting", domain=None, review_status=None
         ))
@@ -256,11 +284,11 @@ class ReviewPacketsTest(unittest.TestCase):
             "suggested_action": "Inspect both temporal scopes.",
         }
         imported = {"schema_version": 1, "source_sha": self.manifest["source_sha"], "assessments": [assessment]}
-        review = build_review(ROOT, self.manifest, assessments=imported)
+        review = self.build(assessments=imported)
         row = next(row for row in review["preflight"]["findings"] if row["rule"] == "imported-advisory")
         self.assertEqual(row["assessment"]["model"], "Example local model v1")
         self.assertEqual(row["category"], "scientific")
-        self.assertEqual(review["packets"], build_review(ROOT, self.manifest)["packets"])
+        self.assertEqual(review["packets"], self.build()["packets"])
         cases = (
             ({**imported, "source_sha": "0" * 40}, "stale"),
             ({**imported, "assessments": [assessment, assessment]}, "duplicate"),
@@ -271,4 +299,4 @@ class ReviewPacketsTest(unittest.TestCase):
         )
         for document, message in cases:
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
-                build_review(ROOT, self.manifest, assessments=document)
+                self.build(assessments=document)
