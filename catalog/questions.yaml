@@ -32,7 +32,7 @@ questions:
   pattern_ids:
   - SQP-002
   pattern_review_status: proposed
-  review_status: pending
+  review_status: reviewed
   signature:
     objective_id: characterization
     target_or_estimand: elapsed time to observed VCD maximum
@@ -43,7 +43,7 @@ questions:
     constraints: null
     evidence_standard: descriptive measurement or calculation
     signature_status: provisional canonical signature; null means unbound or not adjudicated
-  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+  review_note: "Human decision and rationale recorded in review/decisions/hosted-review-bd2cf4bea57ef39779de2f3f5a708392a119ac49bc3d552f2b0025cd13ae8bcf.md."
 - id: SQ-0003
   scope: core-upstream
   objective_id: characterization
