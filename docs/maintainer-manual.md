@@ -30,7 +30,6 @@ or deployment you are investigating.
 | [Catalog validation](../.github/workflows/catalog-validation.yml), `deploy-pages` | Successful `validate` on a push or manual dispatch at `main`, with `PUBLISH_EXPLORER=true`. Consumes the Pages artifact that `validate` uploads after checking `explorer/rights.txt`. | Deploys to the `github-pages` environment and reports the site URL. Inspect the artifact upload, deployment job and environment rules. | `pages: write`, `id-token: write`. Deployment only. |
 | [Refresh catalog summary](../.github/workflows/catalog-summary-refresh.yml), `refresh` | Push changing `catalog/**` on `main` or manual dispatch. The job runs only on the default branch and regenerates from its catalog YAML. | If there is drift, pushes the summary and index to `automation/catalog-summary` and opens a PR if one is absent. Inspect **Publish summary for review** for branch or PR permission failures. | `contents: write`, `pull-requests: write`. Maintenance workflow. |
 | [Scientific submission intake](../.github/workflows/submission-intake.yml), `intake` | Issue opened with an SQ, SQP or SQI title prefix. Reads form headings and confirmation. Checks SQI parent IDs against `catalog/questions.yaml`. | Comments with missing fields or basic intake success. Inspect the GitHub Script step and issue comments. Scientific assessment follows the admission guide. | `contents: read`, `issues: write`. Issue workflow. |
-| [Apply scientific review submission](../.github/workflows/scientific-review-intake.yml), `submit` | Issue opened by a user with the `[Scientific review] ` title prefix. Checks out `main` and reads the issue event and encoded handoff. | Comments with a review PR link or validation feedback. Inspect the issue comment and the `scripts/intake_review_issue.py` step. | Workflow default `contents: read`. Job grants `contents: write`, `issues: write`, `pull-requests: write`. Issue workflow. |
 
 ## Access and protection for main
 
@@ -88,9 +87,7 @@ and Pages settings require verification by the appropriate owners described belo
 ## Moderator access and private review intake
 
 The [private intake repository](https://github.com/lewiscelllabs/bioprocess-sq-review-intake)
-is the planned destination for moderator submissions. The public explorer still
-uses the legacy public form until the private workflow passes its live test and
-[#85](https://github.com/lewiscelllabs/bioprocess-sq/issues/85) switches the link.
+receives hosted moderator submissions.
 
 1. In the **private intake repository**, open **Settings → Collaborators and
    teams**. Grant `lewiscelllabs/active-lab-members` **Read** access. Invite
@@ -103,12 +100,9 @@ uses the legacy public form until the private workflow passes its live test and
    in the [intake setup guide](https://github.com/lewiscelllabs/bioprocess-sq-review-intake#configure-the-github-app).
    Keep the App's repository permissions scoped to the catalog. The intake uses
    the issue author's GitHub identity and needs no organization membership lookup.
-3. To verify before cutover, copy the draft JSON from the explorer's prefilled
-   form into **Moderator catalog review** in the private repo without posting
-   the public form. Confirm publication clearance and submit one deferral.
+3. To smoke-test intake, submit one cleared deferral through the prefilled private form.
    Verify the private reply, public PR, reviewer attribution, and duplicate retry.
-   Check that the public PR and audit contain only cleared material. The private
-   issue URL stays in the intake repo. A maintainer decides whether to merge.
+   Check that the public PR and audit contain only cleared material.
 4. To revoke access, remove the team membership or direct collaborator grant and
    check other grants that could still let the reviewer open issues. Public
    `CODEOWNERS` continues to route catalog PRs independently of private intake.
@@ -141,45 +135,12 @@ unless the existing repo's issues, comments, logs, and history have been cleared
 for public release. Until this policy and workflow are in place, keep intake
 private. The current workflow rejects events from a public intake repo.
 
-## Pages Scientific Review handoff (legacy public route)
+## Pages Scientific Review handoff
 
-
-### Private moderator intake rollout
-
-1. Enable Issues and Actions in the private intake repository. Grant `active-lab-members` and invited outside reviewers **Read** access. Check inherited access as well as direct grants. Anyone who can open an intake issue can propose a review. Limit workflow editing and secret administration to maintainers.
-2. Install the organization-owned catalog review GitHub App on the public catalog repository with **Contents** and **Pull requests** read/write access. In the private repo's Actions settings, set the `CATALOG_REVIEW_APP_ID` variable and `CATALOG_REVIEW_APP_PRIVATE_KEY` secret.
-3. For a test build, add `--hosted-review --review-intake-repo lewiscelllabs/bioprocess-sq-review-intake` when generating the explorer and serve it with the matching hosted review bundle. Test a cleared deferral from the prefilled form using a team reviewer and confirm an invited outside reviewer can use the form with Read access. Confirm the private reply, the issue author's login in the public audit, and the absence of the private issue URL in the public PR and audit. Resubmit the same payload as the same issue author and check that both replies point to one PR. Close the smoke-test PR after inspection.
-4. After these checks pass, set the public repository Actions variable `REVIEW_INTAKE_REPO` to `lewiscelllabs/bioprocess-sq-review-intake` and run the Pages build from `main`. Verify the deployed form, then retire the legacy public issue template and intake workflow in the same rollout. With the variable unset, the explorer still uses the legacy route.
-
-### Legacy public intake
-
-The hosted editor uses the manifest’s Reviewer label for new drafts and accepts reviewer values from existing saved progress files. Intake overwrites the draft Reviewer with the authorized issue author's login before building the PR and audit.
-
-
-1. A reviewer loads the current catalog on Pages, inspects the pinned evidence and
-   submits the decisions through the prefilled public GitHub issue. Issue content is
-   public, including encoded data. Use only public evidence and rationale.
-2. Intake checks the issue author's current repository permission. The submission
-   code rebuilds the public scope from Git, checks the pinned evidence for drift
-   against current `main`, validates the selected SQ/SQI dispositions using the
-   decision preview, and validates the resulting catalog.
-3. The job uses its scoped `GITHUB_TOKEN` to push a
-   `scientific-review/<digest>` branch, open or recover a PR, and comment on the
-   issue. The PR includes the scoped changes, any generated updates, and a decision
-   audit with authenticated reviewer, issue provenance and digests.
-4. A maintainer compares the PR diff and audit with the submission, verifies
-   scientific decisions and check results, then decides whether to approve and
-   merge. **Approve workflows to run** allows CI to execute. GitHub can require this
-   for external fork PRs under the fork approval policy and separately for PRs
-   opened with `GITHUB_TOKEN`, including bot PRs from this repository. PR review
-   approval is recorded separately under **Files changed → Review changes**.
-   [GitHub token and workflow triggers](https://docs.github.com/en/actions/concepts/security/github_token)
-
-After deployment, run the [maintainer smoke test](catalog-review.md#enable-hosted-submission)
-with one pending SQ and one pending SQI from different chunks. Confirm the issue
-links to the bot PR and inspect the scope, authenticated reviewer, original issue
-and digests. Resubmit identical decisions as the same reviewer to confirm both
-issues link to the same PR. Leave the proposal open for human review.
+Set the public repository Actions variable `REVIEW_INTAKE_REPO` to
+`lewiscelllabs/bioprocess-sq-review-intake` and run the Pages build from `main`.
+Verify **Submit for review** opens the private moderator form. With the variable
+unset, hosted review still supports drafting, saving and exporting decisions.
 
 ## Troubleshooting
 

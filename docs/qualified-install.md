@@ -49,7 +49,7 @@ In the **public catalog repository**, go to **Settings → Secrets and variables
 | Variable | Value for Lewis CELL Labs | Effect |
 | --- | --- | --- |
 | `PUBLISH_EXPLORER` | `true` | Enables the workflow's GitHub Pages deployment from `main`. |
-| `REVIEW_INTAKE_REPO` | `lewiscelllabs/bioprocess-sq-review-intake` | Directs **Submit for review** to the configured private repository's **Moderator catalog review** form. Use the destination `owner/repository` for a transfer. An unset value leaves the legacy public form as the default. |
+| `REVIEW_INTAKE_REPO` | `lewiscelllabs/bioprocess-sq-review-intake` | Directs **Submit for review** to the configured private repository's **Moderator catalog review** form. Use the destination `owner/repository` for a transfer. An unset value hides hosted submission. Drafting, saving and exporting decisions remain available. |
 
 The catalog workflow must include the private routing support from PR #86 before it can read `REVIEW_INTAKE_REPO`. After setting or changing either variable, run **Catalog validation** on `main` or verify a subsequent deployment from a push to `main`. Reload the deployed explorer and confirm **Submit for review** opens the configured intake repository and the expected form before submitting a review.
 

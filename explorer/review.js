@@ -709,7 +709,7 @@ function mountScientificReview(explorer) {
                 return;
             }
             packet = data;
-            get("submit").hidden = !hosted;
+            get("submit").hidden = !hosted || !privateIntake;
             rows = nextRows;
             const counts = {SQ: 0, SQI: 0};
             for (const row of rows.values()) counts[row.kind]++;
@@ -764,8 +764,7 @@ function mountScientificReview(explorer) {
     hosted.addEventListener("click", () => openPacket(() => fetchReview("index.json"), true));
 
     const privateIntake = explorer.review_intake_repo;
-    get("submit-selection").textContent = privateIntake ?
-        message("review.submit-selection-private") : message("review.submit-selection");
+    get("submit-selection").textContent = message("review.submit-selection-private");
     const dialog = get("submit-dialog");
     const confirmSubmission = get("submit-confirm");
     const submissionStatus = get("submit-feedback");
@@ -805,9 +804,8 @@ function mountScientificReview(explorer) {
         }
         const {source_sha, catalog_version} = identity();
         const payload = JSON.stringify({source_sha, catalog_version, scope_ids: ids, decisions});
-        const repository = privateIntake || "lewiscelllabs/bioprocess-sq";
-        const url = new URL("https://github.com/" + repository + "/issues/new");
-        url.searchParams.set("template", privateIntake ? "moderator-review.yml" : "scientific_review.yml");
+        const url = new URL("https://github.com/" + privateIntake + "/issues/new");
+        url.searchParams.set("template", "moderator-review.yml");
         url.searchParams.set("title", "[Scientific review] " + ids.slice(0, 3).join(", ") +
             (ids.length > 3 ? " and more" : ""));
         url.searchParams.set("review-decisions", payload);
@@ -819,7 +817,7 @@ function mountScientificReview(explorer) {
         const issueLink = link(message("review.submit-issue"), url.href);
         issueLink.target = "_blank";
         issueLink.rel = "noopener noreferrer";
-        const next = privateIntake ? message("review.submit-next-private") : message("review.submit-next");
+        const next = message("review.submit-next-private");
         submissionStatus.replaceChildren(document.createTextNode(next + " "), issueLink);
         issueLink.click();
     });

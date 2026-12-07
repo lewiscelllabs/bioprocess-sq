@@ -3,10 +3,9 @@
 ## Review the current catalog on GitHub Pages
 
 1. Open **Scientific Review** and click **Load catalog**. Check the version and commit above the queue. The status report counts records in the loaded scope by record type and saved review status, including zero counts. Click a count to open its filtered list, or use the **SQs**, **SQIs** and **Review status** controls. Open a record and use **Previous matching record**, **Next matching record** or **Return to filtered list** to move through that list. The context panel shows the prior decision and rationale when available. Enter the proposed status, rationale and evidence reference in **Draft decision**. Objections, exclusions and applicable equivalence decisions are under **More decision fields**.
-2. Click **Submit for review**, check the IDs and dispositions, then click **Open GitHub issue**. Sign in to GitHub with repository write access if prompted and click **Create issue**. The issue and its contents are public. If the encoded handoff is too large, select fewer records and try again.
-3. Follow the issue for a PR link or validation feedback. For a transient failure, reopen a prefilled issue with the same decisions to recover the same PR. For stale evidence, reload the current catalog and review the new evidence before submitting. Drafts stay in the explorer tab.
+2. Follow the [private moderator intake steps](#use-private-moderator-intake-when-configured) to submit. If the encoded handoff is too large, select fewer records. If intake reports stale evidence, reload the catalog and review the new evidence before submitting.
 
-For the legacy public route, the Pages build generates `review/manifest.yml` and an audience-cleared chunked bundle from the deployed commit. The queue includes public SQs and SQIs across all five review statuses. The Action checks the GitHub issue author's current write access, reconstructs the public scope from Git, and validates the selected subset with the existing decision preview. The proposal includes the audit, scoped catalog and pair changes, and any required instance index update. The audit records the original submission issue and input digests. A maintainer reviews the PR before merging.
+The Pages build generates a review manifest and an audience-cleared bundle from the deployed commit. The queue includes public SQs and SQIs across all five review statuses.
 
 Hosted review uses the manifest’s default Reviewer label for new drafts. GitHub records the submitting issue author, which intake uses as the reviewer of record. Hosted drafts store the UTC date and reviewer label as metadata. Saved progress preserves both values. Legacy hosted drafts with an empty or invalid date receive the current UTC date when imported.
 
@@ -19,12 +18,6 @@ Open **Submit for review → Open GitHub issue** and sign in with an account tha
 Open the linked public PR to complete GitHub review. A maintainer or requested reviewer opens **Files changed** (or **Add your review**) and compares the proposed catalog edits with the decision audit under `review/decisions/`. Check that the intended records changed status, deferrals are recorded in the audit, and unrelated records are untouched. Use **Review changes** to submit **Approve**, **Request changes**, or **Comment** as appropriate. Approval records your review. A maintainer merges separately after required checks and approvals pass.
 
  The workflow uses the issue author as the verified reviewer. **Save progress** downloads a local file and does not submit an issue.
-
-### Enable legacy public submission
-
-In the repository's **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**, subject to organization policy. The submission workflow creates a PR with its scoped `GITHUB_TOKEN`. A maintainer may need to approve the PR's workflow runs from the PR page. Maintain the usual branch protection and human review on `main`.
-
-Once the feature is deployed, have a maintainer submit an existing pending SQ and SQI from different chunks. Check the issue for the PR link and inspect the resulting diff, original issue provenance, authenticated reviewer, and digests. Submit the same decisions again to verify both issues point to the same PR. Use the release checklist below to prepare a release from reviewed decisions.
 
 ## Review scope and decisions
 
