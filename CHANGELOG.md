@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.
+
 - Show seven-character commit SHAs in the explorer build header and Scientific Review, with the full SHA available in an offline disclosure.
 
 - Share five review statuses across SQs and SQIs, persist deferrals, and browse the commit-pinned catalog through clickable status counts. Restore the audited deferral for SQI-0001.

@@ -60,7 +60,8 @@ The catalog workflow must include the private routing support from PR #86 before
    as the homepage, leave callback details blank, turn off the active webhook, and
    select **Only on this account** for installation.
 2. Grant repository **Contents: Read and write** and **Pull requests: Read and
-   write**. Leave organization permissions unset. The private intake workflow
+   write**. The publication job uses Pull requests write to create and apply the
+   `scientific-review` label. Leave organization permissions unset. The private intake workflow
    already uses its local `GITHUB_TOKEN` to reply on the intake issue.
 3. **Install the registered App.** In the App settings sidebar, choose **Install
    App**. Click **Install** next to `lewiscelllabs`, choose **Only select
@@ -104,6 +105,7 @@ Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SH
 | Check | Expected result |
 | --- | --- |
 | Catalog and site | Validation passes. The explorer loads the expected deployed commit and opens a pending SQ and SQI with their evidence. The site's access boundary matches policy. |
+| Scientific Review PR queue | A cleared mixed or deferral-only proposal opens one labeled PR with grouped decisions, a commit-pinned audit link and no private issue link. A verified retry returns the same PR and restores the label if the first label request failed. |
 | Access boundary | An authorized reviewer can open a private intake issue. An account without a grant cannot access that intake or create an issue there. |
 | Submission | The explorer prefills the destination issue form. Submitting a cleared deferral creates one catalog PR and returns its link in a private reply. The audit credits the GitHub issue author. |
 | Disclosure | The target PR contains only the cleared decisions and expected generated changes. Private issue URLs, unrelated issue text and credentials do not appear in PRs, artifacts or exposed logs. |
