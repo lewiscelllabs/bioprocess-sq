@@ -14,8 +14,9 @@ async function main() {
     const index = JSON.parse(readFileSync(join(directory, "review", "index.json")));
     const [sq, sqi] = ["SQ", "SQI"].map(kind => index.queue.find(row => row.kind === kind && row.review_status === "pending").id);
     const server = createServer((req, res) => {
-        const path = req.url.replace(/^\/bioprocess-sq\//, "");
-        paths.push(path);
+        const url = new URL(req.url, "http://localhost");
+        const path = url.pathname.replace(/^\/bioprocess-sq\//, "");
+        paths.push(path + url.search);
         if (/^(index\.html|review\/(index|[a-f0-9]{64})\.json)$/.test(path)) {
             res.setHeader("Content-Type", path === "index.html" ? "text/html" : "application/json");
             res.end(readFileSync(join(directory, path)));
@@ -53,7 +54,7 @@ async function main() {
             assert.equal(await pinned.locator(":scope > code").textContent(), index.session.source_sha);
             await pinned.locator("summary").click();
             assert.equal(await page.locator("#review-queue a").count(), index.queue.filter(row => row.kind === "SQ").length);
-            assert.deepEqual(paths.filter(path => path.startsWith("review/")), ["review/index.json"]);
+            assert.deepEqual(paths.filter(path => path.startsWith("review/")), ["review/index.json?revision=" + index.session.source_sha]);
             const debug = page.locator("#review-debug");
             assert(!(await debug.evaluate(node => node.open)));
             assert(!(await page.getByText("Open review packet", {exact: true}).isVisible()));

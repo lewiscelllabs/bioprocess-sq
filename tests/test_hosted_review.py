@@ -5,23 +5,45 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from build_hosted_review import public_manifest
 from intake_review_issue import process, read_submission
 from generate_review_packets import ROOT, build_review, git
 from submit_hosted_review import SubmissionError, make_patch, prepare_inputs, submit
+from review_fixture import SOURCE_SHA
+
+
+class CurrentCatalogReviewSmokeTest(unittest.TestCase):
+    def test_public_queue_reflects_source_records_and_preflight_preserves_packets(self):
+        sha = git(ROOT, "rev-parse", "HEAD").decode().strip()
+        manifest = public_manifest(ROOT, sha)
+        plain = build_review(ROOT, manifest, sha)
+        review = build_review(ROOT, manifest, sha, preflight=True)
+        self.assertEqual({key: value for key, value in review.items() if key != "preflight"}, plain)
+        self.assertEqual(review["preflight"]["source_sha"], sha)
+
+        expected = {}
+        for collection in ("questions", "instances"):
+            source = yaml.safe_load(git(ROOT, "show", f"{sha}:catalog/{collection}.yaml"))
+            expected.update({
+                row["id"]: row["review_status"] for row in source[collection]
+            })
+        for row in manifest["scope"]["exclude"]:
+            del expected[row["id"]]
+        self.assertEqual({row["id"]: row["review_status"] for row in review["queue"]}, expected)
+        self.assertEqual(set(review["packets"]), set(expected))
 
 
 class HostedReviewTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sha = git(ROOT, "rev-parse", "HEAD").decode().strip()
+        cls.sha = SOURCE_SHA
         cls.manifest = public_manifest(ROOT, cls.sha)
-        review = build_review(ROOT, cls.manifest, cls.sha)
-        ids = [row["id"] for row in review["queue"] if row["review_status"] == "pending"]
-        cls.sq = next(key for key in ids if key.startswith("SQ-"))
-        cls.sqi = next(key for key in ids if key.startswith("SQI-"))
+        cls.sq = "SQ-0001"
+        cls.sqi = "SQI-0001"
 
     def request(self, *pairs):
         return {"source_sha": self.sha, "catalog_version": self.manifest["catalog_version"],

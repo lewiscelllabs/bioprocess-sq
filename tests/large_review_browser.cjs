@@ -11,8 +11,9 @@ async function main() {
     const [directory] = process.argv.slice(2);
     const files = [];
     const server = createServer((req, res) => {
-        const path = req.url;
-        files.push(path);
+        const url = new URL(req.url, "http://localhost");
+        const path = url.pathname;
+        files.push(path + url.search);
         if (path === "/index.html" || /^\/review\/(index|[a-f0-9]{64})\.json$/.test(path)) {
             res.end(readFileSync(join(directory, path)));
         } else {
@@ -34,7 +35,7 @@ async function main() {
             await page.goto(url + "#scientific-review");
             await page.locator("#review-packet").setInputFiles(large);
             await page.getByRole("status").filter({hasText: /exceeds 5 MiB.*Load catalog.*--offline-batches.*Open review packet/}).waitFor();
-            await page.route("**/review/index.json", async route => {
+            await page.route(url => url.pathname === "/review/index.json", async route => {
                 const stale = JSON.parse(JSON.stringify(index));
                 stale.session.source_sha = "f".repeat(40);
                 await route.fulfill({json: stale});
@@ -45,7 +46,7 @@ async function main() {
             await load.click();
             await page.getByText("Review packet opened.", {exact: true}).waitFor();
             assert.equal(await page.locator("#review-queue a").count(), index.queue.filter(row => row.kind === "SQ").length);
-            assert.deepEqual(files.filter(path => path.startsWith("/review/")), ["/review/index.json"]);
+            assert.deepEqual(files.filter(path => path.startsWith("/review/")), ["/review/index.json?revision=" + index.session.source_sha]);
 
             const detail = page.locator("#review-detail");
             const select = id => page.locator("#review-queue").getByRole("link", {name: id, exact: true}).click();
@@ -78,6 +79,7 @@ async function main() {
 
             const patch = execFileSync(process.env.PYTHON || "python", [
                 "scripts/preview_review_decisions.py", join(directory, "large-manifest.json"), draftPath,
+                "--compare-to", index.session.source_sha,
             ], {encoding: "utf8", maxBuffer: 16 * 1024 * 1024});
             assert.match(patch, /\+ {2}review_status: reviewed/);
             assert.match(patch, /\+ {2}review_status: deferred/);

@@ -61,9 +61,10 @@ The catalog workflow must include the private routing support from PR #86 before
    select **Only on this account** for installation.
 2. Grant repository **Contents: Read and write**, **Pull requests: Read and
    write**, and **Actions: Read-only**. Leave organization permissions unset.
-   The private intake uses Contents and Pull requests to create catalog proposals,
-   Actions read access to reconcile validation results, and its local
-   `GITHUB_TOKEN` to update and close private intake issues.
+   The publication job uses Contents and Pull requests to create catalog proposals
+   and Pull requests write to create and apply the `scientific-review` label.
+   The private intake workflow uses Actions read access to reconcile validation
+   results and its local `GITHUB_TOKEN` to update and close private intake issues.
 3. **Install the registered App.** In the App settings sidebar, choose **Install
    App**. Click **Install** next to `lewiscelllabs`, choose **Only select
    repositories**, select the public catalog repository `bioprocess-sq`, then
@@ -129,6 +130,7 @@ Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SH
 | Check | Expected result |
 | --- | --- |
 | Catalog and site | Validation passes. The explorer loads the expected deployed commit and opens a pending SQ and SQI with their evidence. The site's access boundary matches policy. |
+| Scientific Review PR queue | A cleared mixed or deferral-only proposal opens one labeled PR with grouped decisions, a commit-pinned audit link and no private issue link. A verified retry returns the same PR and restores the label if the first label request failed. |
 | Access boundary | An authorized reviewer can open a private intake issue. An account without a grant cannot access that intake or create an issue there. |
 | Submission | The explorer prefills the destination issue form. Submitting a cleared deferral creates one catalog PR and returns its link in a private reply. The audit credits the GitHub issue author. |
 | Disclosure | The target PR contains only the cleared decisions and expected generated changes. Private issue URLs, unrelated issue text and credentials do not appear in PRs, artifacts or exposed logs. |

@@ -54,7 +54,7 @@ instances:
   pattern_ids:
   - SQP-001
   status: specified
-  review_status: pending
+  review_status: reviewed
   design_status: executable-fixture
   evaluation_id: EVAL-0016
 - id: SQI-0017
@@ -72,7 +72,7 @@ instances:
   pattern_ids:
   - SQP-001
   status: specified
-  review_status: pending
+  review_status: reviewed
   design_status: executable-fixture
   evaluation_id: EVAL-0017
 - id: SQI-0018
@@ -90,7 +90,7 @@ instances:
   pattern_ids:
   - SQP-001
   status: specified
-  review_status: pending
+  review_status: reviewed
   design_status: executable-fixture
   evaluation_id: EVAL-0018
 - id: SQI-0019

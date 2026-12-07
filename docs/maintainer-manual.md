@@ -113,6 +113,22 @@ uses the legacy public form until the private workflow passes its live test and
    check other grants that could still let the reviewer open issues. Public
    `CODEOWNERS` continues to route catalog PRs independently of private intake.
 
+### Scientific Review PR queues
+
+Bookmark these catalog pull request filters for routine triage.
+
+| Queue | Filter |
+| --- | --- |
+| [Scientific Review](https://github.com/lewiscelllabs/bioprocess-sq/pulls?q=is%3Apr+is%3Aopen+label%3Ascientific-review) | `is:pr is:open label:scientific-review` |
+| [Other pull requests](https://github.com/lewiscelllabs/bioprocess-sq/pulls?q=is%3Apr+is%3Aopen+-label%3Ascientific-review) | `is:pr is:open -label:scientific-review` |
+
+Intake applies the label to new PRs and verified retries. Apply it manually to
+older intake PRs if they should appear in the queue. Keep development milestones
+for development work. Review the outcome counts and validation findings in the
+PR, then open the full audit and inspect the diff before deciding whether to
+merge. Audit-only rows record the decision without changing the catalog status
+or a pair assessment. The existing branch protections and required reviews apply.
+
 ### Future public crowdsourcing
 
 Public crowdsourcing is an option. Before making intake public, decide whether

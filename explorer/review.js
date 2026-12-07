@@ -79,8 +79,12 @@ function mountScientificReview(explorer) {
     }
 
     async function fetchReview(filename, digest) {
-        const response = await fetch(new URL("review/" + filename, location.href), {
+        const url = new URL("review/" + filename, location.href);
+        // The index changes on deploy. Evidence chunks are already content-addressed.
+        if (!digest) url.searchParams.set("revision", explorer.build_provenance.sha);
+        const response = await fetch(url, {
             redirect: "error", credentials: "same-origin",
+            cache: digest ? "default" : "no-cache",
         });
         assert(response.ok && response.body);
         const reader = response.body.getReader();

@@ -73,7 +73,7 @@ jobs:
       - name: Test large review across hosted chunks
         run: |
           site="$RUNNER_TEMP/large-review-site"
-          python scripts/generate_catalog_explorer.py --output "$site/index.html" --hosted-review
+          python tests/review_fixture.py --lexical-only --output "$site/index.html" --hosted-review
           python tests/large_review_fixture.py "$site"
           node tests/large_review_browser.cjs "$site"
       - uses: actions/upload-artifact@v6
@@ -86,15 +86,12 @@ jobs:
       - name: Test hosted catalog submission from the Pages project path
         run: |
           site="$RUNNER_TEMP/hosted-review-test"
-          python scripts/build_hosted_review.py "$site/review"
-          if [[ -f "$site/review/index.json" ]]; then
-            python scripts/generate_catalog_explorer.py --lexical-only --hosted-review \
-              --output "$site/index.html"
-            node tests/hosted_review_browser.cjs "$site"
-            python scripts/generate_catalog_explorer.py --lexical-only --hosted-review \
-              --review-intake-repo lewiscelllabs/bioprocess-sq-review-intake --output "$site/index.html"
-            node tests/hosted_review_browser.cjs "$site" lewiscelllabs/bioprocess-sq-review-intake
-          fi
+          python scripts/build_hosted_review.py "$site/review" --source "$(python tests/review_fixture.py --source)"
+          python tests/review_fixture.py --lexical-only --hosted-review --output "$site/index.html"
+          node tests/hosted_review_browser.cjs "$site"
+          python tests/review_fixture.py --lexical-only --hosted-review \
+            --review-intake-repo lewiscelllabs/bioprocess-sq-review-intake --output "$site/index.html"
+          node tests/hosted_review_browser.cjs "$site" lewiscelllabs/bioprocess-sq-review-intake
       - name: Test lexical-only explorer
         run: |
           python scripts/generate_catalog_explorer.py --lexical-only --output /tmp/catalog-explorer/lexical.html
