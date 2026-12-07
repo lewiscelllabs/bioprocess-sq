@@ -8,8 +8,8 @@ const {chromium} = require("playwright");
 
 async function main() {
     const [directory, privateRepo] = process.argv.slice(2);
-    const target = `https://github.com/${privateRepo || "lewiscelllabs/bioprocess-sq"}/issues/new`;
-    const template = privateRepo ? "moderator-review.yml" : "scientific_review.yml";
+    const target = `https://github.com/${privateRepo}/issues/new`;
+    const template = "moderator-review.yml";
     const paths = [];
     const index = JSON.parse(readFileSync(join(directory, "review", "index.json")));
     const [sq, sqi] = ["SQ", "SQI"].map(kind => index.queue.find(row => row.kind === kind && row.review_status === "pending").id);
@@ -129,6 +129,11 @@ async function main() {
             assert.equal(draft.reviewer, "@octocat");
             assert.equal(draft.rationale, "Edited the restored draft.");
             await restored.close({runBeforeUnload: false});
+            if (!privateRepo) {
+                assert(!(await page.locator("#review-submit").isVisible()));
+                assert.equal(requests.length, 0);
+                return;
+            }
             await page.getByRole("button", {name: "Submit for review"}).click();
             assert.equal(requests.length, 0);
             const dialog = page.getByRole("dialog");
