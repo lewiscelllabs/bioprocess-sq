@@ -19,7 +19,7 @@ def comment(login, sha=HEAD, actor_type="User"):
 
 class TestCatalogSignoff(unittest.TestCase):
     def run_policy(self, *, changed=True, comments=(), members=(), author="member",
-                   membership_error=None, current_head=HEAD):
+                   membership_error=None, current_head=HEAD, team="test-moderators"):
         statuses = []
         pr_reads = 0
 
@@ -38,7 +38,7 @@ class TestCatalogSignoff(unittest.TestCase):
             elif path.startswith(f"{REPO}/issues/42/comments?"):
                 self.assertEqual(token, "read")
                 return list(comments)
-            elif path.startswith(f"{policy.TEAM}/memberships/"):
+            elif path.startswith(f"/orgs/lewiscelllabs/teams/{team}/memberships/"):
                 self.assertEqual(token, "app")
                 if membership_error:
                     raise HTTPError(path, membership_error, "Unavailable", {}, None)
@@ -49,10 +49,14 @@ class TestCatalogSignoff(unittest.TestCase):
         with (
             patch.object(policy, "api", side_effect=api),
             patch.object(policy, "catalog_changed", return_value=changed),
-            patch.dict(os.environ, GITHUB_SERVER_URL="https://github.com", GITHUB_RUN_ID="1"),
+            patch.dict(os.environ, GITHUB_SERVER_URL="https://github.com", GITHUB_RUN_ID="1",
+                       CATALOG_SIGNOFF_TEAM=team),
         ):
             if membership_error == 403:
                 with self.assertRaises(HTTPError):
+                    policy.evaluate(42, REPO, "read", "app")
+            elif changed and not team:
+                with self.assertRaisesRegex(ValueError, "CATALOG_SIGNOFF_TEAM"):
                     policy.evaluate(42, REPO, "read", "app")
             else:
                 policy.evaluate(42, REPO, "read", "app")
@@ -60,7 +64,10 @@ class TestCatalogSignoff(unittest.TestCase):
         return statuses[-1]
 
     def test_docs_only(self):
-        self.assertEqual(self.run_policy(changed=False), "success")
+        self.assertEqual(self.run_policy(changed=False, team=""), "success")
+
+    def test_missing_team_fails_closed(self):
+        self.assertEqual(self.run_policy(team=""), "failure")
 
     def test_member_self_signoff(self):
         self.assertEqual(self.run_policy(comments=[comment("member")], members=["member"]), "success")

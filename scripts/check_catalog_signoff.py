@@ -9,7 +9,6 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 STATUS = "catalog-signoff"
-TEAM = "/orgs/lewiscelllabs/teams/active-lab-members"
 SHA = re.compile(r"[a-f0-9]{40}")
 
 
@@ -62,9 +61,9 @@ def issue_comments(repo, number, token):
         page += 1
 
 
-def active_member(login, token):
+def active_member(team_path, login, token):
     try:
-        membership = api(f"{TEAM}/memberships/{quote(login, safe='')}", token)
+        membership = api(f"{team_path}/memberships/{quote(login, safe='')}", token)
     except HTTPError as error:
         if error.code == 404:
             return False
@@ -97,14 +96,19 @@ def evaluate(number, repo, read_token, app_token):
     try:
         if not catalog_changed(number, base, head):
             message = "No changes under catalog/."
-        elif has_signoff(
-            issue_comments(repo, number, read_token), head,
-            lambda login: active_member(login, app_token),
-        ):
-            message = "Active lab member signed off on this commit."
         else:
-            publish("failure", f"Active lab member must comment /catalog-signoff {head}")
-            return
+            slug = os.environ.get("CATALOG_SIGNOFF_TEAM", "")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                raise ValueError("Set CATALOG_SIGNOFF_TEAM to the GitHub team slug.")
+            organization = repo.split("/")[2]
+            team_path = f"/orgs/{organization}/teams/{slug}"
+            if not has_signoff(
+                issue_comments(repo, number, read_token), head,
+                lambda login: active_member(team_path, login, app_token),
+            ):
+                publish("failure", f"Moderator must comment /catalog-signoff {head}")
+                return
+            message = "Active moderator signed off on this commit."
 
         current = api(pr_path, read_token)
         if (current["state"], current["base"]["ref"], current["base"]["sha"],

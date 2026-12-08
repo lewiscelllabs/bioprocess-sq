@@ -46,5 +46,6 @@ jobs:
       - run: python3 scripts/check_catalog_signoff.py
         env:
           GH_TOKEN: ${{ github.token }}
+          CATALOG_SIGNOFF_TEAM: ${{ vars.CATALOG_SIGNOFF_TEAM }}
           SIGNOFF_TOKEN: ${{ steps.app.outputs.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}

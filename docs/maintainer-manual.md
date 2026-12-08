@@ -47,7 +47,7 @@ and Pages settings require verification by the appropriate owners described belo
 ### Configuration and verification
 
 1. The [CODEOWNERS rule](../.github/CODEOWNERS) routes changes under `catalog/`
-   to `@lewiscelllabs/active-lab-members` for review. An organization owner verifies team visibility in the team's
+   to `@lewiscelllabs/bioprocess-sq-moderators` for review. An organization owner verifies team visibility in the team's
    settings. A repository administrator verifies that the team has **Write** access
    or higher under **Settings → Collaborators and teams**. If needed, grant access
    on this repository. Once the file is on `main`, check GitHub's
@@ -102,7 +102,8 @@ commit, and post a standalone PR conversation comment:
 
 GitHub identifies the commenter. The check queries the
 [team membership endpoint](https://docs.github.com/en/rest/teams/members#get-team-membership-for-a-user)
-for `lewiscelllabs/active-lab-members` and requires an active membership. This
+for the team named by `CATALOG_SIGNOFF_TEAM` and requires active membership.
+The configured team for this deployment is `lewiscelllabs/bioprocess-sq-moderators`. This
 includes any child teams covered by GitHub's endpoint. An eligible PR author
 can sign off, including the human submitter of a private intake review after
 the publication work creates the PR. Repository Write access and an ordinary
@@ -119,9 +120,11 @@ reevaluate an open PR.
    Install it on this repository only. Keep this App separate from the #68
    publication App. Create the `catalog-signoff` Actions environment with
    deployment restricted to the branch `main`. Put
-   `CATALOG_SIGNOFF_APP_ID` in its variables and
+   `CATALOG_SIGNOFF_APP_ID` and `CATALOG_SIGNOFF_TEAM` in its variables and
    `CATALOG_SIGNOFF_APP_PRIVATE_KEY` in its secrets. Restrict access to the key.
-   Confirm the team is visible to the installation.
+   Set `CATALOG_SIGNOFF_TEAM` to the team slug `bioprocess-sq-moderators`.
+   Confirm the team is visible to the installation. Catalog changes cannot pass
+   if the team variable is missing or invalid.
 2. After the workflow lands on `main`, run it against open docs-only and catalog
    trial PRs. Verify the docs-only status succeeds and the catalog status fails
    without a command. Verify member self-sign-off, an external PR author, an
@@ -163,7 +166,7 @@ The [private intake repository](https://github.com/lewiscelllabs/bioprocess-sq-r
 receives hosted moderator submissions.
 
 1. In the **private intake repository**, open **Settings → Collaborators and
-   teams**. Grant `lewiscelllabs/active-lab-members` **Read** access. Invite
+   teams**. Grant the approved moderators team **Read** access. Invite
    external reviewers individually with **Read** access and confirm they accept.
    Review inherited and direct grants. Anyone who can open issues in the private
    repo can submit a proposal. Keep workflow editing and secret administration
