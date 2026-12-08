@@ -21,8 +21,10 @@ def review(login, sha=HEAD, state="APPROVED", actor_type="User"):
 
 class TestCatalogSignoff(unittest.TestCase):
     def run_policy(self, *, changed=True, reviews=(), members=(), author="contributor",
-                   membership_error=None, current_head=HEAD, team="test-moderators", signal_changed=False):
+                   membership_error=None, current_head=HEAD, team="test-moderators", signal_changed=False,
+                   requested=None, expect_request=None, draft=False):
         statuses = []
+        requests = []
         pr_reads = 0
 
         def api(path, token, payload=None):
@@ -30,7 +32,7 @@ class TestCatalogSignoff(unittest.TestCase):
             if path == f"{REPO}/pulls/42":
                 pr_reads += 1
                 return {
-                    "state": "open", "mergeable": True, "merge_commit_sha": MERGE,
+                    "state": "open", "draft": draft, "mergeable": True, "merge_commit_sha": MERGE,
                     "user": {"login": author, "type": "Bot" if author.endswith("[bot]") else "User"},
                     "base": {"ref": "main", "sha": BASE},
                     "head": {"sha": HEAD if pr_reads == 1 else current_head},
@@ -42,6 +44,11 @@ class TestCatalogSignoff(unittest.TestCase):
             elif path.startswith(f"{REPO}/pulls/42/reviews?"):
                 self.assertEqual(token, "read")
                 return list(reviews)
+            elif path == f"{REPO}/pulls/42/requested_reviewers":
+                self.assertEqual(token, "read")
+                if payload:
+                    requests.append(payload)
+                return requested or {"teams": [], "users": []}
             elif path.startswith(f"/orgs/lewiscelllabs/teams/{team}/memberships/"):
                 self.assertEqual(token, "app")
                 if membership_error:
@@ -66,20 +73,40 @@ class TestCatalogSignoff(unittest.TestCase):
             else:
                 policy.evaluate(42, REPO, "read", "app")
         self.assertEqual(statuses[0], "pending")
+        if expect_request is not None:
+            self.assertEqual(requests, [{"team_reviewers": [team]}] if expect_request else [])
         return statuses[-1]
 
     def test_docs_only(self):
-        self.assertEqual(self.run_policy(changed=False, team=""), "success")
+        self.assertEqual(self.run_policy(changed=False, team="", expect_request=False), "success")
 
     def test_missing_team_fails_closed(self):
         self.assertEqual(self.run_policy(team=""), "failure")
 
     def test_moderator_author_passes_without_review(self):
-        self.assertEqual(self.run_policy(author="member", members=["member"]), "success")
+        self.assertEqual(self.run_policy(author="member", members=["member"], expect_request=False), "success")
 
     def test_non_moderator_cannot_change_review_signal_with_catalog(self):
         self.assertEqual(self.run_policy(reviews=[review("member")], members=["member"],
                                          signal_changed=True), "failure")
+
+    def test_route_to_configured_team(self):
+        self.assertEqual(self.run_policy(team="configured-team", expect_request=True), "failure")
+        self.assertEqual(self.run_policy(author="publication-app[bot]", expect_request=True), "failure")
+        self.assertEqual(self.run_policy(reviews=[review("member")], members=["member"],
+                                         expect_request=False), "success")
+
+    def test_draft_waits_for_ready_for_review(self):
+        self.assertEqual(self.run_policy(draft=True, expect_request=False), "failure")
+
+    def test_pending_team_or_moderator_prevents_repeat_request(self):
+        for requested in (
+            {"teams": [{"slug": "test-moderators"}], "users": []},
+            {"teams": [], "users": [{"login": "member", "type": "User"}]},
+        ):
+            with self.subTest(requested=requested):
+                self.assertEqual(self.run_policy(members=["member"], requested=requested,
+                                                 expect_request=False), "failure")
 
     def test_latest_review_controls(self):
         for state in ("DISMISSED", "CHANGES_REQUESTED"):

@@ -96,6 +96,16 @@ def active_member(team_path, login, token):
     return membership["state"] == "active"
 
 
+def request_moderator_review(pr_path, slug, token, is_moderator):
+    path = f"{pr_path}/requested_reviewers"
+    requested = api(path, token)
+    if any(team["slug"] == slug for team in requested["teams"]):
+        return
+    if any(user["type"] == "User" and is_moderator(user["login"]) for user in requested["users"]):
+        return
+    api(path, token, {"team_reviewers": [slug]})
+
+
 def evaluate(number, repo, read_token, app_token):
     pr_path = f"{repo}/pulls/{number}"
     for _ in range(8):
@@ -136,6 +146,7 @@ def evaluate(number, repo, read_token, app_token):
                 raise ValueError("Set CATALOG_SIGNOFF_TEAM to the GitHub team slug.")
             organization = repo.split("/")[2]
             team_path = f"/orgs/{organization}/teams/{slug}"
+
             def is_moderator(login):
                 return active_member(team_path, login, app_token)
 
@@ -152,6 +163,8 @@ def evaluate(number, repo, read_token, app_token):
                 message = "Active moderator approved the current head."
             else:
                 publish("failure", "A moderator must approve the current PR head.")
+                if not pr["draft"]:
+                    request_moderator_review(pr_path, slug, read_token, is_moderator)
                 return
 
         current = api(pr_path, read_token)
@@ -165,7 +178,7 @@ def evaluate(number, repo, read_token, app_token):
         publish("failure", "Could not verify the PR. See the policy run for details.")
         raise
     except Exception:
-        publish("error", "Could not verify changed paths or team membership. See the policy run.")
+        publish("error", "Policy evaluation or reviewer routing failed. See the policy run.")
         raise
     publish("success", message)
 

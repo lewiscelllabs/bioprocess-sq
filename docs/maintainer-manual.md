@@ -29,7 +29,7 @@ or deployment you are investigating.
 | [Catalog validation](../.github/workflows/catalog-validation.yml), `validate` | Every PR, manual dispatch, and pushes matching the YAML path filters. Reads the checked-out catalog, schemas, fixtures, scripts and explorer assets. | Runs the catalog validator, generated-summary drift check, Python tests, both benchmark runners, and Node/Chromium explorer and review tests. Uploads `catalog-explorer` and available `scoped-release-inspection-demo` files. Open the first failing step. A summary drift error calls for regenerating the summary and index on the PR branch. | `contents: read`. Recommended required PR check. Select the exact check name GitHub shows for this job on a recent PR. |
 | [Catalog validation](../.github/workflows/catalog-validation.yml), `deploy-pages` | Successful `validate` on a push or manual dispatch at `main`, with `PUBLISH_EXPLORER=true`. Consumes the Pages artifact that `validate` uploads after checking `explorer/rights.txt`. | Deploys to the `github-pages` environment and reports the site URL. Inspect the artifact upload, deployment job and environment rules. | `pages: write`, `id-token: write`. Deployment only. |
 | [Refresh catalog summary](../.github/workflows/catalog-summary-refresh.yml), `refresh` | Push changing `catalog/**` on `main` or manual dispatch. The job runs only on the default branch and regenerates from its catalog YAML. | If there is drift, pushes the summary and index to `automation/catalog-summary` and opens a PR if one is absent. Inspect **Publish summary for review** for branch or PR permission failures. | `contents: write`, `pull-requests: write`. Maintenance workflow. |
-| [Catalog sign-off policy](../.github/workflows/catalog-signoff.yml), `evaluate` | Main-targeted PR, completed review signal, or manual run on main. | Publishes `catalog-moderator-signoff` on GitHub’s PR test merge commit through the dedicated App. | Workflow token reads Contents and Pull requests. App token reads organization Members and writes Commit statuses. |
+| [Catalog sign-off policy](../.github/workflows/catalog-signoff.yml), `evaluate` | Main-targeted PR, completed review signal, or manual run on main. | Publishes `catalog-moderator-signoff` on GitHub’s PR test merge commit through the dedicated App. | Workflow token reads Contents and has Pull requests write to request moderator review. App token reads organization Members and writes Commit statuses. |
 | [Scientific submission intake](../.github/workflows/submission-intake.yml), `intake` | Issue opened with an SQ, SQP or SQI title prefix. Reads form headings and confirmation. Checks SQI parent IDs against `catalog/questions.yaml`. | Comments with missing fields or basic intake success. Inspect the GitHub Script step and issue comments. Scientific assessment follows the admission guide. | `contents: read`, `issues: write`. Issue workflow. |
 
 ## Access and protection for main
@@ -46,16 +46,10 @@ and Pages settings require verification by the appropriate owners described belo
 
 ### Configuration and verification
 
-1. The [CODEOWNERS rule](../.github/CODEOWNERS) routes changes under `catalog/`
-   to `@lewiscelllabs/bioprocess-sq-moderators` for review. An organization owner verifies team visibility in the team's
-   settings. A repository administrator verifies that the team has **Write** access
-   or higher under **Settings → Collaborators and teams**. If needed, grant access
-   on this repository. Once the file is on `main`, check GitHub's
-   [CODEOWNERS errors endpoint](https://api.github.com/repos/lewiscelllabs/bioprocess-sq/codeowners/errors?ref=main)
-   for an empty errors list. Then open a ready-for-review PR against `main` with
-   a small catalog change and confirm GitHub requests review from the team. A
-   docs-only PR should be outside that routing scope.
-   [GitHub CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+1. A repository administrator checks **Settings → Collaborators and teams**
+   for **Write** access for the team in `CATALOG_SIGNOFF_TEAM`. Confirm the
+   team can be requested for review in the public repo. Open a ready non-moderator
+   catalog PR against `main` and verify the workflow requests that team.
 2. Onboard reviewers through team membership and verify their effective repository
    access in **Settings → Collaborators and teams**. For offboarding, remove them
    from the team and audit direct collaborator grants, outside collaborator access,
@@ -93,6 +87,9 @@ automatically. For a catalog PR, a current moderator who opens the PR needs no
 approval. For any other author, including the private intake publication bot,
 a current moderator must use **Review changes → Approve → Submit review** on
 the public PR. An eligible human intake submitter can approve the bot's PR.
+For a ready PR awaiting approval, the workflow requests the configured team
+through GitHub. It skips duplicate requests while the team or an active
+moderator already has a pending request.
 
 The workflow checks GitHub's recorded approval against the current head, so a
 new commit requires a new approval for a non-moderator's PR. A dismissed approval
@@ -128,7 +125,7 @@ a test merge commit. Resolve conflicts before retrying.
    context was required, replace it in the same ruleset edit. The new status name
    keeps results from the earlier comment-based policy out of the new gate.
    Keep required approvals at **0** and **Require review from Code Owners**
-   off. CODEOWNERS routes review requests. Check inherited rules, classic
+   off. Check inherited rules, classic
    protection, and bypass lists.
 4. Verify the merge box on the trial PRs, then record the effective rules,
    expected App, date, and trial PR links. If rolling back the gate, first
@@ -140,7 +137,9 @@ and the subsequent **Catalog sign-off policy** run. Check fork workflow
 approval and Actions event policies when a run is missing. For a missing or
 stale status after resolving conflicts or updating from `main`, manually run
 **Catalog sign-off policy** on `main` using the public PR number. Use the
-PR's merge box and status details to check the verdict.
+PR's merge box and status details to check the verdict. If review routing
+fails, verify the team's Write access and the job's effective
+`pull-requests: write` permission, then rerun the policy for the PR.
 
 ## Moderator access and private review intake
 
@@ -162,8 +161,8 @@ receives hosted moderator submissions.
    Verify the private reply, public PR, reviewer attribution, and duplicate retry.
    Check that the public PR and audit contain only cleared material.
 4. To revoke access, remove the team membership or direct collaborator grant and
-   check other grants that could still let the reviewer open issues. Public
-   `CODEOWNERS` continues to route catalog PRs independently of private intake.
+   check other grants that could still let the reviewer open issues. The public
+   sign-off workflow routes catalog PRs independently of private intake.
 
 ### Scientific Review PR queues
 
