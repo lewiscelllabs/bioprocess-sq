@@ -103,7 +103,12 @@ def request_moderator_review(pr_path, slug, token, is_moderator):
         return
     if any(user["type"] == "User" and is_moderator(user["login"]) for user in requested["users"]):
         return
-    api(path, token, {"team_reviewers": [slug]})
+    try:
+        api(path, token, {"team_reviewers": [slug]})
+    except HTTPError as error:
+        # Keep the API explanation on one line even if the response contains newlines.
+        response = error.read(2048).decode("utf-8", errors="replace")
+        raise RuntimeError(f"GitHub rejected the request for team {slug}: HTTP {error.code}, {response!r}") from error
 
 
 def evaluate(number, repo, read_token, app_token):
@@ -137,6 +142,7 @@ def evaluate(number, repo, read_token, app_token):
         })
 
     publish("pending", "Checking changed paths and lab sign-off.")
+    routing_needed = False
     try:
         if not catalog_changed(number, base, head):
             message = "No changes under catalog/."
@@ -162,10 +168,8 @@ def evaluate(number, repo, read_token, app_token):
             ):
                 message = "Active moderator approved the current head."
             else:
-                publish("failure", "A moderator must approve the current PR head.")
-                if not pr["draft"]:
-                    request_moderator_review(pr_path, slug, read_token, is_moderator)
-                return
+                message = "A moderator must approve the current PR head."
+                routing_needed = True
 
         current = api(pr_path, read_token)
         if (current["state"], current["base"]["ref"], current["base"]["sha"],
@@ -178,9 +182,14 @@ def evaluate(number, repo, read_token, app_token):
         publish("failure", "Could not verify the PR. See the policy run for details.")
         raise
     except Exception:
-        publish("error", "Policy evaluation or reviewer routing failed. See the policy run.")
+        publish("error", "Policy evaluation failed. See the policy run.")
         raise
-    publish("success", message)
+    if routing_needed:
+        publish("failure", message)
+        if not pr["draft"]:
+            request_moderator_review(pr_path, slug, app_token, is_moderator)
+    else:
+        publish("success", message)
 
 
 if __name__ == "__main__":

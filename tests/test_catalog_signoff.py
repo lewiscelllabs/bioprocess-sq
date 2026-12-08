@@ -1,3 +1,4 @@
+import io
 import json
 import os
 from pathlib import Path
@@ -22,7 +23,7 @@ def review(login, sha=HEAD, state="APPROVED", actor_type="User"):
 class TestCatalogSignoff(unittest.TestCase):
     def run_policy(self, *, changed=True, reviews=(), members=(), author="contributor",
                    membership_error=None, current_head=HEAD, team="test-moderators", signal_changed=False,
-                   requested=None, expect_request=None, draft=False):
+                   requested=None, expect_request=None, draft=False, routing_error=False):
         statuses = []
         requests = []
         pr_reads = 0
@@ -45,9 +46,12 @@ class TestCatalogSignoff(unittest.TestCase):
                 self.assertEqual(token, "read")
                 return list(reviews)
             elif path == f"{REPO}/pulls/42/requested_reviewers":
-                self.assertEqual(token, "read")
+                self.assertEqual(token, "app")
                 if payload:
                     requests.append(payload)
+                    if routing_error:
+                        raise HTTPError(path, 422, "Unprocessable Entity", {},
+                                        io.BytesIO(b'{"message":"Team cannot be requested"}'))
                 return requested or {"teams": [], "users": []}
             elif path.startswith(f"/orgs/lewiscelllabs/teams/{team}/memberships/"):
                 self.assertEqual(token, "app")
@@ -66,6 +70,9 @@ class TestCatalogSignoff(unittest.TestCase):
         ):
             if membership_error == 403:
                 with self.assertRaises(HTTPError):
+                    policy.evaluate(42, REPO, "read", "app")
+            elif routing_error:
+                with self.assertRaisesRegex(RuntimeError, "HTTP 422.*Team cannot be requested"):
                     policy.evaluate(42, REPO, "read", "app")
             elif changed and not team:
                 with self.assertRaisesRegex(ValueError, "CATALOG_SIGNOFF_TEAM"):
@@ -98,6 +105,9 @@ class TestCatalogSignoff(unittest.TestCase):
 
     def test_draft_waits_for_ready_for_review(self):
         self.assertEqual(self.run_policy(draft=True, expect_request=False), "failure")
+
+    def test_routing_rejection_preserves_the_approval_verdict(self):
+        self.assertEqual(self.run_policy(routing_error=True, expect_request=True), "failure")
 
     def test_pending_team_or_moderator_prevents_repeat_request(self):
         for requested in (

@@ -29,7 +29,7 @@ or deployment you are investigating.
 | [Catalog validation](../.github/workflows/catalog-validation.yml), `validate` | Every PR, manual dispatch, and pushes matching the YAML path filters. Reads the checked-out catalog, schemas, fixtures, scripts and explorer assets. | Runs the catalog validator, generated-summary drift check, Python tests, both benchmark runners, and Node/Chromium explorer and review tests. Uploads `catalog-explorer` and available `scoped-release-inspection-demo` files. Open the first failing step. A summary drift error calls for regenerating the summary and index on the PR branch. | `contents: read`. Recommended required PR check. Select the exact check name GitHub shows for this job on a recent PR. |
 | [Catalog validation](../.github/workflows/catalog-validation.yml), `deploy-pages` | Successful `validate` on a push or manual dispatch at `main`, with `PUBLISH_EXPLORER=true`. Consumes the Pages artifact that `validate` uploads after checking `explorer/rights.txt`. | Deploys to the `github-pages` environment and reports the site URL. Inspect the artifact upload, deployment job and environment rules. | `pages: write`, `id-token: write`. Deployment only. |
 | [Refresh catalog summary](../.github/workflows/catalog-summary-refresh.yml), `refresh` | Push changing `catalog/**` on `main` or manual dispatch. The job runs only on the default branch and regenerates from its catalog YAML. | If there is drift, pushes the summary and index to `automation/catalog-summary` and opens a PR if one is absent. Inspect **Publish summary for review** for branch or PR permission failures. | `contents: write`, `pull-requests: write`. Maintenance workflow. |
-| [Catalog sign-off policy](../.github/workflows/catalog-signoff.yml), `evaluate` | Main-targeted PR, completed review signal, or manual run on main. | Publishes `catalog-moderator-signoff` on GitHub’s PR test merge commit through the dedicated App. | Workflow token reads Contents and has Pull requests write to request moderator review. App token reads organization Members and writes Commit statuses. |
+| [Catalog sign-off policy](../.github/workflows/catalog-signoff.yml), `evaluate` | Main-targeted PR, completed review signal, or manual run on main. | Publishes `catalog-moderator-signoff` on GitHub’s PR test merge commit through the dedicated App. | Workflow token reads Contents and Pull requests. App token reads organization Members, writes Commit statuses, and requests reviews with Pull requests write. |
 | [Scientific submission intake](../.github/workflows/submission-intake.yml), `intake` | Issue opened with an SQ, SQP or SQI title prefix. Reads form headings and confirmation. Checks SQI parent IDs against `catalog/questions.yaml`. | Comments with missing fields or basic intake success. Inspect the GitHub Script step and issue comments. Scientific assessment follows the admission guide. | `contents: read`, `issues: write`. Issue workflow. |
 
 ## Access and protection for main
@@ -112,7 +112,7 @@ a test merge commit. Resolve conflicts before retrying.
 
 1. Follow the [qualified install configuration](qualified-install.md#githubcom-catalog-sign-off-setup-and-qualification).
    Keep the dedicated App scoped to organization **Members: Read** and
-   repository **Commit statuses: Read and write**. Keep the App credentials and
+   repository **Commit statuses: Read and write** and **Pull requests: Read and write**. Keep the App credentials and
    the moderator team slug in the `catalog-signoff` environment restricted to
    `main`.
 2. Qualify docs-only, moderator-authored, outside-author, and #68 bot PRs.
@@ -138,8 +138,8 @@ approval and Actions event policies when a run is missing. For a missing or
 stale status after resolving conflicts or updating from `main`, manually run
 **Catalog sign-off policy** on `main` using the public PR number. Use the
 PR's merge box and status details to check the verdict. If review routing
-fails, verify the team's Write access and the job's effective
-`pull-requests: write` permission, then rerun the policy for the PR.
+fails, verify the team's Write access and the dedicated App installation's approved
+**Pull requests: Read and write** permission, then rerun the policy for the PR.
 
 ## Moderator access and private review intake
 

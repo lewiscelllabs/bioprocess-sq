@@ -16,7 +16,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
 
 jobs:
   evaluate:
@@ -42,6 +42,7 @@ jobs:
           app-id: ${{ vars.CATALOG_SIGNOFF_APP_ID }}
           private-key: ${{ secrets.CATALOG_SIGNOFF_APP_PRIVATE_KEY }}
           permission-members: read
+          permission-pull-requests: write
           permission-statuses: write
       - run: python3 scripts/check_catalog_signoff.py
         env:
