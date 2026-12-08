@@ -126,7 +126,7 @@ instances:
   pattern_ids:
   - SQP-024
   status: specified
-  review_status: pending
+  review_status: reviewed
   design_status: executable-fixture
   evaluation_id: EVAL-0020
 - id: SQI-0003
