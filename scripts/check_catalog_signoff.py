@@ -4,12 +4,12 @@ import json
 import os
 import re
 import subprocess
+import time
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
-STATUS = "catalog-signoff"
-TEAM = "/orgs/lewiscelllabs/teams/active-lab-members"
+STATUS = "catalog-moderator-signoff"
 SHA = re.compile(r"[a-f0-9]{40}")
 
 
@@ -33,38 +33,62 @@ def git(*args):
 
 
 def catalog_changed(number, base, head):
-    git("fetch", "--no-tags", "origin", f"refs/pull/{number}/head", "refs/heads/main")
+    git("fetch", "--no-tags", "origin", f"refs/pull/{number}/head",
+        f"refs/pull/{number}/merge", "refs/heads/main")
     merge_base = git("merge-base", base, head).decode().strip()
     # Disabling rename detection represents renames as deletion plus addition.
     paths = git("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", merge_base, head)
     return any(path.startswith(b"catalog/") for path in paths.split(b"\0"))
 
 
-def has_signoff(comments, head, active_member):
-    command = f"/catalog-signoff {head}"
+def paginated(path, token, **filters):
+    for page in range(1, 10001):
+        query = urlencode(dict(filters, per_page=100, page=page))
+        entries = api(f"{path}?{query}", token)
+        if not isinstance(entries, list):
+            raise ValueError("Unexpected paginated GitHub response.")
+        yield from entries
+        if len(entries) < 100:
+            return
+    raise ValueError("GitHub pagination did not finish.")
+
+
+def approved_by_moderator(reviews, head, active_member):
+    latest = {}
+    for review in reviews:  # GitHub returns reviews in chronological order.
+        user = review["user"]
+        if user and user["type"] == "User" and review["state"] in (
+            "APPROVED", "CHANGES_REQUESTED", "DISMISSED",
+        ):
+            latest[user["login"]] = review
     return any(
-        comment["body"].rstrip() == command
-        and comment["user"]["type"] == "User"
-        and active_member(comment["user"]["login"])
-        for comment in comments
+        review["state"] == "APPROVED"
+        and review["commit_id"] == head
+        and active_member(login)
+        for login, review in latest.items()
     )
 
 
-def issue_comments(repo, number, token):
-    page = 1
-    while True:
-        comments = api(f"{repo}/issues/{number}/comments?per_page=100&page={page}", token)
-        if not isinstance(comments, list):
-            raise ValueError("Unexpected GitHub comment response.")
-        yield from comments
-        if len(comments) < 100:
-            return
-        page += 1
+def review_run_prs(repo, token):
+    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as stream:
+        run = json.load(stream)["workflow_run"]
+    if run.get("pull_requests"):
+        yield from {pr["number"] for pr in run["pull_requests"]}
+        return
+    source = run["head_repository"]
+    if not source or not run["head_branch"]:
+        raise ValueError("Review workflow did not identify its source branch.")
+    for pr in paginated(
+        f"{repo}/pulls", token, state="open", base="main",
+        head=f'{source["owner"]["login"]}:{run["head_branch"]}',
+    ):
+        if pr["head"]["repo"]["id"] == source["id"] and pr["head"]["ref"] == run["head_branch"]:
+            yield pr["number"]
 
 
-def active_member(login, token):
+def active_member(team_path, login, token):
     try:
-        membership = api(f"{TEAM}/memberships/{quote(login, safe='')}", token)
+        membership = api(f"{team_path}/memberships/{quote(login, safe='')}", token)
     except HTTPError as error:
         if error.code == 404:
             return False
@@ -72,18 +96,37 @@ def active_member(login, token):
     return membership["state"] == "active"
 
 
+def request_moderator_review(pr_path, slug, token, is_moderator):
+    path = f"{pr_path}/requested_reviewers"
+    requested = api(path, token)
+    if any(team["slug"] == slug for team in requested["teams"]):
+        return
+    if any(user["type"] == "User" and is_moderator(user["login"]) for user in requested["users"]):
+        return
+    api(path, token, {"team_reviewers": [slug]})
+
+
 def evaluate(number, repo, read_token, app_token):
     pr_path = f"{repo}/pulls/{number}"
-    pr = api(pr_path, read_token)
-    if pr["state"] != "open" or pr["base"]["ref"] != "main":
-        return
+    for _ in range(8):
+        pr = api(pr_path, read_token)
+        if pr["state"] != "open" or pr["base"]["ref"] != "main":
+            return
+        if pr["mergeable"] is False:
+            return  # GitHub blocks conflicts and there is no usable test merge commit.
+        merge = pr["merge_commit_sha"]
+        if pr["mergeable"] is True and merge:
+            break
+        time.sleep(2)
+    else:
+        raise ValueError("GitHub has not computed the PR test merge commit.")
     base = pr["base"]["sha"]
     head = pr["head"]["sha"]
-    if not SHA.fullmatch(base) or not SHA.fullmatch(head):
+    if merge in (base, head) or not all(SHA.fullmatch(value) for value in (base, head, merge)):
         raise ValueError("GitHub returned an invalid commit SHA.")
 
     def publish(state, description):
-        api(f"{repo}/statuses/{head}", app_token, {
+        api(f"{repo}/statuses/{merge}", app_token, {
             "context": STATUS,
             "state": state,
             "description": description,
@@ -97,32 +140,57 @@ def evaluate(number, repo, read_token, app_token):
     try:
         if not catalog_changed(number, base, head):
             message = "No changes under catalog/."
-        elif has_signoff(
-            issue_comments(repo, number, read_token), head,
-            lambda login: active_member(login, app_token),
-        ):
-            message = "Active lab member signed off on this commit."
         else:
-            publish("failure", f"Active lab member must comment /catalog-signoff {head}")
-            return
+            slug = os.environ.get("CATALOG_SIGNOFF_TEAM", "")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                raise ValueError("Set CATALOG_SIGNOFF_TEAM to the GitHub team slug.")
+            organization = repo.split("/")[2]
+            team_path = f"/orgs/{organization}/teams/{slug}"
+
+            def is_moderator(login):
+                return active_member(team_path, login, app_token)
+
+            author = pr["user"]
+            if author["type"] == "User" and is_moderator(author["login"]):
+                message = "PR author is an active moderator."
+            elif git("diff", "--name-only", base, merge, "--",
+                     ".github/workflows/catalog-review-signal.yml").strip():
+                publish("failure", "Submit review signal workflow changes in a separate PR.")
+                return
+            elif approved_by_moderator(
+                paginated(f"{pr_path}/reviews", read_token), head, is_moderator,
+            ):
+                message = "Active moderator approved the current head."
+            else:
+                publish("failure", "A moderator must approve the current PR head.")
+                if not pr["draft"]:
+                    request_moderator_review(pr_path, slug, read_token, is_moderator)
+                return
 
         current = api(pr_path, read_token)
         if (current["state"], current["base"]["ref"], current["base"]["sha"],
-                current["head"]["sha"]) != ("open", "main", base, head):
+                current["head"]["sha"], current["merge_commit_sha"]) != (
+                    "open", "main", base, head, merge
+                ):
             publish("failure", "PR changed during evaluation. Re-run the policy.")
             return
     except ValueError:
         publish("failure", "Could not verify the PR. See the policy run for details.")
         raise
     except Exception:
-        publish("error", "Could not verify changed paths or team membership. See the policy run.")
+        publish("error", "Policy evaluation or reviewer routing failed. See the policy run.")
         raise
     publish("success", message)
 
 
 if __name__ == "__main__":
-    number = int(os.environ["PR_NUMBER"])
-    if number < 1:
-        raise ValueError("Expected a positive pull request number.")
-    evaluate(number, f'/repos/{os.environ["GITHUB_REPOSITORY"]}',
-             os.environ["GH_TOKEN"], os.environ["SIGNOFF_TOKEN"])
+    repo = f'/repos/{os.environ["GITHUB_REPOSITORY"]}'
+    read_token = os.environ["GH_TOKEN"]
+    numbers = (
+        review_run_prs(repo, read_token) if os.environ["GITHUB_EVENT_NAME"] == "workflow_run"
+        else [int(os.environ["PR_NUMBER"])]
+    )
+    for number in numbers:
+        if number < 1:
+            raise ValueError("Expected a positive pull request number.")
+        evaluate(number, repo, read_token, os.environ["SIGNOFF_TOKEN"])
