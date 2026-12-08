@@ -123,6 +123,16 @@ still require a successful live run before cutover.
 [GitHub App creation guide](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
 and [private key guide](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps).
 
+## GitHub.com catalog sign-off setup and qualification
+
+Use this procedure for repositories deploying the [catalog-only sign-off policy](maintainer-manual.md#catalog-sign-off). Keep the existing merge rules in place while qualifying the App and workflow.
+
+1. **Create and install a dedicated App.** In the destination organization's **Settings → Developer settings → GitHub Apps**, create an organization-owned App restricted to **Only on this account**. Disable the webhook. Grant repository **Commit statuses: Read and write** and organization **Members: Read-only**. Under **Install App**, select only the catalog repository. Keep this App separate from the publication App. Copy its numeric **App ID** and generate a private key.
+2. **Configure the catalog repository environment.** Open **Settings → Environments** and create or edit `catalog-signoff`. Under **Deployment branches and tags**, select **Selected branches and tags** and add a **Branch** rule for `main`. Add the numeric App ID as environment variable `CATALOG_SIGNOFF_APP_ID`. Add the full PEM, including the BEGIN and END lines, as environment secret `CATALOG_SIGNOFF_APP_PRIVATE_KEY`.
+3. **Qualify a docs-only PR.** Open a documentation PR against `main`. In the catalog repository, go to **Actions → Catalog sign-off policy → Run workflow**, select `main`, and enter the open PR number. Confirm the dedicated App posts a successful `catalog-signoff` status on the PR head without a sign-off comment. If the status is missing, inspect the run for environment, App installation, credential, or permission errors before changing the ruleset.
+4. **Qualify the #68 publication path.** Submit a cleared test decision through private intake that produces a public PR with a `catalog/` change. Confirm its unsigned head receives a failing `catalog-signoff` status. If needed, dispatch the workflow as in step 3. On the public PR's **Conversation** tab, have an active lab member post a standalone `/catalog-signoff <full-40-character-head-sha>` comment with the latest commit's full SHA. The member can be the human who submitted the private review. Confirm the status turns green.
+5. **Enable and verify enforcement.** In **Settings → Rules → Rulesets → Protect main**, keep the PR requirement and `validate`. Require `catalog-signoff` from the dedicated App as its expected source and enable **Require branches to be up to date before merging**. Keep required approvals at zero and Code Owner approval off. Check overlapping branch protections and inherited rules. With the ruleset active, confirm the docs-only PR clears the sign-off check and the #68 PR's merge box blocks an unsigned new head until an eligible member signs its new SHA. Record both PRs, workflow runs, and effective rules for [#84](https://github.com/lewiscelllabs/bioprocess-sq/issues/84). See the [maintainer rollback procedure](maintainer-manual.md#sign-off-deployment-and-ruleset-cutover) if the gate needs to be withdrawn.
+
 ## Acceptance evidence
 
 Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SHA, and links to test runs or screenshots. Tests must run against the intended installation.
@@ -136,7 +146,7 @@ Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SH
 | Disclosure | The target PR contains only the cleared decisions and expected generated changes. Private issue URLs, unrelated issue text and credentials do not appear in PRs, artifacts or exposed logs. |
 | Idempotency | A repeat of the same decision by the same reviewer links to the same PR. |
 | Rejection | A stale or out-of-scope payload returns a useful private error and creates no new proposal. |
-| Merge boundary | Required checks and configured sign-off apply before merge. A test PR can be closed after inspection without changing the catalog. |
+| Merge boundary | The docs-only PR clears the sign-off check without a comment. The #68 catalog PR requires a current lab member to sign its latest head before merging. |
 | Restore and rollback | A saved review can be restored against its matching snapshot. The operator can restore the previous explorer route and pause destination automation using the documented rollback controls. |
 
 ## Cutover and rollback record
