@@ -137,7 +137,7 @@ questions:
   pattern_ids:
   - SQP-024
   pattern_review_status: proposed
-  review_status: pending
+  review_status: reviewed
   signature:
     objective_id: characterization
     target_or_estimand: duration above viability threshold
@@ -148,7 +148,7 @@ questions:
     constraints: null
     evidence_standard: descriptive measurement or calculation
     signature_status: provisional canonical signature; null means unbound or not adjudicated
-  review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending.'
+  review_note: "Human decision and rationale recorded in review/decisions/hosted-review-6509a0ae90e531093661c8b9b8a558d6ef8beb7cd1d2dba1d75d72d285552720.md."
 - id: SQ-0008
   scope: core-upstream
   objective_id: characterization
