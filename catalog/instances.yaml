@@ -3,7 +3,7 @@ catalog_version: 0.4.0-review
 status: human-review-pending
 instances:
 - id: SQI-0001
-  question_id: SQ-9999
+  question_id: SQ-0001
   question: Find peak observed VCD in synthetic CHO run R01.
   binding_notes: Synthetic benchmark; numeric settings are test fixtures, not biological recommendations.
   bindings:
