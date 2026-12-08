@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -10,16 +11,17 @@ from scripts import check_catalog_signoff as policy
 
 HEAD = "a" * 40
 BASE = "b" * 40
+MERGE = "c" * 40
 REPO = "/repos/lewiscelllabs/bioprocess-sq"
 
 
-def comment(login, sha=HEAD, actor_type="User"):
-    return {"user": {"login": login, "type": actor_type}, "body": f"/catalog-signoff {sha}"}
+def review(login, sha=HEAD, state="APPROVED", actor_type="User"):
+    return {"user": {"login": login, "type": actor_type}, "state": state, "commit_id": sha}
 
 
 class TestCatalogSignoff(unittest.TestCase):
-    def run_policy(self, *, changed=True, comments=(), members=(), author="member",
-                   membership_error=None, current_head=HEAD, team="test-moderators"):
+    def run_policy(self, *, changed=True, reviews=(), members=(), author="contributor",
+                   membership_error=None, current_head=HEAD, team="test-moderators", signal_changed=False):
         statuses = []
         pr_reads = 0
 
@@ -28,16 +30,18 @@ class TestCatalogSignoff(unittest.TestCase):
             if path == f"{REPO}/pulls/42":
                 pr_reads += 1
                 return {
-                    "state": "open", "user": {"login": author},
+                    "state": "open", "mergeable": True, "merge_commit_sha": MERGE,
+                    "user": {"login": author, "type": "Bot" if author.endswith("[bot]") else "User"},
                     "base": {"ref": "main", "sha": BASE},
                     "head": {"sha": HEAD if pr_reads == 1 else current_head},
                 }
-            if path == f"{REPO}/statuses/{HEAD}":
+            if path == f"{REPO}/statuses/{MERGE}":
                 self.assertEqual(token, "app")
+                self.assertEqual(payload["context"], "catalog-moderator-signoff")
                 statuses.append(payload["state"])
-            elif path.startswith(f"{REPO}/issues/42/comments?"):
+            elif path.startswith(f"{REPO}/pulls/42/reviews?"):
                 self.assertEqual(token, "read")
-                return list(comments)
+                return list(reviews)
             elif path.startswith(f"/orgs/lewiscelllabs/teams/{team}/memberships/"):
                 self.assertEqual(token, "app")
                 if membership_error:
@@ -49,6 +53,7 @@ class TestCatalogSignoff(unittest.TestCase):
         with (
             patch.object(policy, "api", side_effect=api),
             patch.object(policy, "catalog_changed", return_value=changed),
+            patch.object(policy, "git", return_value=b"signal.yml" if signal_changed else b""),
             patch.dict(os.environ, GITHUB_SERVER_URL="https://github.com", GITHUB_RUN_ID="1",
                        CATALOG_SIGNOFF_TEAM=team),
         ):
@@ -69,32 +74,58 @@ class TestCatalogSignoff(unittest.TestCase):
     def test_missing_team_fails_closed(self):
         self.assertEqual(self.run_policy(team=""), "failure")
 
-    def test_member_self_signoff(self):
-        self.assertEqual(self.run_policy(comments=[comment("member")], members=["member"]), "success")
+    def test_moderator_author_passes_without_review(self):
+        self.assertEqual(self.run_policy(author="member", members=["member"]), "success")
+
+    def test_non_moderator_cannot_change_review_signal_with_catalog(self):
+        self.assertEqual(self.run_policy(reviews=[review("member")], members=["member"],
+                                         signal_changed=True), "failure")
+
+    def test_latest_review_controls(self):
+        for state in ("DISMISSED", "CHANGES_REQUESTED"):
+            with self.subTest(state=state):
+                self.assertEqual(self.run_policy(reviews=[review("member"), review("member", state=state)],
+                                                 members=["member"]), "failure")
+        self.assertEqual(self.run_policy(reviews=[review("member"), review("member", state="COMMENTED")],
+                                         members=["member"]), "success")
+
+    def test_review_event_resolves_fork_by_repo_id(self):
+        run = {"workflow_run": {"head_repository": {"id": 12, "owner": {"login": "fork-owner"}},
+                                "head_branch": "catalog-update", "pull_requests": []}}
+        matching = {"number": 42, "head": {"repo": {"id": 12}, "ref": "catalog-update"}}
+        other = {"number": 43, "head": {"repo": {"id": 13}, "ref": "catalog-update"}}
+        with tempfile.TemporaryDirectory() as folder:
+            event = Path(folder) / "event.json"
+            event.write_text(json.dumps(run))
+            with (patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)),
+                  patch.object(policy, "paginated", return_value=[matching, other]) as prs):
+                self.assertEqual(list(policy.review_run_prs(REPO, "read")), [42])
+                prs.assert_called_once_with(f"{REPO}/pulls", "read", state="open", base="main",
+                                            head="fork-owner:catalog-update")
 
     def test_external_author_needs_member(self):
-        self.assertEqual(self.run_policy(author="external", comments=[comment("external")]), "failure")
-        self.assertEqual(self.run_policy(author="external", comments=[comment("member")],
+        self.assertEqual(self.run_policy(author="external", reviews=[review("external")]), "failure")
+        self.assertEqual(self.run_policy(author="external", reviews=[review("member")],
                                          members=["member"]), "success")
 
     def test_old_and_changed_head(self):
-        self.assertEqual(self.run_policy(comments=[comment("member", BASE)],
+        self.assertEqual(self.run_policy(reviews=[review("member", BASE)],
                                          members=["member"]), "failure")
-        self.assertEqual(self.run_policy(comments=[comment("member")], members=["member"],
+        self.assertEqual(self.run_policy(reviews=[review("member")], members=["member"],
                                          current_head=BASE), "failure")
 
     def test_missing_membership_fails_closed(self):
         for code, expected in [(403, "error"), (404, "failure")]:
             with self.subTest(code=code):
-                self.assertEqual(self.run_policy(comments=[comment("member")],
+                self.assertEqual(self.run_policy(reviews=[review("member")],
                                                  membership_error=code), expected)
 
     def test_review_bot_pr_requires_human_member(self):
         author = "publication-app[bot]"
         self.assertEqual(self.run_policy(author=author), "failure")
-        self.assertEqual(self.run_policy(author=author, comments=[comment(author, actor_type="Bot")],
+        self.assertEqual(self.run_policy(author=author, reviews=[review(author, actor_type="Bot")],
                                          members=[author]), "failure")
-        self.assertEqual(self.run_policy(author=author, comments=[comment("member")],
+        self.assertEqual(self.run_policy(author=author, reviews=[review("member")],
                                          members=["member"]), "success")
 
     def test_deleted_and_renamed_paths(self):

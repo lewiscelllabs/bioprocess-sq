@@ -4,8 +4,9 @@ on:
   pull_request_target:
     branches: [main]
     types: [opened, reopened, synchronize, edited, ready_for_review]
-  issue_comment:
-    types: [created, edited, deleted]
+  workflow_run:
+    workflows: [Catalog PR review signal]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pr:
@@ -17,18 +18,17 @@ permissions:
   contents: read
   pull-requests: read
 
-concurrency:
-  group: catalog-signoff-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
-  cancel-in-progress: false
-
 jobs:
   evaluate:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name != 'issue_comment' ||
-       (github.event.issue.pull_request &&
-        (startsWith(github.event.comment.body, '/catalog-signoff ') ||
-         startsWith(github.event.changes.body.from, '/catalog-signoff '))))
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'pull_request_review' &&
+        github.event.workflow_run.conclusion == 'success'))
+    concurrency:
+      group: catalog-signoff
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-24.04
     environment: catalog-signoff
     steps:
@@ -48,4 +48,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CATALOG_SIGNOFF_TEAM: ${{ vars.CATALOG_SIGNOFF_TEAM }}
           SIGNOFF_TOKEN: ${{ steps.app.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
