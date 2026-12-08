@@ -50,3 +50,65 @@ score and explicit low/mid/high imputation sensitivity. Include a uniform SQ
 control. Distribute each SQ share equally over its current eligible instances
 unless evidence supports an alternative within-parent allocation. Compare
 any-instance coverage to all-instance coverage separately from weighting.
+
+## Run and inspect the pilot
+
+From a full checkout containing the frozen commit:
+
+```sh
+python scripts/literature_priorities.py > /tmp/bioprocess-priorities.json
+python -m unittest discover -s tests -p test_literature_priorities.py
+```
+
+The JSON includes the versioned evidence inventory and provenance, mappings,
+unique-study counts for every objective/SQ/SQI, objective-by-domain coverage
+matrix, score bounds, uniform weights and weight sensitivity. Each PMID
+resolves under `https://pubmed.ncbi.nlm.nih.gov/<PMID>/`. The prevalence
+denominator is the corresponding included-study count. The inclusive
+ambiguity analysis credits every plausible parent for a study and gives
+an intentionally permissive upper sensitivity. It does not credit unmatched
+intents. Imputation is for sensitivity only and is inappropriate for portfolio
+allocation at this stage.
+
+### Pilot results and handoff (#13 and #55)
+
+On December 8, 2026, the ranked web retrieval sampled nine PubMed-indexed
+records. Five primary studies met scope, two fell outside the issue-year
+window, one was a review and one a perspective. No duplicate records were
+observed. Publisher full text and an institutional abstract supplemented
+incomplete PubMed retrieval for two records. Each included record contributes
+one primary intent for this pilot. GPT-6 Codex extracted intents and
+performed a second critique pass using the same model. Human audit size is
+zero. The five dispositions comprise two matches, one ambiguous case and
+two unmatched cases, with zero confident SQI matches.
+
+| Prevalence scenario | Objectives with positive support and study counts |
+| --- | --- |
+| Full pilot, strict | Explanation 1, state estimation 1 |
+| 2022–2026, strict | None |
+| Full pilot, all ambiguous candidates credited | Explanation 2, comparison 1, state estimation 1 |
+
+Consider two provisional scenarios for the coverage audit and later benchmark
+design. A feeding schedule contrast with a cell-cycle outcome extends
+SQ-0092 beyond the existing harvest-titer instance. Continuous tracking
+between observations extends SQ-0110 beyond the existing day-5 snapshot.
+Preserve the distinction between contemporary state estimation and future
+forecasting. Give the basal-by-feed interaction and parental-host multi-omics
+cases a broader signature search and scientific adjudication before proposing
+canonical admissions. These candidates are recorded for review and carry no
+admission decision. No forecasting or diagnostic RCA conclusion follows from
+this sample.
+
+The corpus is CHO-heavy, small, English-language and ranked by a web index.
+A later search can return a different order. It has no reliable denominator
+for research demand outside the screened corpus. The two illustrative
+actionability scores leave the other dimensions unknown. The pilot produces
+no complete value scores and no production weights. No DTU ELN access or
+permitted use was confirmed. No ELN data was used.
+
+Completion of #97 still requires broader structured retrieval with
+database-native queries and documented strata, additional extraction and
+full-text checks, a human audit including disagreement estimates and scoped
+admission decisions, source-grounded value and feasibility assessments, and
+stakeholder review of score sensitivity before sending production weights
+to M3/M4. Refresh against the frozen expanded catalog before allocation.
