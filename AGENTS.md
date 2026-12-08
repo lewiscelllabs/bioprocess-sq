@@ -101,7 +101,7 @@ Use GitHub milestones and issues as the authoritative execution plan. [ROADMAP.m
 
 At milestone kickoff and closeout in each M1–M4 cycle, check the
 [maintainer manual](docs/maintainer-manual.md), [qualified-install protocol](docs/qualified-install.md),
-[catalog review guide](docs/catalog-review.md), and [admission guide](docs/question-admission.md)
+[catalog review guide](docs/catalog-review.md), [review architecture](docs/catalog-review-architecture.md), and [admission guide](docs/question-admission.md)
 against the workflows and settings in use. Keep GitHub milestones and issues as the execution plan.
 
 - Update the relevant guide in the same PR when changing reviewer access, branch protections, Actions or App permissions, issue forms, catalog or intake repositories, explorer deployment, or release procedures.
