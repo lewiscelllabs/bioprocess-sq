@@ -1,0 +1,50 @@
+name: Catalog sign-off policy
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Open pull request number
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: catalog-signoff-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.issue.pull_request &&
+        (startsWith(github.event.comment.body, '/catalog-signoff ') ||
+         startsWith(github.event.changes.body.from, '/catalog-signoff '))))
+    runs-on: ubuntu-24.04
+    environment: catalog-signoff
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          app-id: ${{ vars.CATALOG_SIGNOFF_APP_ID }}
+          private-key: ${{ secrets.CATALOG_SIGNOFF_APP_PRIVATE_KEY }}
+          permission-members: read
+          permission-statuses: write
+      - run: python3 scripts/check_catalog_signoff.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNOFF_TOKEN: ${{ steps.app.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
