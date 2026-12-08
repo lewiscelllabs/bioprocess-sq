@@ -1,12 +1,9 @@
-name: Catalog sign-off policy
+name: Catalog moderator review routing
 
 on:
   pull_request_target:
     branches: [main]
     types: [opened, reopened, synchronize, edited, ready_for_review]
-  workflow_run:
-    workflows: [Catalog PR review signal]
-    types: [completed]
   workflow_dispatch:
     inputs:
       pr:
@@ -19,16 +16,11 @@ permissions:
   pull-requests: read
 
 jobs:
-  evaluate:
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      (github.event_name != 'workflow_run' ||
-       (github.event.workflow_run.event == 'pull_request_review' &&
-        github.event.workflow_run.conclusion == 'success'))
+  request-review:
+    if: github.ref == 'refs/heads/main'
     concurrency:
-      group: catalog-signoff
+      group: catalog-review-routing-${{ github.event.pull_request.number || inputs.pr }}
       cancel-in-progress: false
-      queue: max
     runs-on: ubuntu-24.04
     environment: catalog-signoff
     steps:
@@ -43,10 +35,9 @@ jobs:
           private-key: ${{ secrets.CATALOG_SIGNOFF_APP_PRIVATE_KEY }}
           permission-members: read
           permission-pull-requests: write
-          permission-statuses: write
-      - run: python3 scripts/check_catalog_signoff.py
+      - run: python3 scripts/request_catalog_review.py
         env:
           GH_TOKEN: ${{ github.token }}
           CATALOG_SIGNOFF_TEAM: ${{ vars.CATALOG_SIGNOFF_TEAM }}
-          SIGNOFF_TOKEN: ${{ steps.app.outputs.token }}
+          ROUTING_TOKEN: ${{ steps.app.outputs.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
