@@ -13,6 +13,7 @@ from urllib.parse import quote
 from jsonschema import Draft202012Validator
 import yaml
 
+from catalog_yaml import safe_load
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
 import review_preflight
 from sqi_comparison import instance_groups
@@ -39,7 +40,7 @@ def git(repo, *args):
 
 
 def load_yaml(path):
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return safe_load(path.read_text(encoding="utf-8"))
 
 
 def unique_index(rows, label):

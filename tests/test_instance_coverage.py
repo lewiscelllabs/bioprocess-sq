@@ -50,7 +50,8 @@ class InstanceCoverageTests(unittest.TestCase):
                 shutil.copytree(ROOT / directory, root / directory)
             script = root / "scripts" / "validate_catalog.py"
             script.parent.mkdir()
-            shutil.copy(ROOT / "scripts" / script.name, script)
+            for name in (script.name, "catalog_yaml.py"):
+                shutil.copy(ROOT / "scripts" / name, script.parent / name)
             path = root / "catalog" / "instances.yaml"
             original = path.read_text()
             cases = [

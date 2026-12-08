@@ -8,8 +8,7 @@ import stat
 from string import punctuation
 from urllib.parse import unquote
 
-import yaml
-
+from catalog_yaml import safe_load
 from generate_catalog_summary import build_instance_index, build_summary, replace_summary
 from generate_review_packets import git
 from preview_review_decisions import INSTANCES, PAIRS, QUESTIONS, audit_path, edit_yaml, load_json
@@ -54,9 +53,9 @@ def verify_patch(repo, base, export):
         raise SubmissionError("Remove private intake references before submitting public review content.")
 
     sources = {path: git(repo, "show", f"{base}:{path}").decode() for path in COLLECTIONS}
-    base_rows = {path: {row["id"]: row for row in yaml.safe_load(sources[path])[collection]}
+    base_rows = {path: {row["id"]: row for row in safe_load(sources[path])[collection]}
                  for path, collection in COLLECTIONS.items() if path != PAIRS}
-    pairs = {(row["left_id"], row["right_id"]): row for row in yaml.safe_load(sources[PAIRS])["assessments"]}
+    pairs = {(row["left_id"], row["right_id"]): row for row in safe_load(sources[PAIRS])["assessments"]}
     edits = defaultdict(dict)
     for row in rows:
         record_id = row["record_id"]

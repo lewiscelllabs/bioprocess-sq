@@ -11,6 +11,11 @@ from statistics import median
 
 import yaml
 
+if __package__:
+    from .catalog_yaml import safe_load
+else:
+    from catalog_yaml import safe_load
+
 
 CATALOG = Path(__file__).resolve().parents[1] / "catalog"
 BEGIN = "<!-- BEGIN GENERATED CATALOG SUMMARY -->"
@@ -40,7 +45,7 @@ def load_catalog(catalog):
     for key in COLLECTIONS:
         path = catalog / f"{key}.yaml"
         try:
-            document = yaml.safe_load(path.read_text(encoding="utf-8"))
+            document = safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError as exc:
             raise ValueError(f"{path.name}: invalid YAML: {exc}") from exc
         if not isinstance(document, dict) or not isinstance(document.get(key), list):

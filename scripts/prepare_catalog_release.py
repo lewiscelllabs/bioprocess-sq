@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 import yaml
 
+from catalog_yaml import safe_load
 from generate_catalog_summary import COLLECTIONS, load_catalog
 from generate_review_packets import ROOT, git
 from preview_review_decisions import ManifestLoader, audit_path, preview, read_input
@@ -40,14 +41,14 @@ def update_metadata(catalog, version, status):
     for collection in COLLECTIONS:
         path = catalog / f"{collection}.yaml"
         original = path.read_text(encoding="utf-8")
-        expected = yaml.safe_load(original)
+        expected = safe_load(original)
         updated = original
         for key, value in (("catalog_version", version), ("status", status)):
             updated, count = re.subn(rf"^{key}: [^\n]*$", f'{key}: "{value}"', updated, flags=re.M)
             if count != 1:
                 raise ValueError(f"{path.name}: expected exactly one top-level {key}")
             expected[key] = value
-        if yaml.safe_load(updated) != expected:
+        if safe_load(updated) != expected:
             raise ValueError(f"{path.name}: metadata update changed other values")
         path.write_text(updated, encoding="utf-8")
 
