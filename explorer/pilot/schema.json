@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pilot scientific question instance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["parent", "question", "target"],
+  "properties": {
+    "parent": {"type": "string", "title": "Parent SQ", "description": "The canonical question this instance answers under specified conditions.", "minLength": 1},
+    "question": {"type": "string", "title": "Concrete question", "description": "State the population, scientific contrast or target, and relevant context.", "minLength": 1},
+    "target": {"type": "string", "title": "Outcome or target", "description": "Name the outcome, quantity, or set the instance seeks to estimate.", "minLength": 1},
+    "unit": {"type": "string", "title": "Outcome unit", "description": "Provide the measurement unit when this target has one. Leave it blank for categorical or set-valued targets whose members have no shared unit.", "minLength": 1},
+    "organism": {"type": "string", "title": "Host organism ID", "description": "Enter an NCBI Taxonomy identifier. Keep cell line, clone, or strain details in the lineage field.", "pattern": "^NCBITaxon:[1-9][0-9]*$"},
+    "lineage": {"type": "string", "title": "Cell line, clone, or strain", "description": "Supply the lineage name or identifier at the level that distinguishes this design.", "minLength": 1},
+    "mode": {"type": "string", "title": "Culture mode", "description": "The operating mode of the culture used in the instance.", "enum": ["batch", "fed-batch", "perfusion", "continuous", "other"]},
+    "intervention": {
+      "type": "object",
+      "title": "Intervention and comparison",
+      "description": "Use when the study changes a condition to estimate an effect. Document the intervention and its comparator.",
+      "additionalProperties": false,
+      "required": ["factor", "condition", "reference", "assignment", "assignment_unit"],
+      "properties": {
+        "factor": {"type": "string", "title": "Intervention variable", "description": "Name what the study deliberately changes.", "minLength": 1},
+        "condition": {"type": "string", "title": "Intervention condition", "description": "Identify the condition whose outcome is compared to the reference.", "minLength": 1},
+        "reference": {"type": "string", "title": "Reference condition", "description": "Identify the baseline condition for the effect contrast.", "minLength": 1},
+        "assignment": {"type": "string", "title": "Assignment method", "description": "Describe how the independently assigned entities are allocated to conditions.", "enum": ["randomized", "nonrandomized", "unknown"]},
+        "assignment_unit": {"type": "string", "title": "What gets assigned to each condition?", "description": "Identify the entity that can be assigned to a condition independently. Several measurements from the same assigned culture run still represent one assigned run.", "enum": ["culture run", "vessel", "batch", "other", "unknown"]},
+        "units_per_condition": {"type": "integer", "title": "Assigned units per condition", "description": "Count the entities assigned to each condition when the counts are equal and known.", "minimum": 1},
+        "controls": {"type": "string", "title": "Conditions held fixed", "description": "Record conditions held comparable to make the contrast interpretable.", "minLength": 1}
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "title": "Forecast timing",
+      "description": "Use when the target occurs after the observation cutoff.",
+      "additionalProperties": false,
+      "required": ["origin", "cutoff", "horizon", "time_unit"],
+      "properties": {
+        "origin": {"type": "string", "title": "Time origin", "description": "Name the event from which the observation cutoff is measured.", "minLength": 1},
+        "cutoff": {"type": "number", "title": "Observation cutoff", "description": "Time from origin by which all input observations must be available.", "minimum": 0},
+        "horizon": {"type": "number", "title": "Forecast horizon", "description": "Elapsed time from the cutoff to the target time.", "exclusiveMinimum": 0},
+        "time_unit": {"type": "string", "title": "Forecast time unit", "description": "Shared measurement unit for the cutoff and elapsed horizon.", "enum": ["min", "h", "d"]}
+      }
+    },
+    "window": {
+      "type": "object",
+      "title": "Observation window",
+      "description": "Use when a summary or event depends on observations over a specified interval.",
+      "additionalProperties": false,
+      "required": ["origin", "start", "end", "time_unit"],
+      "properties": {
+        "origin": {"type": "string", "title": "Window time origin", "description": "Name the event from which the window bounds are measured.", "minLength": 1},
+        "start": {"type": "number", "title": "Window start", "description": "Start time measured from the window origin."},
+        "end": {"type": "number", "title": "Window end", "description": "End time measured from the window origin."},
+        "time_unit": {"type": "string", "title": "Window time unit", "description": "Shared measurement unit for the start and end of the window.", "enum": ["min", "h", "d"]}
+      }
+    },
+    "optimization": {
+      "type": "object",
+      "title": "Decisions and constraints",
+      "description": "Use for selecting or comparing feasible choices with one or more objectives.",
+      "additionalProperties": false,
+      "required": ["decision", "objectives", "constraint"],
+      "properties": {
+        "decision": {"type": "string", "title": "Decision or candidate", "description": "Name what can be selected or controlled.", "minLength": 1},
+        "objectives": {"type": "string", "title": "Optimization objectives", "description": "State each measured objective and whether it is maximized or minimized.", "minLength": 1},
+        "constraint": {"type": "string", "title": "Feasibility condition", "description": "Specify what makes a candidate eligible. Numeric rules used by an evaluation are defined in its fixture.", "minLength": 1}
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a standalone SQI/EVAL form pilot with composable sections, organism identifiers and a set-valued benchmark example.
+
 - Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.
 
 - Show seven-character commit SHAs in the explorer build header and Scientific Review, with the full SHA available in an offline disclosure.
