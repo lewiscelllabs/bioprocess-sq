@@ -13,6 +13,7 @@ import unicodedata
 from jsonschema import Draft202012Validator, FormatChecker
 import yaml
 
+from catalog_yaml import safe_load
 from generate_review_packets import PAIRS, ROOT, build_review, git
 
 QUESTIONS = "catalog/questions.yaml"
@@ -150,11 +151,11 @@ def edit_yaml(source, collection, changes):
         result = result[:start] + replacement + result[end:]
 
     # Confirm that formatting-aware edits changed exactly the requested values.
-    expected = yaml.safe_load(source)
+    expected = safe_load(source)
     for row in expected[collection]:
         key = (row["left_id"], row["right_id"]) if collection == "assessments" else row["id"]
         row.update(changes.get(key, {}))
-    if yaml.safe_load(result) != expected:
+    if safe_load(result) != expected:
         raise ValueError("YAML patch would change fields outside the decision; inspect manually")
     return result
 

@@ -5,8 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import yaml
-
+from catalog_yaml import safe_load
 from generate_benchmark_index import load_datasets
 from generate_review_packets import ROOT, browser_payload, build_review, git, hosted_bundle, snapshot
 
@@ -41,7 +40,7 @@ def public_manifest(repo, sha, reviewer="GitHub reviewer", name="Current catalog
         snapshot(repo, root, sha)
         datasets, refs = load_datasets(root)
         questions, instances, evaluations = [
-            yaml.safe_load((root / f"catalog/{kind}.yaml").read_text(encoding="utf-8"))
+            safe_load((root / f"catalog/{kind}.yaml").read_text(encoding="utf-8"))
             for kind in ("questions", "instances", "evaluations")
         ]
     withheld = {

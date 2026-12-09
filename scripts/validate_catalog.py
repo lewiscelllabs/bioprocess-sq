@@ -3,14 +3,17 @@ from difflib import SequenceMatcher
 from itertools import combinations
 from pathlib import Path
 import unicodedata
-import json, re, yaml
+import json, re
 from jsonschema import Draft202012Validator
+
+from catalog_yaml import safe_load
+
 root = Path(__file__).resolve().parents[1]
 keys = ('objectives','domains','patterns','questions','instances','evaluations')
 records = {}
 versions = set()
 for key in keys:
-    doc = yaml.safe_load((root/'catalog'/f'{key}.yaml').read_text())
+    doc = safe_load((root/'catalog'/f'{key}.yaml').read_text())
     schema = json.loads((root/'schemas'/f'{key}.schema.json').read_text())
     Draft202012Validator(schema).validate(doc)
     versions.add((doc['schema_version'],doc['catalog_version']))
@@ -43,7 +46,7 @@ print('Structural and reference checks passed:', ', '.join(f'{k}={len(records[k]
 print('Pending pattern assignments:',sum(not q['pattern_ids'] for q in records['questions'].values()))
 print('Illustrative instances:',sum(i['status']=='illustrative' for i in records['instances'].values()))
 
-review = yaml.safe_load((root/'review/pair_assessments.yaml').read_text())
+review = safe_load((root/'review/pair_assessments.yaml').read_text())
 for row in review['assessments']:
     assert row['left_id'] in records['questions'] and row['right_id'] in records['questions']
     assert row['left_id'] != row['right_id']
