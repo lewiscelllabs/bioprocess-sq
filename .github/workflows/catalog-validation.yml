@@ -135,6 +135,8 @@ jobs:
           python scripts/generate_catalog_explorer.py "${review_args[@]}" \
             --output "$site/index.html" \
             --catalog-source-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/catalog/"
+          mkdir -p "$site/pilot"
+          cp explorer/pilot/{index.html,manifest.json,pilot.css,pilot.js,schema.json} "$site/pilot/"
       - name: Test Pages project path
         run: node tests/catalog_explorer_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html"
         env:

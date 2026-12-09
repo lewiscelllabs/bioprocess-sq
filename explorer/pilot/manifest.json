@@ -1,0 +1,279 @@
+{
+  "format_version": 1,
+  "source_sha": "a1ca8222d9ff41502cb5069e0554fe888d8da4c9",
+  "cases": [
+    {
+      "id": "SQI-0099",
+      "label": "Early versus late feeding",
+      "canonical": "What is the effect of a controlled change in feed rate or schedule on a specified culture outcome?",
+      "objective": "explanation",
+      "instance": {
+        "parent": "SQ-0092",
+        "question": "What is the difference in harvest titer between early and late feeding when total feed is held fixed?",
+        "target": "Harvest titer",
+        "organism": "NCBITaxon:10029",
+        "lineage": "CHO",
+        "mode": "fed-batch",
+        "intervention": {
+          "factor": "Feed schedule",
+          "condition": "Early feeding",
+          "reference": "Late feeding",
+          "assignment": "randomized",
+          "assignment_unit": "culture run",
+          "units_per_condition": 8,
+          "controls": "Hold total feed fixed."
+        }
+      },
+      "evaluation": {
+        "id": "EVAL-0099",
+        "status": "Planned",
+        "result": {
+          "type": "number",
+          "label": "Early-minus-late mean harvest titer"
+        },
+        "reference": {
+          "kind": "planned synthetic truth"
+        },
+        "metric": "Schedule effect recovery",
+        "information": [
+          "Harvest titer observations",
+          "Randomized feed assignment",
+          "Run identifiers linking observations and assignments"
+        ]
+      }
+    },
+    {
+      "id": "SQI-0216",
+      "label": "Day-4 viable-cell density forecast",
+      "canonical": "What viable-cell density is predicted at a specified future culture time from observations available up to a defined forecast origin?",
+      "objective": "forecasting",
+      "instance": {
+        "parent": "SQ-0124",
+        "question": "What day-4 viable-cell density can be forecast for a batch culture from observations available by day 1?",
+        "target": "Day-4 viable-cell density",
+        "unit": "10^6 viable cells/mL",
+        "mode": "batch",
+        "forecast": {
+          "origin": "Inoculation",
+          "cutoff": 1,
+          "horizon": 3,
+          "time_unit": "d"
+        }
+      },
+      "evaluation": {
+        "id": "EVAL-0216",
+        "status": "Planned",
+        "result": {
+          "type": "number",
+          "label": "Day-4 viable-cell density prediction"
+        },
+        "reference": {
+          "kind": "training-run baseline",
+          "label": "Median day-4 viable-cell density in training runs"
+        },
+        "metric": "Mean absolute error and signed error",
+        "information": [
+          "Timestamped inputs available by day 1",
+          "Day-4 measured viable-cell density",
+          "Run identifiers and train/test assignments"
+        ]
+      }
+    },
+    {
+      "id": "SQI-0001",
+      "label": "Peak viable-cell density",
+      "canonical": "What is the maximum observed viable-cell density within a culture run?",
+      "objective": "characterization",
+      "instance": {
+        "parent": "SQ-0001",
+        "question": "What is the peak observed viable-cell density from day 0 through day 5 in CHO fed-batch run R01?",
+        "target": "Peak observed viable-cell density",
+        "unit": "10^6 cells/mL",
+        "organism": "NCBITaxon:10029",
+        "lineage": "CHO",
+        "mode": "fed-batch",
+        "window": {
+          "origin": "Culture day 0",
+          "start": 0,
+          "end": 5,
+          "time_unit": "d"
+        }
+      },
+      "evaluation": {
+        "id": "EVAL-0001",
+        "status": "Existing synthetic fixture",
+        "result": {
+          "type": "number",
+          "label": "Peak observed viable-cell density"
+        },
+        "reference": {
+          "kind": "existing numeric oracle",
+          "answer": 8
+        },
+        "metric": "Absolute error",
+        "acceptance": {
+          "operator": "<=",
+          "threshold": 1e-09,
+          "unit": "10^6 cells/mL"
+        },
+        "information": [
+          "Viable-cell density observations",
+          "Elapsed culture day",
+          "Culture run ID"
+        ]
+      }
+    },
+    {
+      "id": "SQI-0221",
+      "label": "Feasible growth–quality frontier",
+      "canonical": "Which feasible medium formulations are Pareto-optimal for growth and a specified quality objective?",
+      "objective": "optimization",
+      "instance": {
+        "parent": "SQ-0161",
+        "question": "Which feasible basal-medium formulations lie on the growth–charge-variant Pareto frontier?",
+        "target": "Set of feasible nondominated formulation IDs",
+        "organism": "NCBITaxon:10029",
+        "lineage": "CHO",
+        "mode": "fed-batch",
+        "optimization": {
+          "decision": "Prespecified basal-medium formulation",
+          "objectives": "Maximize integrated viable-cell density and minimize harvest acidic charge-variant fraction.",
+          "constraint": "Meet the lower harvest viability limit."
+        }
+      },
+      "evaluation": {
+        "id": "EVAL-0221",
+        "status": "Illustrative pilot fixture",
+        "result": {
+          "type": "set",
+          "label": "Unordered set of formulation IDs"
+        },
+        "reference": {
+          "kind": "independently tabulated set",
+          "answer": [
+            "A",
+            "B",
+            "E"
+          ]
+        },
+        "metric": "Unordered exact membership",
+        "information": [
+          "Candidate formulation IDs",
+          "Integrated viable-cell density per candidate",
+          "Acidic charge-variant fraction per candidate",
+          "Harvest viability per candidate and the viability floor"
+        ],
+        "fixture": {
+          "viability_floor_pct": 90,
+          "candidates": [
+            {
+              "id": "A",
+              "integrated_vcd": 8,
+              "acidic_variant_pct": 2,
+              "viability_pct": 95
+            },
+            {
+              "id": "B",
+              "integrated_vcd": 10,
+              "acidic_variant_pct": 3,
+              "viability_pct": 91
+            },
+            {
+              "id": "C",
+              "integrated_vcd": 7,
+              "acidic_variant_pct": 4,
+              "viability_pct": 96
+            },
+            {
+              "id": "D",
+              "integrated_vcd": 12,
+              "acidic_variant_pct": 1,
+              "viability_pct": 89
+            },
+            {
+              "id": "E",
+              "integrated_vcd": 8,
+              "acidic_variant_pct": 2,
+              "viability_pct": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PILOT-SQI-YEAST",
+      "label": "Yeast biomass summary",
+      "canonical": "What is the maximum observed biomass concentration within a culture run?",
+      "objective": "characterization",
+      "instance": {
+        "parent": "PILOT-SQ-YEAST",
+        "question": "What is the maximum observed biomass concentration within 12 hours in an illustrative yeast batch run?",
+        "target": "Peak dry biomass concentration",
+        "unit": "g/L",
+        "organism": "NCBITaxon:4932",
+        "mode": "batch",
+        "window": {
+          "origin": "Inoculation",
+          "start": 0,
+          "end": 12,
+          "time_unit": "h"
+        }
+      },
+      "evaluation": {
+        "id": "PILOT-EVAL-YEAST",
+        "status": "Portability fixture",
+        "result": {
+          "type": "number",
+          "label": "Peak observed dry biomass concentration"
+        },
+        "reference": {
+          "kind": "planned independent calculation"
+        },
+        "metric": "Absolute error",
+        "information": [
+          "Dry biomass observations",
+          "Observation times",
+          "Culture run ID"
+        ]
+      }
+    },
+    {
+      "id": "PILOT-SQI-BACTERIA",
+      "label": "Bacterial biomass forecast",
+      "canonical": "What biomass concentration is predicted at a specified future culture time?",
+      "objective": "forecasting",
+      "instance": {
+        "parent": "PILOT-SQ-BACTERIA",
+        "question": "What is the forecast dry biomass concentration at hour 6 in an illustrative E. coli K-12 batch culture, given observations through hour 4?",
+        "target": "Hour-6 dry biomass concentration",
+        "unit": "g/L",
+        "organism": "NCBITaxon:562",
+        "lineage": "K-12",
+        "mode": "batch",
+        "forecast": {
+          "origin": "Inoculation",
+          "cutoff": 4,
+          "horizon": 2,
+          "time_unit": "h"
+        }
+      },
+      "evaluation": {
+        "id": "PILOT-EVAL-BACTERIA",
+        "status": "Portability fixture",
+        "result": {
+          "type": "number",
+          "label": "Hour-6 dry biomass concentration"
+        },
+        "reference": {
+          "kind": "planned held-out observation"
+        },
+        "metric": "Mean absolute error",
+        "information": [
+          "Timestamped biomass observations",
+          "Hour-6 outcome",
+          "Culture run IDs and split membership"
+        ]
+      }
+    }
+  ]
+}

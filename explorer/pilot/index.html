@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQI and evaluation pilot</title>
+  <link rel="stylesheet" href="pilot.css">
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SQI and evaluation pilot</h1>
+      <p>Work through six examples and keep a local draft of the instance.</p>
+      <p id="provenance"></p>
+    </header>
+    <div class="case-picker">
+      <label for="examples">Pilot example</label>
+      <select id="examples" disabled></select>
+    </div>
+    <div class="workspace">
+      <form id="instance" aria-labelledby="instance-heading" hidden>
+        <h2 id="instance-heading">Question instance</h2>
+        <p id="canonical"></p>
+        <fieldset id="common"><legend>Core fields</legend></fieldset>
+        <fieldset id="section-picker"><legend>Design sections</legend></fieldset>
+        <div id="design"></div>
+        <div class="actions">
+          <button type="button" id="save">Save on this browser</button>
+          <button type="button" id="reopen">Reopen saved draft</button>
+          <button type="button" id="export">Download JSON</button>
+        </div>
+      </form>
+      <section id="evaluation" aria-labelledby="evaluation-heading" hidden>
+        <h2 id="evaluation-heading">Evaluation for the source example</h2>
+        <dl id="evaluation-values"></dl>
+        <section id="fixture" aria-labelledby="fixture-heading" hidden>
+          <h3 id="fixture-heading">Set-valued fixture</h3>
+          <p id="fixture-rule"></p>
+          <table>
+            <thead><tr><th scope="col">Formulation</th><th scope="col">Integrated VCD</th><th scope="col">Acidic variant (%)</th><th scope="col">Viability (%)</th></tr></thead>
+            <tbody id="fixture-rows"></tbody>
+          </table>
+          <button type="button" id="run-fixture">Run fixture</button>
+          <p id="result" role="status"></p>
+        </section>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+    <details id="help">
+      <summary>Field guide</summary>
+      <dl id="field-guide"></dl>
+    </details>
+    <noscript>Enable JavaScript to use the pilot.</noscript>
+  </main>
+</body>
+</html>
