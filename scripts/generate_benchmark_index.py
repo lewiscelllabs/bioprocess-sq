@@ -8,8 +8,7 @@ import math
 from pathlib import Path
 import re
 
-import yaml
-
+from catalog_yaml import safe_load
 from explorer_messages import load_messages
 
 from benchmark_evidence import checksum, evidence
@@ -169,7 +168,7 @@ def chart_summaries(path, columns, headers, unit_key, time_key, series_counts):
 
 
 def load_datasets(root):
-    document = yaml.safe_load((root / "benchmarks/datasets.yaml").read_text(encoding="utf-8"))
+    document = safe_load((root / "benchmarks/datasets.yaml").read_text(encoding="utf-8"))
     if not isinstance(document, dict) or document.get("version") != 1 or not isinstance(document.get("datasets"), list):
         raise ValueError("benchmarks/datasets.yaml: expected version 1 and a dataset list")
     datasets, refs = {}, {}
@@ -268,7 +267,7 @@ def read_results(root, runner, evaluations):
             # Existing sidecars hash the whole instance. Accept an exact match
             # under its former review status while retaining every other digest.
             if instances is None:
-                catalog = yaml.safe_load((root / "catalog/instances.yaml").read_text(encoding="utf-8"))
+                catalog = safe_load((root / "catalog/instances.yaml").read_text(encoding="utf-8"))
                 instances = {row["id"]: row for row in catalog["instances"]}
             instance = instances[key]
             verified = any(
