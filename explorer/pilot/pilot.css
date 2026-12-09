@@ -16,7 +16,7 @@ a { color: #1c5a47; }
 :focus-visible { outline: 3px solid #157b65; outline-offset: 3px; }
 .case-picker { margin: 1.25rem 0; max-width: 33rem; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
-form, #evaluation, details { background: #fff; border: 1px solid #b8cbbd; border-radius: .6rem; padding: clamp(.7rem, 2.5vw, 1.4rem); }
+form, #evaluation, #linked-instance, details { background: #fff; border: 1px solid #b8cbbd; border-radius: .6rem; padding: clamp(.7rem, 2.5vw, 1.4rem); }
 fieldset { min-width: 0; border: 1px solid #c3d1c6; border-radius: .4rem; margin: 1rem 0; }
 legend { padding: 0 .35rem; font-weight: 700; }
 .field { margin: .55rem 0 .85rem; }
@@ -28,6 +28,8 @@ input[readonly] { background: #f2f6f2; }
 textarea { resize: vertical; }
 #section-picker label { font-weight: 500; }
 #section-picker input { margin-right: .5rem; }
+.form-switch { margin-bottom: 1rem; }
+button[aria-pressed="true"] { background: #25604b; color: #fff; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 button { border: 1px solid #25604b; border-radius: .3rem; padding: .35rem .7rem; background: #e9f2eb; cursor: pointer; }
 button:hover { background: #d9eade; }
@@ -41,3 +43,7 @@ th, td { border-bottom: 1px solid #c3d1c6; text-align: left; padding: .3rem; ove
 details { margin-top: 1rem; }
 summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 700px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+
+.domain-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .25rem .7rem; }
+.domain-options label { font-weight: 500; }
+.domain-options input { margin-right: .4rem; }

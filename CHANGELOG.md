@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a linked SQ draft form to the pilot and scope field help to the active form and sections.
+
 - Add a standalone SQI/EVAL form pilot with composable sections, organism identifiers and a set-valued benchmark example.
 
 - Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.

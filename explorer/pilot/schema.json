@@ -66,5 +66,190 @@
         "constraint": {"type": "string", "title": "Feasibility condition", "description": "Specify what makes a candidate eligible. Numeric rules used by an evaluation are defined in its fixture.", "minLength": 1}
       }
     }
+  },
+  "$defs": {
+    "sq": {
+      "type": "object",
+      "title": "Pilot scientific question",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "objective_id",
+        "domain_ids",
+        "target_or_estimand"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "title": "Canonical scientific question",
+          "description": "State the scientific inquiry at the reusable level. Record specific hosts, comparisons and timelines in a linked instance.",
+          "minLength": 1
+        },
+        "objective_id": {
+          "type": "string",
+          "title": "Scientific objective",
+          "description": "Choose the analytical purpose. Choose Unsure if the objective still needs review.",
+          "minLength": 1,
+          "enum": [
+            "characterization",
+            "comparison",
+            "association",
+            "explanation",
+            "state-estimation",
+            "prediction",
+            "forecasting",
+            "diagnosis",
+            "optimization",
+            "transfer",
+            "unsure"
+          ]
+        },
+        "domain_ids": {
+          "type": "array",
+          "title": "Domain tags",
+          "description": "Choose existing topics that describe the science. Select one or more. A domain tag does not determine the study design.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "cell-engineering",
+              "cell-therapy",
+              "cultivated-cells",
+              "downstream",
+              "economics",
+              "experimental-design",
+              "feeding",
+              "formulation",
+              "growth",
+              "measurement",
+              "media-design",
+              "metabolism",
+              "omics",
+              "process-control",
+              "process-mode",
+              "process-scale",
+              "product-quality",
+              "productivity",
+              "raw-materials",
+              "seed-train",
+              "vaccine",
+              "viral-vector"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "pattern_id": {
+          "type": "string",
+          "title": "Related question pattern (SQP)",
+          "description": "Choose a catalog template when it helps describe the inquiry. Choosing a pattern can suggest an objective when the objective is blank.",
+          "minLength": 1,
+          "enum": [
+            "SQP-001",
+            "SQP-002",
+            "SQP-003",
+            "SQP-004",
+            "SQP-005",
+            "SQP-006",
+            "SQP-007",
+            "SQP-008",
+            "SQP-009",
+            "SQP-010",
+            "SQP-011",
+            "SQP-012",
+            "SQP-013",
+            "SQP-014",
+            "SQP-015",
+            "SQP-016",
+            "SQP-017",
+            "SQP-018",
+            "SQP-019",
+            "SQP-020",
+            "SQP-021",
+            "SQP-022",
+            "SQP-023",
+            "SQP-024",
+            "SQP-025",
+            "SQP-026",
+            "SQP-027",
+            "SQP-028",
+            "SQP-029",
+            "SQP-030",
+            "SQP-031",
+            "SQP-032",
+            "SQP-033",
+            "SQP-034",
+            "SQP-035",
+            "SQP-036",
+            "SQP-037",
+            "SQP-038",
+            "SQP-039",
+            "SQP-040",
+            "SQP-041",
+            "SQP-042",
+            "SQP-043",
+            "SQP-044",
+            "SQP-045",
+            "SQP-046",
+            "SQP-047",
+            "SQP-048"
+          ]
+        },
+        "target_or_estimand": {
+          "type": "string",
+          "title": "Target or estimand",
+          "description": "Describe the scientific quantity, outcome, effect, or relationship the question seeks.",
+          "minLength": 1
+        },
+        "experimental_unit": {
+          "type": "string",
+          "title": "Experimental or observational unit",
+          "description": "Specify a required type of unit when part of the canonical question. If the unit depends on the implementation, record it in the instance.",
+          "minLength": 1
+        },
+        "explanatory_variables": {
+          "type": "string",
+          "title": "Factors or predictors",
+          "description": "Name inputs, interventions, or exposures essential to the canonical question.",
+          "minLength": 1
+        },
+        "comparator": {
+          "type": "string",
+          "title": "Comparator",
+          "description": "Specify a required reference, baseline, or control where the canonical question calls for one.",
+          "minLength": 1
+        },
+        "temporal_scope": {
+          "type": "string",
+          "title": "Temporal scope",
+          "description": "Describe timing requirements that carry across instances, such as using only measurements available at forecast origin.",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "string",
+          "title": "Constraints and assumptions",
+          "description": "Record limits essential to the question, leaving concrete thresholds to the instance where appropriate.",
+          "minLength": 1
+        },
+        "evidence_standard": {
+          "type": "string",
+          "title": "Evidence standard",
+          "description": "Describe evidence that would count as a credible answer. The evaluation can specify metrics and acceptance criteria.",
+          "minLength": 1
+        },
+        "related_and_novelty": {
+          "type": "string",
+          "title": "Related questions and scientific novelty",
+          "description": "Record related SQ identifiers and explain what this inquiry adds or distinguishes.",
+          "minLength": 1
+        },
+        "references_and_context": {
+          "type": "string",
+          "title": "References and contribution context",
+          "description": "Record public sources or rationale that help a reviewer interpret the question.",
+          "minLength": 1
+        }
+      }
+    }
   }
 }

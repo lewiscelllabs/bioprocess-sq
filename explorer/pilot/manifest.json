@@ -40,6 +40,15 @@
           "Randomized feed assignment",
           "Run identifiers linking observations and assignments"
         ]
+      },
+      "sq": {
+        "domain_ids": [
+          "feeding"
+        ],
+        "pattern_id": "SQP-010",
+        "target_or_estimand": "a specified culture outcome",
+        "explanatory_variables": "a controlled change in feed rate or schedule",
+        "evidence_standard": "controlled intervention or explicit causal identification; mechanistic evidence where applicable"
       }
     },
     {
@@ -77,6 +86,15 @@
           "Day-4 measured viable-cell density",
           "Run identifiers and train/test assignments"
         ]
+      },
+      "sq": {
+        "domain_ids": [
+          "growth"
+        ],
+        "pattern_id": "SQP-014",
+        "target_or_estimand": "viable-cell density",
+        "temporal_scope": "forecast origin and future horizon to bind; no future leakage",
+        "evidence_standard": "held-out runs; inputs available at forecast origin only"
       }
     },
     {
@@ -121,6 +139,15 @@
           "Elapsed culture day",
           "Culture run ID"
         ]
+      },
+      "sq": {
+        "domain_ids": [
+          "growth"
+        ],
+        "pattern_id": "SQP-001",
+        "target_or_estimand": "maximum observed viable-cell density",
+        "experimental_unit": "culture run",
+        "evidence_standard": "descriptive measurement or calculation"
       }
     },
     {
@@ -198,6 +225,14 @@
             }
           ]
         }
+      },
+      "sq": {
+        "domain_ids": [
+          "media-design"
+        ],
+        "pattern_id": "SQP-020",
+        "target_or_estimand": "Which feasible medium formulations are Pareto-optimal for growth and a specified quality objective",
+        "evidence_standard": "specified objective, feasible decisions, constraints and validation"
       }
     },
     {
@@ -235,6 +270,12 @@
           "Observation times",
           "Culture run ID"
         ]
+      },
+      "sq": {
+        "domain_ids": [
+          "growth"
+        ],
+        "target_or_estimand": "Maximum observed biomass concentration"
       }
     },
     {
@@ -273,7 +314,399 @@
           "Hour-6 outcome",
           "Culture run IDs and split membership"
         ]
+      },
+      "sq": {
+        "domain_ids": [
+          "growth"
+        ],
+        "target_or_estimand": "Future biomass concentration"
       }
     }
-  ]
+  ],
+  "sq_vocabularies": {
+    "objectives": [
+      {
+        "id": "characterization",
+        "label": "Characterization",
+        "definition": "Describe measured or derived properties of a defined experimental unit."
+      },
+      {
+        "id": "comparison",
+        "label": "Comparison",
+        "definition": "Quantify differences or agreement between defined groups or measurements."
+      },
+      {
+        "id": "association",
+        "label": "Association",
+        "definition": "Estimate statistical relationships without asserting causality."
+      },
+      {
+        "id": "explanation",
+        "label": "Causal and mechanistic explanation",
+        "definition": "Assess controlled effects, causal evidence or biological mechanisms."
+      },
+      {
+        "id": "state-estimation",
+        "label": "State estimation",
+        "definition": "Infer a present or latent process state from available observations."
+      },
+      {
+        "id": "prediction",
+        "label": "Prediction",
+        "definition": "Predict an outcome for an unseen experimental unit from available inputs."
+      },
+      {
+        "id": "forecasting",
+        "label": "Forecasting",
+        "definition": "Predict a future state or event from a defined information cutoff."
+      },
+      {
+        "id": "diagnosis",
+        "label": "Diagnosis and RCA",
+        "definition": "Identify deviations, candidate causes and evidence for failure or recovery."
+      },
+      {
+        "id": "optimization",
+        "label": "Optimization and experimental design",
+        "definition": "Select feasible interventions, operating conditions or informative experiments."
+      },
+      {
+        "id": "transfer",
+        "label": "Generalization and transfer",
+        "definition": "Assess reproducibility and transfer across experimental contexts."
+      }
+    ],
+    "domains": [
+      {
+        "id": "cell-engineering",
+        "label": "Cell engineering"
+      },
+      {
+        "id": "cell-therapy",
+        "label": "Cell therapy"
+      },
+      {
+        "id": "cultivated-cells",
+        "label": "Cultivated cells"
+      },
+      {
+        "id": "downstream",
+        "label": "Downstream"
+      },
+      {
+        "id": "economics",
+        "label": "Economics"
+      },
+      {
+        "id": "experimental-design",
+        "label": "Experimental design"
+      },
+      {
+        "id": "feeding",
+        "label": "Feeding"
+      },
+      {
+        "id": "formulation",
+        "label": "Formulation"
+      },
+      {
+        "id": "growth",
+        "label": "Growth"
+      },
+      {
+        "id": "measurement",
+        "label": "Measurement"
+      },
+      {
+        "id": "media-design",
+        "label": "Media design"
+      },
+      {
+        "id": "metabolism",
+        "label": "Metabolism"
+      },
+      {
+        "id": "omics",
+        "label": "Omics"
+      },
+      {
+        "id": "process-control",
+        "label": "Process control"
+      },
+      {
+        "id": "process-mode",
+        "label": "Process mode"
+      },
+      {
+        "id": "process-scale",
+        "label": "Process scale"
+      },
+      {
+        "id": "product-quality",
+        "label": "Product quality"
+      },
+      {
+        "id": "productivity",
+        "label": "Productivity"
+      },
+      {
+        "id": "raw-materials",
+        "label": "Raw materials"
+      },
+      {
+        "id": "seed-train",
+        "label": "Seed train"
+      },
+      {
+        "id": "vaccine",
+        "label": "Vaccine"
+      },
+      {
+        "id": "viral-vector",
+        "label": "Viral vector"
+      }
+    ],
+    "patterns": [
+      {
+        "id": "SQP-001",
+        "objective_id": "characterization",
+        "template": "What is the {summary} of {property} within {unit_or_interval}?"
+      },
+      {
+        "id": "SQP-002",
+        "objective_id": "characterization",
+        "template": "At what {time_basis} does {event} occur within {unit}?"
+      },
+      {
+        "id": "SQP-003",
+        "objective_id": "characterization",
+        "template": "How does {property} change over {axis} within {unit}?"
+      },
+      {
+        "id": "SQP-004",
+        "objective_id": "characterization",
+        "template": "What proportion of {population} satisfies {criterion}?"
+      },
+      {
+        "id": "SQP-005",
+        "objective_id": "comparison",
+        "template": "How does {outcome} differ between {groups} under {context}?"
+      },
+      {
+        "id": "SQP-006",
+        "objective_id": "comparison",
+        "template": "How closely do paired measurements of {property} agree between {methods}?"
+      },
+      {
+        "id": "SQP-007",
+        "objective_id": "association",
+        "template": "How is {factor} associated with {outcome} in {context}?"
+      },
+      {
+        "id": "SQP-008",
+        "objective_id": "association",
+        "template": "Which {factors} are associated with {outcome} after adjustment for {covariates}?"
+      },
+      {
+        "id": "SQP-009",
+        "objective_id": "association",
+        "template": "Do {factors} exhibit statistical interactions for {outcome}?"
+      },
+      {
+        "id": "SQP-010",
+        "objective_id": "explanation",
+        "template": "What is the effect of a controlled change in {intervention} on {outcome} under {context}?"
+      },
+      {
+        "id": "SQP-011",
+        "objective_id": "explanation",
+        "template": "Which {mechanisms} explain {phenomenon}, given {evidence}?"
+      },
+      {
+        "id": "SQP-012",
+        "objective_id": "state-estimation",
+        "template": "What is the current {target} inferred from {observations}?"
+      },
+      {
+        "id": "SQP-013",
+        "objective_id": "prediction",
+        "template": "What {outcome} is predicted for {new_unit} from {inputs}?"
+      },
+      {
+        "id": "SQP-014",
+        "objective_id": "forecasting",
+        "template": "What {target} is predicted at {future_time} from observations available through {forecast_origin}?"
+      },
+      {
+        "id": "SQP-015",
+        "objective_id": "forecasting",
+        "template": "When is {event} predicted to occur from observations available through {forecast_origin}?"
+      },
+      {
+        "id": "SQP-016",
+        "objective_id": "forecasting",
+        "template": "What probability of {event} is predicted by {horizon} from observations available through {forecast_origin}?"
+      },
+      {
+        "id": "SQP-017",
+        "objective_id": "diagnosis",
+        "template": "When does {atypical_run} first diverge from {reference} for {property}?"
+      },
+      {
+        "id": "SQP-018",
+        "objective_id": "diagnosis",
+        "template": "Which {factors} distinguish {failure_group} from {reference_group}?"
+      },
+      {
+        "id": "SQP-019",
+        "objective_id": "diagnosis",
+        "template": "What evidence supports {candidate_cause} as a cause of {failure}?"
+      },
+      {
+        "id": "SQP-020",
+        "objective_id": "optimization",
+        "template": "Which feasible {decision_variables} optimize {objective} subject to {constraints}?"
+      },
+      {
+        "id": "SQP-021",
+        "objective_id": "optimization",
+        "template": "Which additional {experiment_or_measurement} maximizes {information_criterion} under {constraints}?"
+      },
+      {
+        "id": "SQP-022",
+        "objective_id": "transfer",
+        "template": "How does {relationship_or_performance} change between {contexts}?"
+      },
+      {
+        "id": "SQP-023",
+        "objective_id": "characterization",
+        "template": "Does {property} satisfy {criterion} within {context}?"
+      },
+      {
+        "id": "SQP-024",
+        "objective_id": "characterization",
+        "template": "What is the {duration_or_distance} relative to {criterion} within {context}?"
+      },
+      {
+        "id": "SQP-025",
+        "objective_id": "characterization",
+        "template": "Which {entities} meet {criterion} within {context}?"
+      },
+      {
+        "id": "SQP-026",
+        "objective_id": "association",
+        "template": "How does the association between {factor} and {outcome} vary across {contexts}?"
+      },
+      {
+        "id": "SQP-027",
+        "objective_id": "association",
+        "template": "How does the association between {factor} and {outcome} change after adjustment for {covariates}?"
+      },
+      {
+        "id": "SQP-028",
+        "objective_id": "association",
+        "template": "Which measured {covariates} could confound the association between {factor} and {outcome}?"
+      },
+      {
+        "id": "SQP-029",
+        "objective_id": "explanation",
+        "template": "At what controlled level of {intervention} does {outcome} meet {criterion}?"
+      },
+      {
+        "id": "SQP-030",
+        "objective_id": "explanation",
+        "template": "How does the effect of {intervention} on {outcome} vary across {contexts}?"
+      },
+      {
+        "id": "SQP-031",
+        "objective_id": "prediction",
+        "template": "Which {predictors} predict {outcome} in {new_unit}?"
+      },
+      {
+        "id": "SQP-032",
+        "objective_id": "forecasting",
+        "template": "How much does {additional_input} improve forecasts of {target} relative to {baseline}?"
+      },
+      {
+        "id": "SQP-033",
+        "objective_id": "forecasting",
+        "template": "What future trajectory of {target} is predicted under {future_policy} from observations through {forecast_origin}?"
+      },
+      {
+        "id": "SQP-034",
+        "objective_id": "diagnosis",
+        "template": "Which {events} precede {failure} within {window}?"
+      },
+      {
+        "id": "SQP-035",
+        "objective_id": "diagnosis",
+        "template": "Which observations distinguish {failure_hypothesis} from {alternative_hypothesis}?"
+      },
+      {
+        "id": "SQP-036",
+        "objective_id": "diagnosis",
+        "template": "Which {interventions} are associated with recovery from {failure}?"
+      },
+      {
+        "id": "SQP-037",
+        "objective_id": "diagnosis",
+        "template": "What is the effect of {correction} on recurrence of {failure} relative to {comparator}?"
+      },
+      {
+        "id": "SQP-038",
+        "objective_id": "optimization",
+        "template": "Which feasible {decisions} satisfy {criteria}?"
+      },
+      {
+        "id": "SQP-039",
+        "objective_id": "optimization",
+        "template": "What feasible limit of {decision} maintains {criteria}?"
+      },
+      {
+        "id": "SQP-040",
+        "objective_id": "transfer",
+        "template": "Which {systems} best reproduce {reference_outcome} under {context}?"
+      },
+      {
+        "id": "SQP-041",
+        "objective_id": "association",
+        "template": "Which range of {factor} is associated with {criterion} for {outcome}?"
+      },
+      {
+        "id": "SQP-042",
+        "objective_id": "characterization",
+        "template": "What proportion of {population} variance is associated with {grouping_factor} under {model}?"
+      },
+      {
+        "id": "SQP-043",
+        "objective_id": "comparison",
+        "template": "Which {features} differ between {groups} under {context}?"
+      },
+      {
+        "id": "SQP-044",
+        "objective_id": "explanation",
+        "template": "What is the response of {outcome} to controlled variation in {intervention}?"
+      },
+      {
+        "id": "SQP-045",
+        "objective_id": "explanation",
+        "template": "What is the interaction effect of controlled variation in {interventions} on {outcome}?"
+      },
+      {
+        "id": "SQP-046",
+        "objective_id": "diagnosis",
+        "template": "Which {factors} remain associated with {failure} relative to {reference} after adjustment for {covariates}?"
+      },
+      {
+        "id": "SQP-047",
+        "objective_id": "transfer",
+        "template": "How closely is {effect} reproduced in {independent_context}?"
+      },
+      {
+        "id": "SQP-048",
+        "objective_id": "transfer",
+        "template": "How is {criterion} associated with preservation of {outcome} across {contexts}?"
+      }
+    ]
+  }
 }

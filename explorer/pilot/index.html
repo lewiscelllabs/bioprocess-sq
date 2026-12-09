@@ -3,22 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SQI and evaluation pilot</title>
+  <title>SQ, SQI and evaluation pilot</title>
   <link rel="stylesheet" href="pilot.css">
   <script src="pilot.js" defer></script>
 </head>
 <body>
   <main>
     <header>
-      <h1>SQI and evaluation pilot</h1>
-      <p>Work through six examples and keep a local draft of the instance.</p>
+      <h1>SQ, SQI and evaluation pilot</h1>
+      <p>Explore linked questions, instances, and evaluations across six examples.</p>
       <p id="provenance"></p>
     </header>
     <div class="case-picker">
       <label for="examples">Pilot example</label>
       <select id="examples" disabled></select>
     </div>
+    <nav class="actions form-switch" aria-label="Pilot forms">
+      <button type="button" id="show-sq" aria-pressed="false" disabled>Scientific question (SQ)</button>
+      <button type="button" id="show-sqi" aria-pressed="true" disabled>Question instance (SQI)</button>
+    </nav>
     <div class="workspace">
+      <form id="sq" aria-labelledby="sq-heading" hidden>
+        <h2 id="sq-heading">Scientific question</h2>
+        <p id="sq-source"></p>
+        <fieldset id="sq-intent"><legend>Research intent</legend></fieldset>
+        <fieldset id="sq-signature"><legend>Scientific signature</legend></fieldset>
+        <fieldset id="sq-context"><legend>Review context</legend></fieldset>
+        <div class="actions">
+          <button type="button" id="sq-save">Save on this browser</button>
+          <button type="button" id="sq-reopen">Reopen saved draft</button>
+          <button type="button" id="sq-export">Download JSON</button>
+        </div>
+      </form>
+      <section id="linked-instance" aria-labelledby="example-heading" hidden>
+        <h2 id="example-heading">Linked concrete example</h2>
+        <p id="linked-instance-label"></p>
+        <button type="button" id="open-linked-instance">Open question instance</button>
+      </section>
       <form id="instance" aria-labelledby="instance-heading" hidden>
         <h2 id="instance-heading">Question instance</h2>
         <p id="canonical"></p>
