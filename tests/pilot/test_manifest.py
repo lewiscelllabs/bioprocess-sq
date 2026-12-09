@@ -41,6 +41,7 @@ class PilotManifestTests(unittest.TestCase):
             for entry in entries:
                 self.assertEqual(entry, {key: source[entry["id"]][key] for key in entry})
         sq_validator = Draft202012Validator(schema["$defs"]["sq"])
+        requirements_validator = Draft202012Validator(schema["$defs"]["information_requirements"])
         for case in manifest["cases"]:
             with self.subTest(case=case["id"]):
                 data = case["instance"]
@@ -55,7 +56,17 @@ class PilotManifestTests(unittest.TestCase):
                 if case["id"].startswith("PILOT-"):
                     self.assertNotIn(case["id"], instances)
                     self.assertTrue(evaluation["id"].startswith("PILOT-"))
+                    self.assertNotIn("information_requirements", case)
                     continue
+                requirements = case["information_requirements"]
+                requirements_validator.validate(requirements)
+                self.assertEqual(requirements["evaluator_id"], evaluation["id"])
+                self.assertEqual({entry["kind"] for entry in requirements["inputs"]},
+                                 {"measurement", "study context", "linkage"})
+                elements = [*requirements["inputs"]]
+                for alternative in requirements.get("linkage_alternatives", []):
+                    elements.extend(alternative)
+                self.assertEqual(len({entry["id"] for entry in elements}), len(elements))
                 source = instances[case["id"]]
                 self.assertEqual(source["question_id"], data["parent"])
                 self.assertEqual(source["evaluation_id"], evaluation["id"])
@@ -64,9 +75,12 @@ class PilotManifestTests(unittest.TestCase):
                 self.assertEqual(parent["objective_id"], case["objective"])
                 self.assertEqual(parent["question"], case["canonical"])
                 self.assertEqual(parent["domain_ids"], case["sq"]["domain_ids"])
-                self.assertIn(case["sq"]["pattern_id"], parent["pattern_ids"])
-                for field in case["sq"].keys() - {"domain_ids", "pattern_id"}:
+                self.assertIn(case["sq"]["pattern_ids"][0], parent["pattern_ids"])
+                excluded = {"domain_ids", "pattern_ids", "experimental_unit_kind"}
+                for field in case["sq"].keys() - excluded:
                     self.assertEqual(case["sq"][field], parent["signature"][field])
+                if "experimental_unit_kind" in case["sq"]:
+                    self.assertEqual(case["sq"]["experimental_unit_kind"], parent["signature"]["experimental_unit"])
         cases = {case["id"]: case for case in manifest["cases"]}
         frontier = cases["SQI-0221"]["evaluation"]
         self.assertEqual(frontier["result"]["type"], "set")

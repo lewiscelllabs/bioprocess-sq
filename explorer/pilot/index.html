@@ -27,6 +27,13 @@
         <h2 id="sq-heading">Scientific question</h2>
         <p id="sq-source"></p>
         <fieldset id="sq-intent"><legend>Research intent</legend></fieldset>
+        <fieldset id="sq-patterns"><legend>Question patterns (SQPs)</legend>
+          <p>Reuse a catalog pattern when it fits. Propose a new template when it helps express a different reusable inquiry.</p>
+          <div id="sq-linked-patterns"></div>
+          <ul id="sq-pattern-list" aria-label="Linked patterns"></ul>
+          <div id="sq-pattern-proposals"></div>
+          <button type="button" id="sq-add-pattern">Draft a new pattern</button>
+        </fieldset>
         <fieldset id="sq-signature"><legend>Scientific signature</legend></fieldset>
         <fieldset id="sq-context"><legend>Review context</legend></fieldset>
         <div class="actions">
@@ -34,6 +41,12 @@
           <button type="button" id="sq-reopen">Reopen saved draft</button>
           <button type="button" id="sq-export">Download JSON</button>
         </div>
+        <details>
+          <summary>Prepare a public GitHub proposal</summary>
+          <p>GitHub opens a prefilled issue you can review and submit. Your linked example and evaluation are used as starting points.</p>
+          <p><label><input type="checkbox" id="public-proposal"> I have permission to share this draft publicly.</label></p>
+          <button type="button" id="open-sq-proposal">Open GitHub SQ proposal</button>
+        </details>
       </form>
       <section id="linked-instance" aria-labelledby="example-heading" hidden>
         <h2 id="example-heading">Linked concrete example</h2>
@@ -55,6 +68,10 @@
       <section id="evaluation" aria-labelledby="evaluation-heading" hidden>
         <h2 id="evaluation-heading">Evaluation for the source example</h2>
         <dl id="evaluation-values"></dl>
+        <details id="requirements" hidden>
+          <summary>Candidate information requirements</summary>
+          <div id="requirement-contents"></div>
+        </details>
         <section id="fixture" aria-labelledby="fixture-heading" hidden>
           <h3 id="fixture-heading">Set-valued fixture</h3>
           <p id="fixture-rule"></p>

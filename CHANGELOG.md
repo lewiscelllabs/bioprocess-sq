@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Let pilot SQ drafts link and propose multiple reusable patterns, and show candidate information requirements for the four pinned catalog examples.
+
 - Add a linked SQ draft form to the pilot and scope field help to the active form and sections.
 
 - Add a standalone SQI/EVAL form pilot with composable sections, organism identifiers and a set-valued benchmark example.
