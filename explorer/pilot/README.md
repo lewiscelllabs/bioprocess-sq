@@ -27,3 +27,15 @@ When merged, the existing Pages workflow packages the standalone directory at
 and source manifest are independent of catalog and Scientific Review application
 state. Remove the packaging step from the Pages build and redeploy to retire
 the public route.
+
+## Scientific question form and field guide
+
+Choose **Scientific question (SQ)** to draft the reusable research intent,
+domain tags, scientific signature, and reviewer context. The objective,
+domain, and optional pattern choices use the same pinned catalog as the
+worked examples. Choosing a pattern suggests an objective when blank.
+**Open question instance** switches to the linked example without carrying
+canonical edits into that instance. SQ and SQI drafts export separately.
+
+The field guide follows the active form and its enabled sections. For
+example, **Window start** appears when **Observation window** is enabled.

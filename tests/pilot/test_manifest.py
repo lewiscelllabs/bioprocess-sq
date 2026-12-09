@@ -33,11 +33,24 @@ class PilotManifestTests(unittest.TestCase):
         instances = read_pinned_catalog(sha, "instances")
         questions = read_pinned_catalog(sha, "questions")
         evaluations = read_pinned_catalog(sha, "evaluations")
+        vocabularies = manifest["sq_vocabularies"]
+        for collection in ("objectives", "domains", "patterns"):
+            source = read_pinned_catalog(sha, collection)
+            entries = vocabularies[collection]
+            self.assertCountEqual([entry["id"] for entry in entries], source.keys())
+            for entry in entries:
+                self.assertEqual(entry, {key: source[entry["id"]][key] for key in entry})
+        sq_validator = Draft202012Validator(schema["$defs"]["sq"])
         for case in manifest["cases"]:
             with self.subTest(case=case["id"]):
                 data = case["instance"]
                 evaluation = case["evaluation"]
                 validator.validate(data)
+                sq_validator.validate({
+                    "question": case["canonical"],
+                    "objective_id": case["objective"],
+                    **case["sq"],
+                })
                 self.assertTrue(evaluation["information"])
                 if case["id"].startswith("PILOT-"):
                     self.assertNotIn(case["id"], instances)
@@ -50,6 +63,10 @@ class PilotManifestTests(unittest.TestCase):
                 parent = questions[data["parent"]]
                 self.assertEqual(parent["objective_id"], case["objective"])
                 self.assertEqual(parent["question"], case["canonical"])
+                self.assertEqual(parent["domain_ids"], case["sq"]["domain_ids"])
+                self.assertIn(case["sq"]["pattern_id"], parent["pattern_ids"])
+                for field in case["sq"].keys() - {"domain_ids", "pattern_id"}:
+                    self.assertEqual(case["sq"][field], parent["signature"][field])
         cases = {case["id"]: case for case in manifest["cases"]}
         frontier = cases["SQI-0221"]["evaluation"]
         self.assertEqual(frontier["result"]["type"], "set")

@@ -27,15 +27,24 @@ function helpLink(parent, key, title) {
 
 function addHelp(key, spec) {
     const guide = byId("field-guide");
-    append(guide, "dt", spec.title).id = "help-" + key;
+    const term = append(guide, "dt", spec.title);
+    term.id = "help-" + key;
+    term.dataset.field = key;
     const detail = append(guide, "dd", spec.description);
+    detail.dataset.field = key;
     if (references[key]) {
         detail.append(" ");
         link(detail, ...references[key]);
     }
 }
 
-function addField(parent, key, spec, required) {
+function refreshFieldGuide() {
+    for (const entry of byId("field-guide").children) {
+        entry.hidden = Boolean(byId(entry.dataset.field).closest("[hidden]"));
+    }
+}
+
+function addField(parent, key, spec, required, labels = {}) {
     const row = append(parent, "div");
     row.className = "field";
     const label = append(row, "label", spec.title);
@@ -44,9 +53,9 @@ function addField(parent, key, spec, required) {
     if (spec.enum) {
         input = append(row, "select");
         for (const value of ["", ...spec.enum]) {
-            append(input, "option", value || "Select an option").value = value;
+            append(input, "option", labels[value] || value || "Select an option").value = value;
         }
-    } else if (key === "question") {
+    } else if (key === "question" || key.startsWith("sq-")) {
         input = append(row, "textarea");
         input.rows = 3;
     } else {
@@ -148,6 +157,7 @@ function setSection(section, enabled) {
     section.toggle.checked = enabled;
     section.panel.hidden = !enabled;
     section.panel.disabled = !enabled;
+    refreshFieldGuide();
 }
 
 function packFields(fields) {
@@ -240,7 +250,36 @@ function bindPilot(manifest, schema) {
         };
     }
 
-    byId("save").onclick = () => {
+    bindDraftActions("", storageKey, draft, saved => fill(saved.instance),
+        () => "pilot-" + current().id, status);
+    const loadQuestion = bindQuestionForm(manifest, schema.$defs.sq, current, status);
+    const showView = showQuestion => {
+        byId("sq").hidden = !showQuestion;
+        byId("linked-instance").hidden = !showQuestion;
+        form.hidden = showQuestion;
+        byId("evaluation").hidden = showQuestion;
+        byId("show-sq").setAttribute("aria-pressed", showQuestion);
+        byId("show-sqi").setAttribute("aria-pressed", !showQuestion);
+        status("");
+        refreshFieldGuide();
+    };
+    byId("show-sq").onclick = () => showView(true);
+    byId("show-sqi").onclick = () => showView(false);
+    byId("open-linked-instance").onclick = () => {
+        showView(false);
+        byId("show-sqi").focus();
+    };
+    byId("show-sq").disabled = false;
+    byId("show-sqi").disabled = false;
+    options.addEventListener("change", () => { loadCase(); loadQuestion(); });
+    options.disabled = false;
+    showView(false);
+    loadCase();
+    loadQuestion();
+}
+
+function bindDraftActions(prefix, storageKey, draft, restore, filename, status) {
+    byId(prefix + "save").onclick = () => {
         const result = draft();
         if (!result) return;
         try {
@@ -250,34 +289,120 @@ function bindPilot(manifest, schema) {
             status("Browser storage is unavailable. Download JSON to keep your draft.");
         }
     };
-    byId("reopen").onclick = () => {
+    byId(prefix + "reopen").onclick = () => {
         try {
             const saved = localStorage.getItem(storageKey());
             if (!saved) { status("No draft saved for this example."); return; }
-            fill(JSON.parse(saved).instance);
+            restore(JSON.parse(saved));
             status("Saved draft reopened.");
         } catch {
             status("The saved draft could not be reopened.");
         }
     };
-    byId("export").onclick = () => {
+    byId(prefix + "export").onclick = () => {
         const result = draft();
         if (!result) return;
         const blob = new Blob([JSON.stringify(result, null, 2) + "\n"], {type: "application/json"});
         const url = URL.createObjectURL(blob);
         const anchor = document.createElement("a");
         anchor.href = url;
-        anchor.download = "pilot-" + result.source_example + ".json";
+        anchor.download = filename() + ".json";
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         status("Draft exported as JSON.");
     };
+}
 
-    options.addEventListener("change", loadCase);
-    options.disabled = false;
-    form.hidden = false;
-    byId("evaluation").hidden = false;
-    loadCase();
+function bindQuestionForm(manifest, schema, current, status) {
+    const form = byId("sq");
+    form.addEventListener("submit", event => event.preventDefault());
+    const vocabulary = manifest.sq_vocabularies;
+    const labels = {
+        objective_id: Object.fromEntries(vocabulary.objectives.map(row => [row.id, row.label])),
+        pattern_id: Object.fromEntries(vocabulary.patterns.map(row => [row.id, row.id + " · " + row.template]))
+    };
+    labels.objective_id.unsure = "Unsure";
+
+    const fields = {};
+    const domains = [];
+    for (const [key, spec] of Object.entries(schema.properties)) {
+        if (key === "domain_ids") {
+            const group = append(byId("sq-intent"), "fieldset");
+            group.id = "sq-domain_ids";
+            append(group, "legend", spec.title);
+            const grid = append(group, "div");
+            grid.className = "domain-options";
+            for (const domain of vocabulary.domains) {
+                const label = append(grid, "label");
+                const box = append(label, "input");
+                box.type = "checkbox";
+                box.value = domain.id;
+                label.append(domain.label);
+                domains.push(box);
+            }
+            helpLink(group, group.id, spec.title);
+            addHelp(group.id, spec);
+            continue;
+        }
+        let group = "sq-signature";
+        if (["question", "objective_id", "pattern_id"].includes(key)) group = "sq-intent";
+        if (["related_and_novelty", "references_and_context"].includes(key)) group = "sq-context";
+        fields[key] = addField(byId(group), "sq-" + key, spec, schema.required.includes(key), labels[key]);
+    }
+
+    const objective = fields.objective_id;
+    const pattern = fields.pattern_id;
+    function validatePattern() {
+        const suggested = vocabulary.patterns.find(row => row.id === pattern.value)?.objective_id;
+        const mismatch = suggested && objective.value && objective.value !== "unsure" && objective.value !== suggested;
+        pattern.setCustomValidity(mismatch ? "Choose a pattern that matches the objective, or clear the pattern." : "");
+        return suggested;
+    }
+
+    pattern.addEventListener("change", () => {
+        const suggested = validatePattern();
+        if (suggested && !objective.value) {
+            objective.value = suggested;
+            status("Objective suggested from the selected pattern.");
+        }
+    });
+    objective.addEventListener("change", validatePattern);
+
+    function fill(question) {
+        fillFields(fields, question);
+        for (const domain of domains) domain.checked = question.domain_ids.includes(domain.value);
+        validatePattern();
+    }
+
+    function draft() {
+        for (const input of Object.values(fields)) input.value = input.value.trim();
+        const selectedDomains = domains.filter(box => box.checked).map(box => box.value);
+        if (!form.reportValidity()) return null;
+        if (!selectedDomains.length) {
+            domains[0].focus();
+            status("Select at least one domain tag.");
+            return null;
+        }
+        return {
+            format_version: manifest.format_version,
+            source_sha: manifest.source_sha,
+            source_question: current().instance.parent,
+            source_example: current().id,
+            question: {...packFields(fields), domain_ids: selectedDomains}
+        };
+    }
+
+    const storageKey = () =>
+        ["bioprocess-sq-pilot-sq", manifest.format_version, manifest.source_sha, current().instance.parent].join(":");
+    bindDraftActions("sq-", storageKey, draft, saved => fill(saved.question),
+        () => "pilot-" + current().instance.parent, status);
+
+    return () => {
+        const example = current();
+        byId("sq-source").textContent = "Source question " + example.instance.parent;
+        byId("linked-instance-label").textContent = example.id + " · " + example.label;
+        fill({question: example.canonical, objective_id: example.objective, ...example.sq});
+    };
 }
 
 async function readJson(path) {
