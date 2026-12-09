@@ -49,18 +49,33 @@ async function run() {
         await page.getByRole("button", {name: "Scientific question (SQ)", exact: true}).click();
         const sq = page.getByRole("form", {name: "Scientific question", exact: true});
         const objective = sq.getByLabel("Scientific objective", {exact: true});
-        const pattern = sq.getByLabel("Related question pattern (SQP)", {exact: true});
+        const pattern = sq.getByLabel("Existing question patterns (SQPs)", {exact: true});
         assert.equal(await objective.inputValue(), "explanation");
         assert(await sq.getByRole("checkbox", {name: "Feeding", exact: true}).isChecked());
         assert(await page.locator("#help-sq-target_or_estimand").isVisible());
         assert(!(await page.locator("#help-intervention-assignment_unit").isVisible()));
+        assert(await sq.getByRole("button", {name: "Remove SQP-010"}).isVisible());
+        await sq.getByRole("button", {name: "Remove SQP-010"}).click();
         await objective.selectOption("");
-        await pattern.selectOption("");
         await pattern.selectOption("SQP-010");
         assert.equal(await objective.inputValue(), "explanation");
+        await pattern.selectOption("SQP-011");
+        assert(await sq.getByRole("button", {name: "Remove SQP-011"}).isVisible());
+
         await objective.selectOption("association");
-        assert(!(await pattern.evaluate(input => input.validity.valid)));
+        await sq.getByRole("button", {name: "Save on this browser"}).click();
+        assert.match(await page.locator("#status").textContent(), /match the selected objective/);
         await objective.selectOption("explanation");
+
+        await sq.getByRole("button", {name: "Draft a new pattern"}).click();
+        const template = sq.getByLabel("Pattern template", {exact: true});
+        await template.fill("How does the effect of {intervention} on {outcome} change as the reference changes?");
+        await sq.getByLabel("intervention meaning", {exact: true}).fill("Deliberately varied process condition");
+        await sq.getByLabel("outcome meaning", {exact: true}).fill("Measured response");
+        await sq.getByLabel("intervention value type", {exact: true}).selectOption("concept");
+        await sq.getByLabel("outcome value type", {exact: true}).selectOption("quantity");
+        await sq.getByLabel("Another canonical question that fits", {exact: true}).fill("How does the effect of a media change on viability vary with the reference formulation?");
+        await sq.getByLabel("Gap in existing patterns", {exact: true}).fill("The reference definition changes between comparisons.");
         await sq.getByLabel("Target or estimand", {exact: true}).fill("Specified production outcome");
         await sq.getByRole("button", {name: "Save on this browser"}).click();
         await sq.getByLabel("Target or estimand", {exact: true}).fill("Unsaved edit");
@@ -71,7 +86,32 @@ async function run() {
         assert.equal(sqDraft.source_question, "SQ-0092");
         assert.equal(sqDraft.question.target_or_estimand, "Specified production outcome");
         assert.deepEqual(sqDraft.question.domain_ids, ["feeding"]);
+        assert.deepEqual(sqDraft.question.pattern_ids, ["SQP-010", "SQP-011"]);
+        assert.deepEqual(sqDraft.question.proposed_patterns[0].slots.map(slot => slot.name), ["intervention", "outcome"]);
+        assert.equal(await template.inputValue(), sqDraft.question.proposed_patterns[0].template);
+
+        await page.evaluate(() => {
+            window.openedProposal = null;
+            window.open = url => { window.openedProposal = url; };
+        });
+        await sq.getByText("Prepare a public GitHub proposal", {exact: true}).click();
+        await sq.getByRole("button", {name: "Open GitHub SQ proposal"}).click();
+        assert.equal(await page.evaluate(() => window.openedProposal), null);
+        await sq.getByLabel("I have permission to share this draft publicly.", {exact: true}).check();
+        await sq.getByRole("button", {name: "Open GitHub SQ proposal"}).click();
+        const proposal = new URL(await page.evaluate(() => window.openedProposal));
+        assert.equal(proposal.pathname, "/lewiscelllabs/bioprocess-sq/issues/new");
+        assert.equal(proposal.searchParams.get("template"), "scientific_question.yml");
+        assert.equal(proposal.searchParams.get("pattern"), "SQP-010, SQP-011");
+        assert.match(proposal.searchParams.get("proposed_patterns"), /outcome.*Measured response/);
+        assert.equal(proposal.searchParams.get("permission"), null);
+        await page.setViewportSize({width: 390, height: 844});
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.setViewportSize({width: 1280, height: 800});
         await page.getByRole("button", {name: "Open question instance"}).click();
+        await page.getByText("Candidate information requirements", {exact: true}).click();
+        assert(await page.getByRole("heading", {name: "Alternative linkage paths to test"}).isVisible());
+        assert.match(await page.locator("#requirements").innerText(), /planted effect is independent reference evidence/);
         await page.getByLabel("Assigned units per condition", {exact: true}).fill("12");
         await page.getByRole("link", {name: "Help for What gets assigned to each condition?"}).click();
         assert(await page.getByRole("link", {name: "NC3Rs guide to experimental units"}).isVisible());
@@ -108,6 +148,7 @@ async function run() {
         await page.getByRole("button", {name: "Run fixture"}).click();
         assert.equal(await page.locator("#result").textContent(), "Pass · A, B, E");
         await chooser.selectOption("PILOT-SQI-BACTERIA");
+        assert(!(await page.getByText("Candidate information requirements", {exact: true}).isVisible()));
         assert.equal(await page.getByLabel("Host organism ID", {exact: true}).inputValue(), "NCBITaxon:562");
         assert.equal(await page.getByLabel("Cell line, clone, or strain", {exact: true}).inputValue(), "K-12");
         await chooser.selectOption("PILOT-SQI-YEAST");

@@ -45,9 +45,16 @@ body:
   - type: input
     id: pattern
     attributes:
-      label: "Related pattern (SQP)"
-      description: "Existing pattern ID or suggested wording; leave blank if unsure."
+      label: "Related pattern IDs (SQPs)"
+      description: "List existing SQP IDs separated by commas if they fit this question."
       placeholder: "SQP-…"
+    validations:
+      required: false
+  - type: textarea
+    id: proposed_patterns
+    attributes:
+      label: "Proposed reusable patterns (SQPs)"
+      description: "If existing patterns leave a gap, include each proposed template, named slot definitions and types, an additional canonical example, and the gap it addresses."
     validations:
       required: false
   - type: textarea

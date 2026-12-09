@@ -45,10 +45,90 @@
         "domain_ids": [
           "feeding"
         ],
-        "pattern_id": "SQP-010",
+        "pattern_ids": [
+          "SQP-010"
+        ],
         "target_or_estimand": "a specified culture outcome",
         "explanatory_variables": "a controlled change in feed rate or schedule",
         "evidence_standard": "controlled intervention or explicit causal identification; mechanistic evidence where applicable"
+      },
+      "information_requirements": {
+        "status": "candidate",
+        "evaluator_id": "EVAL-0099",
+        "review_basis": "The pinned SQI specifies random assignment, early versus late feeding, fixed total feed, eight runs per arm, and harvest titer. The EVAL proposes recovery of a planted effect. Actual times, assay units, and the simulator are open.",
+        "inputs": [
+          {
+            "id": "harvest_titer",
+            "kind": "measurement",
+            "entity": "culture run",
+            "concept": "Harvest product titer",
+            "use": "Estimate the arm mean difference.",
+            "time": "harvest"
+          },
+          {
+            "id": "assigned_schedule",
+            "kind": "study context",
+            "entity": "culture run",
+            "concept": "Assigned feed schedule",
+            "use": "Identify early and late arms and the comparator."
+          },
+          {
+            "id": "assignment_design",
+            "kind": "study context",
+            "entity": "study",
+            "concept": "Random assignment and independent experimental unit",
+            "use": "Assess whether the arm contrast supports an intervention claim."
+          },
+          {
+            "id": "total_feed_constraint",
+            "kind": "study context",
+            "entity": "study",
+            "concept": "Fixed total feed across arms",
+            "use": "Separate timing from total feed amount."
+          },
+          {
+            "id": "titer_measurement_unit",
+            "kind": "study context",
+            "entity": "assay observation",
+            "concept": "Titer unit",
+            "use": "Compare endpoints in the same quantity or using a documented conversion."
+          },
+          {
+            "id": "assignment_run_id",
+            "kind": "linkage",
+            "entity": "assignment record",
+            "concept": "Culture run identifier",
+            "use": "Join assignment to titer at the run level."
+          }
+        ],
+        "linkage_alternatives": [
+          [
+            {
+              "id": "titer_run_id",
+              "kind": "linkage",
+              "entity": "titer observation",
+              "concept": "Run ID on the titer result",
+              "use": "Join directly to the assigned run."
+            }
+          ],
+          [
+            {
+              "id": "titer_sample_id",
+              "kind": "linkage",
+              "entity": "titer observation",
+              "concept": "Sample identifier",
+              "use": "Join the result to a sampled entity."
+            },
+            {
+              "id": "sample_run_id",
+              "kind": "linkage",
+              "entity": "sample",
+              "concept": "Source culture run identifier",
+              "use": "Resolve the sample to its assigned run."
+            }
+          ]
+        ],
+        "reference_policy": "The planted effect is independent reference evidence for scoring. Keep it outside analyst inputs. The two linkage paths are candidate substitutions pending validation."
       }
     },
     {
@@ -91,10 +171,56 @@
         "domain_ids": [
           "growth"
         ],
-        "pattern_id": "SQP-014",
+        "pattern_ids": [
+          "SQP-014"
+        ],
         "target_or_estimand": "viable-cell density",
         "temporal_scope": "forecast origin and future horizon to bind; no future leakage",
         "evidence_standard": "held-out runs; inputs available at forecast origin only"
+      },
+      "information_requirements": {
+        "status": "candidate",
+        "evaluator_id": "EVAL-0216",
+        "review_basis": "The pinned SQI binds batch culture, a day-1 cutoff, and a day-4 viable-cell density target. EVAL-0216 uses inoculum and observations available by day 1, with a training-run median baseline.",
+        "inputs": [
+          {
+            "id": "inoculum_information",
+            "kind": "measurement",
+            "entity": "culture run",
+            "concept": "Inoculum information",
+            "use": "Use only inoculum information available by the cutoff."
+          },
+          {
+            "id": "precutoff_observations",
+            "kind": "measurement",
+            "entity": "process observation",
+            "concept": "Process observations",
+            "use": "Provide analyst-visible features available through day 1."
+          },
+          {
+            "id": "observation_availability",
+            "kind": "study context",
+            "entity": "process observation",
+            "concept": "Timing and availability",
+            "use": "Track when observations became available, including late-reported results.",
+            "time": "available by day 1"
+          },
+          {
+            "id": "culture_time_origin",
+            "kind": "study context",
+            "entity": "culture run",
+            "concept": "Culture-time origin",
+            "use": "Interpret the cutoff and target on a common time axis."
+          },
+          {
+            "id": "run_split_id",
+            "kind": "linkage",
+            "entity": "culture run",
+            "concept": "Run ID and split membership",
+            "use": "Keep observations from held-out runs out of fitting and baseline calculation."
+          }
+        ],
+        "reference_policy": "Day-4 measured VCD on held-out runs is for scoring. The comparator is computed from training-run outcomes only."
       }
     },
     {
@@ -144,10 +270,45 @@
         "domain_ids": [
           "growth"
         ],
-        "pattern_id": "SQP-001",
+        "pattern_ids": [
+          "SQP-001"
+        ],
         "target_or_estimand": "maximum observed viable-cell density",
         "experimental_unit": "culture run",
-        "evidence_standard": "descriptive measurement or calculation"
+        "evidence_standard": "descriptive measurement or calculation",
+        "experimental_unit_kind": "culture run"
+      },
+      "information_requirements": {
+        "status": "candidate",
+        "evaluator_id": "EVAL-0001",
+        "review_basis": "The pinned SQI binds synthetic CHO run R01, observed VCD, and culture days 0–5. The executed EVAL takes the maximum observed value without interpolation.",
+        "inputs": [
+          {
+            "id": "viable_cell_density",
+            "kind": "measurement",
+            "entity": "process observation",
+            "concept": "Observed viable-cell density",
+            "use": "Compute the maximum of the retained observations.",
+            "unit": "10^6 cells/mL"
+          },
+          {
+            "id": "observation_culture_age",
+            "kind": "study context",
+            "entity": "process observation",
+            "concept": "Elapsed culture time",
+            "use": "Select the observations within the day 0–5 window.",
+            "time": "culture day 0–5",
+            "unit": "d"
+          },
+          {
+            "id": "observation_run_id",
+            "kind": "linkage",
+            "entity": "process observation",
+            "concept": "Culture run identifier",
+            "use": "Restrict the observations to R01."
+          }
+        ],
+        "reference_policy": "The existing fixture’s reference value and tolerance are for scoring. They are unavailable to the calculation being scored."
       }
     },
     {
@@ -230,9 +391,59 @@
         "domain_ids": [
           "media-design"
         ],
-        "pattern_id": "SQP-020",
+        "pattern_ids": [
+          "SQP-020"
+        ],
         "target_or_estimand": "Which feasible medium formulations are Pareto-optimal for growth and a specified quality objective",
         "evidence_standard": "specified objective, feasible decisions, constraints and validation"
+      },
+      "information_requirements": {
+        "status": "candidate",
+        "evaluator_id": "EVAL-0221",
+        "review_basis": "The pinned SQI calls for a feasible frontier over integrated VCD and acidic charge-variant fraction. The catalog EVAL is planned. The pilot uses an independently tabulated set and a deterministic viability floor to demonstrate scoring.",
+        "inputs": [
+          {
+            "id": "integrated_vcd",
+            "kind": "measurement",
+            "entity": "formulation candidate",
+            "concept": "Integrated viable-cell density",
+            "use": "Maximize growth over the production phase. This metric can be derived from suitable observations.",
+            "time": "production phase"
+          },
+          {
+            "id": "acidic_variant_fraction",
+            "kind": "measurement",
+            "entity": "formulation candidate",
+            "concept": "Acidic charge-variant fraction",
+            "use": "Minimize the harvest quality outcome.",
+            "unit": "%",
+            "time": "harvest"
+          },
+          {
+            "id": "harvest_viability",
+            "kind": "measurement",
+            "entity": "formulation candidate",
+            "concept": "Harvest viability",
+            "use": "Determine candidate feasibility.",
+            "unit": "%",
+            "time": "harvest"
+          },
+          {
+            "id": "viability_floor",
+            "kind": "study context",
+            "entity": "decision specification",
+            "concept": "Minimum acceptable viability",
+            "use": "Apply the prespecified feasibility constraint."
+          },
+          {
+            "id": "candidate_identity",
+            "kind": "linkage",
+            "entity": "formulation candidate",
+            "concept": "Formulation candidate identifier",
+            "use": "Link objective values and constraints and return identifiers for the frontier."
+          }
+        ],
+        "reference_policy": "The tabulated nondominated IDs are for scoring the pilot fixture. The 90% floor is a fixture assumption. The catalog EVAL also asks for uncertainty in membership."
       }
     },
     {

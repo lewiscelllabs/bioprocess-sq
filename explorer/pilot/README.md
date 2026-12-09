@@ -33,9 +33,23 @@ the public route.
 Choose **Scientific question (SQ)** to draft the reusable research intent,
 domain tags, scientific signature, and reviewer context. The objective,
 domain, and optional pattern choices use the same pinned catalog as the
-worked examples. Choosing a pattern suggests an objective when blank.
+worked examples. Link one or more shared patterns with the same objective.
+Choosing a pattern suggests an objective when blank. Draft a new template
+with named slots, a second canonical example, and the gap it addresses.
+The pilot exports the full draft or opens the public SQ issue form with
+prefilled values after the contributor confirms permission. GitHub still
+asks the contributor to review and submit the proposal.
 **Open question instance** switches to the linked example without carrying
 canonical edits into that instance. SQ and SQI drafts export separately.
 
 The field guide follows the active form and its enabled sections. For
 example, **Window start** appears when **Observation window** is enabled.
+
+## Candidate information requirements
+
+The four pinned catalog examples have a review trace in the evaluation pane
+and a typed record in `manifest.json`. Each differentiates measurements or
+derived values, study context, and provenance/linkage. The intervention
+lists two candidate linkage paths to test. Reference data for scoring are
+described separately. The records are candidate requirements for later
+sufficiency and representational testing.

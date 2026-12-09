@@ -153,6 +153,36 @@ function showEvaluation(evaluation) {
     };
 }
 
+function showInformationRequirements(requirements) {
+    const container = byId("requirements");
+    container.hidden = !requirements;
+    const content = byId("requirement-contents");
+    content.replaceChildren();
+    if (!requirements) return;
+    append(content, "p", requirements.review_basis);
+    for (const kind of ["measurement", "study context", "linkage"]) {
+        const entries = requirements.inputs.filter(entry => entry.kind === kind);
+        if (!entries.length) continue;
+        const label = kind === "measurement" ? "Measurements or derived values" :
+            kind === "study context" ? "Study context" : "Provenance and linkage";
+        append(content, "h3", label);
+        const list = append(content, "ul");
+        for (const entry of entries) {
+            const qualifiers = [entry.entity, entry.unit, entry.time].filter(Boolean).join(" · ");
+            append(list, "li", entry.concept + " (" + qualifiers + "). " + entry.use);
+        }
+    }
+    if (requirements.linkage_alternatives) {
+        append(content, "h3", "Alternative linkage paths to test");
+        const list = append(content, "ul");
+        for (const path of requirements.linkage_alternatives) {
+            append(list, "li", path.map(entry => entry.concept).join(" + "));
+        }
+    }
+    append(content, "h3", "Reference evidence for scoring");
+    append(content, "p", requirements.reference_policy);
+}
+
 function setSection(section, enabled) {
     section.toggle.checked = enabled;
     section.panel.hidden = !enabled;
@@ -221,6 +251,7 @@ function bindPilot(manifest, schema) {
         byId("canonical").textContent = example.instance.parent + " · " + example.canonical +
             " Objective: " + example.objective + ".";
         showEvaluation(example.evaluation);
+        showInformationRequirements(example.information_requirements);
         status("");
     }
 
@@ -313,14 +344,225 @@ function bindDraftActions(prefix, storageKey, draft, restore, filename, status) 
     };
 }
 
+function bindPatterns(schema, vocabulary, objective, status) {
+    const labels = Object.fromEntries(vocabulary.map(row => [row.id, row.id + " · " + row.template]));
+    const spec = schema.pattern_ids;
+    const chooser = addField(byId("sq-linked-patterns"), "sq-pattern_ids",
+        {...spec, enum: spec.items.enum}, false, labels);
+    const linkedList = byId("sq-pattern-list");
+    const proposals = byId("sq-pattern-proposals");
+    const linked = new Set();
+    const drafts = [];
+    let nextDraft = 0;
+
+    function renderLinks() {
+        linkedList.replaceChildren();
+        for (const id of linked) {
+            const item = append(linkedList, "li", labels[id]);
+            item.append(" ");
+            const remove = append(item, "button", "Remove " + id);
+            remove.type = "button";
+            remove.onclick = () => {
+                linked.delete(id);
+                renderLinks();
+                status("");
+                chooser.focus();
+            };
+        }
+    }
+
+    chooser.addEventListener("change", () => {
+        const id = chooser.value;
+        chooser.value = "";
+        if (!id) return;
+        const suggested = vocabulary.find(row => row.id === id).objective_id;
+        if (objective.value && objective.value !== "unsure" && objective.value !== suggested) {
+            status("This pattern uses a different objective. Review the objective before linking it.");
+            return;
+        }
+        if (!objective.value) {
+            objective.value = suggested;
+            status("Objective suggested from the selected pattern.");
+        } else {
+            status("");
+        }
+        linked.add(id);
+        renderLinks();
+    });
+
+    function proposalField(group, key, title, tag) {
+        const row = append(group, "div");
+        row.className = "field";
+        const label = append(row, "label", title);
+        label.htmlFor = key;
+        const input = append(row, tag);
+        input.id = key;
+        input.required = true;
+        if (tag === "textarea") input.rows = 2;
+        return input;
+    }
+
+    function addProposal(saved = {}) {
+        const prefix = "pattern-draft-" + ++nextDraft;
+        const panel = append(proposals, "fieldset");
+        append(panel, "legend", "Proposed reusable pattern");
+        append(panel, "p", "Use names in braces, such as {intervention} or {outcome}. Each name needs a definition.");
+        const template = proposalField(panel, prefix + "-template", "Pattern template", "textarea");
+        template.value = saved.template ?? "";
+        const slotPanel = append(panel, "div");
+        const alternative = proposalField(panel, prefix + "-example", "Another canonical question that fits", "textarea");
+        alternative.value = saved.alternative_example ?? "";
+        const rationale = proposalField(panel, prefix + "-rationale", "Gap in existing patterns", "textarea");
+        rationale.value = saved.rationale ?? "";
+        const remove = append(panel, "button", "Remove pattern proposal");
+        remove.type = "button";
+
+        const slots = new Map();
+        function refreshSlots() {
+            const names = [...new Set([...template.value.matchAll(/\{([a-z][a-z0-9_]*)\}/g)].map(match => match[1]))];
+            for (const [name, entry] of slots) {
+                if (!names.includes(name)) {
+                    entry.panel.remove();
+                    slots.delete(name);
+                }
+            }
+            for (const name of names) {
+                if (slots.has(name)) continue;
+                const slot = append(slotPanel, "fieldset");
+                append(slot, "legend", "Slot " + name);
+                const definition = proposalField(slot, prefix + "-" + name, name + " meaning", "input");
+                const type = proposalField(slot, prefix + "-" + name + "-type", name + " value type", "select");
+                for (const value of ["", ...schema.proposed_patterns.items.properties.slots.items.properties.value_type.enum]) {
+                    append(type, "option", value || "Select an option").value = value;
+                }
+                const requiredLabel = append(slot, "label");
+                const required = append(requiredLabel, "input");
+                required.type = "checkbox";
+                required.checked = true;
+                requiredLabel.append(" Required slot");
+                const original = saved.slots?.find(item => item.name === name);
+                if (original) {
+                    definition.value = original.definition;
+                    type.value = original.value_type;
+                    required.checked = original.required;
+                }
+                slots.set(name, {panel: slot, definition, type, required});
+            }
+            const unmatchedBraces = /[{}]/.test(template.value.replace(/\{[a-z][a-z0-9_]*\}/g, ""));
+            template.setCustomValidity(!names.length || unmatchedBraces
+                ? "Enter a template with named slots, such as {outcome}." : "");
+        }
+
+        template.addEventListener("input", refreshSlots);
+        refreshSlots();
+        const draft = {panel, template, alternative, rationale, slots, refreshSlots};
+        drafts.push(draft);
+        remove.onclick = () => {
+            drafts.splice(drafts.indexOf(draft), 1);
+            panel.remove();
+            byId("sq-add-pattern").focus();
+        };
+        return template;
+    }
+
+    byId("sq-add-pattern").onclick = () => addProposal().focus();
+
+    function fill(question) {
+        linked.clear();
+        // The first pilot draft stored a single pattern under pattern_id.
+        for (const id of question.pattern_ids ?? (question.pattern_id ? [question.pattern_id] : [])) {
+            if (labels[id]) linked.add(id);
+        }
+        renderLinks();
+        chooser.value = "";
+        proposals.replaceChildren();
+        drafts.length = 0;
+        for (const proposal of question.proposed_patterns ?? []) addProposal(proposal);
+    }
+
+    function read(question) {
+        const mismatch = vocabulary.some(row =>
+            linked.has(row.id) && objective.value !== "unsure" && row.objective_id !== objective.value);
+        if (mismatch) {
+            chooser.focus();
+            status("Linked patterns must match the selected objective.");
+            return null;
+        }
+        const normalize = value => value.trim().replace(/\s+/g, " ").toLowerCase();
+        const templates = new Set(vocabulary.map(row => normalize(row.template)));
+        const proposed = [];
+        for (const item of drafts) {
+            item.refreshSlots();
+            const template = item.template.value.trim();
+            const key = normalize(template);
+            if (templates.has(key)) {
+                item.template.focus();
+                status("Reuse the existing pattern or keep one copy of the proposal.");
+                return null;
+            }
+            templates.add(key);
+            const alternative = item.alternative.value.trim();
+            if (normalize(alternative) === normalize(question)) {
+                item.alternative.focus();
+                status("Give a second, distinct question that fits this pattern.");
+                return null;
+            }
+            proposed.push({
+                template, alternative_example: alternative, rationale: item.rationale.value.trim(),
+                slots: [...item.slots].map(([name, slot]) => ({
+                    name, definition: slot.definition.value.trim(),
+                    value_type: slot.type.value, required: slot.required.checked
+                }))
+            });
+        }
+        return {pattern_ids: [...linked], proposed_patterns: proposed};
+    }
+
+    return {fill, read};
+}
+
+function githubQuestionUrl(draft, example, objectiveLabel) {
+    const {question} = draft;
+    const signature = {
+        "Target or estimand": question.target_or_estimand,
+        "Experimental or observational unit": question.experimental_unit,
+        "Unit type": question.experimental_unit_kind,
+        "Factors or predictors": question.explanatory_variables,
+        "Comparator": question.comparator,
+        "Temporal scope": question.temporal_scope,
+        "Constraints": question.constraints,
+        "Evidence standard": question.evidence_standard
+    };
+    const proposed = question.proposed_patterns.map(pattern => [
+        pattern.template,
+        ...pattern.slots.map(slot => `- {${slot.name}}: ${slot.definition} · ${slot.value_type} · ${slot.required ? "required" : "optional"}`),
+        "Additional canonical example: " + pattern.alternative_example,
+        "Gap: " + pattern.rationale
+    ].join("\n")).join("\n\n");
+    const url = new URL(catalogUrl + "/issues/new");
+    url.search = new URLSearchParams({
+        template: "scientific_question.yml",
+        title: "[SQ] " + question.question.split("\n")[0].slice(0, 245),
+        question: question.question,
+        objective: objectiveLabel,
+        domains: question.domain_ids.join(", "),
+        pattern: question.pattern_ids.join(", "),
+        proposed_patterns: proposed,
+        signature: Object.entries(signature).filter(([, value]) => value)
+            .map(([key, value]) => key + ": " + value).join("\n"),
+        instance: "Linked pilot example " + example.id + ": " + example.instance.question,
+        evaluation: example.evaluation.result.label + "\n" + example.evaluation.metric,
+        overlap: question.related_and_novelty ?? "",
+        sources: question.references_and_context ?? ""
+    });
+    return url.href;
+}
+
 function bindQuestionForm(manifest, schema, current, status) {
     const form = byId("sq");
     form.addEventListener("submit", event => event.preventDefault());
     const vocabulary = manifest.sq_vocabularies;
-    const labels = {
-        objective_id: Object.fromEntries(vocabulary.objectives.map(row => [row.id, row.label])),
-        pattern_id: Object.fromEntries(vocabulary.patterns.map(row => [row.id, row.id + " · " + row.template]))
-    };
+    const labels = {objective_id: Object.fromEntries(vocabulary.objectives.map(row => [row.id, row.label]))};
     labels.objective_id.unsure = "Unsure";
 
     const fields = {};
@@ -344,38 +586,27 @@ function bindQuestionForm(manifest, schema, current, status) {
             addHelp(group.id, spec);
             continue;
         }
+        if (key === "pattern_ids" || key === "proposed_patterns") continue;
         let group = "sq-signature";
-        if (["question", "objective_id", "pattern_id"].includes(key)) group = "sq-intent";
+        if (["question", "objective_id"].includes(key)) group = "sq-intent";
         if (["related_and_novelty", "references_and_context"].includes(key)) group = "sq-context";
         fields[key] = addField(byId(group), "sq-" + key, spec, schema.required.includes(key), labels[key]);
     }
 
-    const objective = fields.objective_id;
-    const pattern = fields.pattern_id;
-    function validatePattern() {
-        const suggested = vocabulary.patterns.find(row => row.id === pattern.value)?.objective_id;
-        const mismatch = suggested && objective.value && objective.value !== "unsure" && objective.value !== suggested;
-        pattern.setCustomValidity(mismatch ? "Choose a pattern that matches the objective, or clear the pattern." : "");
-        return suggested;
-    }
-
-    pattern.addEventListener("change", () => {
-        const suggested = validatePattern();
-        if (suggested && !objective.value) {
-            objective.value = suggested;
-            status("Objective suggested from the selected pattern.");
-        }
-    });
-    objective.addEventListener("change", validatePattern);
+    const patterns = bindPatterns(schema.properties, vocabulary.patterns, fields.objective_id, status);
 
     function fill(question) {
         fillFields(fields, question);
         for (const domain of domains) domain.checked = question.domain_ids.includes(domain.value);
-        validatePattern();
+        patterns.fill(question);
     }
 
     function draft() {
-        for (const input of Object.values(fields)) input.value = input.value.trim();
+        for (const input of form.elements) {
+            if (input.type === "text" || input.tagName === "TEXTAREA") input.value = input.value.trim();
+        }
+        const patternData = patterns.read(fields.question.value);
+        if (!patternData) return null;
         const selectedDomains = domains.filter(box => box.checked).map(box => box.value);
         if (!form.reportValidity()) return null;
         if (!selectedDomains.length) {
@@ -388,7 +619,7 @@ function bindQuestionForm(manifest, schema, current, status) {
             source_sha: manifest.source_sha,
             source_question: current().instance.parent,
             source_example: current().id,
-            question: {...packFields(fields), domain_ids: selectedDomains}
+            question: {...packFields(fields), domain_ids: selectedDomains, ...patternData}
         };
     }
 
@@ -397,8 +628,23 @@ function bindQuestionForm(manifest, schema, current, status) {
     bindDraftActions("sq-", storageKey, draft, saved => fill(saved.question),
         () => "pilot-" + current().instance.parent, status);
 
+    byId("open-sq-proposal").onclick = () => {
+        if (!byId("public-proposal").checked) {
+            byId("public-proposal").focus();
+            status("Confirm that you have permission to share the draft.");
+            return;
+        }
+        const prepared = draft();
+        if (prepared) {
+            const label = labels.objective_id[prepared.question.objective_id];
+            window.open(githubQuestionUrl(prepared, current(), label), "_blank", "noopener");
+            status("Review the prefilled issue on GitHub before submitting.");
+        }
+    };
+
     return () => {
         const example = current();
+        byId("public-proposal").checked = false;
         byId("sq-source").textContent = "Source question " + example.instance.parent;
         byId("linked-instance-label").textContent = example.id + " · " + example.label;
         fill({question: example.canonical, objective_id: example.objective, ...example.sq});
