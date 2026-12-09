@@ -135,18 +135,8 @@ jobs:
           python scripts/generate_catalog_explorer.py "${review_args[@]}" \
             --output "$site/index.html" \
             --catalog-source-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/catalog/"
-      - name: Build and test standalone SQI pilot
-        run: |
-          preview="$RUNNER_TEMP/sqi-eval-pilot-preview"
-          mkdir -p "$preview/pilot"
-          cp -R explorer/pilot/. "$preview/pilot/"
-          node tests/pilot_form_browser.cjs "$preview/pilot"
-          cp -R "$preview/pilot" "$RUNNER_TEMP/explorer-pages/pilot"
-      - uses: actions/upload-artifact@v6
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        with:
-          name: sqi-eval-pilot-preview
-          path: ${{ runner.temp }}/sqi-eval-pilot-preview
+          mkdir -p "$site/pilot"
+          cp explorer/pilot/{index.html,manifest.json,pilot.css,pilot.js,schema.json} "$site/pilot/"
       - name: Test Pages project path
         run: node tests/catalog_explorer_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html"
         env:

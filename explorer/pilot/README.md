@@ -6,8 +6,8 @@ lineage are separate. Yeast and bacterial examples have pilot-only IDs. The
 manifest pins the source catalog SHA, format version, and case IDs.
 
 From the repository root, run `python -m http.server 8000 --directory explorer`
-and open `http://localhost:8000/pilot/`. Branch pull requests also produce an
-`sqi-eval-pilot-preview` artifact. Extract it and serve its parent directory
+and open `http://localhost:8000/pilot/`. The separate SQI/EVAL pilot preview workflow produces an
+`sqi-eval-pilot-preview` artifact for pilot pull requests. Extract it and serve its parent directory
 over HTTP to open its `/pilot/` path.
 
 Each example opens the applicable sections. Enable more sections to try a

@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PILOT = ROOT / "explorer" / "pilot"
 CASES = {"SQI-0099", "SQI-0216", "SQI-0001", "SQI-0221",
          "PILOT-SQI-YEAST", "PILOT-SQI-BACTERIA"}
