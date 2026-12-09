@@ -1,0 +1,15 @@
+version: "0.1"
+catalog_commit: 7ec01e11d9dc7fa7b6bb18a6b689a7b545ea0e24
+years: [2015, 2026]
+database: PubMed-indexed records discovered via web search
+sample_per_query: 3
+queries:
+  upstream-design: 'PubMed mammalian CHO cell bioprocess culture media feed experimental design productivity quality original research'
+  monitoring-and-deviations: 'PubMed mammalian CHO cell bioprocess monitoring forecasting process variability deviations root cause study'
+  molecular-and-transfer: 'PubMed CHO mammalian bioproduction multiomics metabolism clone scale transfer original research'
+dimensions: [demand, actionability, generalizability, unmet_need, economic_value]
+scenarios:
+  balanced: [0.25, 0.25, 0.15, 0.15, 0.20]
+  equal_dimension: [0.20, 0.20, 0.20, 0.20, 0.20]
+  scientific: [0.25, 0.20, 0.20, 0.25, 0.10]
+  commercial: [0.15, 0.30, 0.10, 0.10, 0.35]

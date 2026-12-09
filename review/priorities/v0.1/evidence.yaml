@@ -1,0 +1,101 @@
+protocol_version: "0.1"
+retrieved: "2026-12-08"
+screen:
+  upstream-design: [42862297, 37605365, 23554412]
+  monitoring-and-deviations: [25065633, 31342512, 21057872]
+  molecular-and-transfer: [42586865, 38548556, 31066037]
+records:
+  42862297:
+    year: 2026
+    type: primary
+    study: kalkova-2026
+    intents:
+    - question: Does the effect of feed choice vary with basal medium in antibody-producing CHO cultures?
+      status: unmatched
+      candidates: [SQ-0086, SQ-0089]
+      confidence: medium
+      locator: Abstract, factorial design and interaction results
+      rationale: The experimental factors are whole formulations. SQ-0086 varies two components and SQ-0089 fixes basal formulation.
+      critic: Comparing feeds within one basal medium would address SQ-0089, but would omit the interaction estimand.
+  37605365:
+    year: 2023
+    type: primary
+    study: park-2023
+    intents:
+    - question: How does titer differ when two defined feeds are compared in a monoclonal antibody-producing CHO-K1 culture?
+      status: ambiguous
+      candidates: [SQ-0035, SQ-0089]
+      confidence: medium
+      locator: Abstract, ambr15 feed comparison
+      rationale: The comparison is explicit. The abstract leaves harvest timing and basal-medium control unclear.
+      critic: Separate the initial feed comparison from later reformulation and verify sampling time and controls in full text.
+  23554412:
+    year: 2013
+    type: primary
+    exclusion: Outside publication-year window
+  25065633:
+    year: 2015
+    type: primary
+    study: ohadi-2015
+    intents:
+    - question: Can a dynamic soft sensor track current recombinant product concentration in CHO batch cultures between sample times?
+      status: matched
+      sq: SQ-0110
+      confidence: high
+      locator: Abstract, standalone fluorescence sensor and dynamic model comparison
+      rationale: The target is contemporaneous product concentration inferred from indirect observations, with the standalone sensor as comparator.
+      critic: Tracking between observations is state estimation. The abstract does not establish a prospective forecast horizon.
+  31342512:
+    year: 2019
+    type: primary
+    study: moller-2019
+    intents:
+    - question: How does bolus versus continuous feeding affect cell-cycle oscillations across a CHO culture run?
+      status: matched
+      sq: SQ-0092
+      confidence: high
+      locator: Publisher full text, section 3 Results
+      source: https://doi.org/10.1002/bit.27124
+      rationale: A feeding schedule intervention with a continuous-feed comparator and a time-dependent population-state outcome.
+      critic: Current phase fractions are measurements supporting the intervention question. They are not a separate inferred state-estimation aim.
+  21057872:
+    year: 2010
+    type: primary
+    exclusion: Outside publication-year window
+  42586865:
+    year: 2026
+    type: perspective
+    exclusion: Opinion article
+  38548556:
+    year: 2024
+    type: review
+    exclusion: Review article
+  31066037:
+    year: 2019
+    type: primary
+    study: lakshmanan-2019
+    intents:
+    - question: How do parental CHO host lines differ in transcriptome, proteome, growth traits and host-cell-protein glycosylation in suspension?
+      status: unmatched
+      candidates: [SQ-0031, SQ-0038, SQ-0186]
+      confidence: medium
+      locator: Institutional abstract, three parental hosts
+      source: https://pure.skku.edu/en/publications/multi-omics-profiling-of-cho-parental-hosts-reveals-cell-line-spe/
+      rationale: Host-level integrated profiling has a broader target than peak VCD and uses parental hosts rather than productivity-stratified clones. Transfer of a medium formulation is not the stated aim.
+      critic: Retain growth comparisons as potential secondary mappings only after extracting individual estimands from the full study.
+scores:
+  SQ-0110:
+    actionability:
+      value: 2
+      evidence: [25065633]
+      confidence: low
+      rationale: Interim titer estimates can inform sampling decisions in the demonstrated batch context. The study did not evaluate operating decisions.
+  SQ-0092:
+    actionability:
+      value: 2
+      evidence: [31342512]
+      confidence: low
+      rationale: Choice of continuous versus bolus feeding is a specific schedule decision for the tested cell-cycle outcome.
+feasibility:
+  SQ-0110: Requires time-aligned indirect measurements and reference product concentration for calibration and validation.
+  SQ-0092: Requires comparable runs with different feed schedules and time-resolved measures of the selected outcome.
