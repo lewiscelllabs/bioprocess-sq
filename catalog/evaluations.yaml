@@ -4275,3 +4275,160 @@ evaluations:
   split_policy: Hold out independent cultures and campaigns with all future samples excluded from inputs.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0270
+  instance_id: SQI-0270
+  dataset_ref: null
+  eligibility: Require validated genotype ascertainment, independent founders and repeated lineage observations
+    under a common passage protocol.
+  analysis_plan: Estimate lineage-resolved fractions and their change over elapsed passages, compare with bulk
+    copy number and quantify between-lineage variation.
+  expected_output: Passage trajectories and intervals with bulk-to-lineage comparison
+  metric: Lineage-grouped change and agreement with orthogonal genotype verification
+  acceptance_criterion: Report independent lineage support and bound sampling uncertainty without attributing
+    change to selection.
+  oracle: null
+  tolerance: null
+  split_policy: Keep all passages from each founder together and reserve independent lineages for confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0271
+  instance_id: SQI-0271
+  dataset_ref: null
+  eligibility: Require shared state support across both groups, minimum usable cells per run and validated
+    state definitions independent of outcome.
+  analysis_plan: Aggregate counts per run and state, model expression contrasts with relevant batch adjustment
+    and separately describe state representation.
+  expected_output: Within-state feature effects, uncertainty and usable-state coverage
+  metric: Replicated direction and effect intervals with multiplicity control
+  acceptance_criterion: Report shared-state support and separate composition from expression differences.
+  oracle: null
+  tolerance: null
+  split_policy: Group by independent run and block assay processing; reserve whole campaigns for confirmation
+    where available.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0272
+  instance_id: SQI-0272
+  dataset_ref: null
+  eligibility: Require independently derived lineages with verified loci, dosage overlap and a qualified expression
+    readout.
+  analysis_plan: Estimate adjusted cross-lineage associations at a matched passage. Report passage stability
+    only as exploratory context.
+  expected_output: Locus-class contrasts and dosage support diagnostics
+  metric: Adjusted effect with founder-level uncertainty
+  acceptance_criterion: Report poorly supported dosage strata and leave unsupported associations unresolved.
+  oracle: null
+  tolerance: null
+  split_policy: Keep all related clones with their founder and hold out founder groups for confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0273
+  instance_id: SQI-0273
+  dataset_ref: null
+  eligibility: Require early protein assays and later product mass and viable-cell exposure on independent
+    runs with documented lineage.
+  analysis_plan: Estimate predeclared lagged associations adjusted for lineage and production context. Report
+    matched RNA concordance as secondary where available.
+  expected_output: Protein–qP associations and lineage-level uncertainty
+  metric: Effect intervals and replication across supported lineages
+  acceptance_criterion: Report multiplicity control and keep association separate from causal or predictive
+    claims.
+  oracle: null
+  tolerance: null
+  split_policy: Fit features within training founders and confirm on independent whole lineages.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0274
+  instance_id: SQI-0274
+  dataset_ref: null
+  eligibility: Require compatible host and assay, landmark defined independently of viability and shared phase
+    support.
+  analysis_plan: Align runs by the independent landmark, estimate contrasts with run-level uncertainty and
+    compare with elapsed-time alignment separately.
+  expected_output: Phase-matched contrast and overlap with secondary clock-time contrast
+  metric: Viability percentage-point difference and supported phase coverage
+  acceptance_criterion: Report missing overlap explicitly and avoid interpreting nonrandomized mode differences
+    as causal.
+  oracle: null
+  tolerance: null
+  split_policy: Keep all samples from a run together and confirm across independent production blocks.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0275
+  instance_id: SQI-0275
+  dataset_ref: null
+  eligibility: Require independent lots spanning both sides of the boundary, paired units and traceable assay
+    calibration.
+  analysis_plan: Estimate paired bias and limits of agreement and tabulate discordant historical release calls
+    descriptively.
+  expected_output: Agreement limits and paired release-call table
+  metric: Mean paired difference, limits of agreement and discordance proportion
+  acceptance_criterion: Show intervals and concentration support without making a prospective release-equivalence
+    claim.
+  oracle: null
+  tolerance: null
+  split_policy: Keep all replicates from a lot together and reserve independent lots for confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0276
+  instance_id: SQI-0276
+  dataset_ref: null
+  eligibility: Require independently defined phases, sufficiently sampled full exposure windows and qualified
+    harvest glycan assays.
+  analysis_plan: Estimate the prespecified timing contrast within supported cumulative exposure and account
+    for phase duration and campaign.
+  expected_output: Adjusted timing association, support and uncertainty
+  metric: High-mannose percentage-point contrast with campaign-grouped interval
+  acceptance_criterion: Report overlap and phase uncertainty and avoid attributing timing effects causally.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze phase definition in advance and hold out full campaigns for replication.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0277
+  instance_id: SQI-0277
+  dataset_ref: null
+  eligibility: Require time-ordered pathway and qP readouts, feasible mediator control and evidence about the
+    specificity of both perturbations.
+  analysis_plan: Predefine the intervention-based mediator estimand and identifying assumptions. Compare randomized
+    arms and separate component contrasts if the mediator effect is not identified.
+  expected_output: Mediated contrast with uncertainty or documented nonidentification
+  metric: Estimated mediated qP contrast and control diagnostic agreement
+  acceptance_criterion: Report pathway specificity and temporal support before interpreting mediation.
+  oracle: null
+  tolerance: null
+  split_policy: Keep complete randomized preparation blocks together and freeze the estimand before confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0278
+  instance_id: SQI-0278
+  dataset_ref: null
+  eligibility: Require calibrated state estimates with independently measured reference states and a feasible
+    action set defined at the landmark.
+  analysis_plan: Integrate outcome estimates over the state distribution, enforce the viability constraint
+    and confirm rankings under the same action set.
+  expected_output: Best-supported feasible next action with uncertainty or abstention
+  metric: Ranking agreement and confirmed titer or feasibility regret
+  acceptance_criterion: Return unresolved when rankings are not independently supported or feasibility is uncertain.
+  oracle: null
+  tolerance: null
+  split_policy: Separate campaigns used for state calibration from held-out state/reference and action confirmation
+    groups.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0279
+  instance_id: SQI-0279
+  dataset_ref: null
+  eligibility: Require aligned culture phases, independently measured gas-transfer excursions and common VCD
+    conventions.
+  analysis_plan: Compare time spent in predefined excursion states and score reproduction of the primary growth-loss
+    phenotype under matched conventions.
+  expected_output: Scale-down ranking with temporal and phenotype agreement
+  metric: Distance in excursion exposure and growth-loss discrepancy
+  acceptance_criterion: Require prespecified phenotype agreement before claiming reproduction and report both
+    component distances.
+  oracle: null
+  tolerance: null
+  split_policy: Lock excursion definitions and evaluate on independent large-scale and scale-down runs.
+  execution_status: planned
+  oracle_status: not-materialized

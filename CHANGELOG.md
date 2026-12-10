@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add 40 protocol-only scientific question instances and linked evaluation plans across five coverage batches for #144.
 
 - Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.
 

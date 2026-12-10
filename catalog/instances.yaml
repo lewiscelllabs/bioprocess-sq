@@ -4685,3 +4685,154 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0269
+- id: SQI-0270
+  question_id: SQ-0024
+  question: Genotype fraction across independently founded passage lineages
+  binding_notes: same bulk mean can reflect a stable mixture or replacement of a subclone.
+  bindings:
+    context: Longitudinal CHO passage series with independently founded lineages and repeated sampling from
+      each lineage
+    endpoint: Fraction of cells carrying a predefined genotype at each passage
+    comparator: Within-lineage baseline passage and paired bulk copy-number measurements
+  pattern_ids:
+  - SQP-003
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0270
+- id: SQI-0271
+  question_id: SQ-0039
+  question: Within-state single-cell expression and late viability
+  binding_notes: bulk RNA mixes state abundance with within-state expression; different biology can produce
+    the same mean.
+  bindings:
+    context: Early single-cell RNA sampling in independent CHO runs grouped by a frozen late viability cutoff
+    endpoint: Run-level within-state differential expression for a prespecified state
+    comparator: High versus low late-viability runs with the same host and recipe; state composition reported
+      separately
+  pattern_ids:
+  - SQP-043
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0271
+- id: SQI-0272
+  question_id: SQ-0047
+  question: Integration locus and expression at comparable transgene dosage
+  binding_notes: locus and dosage can be confounded across a single clone panel, particularly across passages.
+  bindings:
+    context: Independent CHO founder lineages with comparable transgene dosage, fixed product and recipe
+    endpoint: Specific expression or qP in pg/cell/day at a prespecified matched passage
+    comparator: Locus classes within overlapping measured dosage strata
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0272
+- id: SQI-0273
+  question_id: SQ-0078
+  question: Lagged secretory-pathway proteomics and cell-specific productivity
+  binding_notes: protein abundance in an active cellular program and RNA are distinct molecular exposures;
+    lag constrains ordering.
+  bindings:
+    context: Related CHO production clones sampled near a prespecified culture transition
+    endpoint: Later interval mean qP in pg/cell/day associated with a frozen protein feature set
+    comparator: Within supported lineage strata, compare protein abundance levels under matched process conditions
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0273
+- id: SQI-0274
+  question_id: SQ-0036
+  question: Viability contrast between modes at a matched growth phase
+  binding_notes: day-matched and phase-matched cohorts can answer different mode-performance questions.
+  bindings:
+    context: Comparable CHO batch and perfusion runs with independently declared growth landmarks
+    endpoint: Viability in percent at shared growth-phase position
+    comparator: Mode contrast at matched phase, with clock-time contrast as secondary
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0274
+- id: SQI-0275
+  question_id: SQ-0041
+  question: Supplier and in-house agreement near a release boundary
+  binding_notes: A small mean bias can hide lot-level disagreements that affect release disposition.
+  bindings:
+    context: Independently sampled material lots spanning a predefined zinc acceptance boundary
+    endpoint: Paired concentration bias and spread in a common unit near the boundary
+    comparator: Supplier-reported versus qualified in-house measurements on the same lots
+  pattern_ids:
+  - SQP-006
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0275
+- id: SQI-0276
+  question_id: SQ-0076
+  question: Phase timing of lactate exposure and harvest glycan quality
+  binding_notes: identical AUC can arise from early or late exposures, obscuring a time-specific association.
+  bindings:
+    context: CHO mAb fed-batch runs with common total lactate exposure support but varying phase timing
+    endpoint: Harvest high-mannose percentage associated with the fraction of lactate exposure in production
+      phase
+    comparator: Early- versus late-weighted trajectories at comparable overall lactate exposure
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0276
+- id: SQI-0277
+  question_id: SQ-0101
+  question: Intervention and candidate mediator controls for productivity
+  binding_notes: observation of mediator after upstream assignment leaves mediator–outcome confounding; independent
+    mediator disruption can corroborate pathways.
+  bindings:
+    context: CHO production runs with a controlled upstream perturbation and independently controlled prespecified
+      pathway activity
+    endpoint: Mediated contribution of that pathway to later interval qP in pg/cell/day
+    comparator: Blocked combination of upstream intervention and mediator control under a common background
+  pattern_ids:
+  - SQP-011
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0277
+- id: SQI-0278
+  question_id: SQ-0171
+  question: Choose one intervention or wait under uncertain current state
+  binding_notes: first optimizing at a point estimate can give a different action from maximizing expected
+    outcome under state uncertainty.
+  bindings:
+    context: CHO fed-batch at one prespecified decision landmark with a calibrated distribution over current
+      culture state
+    endpoint: Expected harvest titer in g/L under a fixed single next action and common downstream policy
+    comparator: Feasible prespecified feed actions and wait under the same viability constraint
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0278
+- id: SQI-0279
+  question_id: SQ-0190
+  question: Scale-down reproduction of transient gas-transfer growth loss
+  binding_notes: a spatially averaged gradient can match while different temporal exposures drive different
+    outcomes.
+  bindings:
+    context: CHO scale-down models and independently measured large-scale runs with transient gas-transfer
+      excursions
+    endpoint: Primary growth-loss contrast in viable-cell exposure during a defined phase
+    comparator: Candidate scale-down systems versus the same large-scale reference and a no-excursion reference
+  pattern_ids:
+  - SQP-040
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0279
