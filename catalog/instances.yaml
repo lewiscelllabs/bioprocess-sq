@@ -4373,3 +4373,128 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0249
+- id: SQI-0250
+  question_id: SQ-0054
+  question: Conditional amino-acid substitution within a fixed-total mixture
+  binding_notes: closed-mixture coefficients are otherwise aliased and silently change the implied comparator.
+  bindings:
+    context: CHO fed-batch with measured basal-medium composition and common feed
+    endpoint: Harvest titer in g/L associated with replacing glutamine with asparagine at a fixed combined
+      molar concentration
+    comparator: Supported substitution levels under a common clone, feed, total concentration and matched preparation
+      lots
+  pattern_ids:
+  - SQP-008
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0250
+- id: SQI-0251
+  question_id: SQ-0057
+  question: Conditioned association of delivered feedback feed with later lactate
+  binding_notes: controller action can respond to impending metabolic changes, altering the association in
+    a way the unconditioned endpoint slope cannot separate.
+  bindings:
+    context: CHO fed-batch with measured pre-feed state and logged feedback feed delivery
+    endpoint: Subsequent six-hour extracellular lactate accumulation in mmol/L versus delivered feed mass per
+      volume per hour
+    comparator: Lower and higher delivered rates within overlapping pre-feed substrate and viable-cell-state
+      strata
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0251
+- id: SQI-0252
+  question_id: SQ-0085
+  question: Confirm saturation or reversal in a controlled medium dose response
+  binding_notes: the executable linear slope test cannot support selection near a plateau or reversal.
+  bindings:
+    context: Blocked CHO fed-batch experiment varying one basal amino-acid concentration at fixed background
+      composition
+    endpoint: Across supported concentrations, shape of harvest titer in g/L as a function of concentration
+      in mmol/L
+    comparator: Independent blocks testing the same dose support against a prespecified monotone curve
+  pattern_ids:
+  - SQP-044
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0252
+- id: SQI-0253
+  question_id: SQ-0092
+  question: Feed schedule effect on cumulative S-phase occupancy
+  binding_notes: equal day-5 fractions can coexist with different transient dynamics; a time-course estimand
+    reflects the matched pilot intent.
+  bindings:
+    context: Randomized CHO fed-batch feed timing; growth-to-production transition sampled with a common cell-cycle
+      assay
+    endpoint: Time integral of S-phase fraction over a prespecified phase-relative window, in fraction-days
+    comparator: Early and late feeding schedules at equal total delivered feed
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0253
+- id: SQI-0254
+  question_id: SQ-0120
+  question: Predict harvest titer for a held-out mixture family
+  binding_notes: a whole-recipe split can retain nearly identical mixtures and overstate prediction for new
+    composition regions.
+  bindings:
+    context: CHO fed-batch at fixed host, product and feed within a declared basal-medium design space
+    endpoint: Harvest titer in g/L for an untested coherent family of formulations
+    comparator: Near-neighbor interpolation on the same features and identical held-out families
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0254
+- id: SQI-0255
+  question_id: SQ-0159
+  question: Optimize productivity over a fixed-total nutrient mixture
+  binding_notes: a rectangular independent-factor grid can include impossible mixtures and hide the actual
+    choice between components.
+  bindings:
+    context: CHO fed-batch with a closed basal amino-acid mixture and fixed feed
+    endpoint: Mean production-phase qP in pg/cell/day for feasible component substitutions
+    comparator: Incumbent recipe at the same total amino-acid concentration, with a minimum harvest viability
+      constraint
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0255
+- id: SQI-0256
+  question_id: SQ-0162
+  question: Optimize two-phase medium sequences with measured carryover
+  binding_notes: same nominal ordered pair can produce different phase exposures when the first formulation
+    remains present.
+  bindings:
+    context: CHO two-phase fed-batch under a fixed exchange schedule with incomplete medium replacement
+    endpoint: Harvest titer in g/L subject to a prespecified harvest viability floor
+    comparator: Incumbent and candidate growth-to-production medium sequences with realized carryover measured
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0256
+- id: SQI-0257
+  question_id: SQ-0081
+  question: Phase-specific nutrient association with subsequent productivity
+  binding_notes: between-clone heterogeneity does not represent within-run phase-dependent response.
+  bindings:
+    context: CHO fed-batch with paired growth and production phase measurements per run
+    endpoint: Subsequent interval qP in pg/cell/day associated with upstream glutamine concentration by phase
+    comparator: Compare growth-phase and production-phase associations within supported exposure ranges
+  pattern_ids:
+  - SQP-026
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0257

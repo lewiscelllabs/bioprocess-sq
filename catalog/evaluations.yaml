@@ -3959,3 +3959,130 @@ evaluations:
   split_policy: Keep complete matched groups and their campaigns together across fitting and confirmation.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0250
+  instance_id: SQI-0250
+  dataset_ref: null
+  eligibility: Require qualified composition assays and overlapping mixtures at the same total concentration
+    within the declared context.
+  analysis_plan: Estimate a prespecified substitution contrast within common support, adjusting for lot, clone
+    and measured recipe context. Report sensitivity to alternate permissible adjustment sets.
+  expected_output: Conditional titer contrast and supported substitution range
+  metric: Adjusted titer difference and interval
+  acceptance_criterion: Report uncertainty and support, and leave extrapolated or causal contrasts unresolved.
+  oracle: null
+  tolerance: null
+  split_policy: Group by medium preparation lot across discovery and confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0251
+  instance_id: SQI-0251
+  dataset_ref: null
+  eligibility: Require time-aligned measured delivery, pre-feed state and later lactate observations in independent
+    runs.
+  analysis_plan: Estimate within-stratum lagged associations and run-grouped uncertainty. Examine time-dependent
+    confounding from feedback and prior feed history.
+  expected_output: Rate–lactate association and common-support diagnostics
+  metric: Conditional slope or contrast with run-grouped interval
+  acceptance_criterion: Report unsupported rate ranges and sensitivity to prior feed history.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze state strata before evaluation and keep entire runs and campaigns together.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0252
+  instance_id: SQI-0252
+  dataset_ref: null
+  eligibility: Require randomized dose assignment, independent preparation blocks and measurements across the
+    prespecified concentration range.
+  analysis_plan: Compare a flexible curve with a monotone reference. Define the slope-change or saturation
+    feature before fitting and check it in independent blocks.
+  expected_output: Dose-response curve, feature interval and unresolved shape where applicable
+  metric: Confirmation error and interval for the prespecified shape feature
+  acceptance_criterion: Claim a feature only with independent support and distinguish saturation from unresolved
+    shape.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve independent preparation blocks for confirmation before modeling.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0253
+  instance_id: SQI-0253
+  dataset_ref: null
+  eligibility: Require independently assigned culture runs, verified total delivery, aligned observations and
+    qualified S-phase labels.
+  analysis_plan: Integrate the prespecified occupancy trajectory per run and compare schedules by preparation
+    block. Propagate label and sampling uncertainty without inferring cell transitions.
+  expected_output: Between-schedule difference in cumulative S-phase occupancy and uncertainty
+  metric: Blocked treatment contrast and sensitivity to sampling and labels
+  acceptance_criterion: Report independent block estimates with intervals and a prespecified minimum observation
+    support rule.
+  oracle: null
+  tolerance: null
+  split_policy: Keep serial measurements within their original run and reserve whole preparation blocks for
+    confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0254
+  instance_id: SQI-0254
+  dataset_ref: null
+  eligibility: Require characterized formulations, independently prepared runs and prespecified family assignment
+    from composition alone.
+  analysis_plan: Hold out coherent families before fitting or normalization. Score family-level errors and
+    quantify distance to training support.
+  expected_output: Predictions, support grade and error per mixture family
+  metric: Family-macro MAE and interval coverage
+  acceptance_criterion: Report performance versus interpolation and separate unsupported extrapolation.
+  oracle: null
+  tolerance: null
+  split_policy: Use nested family-grouped tuning and reserve entire mixture families and their replicates for
+    testing.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0255
+  instance_id: SQI-0255
+  dataset_ref: null
+  eligibility: Require qualified mixture recipes, complete viability and viable-cell exposure measurements,
+    and independently prepared blocks.
+  analysis_plan: Estimate the productivity surface within the feasible composition simplex and rank candidates
+    only where experiment supports the substitution. Confirm against the incumbent.
+  expected_output: Feasible best-supported mixture with uncertainty or no feasible candidate
+  metric: Confirmed qP contrast and viability violations
+  acceptance_criterion: Require prespecified improvement and viability criteria in independent confirmation
+    blocks.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve preparation blocks for confirmation before selection.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0256
+  instance_id: SQI-0256
+  dataset_ref: null
+  eligibility: Require crossed candidate sequences, fixed exchange protocol, residual first-phase composition
+    measurements and independent preparations.
+  analysis_plan: Estimate sequence performance with measured realized exposure and compare only supported candidates.
+    Treat carryover as context rather than a selectable timing policy.
+  expected_output: Feasible sequence ranking and confirmed incumbent contrast
+  metric: Confirmed titer contrast and constraint violations
+  acceptance_criterion: Report achieved exposure, viability and confirmation uncertainty; abstain without a
+    supported feasible sequence.
+  oracle: null
+  tolerance: null
+  split_policy: Split by independent media preparation blocks and lock candidate ranking before confirmation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0257
+  instance_id: SQI-0257
+  dataset_ref: null
+  eligibility: Require endpoint-independent phase landmarks, prespecified lags and volume and viable-cell exposure
+    data.
+  analysis_plan: Estimate a phase-by-glutamine contrast with within-run dependence and assess sensitivity to
+    prior exposure.
+  expected_output: Phase-specific associations and their difference with uncertainty
+  metric: Interaction contrast and within-phase common support
+  acceptance_criterion: Report interval uncertainty and identify confounding from prior exposure or unsupported
+    phase comparisons.
+  oracle: null
+  tolerance: null
+  split_policy: Keep observations from the same run together and confirm on independent blocks.
+  execution_status: planned
+  oracle_status: not-materialized
