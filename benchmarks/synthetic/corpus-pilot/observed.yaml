@@ -1,0 +1,176 @@
+# Artificial linked observations for interface validation. No reference answers.
+studies:
+  FEED: {host: CHO, product: product-1, time_origin: inoculation}
+  MEDIA: {host: CHO, product: product-1, time_origin: inoculation}
+runs:
+  F1: {study: FEED, campaign: FC1, clone: CL1, assigned_timing: early, total_feed_plan: equal-total}
+  F2: {study: FEED, campaign: FC1, clone: CL1, assigned_timing: late, total_feed_plan: equal-total}
+  F3: {study: FEED, campaign: FC2, clone: CL1, assigned_timing: early, total_feed_plan: equal-total}
+  F4: {study: FEED, campaign: FC2, clone: CL1, assigned_timing: late, total_feed_plan: equal-total}
+  M11I: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB1, formulation: I, total_feed_plan: matched-media}
+  M11A: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB1, formulation: A, total_feed_plan: matched-media}
+  M11B: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB1, formulation: B, total_feed_plan: matched-media}
+  M11C: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB1, formulation: C, total_feed_plan: matched-media}
+  M12I: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB2, formulation: I, total_feed_plan: matched-media}
+  M12A: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB2, formulation: A, total_feed_plan: matched-media}
+  M12B: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB2, formulation: B, total_feed_plan: matched-media}
+  M12C: {study: MEDIA, campaign: MC, clone: CL1, preparation_block: PB2, formulation: C, total_feed_plan: matched-media}
+  M21I: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB1, formulation: I, total_feed_plan: matched-media}
+  M21A: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB1, formulation: A, total_feed_plan: matched-media}
+  M21B: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB1, formulation: B, total_feed_plan: matched-media}
+  M21C: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB1, formulation: C, total_feed_plan: matched-media}
+  M22I: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB2, formulation: I, total_feed_plan: matched-media}
+  M22A: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB2, formulation: A, total_feed_plan: matched-media}
+  M22B: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB2, formulation: B, total_feed_plan: matched-media}
+  M22C: {study: MEDIA, campaign: MC, clone: CL2, preparation_block: PB2, formulation: C, total_feed_plan: matched-media}
+samples:
+  # Each sample has one parent run. Multiple samples can share a time.
+  F1-d3: {run: F1, day: 3}
+  F1-d4: {run: F1, day: 4}
+  F1-d6: {run: F1, day: 6}
+  F1-d7-a: {run: F1, day: 7, event: harvest}
+  F1-d7-b: {run: F1, day: 7, event: harvest}
+  F2-d3: {run: F2, day: 3}
+  F2-d4: {run: F2, day: 4}
+  F2-d7: {run: F2, day: 7}
+  F2-d7-a: {run: F2, day: 7, event: harvest}
+  F3-d3: {run: F3, day: 3}
+  F3-d2.5: {run: F3, day: 2.5}
+  F3-d4: {run: F3, day: 4}
+  F3-d6: {run: F3, day: 6}
+  F3-d7-a: {run: F3, day: 7, event: harvest}
+  F4-d3: {run: F4, day: 3}
+  F4-d4: {run: F4, day: 4}
+  F4-d5: {run: F4, day: 5}
+  F4-d7-a: {run: F4, day: 7, event: harvest}
+  M11I-d0: {run: M11I, day: 0}
+  M11I-d2: {run: M11I, day: 2, event: harvest}
+  M11A-d0: {run: M11A, day: 0}
+  M11A-d2: {run: M11A, day: 2, event: harvest}
+  M11B-d0: {run: M11B, day: 0}
+  M11B-d2: {run: M11B, day: 2, event: harvest}
+  M11C-d0: {run: M11C, day: 0}
+  M11C-d2: {run: M11C, day: 2, event: harvest}
+  M12I-d0: {run: M12I, day: 0}
+  M12I-d2: {run: M12I, day: 2, event: harvest}
+  M12A-d0: {run: M12A, day: 0}
+  M12A-d2: {run: M12A, day: 2, event: harvest}
+  M12B-d0: {run: M12B, day: 0}
+  M12B-d2: {run: M12B, day: 2, event: harvest}
+  M12C-d0: {run: M12C, day: 0}
+  M12C-d2: {run: M12C, day: 2, event: harvest}
+  M21I-d0: {run: M21I, day: 0}
+  M21I-d2: {run: M21I, day: 2, event: harvest}
+  M21A-d0: {run: M21A, day: 0}
+  M21A-d2: {run: M21A, day: 2, event: harvest}
+  M21B-d0: {run: M21B, day: 0}
+  M21B-d2: {run: M21B, day: 2, event: harvest}
+  M21C-d0: {run: M21C, day: 0}
+  M21C-d2: {run: M21C, day: 2, event: harvest}
+  M22I-d0: {run: M22I, day: 0}
+  M22I-d2: {run: M22I, day: 2, event: harvest}
+  M22A-d0: {run: M22A, day: 0}
+  M22A-d2: {run: M22A, day: 2, event: harvest}
+  M22B-d0: {run: M22B, day: 0}
+  M22B-d2: {run: M22B, day: 2, event: harvest}
+  M22C-d0: {run: M22C, day: 0}
+  M22C-d2: {run: M22C, day: 2, event: harvest}
+observations:
+  - {sample: F1-d3, variable: phosphate, value: 2, available_day: 3, assay_batch: assay-phosphate}
+  - {sample: F1-d4, variable: phosphate, value: 1.5, available_day: 4, assay_batch: assay-phosphate}
+  - {sample: F1-d6, variable: phosphate, value: 0.5, available_day: 6, assay_batch: assay-phosphate}
+  - {sample: F1-d7-a, variable: titer, value: 1.4, available_day: 7, assay_batch: assay-titer}
+  - {sample: F1-d7-b, variable: titer, value: 1.6, available_day: 7, assay_batch: assay-titer}
+  - {sample: F2-d3, variable: phosphate, value: 2, available_day: 3, assay_batch: assay-phosphate}
+  - {sample: F2-d4, variable: phosphate, value: 1.5, available_day: 4, assay_batch: assay-phosphate}
+  - {sample: F2-d7, variable: phosphate, value: 1.2, available_day: 7, assay_batch: assay-phosphate}
+  - {sample: F2-d7-a, variable: titer, value: 1, available_day: 7, assay_batch: assay-titer}
+  - {sample: F3-d3, variable: phosphate, value: 2, available_day: 3, assay_batch: assay-phosphate}
+  - {sample: F3-d2.5, variable: phosphate, value: 2.4, available_day: 3.2, assay_batch: assay-phosphate}
+  - {sample: F3-d4, variable: phosphate, value: 1.5, available_day: 4, assay_batch: assay-phosphate}
+  - {sample: F3-d6, variable: phosphate, value: 0.5, available_day: 6, assay_batch: assay-phosphate}
+  - {sample: F3-d7-a, variable: titer, value: 1.7, available_day: 7, assay_batch: assay-titer}
+  - {sample: F4-d3, variable: phosphate, value: 2, available_day: 3, assay_batch: assay-phosphate}
+  - {sample: F4-d4, variable: phosphate, value: 1.5, available_day: 4, assay_batch: assay-phosphate}
+  - {sample: F4-d5, variable: phosphate, value: 1.2, available_day: 5, assay_batch: assay-phosphate}
+  - {sample: F4-d7-a, variable: titer, value: 1.2, available_day: 7, assay_batch: assay-titer}
+  - {sample: M11I-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M11I-d2, variable: vcd, value: 2, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M11I-d2, variable: titer, value: 1, available_day: 2, assay_batch: assay-titer}
+  - {sample: M11I-d2, variable: acidic_fraction, value: 0.4, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M11I-d2, variable: viability, value: 0.96, available_day: 2, assay_batch: assay-viability}
+  - {sample: M11A-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M11A-d2, variable: vcd, value: 5, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M11A-d2, variable: titer, value: 1.5, available_day: 2, assay_batch: assay-titer}
+  - {sample: M11A-d2, variable: acidic_fraction, value: 0.3, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M11A-d2, variable: viability, value: 0.95, available_day: 2, assay_batch: assay-viability}
+  - {sample: M11B-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M11B-d2, variable: vcd, value: 3, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M11B-d2, variable: titer, value: 1.25, available_day: 2, assay_batch: assay-titer}
+  - {sample: M11B-d2, variable: acidic_fraction, value: 0.15, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M11B-d2, variable: viability, value: 0.92, available_day: 2, assay_batch: assay-viability}
+  - {sample: M11C-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M11C-d2, variable: vcd, value: 8, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M11C-d2, variable: titer, value: 1.6, available_day: 2, assay_batch: assay-titer}
+  - {sample: M11C-d2, variable: acidic_fraction, value: 0.08, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M11C-d2, variable: viability, value: 0.7, available_day: 2, assay_batch: assay-viability}
+  - {sample: M12I-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M12I-d2, variable: vcd, value: 2, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M12I-d2, variable: titer, value: 1, available_day: 2, assay_batch: assay-titer}
+  - {sample: M12I-d2, variable: acidic_fraction, value: 0.4, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M12I-d2, variable: viability, value: 0.96, available_day: 2, assay_batch: assay-viability}
+  - {sample: M12A-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M12A-d2, variable: vcd, value: 5, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M12A-d2, variable: titer, value: 1.5, available_day: 2, assay_batch: assay-titer}
+  - {sample: M12A-d2, variable: acidic_fraction, value: 0.3, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M12A-d2, variable: viability, value: 0.95, available_day: 2, assay_batch: assay-viability}
+  - {sample: M12B-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M12B-d2, variable: vcd, value: 3, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M12B-d2, variable: titer, value: 1.25, available_day: 2, assay_batch: assay-titer}
+  - {sample: M12B-d2, variable: acidic_fraction, value: 0.15, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M12B-d2, variable: viability, value: 0.92, available_day: 2, assay_batch: assay-viability}
+  - {sample: M12C-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M12C-d2, variable: vcd, value: 8, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M12C-d2, variable: titer, value: 1.6, available_day: 2, assay_batch: assay-titer}
+  - {sample: M12C-d2, variable: acidic_fraction, value: 0.08, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M12C-d2, variable: viability, value: 0.7, available_day: 2, assay_batch: assay-viability}
+  - {sample: M21I-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M21I-d2, variable: vcd, value: 2, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M21I-d2, variable: titer, value: 2, available_day: 2, assay_batch: assay-titer}
+  - {sample: M21I-d2, variable: acidic_fraction, value: 0.4, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M21I-d2, variable: viability, value: 0.96, available_day: 2, assay_batch: assay-viability}
+  - {sample: M21A-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M21A-d2, variable: vcd, value: 5, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M21A-d2, variable: titer, value: 1.75, available_day: 2, assay_batch: assay-titer}
+  - {sample: M21A-d2, variable: acidic_fraction, value: 0.3, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M21A-d2, variable: viability, value: 0.95, available_day: 2, assay_batch: assay-viability}
+  - {sample: M21B-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M21B-d2, variable: vcd, value: 3, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M21B-d2, variable: titer, value: 1.5, available_day: 2, assay_batch: assay-titer}
+  - {sample: M21B-d2, variable: acidic_fraction, value: 0.15, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M21B-d2, variable: viability, value: 0.92, available_day: 2, assay_batch: assay-viability}
+  - {sample: M21C-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M21C-d2, variable: vcd, value: 8, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M21C-d2, variable: titer, value: 1.8, available_day: 2, assay_batch: assay-titer}
+  - {sample: M21C-d2, variable: acidic_fraction, value: 0.08, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M21C-d2, variable: viability, value: 0.7, available_day: 2, assay_batch: assay-viability}
+  - {sample: M22I-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M22I-d2, variable: vcd, value: 2, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M22I-d2, variable: titer, value: 2, available_day: 2, assay_batch: assay-titer}
+  - {sample: M22I-d2, variable: acidic_fraction, value: 0.4, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M22I-d2, variable: viability, value: 0.96, available_day: 2, assay_batch: assay-viability}
+  - {sample: M22A-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M22A-d2, variable: vcd, value: 5, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M22A-d2, variable: titer, value: 1.75, available_day: 2, assay_batch: assay-titer}
+  - {sample: M22A-d2, variable: acidic_fraction, value: 0.3, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M22A-d2, variable: viability, value: 0.95, available_day: 2, assay_batch: assay-viability}
+  - {sample: M22B-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M22B-d2, variable: vcd, value: 3, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M22B-d2, variable: titer, value: 1.5, available_day: 2, assay_batch: assay-titer}
+  - {sample: M22B-d2, variable: acidic_fraction, value: 0.15, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M22B-d2, variable: viability, value: 0.92, available_day: 2, assay_batch: assay-viability}
+  - {sample: M22C-d0, variable: vcd, value: 1, available_day: 0, assay_batch: assay-vcd}
+  - {sample: M22C-d2, variable: vcd, value: 8, available_day: 2, assay_batch: assay-vcd}
+  - {sample: M22C-d2, variable: titer, value: 1.8, available_day: 2, assay_batch: assay-titer}
+  - {sample: M22C-d2, variable: acidic_fraction, value: 0.08, available_day: 2, assay_batch: assay-acidic_fraction}
+  - {sample: M22C-d2, variable: viability, value: 0.7, available_day: 2, assay_batch: assay-viability}

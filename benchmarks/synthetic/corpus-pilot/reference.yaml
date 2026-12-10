@@ -1,0 +1,12 @@
+# Hand-calculated expectations for the public smoke fixture.
+# These are scorer inputs, separate from the demonstration analyst input.
+early_minus_late_g_L: 0.5
+censor_intervals:
+  F1: {state: interval, last_above_day: 4, first_below_day: 6}
+  F2: {state: right, last_above_day: 7, first_below_day: null}
+  F3: {state: interval, last_above_day: 4, first_below_day: 6}
+  F4: {state: right, last_above_day: 5, first_below_day: null}
+frontier: [A, B]
+within_clone_titer:
+  CL1: 0.5
+  CL2: -0.25

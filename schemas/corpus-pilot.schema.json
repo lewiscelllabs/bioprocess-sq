@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Four-case shared corpus pilot protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "catalog_commit", "portfolio_size", "status", "studies", "variables", "scenarios"],
+  "properties": {
+    "version": {"const": "0.1.0"},
+    "catalog_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "portfolio_size": {"type": "integer", "minimum": 4},
+    "status": {"const": "illustrative-design"},
+    "studies": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}},
+    "variables": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["unit", "min"],
+        "properties": {
+          "unit": {"type": "string", "minLength": 1},
+          "min": {"type": "number"},
+          "max": {"type": "number"}
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/scenario"}
+    }
+  },
+  "$defs": {
+    "id_array": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sqi", "eval", "study", "experimental_unit", "split_group", "partition", "required_variables", "output", "reference", "parameters", "scope", "gap"],
+      "properties": {
+        "sqi": {"type": "string", "pattern": "^SQI-[0-9]{4}$"},
+        "eval": {"type": "string", "pattern": "^EVAL-[0-9]{4}$"},
+        "study": {"type": "string", "minLength": 1},
+        "experimental_unit": {"const": "run"},
+        "split_group": {"enum": [null, "campaign", "preparation_block", "clone"]},
+        "partition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "development": {"$ref": "#/$defs/id_array"},
+            "confirmation": {"$ref": "#/$defs/id_array"}
+          }
+        },
+        "required_variables": {"$ref": "#/$defs/id_array"},
+        "output": {"enum": ["scalar_contrast", "event_time_distribution", "candidate_set", "grouped_contrasts"]},
+        "reference": {"type": "string", "minLength": 1},
+        "parameters": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": ["string", "number"]}
+        },
+        "scope": {"type": "string", "minLength": 1},
+        "gap": {"type": "string", "minLength": 1}
+      },
+      "if": {"properties": {"split_group": {"type": "string"}}},
+      "then": {"properties": {"partition": {"required": ["development", "confirmation"]}}},
+      "else": {"properties": {"partition": {"maxProperties": 0}}}
+    }
+  }
+}

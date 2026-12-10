@@ -1,0 +1,62 @@
+version: 0.1.0
+catalog_commit: 3c56f45b1c406a81ca28f75d1e4b554846813a81
+portfolio_size: 222
+status: illustrative-design
+studies:
+  FEED: Assigned feed timing and longitudinal observations from shared runs
+  MEDIA: Blocked formulation comparison on same-product clones
+variables:
+  titer: {unit: g/L, min: 0}
+  phosphate: {unit: umol/L, min: 0}
+  vcd: {unit: '10^6 cells/mL', min: 0}
+  acidic_fraction: {unit: '1', min: 0, max: 1}
+  viability: {unit: '1', min: 0, max: 1}
+scenarios:
+  - sqi: SQI-0099
+    eval: EVAL-0099
+    study: FEED
+    split_group: null
+    partition: {}
+    experimental_unit: run
+    required_variables: [titer]
+    output: scalar_contrast
+    reference: early_minus_late_g_L
+    parameters: {test_arm: early, comparator_arm: late}
+    scope: Harvest titer under assigned timing and a shared total-feed plan
+    gap: Toy fixture exercises the join and contrast. Full design needs eight independent runs per arm.
+  - sqi: SQI-0217
+    eval: EVAL-0217
+    study: FEED
+    split_group: campaign
+    partition: {development: [FC1], confirmation: [FC2]}
+    experimental_unit: run
+    required_variables: [phosphate]
+    output: event_time_distribution
+    reference: censor_intervals
+    parameters: {origin_day: 3, horizon_day: 7, threshold: 1}
+    scope: Day-3 landmark forecast of phosphate depletion by day 7
+    gap: Toy fixture exercises cutoff and label construction. Scoring and precision require more campaigns.
+  - sqi: SQI-0221
+    eval: EVAL-0221
+    study: MEDIA
+    split_group: preparation_block
+    partition: {development: [PB1], confirmation: [PB2]}
+    experimental_unit: run
+    required_variables: [vcd, acidic_fraction, viability]
+    output: candidate_set
+    reference: frontier
+    parameters: {viability_floor: 0.9, window_start_day: 0, window_end_day: 2}
+    scope: Feasible nondominated formulations on integrated growth and acidic charge fraction
+    gap: Toy fixture checks point membership. Independent blocks and uncertainty rules need qualification.
+  - sqi: SQI-0222
+    eval: EVAL-0222
+    study: MEDIA
+    split_group: clone
+    partition: {development: [CL1], confirmation: [CL2]}
+    experimental_unit: run
+    required_variables: [titer]
+    output: grouped_contrasts
+    reference: within_clone_titer
+    parameters: {candidate: A, incumbent: I}
+    scope: Candidate-versus-incumbent harvest titer by same-product clone
+    gap: Toy fixture shows differing effects. Independent clone count and precision need qualification.

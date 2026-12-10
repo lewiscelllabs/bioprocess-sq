@@ -2,6 +2,10 @@
 
 Synthetic fixtures, documented expected outputs, reproducible evaluation procedures and results. Experimental datasets should be referenced with provenance and access conditions. Synthetic correctness does not establish real-world scientific validity.
 
+The [four-case shared corpus design](../docs/shared-corpus-pilot.md) uses two linked
+studies to exercise the proposal for #55. Its small design fixture has separate
+analyst and reference records.
+
 ## Benchmark Explorer manifests and evidence
 
 The optional dataset metadata in [datasets.yaml](datasets.yaml) describes this
