@@ -627,7 +627,8 @@ async function test() {
         const benchmarkSearch = benchmark.getByRole("searchbox");
         await page.getByRole("link", {name: "Open Benchmark Explorer"}).click();
         assert.equal(page.url(), url + "#benchmark");
-        assert.equal(await benchmark.locator("#benchmark-count").textContent(), "25 matching datasets");
+        const datasetCount = Object.values(index.benchmark.datasets).filter(dataset => dataset.available).length;
+        assert.equal(await benchmark.locator("#benchmark-count").textContent(), datasetCount + " matching datasets");
         assert.equal(await benchmark.locator(".benchmark-dataset").count(), 12);
         assert.equal(await benchmark.locator("#benchmark-results > [id^=benchmark-EVAL]").count(), 0);
         await assertBenchmarkOverview(page, index);
@@ -642,7 +643,9 @@ async function test() {
         await page.keyboard.press("Space");
         assert.equal(await benchmark.getByRole("button", {name: "Coverage gaps", exact: true}).getAttribute("aria-pressed"), "true");
         await benchmark.getByRole("button", {name: /Planned evaluations:/}).click();
-        assert.equal(await benchmark.locator("#benchmark-count").textContent(), "197 matching evaluations");
+        const plannedCount = index.benchmark.evaluations.filter(entry =>
+            entry.evaluation.execution_status === "planned").length;
+        assert.equal(await benchmark.locator("#benchmark-count").textContent(), plannedCount + " matching evaluations");
         await benchmark.getByRole("button", {name: "Show more"}).click();
         assert.equal(await benchmark.locator("#benchmark-results > details").count(), 24);
         await benchmark.getByRole("button", {name: "Datasets", exact: true}).click();
