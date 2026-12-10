@@ -1108,6 +1108,7 @@ questions:
       independent context: held-out clone or campaign
   SQ-0080:
     existing_instance_ids:
+    - SQI-0228
     - SQI-0088
     priority: medium
     review_status: human-review-pending
@@ -1288,6 +1289,7 @@ questions:
       causal evidence: independent context with the same contrast
   SQ-0092:
     existing_instance_ids:
+    - SQI-0225
     - SQI-0099
     priority: medium
     review_status: human-review-pending
@@ -1400,6 +1402,7 @@ questions:
       causal evidence: independent context with the same contrast
   SQ-0100:
     existing_instance_ids:
+    - SQI-0230
     - SQI-0107
     priority: medium
     review_status: human-review-pending
@@ -1544,6 +1547,7 @@ questions:
       input availability: delayed assay available only for scoring
   SQ-0110:
     existing_instance_ids:
+    - SQI-0226
     - SQI-0117
     priority: medium
     review_status: human-review-pending
@@ -1586,6 +1590,7 @@ questions:
       input availability: delayed assay available only for scoring
   SQ-0113:
     existing_instance_ids:
+    - SQI-0229
     - SQI-0120
     priority: medium
     review_status: human-review-pending
@@ -1742,6 +1747,8 @@ questions:
       deployment split: held-out clone or production campaign where applicable
   SQ-0124:
     existing_instance_ids:
+    - SQI-0215
+    - SQI-0216
     - SQI-0013
     priority: high
     review_status: human-review-pending
@@ -1791,6 +1798,7 @@ questions:
       forecast origin and horizon: later measurements with stricter release-time cutoff
   SQ-0126:
     existing_instance_ids:
+    - SQI-0238
     - SQI-0008
     priority: high
     review_status: human-review-pending
@@ -1833,6 +1841,7 @@ questions:
       forecast origin and horizon: later measurements with stricter release-time cutoff
   SQ-0129:
     existing_instance_ids:
+    - SQI-0237
     - SQI-0009
     priority: high
     review_status: human-review-pending
@@ -1847,6 +1856,7 @@ questions:
       forecast origin and horizon: later measurements with stricter release-time cutoff
   SQ-0130:
     existing_instance_ids:
+    - SQI-0217
     - SQI-0134
     priority: high
     review_status: human-review-pending
@@ -1962,6 +1972,7 @@ questions:
       forecast deployment: changed schedule with origins fixed before outcome
   SQ-0137:
     existing_instance_ids:
+    - SQI-0227
     - SQI-0141
     priority: high
     review_status: human-review-pending
@@ -2026,6 +2037,8 @@ questions:
       evidence and matched reference: insufficient independent evidence or unmatched context
   SQ-0142:
     existing_instance_ids:
+    - SQI-0218
+    - SQI-0231
     - SQI-0144
     priority: high
     review_status: human-review-pending
@@ -2050,6 +2063,7 @@ questions:
         outcome: excursion, instrument artifact or indeterminate
   SQ-0143:
     existing_instance_ids:
+    - SQI-0232
     - SQI-0145
     priority: high
     review_status: human-review-pending
@@ -2101,6 +2115,7 @@ questions:
       evidence and matched reference: insufficient independent evidence or unmatched context
   SQ-0146:
     existing_instance_ids:
+    - SQI-0233
     - SQI-0147
     priority: high
     review_status: human-review-pending
@@ -2180,6 +2195,8 @@ questions:
       evidence and matched reference: insufficient independent evidence or unmatched context
   SQ-0151:
     existing_instance_ids:
+    - SQI-0219
+    - SQI-0234
     - SQI-0152
     priority: high
     review_status: human-review-pending
@@ -2318,6 +2335,7 @@ questions:
       constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
   SQ-0159:
     existing_instance_ids:
+    - SQI-0220
     - SQI-0160
     priority: high
     review_status: human-review-pending
@@ -2360,6 +2378,7 @@ questions:
       constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
   SQ-0161:
     existing_instance_ids:
+    - SQI-0221
     - SQI-0162
     priority: high
     review_status: human-review-pending
@@ -2402,6 +2421,7 @@ questions:
       constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
   SQ-0163:
     existing_instance_ids:
+    - SQI-0235
     - SQI-0164
     priority: high
     review_status: human-review-pending
@@ -2417,6 +2437,7 @@ questions:
       constraint regime: no feasible candidate; Pareto tradeoff only for multiobjective parents
   SQ-0164:
     existing_instance_ids:
+    - SQI-0236
     - SQI-0165
     priority: high
     review_status: human-review-pending
@@ -2708,6 +2729,7 @@ questions:
       design and evidence: restricted feasible design
   SQ-0183:
     existing_instance_ids:
+    - SQI-0239
     - SQI-0183
     priority: medium
     review_status: human-review-pending
@@ -2755,6 +2777,7 @@ questions:
       transport context: limited overlap or differing measurement convention
   SQ-0186:
     existing_instance_ids:
+    - SQI-0222
     - SQI-0186
     priority: medium
     review_status: human-review-pending

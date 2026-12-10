@@ -1,0 +1,1021 @@
+{
+  "binding_differences": [],
+  "findings": [
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0088",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0228",
+          "EVAL-0088"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0080",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0228",
+      "record_id": "SQI-0228",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0099",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0225",
+          "EVAL-0099"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0092",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0225",
+      "record_id": "SQI-0225",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0107",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0230",
+          "EVAL-0107"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0100",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0230",
+      "record_id": "SQI-0230",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0117",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0226",
+          "EVAL-0117"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0110",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0226",
+      "record_id": "SQI-0226",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0120",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0229",
+          "EVAL-0120"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0113",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0229",
+      "record_id": "SQI-0229",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0008",
+        "different_fields": [
+          "bindings.target",
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0238",
+          "EVAL-0008"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0126",
+        "unresolved_fields": [
+          {
+            "field": "bindings.baseline",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.horizon_day",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.host",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.inputs_days",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.mode",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.origin_day",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.test_runs",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.train_runs",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.unit",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0238",
+      "record_id": "SQI-0238",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0009",
+        "different_fields": [
+          "bindings.target",
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0237",
+          "EVAL-0009"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0129",
+        "unresolved_fields": [
+          {
+            "field": "bindings.baseline",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.harvest_day",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.host",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.mode",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.origin_day",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.predictor",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.test_runs",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.train_runs",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0237",
+      "record_id": "SQI-0237",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0141",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0227",
+          "EVAL-0141"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0137",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0227",
+      "record_id": "SQI-0227",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0144",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0231",
+          "EVAL-0144"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0142",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0231",
+      "record_id": "SQI-0231",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0218",
+        "different_fields": [
+          "bindings.comparator",
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0231",
+          "EVAL-0218"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0142",
+        "unresolved_fields": [
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.mode",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.outcome",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.signal",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.window",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0231",
+      "record_id": "SQI-0231",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0145",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0232",
+          "EVAL-0145"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0143",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0232",
+      "record_id": "SQI-0232",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0147",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0233",
+          "EVAL-0147"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0146",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0233",
+      "record_id": "SQI-0233",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0152",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0234",
+          "EVAL-0152"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0151",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0234",
+      "record_id": "SQI-0234",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0219",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0234",
+          "EVAL-0219"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0151",
+        "unresolved_fields": [
+          {
+            "field": "bindings.candidate_causes",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.failure",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.independent_evidence",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.mode",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.reference",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0234",
+      "record_id": "SQI-0234",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0164",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0235",
+          "EVAL-0164"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0163",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0235",
+      "record_id": "SQI-0235",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0165",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0236",
+          "EVAL-0165"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0164",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0236",
+      "record_id": "SQI-0236",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    },
+    {
+      "category": "scientific",
+      "evidence": {
+        "candidate_id": "SQI-0183",
+        "different_fields": [
+          "evaluation.acceptance_criterion",
+          "evaluation.analysis_plan",
+          "evaluation.eligibility",
+          "evaluation.expected_output",
+          "evaluation.metric",
+          "evaluation.split_policy"
+        ],
+        "evaluation_ids": [
+          "EVAL-0239",
+          "EVAL-0183"
+        ],
+        "matching_fields": [],
+        "parent_id": "SQ-0183",
+        "unresolved_fields": [
+          {
+            "field": "bindings.comparator",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.context",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.design",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.scenario",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target",
+            "reason": "absent-on-one-side"
+          },
+          {
+            "field": "bindings.target_task",
+            "reason": "absent-on-one-side"
+          }
+        ]
+      },
+      "id": "SQI-0239",
+      "record_id": "SQI-0239",
+      "rule": "sqi-insufficient-comparison",
+      "severity": "review",
+      "suggested_action": "Reconcile the binding fields or complete the evaluation before adjudicating.",
+      "tool": {
+        "name": "scientific-review-preflight",
+        "version": 1
+      },
+      "uncertainty": "review-required"
+    }
+  ],
+  "pairs_compared": 17
+}

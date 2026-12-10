@@ -3842,3 +3842,212 @@ evaluations:
     confirmation outcomes.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0225
+  instance_id: SQI-0225
+  dataset_ref: null
+  eligibility: randomize schedules within inoculation blocks
+  analysis_plan: Estimate the run-level difference in day-5 fractions using blocked inference. Individual cells
+    quantify each run fraction.
+  expected_output: run-level fraction difference and interval
+  metric: run-level fraction difference and interval
+  acceptance_criterion: Separately report labeling and biological uncertainty; claim an effect only when the
+    prespecified interval excludes zero.
+  oracle: null
+  tolerance: null
+  split_policy: Hold entire inoculation blocks together.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0226
+  instance_id: SQI-0226
+  dataset_ref: null
+  eligibility: Run spectra have acquisition timestamps and reference draws on irregular schedules
+  analysis_plan: Score frozen predictions at reserved assay times. Restrict predictors to spectra acquired
+    and available by each query.
+  expected_output: run-weighted MAE in g/L against concurrent reference
+  metric: run-weighted MAE in g/L against concurrent reference
+  acceptance_criterion: Compare with the last available assay baseline and report errors by time since last
+    reference.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out whole production runs and hide reserved assay values until scoring.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0227
+  instance_id: SQI-0227
+  dataset_ref: null
+  eligibility: Use independent CHO perfusion runs with identical cutoff and endpoint availability for both
+    arms
+  analysis_plan: Compare paired held-out errors using molecular results returned by the cutoff.
+  expected_output: paired improvement in run-level VCD error
+  metric: paired improvement in run-level VCD error
+  acceptance_criterion: Report paired intervals and characterize sensitivity to assay latency.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out whole campaigns and fix available inputs before scoring.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0228
+  instance_id: SQI-0228
+  dataset_ref: null
+  eligibility: Use the same product and aligned harvest assay; include independent production runs
+  analysis_plan: Estimate prespecified protein associations with aggregate fraction while accounting for campaign
+    clustering.
+  expected_output: adjusted association estimates and multiplicity-aware intervals
+  metric: adjusted association estimates and multiplicity-aware intervals
+  acceptance_criterion: Report common support and unstable estimates; interpret as associations.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve whole campaigns to check directional replication.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0229
+  instance_id: SQI-0229
+  dataset_ref: null
+  eligibility: Use paired aliquots and measure capture efficiency across culture phases
+  analysis_plan: Estimate state fractions from single-cell expression; check bias against orthogonal labels.
+  expected_output: absolute fraction error by time and phase
+  metric: absolute fraction error by time and phase
+  acceptance_criterion: Report error and bias separately by phase with run-level uncertainty.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out whole runs including all cells and time points.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0230
+  instance_id: SQI-0230
+  dataset_ref: null
+  eligibility: Use temporally aligned exchange and tracer measurements around the predeclared transition
+  analysis_plan: Fit candidate flux trajectories and test whether the available observations discriminate them.
+  expected_output: identified flux-change directions or feasible ranges
+  metric: identified flux-change directions or feasible ranges
+  acceptance_criterion: Report unresolved mechanisms where distinct flux trajectories explain the evidence.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve independent runs for confirmation of predicted exchange trajectories.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0231
+  instance_id: SQI-0231
+  dataset_ref: null
+  eligibility: Require a process-matrix change with a timestamped independent glucose measurement
+  analysis_plan: Compare both traces, audit reference uncertainty, and classify true excursion, artifact, or
+    unresolved.
+  expected_output: agreement with independent adjudication
+  metric: agreement with independent adjudication
+  acceptance_criterion: Require independent assay support at the relevant time before declaring depletion or
+    artifact.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve entire runs, with adjudication separate from predictor review.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0232
+  instance_id: SQI-0232
+  dataset_ref: null
+  eligibility: Require synchronized mass balance and planned event logs, with failure defined before inspection
+  analysis_plan: Estimate association using delivered mass discrepancies from load-cell evidence rather than
+    controller command alone.
+  expected_output: matched association and uncertainty
+  metric: matched association and uncertainty
+  acceptance_criterion: Report missing or unresolvable delivery discrepancies and avoid causal interpretation.
+  oracle: null
+  tolerance: null
+  split_policy: Keep matched sets and preparation lots in one partition.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0233
+  instance_id: SQI-0233
+  dataset_ref: null
+  eligibility: Require comparable harvest analytics and aligned preharvest process and metabolite observations
+  analysis_plan: Assess group differences in prespecified osmolality and metabolite trajectories with matching
+    preserved.
+  expected_output: matched group contrasts with uncertainty
+  metric: matched group contrasts with uncertainty
+  acceptance_criterion: Report incremental discrimination beyond process context with failed-run prevalence
+    explicit.
+  oracle: null
+  tolerance: null
+  split_policy: Separate whole campaigns and preserve matched sets.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0234
+  instance_id: SQI-0234
+  dataset_ref: null
+  eligibility: Require chronological evidence plus an independent cell-count series and an adjudicated correction
+    or repeat study
+  analysis_plan: Rank hypotheses by consistency with time ordering, independent counts and corrective evidence.
+  expected_output: hypothesis ranking and conflicting evidence
+  metric: hypothesis ranking and conflicting evidence
+  acceptance_criterion: Allow unresolved ranking when independent evidence cannot separate explanations.
+  oracle: null
+  tolerance: null
+  split_policy: Use independent runs for confirmation and blind the ranker to adjudication.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0235
+  instance_id: SQI-0235
+  dataset_ref: null
+  eligibility: Require overlapping formulations within clone-by-scale contexts and prespecified context weights
+  analysis_plan: Estimate context-specific means and aggregate with locked weights; report unsupported contexts.
+  expected_output: weighted titer ranking and context uncertainty
+  metric: weighted titer ranking and context uncertainty
+  acceptance_criterion: Confirm the top formulation on independent preparations across the target contexts.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve entire preparation blocks in each represented context.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0236
+  instance_id: SQI-0236
+  dataset_ref: null
+  eligibility: Require measured composition variation from independent preparation blocks
+  analysis_plan: Estimate formulation-specific titer spread with a common covariance model and inspect rank
+    sensitivity.
+  expected_output: titer variance attributable to the prespecified composition variation
+  metric: titer variance attributable to the prespecified composition variation
+  acceptance_criterion: Require independent preparation blocks to verify the stated tolerance ranking.
+  oracle: null
+  tolerance: null
+  split_policy: Keep all runs from each preparation block together.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0237
+  instance_id: SQI-0237
+  dataset_ref: null
+  eligibility: Use same-product runs with confirmed harvest assays; lock forecast origin before feature extraction
+  analysis_plan: Fit on observations available by day 4 and score forecasts against held-out harvest fractions.
+  expected_output: run-level absolute error in percentage points
+  metric: run-level absolute error in percentage points
+  acceptance_criterion: Report error relative to the lot-mean baseline and separately for delayed-input runs.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out full manufacturing campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0238
+  instance_id: SQI-0238
+  dataset_ref: null
+  eligibility: Require aligned feed records and lactate assays with documented availability times
+  analysis_plan: Evaluate predictions issued just after the transition using only observations available then.
+  expected_output: paired absolute error versus persistence
+  metric: paired absolute error versus persistence
+  acceptance_criterion: Report performance by direction of lactate change and uncertainty across runs.
+  oracle: null
+  tolerance: null
+  split_policy: Group all forecast origins within each run and hold out campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0239
+  instance_id: SQI-0239
+  dataset_ref: null
+  eligibility: Use fully observed audit runs with actual assay availability to emulate each sampling schedule
+  analysis_plan: Freeze each schedule and forecast model on development runs and emulate deployment on held-out
+    runs.
+  expected_output: samples per run and run-weighted forecast error
+  metric: samples per run and run-weighted forecast error
+  acceptance_criterion: Choose the smallest schedule within the prespecified error tolerance and report ties.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out entire campaigns, keeping all schedule emulations of a run together.
+  execution_status: planned
+  oracle_status: not-materialized
