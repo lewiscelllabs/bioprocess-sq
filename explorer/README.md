@@ -40,7 +40,7 @@ A supplied index with a mismatched input digest, revision, format, or vector int
 
 ## Retrieval benchmark
 
-Run `node tests/catalog_explorer.cjs` after building the explorer. It reports embedded index size, warmed per-query Node latency, and Recall@5 for the six original lexical fixtures and four curated paraphrases. Two paraphrases share no words with their canonical question. These targeted regression fixtures measure expected behavior on this catalog snapshot. Representative query accuracy still needs independent evaluation.
+Run `node tests/catalog_explorer.cjs` after building the explorer. It reports embedded index size, warmed per-query Node latency, and Recall@5 for the six original lexical fixtures and four curated paraphrases. Two paraphrases share no words with their canonical question. Hybrid search must return each expected SQ in its top five. Failures list the query, expected SQ and returned IDs. Queries specify the scientific intent so related questions can coexist as the catalog grows. Lexical recall on the paraphrases is reported as a diagnostic. Representative query accuracy still needs independent evaluation.
 
 ## GitHub Pages release
 

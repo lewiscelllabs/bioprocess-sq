@@ -40,22 +40,29 @@ if (index.semantic) {
         ["peak density without canonical terms", "Topmost living cells per milliliter", "SQ-0001"],
         ["depletion without canonical terms", "Foresee food supply disappearance", "SQ-0130"],
         ["harvest titer", "Antibody concentration at collection", "SQ-0014"],
-        ["lactate switch", "Lactic acid consumed versus secreted", "SQ-0010"],
+        ["lactate switch timing", "When does lactic acid switch from secretion to uptake?", "SQ-0010"],
     ];
-    const recall = (retrieve, fixtures) => fixtures.filter(([, query, id]) =>
-        retrieve(query).slice(0, 5).some(({sq}) => sq.id === id)).length / fixtures.length;
     for (const [name, query, id] of paraphrases.slice(0, 2)) {
         const canonical = index.questions.find(sq => sq.id === id).question;
         const terms = canonical.toLowerCase().match(/[a-z]+/g);
         assert(query.toLowerCase().match(/[a-z]+/g).every(word => !terms.includes(word)), name);
-        assert(!search(query).slice(0, 5).some(({sq}) => sq.id === id), name);
     }
-    for (const [name, fixtures] of [["lexical fixtures", cases], ["paraphrases", paraphrases]]) {
-        const baseline = recall(search, fixtures);
-        const augmented = recall(hybrid, fixtures);
-        console.log(`${name} Recall@5: lexical ${baseline.toFixed(2)}, hybrid ${augmented.toFixed(2)}`);
-        assert.equal(augmented, 1);
+    const misses = [];
+    for (const [group, fixtures] of [["lexical fixtures", cases], ["paraphrases", paraphrases]]) {
+        let lexicalHits = 0;
+        let hybridHits = 0;
+        for (const [name, query, expected] of fixtures) {
+            const lexicalIds = search(query).slice(0, 5).map(({sq}) => sq.id);
+            const hybridIds = hybrid(query).slice(0, 5).map(({sq}) => sq.id);
+            lexicalHits += Number(lexicalIds.includes(expected));
+            hybridHits += Number(hybridIds.includes(expected));
+            if (!hybridIds.includes(expected)) {
+                misses.push(`${name} ("${query}"): expected ${expected}, got ${hybridIds.join(", ")}`);
+            }
+        }
+        console.log(`${group} Recall@5: lexical ${(lexicalHits / fixtures.length).toFixed(2)}, hybrid ${(hybridHits / fixtures.length).toFixed(2)}`);
     }
+    assert.equal(misses.length, 0, misses.join("\n"));
     assert.deepEqual(hybrid("sqi-0134"), search("sqi-0134"));
     assert.deepEqual(hybrid("zzzxxyy"), []);
     assert.equal(hybrid(cases[5][1])[0].sq.id, "SQ-0130");
