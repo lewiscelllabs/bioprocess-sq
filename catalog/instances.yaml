@@ -4284,7 +4284,7 @@ instances:
   evaluation_id: EVAL-0243
 - id: SQI-0244
   question_id: SQ-0147
-  question: Seed-branch defects versus vessel-specific failures
+  question: Separate seed-branch defects from vessel-specific failures
   binding_notes: passage and inoculum viability can agree with plan while inherited changes are shared across
     descendant cultures.
   bindings:
@@ -4331,7 +4331,7 @@ instances:
   evaluation_id: EVAL-0246
 - id: SQI-0247
   question_id: SQ-0148
-  question: Contamination versus stress with indeterminate microbiology
+  question: Distinguish contamination from stress with indeterminate microbiology
   binding_notes: a classifier evaluated only on clean labels does not address conflicting evidence or verification
     bias.
   bindings:
@@ -4375,7 +4375,7 @@ instances:
   evaluation_id: EVAL-0249
 - id: SQI-0250
   question_id: SQ-0054
-  question: Conditional amino-acid substitution within a fixed-total mixture
+  question: Glutamine-to-asparagine substitution at fixed total concentration
   binding_notes: closed-mixture coefficients are otherwise aliased and silently change the implied comparator.
   bindings:
     context: CHO fed-batch with measured basal-medium composition and common feed
@@ -4596,7 +4596,7 @@ instances:
   evaluation_id: EVAL-0263
 - id: SQI-0264
   question_id: SQ-0010
-  question: Lactate exchange reversal across a volume-changing feed
+  question: Time of switch from lactate secretion to consumption across a volume-changing feed
   binding_notes: a dilution-driven decline can mimic consumption; the original constant-volume sign rule lacks
     this ambiguity.
   bindings:
