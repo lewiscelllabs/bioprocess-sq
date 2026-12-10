@@ -3807,3 +3807,38 @@ evaluations:
     a clone in the same partition.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0223
+  instance_id: SQI-0223
+  dataset_ref: null
+  eligibility: Run both formulations within each inoculation block with the same feed and assay timing.
+  analysis_plan: Estimate the block-adjusted difference and its 90% confidence interval. Apply two one-sided
+    tests at alpha 0.05.
+  expected_output: Adjusted difference, 90% interval, prespecified margin and equivalence disposition
+  metric: Confidence interval containment within prespecified bounds
+  acceptance_criterion: Declare equivalence only when the interval lies strictly inside both bounds. Report
+    other outcomes without claiming equivalence.
+  oracle: null
+  tolerance: null
+  split_policy: Keep whole inoculation blocks together for any independent confirmation. Lock the margin before
+    examining candidate outcomes.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0224
+  instance_id: SQI-0224
+  dataset_ref: null
+  eligibility: Use a fixed clone and feed. Measure both constraint outcomes on each evaluable run across independent
+    preparation blocks.
+  analysis_plan: Estimate expected titer and joint pass probability by formulation from development blocks.
+    Freeze the candidate ranking and verify the top candidate in independent blocks.
+  expected_output: Ranked feasible candidates, expected titer, joint pass estimates and uncertainty, or inconclusive
+    feasibility
+  metric: Expected titer among candidates with a confirmatory lower confidence bound above the probability
+    floor
+  acceptance_criterion: Select only if the lower confidence bound for joint pass probability meets the locked
+    floor on independent blocks. Otherwise report no confirmed feasible selection.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve whole medium preparation blocks for confirmation and freeze the candidate before inspecting
+    confirmation outcomes.
+  execution_status: planned
+  oracle_status: not-materialized

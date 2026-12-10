@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Audit all 48 baseline scientific question patterns and propose two media-design patterns with canonical questions, exemplar instances, and planned evaluations.
 
 - Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.
 

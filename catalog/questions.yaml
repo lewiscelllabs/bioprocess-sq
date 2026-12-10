@@ -4631,3 +4631,52 @@ questions:
     signature_status: provisional canonical signature; null means unbound or not adjudicated
   review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Added in
     gap review.'
+- id: SQ-0216
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids:
+  - formulation
+  - media-design
+  question: Is end-of-run viable-cell density equivalent between a candidate basal medium and its incumbent
+    within a prespecified practical margin?
+  pattern_ids:
+  - SQP-049
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: candidate-minus-incumbent mean end-of-run viable-cell density difference
+    experimental_unit: independently inoculated culture run
+    explanatory_variables: basal medium formulation
+    comparator: incumbent basal medium
+    temporal_scope: prespecified harvest
+    constraints: symmetric margin justified and locked from process criteria before unblinding
+    evidence_standard: matched randomized formulation comparison with a prespecified equivalence margin and
+      block-aware confidence interval
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: Advisory author and critic assessment in review/pattern-coverage-audit.md. Human review pending.
+- id: SQ-0217
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids:
+  - formulation
+  - media-design
+  question: Which feasible basal medium formulation maximizes expected harvest titer while meeting joint viability
+    and product-quality limits with a prespecified minimum probability?
+  pattern_ids:
+  - SQP-050
+  pattern_review_status: proposed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: expected harvest titer among formulations satisfying a joint future-run probability
+      constraint
+    experimental_unit: independent culture run nested within a medium preparation block
+    explanatory_variables: basal medium formulation
+    comparator: incumbent basal medium
+    temporal_scope: prespecified harvest
+    constraints: joint lower viability and upper aggregate-fraction limits locked before fitting
+    evidence_standard: independent preparation-block confirmation with predictive and estimation uncertainty
+      reported separately
+    signature_status: provisional canonical signature; null means unbound or not adjudicated
+  review_note: Advisory author and critic assessment in review/pattern-coverage-audit.md. Human review pending.

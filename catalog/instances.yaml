@@ -4218,3 +4218,37 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0222
+- id: SQI-0223
+  question_id: SQ-0216
+  question: Compare end-of-run viable-cell density for a candidate basal medium and incumbent in a blocked
+    same-clone CHO fed-batch study.
+  binding_notes: Prespecify limits before observing confirmatory outcomes.
+  bindings:
+    mode: CHO fed-batch
+    target: day-10 viable-cell density in million cells/mL
+    comparator: incumbent basal medium
+    margin: symmetric margin justified and locked from process criteria before unblinding
+  pattern_ids:
+  - SQP-049
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0223
+- id: SQI-0224
+  question_id: SQ-0217
+  question: Select a CHO fed-batch basal medium that maximizes expected day-10 titer subject to a joint harvest
+    viability and aggregate-fraction reliability requirement.
+  binding_notes: Prespecify limits before observing confirmatory outcomes.
+  bindings:
+    mode: CHO fed-batch
+    target: day-10 titer in g/L
+    constraints: joint lower viability and upper aggregate-fraction limits locked before fitting
+    probability: prespecified minimum future-run joint pass probability
+    comparator: incumbent formulation as reference
+    decision: choose from fixed candidate basal media
+  pattern_ids:
+  - SQP-050
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0224

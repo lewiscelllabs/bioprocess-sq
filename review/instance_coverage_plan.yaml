@@ -3152,3 +3152,30 @@ questions:
     remaining_gap:
       axis: evidence availability
       candidate_levels: *id023
+  SQ-0216:
+    existing_instance_ids:
+    - SQI-0223
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: candidate-minus-incumbent mean end-of-run viable-cell density difference
+    rationale: One initial exemplar binds the new analytical structure. Confirm distinct
+      contexts during scientific review.
+    remaining_gap:
+      axis: transfer across culture contexts
+      candidate_levels:
+      - different product and clone with independently justified criteria
+  SQ-0217:
+    existing_instance_ids:
+    - SQI-0224
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: expected harvest titer among formulations satisfying a joint future-run
+      probability constraint
+    rationale: One initial exemplar binds the new analytical structure. Confirm distinct
+      contexts during scientific review.
+    remaining_gap:
+      axis: transfer across culture contexts
+      candidate_levels:
+      - different product and clone with independently justified criteria
