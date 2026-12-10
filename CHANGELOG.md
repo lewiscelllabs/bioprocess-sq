@@ -3,6 +3,8 @@
 ## Unreleased
 - Add 40 protocol-only scientific question instances and linked evaluation plans across five coverage batches for #144.
 
+- Admit five canonical scientific questions and two patterns, and add six instances with planned evaluations for #150–#155.
+
 - Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.
 
 - Show seven-character commit SHAs in the explorer build header and Scientific Review, with the full SHA available in an offline disclosure.

@@ -4432,3 +4432,81 @@ evaluations:
   split_policy: Lock excursion definitions and evaluate on independent large-scale and scale-down runs.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0280
+  instance_id: SQI-0280
+  dataset_ref: null
+  eligibility: "Require independent runs from both hosts, qualified assay measurements and a matched growth phase. Freeze mapping and feature eligibility."
+  analysis_plan: "Estimate block-aware abundance contrasts with uncertainty and multiplicity control. Freeze effect thresholds and concordance rules before independent confirmation. Report layer-specific, discordant and unevaluable findings separately."
+  expected_output: "Within-layer effect estimates and intervals, replicated concordant features and mapping coverage."
+  metric: "Layer-specific log2 abundance contrast, directional replication and concordance among jointly measurable features."
+  acceptance_criterion: "Confirm effects in held-out balanced blocks under prespecified effect and multiplicity criteria. Report coverage and uncertainty even if no feature qualifies."
+  oracle: null
+  tolerance: null
+  split_policy: "Partition complete host-balanced culture and assay blocks. Keep pairs of assays and subsamples from one run together."
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0281
+  instance_id: SQI-0281
+  dataset_ref: null
+  eligibility: "Enroll independent runs before assignment. Require the common schedule and traceable measurement release and action records."
+  analysis_plan: "Estimate a blocked intention-to-treat contrast with run-level uncertainty. Prespecify shortfall, early-stop and missingness treatment. Report adherence and sensitivity to unobserved outcomes."
+  expected_output: "Integrated VCD contrast with uncertainty, trajectories by arm and adherence and missingness summaries."
+  metric: "Between-arm difference in integrated viable-cell density with run-level uncertainty."
+  acceptance_criterion: "Freeze eligibility, endpoint and analysis before outcome review. Confirm in independent blocks or report the result as inconclusive."
+  oracle: null
+  tolerance: null
+  split_policy: "Keep all observations from each run together and reserve complete preparation or campaign blocks for confirmation."
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0282
+  instance_id: SQI-0282
+  dataset_ref: null
+  eligibility: "Include independent runs in the original regime at the day-5 cutoff with prespecified evidence of no prior crossing and a documented assay schedule."
+  analysis_plan: "Forecast cumulative incidence by day 8. Treat supported crossings as interval-censored between qualifying assays. Treat harvest or rescue as competing only if it ends the original operating regime, and analyze incomplete follow-up separately. Prespecify sensitivity to unresolved event order."
+  expected_output: "Run-level horizon risk with calibration, uncertainty and crossing, competing-event and censored denominators."
+  metric: "Competing-risk horizon Brier score accommodating interval-censored and incomplete outcomes, plus calibration."
+  acceptance_criterion: "Compare against training-only cumulative incidence on identical held-out cases. Report grouped uncertainty and sensitivity to ordering and follow-up."
+  oracle: null
+  tolerance: null
+  split_policy: "Hold out complete campaigns before fitting or tuning. Freeze threshold, cutoff, horizon and event rules before scoring."
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0283
+  instance_id: SQI-0283
+  dataset_ref: null
+  eligibility: "Enroll initially eligible, individually identified cells with resolvable baseline state. Record last supported observation for later tracking losses."
+  analysis_plan: "Estimate cumulative incidence with competing events and interval-censored transition observations. Quantify uncertainty by culture run and assess bounds for ambiguous order and informative technical loss."
+  expected_output: "Cumulative incidence and uncertainty, event and loss counts, and sensitivity bounds."
+  metric: "Absolute incidence discrepancy against a blinded reference reconstruction, with run-level uncertainty."
+  acceptance_criterion: "Freeze agreement tolerance and reference criteria before confirmation. Report whether conclusions depend on ambiguous order or tracking loss."
+  oracle: null
+  tolerance: null
+  split_policy: "Develop label and event rules on independent development cultures. Hold out complete culture runs and keep all nested cells together."
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0284
+  instance_id: SQI-0284
+  dataset_ref: null
+  eligibility: "Require common product and culture protocol, eligibility at the first landmark, feasible harvest opportunities and release records. Specify terminal endpoint missingness handling."
+  analysis_plan: "Freeze models, policies and fallbacks. Randomize independent eligible runs within production blocks and estimate assigned-policy terminal mass and quality-failure contrasts with uncertainty. Report adherence and assess missingness and abort sensitivity."
+  expected_output: "Mean recovered mass and quality-failure risk by assigned policy with intervals and adherence."
+  metric: "Mean recovered mass contrast in grams and probability of terminal quality failure."
+  acceptance_criterion: "Require independently confirmed mass gain against both comparators and a prespecified upper uncertainty bound for quality-failure risk below the common limit. Report inconclusive or infeasible decisions."
+  oracle: null
+  tolerance: null
+  split_policy: "Develop policies on separate blocks and test frozen policies on independent confirmation blocks. Group all measurements by run."
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0285
+  instance_id: SQI-0285
+  dataset_ref: null
+  eligibility: "Include independent assigned runs across all four cells under a common protocol. Record endpoint availability, deviations and arm-level support."
+  analysis_plan: "Estimate the difference between the candidate-minus-reference feed contrasts in candidate and reference basal medium. Report block-aware uncertainty, cell means and support."
+  expected_output: "Additive interaction in g/L, confidence interval, arm means, within-basal feed contrasts and run counts."
+  metric: "Additive titer difference-in-differences in g/L with block-aware uncertainty."
+  acceptance_criterion: "Freeze the practical interaction margin before outcome review. Use the confirmation interval to distinguish interaction of practical size, equivalence within both margins or inconclusive evidence."
+  oracle: null
+  tolerance: null
+  split_policy: "Reserve independent complete preparation blocks for confirmation. Retain all run-level measurements with their assignment block."
+  execution_status: planned
+  oracle_status: not-materialized
