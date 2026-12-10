@@ -4183,3 +4183,95 @@ evaluations:
     from training in the double-cold regime.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0264
+  instance_id: SQI-0264
+  dataset_ref: null
+  eligibility: Require lactate assays bracketing the feed, volume and transfer records, feed lactate and quantified
+    measurement uncertainty.
+  analysis_plan: Correct changes in extracellular lactate inventory for input and withdrawals. Use a frozen
+    sustained sign criterion and report crossings that cannot be localized.
+  expected_output: Elapsed reversal interval with uncertainty and raw-slope disagreement
+  metric: Reference interval coverage and false crossings at feed events
+  acceptance_criterion: Report reversal support only when uncertainty resolves the sustained sign change.
+  oracle: null
+  tolerance: null
+  split_policy: Apply a fixed calculation to complete runs and reserve independent feed-event runs for verification.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0265
+  instance_id: SQI-0265
+  dataset_ref: null
+  eligibility: Require measured volume and viable density at adjacent timepoints and timestamped quantities
+    of removed cells.
+  analysis_plan: Convert VCD to viable-cell inventory, account for documented cell withdrawal and normalize
+    interval net accumulation by viable-cell exposure before taking the maximum.
+  expected_output: Maximum net specific growth rate and interval with uncertainty
+  metric: Agreement with independently reconciled cell balance
+  acceptance_criterion: State time resolution and correction uncertainty; leave the peak unresolved when missing
+    transfers compromise it.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze the interval rule and verify on independent complete runs with logged withdrawals.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0266
+  instance_id: SQI-0266
+  dataset_ref: null
+  eligibility: Require paired viable/dead counts, viable-cell exposure, bleed and an independent lysis estimate
+    or justified bounds.
+  analysis_plan: Reconcile dead-cell inventory with physical removals and lysis, then normalize by viable-cell
+    exposure. Report bounds if losses are only partially observed.
+  expected_output: Death rate estimate or identified bounds with loss components
+  metric: Balance residual and uncertainty or bound width
+  acceptance_criterion: Require independently supported loss terms for a point estimate.
+  oracle: null
+  tolerance: null
+  split_policy: Assess reproducibility in independent perfusion runs with a fixed interval definition.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0267
+  instance_id: SQI-0267
+  dataset_ref: null
+  eligibility: Require qualified glucose assays, viable-cell exposure and measured inlet, effluent and bleed
+    volumes and concentrations.
+  analysis_plan: Calculate inventory change and all recorded glucose transfers on a common time grid. Normalize
+    by integrated viable cells and trace uncertainty to each term.
+  expected_output: Interval uptake estimate and mass-balance closure diagnostics
+  metric: Glucose balance residual and uncertainty in specific uptake
+  acceptance_criterion: Report bounds or withhold a point estimate if material recovery is inadequate.
+  oracle: null
+  tolerance: null
+  split_policy: Confirm the frozen calculation on independent runs with complete transition records.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0268
+  instance_id: SQI-0268
+  dataset_ref: null
+  eligibility: Require calibrated gas flows and CO2 fractions, liquid inorganic carbon measurements and transfer
+    records across the interval.
+  analysis_plan: Use molar gas and liquid inventory balances on the same time basis, adjusting for liquid inputs
+    and outputs and propagating measurement uncertainty.
+  expected_output: Corrected rate and estimated contribution from the liquid inventory
+  metric: Balance closure and uncertainty in gas-only bias
+  acceptance_criterion: Report indeterminate evolution where measurements cannot distinguish accumulation from
+    evolution.
+  oracle: null
+  tolerance: null
+  split_policy: Verify the frozen balance in independent transition runs.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0269
+  instance_id: SQI-0269
+  dataset_ref: null
+  eligibility: Require time-aligned concurrent assays and an independent reference capable of flagging ambiguous
+    observations.
+  analysis_plan: Estimate present-state probabilities using information released through the landmark. Compare
+    with blinded reference and assess ambiguous or mixed states separately.
+  expected_output: State probability vector and abstention category
+  metric: Classwise calibration, balanced accuracy and abstention rate
+  acceptance_criterion: Report mixed-state support and abstain when reference resolution is insufficient.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out independent cultures and campaigns with all future samples excluded from inputs.
+  execution_status: planned
+  oracle_status: not-materialized

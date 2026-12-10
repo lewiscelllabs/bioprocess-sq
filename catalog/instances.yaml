@@ -4594,3 +4594,94 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0263
+- id: SQI-0264
+  question_id: SQ-0010
+  question: Lactate exchange reversal across a volume-changing feed
+  binding_notes: a dilution-driven decline can mimic consumption; the original constant-volume sign rule lacks
+    this ambiguity.
+  bindings:
+    context: CHO fed-batch with recorded feed and sampling events and predeclared event window
+    endpoint: First sustained production-to-consumption reversal in elapsed hours from inoculation
+    comparator: Net extracellular mass-balance sign versus raw lactate concentration slope
+  pattern_ids:
+  - SQP-002
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0264
+- id: SQI-0265
+  question_id: SQ-0003
+  question: Peak net specific growth with variable volume and cell withdrawal
+  binding_notes: concentration change can reflect volume change rather than net population growth.
+  bindings:
+    context: CHO fed-batch with feed additions and cell-containing sample withdrawals during a fixed growth
+      window
+    endpoint: Maximum interval net specific growth rate in inverse days
+    comparator: Viable cell-number balance with physical removal versus a density-only log slope
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0265
+- id: SQI-0266
+  question_id: SQ-0006
+  question: Specific death rate with lysis and perfusion bleed
+  binding_notes: dead-cell appearance can understate mortality where dead cells lyse or are removed.
+  bindings:
+    context: CHO perfusion with measurements over a prespecified late culture interval
+    endpoint: Specific death rate in inverse days from dead-cell appearance adjusted for measured disappearance
+    comparator: Dead-cell balance with measured lysis and bleed versus net dead-cell count change
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0266
+- id: SQI-0267
+  question_id: SQ-0011
+  question: Cell-specific glucose uptake through a perfusion transition
+  binding_notes: output flux and transient accumulation are material to the estimand in continuous exchange.
+  bindings:
+    context: CHO perfusion during a prespecified feed or bleed transition with synchronized concentration and
+      transfer records
+    endpoint: Net glucose uptake in pmol per viable cell per day over the transition window
+    comparator: Dynamic inventory and inlet/outlet balance versus a steady-state flow estimate
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0267
+- id: SQI-0268
+  question_id: SQ-0013
+  question: CO2 evolution through a dissolved-carbon inventory change
+  binding_notes: off-gas can include release of stored dissolved CO2, so gas loss and cellular evolution need
+    distinct evidence.
+  bindings:
+    context: Bicarbonate-buffered CHO culture during a prespecified pH transition
+    endpoint: Biological CO2 evolution rate in mmol/hour across the declared reactor boundary
+    comparator: Gas-only flux versus gas flux corrected for dissolved inorganic carbon inventory and liquid
+      transfers
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0268
+- id: SQI-0269
+  question_id: SQ-0107
+  question: Current mixed metabolic state at a culture-phase transition
+  binding_notes: binary endpoint classes can hide coexistence or model nonidentifiability that matters for
+    state assignment.
+  bindings:
+    context: CHO culture at a fixed growth-to-production transition landmark; concurrent process and extracellular
+      exchange readings
+    endpoint: Current metabolic exchange state including mixed or unresolved states
+    comparator: Independent contemporaneous tracer-informed reference, alongside binary reference-state discrimination
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0269
