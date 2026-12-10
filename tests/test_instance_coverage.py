@@ -1,4 +1,5 @@
 import csv
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -42,6 +43,25 @@ class InstanceCoverageTests(unittest.TestCase):
                 self.assertEqual(instance["bindings"], candidate["bindings"])
                 self.assertEqual(instance["evaluation_id"], candidate["evaluation_id"])
                 self.assertEqual(instance["design_status"], "protocol-only")
+
+    def test_admitted_ammonia_forecast_is_a_distinct_sibling(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "check_sqi_siblings.py")],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        )
+        report = json.loads(result.stdout)
+        matches = [
+            finding for finding in report["findings"]
+            if "SQI-0282" in {finding["record_id"], finding["evidence"]["candidate_id"]}
+        ]
+        for finding in matches:
+            self.assertEqual(finding["rule"], "sqi-insufficient-comparison", finding)
+        comparisons = matches + [
+            pair for pair in report["binding_differences"]
+            if "SQI-0282" in {pair["record_id"], pair["candidate_id"]}
+        ]
+        self.assertTrue(comparisons)
+        print("Admission #152 sibling comparisons:", comparisons)
 
     def test_validator_accepts_distinct_siblings_and_checks_links(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -4631,3 +4631,98 @@ questions:
     signature_status: provisional canonical signature; null means unbound or not adjudicated
   review_note: 'Author/critic pass: primary intent and pattern assigned; human scientific approval pending. Added in
     gap review.'
+- id: SQ-0218
+  scope: core-upstream
+  objective_id: comparison
+  domain_ids: ["omics"]
+  question: "Which RNA and protein features reproducibly differ between two parental CHO host lines under a common suspension culture context?"
+  pattern_ids: [SQP-043]
+  pattern_review_status: reviewed
+  review_status: pending
+  signature:
+    objective_id: comparison
+    target_or_estimand: "Host A minus host B per-feature log2 abundance contrasts with cross-layer direction concordance for uniquely mapped measurable features."
+    experimental_unit: "Independently initiated culture run nested within either of two named parental hosts."
+    explanatory_variables: "Parental host identity with balanced culture and assay blocks."
+    comparator: "Reference parental host under the same suspension process and matched growth phase."
+    temporal_scope: "Sample once in a prespecified comparable growth phase and assay both layers from the same run sample."
+    constraints: "Match cultivation protocol and sampling phase. Limit inference to the two named hosts under the common process."
+    evidence_standard: "Reproducible layer-specific contrasts and prespecified concordance in independent balanced run and assay blocks."
+    signature_status: Maintainer approved the admission route. Record-level review pending.
+  review_note: "Admission route approved by Kimberly Robasky on 2026-12-10 in GitHub issue #150."
+- id: SQ-0219
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids: ["feeding","process-control","growth"]
+  question: "How does assignment to alternative feasible history-dependent feed policies affect subsequent viable-cell density?"
+  pattern_ids: [SQP-010]
+  pattern_review_status: reviewed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: "Between-policy intention-to-treat difference in time-integrated viable-cell density over a fixed post-assignment window."
+    experimental_unit: "Independent culture run assigned to a complete policy at the common eligibility landmark."
+    explanatory_variables: "Assignment to a history-dependent feed policy mapping available observations to feasible actions."
+    comparator: "Second feasible policy with common measurement schedule, information availability and feed bounds."
+    temporal_scope: "Assign before the first decision. Observe a fixed decision and outcome window."
+    constraints: "Common fallback, terminal rules and feasible action bounds. Use measurements released by each cutoff."
+    evidence_standard: "Blocked randomized assignment and independent confirmation. Observational identification requires consistency, sequential exchangeability and positivity."
+    signature_status: Maintainer approved the admission route. Record-level review pending.
+  review_note: "Admission route approved by Kimberly Robasky on 2026-12-10 in GitHub issue #151."
+- id: SQ-0220
+  scope: core-upstream
+  objective_id: characterization
+  domain_ids: ["omics","growth","measurement"]
+  question: "Among initially proliferative cells at a prespecified culture landmark, what proportion first enter a low-proliferation state before the end of follow-up, death, or division ending individual identity?"
+  pattern_ids: [SQP-051]
+  pattern_review_status: reviewed
+  review_status: pending
+  signature:
+    objective_id: characterization
+    target_or_estimand: "Cumulative incidence of first low-proliferation entry before death or division within the observation horizon."
+    experimental_unit: "An individually tracked eligible cell nested within an independent culture run."
+    explanatory_variables: null
+    comparator: "No treatment contrast. Cross-sectional occupancy is contextual."
+    temporal_scope: "Follow eligible cells from a prespecified culture-phase landmark to a fixed horizon."
+    constraints: "Prespecify state labels. Treat death and first division as competing events for the original individual. Record technical loss separately."
+    evidence_standard: "Linked longitudinal identity, independent reference state labels and event records, culture-level uncertainty and sensitivity to unresolved event order."
+    signature_status: Maintainer approved the admission route. Record-level review pending.
+  review_note: "Admission route approved by Kimberly Robasky on 2026-12-10 in GitHub issue #153."
+- id: SQ-0221
+  scope: core-upstream
+  objective_id: optimization
+  domain_ids: ["productivity","product-quality","process-control"]
+  question: "Which feasible sequential harvest stop-or-wait policy maximizes expected recovered product mass subject to harvest quality constraints?"
+  pattern_ids: [SQP-052]
+  pattern_review_status: reviewed
+  review_status: pending
+  signature:
+    objective_id: optimization
+    target_or_estimand: "Expected recovered product mass under each complete stopping policy, subject to a prespecified terminal quality-failure risk bound."
+    experimental_unit: "Independent eligible production run with one irreversible harvest decision."
+    explanatory_variables: "Assigned stopping rule and time-stamped information released at eligible decision landmarks."
+    comparator: "Incumbent fixed-day rule and a prespecified single-landmark rule."
+    temporal_scope: "Make eligible decisions through a common terminal deadline. Measure mass and quality at actual harvest."
+    constraints: "Use feasible actions and released inputs. Enforce a common deadline and a prespecified terminal quality constraint."
+    evidence_standard: "Prospectively assign complete policies and confirm actual terminal outcomes in independent runs with assignment, adherence and release times recorded."
+    signature_status: Maintainer approved the admission route. Record-level review pending.
+  review_note: "Admission route approved by Kimberly Robasky on 2026-12-10 in GitHub issue #154."
+- id: SQ-0222
+  scope: core-upstream
+  objective_id: explanation
+  domain_ids: ["media-design","formulation","feeding","productivity"]
+  question: "What is the interaction effect of independently assigned intact basal and feed formulations on a specified culture outcome?"
+  pattern_ids: [SQP-045]
+  pattern_review_status: reviewed
+  review_status: pending
+  signature:
+    objective_id: explanation
+    target_or_estimand: "Causal additive basal-by-feed interaction on the prespecified outcome scale."
+    experimental_unit: "Independently assigned culture run within a preparation or inoculation block."
+    explanatory_variables: "Two intact basal media crossed with two intact feed formulations."
+    comparator: "Difference between candidate-minus-reference feed contrasts in candidate and reference basal media."
+    temporal_scope: "Common prespecified outcome time. Use the common planned harvest for the titer exemplar."
+    constraints: "Share host, product, feed schedule and harvest conventions. Limit inference to the assigned whole formulations."
+    evidence_standard: "Complete randomized factorial, adequate support in every crossed cell, block-aware uncertainty and independent confirmation."
+    signature_status: Maintainer approved the admission route. Record-level review pending.
+  review_note: "Admission route approved by Kimberly Robasky on 2026-12-10 in GitHub issue #155."

@@ -456,3 +456,31 @@ patterns:
     required: true
   - name: contexts
     required: true
+- id: SQP-051
+  objective_id: characterization
+  template: "What proportion of {units} starting in {from_state} first enter {to_state} within {window} before {competing_event}?"
+  slots:
+  - name: units
+    required: true
+  - name: from_state
+    required: true
+  - name: to_state
+    required: true
+  - name: window
+    required: true
+  - name: competing_event
+    required: true
+- id: SQP-052
+  objective_id: optimization
+  template: "Which feasible {stop_or_continue_policies} maximize {expected_terminal_outcome} using {information_available_at_decision} at {decision_opportunities} subject to {constraints}?"
+  slots:
+  - name: stop_or_continue_policies
+    required: true
+  - name: expected_terminal_outcome
+    required: true
+  - name: information_available_at_decision
+    required: true
+  - name: decision_opportunities
+    required: true
+  - name: constraints
+    required: true

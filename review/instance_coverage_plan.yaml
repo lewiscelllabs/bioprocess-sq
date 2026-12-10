@@ -3152,3 +3152,43 @@ questions:
     remaining_gap:
       axis: evidence availability
       candidate_levels: *id023
+  SQ-0218:
+    existing_instance_ids:
+    - SQI-0280
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: "Host A minus host B per-feature log2 abundance contrasts with cross-layer direction concordance for uniquely mapped measurable features."
+    rationale: "Initial protocol from admission issue #150. Reassess coverage when independent evidence supports additional scenarios."
+  SQ-0219:
+    existing_instance_ids:
+    - SQI-0281
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: "Between-policy intention-to-treat difference in time-integrated viable-cell density over a fixed post-assignment window."
+    rationale: "Initial protocol from admission issue #151. Reassess coverage when independent evidence supports additional scenarios."
+  SQ-0220:
+    existing_instance_ids:
+    - SQI-0283
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: "Cumulative incidence of first low-proliferation entry before death or division within the observation horizon."
+    rationale: "Initial protocol from admission issue #153. Reassess coverage when independent evidence supports additional scenarios."
+  SQ-0221:
+    existing_instance_ids:
+    - SQI-0284
+    priority: medium
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: "Expected recovered product mass under each complete stopping policy, subject to a prespecified terminal quality-failure risk bound."
+    rationale: "Initial protocol from admission issue #154. Reassess coverage when independent evidence supports additional scenarios."
+  SQ-0222:
+    existing_instance_ids:
+    - SQI-0285
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: "Causal additive basal-by-feed interaction on the prespecified outcome scale."
+    rationale: "Initial protocol from admission issue #155. Reassess coverage when independent evidence supports additional scenarios."

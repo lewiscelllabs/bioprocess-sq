@@ -4218,3 +4218,85 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0222
+- id: SQI-0280
+  question_id: SQ-0218
+  question: "Compare matched-phase RNA and protein abundance in two parental CHO hosts"
+  binding_notes: "The paired molecular layers share the run-level host contrast, with cross-layer concordance assessed on uniquely mapped features."
+  bindings:
+    features: "Bulk RNA and protein abundances with uniquely mapped measurable gene–protein pairs."
+    groups: "Two named parental CHO hosts represented by independently initiated runs in each culture and assay block."
+    context: "Shared suspension culture process and prespecified matched growth phase, with both assays on the same run sample."
+  pattern_ids: [SQP-043]
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0280
+- id: SQI-0281
+  question_id: SQ-0219
+  question: "Compare integrated viable-cell density under two adaptive feed policies"
+  binding_notes: "The complete assigned policies act on released histories. Preset schedules and forecasts conditional on a supplied schedule answer different questions."
+  bindings:
+    intervention: "Compare feed adjustments triggered by one qualified low-substrate reading with adjustments triggered by two consecutive qualified low readings. Use common action bounds, decision times and fallback."
+    outcome: "Run-level time-integrated viable-cell density over the fixed post-assignment window, with the observed VCD profile reported by arm."
+    context: "Independent CHO fed-batch runs assigned at a common production-phase landmark using released measurements only."
+  pattern_ids: [SQP-010]
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0281
+- id: SQI-0282
+  question_id: SQ-0134
+  question: "Forecast an adverse ammonia excursion before terminal intervention"
+  binding_notes: "The adverse ammonia crossing is the specified loss-of-control event. The endpoint explicitly depends on the pre-intervention horizon."
+  bindings:
+    event: "First extracellular ammonia measurement crossing a prespecified adverse threshold before harvest or rescue that ends the original operating regime."
+    horizon: "From day 5 through day 8."
+    forecast_origin: "Day 5 cutoff with data released by that time only."
+  pattern_ids: [SQP-016]
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0282
+- id: SQI-0283
+  question_id: SQ-0220
+  question: "Estimate first entry into low proliferation in individually tracked CHO cells"
+  binding_notes: "Individual transition incidence differs from cross-sectional occupancy. First division ends the tracked identity."
+  bindings:
+    units: "Initially proliferative CHO cells individually identified in independent cultures."
+    from_state: "Proliferative at a prespecified growth-to-production landmark under a frozen state rule."
+    to_state: "First reference-supported entry into a prespecified low-proliferation state."
+    window: "A prespecified observation interval starting at the growth-to-production landmark."
+    competing_event: "Death or first division ending the identity of the original cell before the transition."
+  pattern_ids: [SQP-051]
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0283
+- id: SQI-0284
+  question_id: SQ-0221
+  question: "Compare sequential CHO harvest against fixed-day and one-landmark policies"
+  binding_notes: "Repeated release-timed decisions define each complete policy. Future readings cannot inform earlier decisions."
+  bindings:
+    stop_or_continue_policies: ["Sequential stop or wait based on a frozen predicted recovered-mass gain and quality-risk rule applied at every eligible landmark.","Fixed-day incumbent harvest rule.","One-landmark rule applying the same decision test once, with mandatory harvest at the deadline."]
+    expected_terminal_outcome: "Mean recovered product mass in grams per independently enrolled CHO run."
+    information_available_at_decision: "Released time-stamped volume, product titer and qualified quality-risk proxy. If required data are unavailable, wait unless the common abort rule applies. Harvest is mandatory at the deadline."
+    decision_opportunities: ["Prespecified eligible production landmarks before deadline.","Mandatory harvest at common deadline."]
+    constraints: ["Irreversible harvest with shared eligibility and abort criteria.","Maximum acceptable probability of breaching a prespecified terminal high-mannose assay limit."]
+  pattern_ids: [SQP-052]
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0284
+- id: SQI-0285
+  question_id: SQ-0222
+  question: "Estimate the interaction of intact basal and feed formulations on CHO harvest titer"
+  binding_notes: "An intervention on complete formulations leaves individual component contributions unassigned."
+  bindings:
+    interventions: "Independently randomize both intact basal media and both intact feed formulations in a complete two-by-two cross within independent preparation blocks."
+    outcome: "Product titer in g/L at the common prespecified harvest."
+    context: "CHO fed-batch under a fixed host, product, feed schedule and harvest definition."
+  pattern_ids: [SQP-045]
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0285
