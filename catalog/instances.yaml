@@ -4236,7 +4236,7 @@ instances:
   question: "Compare integrated viable-cell density under two adaptive feed policies"
   binding_notes: "The complete assigned policies act on released histories. Preset schedules and forecasts conditional on a supplied schedule answer different questions."
   bindings:
-    intervention: "Compare adjusting feed after one qualified low-substrate reading versus two consecutive qualified low readings. Use common action bounds, decision times and fallback."
+    intervention: "Compare feed adjustments triggered by one qualified low-substrate reading with adjustments triggered by two consecutive qualified low readings. Use common action bounds, decision times and fallback."
     outcome: "Run-level time-integrated viable-cell density over the fixed post-assignment window, with the observed VCD profile reported by arm."
     context: "Independent CHO fed-batch runs assigned at a common production-phase landmark using released measurements only."
   pattern_ids: [SQP-010]

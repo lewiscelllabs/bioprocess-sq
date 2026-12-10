@@ -4654,7 +4654,7 @@ questions:
   scope: core-upstream
   objective_id: explanation
   domain_ids: ["feeding","process-control","growth"]
-  question: "What is the effect of assigning one feasible history-dependent feed policy versus another on subsequent viable-cell density?"
+  question: "How does assignment to alternative feasible history-dependent feed policies affect subsequent viable-cell density?"
   pattern_ids: [SQP-010]
   pattern_review_status: reviewed
   review_status: pending
@@ -4720,7 +4720,7 @@ questions:
     target_or_estimand: "Causal additive basal-by-feed interaction on the prespecified outcome scale."
     experimental_unit: "Independently assigned culture run within a preparation or inoculation block."
     explanatory_variables: "Two intact basal media crossed with two intact feed formulations."
-    comparator: "Candidate-minus-reference feed contrasts under candidate versus reference basal medium."
+    comparator: "Difference between candidate-minus-reference feed contrasts in candidate and reference basal media."
     temporal_scope: "Common prespecified outcome time. Use the common planned harvest for the titer exemplar."
     constraints: "Share host, product, feed schedule and harvest conventions. Limit inference to the assigned whole formulations."
     evidence_standard: "Complete randomized factorial, adequate support in every crossed cell, block-aware uncertainty and independent confirmation."
