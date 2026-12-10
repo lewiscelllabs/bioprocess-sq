@@ -158,3 +158,42 @@ Before switching the live link, record the last known-good explorer build, prior
 | Repository or security administrator |  |  |  |
 | Independent workflow verifier |  |  |  |
 | Release or service owner |  |  |  |
+
+### Moderator self-approval cutover (#84)
+
+The steps below supersede the native Catalog review cutover above when the
+App-backed self-approval check is installed. Keep **Protect main** active and
+keep its strict GitHub Actions `validate` requirement throughout.
+
+1. In the existing catalog sign-off GitHub App, restore **Repository
+   permissions → Commit statuses → Read and write**. Accept the permission
+   update for the existing installation if prompted. Retain **Members: Read**
+   and **Pull requests: Read and write**. Keep the existing environment and
+   credentials. In the Actions execution policy for
+   `.github/workflows/catalog-signoff.yml`, allow `workflow_run` in addition
+   to `pull_request_target` and `workflow_dispatch` if the policy filters
+   events. The review signal runs with an empty permissions grant.
+2. Merge the implementation PR under the current policy. In **Actions → Catalog
+   sign-off policy → Run workflow**, select `main` and enter an open PR number.
+   Confirm the App publishes `catalog-moderator-signoff` for that PR. The policy
+   reads GitHub reviews and active team membership and runs only trusted code
+   from `main`.
+3. Verify the policy on test PRs before relying on it. A moderator author opens
+   **Files changed → Review changes**, enters `/catalog-self-approve` as the
+   entire review body, and submits a **Comment** review. The check records
+   approval for the review's commit. A new head needs a fresh review. An
+   outside author using the same command cannot clear the check. A different
+   active moderator uses a native **Approve** review.
+4. In **Settings → Rules → Rulesets → Protect main**, add
+   `catalog-moderator-signoff` as a required status check, selecting the
+   catalog sign-off App as its source. Save and verify both checks are
+   required before disabling the separate **Catalog review** ruleset. Disable
+   **Catalog review** only after the App check is enforced, so it no longer
+   requires a second review on a moderator-authored PR. Verify that neither
+   the author nor the App bypasses **Protect main**.
+5. Confirm a moderator-authored PR merges through the ordinary merge control
+   with both checks green. Confirm that validation still blocks a PR with
+   accepted sign-off. Record the live evidence on #84. If GitHub regenerates
+   its test merge commit and loses the App status, run **Catalog sign-off
+   policy** for that PR again. This re-evaluates the recorded review against
+   the current head and merge commit.

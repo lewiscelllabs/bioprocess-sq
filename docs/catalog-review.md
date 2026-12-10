@@ -312,3 +312,13 @@ These informal development iterations preceded the repository's formal tagging a
 | v0.4 | At least one SQI and evaluation plan per canonical SQ, with 25 executable synthetic benchmarks |
 
 The `0.x` series reflects pre-release development. The `-review` suffix in the declared version identifies a candidate awaiting scientific approval. A GitHub prerelease would require a separate release action and tag.
+
+### Moderator authors during the #84 cutover
+
+After the App-backed check is enabled, open **Files changed → Review changes**,
+enter `/catalog-self-approve` as the entire review body and submit **Comment**.
+This is an explicit sign-off for the current commit by an active moderator who
+authored the PR. After a new commit, review the diff and submit a new sign-off.
+For another author's PR, use the native **Approve** review. Wait for both
+`catalog-moderator-signoff` and `validate` before merging. The maintainer
+cutover and recovery steps are in [Qualified install](qualified-install.md).
