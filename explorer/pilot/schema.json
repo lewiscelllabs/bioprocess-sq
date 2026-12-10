@@ -75,8 +75,7 @@
       "required": [
         "question",
         "objective_id",
-        "domain_ids",
-        "target_or_estimand"
+        "domain_ids"
       ],
       "properties": {
         "question": {
@@ -184,8 +183,8 @@
         },
         "constraints": {
           "type": "string",
-          "title": "Constraints and assumptions",
-          "description": "Record limits essential to the question, leaving concrete thresholds to the instance where appropriate.",
+          "title": "Constraints across instances",
+          "description": "Record only requirements or assumptions that change what counts as an answer across instances of this question.",
           "minLength": 1
         },
         "evidence_standard": {
@@ -330,6 +329,32 @@
                 "minLength": 1
               }
             }
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "title": "Short rationale",
+          "description": "Optionally explain in a sentence or two why this question matters or what gap it addresses.",
+          "minLength": 1
+        },
+        "related_question_ids": {
+          "type": "array",
+          "title": "Related SQ IDs",
+          "description": "Enter related canonical question IDs separated by spaces, commas, or new lines.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^SQ-[0-9]{4,}$"
+          }
+        },
+        "reference_urls": {
+          "type": "array",
+          "title": "Reference links",
+          "description": "Enter one public web or DOI link per line.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
           }
         }
       }

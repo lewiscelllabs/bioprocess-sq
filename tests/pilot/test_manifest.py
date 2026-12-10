@@ -21,6 +21,18 @@ def read_pinned_catalog(sha, collection):
 
 
 class PilotManifestTests(unittest.TestCase):
+    def test_compact_question_draft(self):
+        schema = json.loads((PILOT / "schema.json").read_text())
+        validator = Draft202012Validator(schema["$defs"]["sq"])
+        validator.validate({
+            "question": "How does the process outcome vary across schedules?",
+            "objective_id": "comparison",
+            "domain_ids": ["feeding"],
+            "constraints": "Hold total feed fixed.",
+            "related_question_ids": ["SQ-0001"],
+            "reference_urls": ["https://example.org/reference"],
+        })
+
     def test_shapes_and_source_links(self):
         manifest = json.loads((PILOT / "manifest.json").read_text())
         schema = json.loads((PILOT / "schema.json").read_text())

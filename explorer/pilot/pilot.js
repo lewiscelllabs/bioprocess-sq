@@ -356,6 +356,11 @@ function bindPatterns(schema, vocabulary, objective, status) {
     let nextDraft = 0;
 
     function renderLinks() {
+        const slots = new Set(vocabulary.filter(row => linked.has(row.id)).flatMap(row =>
+            Array.from(row.template.matchAll(/\{([^{}]+)\}/g), match => match[1].replaceAll("_", " "))));
+        const suggested = byId("sq-pattern-slots");
+        suggested.hidden = slots.size === 0;
+        suggested.textContent = "Pattern slots to guide the linked SQI: " + [...slots].join(", ") + ".";
         linkedList.replaceChildren();
         for (const id of linked) {
             const item = append(linkedList, "li", labels[id]);
@@ -521,16 +526,28 @@ function bindPatterns(schema, vocabulary, objective, status) {
     return {fill, read};
 }
 
+const olderQuestionFields = {
+    target_or_estimand: "Target or estimand",
+    experimental_unit: "Experimental or observational unit",
+    explanatory_variables: "Factors or predictors",
+    comparator: "Comparator",
+    temporal_scope: "Temporal scope",
+    evidence_standard: "Evidence standard",
+    related_and_novelty: "Related questions and scientific novelty",
+    references_and_context: "References and contribution context"
+};
+
 function githubQuestionUrl(draft, example, objectiveLabel) {
     const {question} = draft;
     const signature = {
+        "Objective": objectiveLabel,
         "Target or estimand": question.target_or_estimand,
         "Experimental or observational unit": question.experimental_unit,
         "Unit type": question.experimental_unit_kind,
         "Factors or predictors": question.explanatory_variables,
         "Comparator": question.comparator,
         "Temporal scope": question.temporal_scope,
-        "Constraints": question.constraints,
+        "Constraints across instances": question.constraints,
         "Evidence standard": question.evidence_standard
     };
     const proposed = question.proposed_patterns.map(pattern => [
@@ -552,8 +569,12 @@ function githubQuestionUrl(draft, example, objectiveLabel) {
             .map(([key, value]) => key + ": " + value).join("\n"),
         instance: "Linked pilot example " + example.id + ": " + example.instance.question,
         evaluation: example.evaluation.result.label + "\n" + example.evaluation.metric,
-        overlap: question.related_and_novelty ?? "",
-        sources: question.references_and_context ?? ""
+        overlap: [
+            question.related_question_ids?.length ? "Related SQs: " + question.related_question_ids.join(", ") : "",
+            question.rationale,
+            question.related_and_novelty
+        ].filter(Boolean).join("\n\n"),
+        sources: [...(question.reference_urls ?? []), question.references_and_context].filter(Boolean).join("\n")
     });
     return url.href;
 }
@@ -565,6 +586,15 @@ function bindQuestionForm(manifest, schema, current, status) {
     const labels = {objective_id: Object.fromEntries(vocabulary.objectives.map(row => [row.id, row.label]))};
     labels.objective_id.unsure = "Unsure";
 
+    const groups = {
+        question: "sq-intent",
+        objective_id: "sq-intent",
+        experimental_unit_kind: "sq-signature",
+        constraints: "sq-signature",
+        rationale: "sq-context",
+        related_question_ids: "sq-context",
+        reference_urls: "sq-context"
+    };
     const fields = {};
     const domains = [];
     for (const [key, spec] of Object.entries(schema.properties)) {
@@ -586,17 +616,30 @@ function bindQuestionForm(manifest, schema, current, status) {
             addHelp(group.id, spec);
             continue;
         }
-        if (key === "pattern_ids" || key === "proposed_patterns") continue;
-        let group = "sq-signature";
-        if (["question", "objective_id"].includes(key)) group = "sq-intent";
-        if (["related_and_novelty", "references_and_context"].includes(key)) group = "sq-context";
-        fields[key] = addField(byId(group), "sq-" + key, spec, schema.required.includes(key), labels[key]);
+        const group = groups[key];
+        if (group) fields[key] = addField(byId(group), "sq-" + key, spec, schema.required.includes(key), labels[key]);
     }
 
     const patterns = bindPatterns(schema.properties, vocabulary.patterns, fields.objective_id, status);
 
-    function fill(question) {
-        fillFields(fields, question);
+    let olderNotes = {};
+    function fill(question, reopen = false) {
+        olderNotes = reopen ? Object.fromEntries(Object.keys(olderQuestionFields)
+            .filter(key => question[key]).map(key => [key, question[key]])) : {};
+        const notesPanel = byId("sq-older-notes");
+        const notesList = byId("sq-older-note-list");
+        notesList.replaceChildren();
+        for (const [key, value] of Object.entries(olderNotes)) {
+            append(notesList, "dt", olderQuestionFields[key]);
+            append(notesList, "dd", value);
+        }
+        notesPanel.hidden = notesList.children.length === 0;
+        notesPanel.open = false;
+        fillFields(fields, {
+            ...question,
+            related_question_ids: question.related_question_ids?.join(", "),
+            reference_urls: question.reference_urls?.join("\n")
+        });
         for (const domain of domains) domain.checked = question.domain_ids.includes(domain.value);
         patterns.fill(question);
     }
@@ -608,6 +651,19 @@ function bindQuestionForm(manifest, schema, current, status) {
         const patternData = patterns.read(fields.question.value);
         if (!patternData) return null;
         const selectedDomains = domains.filter(box => box.checked).map(box => box.value);
+        const relatedIds = [...new Set(fields.related_question_ids.value.split(/[\s,]+/).filter(Boolean))];
+        const referenceUrls = [...new Set(fields.reference_urls.value.split("\n").map(url => url.trim()).filter(Boolean))];
+        const validReference = value => {
+            try {
+                return /^https?:\/\//.test(value) && !/\s/.test(value) && Boolean(new URL(value).hostname);
+            } catch {
+                return false;
+            }
+        };
+        fields.related_question_ids.setCustomValidity(relatedIds.every(id => /^SQ-[0-9]{4,}$/.test(id))
+            ? "" : "Use canonical question IDs such as SQ-0092.");
+        fields.reference_urls.setCustomValidity(referenceUrls.every(validReference)
+            ? "" : "Enter one complete HTTP or HTTPS link per line.");
         if (!form.reportValidity()) return null;
         if (!selectedDomains.length) {
             domains[0].focus();
@@ -619,13 +675,20 @@ function bindQuestionForm(manifest, schema, current, status) {
             source_sha: manifest.source_sha,
             source_question: current().instance.parent,
             source_example: current().id,
-            question: {...packFields(fields), domain_ids: selectedDomains, ...patternData}
+            question: {
+                ...olderNotes,
+                ...packFields(fields),
+                domain_ids: selectedDomains,
+                related_question_ids: relatedIds,
+                reference_urls: referenceUrls,
+                ...patternData
+            }
         };
     }
 
     const storageKey = () =>
         ["bioprocess-sq-pilot-sq", manifest.format_version, manifest.source_sha, current().instance.parent].join(":");
-    bindDraftActions("sq-", storageKey, draft, saved => fill(saved.question),
+    bindDraftActions("sq-", storageKey, draft, saved => fill(saved.question, true),
         () => "pilot-" + current().instance.parent, status);
 
     byId("open-sq-proposal").onclick = () => {
