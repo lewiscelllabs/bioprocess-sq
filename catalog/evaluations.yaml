@@ -4086,3 +4086,100 @@ evaluations:
   split_policy: Keep observations from the same run together and confirm on independent blocks.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0258
+  instance_id: SQI-0258
+  dataset_ref: null
+  eligibility: Require release-timestamped cutoff inputs and an auditable rule for rescue, terminal outcomes
+    and missing measurements.
+  analysis_plan: Fit on information available at cutoff. Score observed day-8 viability and report rescue,
+    termination and informative missingness separately, with selection sensitivity.
+  expected_output: Viability predictions and separate follow-up disposition counts
+  metric: MAE in viability percentage points and outcome observation rate
+  acceptance_criterion: Compare both baselines on the same observed-outcome set and report limits to policy-specific
+    interpretation.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out complete campaigns and exclude data released after the forecast cutoff.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0259
+  instance_id: SQI-0259
+  dataset_ref: null
+  eligibility: Require identifiable policy adherence, actual harvest timestamp and assay, and forecast-time
+    inputs with release timestamps.
+  analysis_plan: Fit from data available at day 5 and stratify evaluation by realized harvest timing without
+    supplying that future timing to the forecast.
+  expected_output: Actual-harvest titer forecast, timing-stratified errors and policy deviation counts
+  metric: MAE in g/L and interval coverage
+  acceptance_criterion: Report comparative error on identical runs and show unsupported policy or harvest-time
+    strata.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out campaigns and keep all post-landmark observations out of feature creation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0260
+  instance_id: SQI-0260
+  dataset_ref: null
+  eligibility: Require monitored eligible origins with no active cluster and complete event or censoring records.
+    Prespecify clustering and risk horizon.
+  analysis_plan: Use only released data at each origin. Merge repeated alarms into events and compare calibration
+    and event detection at matched alert burden.
+  expected_output: Calibrated risk by origin, event-level detection and alert burden
+  metric: Brier score, calibration and first-alert event sensitivity
+  acceptance_criterion: Report campaign-level uncertainty and matched-burden results with prespecified event
+    grouping.
+  oracle: null
+  tolerance: null
+  split_policy: Group every origin of a run with its complete held-out campaign and tune thresholds on training
+    campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0261
+  instance_id: SQI-0261
+  dataset_ref: null
+  eligibility: Require comparable harvest assays and real sample and release timestamps, with at least two
+    eligible RNA releases for the serial contrast.
+  analysis_plan: Fit identical target and cutoff designs across feature sets. Evaluate incremental error and
+    availability, including campaign-grouped uncertainty.
+  expected_output: Paired forecast error contrasts and eligible RNA coverage
+  metric: Paired MAE difference and interval coverage
+  acceptance_criterion: Retain the serial comparison only when enough campaigns have eligible releases; report
+    uncertainty and coverage.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out campaigns and fit preprocessing and feature selection within the training partition.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0262
+  instance_id: SQI-0262
+  dataset_ref: null
+  eligibility: Require distinct founders with nested clones, prescreen release records and aligned later expression
+    assays. Include prescreen within-clone heterogeneity only when measured comparably.
+  analysis_plan: Split by founder before scaling, model fitting and feature selection. Compare paired predictions
+    with and without prescreen within-clone heterogeneity, and record unsupported predictor ranges.
+  expected_output: Expression-loss probabilities and founder-grouped performance
+  metric: Brier score and precision–recall area with grouped uncertainty
+  acceptance_criterion: Report discrimination, calibration and held-out founder counts.
+  oracle: null
+  tolerance: null
+  split_policy: Reserve whole founders and all descendant clones and, where feasible, hold out independent
+    campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0263
+  instance_id: SQI-0263
+  dataset_ref: null
+  eligibility: Require descriptor and endpoint comparability and sufficient independent test combinations in
+    each declared regime.
+  analysis_plan: Split before preprocessing, track whether each axis is represented in training and compare
+    to the training mean for the same endpoint.
+  expected_output: Predictions and separate regime-specific error and support
+  metric: Combination-macro MAE and interval coverage
+  acceptance_criterion: Report double-cold results only when independent combinations support that estimate.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out coherent combinations with their replicates and exclude both host and product identities
+    from training in the double-cold regime.
+  execution_status: planned
+  oracle_status: not-materialized

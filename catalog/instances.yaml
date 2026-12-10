@@ -4498,3 +4498,99 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0257
+- id: SQI-0258
+  question_id: SQ-0125
+  question: Viability forecast across a rescue-decision window
+  binding_notes: censoring can depend on early viability, so fixed-day complete follow-up misrepresents the
+    deployment population.
+  bindings:
+    context: CHO fed-batch runs eligible at a day-5 pre-rescue cutoff under a documented follow-up policy
+    endpoint: Day-8 viability in percent among runs with an observed day-8 outcome under that policy
+    comparator: Day-5 persistence and a historical viability baseline under the same policy
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0258
+- id: SQI-0259
+  question_id: SQ-0128
+  question: Landmark forecast of titer at policy-defined actual harvest
+  binding_notes: realized harvest is an event whose occurrence depends on process status; evaluating fixed-day
+    titer does not test it.
+  bindings:
+    context: CHO fed-batch campaigns under a documented dynamic harvest rule; day-5 landmark
+    endpoint: Measured titer in g/L at actual harvest under the same rule
+    comparator: Historical actual-harvest mean and calendar-trained baseline scored against the same actual-harvest
+      endpoint
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0259
+- id: SQI-0260
+  question_id: SQ-0134
+  question: Recurring-origin risk of near-term pH loss of control
+  binding_notes: overlapping windows share events and event prevalence moves the interpretation of a probability
+    or actionable alarm.
+  bindings:
+    context: CHO fed-batch campaigns with repeated scheduled origins and time-available process observations
+    endpoint: Probability of the first new sustained pH excursion cluster within the next 24 hours
+    comparator: Historical alarm policy at matched alert burden and an origin-specific historical incidence
+      reference
+  pattern_ids:
+  - SQP-016
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0260
+- id: SQI-0261
+  question_id: SQ-0137
+  question: Added forecast value of serial bulk RNA for harvest glycan quality
+  binding_notes: the single RNA draw does not test incremental temporal expression information; a metabolite
+    time series tests a different molecular layer.
+  bindings:
+    context: CHO mAb fed-batch with process measurements and serial bulk RNA released before a fixed preharvest
+      cutoff
+    endpoint: Harvest high-mannose fraction in percent
+    comparator: Process-only, process plus latest eligible RNA snapshot, and process plus serial eligible RNA
+      on the same outcome set
+  pattern_ids:
+  - SQP-032
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0261
+- id: SQI-0262
+  question_id: SQ-0117
+  question: Expression-loss prediction for unseen founder families
+  binding_notes: tests generalization to unrelated development lineages and avoids shortcut prediction by family
+    similarity.
+  bindings:
+    context: CHO clones nested within founder families, using prescreen copy number and early qP
+    endpoint: Loss of expression stability by a prespecified late passage threshold
+    comparator: Founder-held-out predictor versus prevalence and a copy-number plus early-qP reference on the
+      same eligible clones
+  pattern_ids:
+  - SQP-031
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0262
+- id: SQI-0263
+  question_id: SQ-0118
+  question: Pre-inoculation glycan prediction for unseen host–product combinations
+  binding_notes: holding out product alone cannot distinguish learning effects across new combinations of known
+    hosts/products from cold start.
+  bindings:
+    context: CHO host and product panel with descriptors available before inoculation
+    endpoint: Harvest high-mannose fraction in percent
+    comparator: Component-seen combination holdout compared with a separately identified host-and-product cold
+      holdout
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0263
