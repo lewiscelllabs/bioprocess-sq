@@ -3807,3 +3807,155 @@ evaluations:
     a clone in the same partition.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0240
+  instance_id: SQI-0240
+  dataset_ref: null
+  eligibility: Require a timed feed-start record, observations bracketing the suspected onset and enough matched
+    successful runs to estimate an envelope.
+  analysis_plan: Use a prespecified sustained departure rule on elapsed time from feed start. Bound onset between
+    the last supported normal observation and the first sustained shortfall without imputing an exact crossing.
+  expected_output: Onset interval and phase position or unresolved onset
+  metric: Coverage against independently adjudicated onset intervals and interval width
+  acceptance_criterion: Report onset interval coverage and unresolved cases by sampling density.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze alignment and threshold on reference campaigns and hold out entire campaigns for evaluation.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0241
+  instance_id: SQI-0241
+  dataset_ref: null
+  eligibility: Require synchronized setpoint, command, delivery and independent pH traces plus a predeclared
+    harvest titer definition.
+  analysis_plan: Separate commanded and delivered action, distinguish delivery discrepancy from sensor artifact
+    with the independent trace, and estimate the matched association with failure.
+  expected_output: Evidence table with timing, adjusted delivered-action contrast and uncertainty
+  metric: Matched effect estimate and agreement with independently verified delivery discrepancies
+  acceptance_criterion: Report separate command and delivery contrasts and unresolved artifact cases.
+  oracle: null
+  tolerance: null
+  split_policy: Keep matched sets intact within held-out campaigns and freeze the discrepancy rule on prior
+    campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0242
+  instance_id: SQI-0242
+  dataset_ref: null
+  eligibility: Require traceable genealogy, qualified glycan assays and within-campaign or cross-lot support
+    for the prespecified contrast.
+  analysis_plan: Estimate matched or stratified enrichment within observed common support. Report which supplier,
+    lot and campaign terms cannot be distinguished.
+  expected_output: Supported candidate enrichment estimates and unresolved confounding
+  metric: Stratified odds ratios with intervals and common-support counts
+  acceptance_criterion: Report within-campaign evidence and preserve inseparable lot/campaign effects as unresolved.
+  oracle: null
+  tolerance: null
+  split_policy: Use whole campaigns for confirmation and keep related lots together when building a predictive
+    enrichment rule.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0243
+  instance_id: SQI-0243
+  dataset_ref: null
+  eligibility: Require matched aliquots, qualified aggregate assay, recorded handling times and independent
+    control measurements that can distinguish both origins.
+  analysis_plan: Compare within-harvest aliquots and pre-handling evidence. Rank the rival explanations only
+    when controls distinguish them. Keep host-protein association separate from causal attribution.
+  expected_output: Ranked rival explanations with evidence timestamps or unresolved attribution
+  metric: Agreement with blinded independent adjudication and unresolved rate
+  acceptance_criterion: Every attribution must cite a temporally prior observation and a discriminating independent
+    control.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze rubric on earlier campaigns and keep aliquots from the same harvest and campaign together.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0244
+  instance_id: SQI-0244
+  dataset_ref: null
+  eligibility: Require traceable genealogy, branch-level measurements taken before vessel expansion, and replicated
+    expansion trees.
+  analysis_plan: Estimate between-branch and within-branch failure contrasts with branch nested in tree. Flag
+    branch and vessel effects that lack independent support.
+  expected_output: Tree-aware diagnostic contrast and unresolved cases
+  metric: Grouped association intervals and independent tree support
+  acceptance_criterion: Report both contrasts and retain unsupported branch claims as unresolved.
+  oracle: null
+  tolerance: null
+  split_policy: Hold out entire seed trees including their descendant production vessels.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0245
+  instance_id: SQI-0245
+  dataset_ref: null
+  eligibility: Require orthogonally verified subclone identifiers, matched early samples and a late qP-loss
+    threshold fixed before analysis.
+  analysis_plan: Compare early subclone fractions within supported ancestry strata and report founder-level
+    uncertainty. Analyze as a retrospective diagnosis.
+  expected_output: Early composition contrast with overlap and uncertainty
+  metric: Founder-grouped contrast with confidence interval
+  acceptance_criterion: Report sample support and distinguish the diagnostic contrast from prospective prediction.
+  oracle: null
+  tolerance: null
+  split_policy: Keep clones from the same founder in a single discovery or confirmation partition.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0246
+  instance_id: SQI-0246
+  dataset_ref: null
+  eligibility: Require a documented failure window, timestamp types and calibration or offsets for sources
+    where available.
+  analysis_plan: Represent event-time uncertainty explicitly, reconcile clocks from independent anchors and
+    report only supported precedence relations.
+  expected_output: Pre-failure event chronology with uncertainty and ambiguous pairs
+  metric: Agreement of supported precedence against independent reference
+  acceptance_criterion: Preserve event, entry and ingestion timestamps and retain irreducible ordering ambiguity.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze reconciliation rules before evaluation on complete held-out failure cases or campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0247
+  instance_id: SQI-0247
+  dataset_ref: null
+  eligibility: Require time-aligned diagnostic inputs, recorded verification availability and outcomes adjudicated
+    independently of the diagnostic rule.
+  analysis_plan: Apply a three-way rule and score confirmed references separately from unresolved ones. Tabulate
+    test timing and missing verification.
+  expected_output: Three-way diagnostic classification and adjudication coverage
+  metric: Class-specific recall on confirmed cases and abstention rate
+  acceptance_criterion: Report verification gaps and keep unresolved references distinct from confirmed negatives.
+  oracle: null
+  tolerance: null
+  split_policy: Freeze the rule on earlier campaigns and hold out whole runs within independent campaigns.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0248
+  instance_id: SQI-0248
+  dataset_ref: null
+  eligibility: Require independent assignment units, documented system membership, washout and comparable surveillance.
+  analysis_plan: Estimate the assigned-policy recurrence-risk contrast at the shared-system level and assess
+    cross-system interference.
+  expected_output: Cluster-level recurrence risk difference and uncertainty
+  metric: Risk difference with cluster-level interval
+  acceptance_criterion: Report assignment support, adherence, interference and comparable follow-up.
+  oracle: null
+  tolerance: null
+  split_policy: Partition and analyze at the shared-control-system or independent campaign level.
+  execution_status: planned
+  oracle_status: not-materialized
+- id: EVAL-0249
+  instance_id: SQI-0249
+  dataset_ref: null
+  eligibility: Require pre-exposure molecular measurements, usage timestamps, comparable assays and delivery
+    records in complete matched sets.
+  analysis_plan: Freeze feature families and confounders using pre-exposure information and estimate matched
+    adjusted associations with independent verification.
+  expected_output: Adjusted associations with uncertainty and overlap diagnostics
+  metric: Adjusted matched odds ratio with group-level uncertainty
+  acceptance_criterion: Report support and adjustment sensitivity without promoting association to causal attribution.
+  oracle: null
+  tolerance: null
+  split_policy: Keep complete matched groups and their campaigns together across fitting and confirmation.
+  execution_status: planned
+  oracle_status: not-materialized

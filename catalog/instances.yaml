@@ -4218,3 +4218,158 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0222
+- id: SQI-0240
+  question_id: SQ-0139
+  question: Phase-aligned onset of a growth divergence
+  binding_notes: clock misalignment can create false divergences; sparse data support an interval rather than
+    a point.
+  bindings:
+    context: Asynchronously sampled CHO fed-batch cultures; time from entry into production phase
+    endpoint: Earliest sustained VCD shortfall in 10^6 viable cells/mL relative to the matched-phase envelope
+    comparator: Successful runs matched on clone, recipe and scale, aligned to an independent feed-start record
+  pattern_ids:
+  - SQP-017
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0240
+- id: SQI-0241
+  question_id: SQ-0144
+  question: Delivered pH control deviation before a harvest titer failure
+  binding_notes: sustained actuator saturation can exist despite agreement between programmed setpoint and
+    controller commands.
+  bindings:
+    context: CHO fed-batch pH cascade; logged setpoints, controller commands and independently measured delivery
+      before the failure
+    endpoint: Difference in pre-failure delivered base relative to plan, in mmol/L, associated with low harvest
+      titer
+    comparator: Matched successful runs with the same setpoint program, recipe and scale
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0241
+- id: SQI-0242
+  question_id: SQ-0145
+  question: Material genealogy across overlapping supplier changes
+  binding_notes: highest observed failure proportion can be attributable to a campaign or co-occurring input
+    when lots do not overlap.
+  bindings:
+    context: CHO fed-batch campaigns spanning supplier transitions; material identity and lot ancestry
+    endpoint: Enrichment of a prespecified material lineage among runs with elevated harvest high-mannose fraction
+    comparator: Successful runs with the same product, comparable recipe and overlapping supplier or lot combinations
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0242
+- id: SQI-0243
+  question_id: SQ-0151
+  question: Separate production-origin aggregation from post-sampling handling
+  binding_notes: matched trajectory discrimination flags cases but cannot establish which competing source
+    explains a quality deviation.
+  bindings:
+    context: CHO mAb harvest with matched aliquots and time-aligned process and host-protein measurements
+    endpoint: Relative evidence for aggregation already present at harvest versus aggregation induced during
+      sample handling
+    comparator: Paired promptly stabilized and routine-handled aliquots with independent aggregation reference
+      measurements
+  pattern_ids:
+  - SQP-019
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0243
+- id: SQI-0244
+  question_id: SQ-0147
+  question: Seed-branch defects versus vessel-specific failures
+  binding_notes: passage and inoculum viability can agree with plan while inherited changes are shared across
+    descendant cultures.
+  bindings:
+    context: CHO production runs nested within independently expanded seed trees
+    endpoint: Association of branch-level inoculum viability or growth deviation with a predefined production
+      titer failure
+    comparator: Successful vessels from matched branches and other comparable branches with the same seed plan
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0244
+- id: SQI-0245
+  question_id: SQ-0154
+  question: Early subclone composition in lineages with late productivity loss
+  binding_notes: early bulk copy number can miss subclone selection and lineage dependence can bias the diagnostic
+    contrast.
+  bindings:
+    context: Initially productive CHO clones from independently founded integration lineages; early passage
+      samples
+    endpoint: Early fraction of a prespecified subclone associated with late loss of cell-specific productivity,
+      qP in pg/cell/day
+    comparator: Stable founders with comparable ancestry, product, recipe and initial qP
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0245
+- id: SQI-0246
+  question_id: SQ-0141
+  question: Failure chronology across controller and operator clocks
+  binding_notes: misordered late entries can invert an apparent sequence preceding failure.
+  bindings:
+    context: CHO campaigns with automated controller messages and retrospective operator entries
+    endpoint: Set and defensible order of alarms, deviations and interventions before a prespecified failure
+    comparator: Independent synchronized reference records and recorded/ingestion timestamps
+  pattern_ids:
+  - SQP-034
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0246
+- id: SQI-0247
+  question_id: SQ-0148
+  question: Contamination versus stress with indeterminate microbiology
+  binding_notes: a classifier evaluated only on clean labels does not address conflicting evidence or verification
+    bias.
+  bindings:
+    context: CHO runs with atypical culture stress and discordant, delayed or incomplete microbiological verification
+    endpoint: Evidence-supported contamination, non-contamination stress or indeterminate
+    comparator: Blinded independent adjudication from separately recorded microbiology and sampling records
+  pattern_ids:
+  - SQP-035
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0247
+- id: SQI-0248
+  question_id: SQ-0153
+  question: Corrective control effect on recurrence with shared infrastructure
+  binding_notes: per-run randomization can fail if a shared controller changes outcomes in comparison units.
+  bindings:
+    context: CHO reactors sharing a feed-control system; independent shared systems or campaigns assigned together
+    endpoint: Prespecified failure recurrence over equal follow-up
+    comparator: Corrected versus existing controller under a common washout and recurrence definition
+  pattern_ids:
+  - SQP-037
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0248
+- id: SQI-0249
+  question_id: SQ-0156
+  question: Adjusted low-titer diagnosis with pre-exposure molecular information
+  binding_notes: adjusting a sparse candidate model does not test reproducibility under collinear, high-dimensional
+    pre-exposure factors.
+  bindings:
+    context: CHO low-harvest-titer cases and matched successful runs with delivery and baseline molecular measurements
+    endpoint: Association of prespecified delivery deviations with low harvest titer after adjustment
+    comparator: Matched successful runs within common clone, recipe and campaign context
+  pattern_ids:
+  - SQP-046
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0249
