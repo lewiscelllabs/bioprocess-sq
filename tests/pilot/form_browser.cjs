@@ -52,10 +52,13 @@ async function run() {
         const pattern = sq.getByLabel("Existing question patterns (SQPs)", {exact: true});
         assert.equal(await objective.inputValue(), "explanation");
         assert(await sq.getByRole("checkbox", {name: "Feeding", exact: true}).isChecked());
-        assert(await page.locator("#help-sq-target_or_estimand").isVisible());
+        assert(await page.locator("#help-sq-constraints").isVisible());
+        assert.equal(await sq.getByLabel("Target or estimand", {exact: true}).count(), 0);
+        assert.match(await page.locator("#sq-pattern-slots").textContent(), /intervention, outcome/);
         assert(!(await page.locator("#help-intervention-assignment_unit").isVisible()));
         assert(await sq.getByRole("button", {name: "Remove SQP-010"}).isVisible());
         await sq.getByRole("button", {name: "Remove SQP-010"}).click();
+        assert(!(await page.locator("#sq-pattern-slots").isVisible()));
         await objective.selectOption("");
         await pattern.selectOption("SQP-010");
         assert.equal(await objective.inputValue(), "explanation");
@@ -76,15 +79,32 @@ async function run() {
         await sq.getByLabel("outcome value type", {exact: true}).selectOption("quantity");
         await sq.getByLabel("Another canonical question that fits", {exact: true}).fill("How does the effect of a media change on viability vary with the reference formulation?");
         await sq.getByLabel("Gap in existing patterns", {exact: true}).fill("The reference definition changes between comparisons.");
-        await sq.getByLabel("Target or estimand", {exact: true}).fill("Specified production outcome");
+        const rationale = sq.getByLabel("Short rationale", {exact: true});
+        const constraints = sq.getByLabel("Constraints across instances", {exact: true});
+        const related = sq.getByLabel("Related SQ IDs", {exact: true});
+        const references = sq.getByLabel("Reference links", {exact: true});
+        await rationale.fill("Compare feeding schedules without changing the amount fed.");
+        await constraints.fill("Hold total feed fixed.");
+        await related.fill("invalid ID");
         await sq.getByRole("button", {name: "Save on this browser"}).click();
-        await sq.getByLabel("Target or estimand", {exact: true}).fill("Unsaved edit");
+        assert(!(await related.evaluate(input => input.validity.valid)));
+        await related.fill("SQ-0001, SQ-0002 SQ-0001");
+        await references.fill("abc");
+        await sq.getByRole("button", {name: "Save on this browser"}).click();
+        assert(!(await references.evaluate(input => input.validity.valid)));
+        await references.fill("https://doi.org/10.1000/example\nhttps://example.org/reference\nhttps://example.org/reference");
+        await sq.getByRole("button", {name: "Save on this browser"}).click();
+        await rationale.fill("Unsaved edit");
         await sq.getByRole("button", {name: "Reopen saved draft"}).click();
         const sqDownload = page.waitForEvent("download");
         await sq.getByRole("button", {name: "Download JSON"}).click();
         const sqDraft = JSON.parse(await readFile(await (await sqDownload).path(), "utf8"));
         assert.equal(sqDraft.source_question, "SQ-0092");
-        assert.equal(sqDraft.question.target_or_estimand, "Specified production outcome");
+        assert.equal(sqDraft.question.rationale, "Compare feeding schedules without changing the amount fed.");
+        assert.deepEqual(sqDraft.question.related_question_ids, ["SQ-0001", "SQ-0002"]);
+        assert.deepEqual(sqDraft.question.reference_urls, ["https://doi.org/10.1000/example", "https://example.org/reference"]);
+        assert.equal(sqDraft.question.constraints, "Hold total feed fixed.");
+        assert.equal(sqDraft.question.target_or_estimand, undefined);
         assert.deepEqual(sqDraft.question.domain_ids, ["feeding"]);
         assert.deepEqual(sqDraft.question.pattern_ids, ["SQP-010", "SQP-011"]);
         assert.deepEqual(sqDraft.question.proposed_patterns[0].slots.map(slot => slot.name), ["intervention", "outcome"]);
@@ -105,6 +125,30 @@ async function run() {
         assert.equal(proposal.searchParams.get("pattern"), "SQP-010, SQP-011");
         assert.match(proposal.searchParams.get("proposed_patterns"), /outcome.*Measured response/);
         assert.equal(proposal.searchParams.get("permission"), null);
+        assert.match(proposal.searchParams.get("overlap"), /Related SQs: SQ-0001, SQ-0002/);
+        assert.match(proposal.searchParams.get("sources"), /https:\/\/doi.org/);
+        assert.match(proposal.searchParams.get("signature"), /Constraints across instances: Hold total feed fixed/);
+
+        await page.evaluate(draft => {
+            const key = ["bioprocess-sq-pilot-sq", draft.format_version, draft.source_sha, draft.source_question].join(":");
+            const older = {
+                question: draft.question.question,
+                domain_ids: draft.question.domain_ids,
+                objective_id: "explanation",
+                pattern_ids: ["SQP-010"],
+                target_or_estimand: "Compare mean harvest titer",
+                related_and_novelty: "Earlier contributor notes"
+            };
+            localStorage.setItem(key, JSON.stringify({...draft, question: older}));
+        }, sqDraft);
+        await sq.getByRole("button", {name: "Reopen saved draft"}).click();
+        await sq.getByText("Notes from the earlier draft", {exact: true}).click();
+        assert(await sq.getByText("Earlier contributor notes", {exact: true}).isVisible());
+        const olderDownload = page.waitForEvent("download");
+        await sq.getByRole("button", {name: "Download JSON"}).click();
+        const olderDraft = JSON.parse(await readFile(await (await olderDownload).path(), "utf8"));
+        assert.equal(olderDraft.question.target_or_estimand, "Compare mean harvest titer");
+        assert.equal(olderDraft.question.related_and_novelty, "Earlier contributor notes");
         await page.setViewportSize({width: 390, height: 844});
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.setViewportSize({width: 1280, height: 800});

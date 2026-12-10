@@ -31,7 +31,11 @@ the public route.
 ## Scientific question form and field guide
 
 Choose **Scientific question (SQ)** to draft the reusable research intent,
-domain tags, scientific signature, and reviewer context. The objective,
+domain tags and optional context. Capture a short rationale, related SQ IDs,
+and reference links. Record an experimental-unit type or constraint only
+when it applies across instances. Linked patterns show their slot names
+as guidance for the SQI. Earlier saved drafts keep their original notes in
+a separate disclosure and carry them through export. The objective,
 domain, and optional pattern choices use the same pinned catalog as the
 worked examples. Link one or more shared patterns with the same objective.
 Choosing a pattern suggests an objective when blank. Draft a new template
