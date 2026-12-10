@@ -2,14 +2,6 @@
 
 ## Unreleased
 
-- Trim the pilot SQ form to canonical intent, shared constraints, and structured review context.
-
-- Let pilot SQ drafts link and propose multiple reusable patterns, and show candidate information requirements for the four pinned catalog examples.
-
-- Add a linked SQ draft form to the pilot and scope field help to the active form and sections.
-
-- Add a standalone SQI/EVAL form pilot with composable sections, organism identifiers and a set-valued benchmark example.
-
 - Verify private Scientific Review proposals against their audits before publication and provide a grouped PR summary with a dedicated review queue label.
 
 - Show seven-character commit SHAs in the explorer build header and Scientific Review, with the full SHA available in an offline disclosure.

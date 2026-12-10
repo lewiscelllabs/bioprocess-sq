@@ -17,7 +17,6 @@ The [v0.4 release notes](release-v0.4.md) describe the imported review candidate
 | [`synthetic/generated/`](../synthetic/generated/) and [`benchmarks/`](../benchmarks/) | Synthetic fixtures and benchmark results. CI runs benchmarks in a separate worktree. |
 | [Issue forms](../.github/ISSUE_TEMPLATE/) | SQ, SQP and SQI proposals receive automated intake feedback. Catalog feedback is for maintainer triage. Scientific Review accepts the structured Pages handoff. |
 | [`explorer/`](../explorer/) and [GitHub Pages](https://lewiscelllabs.github.io/bioprocess-sq/) | Static explorer assets and configuration. CI builds the site and, when public review scope is available, includes the manifest and chunked review bundle under `review/`. The build pins catalog source links to the deployed SHA. |
-| [SQI/EVAL pilot](../explorer/pilot/README.md) | Standalone prototype with a pinned example manifest, local drafts and a typed evaluation trace. The separate SQI/EVAL pilot preview workflow uploads its branch artifact. Pages packages the approved pilot under `/pilot/`. |
 
 ## GitHub Actions
 
