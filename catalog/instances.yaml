@@ -4218,6 +4218,624 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0222
+- id: SQI-0240
+  question_id: SQ-0139
+  question: Phase-aligned onset of a growth divergence
+  binding_notes: clock misalignment can create false divergences; sparse data support an interval rather than
+    a point.
+  bindings:
+    context: Asynchronously sampled CHO fed-batch cultures; time from entry into production phase
+    endpoint: Earliest sustained VCD shortfall in 10^6 viable cells/mL relative to the matched-phase envelope
+    comparator: Successful runs matched on clone, recipe and scale, aligned to an independent feed-start record
+  pattern_ids:
+  - SQP-017
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0240
+- id: SQI-0241
+  question_id: SQ-0144
+  question: Delivered pH control deviation before a harvest titer failure
+  binding_notes: sustained actuator saturation can exist despite agreement between programmed setpoint and
+    controller commands.
+  bindings:
+    context: CHO fed-batch pH cascade; logged setpoints, controller commands and independently measured delivery
+      before the failure
+    endpoint: Difference in pre-failure delivered base relative to plan, in mmol/L, associated with low harvest
+      titer
+    comparator: Matched successful runs with the same setpoint program, recipe and scale
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0241
+- id: SQI-0242
+  question_id: SQ-0145
+  question: Material genealogy across overlapping supplier changes
+  binding_notes: highest observed failure proportion can be attributable to a campaign or co-occurring input
+    when lots do not overlap.
+  bindings:
+    context: CHO fed-batch campaigns spanning supplier transitions; material identity and lot ancestry
+    endpoint: Enrichment of a prespecified material lineage among runs with elevated harvest high-mannose fraction
+    comparator: Successful runs with the same product, comparable recipe and overlapping supplier or lot combinations
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0242
+- id: SQI-0243
+  question_id: SQ-0151
+  question: Separate production-origin aggregation from post-sampling handling
+  binding_notes: matched trajectory discrimination flags cases but cannot establish which competing source
+    explains a quality deviation.
+  bindings:
+    context: CHO mAb harvest with matched aliquots and time-aligned process and host-protein measurements
+    endpoint: Relative evidence for aggregation already present at harvest versus aggregation induced during
+      sample handling
+    comparator: Paired promptly stabilized and routine-handled aliquots with independent aggregation reference
+      measurements
+  pattern_ids:
+  - SQP-019
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0243
+- id: SQI-0244
+  question_id: SQ-0147
+  question: Separate seed-branch defects from vessel-specific failures
+  binding_notes: passage and inoculum viability can agree with plan while inherited changes are shared across
+    descendant cultures.
+  bindings:
+    context: CHO production runs nested within independently expanded seed trees
+    endpoint: Association of branch-level inoculum viability or growth deviation with a predefined production
+      titer failure
+    comparator: Successful vessels from matched branches and other comparable branches with the same seed plan
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0244
+- id: SQI-0245
+  question_id: SQ-0154
+  question: Early subclone composition in lineages with late productivity loss
+  binding_notes: early bulk copy number can miss subclone selection and lineage dependence can bias the diagnostic
+    contrast.
+  bindings:
+    context: Initially productive CHO clones from independently founded integration lineages; early passage
+      samples
+    endpoint: Early fraction of a prespecified subclone associated with late loss of cell-specific productivity,
+      qP in pg/cell/day
+    comparator: Stable founders with comparable ancestry, product, recipe and initial qP
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0245
+- id: SQI-0246
+  question_id: SQ-0141
+  question: Failure chronology across controller and operator clocks
+  binding_notes: misordered late entries can invert an apparent sequence preceding failure.
+  bindings:
+    context: CHO campaigns with automated controller messages and retrospective operator entries
+    endpoint: Set and defensible order of alarms, deviations and interventions before a prespecified failure
+    comparator: Independent synchronized reference records and recorded/ingestion timestamps
+  pattern_ids:
+  - SQP-034
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0246
+- id: SQI-0247
+  question_id: SQ-0148
+  question: Distinguish contamination from stress with indeterminate microbiology
+  binding_notes: a classifier evaluated only on clean labels does not address conflicting evidence or verification
+    bias.
+  bindings:
+    context: CHO runs with atypical culture stress and discordant, delayed or incomplete microbiological verification
+    endpoint: Evidence-supported contamination, non-contamination stress or indeterminate
+    comparator: Blinded independent adjudication from separately recorded microbiology and sampling records
+  pattern_ids:
+  - SQP-035
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0247
+- id: SQI-0248
+  question_id: SQ-0153
+  question: Corrective control effect on recurrence with shared infrastructure
+  binding_notes: per-run randomization can fail if a shared controller changes outcomes in comparison units.
+  bindings:
+    context: CHO reactors sharing a feed-control system; independent shared systems or campaigns assigned together
+    endpoint: Prespecified failure recurrence over equal follow-up
+    comparator: Corrected versus existing controller under a common washout and recurrence definition
+  pattern_ids:
+  - SQP-037
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0248
+- id: SQI-0249
+  question_id: SQ-0156
+  question: Adjusted low-titer diagnosis with pre-exposure molecular information
+  binding_notes: adjusting a sparse candidate model does not test reproducibility under collinear, high-dimensional
+    pre-exposure factors.
+  bindings:
+    context: CHO low-harvest-titer cases and matched successful runs with delivery and baseline molecular measurements
+    endpoint: Association of prespecified delivery deviations with low harvest titer after adjustment
+    comparator: Matched successful runs within common clone, recipe and campaign context
+  pattern_ids:
+  - SQP-046
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0249
+- id: SQI-0250
+  question_id: SQ-0054
+  question: Glutamine-to-asparagine substitution at fixed total concentration
+  binding_notes: closed-mixture coefficients are otherwise aliased and silently change the implied comparator.
+  bindings:
+    context: CHO fed-batch with measured basal-medium composition and common feed
+    endpoint: Harvest titer in g/L associated with replacing glutamine with asparagine at a fixed combined
+      molar concentration
+    comparator: Supported substitution levels under a common clone, feed, total concentration and matched preparation
+      lots
+  pattern_ids:
+  - SQP-008
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0250
+- id: SQI-0251
+  question_id: SQ-0057
+  question: Conditioned association of delivered feedback feed with later lactate
+  binding_notes: controller action can respond to impending metabolic changes, altering the association in
+    a way the unconditioned endpoint slope cannot separate.
+  bindings:
+    context: CHO fed-batch with measured pre-feed state and logged feedback feed delivery
+    endpoint: Subsequent six-hour extracellular lactate accumulation in mmol/L versus delivered feed mass per
+      volume per hour
+    comparator: Lower and higher delivered rates within overlapping pre-feed substrate and viable-cell-state
+      strata
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0251
+- id: SQI-0252
+  question_id: SQ-0085
+  question: Confirm saturation or reversal in a controlled medium dose response
+  binding_notes: the executable linear slope test cannot support selection near a plateau or reversal.
+  bindings:
+    context: Blocked CHO fed-batch experiment varying one basal amino-acid concentration at fixed background
+      composition
+    endpoint: Across supported concentrations, shape of harvest titer in g/L as a function of concentration
+      in mmol/L
+    comparator: Independent blocks testing the same dose support against a prespecified monotone curve
+  pattern_ids:
+  - SQP-044
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0252
+- id: SQI-0253
+  question_id: SQ-0092
+  question: Feed schedule effect on cumulative S-phase occupancy
+  binding_notes: equal day-5 fractions can coexist with different transient dynamics; a time-course estimand
+    reflects the matched pilot intent.
+  bindings:
+    context: Randomized CHO fed-batch feed timing; growth-to-production transition sampled with a common cell-cycle
+      assay
+    endpoint: Time integral of S-phase fraction over a prespecified phase-relative window, in fraction-days
+    comparator: Early and late feeding schedules at equal total delivered feed
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0253
+- id: SQI-0254
+  question_id: SQ-0120
+  question: Predict harvest titer for a held-out mixture family
+  binding_notes: a whole-recipe split can retain nearly identical mixtures and overstate prediction for new
+    composition regions.
+  bindings:
+    context: CHO fed-batch at fixed host, product and feed within a declared basal-medium design space
+    endpoint: Harvest titer in g/L for an untested coherent family of formulations
+    comparator: Near-neighbor interpolation on the same features and identical held-out families
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0254
+- id: SQI-0255
+  question_id: SQ-0159
+  question: Optimize productivity over a fixed-total nutrient mixture
+  binding_notes: a rectangular independent-factor grid can include impossible mixtures and hide the actual
+    choice between components.
+  bindings:
+    context: CHO fed-batch with a closed basal amino-acid mixture and fixed feed
+    endpoint: Mean production-phase qP in pg/cell/day for feasible component substitutions
+    comparator: Incumbent recipe at the same total amino-acid concentration, with a minimum harvest viability
+      constraint
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0255
+- id: SQI-0256
+  question_id: SQ-0162
+  question: Optimize two-phase medium sequences with measured carryover
+  binding_notes: same nominal ordered pair can produce different phase exposures when the first formulation
+    remains present.
+  bindings:
+    context: CHO two-phase fed-batch under a fixed exchange schedule with incomplete medium replacement
+    endpoint: Harvest titer in g/L subject to a prespecified harvest viability floor
+    comparator: Incumbent and candidate growth-to-production medium sequences with realized carryover measured
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0256
+- id: SQI-0257
+  question_id: SQ-0081
+  question: Phase-specific nutrient association with subsequent productivity
+  binding_notes: between-clone heterogeneity does not represent within-run phase-dependent response.
+  bindings:
+    context: CHO fed-batch with paired growth and production phase measurements per run
+    endpoint: Subsequent interval qP in pg/cell/day associated with upstream glutamine concentration by phase
+    comparator: Compare growth-phase and production-phase associations within supported exposure ranges
+  pattern_ids:
+  - SQP-026
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0257
+- id: SQI-0258
+  question_id: SQ-0125
+  question: Viability forecast across a rescue-decision window
+  binding_notes: censoring can depend on early viability, so fixed-day complete follow-up misrepresents the
+    deployment population.
+  bindings:
+    context: CHO fed-batch runs eligible at a day-5 pre-rescue cutoff under a documented follow-up policy
+    endpoint: Day-8 viability in percent among runs with an observed day-8 outcome under that policy
+    comparator: Day-5 persistence and a historical viability baseline under the same policy
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0258
+- id: SQI-0259
+  question_id: SQ-0128
+  question: Landmark forecast of titer at policy-defined actual harvest
+  binding_notes: realized harvest is an event whose occurrence depends on process status; evaluating fixed-day
+    titer does not test it.
+  bindings:
+    context: CHO fed-batch campaigns under a documented dynamic harvest rule; day-5 landmark
+    endpoint: Measured titer in g/L at actual harvest under the same rule
+    comparator: Historical actual-harvest mean and calendar-trained baseline scored against the same actual-harvest
+      endpoint
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0259
+- id: SQI-0260
+  question_id: SQ-0134
+  question: Recurring-origin risk of near-term pH loss of control
+  binding_notes: overlapping windows share events and event prevalence moves the interpretation of a probability
+    or actionable alarm.
+  bindings:
+    context: CHO fed-batch campaigns with repeated scheduled origins and time-available process observations
+    endpoint: Probability of the first new sustained pH excursion cluster within the next 24 hours
+    comparator: Historical alarm policy at matched alert burden and an origin-specific historical incidence
+      reference
+  pattern_ids:
+  - SQP-016
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0260
+- id: SQI-0261
+  question_id: SQ-0137
+  question: Added forecast value of serial bulk RNA for harvest glycan quality
+  binding_notes: the single RNA draw does not test incremental temporal expression information; a metabolite
+    time series tests a different molecular layer.
+  bindings:
+    context: CHO mAb fed-batch with process measurements and serial bulk RNA released before a fixed preharvest
+      cutoff
+    endpoint: Harvest high-mannose fraction in percent
+    comparator: Process-only, process plus latest eligible RNA snapshot, and process plus serial eligible RNA
+      on the same outcome set
+  pattern_ids:
+  - SQP-032
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0261
+- id: SQI-0262
+  question_id: SQ-0117
+  question: Expression-loss prediction for unseen founder families
+  binding_notes: tests generalization to unrelated development lineages and avoids shortcut prediction by family
+    similarity.
+  bindings:
+    context: CHO clones nested within founder families, using prescreen copy number and early qP
+    endpoint: Loss of expression stability by a prespecified late passage threshold
+    comparator: Founder-held-out predictor versus prevalence and a copy-number plus early-qP reference on the
+      same eligible clones
+  pattern_ids:
+  - SQP-031
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0262
+- id: SQI-0263
+  question_id: SQ-0118
+  question: Pre-inoculation glycan prediction for unseen host–product combinations
+  binding_notes: holding out product alone cannot distinguish learning effects across new combinations of known
+    hosts/products from cold start.
+  bindings:
+    context: CHO host and product panel with descriptors available before inoculation
+    endpoint: Harvest high-mannose fraction in percent
+    comparator: Component-seen combination holdout compared with a separately identified host-and-product cold
+      holdout
+  pattern_ids:
+  - SQP-013
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0263
+- id: SQI-0264
+  question_id: SQ-0010
+  question: Time of switch from lactate secretion to consumption across a volume-changing feed
+  binding_notes: a dilution-driven decline can mimic consumption; the original constant-volume sign rule lacks
+    this ambiguity.
+  bindings:
+    context: CHO fed-batch with recorded feed and sampling events and predeclared event window
+    endpoint: First sustained production-to-consumption reversal in elapsed hours from inoculation
+    comparator: Net extracellular mass-balance sign versus raw lactate concentration slope
+  pattern_ids:
+  - SQP-002
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0264
+- id: SQI-0265
+  question_id: SQ-0003
+  question: Peak net specific growth with variable volume and cell withdrawal
+  binding_notes: concentration change can reflect volume change rather than net population growth.
+  bindings:
+    context: CHO fed-batch with feed additions and cell-containing sample withdrawals during a fixed growth
+      window
+    endpoint: Maximum interval net specific growth rate in inverse days
+    comparator: Viable cell-number balance with physical removal versus a density-only log slope
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0265
+- id: SQI-0266
+  question_id: SQ-0006
+  question: Specific death rate with lysis and perfusion bleed
+  binding_notes: dead-cell appearance can understate mortality where dead cells lyse or are removed.
+  bindings:
+    context: CHO perfusion with measurements over a prespecified late culture interval
+    endpoint: Specific death rate in inverse days from dead-cell appearance adjusted for measured disappearance
+    comparator: Dead-cell balance with measured lysis and bleed versus net dead-cell count change
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0266
+- id: SQI-0267
+  question_id: SQ-0011
+  question: Cell-specific glucose uptake through a perfusion transition
+  binding_notes: output flux and transient accumulation are material to the estimand in continuous exchange.
+  bindings:
+    context: CHO perfusion during a prespecified feed or bleed transition with synchronized concentration and
+      transfer records
+    endpoint: Net glucose uptake in pmol per viable cell per day over the transition window
+    comparator: Dynamic inventory and inlet/outlet balance versus a steady-state flow estimate
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0267
+- id: SQI-0268
+  question_id: SQ-0013
+  question: CO2 evolution through a dissolved-carbon inventory change
+  binding_notes: off-gas can include release of stored dissolved CO2, so gas loss and cellular evolution need
+    distinct evidence.
+  bindings:
+    context: Bicarbonate-buffered CHO culture during a prespecified pH transition
+    endpoint: Biological CO2 evolution rate in mmol/hour across the declared reactor boundary
+    comparator: Gas-only flux versus gas flux corrected for dissolved inorganic carbon inventory and liquid
+      transfers
+  pattern_ids:
+  - SQP-001
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0268
+- id: SQI-0269
+  question_id: SQ-0107
+  question: Current mixed metabolic state at a culture-phase transition
+  binding_notes: binary endpoint classes can hide coexistence or model nonidentifiability that matters for
+    state assignment.
+  bindings:
+    context: CHO culture at a fixed growth-to-production transition landmark; concurrent process and extracellular
+      exchange readings
+    endpoint: Current metabolic exchange state including mixed or unresolved states
+    comparator: Independent contemporaneous tracer-informed reference, alongside binary reference-state discrimination
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0269
+- id: SQI-0270
+  question_id: SQ-0024
+  question: Genotype fraction across independently founded passage lineages
+  binding_notes: same bulk mean can reflect a stable mixture or replacement of a subclone.
+  bindings:
+    context: Longitudinal CHO passage series with independently founded lineages and repeated sampling from
+      each lineage
+    endpoint: Fraction of cells carrying a predefined genotype at each passage
+    comparator: Within-lineage baseline passage and paired bulk copy-number measurements
+  pattern_ids:
+  - SQP-003
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0270
+- id: SQI-0271
+  question_id: SQ-0039
+  question: Within-state single-cell expression and late viability
+  binding_notes: bulk RNA mixes state abundance with within-state expression; different biology can produce
+    the same mean.
+  bindings:
+    context: Early single-cell RNA sampling in independent CHO runs grouped by a frozen late viability cutoff
+    endpoint: Run-level within-state differential expression for a prespecified state
+    comparator: High versus low late-viability runs with the same host and recipe; state composition reported
+      separately
+  pattern_ids:
+  - SQP-043
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0271
+- id: SQI-0272
+  question_id: SQ-0047
+  question: Integration locus and expression at comparable transgene dosage
+  binding_notes: locus and dosage can be confounded across a single clone panel, particularly across passages.
+  bindings:
+    context: Independent CHO founder lineages with comparable transgene dosage, fixed product and recipe
+    endpoint: Specific expression or qP in pg/cell/day at a prespecified matched passage
+    comparator: Locus classes within overlapping measured dosage strata
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0272
+- id: SQI-0273
+  question_id: SQ-0078
+  question: Lagged secretory-pathway proteomics and cell-specific productivity
+  binding_notes: protein abundance in an active cellular program and RNA are distinct molecular exposures;
+    lag constrains ordering.
+  bindings:
+    context: Related CHO production clones sampled near a prespecified culture transition
+    endpoint: Later interval mean qP in pg/cell/day associated with a frozen protein feature set
+    comparator: Within supported lineage strata, compare protein abundance levels under matched process conditions
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0273
+- id: SQI-0274
+  question_id: SQ-0036
+  question: Viability contrast between modes at a matched growth phase
+  binding_notes: day-matched and phase-matched cohorts can answer different mode-performance questions.
+  bindings:
+    context: Comparable CHO batch and perfusion runs with independently declared growth landmarks
+    endpoint: Viability in percent at shared growth-phase position
+    comparator: Mode contrast at matched phase, with clock-time contrast as secondary
+  pattern_ids:
+  - SQP-005
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0274
+- id: SQI-0275
+  question_id: SQ-0041
+  question: Supplier and in-house agreement near a release boundary
+  binding_notes: A small mean bias can hide lot-level disagreements that affect release disposition.
+  bindings:
+    context: Independently sampled material lots spanning a predefined zinc acceptance boundary
+    endpoint: Paired concentration bias and spread in a common unit near the boundary
+    comparator: Supplier-reported versus qualified in-house measurements on the same lots
+  pattern_ids:
+  - SQP-006
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0275
+- id: SQI-0276
+  question_id: SQ-0076
+  question: Phase timing of lactate exposure and harvest glycan quality
+  binding_notes: identical AUC can arise from early or late exposures, obscuring a time-specific association.
+  bindings:
+    context: CHO mAb fed-batch runs with common total lactate exposure support but varying phase timing
+    endpoint: Harvest high-mannose percentage associated with the fraction of lactate exposure in production
+      phase
+    comparator: Early- versus late-weighted trajectories at comparable overall lactate exposure
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0276
+- id: SQI-0277
+  question_id: SQ-0101
+  question: Intervention and candidate mediator controls for productivity
+  binding_notes: observation of mediator after upstream assignment leaves mediator–outcome confounding; independent
+    mediator disruption can corroborate pathways.
+  bindings:
+    context: CHO production runs with a controlled upstream perturbation and independently controlled prespecified
+      pathway activity
+    endpoint: Mediated contribution of that pathway to later interval qP in pg/cell/day
+    comparator: Blocked combination of upstream intervention and mediator control under a common background
+  pattern_ids:
+  - SQP-011
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0277
+- id: SQI-0278
+  question_id: SQ-0171
+  question: Choose one intervention or wait under uncertain current state
+  binding_notes: first optimizing at a point estimate can give a different action from maximizing expected
+    outcome under state uncertainty.
+  bindings:
+    context: CHO fed-batch at one prespecified decision landmark with a calibrated distribution over current
+      culture state
+    endpoint: Expected harvest titer in g/L under a fixed single next action and common downstream policy
+    comparator: Feasible prespecified feed actions and wait under the same viability constraint
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0278
+- id: SQI-0279
+  question_id: SQ-0190
+  question: Scale-down reproduction of transient gas-transfer growth loss
+  binding_notes: a spatially averaged gradient can match while different temporal exposures drive different
+    outcomes.
+  bindings:
+    context: CHO scale-down models and independently measured large-scale runs with transient gas-transfer
+      excursions
+    endpoint: Primary growth-loss contrast in viable-cell exposure during a defined phase
+    comparator: Candidate scale-down systems versus the same large-scale reference and a no-excursion reference
+  pattern_ids:
+  - SQP-040
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0279
 - id: SQI-0280
   question_id: SQ-0218
   question: "Compare matched-phase RNA and protein abundance in two parental CHO hosts"

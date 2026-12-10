@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add 40 protocol-only scientific question instances and linked evaluation plans across five coverage batches for #144.
 
 - Admit five canonical scientific questions and two patterns, and add six instances with planned evaluations for #150–#155.
 
