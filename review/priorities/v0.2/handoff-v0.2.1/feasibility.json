@@ -1,0 +1,2568 @@
+{
+  "version": "0.2.1",
+  "status": "provisional_pending_independent_audit",
+  "catalog_commit": "95eceef96760ae1cebebacabc039ab449a6b1197",
+  "protocol_commit": "4945bb661143cc1141a694137804a00ffc85b49a",
+  "sq": {
+    "SQ-0001": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0002": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0003": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0004": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0005": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0006": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0007": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0008": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0009": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0010": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0011": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires timed extracellular concentrations, material inputs and cell-density observations.",
+      "pmids": [
+        36216209
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0012": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires paired gas and dissolved oxygen measurements with a comparable uptake calculation.",
+      "pmids": [
+        31497597
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0013": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0014": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0015": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0016": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0017": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0018": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0019": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires serial product-quality assays with culture timing and a comparable sampling plan.",
+      "pmids": [
+        25545171,
+        27254475,
+        35429153
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0020": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0021": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0022": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires time-matched process trajectories and documented setpoints in each control arm.",
+      "pmids": [
+        29247603
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0023": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0024": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires longitudinal clone lineage and production observations across generations.",
+      "pmids": [
+        29717549
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0025": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires comparable lot-level composition assays and documented lot identity.",
+      "pmids": [
+        33742790
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0026": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0027": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0028": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0029": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0030": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0031": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0032": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0033": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires matched growth profiles across documented condition arms.",
+      "pmids": [
+        33420324
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0034": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "Matched batches and product titers are reported. A reusable comparison still needs harvest timing and condition metadata.",
+      "pmids": [
+        25846330
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0035": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0036": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0037": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "Requires linked process inputs and a consistent product-specific quality assay across arms.",
+      "pmids": [
+        34021724,
+        32236800
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0038": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires productivity labels, sufficient biological replication and linked molecular profiles.",
+      "pmids": [
+        43040003
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0039": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0040": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0041": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0042": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0043": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires paired measurements and traceable calibration metadata.",
+      "pmids": [
+        30198629
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0044": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0045": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0046": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0047": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Comparable assessments require paired integration and expression measurements plus line and clone ancestry.",
+      "pmids": [
+        34935125
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0048": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "Requires protein features linked to a consistent expression endpoint and host context.",
+      "pmids": [
+        41055974
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0049": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0050": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0051": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0052": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0053": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0054": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0055": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0056": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0057": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0058": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0059": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0060": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires lot-to-run links, measured lot composition and comparable product quality assays.",
+      "pmids": [
+        33742790
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0061": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0062": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0063": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires pre-use quality measurements linked to later product and culture outcomes.",
+      "pmids": [
+        38699906,
+        37365956
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0064": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires documented storage and trace measurements at known hold times.",
+      "pmids": [
+        40996342
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0065": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0066": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0067": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0068": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0069": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0070": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires oxygen-transfer measurements, vessel settings and matched culture outcomes.",
+      "pmids": [
+        35347387
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0071": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0072": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0073": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0074": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0075": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires time-aligned extracellular measurements and viability or growth outcomes.",
+      "pmids": [
+        34522610
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0076": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires linked metabolite and quality time courses, units and comparable acquisition timing.",
+      "pmids": [
+        35429153
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0077": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0078": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Requires expression profiling linked to production data with product identity and culture timing.",
+      "pmids": [
+        41055974
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0079": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires paired molecular measurements and independently defined growth or viability phenotypes.",
+      "pmids": [
+        29427454
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0080": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0081": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0082": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0083": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Research settings report outcome measurements and engineered controls. A reusable causal comparison requires clone history and comparable independent control clones.",
+      "pmids": [
+        26603123,
+        42162024
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0084": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires controlled construct and selection comparisons with comparable production readouts.",
+      "pmids": [
+        30885656
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0085": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "A multi-level culture comparison was executed. Shared metadata must capture doses, lot identity, timing, and replicate structure.",
+      "pmids": [
+        25384465
+      ],
+      "cited_pmids_outside_eligible_ledger": [
+        25384465
+      ],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0086": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0087": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0088": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires matched substitution arms and comparable cultivation and quality measurements.",
+      "pmids": [
+        33738790
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0089": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0090": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires matched medium arms, nutrient balances and viable cell counts over time.",
+      "pmids": [
+        25846330
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0091": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Requires paired seed and production runs, line identity and outcome profiles. The paper shows the design in a development setting.",
+      "pmids": [
+        38415506
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0092": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Testing needs linked feeding and culture records with explicit schedule, amount and control policy. Some variants require inline sensing and feed control.",
+      "pmids": [
+        32692473,
+        34575094,
+        41420777
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0093": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0094": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0095": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0096": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Disentangling stress sources needs controlled exposure designs and linked cell lysis and biomass measurements.",
+      "pmids": [
+        38528344
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0097": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0098": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0099": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "A comparable outcome requires longitudinal lactate trajectories and material-balance context.",
+      "pmids": [
+        32624899,
+        26603123
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0100": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Requires extracellular time-series and a curated mechanistic model with defensible constraints.",
+      "pmids": [
+        32624899,
+        39577620
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0101": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires pathway perturbations, direct pathway readouts and productivity measured in matched conditions.",
+      "pmids": [
+        37161726
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0102": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0103": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0104": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "The comparison requires documented exposed and protected media, exposure history, and a measurable composition or performance endpoint.",
+      "pmids": [
+        30069078
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0105": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0106": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0107": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0108": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "available",
+      "analytical_capability": "available",
+      "rationale": "Requires time-aligned in-line estimates and independent reference counts. Published examples support implementation but availability depends on the process.",
+      "pmids": [
+        31549309,
+        35447688,
+        36462281
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0109": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Requires in-line signals aligned with reference assays and model validation; transfer across analytes needs fresh evidence.",
+      "pmids": [
+        28711673,
+        32692473,
+        41839233
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0110": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "medium",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Requires pairs of reference titers and indirect measurements, including timing and independent validation.",
+      "pmids": [
+        32436988
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0111": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0112": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0113": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires documented cell-state reporters, validation and a time-aligned population denominator.",
+      "pmids": [
+        28470866
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0114": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0115": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires linked early measurements and late production outcomes with held-out clones.",
+      "pmids": [
+        41310397
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0116": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0117": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0118": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0119": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0120": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires known formulations, measured outcomes and validation on recipes not used for fitting.",
+      "pmids": [
+        42309283,
+        37079436
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0121": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0122": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0123": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires aligned development and manufacturing measurements and independent manufacturing validation.",
+      "pmids": [
+        42125845
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0124": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0125": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0126": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0127": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires dated titer trajectories, a forecast origin and validation on independently held-out cultures.",
+      "pmids": [
+        41310397
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0128": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires independent final titer outcomes and leakage-safe early observations.",
+      "pmids": [
+        41310397
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0129": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0130": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0131": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0132": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0133": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0134": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0135": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0136": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0137": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0139": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0140": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0141": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0142": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0143": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0144": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0145": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0146": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0147": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0148": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0149": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0150": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0151": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires reliable run history, matched references, and independent evidence of the proposed mechanism.",
+      "pmids": [
+        40996342,
+        27213298
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0152": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0153": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0154": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0155": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0156": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0157": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0158": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0159": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires a prespecified optimization target, feasible mixtures and experimental validation.",
+      "pmids": [
+        37079436
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0160": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0161": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0162": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0163": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0164": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0165": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0166": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0167": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0168": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires defined operating bounds and replicated validation of relevant culture and quality outcomes.",
+      "pmids": [
+        29280480,
+        40884591
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0169": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0170": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0171": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0172": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0173": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0174": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0175": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0176": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0177": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires independent quality assays and comparable verification of accompanying productivity and quality limits.",
+      "pmids": [
+        29280480,
+        34021724,
+        27050504
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0178": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires validated performance, recovery, acceptable product quality, and transparent economics assumptions.",
+      "pmids": [
+        42557226
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0179": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0180": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0181": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0182": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0183": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0184": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0185": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0186": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires common-medium comparisons with explicit line and product labels and aligned outcome definitions.",
+      "pmids": [
+        29322349
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0187": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Needs controlled within-line comparisons with common readouts and explicit line and product context.",
+      "pmids": [
+        38415506
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0188": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires matched small and manufacturing scales and common intervention and outcome definitions.",
+      "pmids": [
+        27213298,
+        37892879
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0189": {
+      "measurement_availability": "available",
+      "annotation_availability": "partial",
+      "collection_burden": "high",
+      "experimental_capability": "partial",
+      "analytical_capability": "available",
+      "rationale": "Requires matched culture context across equipment and a comparable measurement for the outcome.",
+      "pmids": [
+        38585708
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0190": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0191": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires process measurements aligned across scales and a documented scale-up rule.",
+      "pmids": [
+        38585708
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0192": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0193": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires a consistent endpoint and aligned intervention contrasts across culture modes.",
+      "pmids": [
+        42366727
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0194": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0195": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0196": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0197": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0198": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0199": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0200": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0201": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0202": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0203": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0204": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0205": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0206": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0207": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0208": {
+      "measurement_availability": "available",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "partial",
+      "analytical_capability": "partial",
+      "rationale": "Requires comparable controlled transfection arms and product measurements.",
+      "pmids": [
+        42828173
+      ],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0209": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0210": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0211": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0212": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0213": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0214": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0215": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0216": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate papers do not establish the evidence needed for the prespecified equivalence design.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0217": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0218": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0219": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    },
+    "SQ-0220": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0221": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "No feasibility profile in the interim assessment.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": null
+    },
+    "SQ-0222": {
+      "measurement_availability": "unknown",
+      "annotation_availability": "unknown",
+      "collection_burden": "unknown",
+      "experimental_capability": "unknown",
+      "analytical_capability": "unknown",
+      "rationale": "Candidate publications leave a material eligibility or signature detail unresolved.",
+      "pmids": [],
+      "cited_pmids_outside_eligible_ledger": [],
+      "source": "interim_v0.2_assessments"
+    }
+  }
+}
