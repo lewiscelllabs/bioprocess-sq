@@ -26,6 +26,17 @@ console.log("Mean Recall@5 on six targeted examples:", hits / cases.length);
 assert.equal(hits, cases.length);
 assert.deepEqual(search("sq-0001").map(({sq}) => sq.id), ["SQ-0001"]);
 assert.deepEqual(search("sqi-0134").map(({sq}) => sq.id), ["SQ-0130"]);
+assert.deepEqual(search("sqi-0224").map(({sq}) => sq.id), ["SQ-0217"]);
+assert.deepEqual(search("sqi-0223").map(({sq}) => sq.id), ["SQ-0216"]);
+assert.deepEqual(search("sqi-0253").map(({sq}) => sq.id), ["SQ-0092"]);
+for (const [child, parent] of [
+    ["SQI-0225", "SQ-0092"],
+    ["SQI-0253", "SQ-0092"],
+    ["SQI-0223", "SQ-0216"],
+    ["SQI-0224", "SQ-0217"],
+]) {
+    assert.deepEqual(search(child.toLowerCase()).map(({sq}) => sq.id), [parent]);
+}
 assert(search(cases[5][1])[0].evidence.some(item => item.child === "SQI-0134"));
 assert.equal(search("").length, index.counts.questions);
 assert.deepEqual(search("zzzxxyy"), []);

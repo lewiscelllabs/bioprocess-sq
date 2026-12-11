@@ -484,3 +484,30 @@ patterns:
     required: true
   - name: constraints
     required: true
+- id: SQP-049
+  objective_id: comparison
+  template: Is the difference in {outcome} between {groups} contained within {equivalence_margin} under {context}?
+  slots:
+  - name: outcome
+    required: true
+  - name: groups
+    required: true
+  - name: equivalence_margin
+    required: true
+  - name: context
+    required: true
+- id: SQP-050
+  objective_id: optimization
+  template: Which {decisions} optimize {objective} while meeting {criteria} with at least {probability} in
+    {context}?
+  slots:
+  - name: decisions
+    required: true
+  - name: objective
+    required: true
+  - name: criteria
+    required: true
+  - name: probability
+    required: true
+  - name: context
+    required: true

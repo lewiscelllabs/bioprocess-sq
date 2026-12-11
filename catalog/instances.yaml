@@ -4918,3 +4918,287 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0285
+- id: SQI-0223
+  question_id: SQ-0216
+  question: Is day-10 viable-cell density equivalent for a candidate basal medium and the incumbent in the
+    same CHO clone?
+  binding_notes: An interval inside a practical margin supports same-clone equivalence. The margin and planned
+    precision require scientific review.
+  bindings:
+    mode: CHO fed-batch
+    target: day-10 viable-cell density in million cells/mL
+    comparator: incumbent basal medium
+    margin: Symmetric margin in million viable cells/mL, justified from process criteria and locked before
+      collecting confirmatory outcomes
+  pattern_ids:
+  - SQP-049
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0223
+- id: SQI-0224
+  question_id: SQ-0217
+  question: Which basal medium maximizes expected day-10 titer while meeting joint harvest viability and
+    aggregation limits with at least 90% probability?
+  binding_notes: The 0.90 future-run joint pass floor is illustrative. The probability of passing both limits
+    and uncertainty in its estimate are separate quantities.
+  bindings:
+    mode: CHO fed-batch
+    target: day-10 titer in g/L
+    constraints: joint lower viability and upper aggregate-fraction limits locked before fitting
+    probability: Illustrative floor of 0.90 for joint pass probability on a future independent run under
+      the fixed clone and feed
+    comparator: incumbent formulation as reference
+    decision: choose from fixed candidate basal media
+  pattern_ids:
+  - SQP-050
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0224
+- id: SQI-0225
+  question_id: SQ-0092
+  question: How does early versus late feeding change S-phase occupancy at the common day-5 process checkpoint?
+  bindings:
+    context: Fixed day-5 process checkpoint in a randomized feed-schedule study
+    target: Early-minus-late difference in the run-level fraction of cells in S phase at a prespecified
+      day-5 sampling time
+    comparator: Early versus late feed at equal total delivered amount
+    design: Randomize schedules within inoculation blocks and use the same cell-cycle assay and gating procedure
+      at the day-5 checkpoint
+  binding_notes: A common fixed-time checkpoint compares cell state when a day-5 process decision is due.
+    Equal fractions at this checkpoint can coexist with different cumulative S-phase occupancy in SQI-0253.
+  pattern_ids:
+  - SQP-010
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0225
+- id: SQI-0226
+  question_id: SQ-0110
+  question: How accurately can released spectra estimate current product titer at withheld irregular reference
+    draws?
+  bindings:
+    context: Current titer estimation on a run with irregular assay draws and time-stamped spectral measurements
+    target: Current product titer in g/L at a prespecified held-out reference draw
+    comparator: independent contemporaneous titer assay at reserved times
+    design: Use acquisition and release timestamps for spectra and reference assays. Keep held-out assays
+      unavailable until scoring.
+  binding_notes: Accuracy is evaluated at independently observed concurrent draws. Claims between draws
+    require a separate source of reference truth.
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0226
+- id: SQI-0227
+  question_id: SQ-0137
+  question: Do serial extracellular metabolites improve a 24-hour VCD forecast in perfusion?
+  bindings:
+    context: incremental molecular time series for perfusion VCD forecasts
+    target: VCD 24 hours after a fixed perfusion cutoff
+    comparator: process-only versus process plus serial extracellular metabolite profiles
+    design: Use the same independent campaigns, forecast origin and endpoint in both arms. Align metabolites
+      to reactor time using a prespecified transport lag.
+  binding_notes: Account for sample transport and assay release before counting molecular inputs as available.
+  pattern_ids:
+  - SQP-032
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0227
+- id: SQI-0228
+  question_id: SQ-0080
+  question: Which production-stage host proteins are associated with later harvest aggregate fraction?
+  bindings:
+    context: host proteomics and aggregate burden
+    target: Harvest aggregate fraction in percent, measured at a fixed harvest landmark after the production-stage
+      proteomics collection
+    comparator: within-product variation in production-phase host protein abundance
+    design: Use independent same-product runs and lock both collection landmarks. Standardize sample collection,
+      holding and harvest assay procedures.
+  binding_notes: Prespecified sampling-to-harvest lag establishes ordering. Collection controls and replication
+    support an association claim.
+  pattern_ids:
+  - SQP-007
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0228
+- id: SQI-0229
+  question_id: SQ-0113
+  question: 'Evaluate single-cell state composition during a culture transition: fraction of low-proliferation
+    cells at each sampled time.'
+  bindings:
+    context: single-cell state composition during a culture transition
+    target: fraction of low-proliferation cells at each sampled time
+    comparator: independent blinded state labels on paired aliquots
+    design: Use paired aliquots and measure capture efficiency across culture phases
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-012
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0229
+- id: SQI-0230
+  question_id: SQ-0100
+  question: Which time-varying intracellular flux changes explain the observed reversal in net lactate exchange?
+  bindings:
+    context: time-dependent flux explanation of lactate reversal
+    target: time-dependent feasible intracellular flux changes around a lactate exchange reversal
+    comparator: rival flux explanations in the same dynamic model
+    design: Use temporally aligned exchange and tracer measurements around the predeclared transition
+  binding_notes: Independent tracer observations must distinguish competing mechanisms across the reversal.
+    A static two-condition contrast or the time of exchange reversal alone addresses a different estimand.
+  pattern_ids:
+  - SQP-011
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0230
+- id: SQI-0231
+  question_id: SQ-0142
+  question: 'Evaluate differentiate apparent glucose depletion from inline spectral interference: presence
+    of glucose depletion during the apparent excursion.'
+  bindings:
+    context: differentiate apparent glucose depletion from inline spectral interference
+    target: presence of glucose depletion during the apparent excursion
+    comparator: inline spectral estimate versus independent glucose reference assay
+    design: Require a process-matrix change with a timestamped independent glucose measurement
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-035
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0231
+- id: SQI-0232
+  question_id: SQ-0143
+  question: 'Evaluate partial delivery during a planned feed event: association of delivered amino-acid feed
+    mass shortfall with harvest titer failure.'
+  bindings:
+    context: partial delivery during a planned feed event
+    target: association of delivered amino-acid feed mass shortfall with harvest titer failure
+    comparator: successful matched runs with the same recipe and scale
+    design: Require synchronized mass balance and planned event logs, with failure defined before inspection
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0232
+- id: SQI-0233
+  question_id: SQ-0146
+  question: 'Evaluate diagnose harvest aggregation using preharvest extracellular and process observations:
+    high aggregate fraction at harvest.'
+  bindings:
+    context: diagnose harvest aggregation using preharvest extracellular and process observations
+    target: high aggregate fraction at harvest
+    comparator: matched passing runs of same product and process stage
+    design: Require comparable harvest analytics and aligned preharvest process and metabolite observations
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-018
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0233
+- id: SQI-0234
+  question_id: SQ-0151
+  question: 'Evaluate causal evidence for early bioreactor growth lag: relative support for two specified causes
+    of early growth lag.'
+  bindings:
+    context: causal evidence for early bioreactor growth lag
+    target: relative support for two specified causes of early growth lag
+    comparator: seed-train lag versus early measurement artifact
+    design: Require chronological evidence plus an independent cell-count series and an adjudicated correction
+      or repeat study
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-019
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0234
+- id: SQI-0235
+  question_id: SQ-0163
+  question: 'Evaluate formulation selection across clone and scale contexts: expected day-10 titer across a
+    prespecified clone-by-scale distribution.'
+  bindings:
+    context: formulation selection across clone and scale contexts
+    target: expected day-10 titer across a prespecified clone-by-scale distribution
+    comparator: candidate basal media versus common incumbent within context
+    design: Require overlapping formulations within clone-by-scale contexts and prespecified context weights
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0235
+- id: SQI-0236
+  question_id: SQ-0164
+  question: 'Evaluate formulation tolerance to correlated preparation deviations: sensitivity of harvest titer
+    to jointly varying composition.'
+  bindings:
+    context: formulation tolerance to correlated preparation deviations
+    target: sensitivity of harvest titer to jointly varying composition
+    comparator: candidate formulation sensitivity under the same concentration covariance
+    design: Require measured composition variation from independent preparation blocks
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-020
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0236
+- id: SQI-0237
+  question_id: SQ-0129
+  question: 'Evaluate charge-variant forecast under assay latency: harvest acidic charge-variant fraction.'
+  bindings:
+    context: charge-variant forecast under assay latency
+    target: harvest acidic charge-variant fraction
+    comparator: cutoff-only process history versus a historical lot mean
+    design: Use same-product runs with confirmed harvest assays; lock forecast origin before feature extraction
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0237
+- id: SQI-0238
+  question_id: SQ-0126
+  question: 'Evaluate short-horizon lactate forecast across feed transitions: extracellular lactate 12 hours
+    after a feed-phase transition.'
+  bindings:
+    context: short-horizon lactate forecast across feed transitions
+    target: extracellular lactate 12 hours after a feed-phase transition
+    comparator: persistence forecast at the same origin
+    design: Require aligned feed records and lactate assays with documented availability times
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-014
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0238
+- id: SQI-0239
+  question_id: SQ-0183
+  question: 'Evaluate sampling allocation under delayed assays: minimum sample burden for 24-hour perfusion
+    VCD forecast at fixed error tolerance.'
+  bindings:
+    context: sampling allocation under delayed assays
+    target: minimum sample burden for 24-hour perfusion VCD forecast at fixed error tolerance
+    comparator: daily reference schedule versus fixed budget with stage-specific allocation
+    design: Use fully observed audit runs with actual assay availability to emulate each sampling schedule
+  binding_notes: Advisory scenario. Human adjudication pending.
+  pattern_ids:
+  - SQP-021
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0239
