@@ -55,3 +55,22 @@ class LiteratureScoreExportV02Test(unittest.TestCase):
         self.assertEqual(example["economic_value"], "")
         self.assertEqual(example["balanced_point"], "")
         self.assertEqual(float(example["balanced_upper"]) - float(example["balanced_lower"]), 20)
+
+    def test_candidate_queue_covers_catalog_and_preserves_verified_dispositions(self):
+        with SCORES.open(encoding="utf-8", newline="") as stream:
+            scores = {row["sq_id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+        with (RUN / "sq-candidates.tsv").open(encoding="utf-8", newline="") as stream:
+            candidates = {row["sq_id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+        self.assertEqual(scores.keys(), candidates.keys())
+        for sq, row in candidates.items():
+            with self.subTest(sq=sq):
+                confirmed = set(filter(None, row["confirmed_pmids"].split(";")))
+                ambiguous = set(filter(None, row["ambiguous_pmids"].split(";")))
+                lexical = set(filter(None, row["lexical_review_candidates"].split(";")))
+                self.assertFalse(confirmed & ambiguous)
+                self.assertFalse((confirmed | ambiguous) & lexical)
+                if scores[sq]["status"] in {"complete_provisional", "partial"}:
+                    self.assertTrue(confirmed)
+                if scores[sq]["status"] == "ambiguous_evidence":
+                    self.assertTrue(ambiguous)
+                    self.assertFalse(confirmed)

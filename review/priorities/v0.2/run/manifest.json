@@ -8,7 +8,7 @@
   "assessment": {
     "proposer": "OpenAI GPT-6 (ChatGPT Codex session); model build identifier unavailable",
     "critic": "Same session, separate signature and evidence check; see per-mapping critic notes",
-    "scope": "Selected abstract inspections and score anchors only",
+    "scope": "Corpus metadata and title triage; abstract-level adjudication for selected publications only",
     "independent_human_audit_n": 0
   },
   "cells": [
@@ -755,10 +755,10 @@
     "unique_native_ids": 362,
     "provisional_publication_groups": 362,
     "dispositions": {
-      "pending": 302,
-      "included_preliminary": 24,
-      "excluded_preliminary": 33,
-      "needs_full_text": 3
+      "eligibility_pending": 220,
+      "included_preliminary": 69,
+      "excluded_preliminary": 58,
+      "needs_full_text": 15
     }
   },
   "candidate_ids_sha256": "900bc77c95fb2d3d0015e27fc287d0d4d28e365cbc5d1a3b5342880b8902033b"

@@ -52,7 +52,7 @@ def validated_scores(assessments, questions, dimensions, selected_pmids):
             any(value not in availability for value in (measurement, annotation, experimental, analytical))
             or burden not in CONFIDENCE | {"unknown"}
             or not rationale
-            or not pmids
+            or (not pmids and (eligible or any(value != "unknown" for value in (measurement, annotation, burden, experimental, analytical))))
             or not set(pmids) <= eligible
         ):
             raise ValueError(f"Invalid feasibility profile for {sq}")
@@ -76,7 +76,14 @@ def export(protocol, assessments, selected_pmids):
     writer.writerow(["sq_id", "objective_id", "status", *dimensions, *scenario_columns, "uniform_sq"])
     for sq, question in sorted(questions.items()):
         row = scores.get(sq, {})
-        status = "complete_provisional" if len(row) == len(dimensions) else "partial" if row else "unassessed"
+        if len(row) == len(dimensions):
+            status = "complete_provisional"
+        elif row:
+            status = "partial"
+        elif sq in assessments:
+            status = "ambiguous_evidence"
+        else:
+            status = "unconfirmed"
         cells = [sq, question["objective_id"], status]
         cells.extend(row.get(dimension, {}).get("value", "") for dimension in dimensions)
         for name in protocol["scenarios"]:
