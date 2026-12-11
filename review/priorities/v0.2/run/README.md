@@ -25,6 +25,16 @@ The runner refetches abstracts for PubMed-indexed publications in the frozen sel
 
 Use `--limit 5` for a small scoring trial or `--prepare-only` for a no-model evidence-fetch check. Keep the same settings and output directory to resume an interrupted run. Only share `priority-assessment-run/priority-reviews.json`. It contains candidate PMIDs, five assessments per SQ with source references, and the model IDs for the two passes. It excludes the API key and source abstracts. Missing evidence remains null. The runner retries invalid entries with targeted validation feedback. An entry that still fails is flagged as `invalid_model_output` with a null score while valid scores are retained. Review flagged entries separately from genuine literature gaps. The results are model proposals for review and do not update the catalog file, replace full screening, or satisfy the independent human audit.
 
+## Completed local scoring run (provisional)
+
+[`priority-reviews.json`](priority-reviews.json) is the original operator-supplied result from a completed local run of `python scripts/run_literature_priority_assessment.py`. The run resumed from local checkpoints after an interruption. The original file is preserved byte for byte, with SHA-256 `ba8f3ddb842acdd4650e7d0e1ef53fee21197dd596c82be027ef6f8e6d3c02ff`.
+
+- The run used the v0.2 protocol in #164, catalog commit `95eceef96760ae1cebebacabc039ab449a6b1197`, and runner prompt version `0.2-local-1`. Both the proposer and critic reported `gpt-5-mini-2025-08-07`.
+- The local run log reported 304 of 304 selected PubMed records with abstracts. Candidate packets contained eight PMIDs per question and 266 distinct PMIDs across the run. PubMed abstracts, checkpoints, and credentials were local inputs and are excluded from this archive.
+- The file contains both passes for all 221 pinned questions and all five rubric dimensions. The critic returned 764 numeric scores and 341 unknowns, with zero final invalid-output flags. It replaced 34 of the 35 flagged proposer entries with numeric scores and left one unscored. Each final numeric score cites at least one PMID from that question's packet.
+
+The passes share a model and evidence pool. The scores are provisional and await the independent V2M2 audit in #174. The shared eligibility and deduplication ledger in #167 establishes the study counts and denominators. #173 combines that ledger with this run for the provisional export and sensitivity analyses. Evidence packet counts are retrieval counts.
+
 ## SQ-0216 and issue #156
 
 [#156](https://github.com/lewiscelllabs/bioprocess-sq/issues/156) adds a design under the existing SQ-0216. The v0.2 pin already contains the canonical parent. The new scenario does not add an SQ or supply primary evidence, so this run keeps its original pin and denominator. The nearest media studies provide comparative or cross-line data. Neither abstract verifies the prespecified equivalence margin and clone-aware design. SQ-0216 remains unscored with those candidates recorded as ambiguous.
