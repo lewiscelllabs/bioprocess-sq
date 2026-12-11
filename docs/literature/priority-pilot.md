@@ -1,5 +1,7 @@
 # Literature priority pilot
 
+The follow-up protocol is [v0.2](../../review/priorities/v0.2/README.md).
+
 Protocol 0.1 freezes the catalog commit, discovery queries, sample cap,
 and weighting scenarios before retrieval. This repository commit records
 the protocol before pilot searches. Stakeholder weights are provisional.
