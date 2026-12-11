@@ -123,7 +123,7 @@ def check_publication_identifiers(publications):
             seen.add(value)
 
 
-def collect_mappings(assessments, questions, publications, extra):
+def collect_mappings(assessments, questions, publications, extra, adjudication):
     by_publication = defaultdict(list)
     for sq, assessment in sorted(assessments.items()):
         if sq not in questions:
@@ -139,9 +139,9 @@ def collect_mappings(assessments, questions, publications, extra):
                 "locator": mapping["locator"], "critic": mapping["critic"],
                 "review_source": "v0.2_catalog_assessments",
             })
-    for row in extra:
+    for row in [*extra, *adjudication]:
         publication, sq = row["publication_id"], row["sq"]
-        if publication not in publications or sq not in questions or row["status"] not in {"matched", "ambiguous"}:
+        if publication not in publications or sq not in questions or row["status"] not in {"matched", "ambiguous", "unmatched"}:
             raise ValueError(f"Invalid additional mapping for {publication} and {sq}")
         if not all(row[key] for key in ("intent", "locator", "critic")):
             raise ValueError(f"Additional mapping lacks review evidence for {publication} and {sq}")
@@ -149,7 +149,7 @@ def collect_mappings(assessments, questions, publications, extra):
             raise ValueError(f"Duplicate intent mapping for {publication} and {sq}")
         by_publication[publication].append({
             **{key: row[key] for key in ("sq", "status", "intent", "locator", "critic")},
-            "review_source": "v0.2.1_abstract_review",
+            "review_source": row.get("review_source", "v0.2.1_abstract_review"),
         })
     return by_publication
 
@@ -191,7 +191,8 @@ def screen(publications, decisions, mappings, slot_owners, first_date, cutoff):
             "intent_status": (
                 "outside_eligible_set" if status != "included" else
                 "matched" if any(m["status"] == "matched" for m in publication_mappings) else
-                "ambiguous" if publication_mappings else "unresolved_evidence"
+                "ambiguous" if any(m["status"] == "ambiguous" for m in publication_mappings) else
+                "unmatched" if publication_mappings else "unresolved_evidence"
             ),
         }
     return rows
@@ -215,7 +216,7 @@ def build_studies(publications, overlap):
                 raise ValueError("Reconcile dataset reuse inside the primary sample as a shared campaign")
             external[doi].update(ids)
             continue
-        if status not in {"confirmed_shared", "possible_shared"} or len(ids) < 2:
+        if status not in {"confirmed_shared", "possible_shared", "distinct"} or len(ids) < 2:
             raise ValueError("Shared campaign decisions require at least two eligible publications")
         if status == "confirmed_shared":
             if set(ids) & assigned.keys():
@@ -275,6 +276,23 @@ def coverage(manifest, retry, publications, owners):
     return cells
 
 
+def ineligible_demand_sources(scores, publications, revision, questions):
+    by_pmid = {row["identifiers"]["pmid"]: row for row in publications.values() if row["identifiers"]["pmid"]}
+    if set(index(scores, "sq_id")) != questions.keys() or any(row["catalog_commit"] != revision for row in scores):
+        raise ValueError("Archived score rows must cover the pinned scientific questions")
+    result = {}
+    for row in scores:
+        flagged = {}
+        for pmid in row["scores"]["demand"]["pmids"]:
+            record = by_pmid.get(pmid)
+            status = record["eligibility"] if record else "outside_primary_sample"
+            if status != "included":
+                flagged[pmid] = status
+        if flagged:
+            result[row["sq_id"]] = flagged
+    return result
+
+
 def build_ledger():
     protocol = read_yaml(PROTOCOL_DIR / "protocol.yaml")
     manifest = read_json(RUN / "manifest.json")
@@ -297,8 +315,16 @@ def build_ledger():
         load_catalog(revision, name) for name in ("questions", "instances", "objectives", "domains")
     )
     assessments = read_yaml(SCORE_DIR / "assessments.yaml")["assessments"]
-    mappings = collect_mappings(assessments, questions, inventory, read_tsv(LEDGER / "intent-mappings.tsv"))
     decisions = index(read_tsv(LEDGER / "decisions.tsv"), "publication_id")
+    adjudication = [
+        dict(row, review_source="v0.2.1_intent_adjudication")
+        for row in read_tsv(LEDGER / "intent-adjudication.tsv")
+    ]
+    if any(decisions.get(row["publication_id"], {}).get("eligibility") != "included" for row in adjudication):
+        raise ValueError("Intent adjudication must reference an eligible primary publication")
+    mappings = collect_mappings(
+        assessments, questions, inventory, read_tsv(LEDGER / "intent-mappings.tsv"), adjudication,
+    )
     publications = screen(inventory, decisions, mappings, owners,
                           min(start for start, _ in protocol["time_windows"].values()), manifest["recent_end"])
     overlap = read_yaml(LEDGER / "campaign-overlap.yaml")
@@ -325,12 +351,30 @@ def build_ledger():
         }
         for sq in sorted(questions)
     }
+    # Merge only the specifically documented possible overlap pairs in this sensitivity.
+    sensitivity_overlap = [
+        dict(group, status="confirmed_shared") if group["status"] == "possible_shared" else group
+        for group in overlap
+    ]
+    sensitivity_studies = build_studies(
+        {key: row.copy() for key, row in publications.items()}, sensitivity_overlap,
+    )
+    sensitivity = summarize({key: row["intents"] for key, row in sensitivity_studies.items()},
+                            questions, instances, objectives, domains)
+    report["possible_overlap_sensitivity"] = {
+        "included_studies": sensitivity["included_studies"],
+        "study_counts": sensitivity["study_counts"],
+    }
+    report["ineligible_archived_demand_sources"] = ineligible_demand_sources(
+        read_json(RUN / "priority-reviews.json")["rows"], publications, revision, questions,
+    )
     # This is observed evidence support. A count of zero is not a demand score.
     return {
         "version": "0.2.1", "status": "provisional_screening_and_mapping",
         "assessment_provenance": {
             "v0.2_catalog_assessments": manifest["assessment"],
             "v0.2.1_abstract_review": "ChatGPT Codex, eligibility screen and targeted review of selected abstracts within the primary sample. Independent audit pending.",
+            "v0.2.1_intent_adjudication": "ChatGPT Codex, study-level intent review using indexed abstracts and authorized full text as noted. Archived scoring citations guided candidate retrieval. Independent audit pending.",
         },
         "catalog_commit": revision, "protocol_commit": manifest["protocol_commit"],
         "recent_end": manifest["recent_end"], "selected_slots": len(owners),

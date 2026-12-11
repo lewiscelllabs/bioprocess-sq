@@ -1,19 +1,19 @@
-- status: possible_shared
+- status: distinct
   publications: ['PMID:27399304', 'PMID:30506896']
-  locator: PubMed authors and abstracts describing the automated plate platform
-  reason: The same research group used the automated plate system for media optimization and clone screening. Common experimental runs have not been established.
+  locator: 'PubMed abstracts for both articles and reference 1 in https://doi.org/10.1002/btpr.2760'
+  reason: The clone-screening paper cites the earlier platform development. It reports a new prospective comparison of 96 clones under automated and manual screening. The earlier paper evaluates media blends and cross-scale platform performance. Shared equipment does not identify shared experimental runs for the principal comparisons.
 - status: possible_shared
   publications: ['PMID:37102403', 'PMID:38180295']
-  locator: PubMed authors and abstracts describing commercial-scale monitoring
-  reason: The papers share contributors and a commercial CHO setting. The records do not identify common manufacturing batch IDs.
-- status: possible_shared
+  locator: 'Publisher abstracts, https://doi.org/10.1002/biot.202200616 and https://doi.org/10.1002/biot.202300395'
+  reason: Both articles examine commercial CHO cultures at the same manufacturer with overlapping authors. The Raman paper identifies a product, but the accessible NMR record does not identify the product or individual run IDs. Matching manufacturing run lists or an explicit reuse statement would resolve the overlap. Keep this pair separate in the strict count and merge it in the overlap sensitivity.
+- status: distinct
   publications: ['PMID:36514527', 'PMID:40150783']
-  locator: PubMed authors and abstracts describing intensified design of experiments
-  reason: Shared contributors and a closely related design method warrant checking for reused runs. The abstracts describe different analyses and do not identify shared data.
-- status: possible_shared
+  locator: 'PMC9731596, Materials and Methods, Cell Culture. PMC11939677, Section 2.2, and reference 9.'
+  reason: The earlier study uses an IgG4 producer in benchtop bioreactors to compare conventional and intensified designs. The later study uses a different IgG1 producer in automated microscale reactors and cites the earlier work as a method precedent. The reported experimental systems establish distinct principal campaigns.
+- status: distinct
   publications: ['PMID:27390298', 'PMID:28952544']
-  locator: PubMed authors and abstracts describing online fluorescence
-  reason: Shared contributors and closely related CHO monitoring work warrant checking for common culture runs. The abstracts report different analytical targets.
+  locator: 'PMID 27390298 abstract, and PMC5615311, Sections 2.1–2.3 and Table 1.'
+  reason: The earlier study reports culture runs designed around feed and temperature changes for general fluorescence monitoring. The later paper explicitly describes separately executed, dye-assigned cultures for antibody aggregation, with distinct run assignments documented in Table 1. Method and laboratory reuse do not make these the same experimental campaign.
 - status: reuses_external_data
   publications: ['PMID:39502716']
   external_doi: 10.1016/j.procbio.2019.03.020

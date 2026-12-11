@@ -48,6 +48,29 @@ class StudyLedgerTest(unittest.TestCase):
         demand = ledger["demand"]["reconciliation_by_sq"]
         self.assertIn("study:PMID:35378209", demand["SQ-0168"]["eligible_matched_study_ids"])
 
+    def test_intent_review_and_overlap_sensitivity_have_separate_tallies(self):
+        ledger = read_json(LEDGER / "study-ledger.json")
+        self.assertEqual(
+            ledger["eligible_intent_dispositions"], {"ambiguous": 108, "matched": 194, "unmatched": 6},
+        )
+        reviews = [
+            mapping for publication in ledger["publications"].values() for mapping in publication["mappings"]
+            if mapping["review_source"] == "v0.2.1_intent_adjudication"
+        ]
+        self.assertEqual(len(reviews), 209)
+        possible = [group["publications"] for group in ledger["campaign_evidence"]
+                    if group["status"] == "possible_shared"]
+        self.assertEqual(possible, [["PMID:37102403", "PMID:38180295"]])
+        demand = ledger["demand"]
+        self.assertEqual(demand["included_studies"], 308)
+        sensitivity = demand["possible_overlap_sensitivity"]
+        self.assertEqual(sensitivity["included_studies"], 307)
+        self.assertEqual(sensitivity["study_counts"]["objective"]["state-estimation"],
+                         demand["study_counts"]["objective"]["state-estimation"])
+        flagged = demand["ineligible_archived_demand_sources"]
+        self.assertEqual(len({pmid for entries in flagged.values() for pmid in entries}), 19)
+        self.assertEqual(flagged["SQ-0085"]["25384465"], "excluded")
+
     def test_each_selected_slot_must_have_exactly_one_owner(self):
         sampling = {
             "seed": "fixed", "records_per_database_topic_window": 1, "max_screening_slots": 1,
