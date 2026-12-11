@@ -1,0 +1,222 @@
+sq_id	objective_id	status	demand	actionability	generalizability	unmet_need	economic_value	balanced_point	balanced_lower	balanced_upper	scientific_point	scientific_lower	scientific_upper	commercial_point	commercial_lower	commercial_upper	equal_dimension_point	equal_dimension_lower	equal_dimension_upper	uniform_sq
+SQ-0001	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0002	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0003	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0004	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0005	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0006	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0007	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0008	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0009	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0010	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0011	characterization	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0012	characterization	partial	1	3	1	2			29.0	49.0		32.0	37.0		24.0	64.0		28.0	48.0	0.004524886878
+SQ-0013	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0014	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0015	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0016	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0017	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0018	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0019	characterization	partial	3	3	2	2			42.0	62.0		48.0	53.0		32.0	72.0		40.0	60.0	0.004524886878
+SQ-0020	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0021	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0022	characterization	complete_provisional	1	3	3	2	2	43.0	43.0	43.0	42.0	42.0	42.0	44.0	44.0	44.0	44.0	44.0	44.0	0.004524886878
+SQ-0023	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0024	characterization	partial	1	3	2	3			35.0	55.0		41.0	46.0		28.0	68.0		36.0	56.0	0.004524886878
+SQ-0025	characterization	partial	1	3	1	3			32.0	52.0		37.0	42.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0026	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0027	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0028	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0029	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0030	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0031	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0032	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0033	comparison	partial	1	3	1				23.0	58.0		22.0	52.0		20.0	70.0		20.0	60.0	0.004524886878
+SQ-0034	comparison	partial	1	3	1				23.0	58.0		22.0	52.0		20.0	70.0		20.0	60.0	0.004524886878
+SQ-0035	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0036	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0037	comparison	partial	2	3	2	2			37.0	57.0		42.0	47.0		29.0	69.0		36.0	56.0	0.004524886878
+SQ-0038	comparison	partial	1	2	1				18.0	53.0		18.0	48.0		15.0	65.0		16.0	56.0	0.004524886878
+SQ-0039	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0040	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0041	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0042	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0043	comparison	partial	1	2	2	2			27.0	47.0		32.0	37.0		21.0	61.0		28.0	48.0	0.004524886878
+SQ-0044	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0045	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0046	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0047	association	partial	1	2	2	2			27.0	47.0		32.0	37.0		21.0	61.0		28.0	48.0	0.004524886878
+SQ-0048	association	partial	1	3	2	3			35.0	55.0		41.0	46.0		28.0	68.0		36.0	56.0	0.004524886878
+SQ-0049	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0050	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0051	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0052	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0053	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0054	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0055	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0056	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0057	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0058	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0059	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0060	association	partial	1	3	1	2			29.0	49.0		32.0	37.0		24.0	64.0		28.0	48.0	0.004524886878
+SQ-0061	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0062	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0063	association	partial	2	3	2	2			37.0	57.0		42.0	47.0		29.0	69.0		36.0	56.0	0.004524886878
+SQ-0064	association	complete_provisional	1	3	1	2	2	37.0	37.0	37.0	34.0	34.0	34.0	40.0	40.0	40.0	36.0	36.0	36.0	0.004524886878
+SQ-0065	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0066	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0067	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0068	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0069	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0070	association	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0071	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0072	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0073	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0074	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0075	association	partial	1	3	2	3			35.0	55.0		41.0	46.0		28.0	68.0		36.0	56.0	0.004524886878
+SQ-0076	association	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0077	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0078	association	partial	1	2	2	3			30.0	50.0		37.0	42.0		23.0	63.0		32.0	52.0	0.004524886878
+SQ-0079	association	partial	1	2	2	2			27.0	47.0		32.0	37.0		21.0	61.0		28.0	48.0	0.004524886878
+SQ-0080	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0081	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0082	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0083	explanation	partial	3	3	2				36.0	71.0		38.0	68.0		28.0	78.0		32.0	72.0	0.004524886878
+SQ-0084	explanation	partial	1	3	1	2			29.0	49.0		32.0	37.0		24.0	64.0		28.0	48.0	0.004524886878
+SQ-0085	explanation	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0086	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0087	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0088	explanation	partial	1	3	1	2			29.0	49.0		32.0	37.0		24.0	64.0		28.0	48.0	0.004524886878
+SQ-0089	explanation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0090	explanation	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0091	explanation	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0092	explanation	complete_provisional	3	3	2	3	2	53.0	53.0	53.0	55.0	55.0	55.0	50.0	50.0	50.0	52.0	52.0	52.0	0.004524886878
+SQ-0093	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0094	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0095	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0096	explanation	partial	1	3	1	3			32.0	52.0		37.0	42.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0097	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0098	explanation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0099	explanation	partial	2	3	2	3			40.0	60.0		47.0	52.0		31.0	71.0		40.0	60.0	0.004524886878
+SQ-0100	explanation	partial	2	3	2	3			40.0	60.0		47.0	52.0		31.0	71.0		40.0	60.0	0.004524886878
+SQ-0101	explanation	partial	1	3	1	3			32.0	52.0		37.0	42.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0102	explanation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0103	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0104	explanation	complete_provisional	1	3	2	2	2	40.0	40.0	40.0	38.0	38.0	38.0	42.0	42.0	42.0	40.0	40.0	40.0	0.004524886878
+SQ-0105	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0106	state-estimation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0107	state-estimation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0108	state-estimation	complete_provisional	3	3	3	2	2	53.0	53.0	53.0	54.0	54.0	54.0	50.0	50.0	50.0	52.0	52.0	52.0	0.004524886878
+SQ-0109	state-estimation	partial	3	3	3	2			45.0	65.0		52.0	57.0		34.0	74.0		44.0	64.0	0.004524886878
+SQ-0110	state-estimation	partial	1	3	1	2			29.0	49.0		32.0	37.0		24.0	64.0		28.0	48.0	0.004524886878
+SQ-0111	state-estimation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0112	state-estimation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0113	state-estimation	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0114	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0115	prediction	complete_provisional	1	3	1	3	2	40.0	40.0	40.0	39.0	39.0	39.0	42.0	42.0	42.0	40.0	40.0	40.0	0.004524886878
+SQ-0116	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0117	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0118	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0119	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0120	prediction	complete_provisional	2	3	2	2	2	45.0	45.0	45.0	44.0	44.0	44.0	45.0	45.0	45.0	44.0	44.0	44.0	0.004524886878
+SQ-0121	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0122	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0123	prediction	complete_provisional	1	3	2	3	2	43.0	43.0	43.0	43.0	43.0	43.0	44.0	44.0	44.0	44.0	44.0	44.0	0.004524886878
+SQ-0124	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0125	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0126	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0127	forecasting	partial	1	3	1	3			32.0	52.0		37.0	42.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0128	forecasting	complete_provisional	1	3	1	3	2	40.0	40.0	40.0	39.0	39.0	39.0	42.0	42.0	42.0	40.0	40.0	40.0	0.004524886878
+SQ-0129	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0130	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0131	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0132	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0133	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0134	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0135	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0136	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0137	forecasting	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0139	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0140	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0141	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0142	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0143	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0144	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0145	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0146	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0147	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0148	diagnosis	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0149	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0150	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0151	diagnosis	complete_provisional	2	3	2	3	3	52.0	52.0	52.0	50.0	50.0	50.0	55.0	55.0	55.0	52.0	52.0	52.0	0.004524886878
+SQ-0152	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0153	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0154	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0155	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0156	diagnosis	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0157	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0158	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0159	optimization	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0160	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0161	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0162	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0163	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0164	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0165	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0166	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0167	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0168	optimization	partial	2	3	2	2			37.0	57.0		42.0	47.0		29.0	69.0		36.0	56.0	0.004524886878
+SQ-0169	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0170	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0171	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0172	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0173	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0174	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0175	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0176	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0177	optimization	complete_provisional	3	3	3	3	2	56.0	56.0	56.0	59.0	59.0	59.0	52.0	52.0	52.0	56.0	56.0	56.0	0.004524886878
+SQ-0178	optimization	complete_provisional	1	3	1	3	3	44.0	44.0	44.0	40.0	40.0	40.0	50.0	50.0	50.0	44.0	44.0	44.0	0.004524886878
+SQ-0179	optimization	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0180	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0181	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0182	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0183	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0184	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0185	transfer	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0186	transfer	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0187	transfer	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0188	transfer	partial	2	3	3	3			43.0	63.0		51.0	56.0		33.0	73.0		44.0	64.0	0.004524886878
+SQ-0189	transfer	partial	1	3	1				23.0	58.0		22.0	52.0		20.0	70.0		20.0	60.0	0.004524886878
+SQ-0190	transfer	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0191	transfer	partial	1	3	2	2			32.0	52.0		36.0	41.0		26.0	66.0		32.0	52.0	0.004524886878
+SQ-0192	transfer	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0193	transfer	partial	1	3	3	2			35.0	55.0		40.0	45.0		28.0	68.0		36.0	56.0	0.004524886878
+SQ-0194	transfer	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0195	optimization	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0196	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0197	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0198	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0199	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0200	optimization	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0201	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0202	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0203	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0204	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0205	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0206	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0207	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0208	explanation	partial	1	3	1	2			29.0	49.0		32.0	37.0		24.0	64.0		28.0	48.0	0.004524886878
+SQ-0209	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0210	prediction	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0211	explanation	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0212	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0213	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0214	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0215	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0216	comparison	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0217	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0218	comparison	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0219	explanation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0220	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0221	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0222	explanation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878

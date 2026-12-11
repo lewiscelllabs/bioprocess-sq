@@ -54,6 +54,10 @@ python scripts/generate_catalog_summary.py --check
 
 Catalog validation checks the committed summary and index on pull requests and relevant pushes. Every push to the default branch that changes files under `catalog/` runs the refresh workflow. If both generated files are current, the run succeeds without opening a pull request. If regeneration changes either file, the workflow opens or updates a bot pull request for review. The badge shows the latest push-triggered refresh result and links to the workflow logs. Maintainers can also dispatch the workflow manually on the default branch. The workflow uses the repository's Actions token and requires permission to push the bot branch and allow GitHub Actions to create pull requests. If repository or organization policy blocks either operation, use the local commands above and submit the generated changes for review.
 
+## Literature priorities
+
+[The v0.2 priority score snapshot](priorities/v0.2/README.md) records preliminary evidence and scores by canonical SQ ID.
+
 ## Catalog explorer
 
 [Build or download the offline catalog explorer](../explorer/README.md) to browse questions, instances and evaluation plans.
