@@ -1109,9 +1109,10 @@ questions:
   SQ-0080:
     existing_instance_ids:
     - SQI-0088
+    - SQI-0228
     priority: medium
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: a specified product quality attribute
     rationale: Feature or context effects need coverage of correlated predictors and limited overlap.
     remaining_gap:
@@ -1288,10 +1289,12 @@ questions:
       causal evidence: independent context with the same contrast
   SQ-0092:
     existing_instance_ids:
+    - SQI-0225
     - SQI-0099
+    - SQI-0253
     priority: medium
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: a specified culture outcome
     rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
     remaining_gap:
@@ -1401,9 +1404,10 @@ questions:
   SQ-0100:
     existing_instance_ids:
     - SQI-0107
+    - SQI-0230
     priority: medium
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: Which intracellular flux changes explain a specified extracellular metabolic phenotype under a
       stated mechanistic model
     rationale: Test whether control credibility or phase-dependent responses change the effect estimate.
@@ -1545,9 +1549,10 @@ questions:
   SQ-0110:
     existing_instance_ids:
     - SQI-0117
+    - SQI-0226
     priority: medium
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: current product titer
     rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
     remaining_gap:
@@ -1587,9 +1592,10 @@ questions:
   SQ-0113:
     existing_instance_ids:
     - SQI-0120
+    - SQI-0229
     priority: medium
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: inferred physiological-state cell fraction
     rationale: Reference identity and measurement delay can affect whether the current state is identifiable.
     remaining_gap:
@@ -1792,9 +1798,10 @@ questions:
   SQ-0126:
     existing_instance_ids:
     - SQI-0008
+    - SQI-0238
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: concentration of a specified extracellular metabolite
     rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
     remaining_gap:
@@ -1834,9 +1841,10 @@ questions:
   SQ-0129:
     existing_instance_ids:
     - SQI-0009
+    - SQI-0237
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: harvest value of a specified quality attribute
     rationale: Decision lead time and availability cutoffs change leakage risks and achievable accuracy.
     remaining_gap:
@@ -1962,10 +1970,12 @@ questions:
       forecast deployment: changed schedule with origins fixed before outcome
   SQ-0137:
     existing_instance_ids:
+    - SQI-0227
     - SQI-0141
+    - SQI-0261
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: held-out forecasts of a specified culture outcome
     rationale: Event imbalance, overlapping windows and schedule availability are practical boundaries for
       held-out forecasts.
@@ -2027,9 +2037,10 @@ questions:
   SQ-0142:
     existing_instance_ids:
     - SQI-0144
+    - SQI-0231
     priority: high
     review_status: human-review-pending
-    disposition: tranche-proposed
+    disposition: expanded-review-pending
     target: process excursion versus measurement error
     rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
       of corroboration.
@@ -2051,9 +2062,10 @@ questions:
   SQ-0143:
     existing_instance_ids:
     - SQI-0145
+    - SQI-0232
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: Which differences between planned and executed material additions are associated with a specified
       failure
     rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
@@ -2102,9 +2114,10 @@ questions:
   SQ-0146:
     existing_instance_ids:
     - SQI-0147
+    - SQI-0233
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: Which material or process measurements distinguish runs with a specified quality deviation from
       matched successful runs
     rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
@@ -2180,10 +2193,12 @@ questions:
       evidence and matched reference: insufficient independent evidence or unmatched context
   SQ-0151:
     existing_instance_ids:
+    - SQI-0234
     - SQI-0152
+    - SQI-0243
     priority: high
     review_status: human-review-pending
-    disposition: tranche-proposed
+    disposition: expanded-review-pending
     target: best-supported candidate cause of failure
     rationale: Assess ambiguity from competing explanations, temporally aligned references and availability
       of corroboration.
@@ -2403,9 +2418,10 @@ questions:
   SQ-0163:
     existing_instance_ids:
     - SQI-0164
+    - SQI-0235
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: a specified outcome across a defined distribution of cell lines and cultivation contexts
     rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
       objective count.
@@ -2418,9 +2434,10 @@ questions:
   SQ-0164:
     existing_instance_ids:
     - SQI-0165
+    - SQI-0236
     priority: high
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: sensitivity of a specified outcome to plausible variation in component concentrations
     rationale: Feasible-set geometry and constraint uncertainty can change the decision. Preserve the signature's
       objective count.
@@ -2709,9 +2726,10 @@ questions:
   SQ-0183:
     existing_instance_ids:
     - SQI-0183
+    - SQI-0239
     priority: medium
     review_status: human-review-pending
-    disposition: candidate-needed
+    disposition: expanded-review-pending
     target: measurement burden
     rationale: Competing designs may warrant a second example where measurement or experimental capacity limits
       evidence.
@@ -3192,3 +3210,29 @@ questions:
     disposition: single-provisionally-adequate
     target: "Causal additive basal-by-feed interaction on the prespecified outcome scale."
     rationale: "Initial protocol from admission issue #155. Reassess coverage when independent evidence supports additional scenarios."
+  SQ-0216:
+    existing_instance_ids:
+    - SQI-0223
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: candidate-minus-incumbent mean end-of-run viable-cell density difference
+    rationale: 'Initial exemplar for the proposed analytical structure. Scientific adjudication is pending
+      in issue #160.'
+    remaining_gap:
+      axis: transfer across clone contexts
+      candidate_levels:
+      - 'weighted clone-population equivalence with common margin (issue #156)'
+  SQ-0217:
+    existing_instance_ids:
+    - SQI-0224
+    priority: high
+    review_status: human-review-pending
+    disposition: single-provisionally-adequate
+    target: expected harvest titer subject to a joint future-run pass probability floor
+    rationale: 'Initial exemplar for the proposed analytical structure. Scientific adjudication is pending
+      in issue #160.'
+    remaining_gap:
+      axis: transfer across culture contexts
+      candidate_levels:
+      - different product and clone with independently justified limits

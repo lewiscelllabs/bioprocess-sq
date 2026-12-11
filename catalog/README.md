@@ -13,17 +13,17 @@ Catalog version: `0.4.0-review` · Schema version: `0.4.0` · Status: `human-rev
 | --- | --- | ---: |
 | Objectives | [objectives.yaml](objectives.yaml) | 10 |
 | Domains | [domains.yaml](domains.yaml) | 22 |
-| Question patterns (SQPs) | [patterns.yaml](patterns.yaml) | 50 |
-| Canonical scientific questions (SQs) | [questions.yaml](questions.yaml) | 219 |
-| Question instances (SQIs) | [instances.yaml](instances.yaml) | 268 |
-| Evaluation plans | [evaluations.yaml](evaluations.yaml) | 268 |
+| Question patterns (SQPs) | [patterns.yaml](patterns.yaml) | 52 |
+| Canonical scientific questions (SQs) | [questions.yaml](questions.yaml) | 221 |
+| Question instances (SQIs) | [instances.yaml](instances.yaml) | 285 |
+| Evaluation plans | [evaluations.yaml](evaluations.yaml) | 285 |
 | Supporting records (excluded from canonical SQs) | [supporting.yaml](supporting.yaml) | 1 |
 
-- **Canonical SQs by scope:** `core-upstream` (201), `extension` (18).
-- **Canonical SQs with at least one linked instance:** 219 / 219.
-- **Canonical SQs by number of instances:** 1 (174), 2–5 (45), 6–10 (0), >10 (0); 0 (0).
-- **SQIs per canonical SQ (min / median / max):** 1 / 1 / 3.
-- **Evaluation plans by execution status:** `executed-synthetic` (25), `planned` (243).
+- **Canonical SQs by scope:** `core-upstream` (203), `extension` (18).
+- **Canonical SQs with at least one linked instance:** 221 / 221.
+- **Canonical SQs by number of instances:** 1 (165), 2–5 (56), 6–10 (0), >10 (0); 0 (0).
+- **SQIs per canonical SQ (min / median / max):** 1 / 1 / 4.
+- **Evaluation plans by execution status:** `executed-synthetic` (25), `planned` (260).
 <!-- END GENERATED CATALOG SUMMARY -->
 
 These counts describe structural coverage at this revision. The generated
