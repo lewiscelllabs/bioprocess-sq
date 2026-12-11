@@ -68,7 +68,7 @@ Do not mark protocol-only evaluations executable without actual fixtures, refere
 
 ## Current baseline and next work
 
-The v0.4.0-review README records 214 canonical SQs (196 upstream, 18 extensions), 214 instance designs and evaluation plans, 48 patterns, 10 objectives, 22 domains, 57 preliminary pair assessments, and 25 locally executed synthetic fixtures. The remaining 189 evaluations are protocol-only. Verify counts from current catalog files rather than treating this snapshot as permanent.
+The v0.4.0-review catalog contains 221 canonical SQs (203 upstream, 18 extensions), 286 instance designs and evaluation plans, 52 patterns, 10 objectives, 22 domains, 57 preliminary pair assessments, and 25 locally executed synthetic fixtures. The remaining 261 evaluations are protocol-only. Verify counts from current catalog files rather than treating this snapshot as permanent.
 
 Next priorities: refine typed instance bindings and evaluation protocols, implement additional executable benchmarks, validate the contribution workflow, and develop the LLM-assisted equivalence/admission process with human adjudication. Scientific approval and real-data validation remain outstanding. Do not advance to field mapping without explicit authorization.
 
