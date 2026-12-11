@@ -1,0 +1,26 @@
+- status: possible_shared
+  publications: ['PMID:27399304', 'PMID:30506896']
+  locator: PubMed authors and abstracts describing the automated plate platform
+  reason: The same research group used the automated plate system for media optimization and clone screening. Common experimental runs have not been established.
+- status: possible_shared
+  publications: ['PMID:37102403', 'PMID:38180295']
+  locator: PubMed authors and abstracts describing commercial-scale monitoring
+  reason: The papers share contributors and a commercial CHO setting. The records do not identify common manufacturing batch IDs.
+- status: possible_shared
+  publications: ['PMID:36514527', 'PMID:40150783']
+  locator: PubMed authors and abstracts describing intensified design of experiments
+  reason: Shared contributors and a closely related design method warrant checking for reused runs. The abstracts describe different analyses and do not identify shared data.
+- status: possible_shared
+  publications: ['PMID:27390298', 'PMID:28952544']
+  locator: PubMed authors and abstracts describing online fluorescence
+  reason: Shared contributors and closely related CHO monitoring work warrant checking for common culture runs. The abstracts report different analytical targets.
+- status: reuses_external_data
+  publications: ['PMID:39502716']
+  external_doi: 10.1016/j.procbio.2019.03.020
+  locator: 'PMCID PMC11535473, section 2.1'
+  reason: The full text attributes the culture work to a publication outside the selected corpus. Count the selected analysis within that campaign without adding the external publication to primary discovery.
+- status: reuses_external_data
+  publications: ['PMID:40760954']
+  external_doi: 10.1016/j.ymben.2024.02.012
+  locator: 'PMCID PMC12503017, section 2.2 and Table 1'
+  reason: The full text identifies the prior publication that supplied its perfusion data. Its source publication was outside the selected corpus. This analysis contributes no additional experimental campaign beyond the source data.
