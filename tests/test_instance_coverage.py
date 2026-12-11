@@ -1,3 +1,4 @@
+from collections import defaultdict
 import csv
 import json
 from pathlib import Path
@@ -34,12 +35,15 @@ class InstanceCoverageTests(unittest.TestCase):
         plan = yaml.safe_load((ROOT / "review/instance_coverage_plan.yaml").read_text())["questions"]
         self.assertEqual(set(plan), {question["id"] for question in questions})
         by_id = {instance["id"]: instance for instance in instances}
+        by_parent = defaultdict(list)
+        for instance in instances:
+            by_parent[instance["question_id"]].append(instance["id"])
         for parent, entry in plan.items():
-            for instance_id in entry["existing_instance_ids"]:
-                self.assertEqual(by_id[instance_id]["question_id"], parent)
-            for candidate in entry.get("tranche", []):
+            tranche = entry.get("tranche", [])
+            represented = entry["existing_instance_ids"] + [candidate["instance_id"] for candidate in tranche]
+            self.assertCountEqual(represented, by_parent[parent], parent)
+            for candidate in tranche:
                 instance = by_id[candidate["instance_id"]]
-                self.assertEqual(instance["question_id"], parent)
                 self.assertEqual(instance["bindings"], candidate["bindings"])
                 self.assertEqual(instance["evaluation_id"], candidate["evaluation_id"])
                 self.assertEqual(instance["design_status"], "protocol-only")
