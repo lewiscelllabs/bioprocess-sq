@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
+
 - Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.
 
 - Restore four Europe PMC strata and publish the provisional pinned screening and study ledger for #167.

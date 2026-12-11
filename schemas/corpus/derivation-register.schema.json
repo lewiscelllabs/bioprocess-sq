@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/derivation-register.schema.json",
+  "title": "Alternative-derivation register (provisional stub)",
+  "description": "Provisional contract for the alternative-derivation register. Representation and dependency semantics owned by #201; scientific rationale and calibration owned by #202. The register declares CANDIDATE information pathways present in the corpus. It is not a set of established sufficient sets: #34 derives candidate information requirements independently of it, and #35 tests sufficiency. #36 consults it so an intervention is not silently defeated by an equivalent representation left in place.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "catalog_pin", "pathways"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-stub"},
+    "status": {"$ref": "common.schema.json#/$defs/contract_status"},
+    "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
+    "pathways": {"type": "array", "items": {"$ref": "#/$defs/pathway"}}
+  },
+  "$defs": {
+    "pathway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "information_categories", "target", "route", "closure", "rationale"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/pathway_id"},
+        "kind": {
+          "description": "equivalent_representation teaches ablation nothing and is purely a correctness hazard. The other three are the substitutability findings.",
+          "enum": ["equivalent_representation", "independent_measurement", "derived_reconstruction", "imperfect_proxy"]
+        },
+        "information_categories": {
+          "description": "One or more. A reconstruction may require measurements, contextual annotations and linkage together (#201 amendment).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "common.schema.json#/$defs/information_category"}
+        },
+        "target": {
+          "description": "The quantity or information the pathway provides an alternative route to.",
+          "type": "string",
+          "minLength": 1
+        },
+        "route": {
+          "description": "The elements this pathway consumes. Semantics are per kind, not a sufficiency claim.",
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "closure": {"$ref": "#/$defs/closure"},
+        "measurement_independence": {"$ref": "#/$defs/measurement_independence"},
+        "assumptions": {
+          "description": "Required for derived_reconstruction: the assumptions under which the route recovers the target, and the cost in precision.",
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "sufficiency": {"$ref": "#/$defs/sufficiency"},
+        "rationale": {
+          "description": "Owned by #202. Why this pathway is biologically or operationally plausible, and whether that is literature-supported or illustrative.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "note"],
+          "properties": {
+            "basis": {"enum": ["literature_supported", "illustrative"]},
+            "citation": {"type": "string"},
+            "note": {"type": "string", "minLength": 1}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "derived_reconstruction"}}, "required": ["kind"]},
+          "then": {"required": ["assumptions"], "properties": {"assumptions": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "imperfect_proxy"}}, "required": ["kind"]},
+          "then": {"required": ["sufficiency"]}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "independent_measurement"}}, "required": ["kind"]},
+          "then": {"required": ["measurement_independence"]}
+        }
+      ]
+    },
+    "closure": {
+      "description": "Two distinct relations (#36 amendment). semantic_closure lists the elements that must be removed together when the intervention removes the underlying semantic information. reporting_field_closure lists elements that may be removed individually while a legitimate alternative representation is retained, which tests reporting-field necessity rather than information necessity.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantic_closure", "reporting_field_closure"],
+      "properties": {
+        "semantic_closure": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "reporting_field_closure": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "measurement_independence": {
+      "description": "Required for independent_measurement. Independent methods do not imply statistically independent errors; two instruments can share a systematic bias (#201 amendment).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["methods_independent", "errors_independent"],
+      "properties": {
+        "methods_independent": {"$ref": "common.schema.json#/$defs/evidenced_property"},
+        "errors_independent": {"$ref": "common.schema.json#/$defs/evidenced_property"},
+        "shared_bias_note": {"type": "string"}
+      }
+    },
+    "sufficiency": {
+      "description": "Required for imperfect_proxy. Sufficiency must be demonstrated empirically in #35, never assumed at declaration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": {"enum": ["assumed_untested", "tested_sufficient", "tested_insufficient"]},
+        "tested_by": {"$ref": "common.schema.json#/$defs/eval_id"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

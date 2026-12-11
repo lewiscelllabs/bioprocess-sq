@@ -1,0 +1,55 @@
+# Minimal analyst-view example for the #55 shared interface stubs.
+# Reuses the FEED study shape from closed PR #136 and adds the clone, construct
+# and assay levels. Values are artificial and exist only to exercise the joins;
+# they settle no scientific design decision.
+schema_version: 0.1.0-stub
+status: provisional-stub
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+entities:
+  hosts:
+    HOST1: {view: analyst}
+  constructs:
+    CON1: {view: analyst, parents: {host: HOST1}}
+  clones:
+    CL1: {view: analyst, parents: {construct: CON1}}
+  studies:
+    FEED: {view: analyst, time_origin: inoculation}
+  arms:
+    FEED-early: {view: analyst, parents: {study: FEED}}
+    FEED-late: {view: analyst, parents: {study: FEED}}
+  runs:
+    F1: {view: analyst, parents: {study: FEED, arm: FEED-early, clone: CL1, campaign: FC1}}
+    F2: {view: analyst, parents: {study: FEED, arm: FEED-late, clone: CL1, campaign: FC1}}
+    F3: {view: analyst, parents: {study: FEED, arm: FEED-early, clone: CL1, campaign: FC2}}
+    F4: {view: analyst, parents: {study: FEED, arm: FEED-late, clone: CL1, campaign: FC2}}
+  interventions:
+    F1-feed: {view: analyst, parents: {run: F1}}
+    F2-feed: {view: analyst, parents: {run: F2}}
+  assays:
+    assay-titer-hplc: {view: analyst}
+    assay-titer-probe: {view: analyst}
+    assay-phosphate: {view: analyst}
+  samples:
+    F1-d7: {view: analyst, parents: {run: F1}}
+    F2-d7: {view: analyst, parents: {run: F2}}
+    F3-d7: {view: analyst, parents: {run: F3}}
+    F4-d7: {view: analyst, parents: {run: F4}}
+    F1-d3: {view: analyst, parents: {run: F1}}
+  observations:
+    # Two routes to harvest titer: the reference assay and an at-line probe.
+    # Declared as PW-titer-assay-pair in the derivation register.
+    - {sample: F1-d7, variable: titer, value: 1.5, unit: g/L, sampled_at: 7, available_at: 7, assay: assay-titer-hplc, view: analyst}
+    - {sample: F1-d7, variable: titer_probe, value: 1.44, unit: g/L, sampled_at: 7, available_at: 7, assay: assay-titer-probe, pathway: PW-titer-assay-pair, view: analyst}
+    - {sample: F2-d7, variable: titer, value: 1.0, unit: g/L, sampled_at: 7, available_at: 7, assay: assay-titer-hplc, view: analyst}
+    - {sample: F3-d7, variable: titer, value: 1.7, unit: g/L, sampled_at: 7, available_at: 7, assay: assay-titer-hplc, view: analyst}
+    - {sample: F4-d7, variable: titer, value: 1.2, unit: g/L, sampled_at: 7, available_at: 7, assay: assay-titer-hplc, view: analyst}
+    # Sampled on day 3 but only available on day 4: a forecast at origin 3 may not use it.
+    - {sample: F1-d3, variable: phosphate, value: 2.0, unit: mmol/L, sampled_at: 3, available_at: 4, assay: assay-phosphate, view: analyst}
+  product_outcomes: []

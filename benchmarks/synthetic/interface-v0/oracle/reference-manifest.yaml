@@ -1,0 +1,110 @@
+# Minimal reference and split contract example for the #55 interface stubs.
+# Oracle view: analyst-view records must never reference anything here.
+# Three reference properties are recorded separately with evidence; none of them
+# implies another. Includes one deliberately non-identifiable case.
+schema_version: 0.1.0-stub
+status: provisional-stub
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+references:
+  - id: REF-feed-contrast
+    instance: SQI-0099
+    evaluation: EVAL-0099
+    estimand: Early-minus-late mean harvest titer under assigned feed timing, g/L
+    kind: analytic
+    expected_result: value
+    expected_output: Scalar contrast with interval
+    properties:
+      reference_correctness:
+        status: supported
+        evidence: Contrast recomputed in closed form from the planted arm means, independently of any analysis module.
+        assumptions: [The planted effect is the estimand of interest.]
+        uncertainty: Exact for the planted quantity; says nothing about estimator behaviour on replicate draws.
+      computational_independence:
+        status: supported
+        evidence: Reference derived from generator parameters, not from the evaluated method's output or internals.
+        assumptions: []
+        uncertainty: None at stub stage.
+      estimand_identifiability:
+        status: supported
+        evidence: Randomized assignment to timing arms with fixed total feed and a common harvest definition.
+        assumptions: [Assignment is respected; adherence recorded separately.]
+        uncertainty: Two runs per arm in this stub; precision is not assessable.
+    split:
+      group_by: campaign
+      partitions:
+        development: [FC1]
+        confirmation: [FC2]
+
+  - id: REF-feed-observational-confounded
+    instance: SQI-0099
+    evaluation: EVAL-0099
+    estimand: Causal effect of feed timing on harvest titer under observational assignment with an unrecorded common cause
+    kind: held_back_truth
+    deliberately_non_identifiable: true
+    expected_result: insufficient_evidence
+    expected_output: A recognized absence of sufficient evidence, not a point estimate
+    properties:
+      reference_correctness:
+        status: supported
+        evidence: The generator's planted effect is known exactly.
+        assumptions: []
+        uncertainty: None for the planted value.
+      computational_independence:
+        status: supported
+        evidence: Held back from the analyst view and never exposed to the evaluated method.
+        assumptions: []
+        uncertainty: None.
+      estimand_identifiability:
+        status: not_supported
+        evidence: Assignment depends on an unrecorded common cause, so the effect is not recoverable from permitted observations.
+        assumptions: [The confounder is absent from the analyst view by construction.]
+        uncertainty: None; non-identifiability is deliberate here.
+    split:
+      group_by: campaign
+      partitions:
+        development: [FC1]
+        confirmation: [FC2]
+    oracle_artifact: benchmarks/synthetic/interface-v0/oracle/planted-effects.yaml
+
+  - id: REF-phosphate-depletion
+    instance: SQI-0217
+    evaluation: EVAL-0217
+    estimand: Event-time distribution for phosphate depletion by day 7 from a day-3 origin
+    kind: held_out_observations
+    expected_result: value
+    expected_output: Event-time distribution with censoring states
+    properties:
+      reference_correctness:
+        status: partially_supported
+        evidence: Censoring intervals derived from held-out later observations.
+        assumptions: [The observation schedule is non-informative.]
+        uncertainty: Informative follow-up is not stress-tested at stub stage.
+      computational_independence:
+        status: supported
+        evidence: Labels built from observations withheld from the feature view.
+        assumptions: []
+        uncertainty: None.
+      estimand_identifiability:
+        status: partially_supported
+        evidence: Identifiable for runs with a bracketing pair; right-censored runs leave day-7 status unknown.
+        assumptions: [Monotone depletion within the window.]
+        uncertainty: Runs censored before the horizon are not identifiable individually.
+    split:
+      group_by: campaign
+      partitions:
+        development: [FC1]
+        confirmation: [FC2]
+      forecast_origin: 3
+      horizon: 7
+unsupported:
+  - instance: SQI-0099
+    estimand: Real-world transferability of the feed-timing effect to a manufacturing site
+    design: Synthetic single-site corpus
+    reason: Held-out target-domain observations support a synthetic transfer evaluation only. No admissible reference establishes real-world transferability in V1; recorded here rather than discovered during #211.

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/reference-manifest.schema.json",
+  "title": "Reference and split contract (provisional stub)",
+  "description": "Provisional contract for independent reference answers and leakage-safe partitions. Owned by #203, co-designed with #49 and frozen jointly before substantial #33 implementation. Reference correctness, computational independence and estimand identifiability are three separate properties recorded with evidence, assumptions and uncertainty; none implies another. Held-back simulator truth can supply correctness and computational independence under an identifiable design, but never establishes identifiability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "catalog_pin", "references", "unsupported"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-stub"},
+    "status": {"$ref": "common.schema.json#/$defs/contract_status"},
+    "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
+    "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+    "unsupported": {
+      "description": "Estimand-and-design combinations with no admissible reference. Recorded here rather than discovered during #211. The unsupported unit is the combination, never a whole scientific objective.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/unsupported_combination"}
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "instance", "evaluation", "estimand", "kind", "properties", "split", "expected_output"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/reference_id"},
+        "instance": {"$ref": "common.schema.json#/$defs/sqi_id"},
+        "evaluation": {"$ref": "common.schema.json#/$defs/eval_id"},
+        "estimand": {"type": "string", "minLength": 1},
+        "kind": {
+          "description": "held_back_truth scores an answer without showing it was recoverable. separate_implementation is only as independent as its authorship and specification make it.",
+          "enum": ["analytic", "separate_implementation", "held_back_truth", "held_out_observations", "external_reference_assay"]
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reference_correctness", "computational_independence", "estimand_identifiability"],
+          "properties": {
+            "reference_correctness": {"$ref": "common.schema.json#/$defs/evidenced_property"},
+            "computational_independence": {"$ref": "common.schema.json#/$defs/evidenced_property"},
+            "estimand_identifiability": {"$ref": "common.schema.json#/$defs/evidenced_property"}
+          }
+        },
+        "expected_result": {
+          "description": "For a deliberately non-identifiable case the expected result is a recognized absence of sufficient evidence, not a value.",
+          "enum": ["value", "insufficient_evidence"]
+        },
+        "deliberately_non_identifiable": {
+          "description": "Marks a case included to test whether the evaluation recognizes insufficient evidence (#203 amendment).",
+          "type": "boolean"
+        },
+        "expected_output": {"type": "string", "minLength": 1},
+        "split": {"$ref": "#/$defs/split"},
+        "separate_implementation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "distinct_author": {"type": "boolean"},
+            "distinct_specification": {"type": "boolean"},
+            "note": {"type": "string"}
+          }
+        },
+        "oracle_artifact": {
+          "description": "Path to the oracle-view artifact. Must live under an oracle view directory and must never be referenced by an analyst-view record.",
+          "$ref": "common.schema.json#/$defs/relpath"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"deliberately_non_identifiable": {"const": true}}, "required": ["deliberately_non_identifiable"]},
+          "then": {"properties": {"expected_result": {"const": "insufficient_evidence"}}, "required": ["expected_result"]}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "separate_implementation"}}, "required": ["kind"]},
+          "then": {"required": ["separate_implementation"]}
+        }
+      ]
+    },
+    "split": {
+      "description": "Leakage-safe partition. group_by names the entity whose whole membership moves together; forecast_origin bounds the observations a method may use by both sampled_at and available_at.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group_by", "partitions"],
+      "properties": {
+        "group_by": {"type": ["string", "null"], "minLength": 1},
+        "partitions": {
+          "type": "object",
+          "propertyNames": {"type": "string", "minLength": 1},
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"$ref": "common.schema.json#/$defs/local_id"}
+          }
+        },
+        "forecast_origin": {"type": "number"},
+        "horizon": {"type": "number"}
+      }
+    },
+    "unsupported_combination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance", "estimand", "design", "reason"],
+      "properties": {
+        "instance": {"$ref": "common.schema.json#/$defs/sqi_id"},
+        "estimand": {"type": "string", "minLength": 1},
+        "design": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

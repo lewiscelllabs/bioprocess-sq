@@ -1,0 +1,7 @@
+# Oracle-view placeholder. Latent values the analyst view must never expose.
+# Referenced only from the reference manifest, never from an analyst record.
+schema_version: 0.1.0-stub
+status: provisional-stub
+planted:
+  feed_timing_effect_g_per_L: 0.5
+  unrecorded_common_cause: present

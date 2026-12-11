@@ -1,0 +1,86 @@
+# Minimal alternative-derivation register example for the #55 interface stubs.
+# One entry per pathway kind, enough to exercise the closure relations and the
+# per-kind required fields. These declare CANDIDATE pathways only. They are not
+# established sufficient sets: #34 derives candidate requirements independently
+# and #35 tests sufficiency.
+schema_version: 0.1.0-stub
+status: provisional-stub
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+pathways:
+  - id: PW-titer-alias
+    kind: equivalent_representation
+    information_categories: [contextual_annotation]
+    target: Harvest titer reported value
+    route: [observation.titer, observation.titer_duplicate_column]
+    closure:
+      # Removing the underlying information means removing both columns.
+      semantic_closure: [observation.titer, observation.titer_duplicate_column]
+      # Either column alone may be withheld to test reporting-field necessity.
+      reporting_field_closure: [observation.titer_duplicate_column]
+    rationale:
+      basis: illustrative
+      note: Placeholder alias so the harness has a case where removing one column must not leave the same information behind.
+
+  - id: PW-titer-assay-pair
+    kind: independent_measurement
+    information_categories: [measured_data]
+    target: Harvest titer
+    route: [observation.titer_probe]
+    closure:
+      semantic_closure: [observation.titer, observation.titer_probe]
+      reporting_field_closure: [observation.titer_probe]
+    measurement_independence:
+      methods_independent:
+        status: supported
+        evidence: Chromatographic separation and at-line spectroscopy are physically distinct measurement principles.
+        assumptions: [Instruments are independently calibrated.]
+        uncertainty: Placeholder entry; #202 supplies the calibrated basis.
+      errors_independent:
+        status: not_supported
+        evidence: Both are calibrated against a shared reference standard, so a standard error propagates to both.
+        assumptions: [A single shared standard lot is used across the campaign.]
+        uncertainty: Magnitude of the shared component is not characterized at stub stage.
+      shared_bias_note: Independent methods, correlated errors. Recorded separately on purpose.
+    rationale:
+      basis: illustrative
+      note: Placeholder assay pair so the harness has a case where method independence and error independence disagree.
+
+  - id: PW-titer-mass-balance
+    kind: derived_reconstruction
+    information_categories: [measured_data, contextual_annotation, identifier_linkage]
+    target: Harvest titer
+    route: [observation.feed_volume, observation.product_mass, run.volume_profile, run.harvest_link]
+    closure:
+      semantic_closure: [observation.titer, observation.titer_probe, observation.feed_volume, observation.product_mass]
+      reporting_field_closure: [observation.feed_volume]
+    assumptions:
+      - Volume accounting is closed over the production window with no unrecorded transfers.
+      - No product degradation within the window.
+      - Harvest event is linked to its run without ambiguity.
+    rationale:
+      basis: illustrative
+      note: Spans three information categories, which is why a pathway may name more than one.
+
+  - id: PW-growth-phase-proxy
+    kind: imperfect_proxy
+    information_categories: [measured_data]
+    target: Culture growth phase
+    route: [observation.vcd_trajectory]
+    closure:
+      # Conservative while sufficiency is untested: removing growth-phase
+      # information must remove anything that may carry it.
+      semantic_closure: [observation.growth_phase_label, observation.vcd_trajectory]
+      reporting_field_closure: [observation.vcd_trajectory]
+    sufficiency:
+      state: assumed_untested
+      note: Sufficiency must be demonstrated in #35, never assumed here.
+    rationale:
+      basis: illustrative
+      note: A correlated but distinct quantity, included so the harness has a proxy whose sufficiency is open.

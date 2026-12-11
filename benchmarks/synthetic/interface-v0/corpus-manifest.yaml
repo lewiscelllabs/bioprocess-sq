@@ -1,0 +1,49 @@
+# Single authoritative freeze manifest example for the #55 interface stubs.
+# Produced at the end of #210 in the real flow and consumed by #199 and #211,
+# which reference it rather than recreating a freeze.
+schema_version: 0.1.0-stub
+status: provisional-stub
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+contracts:
+  entities:
+    path: benchmarks/synthetic/interface-v0/analyst/entities.yaml
+    sha256: 10899ed8c1e8a7738a995f45da20eae7970dceb9475fc42983598ac045c95049
+  derivation_register:
+    path: benchmarks/synthetic/interface-v0/analyst/derivation-register.yaml
+    sha256: 3a4924789f98653c9c8dc593376f2224dca460fadf78d916e522f8bc487e69bc
+  reference_manifest:
+    path: benchmarks/synthetic/interface-v0/oracle/reference-manifest.yaml
+    sha256: eee98fe1611ad80c7950accc5c53e317e1558d378c7b7a31828740e848192eb8
+  evaluation_templates:
+    path: benchmarks/synthetic/interface-v0/evaluation-templates.yaml
+    sha256: 57e339e5d2b79abf5d35adc657f1067263e130827baa46ec5fc3dc976796401a
+views:
+  analyst:
+  - path: benchmarks/synthetic/interface-v0/analyst/entities.yaml
+    sha256: 10899ed8c1e8a7738a995f45da20eae7970dceb9475fc42983598ac045c95049
+  - path: benchmarks/synthetic/interface-v0/analyst/derivation-register.yaml
+    sha256: 3a4924789f98653c9c8dc593376f2224dca460fadf78d916e522f8bc487e69bc
+  oracle:
+  - path: benchmarks/synthetic/interface-v0/oracle/reference-manifest.yaml
+    sha256: eee98fe1611ad80c7950accc5c53e317e1558d378c7b7a31828740e848192eb8
+  - path: benchmarks/synthetic/interface-v0/oracle/planted-effects.yaml
+    sha256: f117e0c1cf80292a54f7607e92ffcd50bb8cdc9a52883062377abde650aed0f4
+availability_variants:
+- id: no-mass-balance
+  base: interface-v0
+  withheld_pathways:
+  - PW-titer-mass-balance
+  shares_underlying_studies: true
+  note: A view over the same studies with one derivation route withheld. Biology and design are unchanged;
+    only information availability differs.
+budget:
+  limit_bytes: 1048576
+  actual_bytes: 14760
+  note: 'Stub-scale placeholder. #201 sets the real budget; #208 and #210 report actuals.'

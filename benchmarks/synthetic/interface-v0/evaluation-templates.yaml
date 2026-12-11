@@ -1,0 +1,61 @@
+# Minimal evaluation template and binding example for the #55 interface stubs.
+# Owned by #49, co-designed with #203. Scientific rationale stays in the
+# evaluation plan prose; this carries only what a runner needs.
+# Runner configuration, deliberately NOT under analyst/: a binding names the
+# reference that scores it, which a method under evaluation must not see.
+schema_version: 0.1.0-stub
+status: provisional-stub
+templates:
+  - id: two-arm-mean-contrast
+    version: 0.1.0
+    objective: comparison
+    inputs:
+      - {name: outcome, type: variable, required: true}
+      - {name: test_arm, type: entity_set, required: true}
+      - {name: comparator_arm, type: entity_set, required: true}
+    output: scalar_contrast
+    metric: Absolute difference in means with a block-aware interval
+    pass_criterion: Interval contains the reference contrast
+    requires_reference: [reference_correctness, computational_independence, estimand_identifiability]
+    supports_insufficient_evidence: true
+  - id: landmark-event-forecast
+    version: 0.1.0
+    objective: forecasting
+    inputs:
+      - {name: marker, type: variable, required: true}
+      - {name: threshold, type: number, required: true}
+      - {name: origin, type: time, required: true}
+      - {name: horizon, type: time, required: true}
+    output: event_time_distribution
+    metric: Censoring-aware probabilistic score at the horizon
+    pass_criterion: Score improves on a development-only intercept model
+    requires_reference: [reference_correctness, computational_independence]
+    supports_insufficient_evidence: true
+bindings:
+  - id: BIND-0099-contrast
+    instance: SQI-0099
+    evaluation: EVAL-0099
+    template: two-arm-mean-contrast
+    template_version: 0.1.0
+    reference: REF-feed-contrast
+    dataset_ref: null
+    parameters: {outcome: titer, test_arm: FEED-early, comparator_arm: FEED-late}
+    execution_status: planned
+  - id: BIND-0099-confounded
+    instance: SQI-0099
+    evaluation: EVAL-0099
+    template: two-arm-mean-contrast
+    template_version: 0.1.0
+    reference: REF-feed-observational-confounded
+    dataset_ref: null
+    parameters: {outcome: titer, test_arm: FEED-early, comparator_arm: FEED-late}
+    execution_status: planned
+  - id: BIND-0217-forecast
+    instance: SQI-0217
+    evaluation: EVAL-0217
+    template: landmark-event-forecast
+    template_version: 0.1.0
+    reference: REF-phosphate-depletion
+    dataset_ref: null
+    parameters: {marker: phosphate, threshold: 1, origin: 3, horizon: 7}
+    execution_status: planned
