@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/corpus-manifest.schema.json",
+  "title": "Corpus freeze manifest (provisional stub)",
+  "description": "Provisional contract for the single authoritative corpus freeze manifest produced at the end of #210 and consumed by #199 and #211, which reference it rather than recreating a freeze. Availability variants are versioned views over shared underlying studies, varying only information availability; they are corpus generation and are distinct from the M4 semantic ablation in #36.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "catalog_pin", "contracts", "views", "availability_variants", "budget"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-stub"},
+    "status": {"$ref": "common.schema.json#/$defs/contract_status"},
+    "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commit": {"$ref": "common.schema.json#/$defs/commit_sha"},
+        "config": {"$ref": "common.schema.json#/$defs/relpath"},
+        "seed": {"type": "integer"}
+      }
+    },
+    "contracts": {
+      "description": "The contract revisions this corpus conforms to, so a consumer can detect drift without re-deriving it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "derivation_register", "reference_manifest", "evaluation_templates"],
+      "properties": {
+        "entities": {"$ref": "#/$defs/artifact"},
+        "derivation_register": {"$ref": "#/$defs/artifact"},
+        "reference_manifest": {"$ref": "#/$defs/artifact"},
+        "evaluation_templates": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "views": {
+      "description": "Analyst and oracle views are separately controlled. An analyst view must not contain or reference oracle artifacts.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["analyst", "oracle"],
+      "properties": {
+        "analyst": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+        "oracle": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}
+      }
+    },
+    "availability_variants": {
+      "description": "Each variant names the base studies it is a view over and the pathways withheld in it. A variant that changes biology or experimental design is not an availability variant.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "base", "withheld_pathways", "shares_underlying_studies"],
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/local_id"},
+          "base": {"$ref": "common.schema.json#/$defs/local_id"},
+          "withheld_pathways": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/pathway_id"}},
+          "shares_underlying_studies": {"const": true},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "budget": {
+      "description": "Performance, compute and storage budget owned by #201; #208 and #210 report actuals against it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["limit_bytes", "actual_bytes"],
+      "properties": {
+        "limit_bytes": {"type": "integer", "minimum": 1},
+        "actual_bytes": {"type": "integer", "minimum": 0},
+        "generation_seconds": {"type": "number", "minimum": 0},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "common.schema.json#/$defs/relpath"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "rows": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

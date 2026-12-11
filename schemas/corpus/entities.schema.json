@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/entities.schema.json",
+  "title": "Shared corpus entity contract (provisional stub)",
+  "description": "Provisional entity and linkage contract for the shared synthetic corpus. Owned by #201. Generalized from the FEED and MEDIA pilot in closed PR #136, which carried studies, runs, samples and observations; this stub adds the clone, construct, assay and product-outcome levels named in #201 and #55, and the explicit analyst/oracle view split. Entity attributes beyond identity and linkage are deliberately left open: #201 fixes them, #202 fixes their scientific content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "catalog_pin", "entities"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-stub"},
+    "status": {"$ref": "common.schema.json#/$defs/contract_status"},
+    "catalog_pin": {"$ref": "#/$defs/catalog_pin"},
+    "entities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hosts": {"$ref": "#/$defs/record_map"},
+        "constructs": {"$ref": "#/$defs/record_map"},
+        "clones": {"$ref": "#/$defs/record_map"},
+        "studies": {"$ref": "#/$defs/record_map"},
+        "arms": {"$ref": "#/$defs/record_map"},
+        "runs": {"$ref": "#/$defs/record_map"},
+        "interventions": {"$ref": "#/$defs/record_map"},
+        "samples": {"$ref": "#/$defs/record_map"},
+        "assays": {"$ref": "#/$defs/record_map"},
+        "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+        "product_outcomes": {"type": "array", "items": {"$ref": "#/$defs/observation"}}
+      }
+    }
+  },
+  "$defs": {
+    "catalog_pin": {
+      "description": "The V1 catalog revision this corpus is designed against. Later V2M2 admissions do not enter V1 (#200 amendment).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "catalog_tree", "catalog_version", "questions", "instances", "evaluations", "patterns"],
+      "properties": {
+        "commit": {"$ref": "common.schema.json#/$defs/commit_sha"},
+        "catalog_tree": {"$ref": "common.schema.json#/$defs/tree_sha"},
+        "catalog_version": {"type": "string", "minLength": 1},
+        "questions": {"type": "integer", "minimum": 1},
+        "instances": {"type": "integer", "minimum": 1},
+        "evaluations": {"type": "integer", "minimum": 1},
+        "patterns": {"type": "integer", "minimum": 1}
+      }
+    },
+    "record_map": {
+      "type": "object",
+      "propertyNames": {"$ref": "common.schema.json#/$defs/local_id"},
+      "additionalProperties": {"$ref": "#/$defs/record"}
+    },
+    "record": {
+      "description": "An entity record. parents names the foreign keys by entity type; attributes are open at stub stage.",
+      "type": "object",
+      "required": ["view"],
+      "properties": {
+        "view": {"$ref": "common.schema.json#/$defs/view"},
+        "parents": {
+          "type": "object",
+          "propertyNames": {"type": "string", "minLength": 1},
+          "additionalProperties": {"$ref": "common.schema.json#/$defs/local_id"}
+        },
+        "time_origin": {
+          "description": "Declared clock origin for time-bearing entities. Sampling time and availability time are recorded separately on observations.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "observation": {
+      "description": "One measured value. sampled_at is when the sample was taken; available_at is when the result could be used. A forecast at origin t may use an observation only when both are at or before t (#136 convention).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample", "variable", "value", "unit", "sampled_at", "available_at", "view"],
+      "properties": {
+        "sample": {"$ref": "common.schema.json#/$defs/local_id"},
+        "variable": {"$ref": "common.schema.json#/$defs/local_id"},
+        "value": {"type": ["number", "string", "boolean", "null"]},
+        "unit": {"type": "string"},
+        "sampled_at": {"type": "number"},
+        "available_at": {"type": "number"},
+        "assay": {"$ref": "common.schema.json#/$defs/local_id"},
+        "pathway": {
+          "description": "Optional link to the alternative-derivation register entry this observation realizes.",
+          "$ref": "common.schema.json#/$defs/pathway_id"
+        },
+        "view": {"$ref": "common.schema.json#/$defs/view"}
+      }
+    }
+  }
+}

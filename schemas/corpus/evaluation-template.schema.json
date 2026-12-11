@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/evaluation-template.schema.json",
+  "title": "Evaluation template and binding contract (provisional stub)",
+  "description": "Provisional contract for reusable evaluation templates (#49), co-designed with the reference and split contract (#203). A template declares typed inputs, a metric, a comparator or reference requirement and pass criteria. A binding supplies one SQI's dataset and parameter values and names the reference that scores it. Scientific rationale stays in the evaluation plan prose; this contract carries only what a runner needs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "templates", "bindings"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-stub"},
+    "status": {"$ref": "common.schema.json#/$defs/contract_status"},
+    "templates": {"type": "array", "items": {"$ref": "#/$defs/template"}},
+    "bindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}}
+  },
+  "$defs": {
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "objective", "inputs", "output", "metric", "pass_criterion", "requires_reference"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/local_id"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "objective": {
+          "enum": ["characterization", "comparison", "association", "explanation", "state-estimation",
+                   "prediction", "forecasting", "diagnosis", "optimization", "transfer"]
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type", "required"],
+            "properties": {
+              "name": {"$ref": "common.schema.json#/$defs/local_id"},
+              "type": {"enum": ["variable", "entity_set", "number", "string", "boolean", "time"]},
+              "required": {"type": "boolean"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "output": {"enum": ["scalar", "scalar_contrast", "grouped_contrasts", "event_time_distribution",
+                            "candidate_set", "probability", "trajectory", "ranking", "classification"]},
+        "metric": {"type": "string", "minLength": 1},
+        "pass_criterion": {"type": "string", "minLength": 1},
+        "requires_reference": {
+          "description": "Which reference properties a template demands. A template for a causal estimand demands identifiability; a descriptive template may not.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["reference_correctness", "computational_independence", "estimand_identifiability"]}
+        },
+        "supports_insufficient_evidence": {
+          "description": "True when the template can return a recognized absence of sufficient evidence, which deliberately non-identifiable cases require.",
+          "type": "boolean"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "instance", "evaluation", "template", "template_version", "reference", "parameters"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/binding_id"},
+        "instance": {"$ref": "common.schema.json#/$defs/sqi_id"},
+        "evaluation": {"$ref": "common.schema.json#/$defs/eval_id"},
+        "template": {"$ref": "common.schema.json#/$defs/local_id"},
+        "template_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "reference": {"$ref": "common.schema.json#/$defs/reference_id"},
+        "dataset_ref": {"type": ["string", "null"]},
+        "parameters": {
+          "type": "object",
+          "propertyNames": {"$ref": "common.schema.json#/$defs/local_id"},
+          "additionalProperties": {"type": ["string", "number", "boolean", "array"]}
+        },
+        "execution_status": {"enum": ["planned", "executable", "executed"]}
+      }
+    }
+  }
+}

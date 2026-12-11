@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/common.schema.json",
+  "title": "Shared corpus interface definitions (provisional)",
+  "description": "Provisional shared definitions for the #55 corpus interface stubs. Identifier shapes, the provisional status marker and the evidence-carrying property object are reused by every corpus contract. Subject to revision by #200-#203 and #49 before the #55 gate.",
+  "$defs": {
+    "contract_status": {
+      "description": "Every corpus contract and record declares itself provisional until the #55 design gate approves a revision.",
+      "enum": ["provisional-stub", "provisional-design", "approved"]
+    },
+    "commit_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "tree_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "local_id": {
+      "description": "Corpus-local identifier. Unique within its entity type and stable across regeneration with the same configuration and seed.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}$"
+    },
+    "sqi_id": {"type": "string", "pattern": "^SQI-[0-9]{4}$"},
+    "eval_id": {"type": "string", "pattern": "^EVAL-[0-9]{4}$"},
+    "sq_id": {"type": "string", "pattern": "^SQ-[0-9]{4}$"},
+    "pathway_id": {"type": "string", "pattern": "^PW-[A-Za-z0-9._-]{1,60}$"},
+    "reference_id": {"type": "string", "pattern": "^REF-[A-Za-z0-9._-]{1,60}$"},
+    "binding_id": {"type": "string", "pattern": "^BIND-[A-Za-z0-9._-]{1,60}$"},
+    "information_category": {
+      "description": "Information categories as #34 separates them. A pathway may span several.",
+      "enum": ["measured_data", "contextual_annotation", "identifier_linkage"]
+    },
+    "evidenced_property": {
+      "description": "A property recorded with its supporting evidence, assumptions and uncertainty rather than as a Boolean flag (#203 amendment).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "assumptions", "uncertainty"],
+      "properties": {
+        "status": {"enum": ["supported", "partially_supported", "not_supported", "not_assessed", "not_applicable"]},
+        "evidence": {"type": "string", "minLength": 1},
+        "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "uncertainty": {"type": "string", "minLength": 1}
+      }
+    },
+    "view": {
+      "description": "Access view. Analyst-visible records must never reference oracle-view records.",
+      "enum": ["analyst", "oracle"]
+    },
+    "relpath": {"type": "string", "pattern": "^[A-Za-z0-9._/-]+$"}
+  }
+}
