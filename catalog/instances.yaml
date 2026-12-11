@@ -5202,3 +5202,26 @@ instances:
   review_status: pending
   design_status: protocol-only
   evaluation_id: EVAL-0239
+- id: SQI-0286
+  question_id: SQ-0216
+  question: Is the weighted mean difference in day-10 viable-cell density between a candidate basal medium
+    and its incumbent equivalent within a common practical margin across the prespecified CHO clone population?
+  binding_notes: 'Issue #156 and GAP-142-0216. Clone labels and weights illustrate a fixed target population.
+    SQI-0223 targets one clone. SQI-0235 ranks formulations by expected titer across clones and scales.'
+  bindings:
+    mode: CHO fed-batch at a fixed scale with a common feed
+    target: Weighted mean of clone-specific candidate-minus-incumbent day-10 harvest viable-cell density
+      differences in million viable cells/mL
+    comparator: Same incumbent basal medium compared with the same candidate within each clone
+    margin: Common positive symmetric margin in million viable cells/mL, justified from process criteria
+      and fixed before collecting confirmatory outcomes
+    clone_weights:
+      clone_A: 0.50
+      clone_B: 0.30
+      clone_C: 0.20
+  pattern_ids:
+  - SQP-049
+  status: specified
+  review_status: pending
+  design_status: protocol-only
+  evaluation_id: EVAL-0286
