@@ -1,0 +1,323 @@
+# PMID references resolve through the screening inventory. Locators name an abstract passage.
+assessments:
+  SQ-0034:
+    mappings:
+      25846330:
+        intent: Compare antibody production across commercial basal media in one CHO DG44 producer.
+        locator: Abstract, batch comparison of eight commercial media.
+        critic: Use the matched batch arm only. Feed combination results cannot isolate a basal-media contrast. Verify exact harvest definition in full text before assigning an SQI.
+        status: matched
+    scores:
+      demand: [1, low, [25846330], The inspected batch comparison shows investigation in one host and product setting.]
+      actionability: [3, medium, [25846330], The matched comparison can change the basal formulation chosen for the CHO development program.]
+      generalizability: [1, medium, [25846330], Evidence is restricted to the tested IgG-producing CHO DG44 context.]
+    feasibility: [available, partial, medium, available, available, "Matched batches and product titers are reported. A reusable comparison still needs harvest timing and condition metadata.", [25846330]]
+
+  SQ-0083:
+    mappings:
+      26603123:
+        intent: Test how a genetic modification changes lactate metabolism and production phenotypes in CHO cultures.
+        locator: Abstract, modified clones and parental comparison.
+        critic: Clone effects may confound parental comparisons. Attribute support to the experimental comparison and keep causal magnitude provisional.
+        status: matched
+      40011400:
+        intent: Test whether perturbing a host gene changes recombinant expression in CHO.
+        locator: Abstract, knockdown comparison and separate pharmacological experiment.
+        critic: The genetic arm supports this mapping. The drug arm answers a separate intervention question and provides no evidence for a knockout-specific SQI.
+        status: matched
+      42162024:
+        intent: Test how host-cell genetic modifications change growth and recombinant protein production compared with controls.
+        locator: Abstract, engineered cell versus control comparisons.
+        critic: Treat individual and combined perturbations in this publication as one study for parent prevalence.
+        status: matched
+    scores:
+      demand: [3, medium, [26603123, 40011400, 42162024], Recurrent controlled studies across distinct teams targets and time windows.]
+      actionability: [3, medium, [26603123, 40011400, 42162024], The results can inform a substantive choice about which engineered clone to advance.]
+      generalizability: [2, medium, [26603123, 40011400, 42162024], Several CHO expression configurations support the question class. Manufacturing-scale applicability is uncertain.]
+    feasibility: [available, partial, high, partial, available, "Research settings report outcome measurements and engineered controls. A reusable causal comparison requires clone history and comparable independent control clones.", [26603123, 42162024]]
+
+  SQ-0085:
+    mappings:
+      25384465:
+        intent: Evaluate how elevated concentrations of one medium component affect culture performance.
+        locator: Abstract, varied concentration in screening followed by a two-level bioreactor comparison.
+        critic: The multi-concentration screen supports a parent match. The two-level confirmatory arm cannot identify saturation by itself.
+        status: matched
+    scores:
+      demand: [1, low, [25384465], The inspected study verifies activity in one formulation and product class.]
+      actionability: [3, medium, [25384465], Results can change the concentration range chosen to protect a production culture from shear.]
+      generalizability: [2, medium, [25384465], Results cover two comparable CHO producer lines and screening and bioreactor cultures.]
+      unmet_need: [2, medium, [25384465], Established use provides a baseline while variability in protection motivates the higher-range test.]
+    feasibility: [available, partial, medium, available, available, "A multi-level culture comparison was executed. Shared metadata must capture doses, lot identity, timing, and replicate structure.", [25384465]]
+
+  SQ-0091:
+    mappings:
+      38415506:
+        intent: Compare the effects of alternative N−1 intensification strategies on the subsequent fed-batch production culture.
+        locator: Abstract, enriched-batch versus perfusion seed comparison across three CHO lines.
+        critic: The seed-train intervention and subsequent outcomes are explicit. Neither the seed passage protocol nor its exact randomization is established.
+        status: matched
+    scores:
+      demand: [1, low, [38415506], The inspected study documents one research program addressing this comparison.]
+      actionability: [3, medium, [38415506], The answer can change whether a line is seeded from an enriched batch or a perfusion process.]
+      generalizability: [2, medium, [38415506], Three CHO producers were tested. The difference between lines argues against universal strategy effects.]
+      unmet_need: [2, medium, [38415506], Both intensification routes exist and the unresolved choice is line-specific.]
+    feasibility: [available, partial, high, partial, available, "Requires paired seed and production runs, line identity and outcome profiles. The paper shows the design in a development setting.", [38415506]]
+
+  SQ-0092:
+    mappings:
+      32692473:
+        intent: Compare dynamic feeding schedules with a conventional bolus schedule for CHO growth and product concentration.
+        locator: Abstract, two dynamic strategies and reference bolus contrast.
+        critic: Match the parent intervention. Without a fixed-total early/late comparison the titer SQI does not apply.
+        status: matched
+      34575094:
+        intent: Test the influence of continuous versus bolus feeding on metabolism and antibody production at different feed amounts.
+        locator: Abstract, comparison of feeding modes at low and high feed amounts.
+        critic: Keep the prespecified schedule comparisons within amount strata. This is not the fixed-total early/late SQI and does not establish a cell-cycle outcome.
+        status: matched
+      41420777:
+        intent: Benchmark adaptive continuous feeding against the reference schedule in a fed-batch CHO process.
+        locator: Abstract, reference comparison and late-stationary-phase results.
+        critic: The reference comparison supports the feed-schedule parent. Assignment to alternative history-dependent policies with a subsequent VCD estimand is not established.
+        status: matched
+    scores:
+      demand: [3, medium, [32692473, 34575094, 41420777], Multiple independent teams investigated feeding schedules across the two publication windows.]
+      actionability: [3, medium, [32692473, 34575094, 41420777], The findings can change the feed schedule or controller selected for a fed-batch process.]
+      generalizability: [2, medium, [32692473, 34575094, 41420777], Several CHO fed-batch products and controller types provide evidence within comparable processes.]
+      unmet_need: [3, medium, [34575094, 41420777], Existing schedules can leave amount- and phase-specific nutrient imbalances. Tested alternatives provide partial solutions.]
+      economic_value: [2, low, [34575094, 41420777], "Qualitative prospective benefit to a CHO manufacturer from greater product output against the reference feeding schedule. Assumes the performance transfers, released quality is maintained, and controller costs do not offset output gains. Technical gains were observed in the studied settings. The economic benefit is local and unquantified."]
+    feasibility: [available, partial, medium, partial, available, "Testing needs linked feeding and culture records with explicit schedule, amount and control policy. Some variants require inline sensing and feed control.", [32692473, 34575094, 41420777]]
+
+  SQ-0096:
+    mappings:
+      38528344:
+        intent: Determine how specified sources of hydrodynamic stress affect CHO growth and cell lysis in perfusion models.
+        locator: Abstract, agitation sparging and retention-device stress comparisons.
+        critic: This is a parent-level comparison across stress sources. The source-specific effects do not establish a fixed-oxygen-transfer day-5 viability SQI.
+        status: matched
+    scores:
+      demand: [1, low, [38528344], The inspected evidence represents one industrial CHO study.]
+      actionability: [3, medium, [38528344], A stress-source comparison informs selection of process settings or a retention configuration.]
+      generalizability: [1, medium, [38528344], The study examines one industrial CHO line in benchtop perfusion settings.]
+      unmet_need: [3, medium, [38528344], Stress-dependent cell lysis complicates biomass measurement and perfusion design despite existing operating controls.]
+    feasibility: [available, partial, high, partial, available, "Disentangling stress sources needs controlled exposure designs and linked cell lysis and biomass measurements.", [38528344]]
+
+  SQ-0099:
+    mappings:
+      32624899:
+        intent: Test whether a controlled environmental condition changes whether CHO cultures switch from lactate production to consumption.
+        locator: Abstract, elevated pCO₂ versus lower-pCO₂ controls in batch and fed-batch.
+        critic: The control contrast supports the metabolic transition parent. The intervention differs from the glucose feed schedule in the pinned instance.
+        status: matched
+      26603123:
+        intent: Test whether an engineered host changes the CHO lactate metabolic transition.
+        locator: Abstract, metabolic shift in engineered clones compared with the parental culture.
+        critic: Parent match is provisional because clone selection may contribute. The engineered clones are not separate studies.
+        status: matched
+    scores:
+      demand: [2, medium, [32624899, 26603123], Separate research groups investigated one transition using different conditions within CHO culture.]
+      actionability: [3, medium, [32624899, 26603123], Mechanistic intervention comparisons can change which culture regime a development team tests.]
+      generalizability: [2, medium, [32624899, 26603123], The transition is demonstrated in related CHO process settings.]
+      unmet_need: [3, medium, [32624899, 26603123], Existing process and genetic interventions are partial solutions and determinants of the transition remain unresolved.]
+    feasibility: [available, partial, medium, available, available, "A comparable outcome requires longitudinal lactate trajectories and material-balance context.", [32624899, 26603123]]
+
+  SQ-0104:
+    mappings:
+      30069078:
+        intent: Test the effect of an imposed pre-culture light exposure on medium composition and subsequent CHO culture performance.
+        locator: Abstract, matched medium light-exposure experiment before culture.
+        critic: Storage-excursion parent applies to the controlled pre-use exposure. The temperature-specific aliquot SQI is outside this design.
+        status: matched
+    scores:
+      demand: [1, low, [30069078], A single inspected study directly investigated an excursion of this type.]
+      actionability: [3, medium, [30069078], Findings can change how development and manufacturing teams protect prepared medium before use.]
+      generalizability: [2, medium, [30069078], Two formulations and related CHO contexts are represented without evidence of transfer to other excursion types.]
+      unmet_need: [2, medium, [30069078], The study documents a defined exposure risk alongside feasible protective alternatives.]
+      economic_value: [2, low, [30069078], "Qualitative prospective avoided output loss for a CHO producer currently exposing susceptible media to ambient light. Assumes shielding reduces the studied exposure and the susceptibility occurs in routine handling. The study measured technical loss in the exposed arms. Exposure frequency and financial benefit are unknown."]
+    feasibility: [available, partial, medium, available, available, "The comparison requires documented exposed and protected media, exposure history, and a measurable composition or performance endpoint.", [30069078]]
+
+  SQ-0108:
+    mappings:
+      31549309:
+        intent: Evaluate in-line capacitance models against offline viable-cell concentration in CHO fed-batch cultures across scales.
+        locator: Abstract, offline VCC outcome paired to capacitance during exponential growth.
+        critic: Separate VCC from wet weight and viable-cell volume. The paper qualifies VCC calibration by growth phase and does not establish the day-5 held-out SQI.
+        status: matched
+      35447688:
+        intent: Evaluate in-line capacitance against offline VCD as a measurement used to operate N−1 perfusion.
+        locator: Abstract, paired online capacitance and offline VCD comparison.
+        critic: The VCD state is contemporary. Keep the feed-control benefit scoped to N−1 perfusion and report no day-5 SQI assignment.
+        status: matched
+      36462281:
+        intent: Estimate current CHO viable-cell concentration from online exhaust and gas measurements.
+        locator: Abstract, CHO fed-batch estimation and comparison with observed errors.
+        critic: A process-gas sensor supports the parent. Microbial validation and the capacitance-specific SQI provide no additional CHO match.
+        status: matched
+    scores:
+      demand: [3, medium, [31549309, 35447688, 36462281], Several independent studies across windows examine current viable-cell concentration from online measurements.]
+      actionability: [3, medium, [31549309, 35447688], A timely estimate can guide biomass monitoring and perfusion-rate control.]
+      generalizability: [3, medium, [31549309, 35447688, 36462281], Evidence spans fed-batch and perfusion seed settings and multiple scales and sensing modalities within CHO.]
+      unmet_need: [2, medium, [31549309, 35447688], Offline counts provide a usable reference while real-time inference addresses timing and growth-phase limitations.]
+      economic_value: [2, medium, [35447688], "The CHO manufacturer benefits where an online VCD-driven perfusion controller can replace volume-specific control. One N−1 application used about 25% less medium with no reported growth penalty. Transfer and P&L savings depend on comparable operation, controller adoption and media prices."]
+    feasibility: [available, partial, medium, available, available, "Requires time-aligned in-line estimates and independent reference counts. Published examples support implementation but availability depends on the process.", [31549309, 35447688, 36462281]]
+
+  SQ-0109:
+    mappings:
+      28711673:
+        intent: Estimate contemporaneous extracellular glucose from online spectra and evaluate at multiple scales.
+        locator: Abstract, parallel spectroscopy comparison with independent culture validation.
+        critic: The abstract uses prediction terminology but refers to current concentration. Glucose is not the pinned day-5 lactate instance.
+        status: matched
+      32692473:
+        intent: Estimate contemporaneous glucose by in-line Raman to support feed control.
+        locator: Abstract, calibration study before the dynamic feeding experiments.
+        critic: A separate calibration intent and endpoint support this parent. This publication counts once under each applicable parent.
+        status: matched
+      41839233:
+        intent: Evaluate in-line estimate of current extracellular arginine from Raman and process measurements.
+        locator: Abstract, arginine reference comparison and model performance.
+        critic: A present-state estimate is supported. Arginine calibration differs from the defined lactate scenario.
+        status: matched
+      40760954:
+        intent: Estimate amino acid concentrations from daily perfusion measurements.
+        locator: Abstract, daily process observations and indirect estimation.
+        critic: The abstract does not establish that the inputs are in-line. Hold the parent mapping open pending full-text verification.
+        status: ambiguous
+    scores:
+      demand: [3, medium, [28711673, 32692473, 41839233], Separate programs in both windows studied real-time metabolite estimates from process sensors.]
+      actionability: [3, medium, [28711673, 32692473, 41839233], Estimates can guide feeding or timely metabolite monitoring.]
+      generalizability: [3, medium, [28711673, 32692473, 41839233], The studies support glucose and arginine in distinct processes and development scales.]
+      unmet_need: [2, medium, [28711673, 41839233], Reference testing and existing sensors offer workarounds. Accuracy and robustness vary by sensor and metabolite.]
+    feasibility: [available, partial, medium, partial, available, "Requires in-line signals aligned with reference assays and model validation; transfer across analytes needs fresh evidence.", [28711673, 32692473, 41839233]]
+
+  SQ-0110:
+    mappings:
+      32436988:
+        intent: Evaluate a soft sensor for contemporaneous titer in an industrial monitoring use case.
+        locator: Abstract, hybrid filter results for the industrial titer soft sensor.
+        critic: The real-time monitoring framing supports the current-state parent. The abstract does not establish withheld irregular spectral draws or a day-5 spectral instance.
+        status: matched
+      39502716:
+        intent: Compare models for monitoring CHO growth production and product quality.
+        locator: Abstract, modeling approaches and their time-variable setup.
+        critic: The report description does not establish from which time-point the inputs were available for the production output. Require full-text timing and target definition.
+        status: ambiguous
+    scores:
+      demand: [1, low, [32436988], One inspected industrial case specifically evaluates real-time titer estimation.]
+      actionability: [3, medium, [32436988], A more accurate inferred titer can improve substantive process-monitoring decisions.]
+      generalizability: [1, low, [32436988], The titer results are described for one use case.]
+      unmet_need: [2, medium, [32436988], Existing titer soft sensors provide an alternative with reported performance limitations.]
+    feasibility: [available, partial, medium, partial, available, "Requires pairs of reference titers and indirect measurements, including timing and independent validation.", [32436988]]
+
+  SQ-0187:
+    mappings:
+      38415506:
+        intent: Test whether the relative effect of two N−1 seed intensification strategies changes across CHO producer lines.
+        locator: Abstract, three producer lines and reported differences in final-stage effects.
+        critic: The between-line effect contrast is a distinct intent from the pooled intervention comparison. Feed intervention SQI is inapplicable.
+        status: matched
+    scores:
+      demand: [1, low, [38415506], One inspected study directly tests variation of a process intervention effect across producer lines.]
+      actionability: [3, medium, [38415506], Evidence can change a line-specific seed-intensification choice.]
+      generalizability: [2, medium, [38415506], Three CHO line-product pairs were compared using common production-stage outcomes.]
+      unmet_need: [2, medium, [38415506], Process strategies exist but choosing among them requires line-specific evidence.]
+    feasibility: [available, partial, high, partial, available, "Needs controlled within-line comparisons with common readouts and explicit line and product context.", [38415506]]
+
+  SQ-0189:
+    mappings:
+      38585708:
+        intent: Compare culture performance and antibody quality between two bioreactor platforms.
+        locator: Abstract, stirred-tank versus shaking platform contrast at 5 L.
+        critic: The paired 5 L platform contrast supports the parent. Other scales were evaluated only on the shaking platform in the abstract. No site-transfer SQI match follows.
+        status: matched
+    scores:
+      demand: [1, low, [38585708], One directly inspected study addresses the matched platform comparison.]
+      actionability: [3, medium, [38585708], The comparison can change an equipment-platform selection for the antibody process.]
+      generalizability: [1, medium, [38585708], The direct matched comparison covers one CHO product context.]
+    feasibility: [available, partial, high, partial, available, "Requires matched culture context across equipment and a comparable measurement for the outcome.", [38585708]]
+
+  SQ-0037:
+    mappings:
+      34021724:
+        intent: Compare antibody high-mannose glycoforms across specified culture conditions.
+        locator: Abstract, comparison of process factors against the target glycoform profile.
+        critic: Product quality comparison is explicit. The process also evaluated other endpoints, so credit each distinct intent once and avoid claiming independent campaigns.
+        status: matched
+      32236800:
+        intent: Compare antibody charge variants under alternative CHO culture conditions.
+        locator: Abstract, ion concentration culture duration and temperature comparison.
+        critic: This supports quality comparison. A threshold-based specification or a jointly constrained optimum requires design details beyond the abstract.
+        status: matched
+    scores:
+      demand: [2, medium, [34021724, 32236800], Distinct teams tested culture conditions for related antibody quality endpoints.]
+      actionability: [3, medium, [34021724, 32236800], Findings can change a condition chosen to align a product profile with its target.]
+      generalizability: [2, medium, [34021724, 32236800], The comparison is demonstrated for different quality endpoints within similar CHO antibody processes.]
+      unmet_need: [2, medium, [34021724, 32236800], Existing levers are available but condition effects still have to be resolved for the specific product.]
+    feasibility: [available, partial, medium, available, available, "Requires linked process inputs and a consistent product-specific quality assay across arms.", [34021724, 32236800]]
+
+  SQ-0047:
+    mappings:
+      34935125:
+        intent: Investigate transgene integration patterns and their relationship to expression outcomes in CHO manufacturing lines.
+        locator: Abstract, additional integration and associated titer change in supertransfected clones.
+        critic: Association is supported. An additional site does not isolate a locus-specific causal effect because other genetic changes may accompany it.
+        status: matched
+    scores:
+      demand: [1, low, [34935125], One inspected study links integration characteristics with expression outcomes.]
+      actionability: [2, medium, [34935125], Genotyping can refine which clones advance to local screening.]
+      generalizability: [2, medium, [34935125], Multiple comparable production clones were examined within CHO.]
+      unmet_need: [2, medium, [34935125], The paper identifies a genotype-characterization gap despite existing production-clone screening methods.]
+    feasibility: [available, partial, high, partial, available, "Comparable assessments require paired integration and expression measurements plus line and clone ancestry.", [34935125]]
+
+  SQ-0048:
+    mappings:
+      41055974:
+        intent: Determine associations between recombinant protein features and secretion titer in a CHO expression system.
+        locator: Abstract, protein descriptors and reported contribution to titer variation.
+        critic: Many proteins share one analysis and count as one study. Associations provide no proof that modifying any feature will improve yield.
+        status: matched
+    scores:
+      demand: [1, low, [41055974], One inspected research program addresses the feature-to-secretion relationship.]
+      actionability: [3, medium, [41055974], Associations can inform which difficult-to-express molecules enter a rational design effort.]
+      generalizability: [2, medium, [41055974], Many diverse proteins were studied within one heterologous host platform.]
+      unmet_need: [3, medium, [41055974], Difficult-to-express molecules remain a consequential problem and the measured sequence features explain only part of the observed variability.]
+    feasibility: [available, partial, medium, available, available, "Requires protein features linked to a consistent expression endpoint and host context.", [41055974]]
+
+  SQ-0078:
+    mappings:
+      41055974:
+        intent: Examine which host-cell transcriptomic features covary with recombinant protein titer.
+        locator: Abstract, host RNA-seq subset and association with secretion titers.
+        critic: Keep this host transcriptome intent separate from the protein-feature intent. Distinct product identities can influence both host response and yield.
+        status: matched
+      29917317:
+        intent: Find transcriptomic features recurring across CHO productivity studies.
+        locator: Abstract, secondary aggregation of public productivity-linked expression studies.
+        critic: Relevant supporting synthesis. Investigate overlap among the underlying studies before counting any independent demand evidence.
+        status: ambiguous
+    scores:
+      demand: [1, low, [41055974], One inspected primary analysis directly supports the question. Secondary synthesis awaits provenance review.]
+      actionability: [2, medium, [41055974], Molecular correlates can refine a local set of engineering hypotheses.]
+      generalizability: [2, medium, [41055974], The study covers several proteins within a shared production host.]
+      unmet_need: [3, medium, [41055974], Host expression correlates illuminate only part of the bottleneck for difficult proteins.]
+    feasibility: [available, partial, high, partial, available, "Requires expression profiling linked to production data with product identity and culture timing.", [41055974]]
+
+  SQ-0100:
+    mappings:
+      32624899:
+        intent: Use intracellular metabolic flux analysis to explain an extracellular lactate phenotype under experimentally changed conditions.
+        locator: Abstract, flux analysis relating redox pathways and the lactate metabolic shift.
+        critic: Mechanistic model evidence supports an explanation under assumptions. The model does not by itself identify causal mediation.
+        status: matched
+      39577620:
+        intent: Infer intracellular flux changes that could explain extracellular metabolite use and secretion under varied culture pH.
+        locator: Abstract, flux-model analysis of substrate depletion and extracellular ammonia transitions.
+        critic: Confirm the modeled extracellular contrast and the mechanistic framing. Avoid elevating inferred fluxes to direct measurements.
+        status: matched
+    scores:
+      demand: [2, medium, [32624899, 39577620], Two teams assessed related extracellular phenotypes using flux approaches.]
+      actionability: [3, medium, [32624899, 39577620], Findings can influence which conditions and competing pathways a process team tests.]
+      generalizability: [2, medium, [32624899, 39577620], The approach supports distinct but comparable process contexts within CHO.]
+      unmet_need: [3, medium, [32624899, 39577620], Important metabolic shifts remain partially explained and model assumptions limit interpretation.]
+    feasibility: [available, partial, high, partial, available, "Requires extracellular time-series and a curated mechanistic model with defensible constraints.", [32624899, 39577620]]
