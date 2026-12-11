@@ -133,25 +133,45 @@ def build_packets(questions, records, candidates, max_candidates):
         }
 
 
-def validate_response(response, packets, dimensions):
+def normalize_entry(entry, allowed_pmids):
+    """Normalize lossless JSON variations before checking evidence references."""
+    if not isinstance(entry, dict):
+        raise ValueError("expected an assessment object")
+    value, pmids, reason = entry.get("value"), entry.get("pmids"), entry.get("rationale")
+    if "value" not in entry:
+        raise ValueError("missing score value")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("missing rationale")
+    if value is None:
+        return {"value": None, "pmids": [], "rationale": reason.strip()}
+    if type(value) is float and value.is_integer():
+        value = int(value)
+    if type(value) is not int or not 0 <= value <= 5:
+        raise ValueError("score must be an integer from 0 to 5 or null")
+    if not isinstance(pmids, list) or not pmids:
+        raise ValueError("numeric score needs a candidate PMID")
+    pmids = [str(pmid) if type(pmid) is int else pmid for pmid in pmids]
+    if any(not isinstance(pmid, str) or pmid not in allowed_pmids for pmid in pmids):
+        raise ValueError("numeric score cites a PMID outside its source packet")
+    return {"value": value, "pmids": list(dict.fromkeys(pmids)), "rationale": reason.strip()}
+
+
+def inspect_response(response, packets, dimensions):
     allowed = {packet["sq_id"]: {a["pmid"] for a in packet["articles"]} for packet in packets}
     rows = response.get("rows", [])
     if len(rows) != len(allowed) or {row["sq_id"] for row in rows} != allowed.keys():
         raise ValueError("The model response omitted or duplicated an SQ ID")
+    scores, errors = {}, {}
     for row in rows:
-        if set(row["scores"]) != set(dimensions):
-            raise ValueError(f"Unexpected dimensions for {row['sq_id']}")
-        for dimension, entry in row["scores"].items():
-            value, pmids, reason = entry["value"], entry["pmids"], entry["rationale"]
-            if (
-                not isinstance(pmids, list)
-                or any(not isinstance(pmid, str) or pmid not in allowed[row["sq_id"]] for pmid in pmids)
-                or not isinstance(reason, str) or not reason.strip() or len(reason) > 800
-                or (value is None and pmids)
-                or (value is not None and (type(value) is not int or not 0 <= value <= 5 or not pmids))
-            ):
-                raise ValueError(f"Invalid {dimension} entry for {row['sq_id']}")
-    return {row["sq_id"]: row["scores"] for row in rows}
+        sq = row["sq_id"]
+        scores[sq] = {}
+        entries = row.get("scores", {})
+        for dimension in dimensions:
+            try:
+                scores[sq][dimension] = normalize_entry(entries.get(dimension), allowed[sq])
+            except ValueError as exc:
+                errors[sq, dimension] = str(exc)
+    return scores, errors
 
 
 def review_model(key, model, packets, rubric, previous=None):
@@ -159,31 +179,66 @@ def review_model(key, model, packets, rubric, previous=None):
     data = {"rubric": rubric, "questions": packets}
     if previous is not None:
         data["proposed_scores"] = previous
-    payload = {
-        "model": model,
-        "store": False,
-        "response_format": {"type": "json_object"},
-        "max_completion_tokens": 10000,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
-        ],
-    }
-    req = Request(
-        API, json.dumps(payload).encode(),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-    )
+    first_scores = None
+    first_errors = {}
     for attempt in range(2):
+        payload = {
+            "model": model,
+            "store": False,
+            "response_format": {"type": "json_object"},
+            "max_completion_tokens": 10000,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
+            ],
+        }
+        req = Request(
+            API, json.dumps(payload).encode(),
+            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        )
         result = json.loads(http(req, 180))
         choice = result["choices"][0]
         try:
             if choice["finish_reason"] != "stop" or choice["message"].get("refusal"):
                 raise ValueError("The model response was incomplete or refused")
-            scores = validate_response(json.loads(choice["message"]["content"]), packets, rubric["dimensions"])
-            return {"model": result["model"], "usage": result.get("usage", {}), "scores": scores}
-        except (ValueError, KeyError, TypeError) as exc:
-            if attempt == 1:
+            response = json.loads(choice["message"]["content"])
+            scores, errors = inspect_response(response, packets, rubric["dimensions"])
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            if attempt == 0:
+                data["retry_instruction"] = "Return complete JSON with every SQ and dimension."
+                continue
+            if first_scores is None:
                 raise RuntimeError(f"Model output failed validation for {packets[0]['sq_id']}: {exc}") from exc
+            scores, errors = first_scores, first_errors
+
+        if attempt == 0 and errors:
+            first_scores, first_errors = scores, errors
+            data["retry_instruction"] = (
+                "Return complete JSON. Correct the listed entries using only that SQ's supplied candidates. "
+                "Return null with an explanation if the evidence cannot support a number."
+            )
+            data["invalid_entries"] = [
+                {"sq_id": sq, "dimension": dimension, "problem": problem}
+                for (sq, dimension), problem in errors.items()
+            ]
+            continue
+
+        if first_scores is not None:
+            for sq, dimension in first_errors:
+                if dimension in scores[sq]:
+                    first_scores[sq][dimension] = scores[sq][dimension]
+            scores = first_scores
+        for (sq, dimension), problem in errors.items():
+            if dimension in scores[sq]:
+                continue
+            scores[sq][dimension] = {
+                "value": None,
+                "pmids": [],
+                "rationale": f"Model output could not be validated: {problem}. Evidence review required.",
+                "status": "invalid_model_output",
+            }
+            print(f"Flagged {sq} {dimension}: {problem}", file=sys.stderr)
+        return {"model": result["model"], "usage": result.get("usage", {}), "scores": scores}
 
 
 def assess_batch(key, model, critic_model, packets, rubric, cache):
