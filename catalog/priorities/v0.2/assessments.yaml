@@ -1065,3 +1065,17 @@ assessments:
         status: ambiguous
     scores: {}
     feasibility: [unknown, unknown, unknown, unknown, unknown, Candidate publications leave a material eligibility or signature detail unresolved., []]
+  SQ-0216:
+    mappings:
+      25846330:
+        intent: Compare performance of multiple basal media in one CHO producer.
+        locator: Abstract, commercial media evaluation in batch culture.
+        critic: A comparative evaluation can support medium selection. It does not establish a candidate-versus-incumbent equivalence margin or interval for end-of-run viable-cell density.
+        status: ambiguous
+      29322349:
+        intent: Evaluate a shared platform medium across multiple antibody producer lines.
+        locator: Abstract, platform development and application to additional producer lines.
+        critic: Use across multiple lines is not an equivalence design. The abstract does not establish within-clone paired treatments, a common margin, or locked population weights.
+        status: ambiguous
+    scores: {}
+    feasibility: [unknown, unknown, unknown, unknown, unknown, Candidate papers do not establish the evidence needed for the prespecified equivalence design., []]

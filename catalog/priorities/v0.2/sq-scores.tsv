@@ -213,7 +213,7 @@ SQ-0212	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0
 SQ-0213	characterization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
 SQ-0214	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
 SQ-0215	association	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
-SQ-0216	comparison	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
+SQ-0216	comparison	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
 SQ-0217	optimization	unconfirmed							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
 SQ-0218	comparison	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878
 SQ-0219	explanation	ambiguous_evidence							0.0	100.0		0.0	100.0		0.0	100.0		0.0	100.0	0.004524886878

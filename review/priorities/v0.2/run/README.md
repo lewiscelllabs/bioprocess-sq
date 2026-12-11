@@ -11,3 +11,20 @@ Campaign-level deduplication, unresolved full-text checks, and final disposition
 ## Completion under #97
 
 Complete any incomplete database cells, finish the eligibility screen and campaign-level deduplication, and inspect eligible studies for supported intents. Freeze the full provisional outputs before drawing the registered human audit sample. Assess the remaining SQs against the audited evidence, keeping unsupported values blank. Publish coverage and sensitivity analyses, and export reviewable M3/M4 weights according to the protocol.
+
+## Assessment on a local checkout
+
+From an up-to-date checkout of PR #165, use Python 3.9 or newer:
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/run_literature_priority_assessment.py
+```
+
+The runner refetches abstracts for PubMed-indexed publications in the frozen selected inventory, assembles a packet for every pinned SQ, and asks a proposer and critic to apply all five registered rubric dimensions. Give it an OpenAI API key via the environment variable `OPENAI_API_KEY` or the hidden terminal prompt. The default is `gpt-5-mini`; `--model` and `--critic-model` can override the models. The API calls are billed to the key's project. The final run normally makes 90 calls at the default batch size, plus retries. The catalog questions and the selected public bibliographic abstracts are sent to the API.
+
+Use `--limit 5` for a small scoring trial or `--prepare-only` for a no-model evidence-fetch check. Keep the same settings and output directory to resume an interrupted run. Only share `priority-assessment-run/priority-reviews.json`. It contains candidate PMIDs, five assessments per SQ with source references, and the model IDs for the two passes. It excludes the API key and source abstracts. Missing evidence remains null. The results are model proposals for review and do not update the catalog file, replace full screening, or satisfy the independent human audit.
+
+## SQ-0216 and issue #156
+
+[#156](https://github.com/lewiscelllabs/bioprocess-sq/issues/156) adds a design under the existing SQ-0216. The v0.2 pin already contains the canonical parent. The new scenario does not add an SQ or supply primary evidence, so this run keeps its original pin and denominator. The nearest media studies provide comparative or cross-line data. Neither abstract verifies the prespecified equivalence margin and clone-aware design. SQ-0216 remains unscored with those candidates recorded as ambiguous.

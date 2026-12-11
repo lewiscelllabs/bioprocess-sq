@@ -25,7 +25,7 @@ def terms(value):
     ]
 
 
-def rank(questions, publications):
+def rank(questions, publications, *, limit=5):
     documents = {
         pmid: Counter(terms(row.get("title") or "") * 2 + terms(row.get("abstract") or ""))
         for pmid, row in publications.items()
@@ -43,7 +43,7 @@ def rank(questions, publications):
             score = sum(inverse[word] * (1 + log(document[word])) for word in shared)
             if score:
                 scores.append((score, pmid))
-        yield sq, [pmid for _, pmid in sorted(scores, key=lambda item: (-item[0], item[1]))[:5]]
+        yield sq, [pmid for _, pmid in sorted(scores, key=lambda item: (-item[0], item[1]))[:limit]]
 
 
 def main():
