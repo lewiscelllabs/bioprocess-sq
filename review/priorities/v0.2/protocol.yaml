@@ -1,0 +1,213 @@
+version: "0.2"
+catalog_commit: 95eceef96760ae1cebebacabc039ab449a6b1197
+time_windows:
+  historical: ["2015-01-01", "2021-12-31"]
+  recent: ["2022-01-01", "2026-12-31"]
+sampling:
+  records_per_database_topic_window: 25
+  max_screening_slots: 500
+  seed: issue-97-v0.2-screen
+  pubmed_candidate_pool_limit_per_leaf: 9999
+human_audit:
+  seed: issue-97-v0.2-audit
+  random_screened_records: 12
+  records_per_enriched_bucket: 3
+  canonical_score_rows_per_bucket: 2
+databases:
+  pubmed:
+    endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi
+    parameters: {db: pubmed, retmode: json, sort: pub_date}
+    date_filter: '("{start}"[dp] : "{end}"[dp])'
+  europe_pmc:
+    endpoint: https://www.ebi.ac.uk/europepmc/webservices/rest/search
+    parameters: {format: json, resultType: idlist, pageSize: 1000}
+    date_filter: 'FIRST_PDATE:[{start} TO {end}]'
+# For every database/topic/window, join scope, process, optional topic and date
+# with AND. Europe PMC's source filter is another required AND clause.
+queries:
+  pubmed:
+    scope: >-
+      ("CHO"[tiab] OR
+      "Chinese hamster ovary"[tiab] OR
+      "HEK293"[tiab] OR
+      "HEK 293"[tiab] OR
+      "NS0"[tiab] OR
+      "SP2/0"[tiab] OR
+      "BHK"[tiab] OR
+      "Vero"[tiab] OR
+      "mammalian cell"[tiab] OR
+      "mammalian cells"[tiab] OR
+      "mammalian cell culture"[tiab] OR
+      "hybridoma"[tiab] OR
+      "hybridomas"[tiab])
+    process: >-
+      ("bioprocess"[tiab] OR
+      "bioprocessing"[tiab] OR
+      "bioreactor"[tiab] OR
+      "bioreactors"[tiab] OR
+      "fed-batch"[tiab] OR
+      "perfusion"[tiab] OR
+      "bioproduction"[tiab] OR
+      "manufacturing"[tiab] OR
+      "recombinant protein"[tiab] OR
+      "monoclonal antibody"[tiab] OR
+      "viral vector"[tiab] OR
+      "upstream processing"[tiab])
+    upstream-design: >-
+      ("cell culture medium"[tiab] OR
+      "cell culture media"[tiab] OR
+      "media optimization"[tiab] OR
+      "medium optimization"[tiab] OR
+      "feed strategy"[tiab] OR
+      "feeding strategy"[tiab] OR
+      "design of experiments"[tiab] OR
+      "supplementation"[tiab])
+    monitoring-and-deviations: >-
+      ("process monitoring"[tiab] OR
+      "soft sensor"[tiab] OR
+      "soft sensors"[tiab] OR
+      "forecasting"[tiab] OR
+      "state estimation"[tiab] OR
+      "process control"[tiab] OR
+      "process deviation"[tiab] OR
+      "process deviations"[tiab] OR
+      "root cause"[tiab] OR
+      "fault detection"[tiab] OR
+      "batch variability"[tiab])
+    molecular-and-host: >-
+      ("cell line development"[tiab] OR
+      "clone selection"[tiab] OR
+      "cell line engineering"[tiab] OR
+      "transcriptomics"[tiab] OR
+      "proteomics"[tiab] OR
+      "metabolomics"[tiab] OR
+      "metabolic flux"[tiab] OR
+      "metabolism"[tiab] OR
+      "multi-omics"[tiab])
+    process-transfer-and-scale: >-
+      ("scale-up"[tiab] OR
+      "scale-down"[tiab] OR
+      "technology transfer"[tiab] OR
+      "process transfer"[tiab] OR
+      "process comparability"[tiab] OR
+      "process characterization"[tiab] OR
+      "scale translation"[tiab] OR
+      "mixing time"[tiab] OR
+      "oxygen transfer"[tiab])
+    broad-discovery: null
+  europe_pmc:
+    source_filter: '(SRC:MED OR SRC:PMC)'
+    scope: >-
+      ((TITLE:"CHO" OR ABSTRACT:"CHO") OR
+      (TITLE:"Chinese hamster ovary" OR ABSTRACT:"Chinese hamster ovary") OR
+      (TITLE:"HEK293" OR ABSTRACT:"HEK293") OR
+      (TITLE:"HEK 293" OR ABSTRACT:"HEK 293") OR
+      (TITLE:"NS0" OR ABSTRACT:"NS0") OR
+      (TITLE:"SP2/0" OR ABSTRACT:"SP2/0") OR
+      (TITLE:"BHK" OR ABSTRACT:"BHK") OR
+      (TITLE:"Vero" OR ABSTRACT:"Vero") OR
+      (TITLE:"mammalian cell" OR ABSTRACT:"mammalian cell") OR
+      (TITLE:"mammalian cells" OR ABSTRACT:"mammalian cells") OR
+      (TITLE:"mammalian cell culture" OR ABSTRACT:"mammalian cell culture") OR
+      (TITLE:"hybridoma" OR ABSTRACT:"hybridoma") OR
+      (TITLE:"hybridomas" OR ABSTRACT:"hybridomas"))
+    process: >-
+      ((TITLE:"bioprocess" OR ABSTRACT:"bioprocess") OR
+      (TITLE:"bioprocessing" OR ABSTRACT:"bioprocessing") OR
+      (TITLE:"bioreactor" OR ABSTRACT:"bioreactor") OR
+      (TITLE:"bioreactors" OR ABSTRACT:"bioreactors") OR
+      (TITLE:"fed-batch" OR ABSTRACT:"fed-batch") OR
+      (TITLE:"perfusion" OR ABSTRACT:"perfusion") OR
+      (TITLE:"bioproduction" OR ABSTRACT:"bioproduction") OR
+      (TITLE:"manufacturing" OR ABSTRACT:"manufacturing") OR
+      (TITLE:"recombinant protein" OR ABSTRACT:"recombinant protein") OR
+      (TITLE:"monoclonal antibody" OR ABSTRACT:"monoclonal antibody") OR
+      (TITLE:"viral vector" OR ABSTRACT:"viral vector") OR
+      (TITLE:"upstream processing" OR ABSTRACT:"upstream processing"))
+    upstream-design: >-
+      ((TITLE:"cell culture medium" OR ABSTRACT:"cell culture medium") OR
+      (TITLE:"cell culture media" OR ABSTRACT:"cell culture media") OR
+      (TITLE:"media optimization" OR ABSTRACT:"media optimization") OR
+      (TITLE:"medium optimization" OR ABSTRACT:"medium optimization") OR
+      (TITLE:"feed strategy" OR ABSTRACT:"feed strategy") OR
+      (TITLE:"feeding strategy" OR ABSTRACT:"feeding strategy") OR
+      (TITLE:"design of experiments" OR ABSTRACT:"design of experiments") OR
+      (TITLE:"supplementation" OR ABSTRACT:"supplementation"))
+    monitoring-and-deviations: >-
+      ((TITLE:"process monitoring" OR ABSTRACT:"process monitoring") OR
+      (TITLE:"soft sensor" OR ABSTRACT:"soft sensor") OR
+      (TITLE:"soft sensors" OR ABSTRACT:"soft sensors") OR
+      (TITLE:"forecasting" OR ABSTRACT:"forecasting") OR
+      (TITLE:"state estimation" OR ABSTRACT:"state estimation") OR
+      (TITLE:"process control" OR ABSTRACT:"process control") OR
+      (TITLE:"process deviation" OR ABSTRACT:"process deviation") OR
+      (TITLE:"process deviations" OR ABSTRACT:"process deviations") OR
+      (TITLE:"root cause" OR ABSTRACT:"root cause") OR
+      (TITLE:"fault detection" OR ABSTRACT:"fault detection") OR
+      (TITLE:"batch variability" OR ABSTRACT:"batch variability"))
+    molecular-and-host: >-
+      ((TITLE:"cell line development" OR ABSTRACT:"cell line development") OR
+      (TITLE:"clone selection" OR ABSTRACT:"clone selection") OR
+      (TITLE:"cell line engineering" OR ABSTRACT:"cell line engineering") OR
+      (TITLE:"transcriptomics" OR ABSTRACT:"transcriptomics") OR
+      (TITLE:"proteomics" OR ABSTRACT:"proteomics") OR
+      (TITLE:"metabolomics" OR ABSTRACT:"metabolomics") OR
+      (TITLE:"metabolic flux" OR ABSTRACT:"metabolic flux") OR
+      (TITLE:"metabolism" OR ABSTRACT:"metabolism") OR
+      (TITLE:"multi-omics" OR ABSTRACT:"multi-omics"))
+    process-transfer-and-scale: >-
+      ((TITLE:"scale-up" OR ABSTRACT:"scale-up") OR
+      (TITLE:"scale-down" OR ABSTRACT:"scale-down") OR
+      (TITLE:"technology transfer" OR ABSTRACT:"technology transfer") OR
+      (TITLE:"process transfer" OR ABSTRACT:"process transfer") OR
+      (TITLE:"process comparability" OR ABSTRACT:"process comparability") OR
+      (TITLE:"process characterization" OR ABSTRACT:"process characterization") OR
+      (TITLE:"scale translation" OR ABSTRACT:"scale translation") OR
+      (TITLE:"mixing time" OR ABSTRACT:"mixing time") OR
+      (TITLE:"oxygen transfer" OR ABSTRACT:"oxygen transfer"))
+    broad-discovery: null
+dimensions: [demand, actionability, generalizability, unmet_need, economic_value]
+scenarios:
+  balanced: [0.25, 0.25, 0.15, 0.15, 0.20]
+  scientific: [0.30, 0.20, 0.20, 0.25, 0.05]
+  commercial: [0.15, 0.25, 0.10, 0.10, 0.40]
+  equal_dimension: [0.20, 0.20, 0.20, 0.20, 0.20]
+uniform_sq_control: true
+unknown_score_sensitivity: [0, 2.5, 5]
+weight_interpolation_fractions: [0, 0.25, 0.5, 0.75, 1]
+anchors:
+  demand:
+    - Adequately covered searches and affirmative evidence support negligible current activity.
+    - Limited, isolated activity confined to one setting or group.
+    - Modest activity in a niche with limited independent corroboration.
+    - Recurring investigation across independent studies or groups.
+    - Substantial independent activity across materially different settings.
+    - Exceptional, sustained independent activity across settings and time windows.
+  actionability:
+    - The answer would enable no meaningful decision in the defined context.
+    - The answer provides indirect input to a local decision.
+    - The answer refines one specific local choice.
+    - The answer could change a substantive process, operational or study decision.
+    - The answer could improve several consequential decisions or a reusable decision rule.
+    - The answer could enable a critical decision with broad consequences.
+  generalizability:
+    - Evidence confines applicability to the original observation.
+    - Applicability is supported within one narrow configuration.
+    - Applicability is supported across several comparable configurations.
+    - Applicability is demonstrated across materially different contexts.
+    - Applicability is demonstrated across diverse platforms, sites or scales.
+    - Robust applicability is demonstrated across major relevant settings and scales.
+  unmet_need:
+    - Evidence shows adequate knowledge or methods already meet the defined need.
+    - A minor unresolved detail remains.
+    - A defined gap persists with an adequate workaround.
+    - A consequential gap persists with partial solutions.
+    - A major limitation persists with few adequate solutions.
+    - A critical unresolved bottleneck blocks important scientific or process progress.
+  economic_value:
+    - Evidence supports negligible incremental economic benefit at the stated baseline.
+    - Marginal benefit is plausible within one operation.
+    - A modest recurring benefit is plausible within one operation or program.
+    - A material benefit is supported for a process or development program.
+    - A substantial recurring benefit is supported across runs or programs.
+    - Exceptional benefit is supported at manufacturing or portfolio scale.
