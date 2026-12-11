@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Restore four Europe PMC strata and publish the provisional pinned screening and study ledger for #167.
+
 - Add a weighted clone-population basal-medium equivalence design and planned evaluation for #156.
 
 - Propose two media-design questions and reusable patterns, and add 17 protocol-only SQI/evaluation pairs for #160.
