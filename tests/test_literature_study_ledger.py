@@ -28,6 +28,26 @@ class StudyLedgerTest(unittest.TestCase):
         self.assertEqual(ledger["publications"]["PMID:42744013"]["publication_date"], "2026-09-16")
         self.assertEqual(ledger["publications"]["PMID:41377521"]["eligibility"], "excluded")
 
+    def test_rechecked_eligibility_updates_denominator_and_primary_support(self):
+        ledger = read_json(LEDGER / "study-ledger.json")
+        self.assertEqual(
+            ledger["publication_dispositions"], {"excluded": 135, "included": 308, "unresolved": 1},
+        )
+        papers = ledger["publications"]
+        expected = {
+            "included": ("32825605", "35378209", "37247529", "38916347", "42016794", "42373904"),
+            "excluded": ("29917317", "38029932", "40445993", "41681347"),
+            "unresolved": ("32797268",),
+        }
+        for eligibility, pmids in expected.items():
+            for pmid in pmids:
+                row = papers[f"PMID:{pmid}"]
+                self.assertEqual(row["eligibility"], eligibility)
+                self.assertIn("https://", row["locator"])
+                self.assertEqual("study_id" in row, eligibility == "included")
+        demand = ledger["demand"]["reconciliation_by_sq"]
+        self.assertIn("study:PMID:35378209", demand["SQ-0168"]["eligible_matched_study_ids"])
+
     def test_each_selected_slot_must_have_exactly_one_owner(self):
         sampling = {
             "seed": "fixed", "records_per_database_topic_window": 1, "max_screening_slots": 1,
