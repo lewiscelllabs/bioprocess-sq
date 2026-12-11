@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.
+
 - Restore four Europe PMC strata and publish the provisional pinned screening and study ledger for #167.
 
 - Add a weighted clone-population basal-medium equivalence design and planned evaluation for #156.

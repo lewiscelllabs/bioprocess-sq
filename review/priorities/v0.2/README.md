@@ -2,6 +2,8 @@
 
 This protocol is the preregistration for [#97](https://github.com/lewiscelllabs/bioprocess-sq/issues/97). Use the catalog at [`95eceef96760ae1cebebacabc039ab449a6b1197`](https://github.com/lewiscelllabs/bioprocess-sq/tree/95eceef96760ae1cebebacabc039ab449a6b1197/catalog) for every mapping, denominator and allocation. The [v0.1 pilot](../../../docs/literature/priority-pilot.md) informed the search strata, extraction and mapping rules, and rubric anchors. Its pilot records are eligible in v0.2 only if selected by the new sampling rules. Use the weights from the current #97 ticket.
 
+The [provisional v0.2.1 handoff](handoff-v0.2.1/README.md) publishes the reconciled counts, scores and scenario weights.
+
 The repository records the protocol in [`protocol.yaml`](protocol.yaml). Merge the reviewed protocol before executing searches, collecting or screening records, or scoring SQs. Before the first search, record the accepted protocol commit, catalog SHA, tool versions and run cutoff in a manifest. Version departures from the frozen method and label post hoc analyses. The v0.1 reporter remains the reference for unique-study counting and weight conservation. It consumes v0.1 evidence and does not implement v0.2 retrieval, validation or reporting.
 
 ## Search and sampling
