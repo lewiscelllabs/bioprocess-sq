@@ -86,9 +86,8 @@
     },
     "europe_pmc|broad-discovery|recent": {
       "dispositions": {
-        "excluded": 16,
-        "included": 8,
-        "unresolved": 1
+        "excluded": 17,
+        "included": 8
       },
       "eligible_studies": 8,
       "frozen_ids": null,
@@ -168,10 +167,9 @@
     "europe_pmc|process-transfer-and-scale|historical": {
       "dispositions": {
         "excluded": 3,
-        "included": 21,
-        "unresolved": 1
+        "included": 22
       },
-      "eligible_studies": 21,
+      "eligible_studies": 22,
       "frozen_ids": null,
       "frozen_retrieval_status": "incomplete",
       "inventory_ids": 113,
@@ -185,10 +183,9 @@
     "europe_pmc|process-transfer-and-scale|recent": {
       "dispositions": {
         "excluded": 3,
-        "included": 21,
-        "unresolved": 1
+        "included": 22
       },
-      "eligible_studies": 21,
+      "eligible_studies": 22,
       "frozen_ids": null,
       "frozen_retrieval_status": "incomplete",
       "inventory_ids": 91,
@@ -218,10 +215,9 @@
     "europe_pmc|upstream-design|recent": {
       "dispositions": {
         "excluded": 5,
-        "included": 19,
-        "unresolved": 1
+        "included": 20
       },
-      "eligible_studies": 19,
+      "eligible_studies": 20,
       "frozen_ids": 146,
       "frozen_retrieval_status": "retrieved",
       "inventory_ids": 146,
@@ -234,9 +230,8 @@
     },
     "pubmed|broad-discovery|historical": {
       "dispositions": {
-        "excluded": 15,
-        "included": 9,
-        "unresolved": 1
+        "excluded": 16,
+        "included": 9
       },
       "eligible_studies": 9,
       "frozen_ids": 2760,
@@ -251,11 +246,10 @@
     },
     "pubmed|broad-discovery|recent": {
       "dispositions": {
-        "excluded": 10,
-        "included": 12,
-        "unresolved": 3
+        "excluded": 12,
+        "included": 13
       },
-      "eligible_studies": 12,
+      "eligible_studies": 13,
       "frozen_ids": 2346,
       "frozen_retrieval_status": "retrieved",
       "inventory_ids": 2346,
@@ -285,10 +279,9 @@
     "pubmed|molecular-and-host|recent": {
       "dispositions": {
         "excluded": 7,
-        "included": 17,
-        "unresolved": 1
+        "included": 18
       },
-      "eligible_studies": 17,
+      "eligible_studies": 18,
       "frozen_ids": 368,
       "frozen_retrieval_status": "retrieved",
       "inventory_ids": 368,
@@ -350,10 +343,9 @@
     "pubmed|process-transfer-and-scale|recent": {
       "dispositions": {
         "excluded": 5,
-        "included": 18,
-        "unresolved": 2
+        "included": 20
       },
-      "eligible_studies": 18,
+      "eligible_studies": 20,
       "frozen_ids": 124,
       "frozen_retrieval_status": "retrieved",
       "inventory_ids": 124,
@@ -399,7 +391,7 @@
     }
   },
   "demand": {
-    "included_studies": 302,
+    "included_studies": 308,
     "objective_domain_sq_coverage": {
       "association": {
         "cell-engineering": 2,
@@ -1610,6 +1602,7 @@
       "SQ-0168": {
         "eligible_matched_study_ids": [
           "study:PMID:29280480",
+          "study:PMID:35378209",
           "study:PMID:40884591"
         ],
         "removed_v0.2_publications": [],
@@ -1922,7 +1915,7 @@
         "diagnosis": 2,
         "explanation": 27,
         "forecasting": 2,
-        "optimization": 6,
+        "optimization": 7,
         "prediction": 4,
         "state-estimation": 18,
         "transfer": 11
@@ -2094,7 +2087,7 @@
         "SQ-0165": 0,
         "SQ-0166": 0,
         "SQ-0167": 0,
-        "SQ-0168": 2,
+        "SQ-0168": 3,
         "SQ-0169": 0,
         "SQ-0170": 0,
         "SQ-0171": 0,
@@ -2445,15 +2438,15 @@
     ]
   },
   "eligible_intent_dispositions": {
-    "ambiguous": 18,
-    "matched": 79,
-    "unresolved_evidence": 205
+    "ambiguous": 19,
+    "matched": 80,
+    "unresolved_evidence": 209
   },
   "protocol_commit": "4945bb661143cc1141a694137804a00ffc85b49a",
   "publication_dispositions": {
-    "excluded": 131,
-    "included": 302,
-    "unresolved": 11
+    "excluded": 135,
+    "included": 308,
+    "unresolved": 1
   },
   "publications": {
     "PMID:25193421": {
@@ -6458,7 +6451,7 @@
         "Journal Article",
         "Meta-Analysis"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "excluded",
       "identifiers": {
         "doi": "10.1002/biot.201800066",
         "pmcid": "",
@@ -6468,7 +6461,7 @@
       "initial_disposition": "needs_full_text",
       "intent": null,
       "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "locator": "Kent accepted manuscript, Materials and Methods and Conclusions (https://kar.kent.ac.uk/67426/)",
       "mappings": [
         {
           "critic": "Relevant supporting synthesis. Investigate overlap among the underlying studies before counting any independent demand evidence.",
@@ -6484,7 +6477,7 @@
       "publication_languages": [
         "eng"
       ],
-      "reason": "Secondary meta-analysis of published data. Campaign reuse and whether the validation supports a separate eligible study require source-level reconciliation.",
+      "reason": "This is a secondary synthesis of published transcriptomic experiments. Its enrichment and concordance analyses produce a candidate list, with no separately evaluated production campaign.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -9004,14 +8997,14 @@
       "initial_disposition": "eligibility_pending",
       "intent": null,
       "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "locator": "Springer chapter abstract and subscription preview (https://doi.org/10.1007/10_2020_136)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2021",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract needs a full-text check for original evaluation in a mammalian production setting.",
+      "reason": "The chapter describes a CHO medium-optimization case study. The accessible preview does not establish whether it reports an original evaluation or illustrates the method with previously published data. The chapter case-study methods and data provenance are needed.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -9082,7 +9075,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "included",
       "identifiers": {
         "doi": "10.3390/vaccines8030462",
         "pmcid": "PMC7565037",
@@ -9090,16 +9083,16 @@
       },
       "indexed_year": "2020",
       "initial_disposition": "not_screened_at_initial_checkpoint",
-      "intent": null,
-      "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "intent": "Evaluate whether stable mammalian producer lines generate measurable outputs across a panel of recombinant antigens.",
+      "intent_status": "unresolved_evidence",
+      "locator": "PMCID PMC7565037, section 3.1 and Figure 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7565037/)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2020-08-21",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract presents an expression and purification pipeline. Verify whether the full text contains a separable upstream evaluation.",
+      "reason": "The upstream results measure recombinant protein output across stable mammalian producers and distinguish culture production from product characterization. Construct and line differences prevent a clean head-to-head platform effect.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -9108,6 +9101,7 @@
         }
       ],
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/32825605/",
+      "study_id": "study:PMID:32825605",
       "title": "High-Yield Expression and Purification of Recombinant Influenza Virus Proteins from Stably-Transfected Mammalian Cell Lines."
     },
     "PMID:32874183": {
@@ -11497,7 +11491,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "included",
       "identifiers": {
         "doi": "10.1016/j.ejps.2022.106171",
         "pmcid": "",
@@ -11505,16 +11499,25 @@
       },
       "indexed_year": "2022",
       "initial_disposition": "eligibility_pending",
-      "intent": null,
-      "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
-      "mappings": [],
+      "intent": "Identify upstream culture settings that improve antibody expression while controlling acidic charge variants.",
+      "intent_status": "matched",
+      "locator": "PubMed and publisher abstract, upstream screening and response-surface experiments (https://pubmed.ncbi.nlm.nih.gov/35378209/)",
+      "mappings": [
+        {
+          "critic": "The documented objective, adjustable process factors, quality constraint and measured resulting output support the parent. No individual SQI design is verified.",
+          "intent": "Choose process setpoints to improve antibody titer subject to an acidic charge-variant quality limit.",
+          "locator": "PubMed abstract, upstream response-surface optimization and reported resulting culture performance.",
+          "review_source": "v0.2.1_abstract_review",
+          "sq": "SQ-0168",
+          "status": "matched"
+        }
+      ],
       "population": "primary_discovery",
       "publication_date": "2022-04-01",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract describes drug comparability and downstream recovery. Check for a separable primary upstream question in the full text.",
+      "reason": "The abstract documents a separable upstream bioreactor screen, a response-surface evaluation, and observed expression and quality outcomes. The downstream recovery work is separate.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -11527,6 +11530,7 @@
         }
       ],
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/35378209/",
+      "study_id": "study:PMID:35378209",
       "title": "QbD-guided pharmaceutical development of Pembrolizumab biosimilar candidate PSG-024 propelled to industry meeting primary requirements of comparability to Keytruda®."
     },
     "PMID:35380922": {
@@ -13182,7 +13186,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "included",
       "identifiers": {
         "doi": "10.1016/j.bioelechem.2023.108456",
         "pmcid": "",
@@ -13190,16 +13194,16 @@
       },
       "indexed_year": "2023",
       "initial_disposition": "eligibility_pending",
-      "intent": null,
-      "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "intent": "Evaluate whether an impedance assay detects apoptosis-related changes in live CHO culture samples.",
+      "intent_status": "unresolved_evidence",
+      "locator": "Accepted manuscript, section 3.4, Figure 9 and Conclusions (https://uwe-repository.worktribe.com/preview/10792460/A%20non-faradaic%20impedimetric%20biosensor%20for%20monitoring%20of%20caspase%209%20in%20mammalian%20cell%20culture.pdf)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2023-05-02",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract evaluates a sensor and reports caspase detection separately. Verify that the new sensor was evaluated in a relevant production process.",
+      "reason": "The full text compares impedance and a reference activity assay in an evaluated CHO culture model. Production relevance is explicit, with evidence limited to a two-dimensional bench model.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -13208,6 +13212,7 @@
         }
       ],
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/37247529/",
+      "study_id": "study:PMID:37247529",
       "title": "A non-faradaic impedimetric biosensor for monitoring of caspase 9 in mammalian cell culture."
     },
     "PMID:37254554": {
@@ -13840,7 +13845,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "excluded",
       "identifiers": {
         "doi": "10.1016/j.ejps.2023.106656",
         "pmcid": "",
@@ -13850,14 +13855,14 @@
       "initial_disposition": "not_screened_at_initial_checkpoint",
       "intent": null,
       "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "locator": "Publisher abstract, mock-antigen characterization and commercial-assay comparison (https://doi.org/10.1016/j.ejps.2023.106656)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2023-11-27",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract needs a design check to distinguish upstream monitoring from purification and assay reagent preparation.",
+      "reason": "The reported experiment compares impurity-assay reagents and assay performance for host-cell protein control. Mock culture material supplies the antigens, and the abstract defines no upstream culture or manufacturing decision evaluated with the assay.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -14790,7 +14795,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "included",
       "identifiers": {
         "doi": "10.1128/spectrum.03651-23",
         "pmcid": "PMC11302727",
@@ -14798,16 +14803,16 @@
       },
       "indexed_year": "2024",
       "initial_disposition": "eligibility_pending",
-      "intent": null,
-      "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "intent": "Evaluate whether an analytical assay measures product-associated protein species over time in mammalian producer-cell samples.",
+      "intent_status": "unresolved_evidence",
+      "locator": "PMCID PMC11302727, Results, intracellular time-course evaluation (https://pmc.ncbi.nlm.nih.gov/articles/PMC11302727/)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2024-06-25",
       "publication_languages": [
         "eng"
       ],
-      "reason": "Check whether the evaluation addresses a production decision or only viral particle characterization.",
+      "reason": "The full text reports a separate producer-cell time-course evaluation as well as batch characterization. This is evidence for evaluating an upstream measurement, with no production-intervention effect inferred.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -14816,6 +14821,7 @@
         }
       ],
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/38916347/",
+      "study_id": "study:PMID:38916347",
       "title": "Absolute quantification of viral proteins from pseudotyped VSV-GP using UPLC-MRM."
     },
     "PMID:38926281": {
@@ -15848,7 +15854,7 @@
         "Journal Article",
         "Research Support, Non-U.S. Gov't"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "excluded",
       "identifiers": {
         "doi": "10.1371/journal.pntd.0013077",
         "pmcid": "PMC12124496",
@@ -15858,14 +15864,14 @@
       "initial_disposition": "eligibility_pending",
       "intent": null,
       "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "locator": "PMCID PMC12124496, sections 2.10 and 3.4–3.8 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12124496/)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2025-05-30",
       "publication_languages": [
         "eng"
       ],
-      "reason": "Check whether the particle integrity assay was evaluated against an upstream process question rather than product quality control only.",
+      "reason": "The evaluation validates an integrity assay on vaccine and treated particle samples, including comparison with reference microscopy. It evaluates product quality control, with no upstream culture or process comparison.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -17064,7 +17070,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "excluded",
       "identifiers": {
         "doi": "10.3390/ani16030367",
         "pmcid": "PMC12896659",
@@ -17074,14 +17080,14 @@
       "initial_disposition": "eligibility_pending",
       "intent": null,
       "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "locator": "PMCID PMC12896659, sections 3.1–3.4 and Conclusions (https://pmc.ncbi.nlm.nih.gov/articles/PMC12896659/)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2026-01-23",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract demonstrates expression of one construct. Check whether the design supports an eligible production evaluation.",
+      "reason": "The study verifies construct identity and target expression to prepare a reagent for future functional work. It does not evaluate a production outcome or compare production strategies.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -17438,7 +17444,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "included",
       "identifiers": {
         "doi": "10.1002/elsc.70073",
         "pmcid": "PMC13093288",
@@ -17446,16 +17452,16 @@
       },
       "indexed_year": "2026",
       "initial_disposition": "not_screened_at_initial_checkpoint",
-      "intent": null,
-      "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
+      "intent": "Evaluate oxygen transfer and mammalian cell compatibility when selecting materials for an aeration prototype.",
+      "intent_status": "unresolved_evidence",
+      "locator": "PMCID PMC13093288, Material Compatibility With Mammalian Cells, Material Selection, and Oxygen Measurements (https://pmc.ncbi.nlm.nih.gov/articles/PMC13093288/)",
       "mappings": [],
       "population": "primary_discovery",
       "publication_date": "2026-03-25",
       "publication_languages": [
         "eng"
       ],
-      "reason": "The abstract validates oxygen transfer performance. A relevant mammalian process application or comparison needs confirmation.",
+      "reason": "The full text compares materials using a mammalian growth and viability test and separately evaluates oxygen transfer in a defined prototype. This qualifies as a small-scale equipment evaluation. Performance in a producing culture remains unverified.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -17464,6 +17470,7 @@
         }
       ],
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/42016794/",
+      "study_id": "study:PMID:42016794",
       "title": "Design and Characterization of a 3D-Printable Membrane Aeration Module for Small-Scale Bioprocess Prototyping."
     },
     "PMID:42091678": {
@@ -17851,7 +17858,7 @@
       "document_types": [
         "Journal Article"
       ],
-      "eligibility": "unresolved",
+      "eligibility": "included",
       "identifiers": {
         "doi": "10.1007/s00253-026-13931-w",
         "pmcid": "PMC13315465",
@@ -17859,16 +17866,25 @@
       },
       "indexed_year": "2026",
       "initial_disposition": "eligibility_pending",
-      "intent": null,
-      "intent_status": "outside_eligible_set",
-      "locator": "PubMed title and abstract",
-      "mappings": [],
+      "intent": "Compare reactor mixing and repeatability across vessel types and measurement approaches relevant to mammalian culture.",
+      "intent_status": "ambiguous",
+      "locator": "PMCID PMC13315465, Experimental Setup and Comparison of SU and Glass Bioreactors, Figure 7 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13315465/)",
+      "mappings": [
+        {
+          "critic": "The equipment comparison is aligned for mixing under the test conditions. Evidence that this surrogate represents the pinned cultivation context remains unresolved.",
+          "intent": "Compare mixing time across glass and single-use reactor equipment under matched test conditions.",
+          "locator": "Abstract and Figure 7, comparison of the two vessel types.",
+          "review_source": "v0.2.1_abstract_review",
+          "sq": "SQ-0189",
+          "status": "ambiguous"
+        }
+      ],
       "population": "primary_discovery",
       "publication_date": "2026-06-29",
       "publication_languages": [
         "eng"
       ],
-      "reason": "Quantified the mixing experiment itself. Full text is needed to establish whether the evaluation directly represents mammalian production.",
+      "reason": "Matched bench tests compare mixing across vessel types with an explicitly mammalian bioprocess context. The measured result concerns equipment characterization and supports no cellular performance claim.",
       "related_pmids": [],
       "selected_slots": [
         {
@@ -17877,6 +17893,7 @@
         }
       ],
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/42373904/",
+      "study_id": "study:PMID:42373904",
       "title": "Improving the reproducibility of mixing-time experiments in stirred single-use bioreactors."
     },
     "PMID:42375428": {
@@ -20855,6 +20872,17 @@
         "europe_pmc|monitoring-and-deviations|historical"
       ]
     },
+    "study:PMID:32825605": {
+      "campaign_basis": "one_publication_default",
+      "earliest_year": "2020",
+      "intents": [],
+      "publications": [
+        "PMID:32825605"
+      ],
+      "source_cells": [
+        "europe_pmc|process-transfer-and-scale|historical"
+      ]
+    },
     "study:PMID:32944013": {
       "campaign_basis": "one_publication_default",
       "earliest_year": "2020",
@@ -21606,6 +21634,28 @@
         "europe_pmc|molecular-and-host|recent"
       ]
     },
+    "study:PMID:35378209": {
+      "campaign_basis": "one_publication_default",
+      "earliest_year": "2022",
+      "intents": [
+        {
+          "critic": "The documented objective, adjustable process factors, quality constraint and measured resulting output support the parent. No individual SQI design is verified.",
+          "intent": "Choose process setpoints to improve antibody titer subject to an acidic charge-variant quality limit.",
+          "locator": "PubMed abstract, upstream response-surface optimization and reported resulting culture performance.",
+          "publication_id": "PMID:35378209",
+          "review_source": "v0.2.1_abstract_review",
+          "sq": "SQ-0168",
+          "status": "matched"
+        }
+      ],
+      "publications": [
+        "PMID:35378209"
+      ],
+      "source_cells": [
+        "pubmed|molecular-and-host|recent",
+        "pubmed|process-transfer-and-scale|recent"
+      ]
+    },
     "study:PMID:35380922": {
       "campaign_basis": "one_publication_default",
       "earliest_year": "2022",
@@ -22088,6 +22138,17 @@
         "pubmed|broad-discovery|recent"
       ]
     },
+    "study:PMID:37247529": {
+      "campaign_basis": "one_publication_default",
+      "earliest_year": "2023",
+      "intents": [],
+      "publications": [
+        "PMID:37247529"
+      ],
+      "source_cells": [
+        "europe_pmc|upstream-design|recent"
+      ]
+    },
     "study:PMID:37342509": {
       "campaign_basis": "one_publication_default",
       "earliest_year": "2023",
@@ -22491,6 +22552,17 @@
       ],
       "source_cells": [
         "europe_pmc|upstream-design|recent"
+      ]
+    },
+    "study:PMID:38916347": {
+      "campaign_basis": "one_publication_default",
+      "earliest_year": "2024",
+      "intents": [],
+      "publications": [
+        "PMID:38916347"
+      ],
+      "source_cells": [
+        "pubmed|broad-discovery|recent"
       ]
     },
     "study:PMID:38975020": {
@@ -23226,6 +23298,17 @@
         "pubmed|monitoring-and-deviations|recent"
       ]
     },
+    "study:PMID:42016794": {
+      "campaign_basis": "one_publication_default",
+      "earliest_year": "2026",
+      "intents": [],
+      "publications": [
+        "PMID:42016794"
+      ],
+      "source_cells": [
+        "europe_pmc|process-transfer-and-scale|recent"
+      ]
+    },
     "study:PMID:42091678": {
       "campaign_basis": "one_publication_default",
       "earliest_year": "2026",
@@ -23353,6 +23436,27 @@
       ],
       "source_cells": [
         "europe_pmc|molecular-and-host|recent"
+      ]
+    },
+    "study:PMID:42373904": {
+      "campaign_basis": "one_publication_default",
+      "earliest_year": "2026",
+      "intents": [
+        {
+          "critic": "The equipment comparison is aligned for mixing under the test conditions. Evidence that this surrogate represents the pinned cultivation context remains unresolved.",
+          "intent": "Compare mixing time across glass and single-use reactor equipment under matched test conditions.",
+          "locator": "Abstract and Figure 7, comparison of the two vessel types.",
+          "publication_id": "PMID:42373904",
+          "review_source": "v0.2.1_abstract_review",
+          "sq": "SQ-0189",
+          "status": "ambiguous"
+        }
+      ],
+      "publications": [
+        "PMID:42373904"
+      ],
+      "source_cells": [
+        "pubmed|process-transfer-and-scale|recent"
       ]
     },
     "study:PMID:42375428": {

@@ -21,19 +21,21 @@ The combined frame has **20 of 20 strata, 500 selected slots, and 444 publicatio
 
 | Provisional disposition | Publication groups |
 | --- | ---: |
-| Included | 302 |
-| Excluded | 131 |
-| Eligibility unresolved | 11 |
+| Included | 308 |
+| Excluded | 135 |
+| Eligibility unresolved | 1 |
+
+The follow-up on #167 rechecked all 11 initially unresolved records. Six qualified and four were excluded. The remaining record, [PMID 32797268](https://pubmed.ncbi.nlm.nih.gov/32797268/), is a subscription chapter whose abstract describes a CHO case study. Its original-data status requires the case-study methods or data provenance. It remains outside the eligible denominator. Each recheck records its source and rationale in the screening decisions.
 
 The [campaign review](campaign-overlap.yaml) records two explicit cases of data reuse confirmed in authorized open full texts. Their source publications are outside the sample. Four candidate overlaps between selected papers remain possible based on shared contributors and study context. No within-sample overlap was confirmed. Single-publication clusters are the provisional default. The ledger distinguishes that default from confirmed independence. A publication count is therefore an upper estimate of eligible campaign count where overlap remains unresolved.
 
-[The study ledger](study-ledger.json) contains the decisions, exact discovery slot provenance, the per-cell denominator and the study clusters. Of 302 provisional eligible studies, 79 have at least one matched parent intent, 18 have ambiguous mappings only and 205 have no confirmed intent mapping. The latter include studies whose eligibility is supported but whose aims and design still need comparison to the pinned signatures. They remain part of the provisional denominator. [Additional intent reviews](intent-mappings.tsv) preserve the supporting passage and separate critique. Concrete SQI credit remains unassigned until the individual designs are verified. Independent evidence review and the human audit are tracked in [#174](https://github.com/lewiscelllabs/bioprocess-sq/issues/174).
+[The study ledger](study-ledger.json) contains the decisions, exact discovery slot provenance, the per-cell denominator and the study clusters. Of 308 provisional eligible studies, 80 have at least one matched parent intent, 19 have ambiguous mappings only and 209 still need intent adjudication. The latter include studies whose eligibility is supported but whose aims and design still need comparison to the pinned signatures. They remain part of the provisional denominator. [Additional intent reviews](intent-mappings.tsv) preserve the supporting passage and separate critique. Concrete SQI credit remains unassigned until the individual designs are verified. Independent evidence review and the human audit are tracked in [#174](https://github.com/lewiscelllabs/bioprocess-sq/issues/174).
 
 ## Handoff to provisional scoring
 
 Use `demand.study_counts` for observed support counts and `demand.reconciliation_by_sq` to trace each canonical SQ's count to eligible study IDs. A study contributes once per matched SQ or objective. The reconciliation also lists sources removed from the earlier matched-publication count. For example, PMID 25384465 was released in 2014 and is out of window for SQ-0085 despite being returned by the registered historical query.
 
-The strict tally currently has evidence for 57 pinned canonical SQs. These are provisional sample counts with unresolved mapping and eligibility. An observed count of zero supplies no evidence for a demand score of zero. A scoring export under [#173](https://github.com/lewiscelllabs/bioprocess-sq/issues/173) can compare any cited PMID with the primary ledger, keep invalid or ineligible inputs explicit, and use the reconciled study IDs for demand recurrence. Targeted gap searches tracked under #174 have their own provenance and are outside these counts. No such searches were added here.
+The strict tally currently has evidence for 57 pinned canonical SQs. The eligibility recheck adds one matched study to SQ-0168. These are provisional sample counts with unresolved mapping and eligibility. An observed count of zero supplies no evidence for a demand score of zero. A scoring export under [#173](https://github.com/lewiscelllabs/bioprocess-sq/issues/173) can compare any cited PMID with the primary ledger, keep invalid or ineligible inputs explicit, and use the reconciled study IDs for demand recurrence. Targeted gap searches tracked under #174 have their own provenance and are outside these counts. No such searches were added here.
 
 ## Reproduce
 
