@@ -164,6 +164,37 @@ unset, hosted review still supports drafting, saving and exporting decisions.
 | Required check is blocked or missing | Open the PR merge box and Checks tab. If workflow approval is pending, inspect the PR before allowing the run. If validation failed, inspect its job logs and rerun after correcting the cause. If the run passed but GitHub still expects a check, compare the exact name and source in the rule with the current PR job. |
 | Stale submission | Reload the current catalog, review the new evidence and submit a fresh issue. Intake triggers on issue creation. For a transient failure with unchanged evidence, submit the same decisions again as the same reviewer to recover the original PR. |
 | Pages is missing or stale | Verify **Settings → Pages → Source** uses GitHub Actions, the repository Actions variable `PUBLISH_EXPLORER` is `true`, and the `github-pages` environment allows deployment from `main`. Check that the push matched the workflow filters, validation and the rights check passed, and the upload and deployment succeeded. If the change missed the push filters, dispatch **Catalog validation** on `main`. Compare the deployed build SHA with the expected commit. |
+| `gh issue create` or `gh pr create` fails with `HTTP 403: GitHub GraphQL is not available` | Those subcommands use the GraphQL API, which is unavailable from agent sessions. Use the REST API instead. See **Filing issues and pull requests from an agent session** below. |
+| A GitHub connector returns `403 Resource not accessible by integration` on any write | The claude.ai GitHub connector and the Claude GitHub App are separate integrations. The connector's token may be read-only, and granting the App issues or contents write does not change it. Attach the repository to the agent session so that `gh` holds push credentials, then use the REST routes below. Reads succeeding is not evidence that writes will. |
+
+## Filing issues and pull requests from an agent session
+
+Verified 2026-12-11 against `lewiscelllabs/bioprocess-sq`.
+
+Create an issue with the REST API, passing the body from a file so that Markdown
+headings and backticks survive shell quoting. The issue forms in
+`.github/ISSUE_TEMPLATE/` are not applied by the API, so the body must already
+carry the form's `### ` section headings for downstream parsing to work:
+
+```sh
+# payload.json: {"title": "...", "body": "...", "milestone": 7}
+gh api repos/lewiscelllabs/bioprocess-sq/issues --input payload.json \
+  --jq '"\(.number)\t\(.milestone.title)\t\(.html_url)"'
+```
+
+`milestone` takes the numeric milestone id, not the title. List the ids with:
+
+```sh
+gh api repos/lewiscelllabs/bioprocess-sq/milestones \
+  --jq '.[] | "\(.number)\t\(.title)"'
+```
+
+Open a pull request by pushing the branch first, then:
+
+```sh
+gh api repos/lewiscelllabs/bioprocess-sq/pulls \
+  -f title='...' -f head='<branch>' -f base='main' -f body='...'
+```
 
 When changing workflows, issue forms, publishing gates, or repository access rules,
 update this manual in the same PR or settings review. Check job names, permissions,
