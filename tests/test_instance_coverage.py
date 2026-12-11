@@ -67,6 +67,26 @@ class InstanceCoverageTests(unittest.TestCase):
         self.assertTrue(comparisons)
         print("Admission #152 sibling comparisons:", comparisons)
 
+    def test_weighted_clone_equivalence_has_a_reciprocal_planned_evaluation(self):
+        catalog = ROOT / "catalog"
+        instances = yaml.safe_load((catalog / "instances.yaml").read_text())["instances"]
+        evaluations = yaml.safe_load((catalog / "evaluations.yaml").read_text())["evaluations"]
+        weighted = next(instance for instance in instances if instance["id"] == "SQI-0286")
+        same_clone = next(instance for instance in instances if instance["id"] == "SQI-0223")
+        evaluation = next(plan for plan in evaluations if plan["id"] == weighted["evaluation_id"])
+
+        self.assertEqual(weighted["question_id"], same_clone["question_id"])
+        self.assertEqual(weighted["pattern_ids"], same_clone["pattern_ids"])
+        weights = weighted["bindings"]["clone_weights"]
+        self.assertGreater(len(weights), 1)
+        self.assertTrue(all(weight > 0 for weight in weights.values()))
+        self.assertAlmostEqual(sum(weights.values()), 1.0)
+        self.assertEqual(weighted["design_status"], "protocol-only")
+        self.assertEqual(evaluation["instance_id"], weighted["id"])
+        self.assertEqual(evaluation["execution_status"], "planned")
+        self.assertIsNone(evaluation["dataset_ref"])
+        self.assertIsNone(evaluation["oracle"])
+
     def test_validator_accepts_distinct_siblings_and_checks_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
