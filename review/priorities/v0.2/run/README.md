@@ -1,5 +1,7 @@
 # Interim evidence run
 
+The [provisional v0.2.1 study ledger](../ledger-v0.2.1/README.md) resumes this checkpoint and supplies reconciled demand counts for #173.
+
 The [v0.2 protocol](../README.md) was merged at `4945bb661143cc1141a694137804a00ffc85b49a` before the searches. The pinned catalog and the latest eligible date are recorded in the [run manifest](manifest.json). [Candidate identifiers](candidate-ids.jsonl) preserve the retrieved cell pools. The manifest preserves the exact database-native queries, timestamps, hit counts, query translations when available, incomplete cells, and identifiers selected by the registered hash. Selected records were joined on bibliographic identifiers with source and cell provenance retained in the [screening inventory](screening.tsv). The title, publication identifiers and indexing metadata are available there, along with the current screening disposition. PMID evidence links use `https://pubmed.ncbi.nlm.nih.gov/<pmid>/`.
 
 The [catalog scores](../../../../catalog/priorities/v0.2/README.md) reflect two rounds of abstract assessment and targeted full-text checks against the pinned signatures. Of the 362 publication groups from the 16 retrieved cells, 69 have a preliminary inclusion and confirmed parent intent, 58 have preliminary exclusion reasons, 15 need full-text or design confirmation, and 220 need eligibility adjudication. Four Europe PMC cells timed out after repeated requests, including smaller-page and date-partition probes. These gaps are separate from papers found but missing an eligible intent.
