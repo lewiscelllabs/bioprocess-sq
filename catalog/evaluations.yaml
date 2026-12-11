@@ -4775,3 +4775,35 @@ evaluations:
   split_policy: Hold out entire campaigns, keeping all schedule emulations of a run together.
   execution_status: planned
   oracle_status: not-materialized
+- id: EVAL-0286
+  instance_id: SQI-0286
+  dataset_ref: null
+  eligibility: Require both formulations in each independently replicated inoculation block within each
+    prespecified clone. Randomize independently inoculated culture runs to formulations within each block.
+    Require independent blocks within and across clones and measure harvest VCD on day 10 using the same
+    assay. Hold feed and scale fixed.
+  analysis_plan: >
+    Lock clone eligibility, target weights, the common margin, missing-outcome handling and the analysis
+    before collecting confirmatory outcomes. Size the study using anticipated independent-block variability
+    within clone and precision for the weighted contrast. For each clone, average candidate-minus-incumbent
+    differences in block-level arm means and form a marginal 90% t interval using variation across independent
+    blocks. Sum the clone means with the fixed target weights. Form the aggregate 90% interval using the sum
+    of squared weights times the corresponding clone mean variances and Welch–Satterthwaite degrees of freedom.
+    Treat runs as experimental units and blocks as the independent units for uncertainty. Use one harvest
+    value per run.
+  expected_output: Weighted difference and 90% interval, clone-specific differences and marginal 90% intervals,
+    weights, margin, independent block counts, unsupported target weight, and aggregate equivalence disposition
+  metric: Containment of the aggregate 90% confidence interval within the common symmetric equivalence bounds
+    (two one-sided tests at alpha 0.05)
+  acceptance_criterion: >
+    Declare weighted-population equivalence only if every positive-weight clone supports estimation of a
+    contrast and its uncertainty and the aggregate interval lies strictly inside both margin bounds. If
+    support is incomplete, report unsupported target weight and leave the full-population claim unresolved.
+    Keep the original weights. Interpret the marginal clone intervals descriptively for heterogeneity.
+    A simultaneous claim of equivalence in all clones requires separate inference.
+  oracle: null
+  tolerance: null
+  split_policy: If development data are used, reserve independent confirmation blocks within each target
+    clone and keep all runs and measurements from each block together.
+  execution_status: planned
+  oracle_status: not-materialized

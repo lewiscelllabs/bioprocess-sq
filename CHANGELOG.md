@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Add a weighted clone-population basal-medium equivalence design and planned evaluation for #156.
+
 - Propose two media-design questions and reusable patterns, and add 17 protocol-only SQI/evaluation pairs for #160.
 
 - Add 40 protocol-only scientific question instances and linked evaluation plans across five coverage batches for #144.

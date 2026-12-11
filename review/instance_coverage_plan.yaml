@@ -3253,16 +3253,13 @@ questions:
   SQ-0216:
     existing_instance_ids:
     - SQI-0223
+    - SQI-0286
     priority: high
     review_status: human-review-pending
-    disposition: single-provisionally-adequate
+    disposition: expanded-review-pending
     target: candidate-minus-incumbent mean end-of-run viable-cell density difference
-    rationale: 'Initial exemplar for the proposed analytical structure. Scientific adjudication is pending
-      in issue #160.'
-    remaining_gap:
-      axis: transfer across clone contexts
-      candidate_levels:
-      - 'weighted clone-population equivalence with common margin (issue #156)'
+    rationale: 'SQI-0223 covers a same-clone contrast. SQI-0286 adds a fixed weighted clone population with
+      a common margin and clone-specific intervals for issue #156. Scientific adjudication is pending.'
   SQ-0217:
     existing_instance_ids:
     - SQI-0224
