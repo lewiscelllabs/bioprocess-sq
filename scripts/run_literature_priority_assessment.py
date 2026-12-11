@@ -1,5 +1,6 @@
 """Run a resumable, source-grounded proposer and critic pass over the pinned SQs."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 from getpass import getpass
 import hashlib
@@ -241,11 +242,14 @@ def review_model(key, model, packets, rubric, previous=None):
         return {"model": result["model"], "usage": result.get("usage", {}), "scores": scores}
 
 
-def assess_batch(key, model, critic_model, packets, rubric, cache):
+def checkpoint_paths(model, critic_model, packets, rubric, cache):
     checkpoint = {"packets": packets, "rubric": rubric, "models": [model, critic_model], "version": PROMPT_VERSION}
     digest = hashlib.sha256(json.dumps(checkpoint, sort_keys=True).encode()).hexdigest()
-    proposal_path = cache / f"{digest}-proposal.json"
-    result_path = cache / f"{digest}-critic.json"
+    return cache / f"{digest}-proposal.json", cache / f"{digest}-critic.json"
+
+
+def assess_batch(key, model, critic_model, packets, rubric, cache):
+    proposal_path, result_path = checkpoint_paths(model, critic_model, packets, rubric, cache)
     if not proposal_path.exists():
         write_json(proposal_path, review_model(key, model, packets, rubric))
     proposal = json.loads(proposal_path.read_text(encoding="utf-8"))
@@ -266,12 +270,57 @@ def assess_batch(key, model, critic_model, packets, rubric, cache):
         }
 
 
+def assess_batches(key, model, critic_model, batches, rubric, cache, workers):
+    results = {}
+    proposed_only = 0
+    pending = {}
+    for index, batch in enumerate(batches):
+        proposal, critic = checkpoint_paths(model, critic_model, batch, rubric, cache)
+        if proposal.is_file() and critic.is_file():
+            results[index] = list(assess_batch(key, model, critic_model, batch, rubric, cache))
+        else:
+            pending[index] = batch
+            if proposal.is_file():
+                proposed_only += len(batch)
+
+    reviewed = sum(map(len, results.values()))
+    total = sum(map(len, batches))
+    print(
+        f"Resuming {reviewed}/{total} fully reviewed SQs. "
+        f"{proposed_only} additional SQs have saved proposals awaiting critic review.",
+        flush=True,
+    )
+
+    def run_batch(batch):
+        try:
+            return list(assess_batch(key, model, critic_model, batch, rubric, cache))
+        except RuntimeError as exc:
+            raise RuntimeError(f"Scoring batch {batch[0]['sq_id']} through {batch[-1]['sq_id']}: {exc}") from exc
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {executor.submit(run_batch, batch): index for index, batch in pending.items()}
+        try:
+            for future in as_completed(futures):
+                index = futures[future]
+                results[index] = future.result()
+                reviewed += len(results[index])
+                print(f"Reviewed {reviewed}/{total} SQs", flush=True)
+        except BaseException:
+            for future in futures:
+                future.cancel()
+            raise
+
+    return [row for index in range(len(batches)) for row in results[index]]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=Path("priority-assessment-run"))
     parser.add_argument("--model", default="gpt-5-mini")
     parser.add_argument("--critic-model", help="Defaults to --model; same-model passes are not independent")
     parser.add_argument("--batch-size", type=int, default=5)
+    parser.add_argument("--workers", type=int, choices=range(1, 9), default=3,
+                        metavar="N", help="Concurrent scoring batches (1–8, default: 3)")
     parser.add_argument("--candidate-limit", type=int, default=8)
     parser.add_argument("--limit", type=int, help="Run the first N SQs for a trial")
     parser.add_argument("--prepare-only", action="store_true", help="Fetch evidence and check inputs without model calls")
@@ -304,10 +353,10 @@ def main():
     rubric["recent_cutoff"] = manifest["recent_end"]
     cache = args.out_dir / "checkpoints"
     cache.mkdir(exist_ok=True)
-    rows = []
-    for batch in chunks(packets, args.batch_size):
-        rows.extend(assess_batch(key, args.model, args.critic_model or args.model, batch, rubric, cache))
-        print(f"Reviewed {len(rows)}/{len(packets)} SQs", flush=True)
+    rows = assess_batches(
+        key, args.model, args.critic_model or args.model,
+        list(chunks(packets, args.batch_size)), rubric, cache, args.workers,
+    )
     result = args.out_dir / "priority-reviews.json"
     write_json(result, {
         "source": "selected PubMed-indexed abstracts in the draft screening inventory",
