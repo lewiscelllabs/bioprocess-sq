@@ -588,6 +588,90 @@ function mountBenchmarks(catalog) {
     level.addEventListener("change", drawCoverage);
     drawCoverage();
 
+    function drawSharedStudyPlan(plan) {
+        const section = byId("benchmark-shared-study-plan");
+        const pin = plan.catalog_pin;
+        const catalogBase = "https://github.com/lewiscelllabs/bioprocess-sq/blob/" + pin.commit + "/catalog/";
+        const studyFilter = byId("benchmark-plan-study");
+        const objectiveFilter = byId("benchmark-plan-objective");
+        const domainFilter = byId("benchmark-plan-domain");
+        const statusFilter = byId("benchmark-plan-status");
+        const chart = byId("benchmark-plan-chart");
+        const results = byId("benchmark-plan-rows");
+        const more = byId("benchmark-plan-more");
+        const statusLabels = {
+            planned: message("benchmark.plan-status-planned"),
+            partial: message("benchmark.plan-status-partial"),
+            unsupported: message("benchmark.plan-status-unsupported"),
+        };
+        const evidenceLabels = {
+            protocol_only: message("benchmark.plan-evidence-protocol-only"),
+            standalone_executable_fixture: message("benchmark.plan-evidence-standalone-executable-fixture"),
+            shared_study_smoke_only: message("benchmark.plan-evidence-shared-study-smoke-only"),
+        };
+        let rowLimit = 12;
+        section.hidden = false;
+        byId("benchmark-plan-pin").textContent = formatMessage("benchmark.plan-pin", {
+            commit: pin.commit.slice(0, 7), version: plan.version,
+            sqs: pin.questions, sqis: pin.instances, evals: pin.evaluations,
+        });
+        options(studyFilter, Object.entries(plan.studies).map(([id, title]) => [id, id + " · " + title]));
+        options(objectiveFilter, choices(plan.mappings.map(row => row.objective))
+            .map(([id]) => [id, catalog.objectives[id]?.label ?? id]));
+        options(domainFilter, choices(plan.mappings.flatMap(row => row.domains))
+            .map(([id]) => [id, catalog.domains[id]?.label ?? id]));
+        options(statusFilter, Object.entries(statusLabels));
+
+        function refresh() {
+            chart.replaceChildren();
+            results.replaceChildren();
+            const matches = plan.mappings.filter(row =>
+                (!studyFilter.value || row.study === studyFilter.value) &&
+                (!objectiveFilter.value || row.objective === objectiveFilter.value) &&
+                (!domainFilter.value || row.domains.includes(domainFilter.value)) &&
+                (!statusFilter.value || row.mapping_status === statusFilter.value));
+            const sqiCount = rows => new Set(rows.map(row => row.sqi_id)).size;
+            byId("benchmark-plan-count").textContent = formatMessage("benchmark.plan-count", {
+                sqs: new Set(matches.map(row => row.sq_id)).size, totalSqs: pin.questions,
+                sqis: sqiCount(matches), totalSqis: pin.instances,
+            });
+            for (const code of Object.keys(statusLabels)) {
+                const count = sqiCount(matches.filter(row => row.mapping_status === code));
+                const line = element("div", chart);
+                line.className = "benchmark-family";
+                element("small", line, formatMessage("benchmark.plan-bar", {
+                    status: statusLabels[code], count, total: pin.instances,
+                }));
+                const bar = element("progress", line);
+                bar.max = pin.instances;
+                bar.value = count;
+                bar.setAttribute("aria-hidden", "true");
+            }
+
+            if (!matches.length) element("p", results, message("benchmark.plan-empty"));
+            for (const row of matches.slice(0, rowLimit)) {
+                const item = disclosure(results, "benchmark-plan-" + row.sqi_id,
+                    [row.sqi_id, row.study + "/" + row.panel, statusLabels[row.mapping_status]].join(" · "));
+                const links = element("p", item);
+                link(links, row.sq_id + " / " + row.sqi_id, catalogBase + row.sqi_source);
+                links.append(" · ");
+                link(links, row.eval_id, catalogBase + row.eval_source);
+                fields(item, [
+                    [message("benchmark.plan-unit"), row.unit],
+                    [message("benchmark.plan-evidence"), evidenceLabels[row.current_evidence]],
+                    [message("benchmark.plan-gap"), row.unsupported_condition],
+                ]);
+            }
+            more.hidden = matches.length <= rowLimit;
+        }
+        [studyFilter, objectiveFilter, domainFilter, statusFilter].forEach(select => {
+            select.addEventListener("change", () => { rowLimit = 12; refresh(); });
+        });
+        more.addEventListener("click", () => { rowLimit += 12; refresh(); });
+        refresh();
+    }
+    if (index.shared_study_plan) drawSharedStudyPlan(index.shared_study_plan);
+
     const completeness = byId("benchmark-completeness");
     completeness.addEventListener("toggle", () => {
         const root = byId("benchmark-missingness");

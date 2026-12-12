@@ -1,4 +1,41 @@
 benchmark:
+  plan-title: Shared-study coverage plan
+  plan-intro: Proposed synthetic study assignments. The historical evidence field describes historical standalone fixtures or design smoke checks. The shared corpus has no generated data, executed results or scientific qualification at this design revision.
+  plan-pin:
+    text: "V1 catalog {commit} · design {version} · {sqs} canonical SQs · {sqis} SQIs · {evals} EVALs"
+    parameters:
+      commit: text
+      version: text
+      sqs: number
+      sqis: number
+      evals: number
+  plan-study: Study family
+  plan-all-studies: All study families
+  plan-status: Mapping status
+  plan-all-statuses: All mapping statuses
+  plan-status-planned: Planned
+  plan-status-partial: Partial
+  plan-status-unsupported: Unsupported
+  plan-count:
+    text: "{sqs} of {totalSqs} canonical SQs · {sqis} of {totalSqis} SQIs"
+    parameters:
+      sqs: number
+      totalSqs: number
+      sqis: number
+      totalSqis: number
+  plan-bar:
+    text: "{status} · {count} of {total} V1 SQIs"
+    parameters:
+      status: text
+      count: number
+      total: number
+  plan-unit: Independent unit or grouping
+  plan-gap: Unsupported condition or limitation
+  plan-evidence: Historical evidence
+  plan-evidence-protocol-only: Protocol only
+  plan-evidence-standalone-executable-fixture: Standalone executable fixture
+  plan-evidence-shared-study-smoke-only: Historical design smoke check
+  plan-empty: No matching study assignments.
   coverage-definition: A record is covered when it links through an evaluation to a dataset available in
     this build, regardless of execution status. SQ and SQI coverage can look similar when most questions have one
     instance. Zero covered means no available links.

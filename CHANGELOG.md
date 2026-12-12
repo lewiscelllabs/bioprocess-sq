@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Revalidate and extend the pinned V1 shared-study design, with sequencing sensitivities and a Benchmark Explorer coverage view (#200).
 - Add scoped scientific qualification records, diagnostics and Explorer evidence for the 25 benchmark fixtures and linked FEED pilot (#32).
 
 - Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
