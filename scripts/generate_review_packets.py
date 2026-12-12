@@ -16,6 +16,7 @@ import yaml
 from catalog_yaml import safe_load
 from explorer_disclosure import public_plan
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
+from benchmark_qualification import QUALIFICATION_FILES, load_qualification
 import review_preflight
 from sqi_comparison import instance_groups
 
@@ -28,7 +29,7 @@ COLLECTIONS = ("objectives", "domains", "patterns", "questions", "instances", "e
 REVIEW_STATUSES = ("pending", "reviewed", "deferred", "approved", "rejected")
 PAIRS = "review/pair_assessments.yaml"
 DATASETS = "benchmarks/datasets.yaml"
-BENCHMARK_FILES = {"scripts/benchmark_evidence.py", DATASETS}
+BENCHMARK_FILES = {"scripts/benchmark_evidence.py", DATASETS} | QUALIFICATION_FILES
 for script, results in RUNNERS.values():
     BENCHMARK_FILES.update((script, results, str(Path(results).with_suffix(".evidence.json"))))
 
@@ -172,6 +173,16 @@ def assemble(root, manifest, catalog, datasets, refs):
         selected.update(item["id"] for item in by_question[question_id])
     selected.difference_update(excluded)
 
+    qualification_questions = [
+        {**question, "instances": [
+            {**item, "evaluation": by_instance[item["id"]]}
+            for item in by_question[question_id]
+        ]}
+        for question_id, question in questions.items()
+    ]
+    qualification = load_qualification(root, datasets, qualification_questions)
+    qualifications = qualification["by_instance"] if qualification else {}
+
     runner_inputs = defaultdict(list)
     for instance_id in sorted(selected - withheld):
         evaluation = by_instance[instance_id]
@@ -219,6 +230,8 @@ def assemble(root, manifest, catalog, datasets, refs):
             "execution": execution, "sources": sources,
             "dataset_id": refs.get(evaluation.get("dataset_ref")),
         }
+        if instance_id in qualifications:
+            instance_packets[instance_id]["qualification"] = qualifications[instance_id]
 
     queue, packets, findings = [], {}, []
     for record_id in sorted(included):

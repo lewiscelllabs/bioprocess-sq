@@ -1,5 +1,105 @@
 "use strict";
 
+function renderQualifications(parent, records) {
+    if (!records?.length) return;
+    const element = (tag, container, text) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        container.append(node);
+        return node;
+    };
+    const fields = (container, pairs) => {
+        const list = element("dl", container);
+        for (const [label, value] of pairs) {
+            element("dt", list, label);
+            element("dd", list, value);
+        }
+    };
+    const statusLabels = {
+        pending: message("qualification.pending"),
+        "qualified-for-stated-scope": message("qualification.scoped"),
+        "qualified-with-limitations": message("qualification.limited"),
+        unsuitable: message("qualification.unsuitable"),
+        approved: message("qualification.approved"),
+        rejected: message("qualification.rejected"),
+    };
+    const criteriaLabels = {
+        experimental_design: message("qualification.design"),
+        independent_units: message("qualification.units"),
+        statistical_adequacy: message("qualification.adequacy"),
+        target_context_contrast: message("qualification.target"),
+        units_assay: message("qualification.assay"),
+        controls_assignment: message("qualification.assignment"),
+        timing_censoring: message("qualification.timing"),
+        confounding: message("qualification.confounding"),
+        representativeness: message("qualification.representativeness"),
+        leakage: message("qualification.leakage"),
+        reference_correctness: message("qualification.correctness"),
+        computational_independence: message("qualification.independence"),
+        estimand_identifiability: message("qualification.identifiability"),
+    };
+    const criterionStates = {
+        supported: message("qualification.supported"),
+        partially_supported: message("qualification.partial"),
+        not_supported: message("qualification.unsupported"),
+        not_applicable: message("qualification.inapplicable"),
+        unknown: message("shared.unknown"),
+    };
+    const wrapper = element("details", parent);
+    wrapper.className = "benchmark-qualification-records";
+    element("summary", wrapper, message("qualification.title"));
+    for (const record of records) {
+        const panel = element("details", wrapper);
+        const label = record.evidence_status === "stale"
+            ? message("qualification.stale") : statusLabels[record.assessment];
+        element("summary", panel, formatMessage("qualification.record-summary", {
+            id: record.id, revision: record.revision, status: label,
+        }));
+        const versions = element("details", panel);
+        element("summary", versions, message("qualification.versions"));
+        fields(versions, [record.dataset, record.sqi, record.evaluation].map(ref => [ref.id, ref.sha256]));
+        if (record.evidence_status === "stale") {
+            element("p", panel, message("qualification.stale-help"));
+            continue;
+        }
+        fields(panel, [
+            [message("qualification.scope"), record.scope.replaceAll("-", " ")],
+            [message("qualification.estimand"), record.estimand],
+            [message("qualification.expected"), record.expected_result === "insufficient_evidence"
+                ? message("qualification.insufficient-evidence") : message("qualification.value")],
+            [message("qualification.advisory"), label],
+            [message("qualification.human"), [statusLabels[record.human_review.status],
+                statusLabels[record.human_review.decision], record.human_review.date].filter(Boolean).join(" · ")],
+            [message("qualification.rationale"), record.rationale],
+        ]);
+        const limits = element("ul", panel);
+        for (const item of record.limitations) element("li", limits, item);
+        const criteria = element("details", panel);
+        element("summary", criteria, message("qualification.criteria"));
+        for (const [key, assessment] of Object.entries(record.criteria)) {
+            const item = element("details", criteria);
+            element("summary", item, criteriaLabels[key] + " · " + criterionStates[assessment.status]);
+            const evidence = [
+                [message("qualification.evidence"), assessment.evidence],
+                [message("qualification.uncertainty"), assessment.uncertainty],
+            ];
+            if (assessment.assumptions.length) evidence.push(
+                [message("benchmark.assumptions"), assessment.assumptions.join(" · ")]);
+            fields(item, evidence);
+        }
+        const diagnostics = element("details", panel);
+        element("summary", diagnostics, message("qualification.diagnostics"));
+        element("code", diagnostics, JSON.stringify(record.diagnostics, null, 2)).style.whiteSpace = "pre-wrap";
+        if (Object.keys(record.diagnostic_constraints).length) {
+            element("p", diagnostics, message("qualification.constraints"));
+            element("code", diagnostics, JSON.stringify(record.diagnostic_constraints, null, 2)).style.whiteSpace = "pre-wrap";
+        }
+        const sources = element("details", panel);
+        element("summary", sources, message("qualification.sources"));
+        fields(sources, record.evidence_sources.map(source => [source.kind.replaceAll("_", " "), source.source]));
+    }
+}
+
 function mountBenchmarks(catalog) {
     const index = catalog.benchmark;
     if (!index) return;
@@ -90,6 +190,7 @@ function mountBenchmarks(catalog) {
             [message("benchmark.baseline-rmse"), entry.result?.baseline_rmse],
             [message("benchmark.execution-provenance"), entry.result?.provenance],
         ]);
+        renderQualifications(item, index.qualification?.by_instance[entry.instance_id]);
     }
     function numeric(value) {
         return value?.trim() ? Number(value) : NaN;
@@ -287,6 +388,16 @@ function mountBenchmarks(catalog) {
     const domain = byId("benchmark-domain");
     const qualification = byId("benchmark-qualification");
     const output = byId("benchmark-results");
+    const qualificationCoverage = index.qualification?.coverage.find(
+        row => row.objective === null && row.domain === null && row.scope === null);
+    if (qualificationCoverage) {
+        const pin = index.qualification.catalog_pin;
+        element("p", byId("benchmark-qualification-coverage"), formatMessage("qualification.coverage", {
+            sq: qualificationCoverage.sq, sqi: qualificationCoverage.sqi,
+            totalSq: pin.questions, totalSqi: pin.instances, pin: pin.commit.slice(0, 7),
+        }));
+    }
+
     const browseResults = byId("benchmark-browse-results");
     const linkedRecord = byId("benchmark-linked-record");
     const more = byId("benchmark-more");

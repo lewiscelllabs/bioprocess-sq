@@ -643,6 +643,7 @@ function mountScientificReview(explorer) {
                     panel.append(" · ", link(message("review.open-instance"), "#review-" + instanceId));
                 }
             }
+            renderQualifications(panel, entry.qualification);
             panel.append(sourceLinks({runner: entry.execution?.runner_source}));
             const links = sourceLinks(entry.sources);
             if (links.childElementCount) {

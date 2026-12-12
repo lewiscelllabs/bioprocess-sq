@@ -72,7 +72,8 @@ such on plots. Roles `latent-truth` and `hidden-oracle` omit the column
 and its metadata from explorer data and summaries. Keep hidden truth
 and restricted records in separate protected assets. Manifest
 `qualification_status` remains a description of supplied review status.
-Future scoped qualification records belong to [#32](https://github.com/lewiscelllabs/bioprocess-sq/issues/32).
+The [scientific qualification rubric](../docs/benchmark-qualification.md) defines
+versioned, scoped records and a reproducible diagnostic pilot for [#32](https://github.com/lewiscelllabs/bioprocess-sq/issues/32).
 
 The generator computes whole-file counts, observed ranges, sample variance
 and means using streaming updates. An additional pass counts observations
@@ -116,3 +117,18 @@ neither is read by the Pages build. See
 [the evaluation contract](../docs/evaluation-contract.md) for the zone model, the public
 projection and the unresolved decisions, and run `python scripts/run_template_pilot.py`
 for the pilot.
+
+## Integrated design prototype
+
+`synthetic/prototype-v1/` holds the small integrated multimodal prototype for
+[#204](https://github.com/lewiscelllabs/bioprocess-sq/issues/204), which also completes
+the manual-checkpoint criterion of
+[#203](https://github.com/lewiscelllabs/bioprocess-sq/issues/203). It carries a
+randomized intervention cohort, an observational cohort used as a negative control, and
+a MEDIA excursion for root-cause analysis, with analyst, oracle and plot views kept
+separate. Regenerate it with `python scripts/generate_prototype.py` and check it with
+`python scripts/validate_prototype.py`. See
+[the prototype design note](../docs/prototype-v1.md) for the walkthroughs, assumptions
+and limitations, and [the acceptance matrix](../docs/acceptance-matrix-203-204.md) for
+criterion-by-criterion status. Nothing in the prototype has been scientifically
+accepted; maintainer design acceptance is outstanding.
