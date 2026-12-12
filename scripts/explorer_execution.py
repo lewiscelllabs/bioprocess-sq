@@ -12,6 +12,10 @@ from explorer_prototype import REFERENCES, related_qualification
 REPORT_SHA = "a154bbb2158ec243e7f2524ba50a71b9cdf9b2a927c88c8833f08efaaf020672"
 REPORT = "benchmarks/execution/execution.json"
 
+# The binding ID survived replacement of the data. Only this revision
+# supports the historical #226 counterexample.
+DISPUTED_ORIGIN_SHA = "b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52"
+
 
 def projection(root, questions, datasets, qualification=None):
     path = root / REPORT
@@ -31,6 +35,12 @@ def projection(root, questions, datasets, qualification=None):
     # A later restriction in the registry takes precedence over this clearance.
     public.update({"benchmarks/execution/clones.csv", "benchmarks/execution/lots.csv"})
     registry = safe_load((root / "benchmarks/datasets.yaml").read_bytes())["datasets"]
+    for entry in registry:
+        dataset = datasets.get(entry["id"], {})
+        source = entry.get("path")
+        if (entry["distribution"] == "public" and dataset.get("distribution") == "aggregate-only"
+                and dataset.get("available") and report["files"].get(source) == dataset["sha256"]):
+            public.add(source)
     public.difference_update(d.get("path") for d in registry if d["distribution"] != "public")
     references = {r["id"]: r for r in safe_load((root / REFERENCES).read_bytes())["references"]}
     contexts = defaultdict(list)
@@ -58,16 +68,15 @@ def projection(root, questions, datasets, qualification=None):
         related = related_qualification(qualification, reference,
                                         {"instance": key, "evaluation": plan["id"]},
                                         manifest["dataset"]["sha256"])
-        # #226 refutes the recorded non-identifiability rationale for this
-        # exact control. Keep the observed abstention and flag the dispute.
-        disputed = manifest["binding"] == "BIND-0008-censored-origin"
+        origin = manifest["binding"] == "BIND-0008-censored-origin"
+        disputed = origin and manifest["dataset"]["sha256"] == DISPUTED_ORIGIN_SHA
         if "uncertainty" in result:
             metrics["bounds"] = result["uncertainty"]["bounds"]
         contexts[manifest["evaluation"]].append({
             "id": record["fingerprint"][:16], "template": manifest["template"],
             "version": manifest["version"], "kind": manifest["kind"],
             "dataset": manifest["dataset"]["sha256"], "related": related,
-            "disputed": disputed,
+            "disputed": disputed, "provisional": origin and not disputed,
             "basis": {} if disputed else {k: v["basis"] for k, v in manifest["properties"].items() if "basis" in v},
             "unit_conflict": manifest.get("unit_conflict"),
             "split": manifest["split"]["kind"], "metrics": metrics,
