@@ -165,6 +165,12 @@ Generation is deterministic: the trajectory is a function of the arm and the rec
 covariates, and every assay read's noise comes from a generator seeded per run id, so
 adding a run cannot shift another's values.
 
+`--check` gates **data** artifacts byte for byte, which is the reproducibility claim the
+scientific content rests on. It reports re-rendered plots without failing, because SVG
+bytes vary with the matplotlib build and the installed fonts even when the figure is
+identical. The figures are deterministic given one matplotlib build; the data is
+deterministic across builds.
+
 ## Assumptions
 
 1. The #202 balance equations are the intended process model, and their parameters are
@@ -197,6 +203,9 @@ adding a run cannot shift another's values.
    calibration offset that is the RCA rival cause.
 7. **Single-feature stand-ins** for what would be multi-feature modalities.
 8. **Authorship independence of the reference is absent**, as above.
+9. **Plot bytes are not portable.** The figures depend on the matplotlib build and the
+   fonts available, so they are regenerated rather than diffed in CI. Only the data is
+   byte-reproducible across environments.
 
 ## Remaining gaps and phased backlog
 

@@ -664,7 +664,10 @@ def plot_svgs(protocol: dict, built: dict) -> dict[str, str]:
     def save(fig, name):
         path = PROTOTYPE / "plots" / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None})
+        # No bbox_inches="tight": a tight bounding box is derived from rendered text
+        # extents, which depend on the fonts installed, so it makes the SVG bytes
+        # environment-dependent. A fixed figure size keeps the canvas deterministic.
+        fig.savefig(path, format="svg", metadata={"Date": None})
         plt.close(fig)
         figures[name] = str(path.relative_to(ROOT))
 
@@ -846,19 +849,33 @@ def main() -> int:
             for path in sorted(PROTOTYPE.rglob("*")) if path.is_file()
         }
         generate(write=True)
-        changed = [
-            str(path.relative_to(ROOT)) for path, payload in before.items()
-            if path.read_bytes() != payload
-        ]
-        new = [
-            str(path.relative_to(ROOT)) for path in sorted(PROTOTYPE.rglob("*"))
+        differing = [
+            path for path, payload in before.items() if path.read_bytes() != payload
+        ] + [
+            path for path in sorted(PROTOTYPE.rglob("*"))
             if path.is_file() and path not in before
         ]
-        for path in changed + new:
+        # Data artifacts must be byte-identical: that is the reproducibility claim the
+        # scientific content rests on. Plot bytes are not gated, because SVG output
+        # varies with the matplotlib build and the fonts installed even when the
+        # figure is identical; a rendering difference is reported, not failed.
+        data = sorted(
+            str(path.relative_to(ROOT)) for path in differing
+            if path.suffix != ".svg"
+        )
+        plots = sorted(
+            str(path.relative_to(ROOT)) for path in differing if path.suffix == ".svg"
+        )
+        for path in data:
             print(f"changed: {path}")
-        if changed or new:
+        for path in plots:
+            print(f"re-rendered (not gated): {path}")
+        if data:
             return 1
-        print("prototype is reproducible: regeneration produced identical bytes")
+        print(
+            "prototype data is reproducible: regeneration produced identical bytes"
+            + (f"; {len(plots)} plot(s) re-rendered by this matplotlib build" if plots else "")
+        )
         return 0
 
     manifest = generate(write=True)

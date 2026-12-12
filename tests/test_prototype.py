@@ -40,7 +40,10 @@ class ReproducibilityTest(unittest.TestCase):
             capture_output=True, text=True, cwd=ROOT,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("reproducible", result.stdout)
+        self.assertIn("data is reproducible", result.stdout)
+        # Data artifacts are gated; SVG bytes are not, because they vary with the
+        # matplotlib build and installed fonts even when the figure is identical.
+        self.assertNotIn("changed: ", result.stdout)
 
     def test_validator_passes(self):
         result = subprocess.run(
