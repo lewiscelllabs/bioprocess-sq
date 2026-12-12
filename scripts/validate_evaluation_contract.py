@@ -29,9 +29,11 @@ import sys
 from pathlib import Path
 
 from evaluation_contract import (
+    PUBLIC_CORROBORATION_FIELDS,
     PUBLIC_PROPERTY_FIELDS,
     PUBLIC_REFERENCE_FIELDS,
     PUBLIC_SPLIT_FIELDS,
+    PUBLIC_UNCERTAINTY_FIELDS,
     EVALUATION_DIR,
     PIN_PATH,
     ROOT,
@@ -125,6 +127,183 @@ def check_status(documents, errors: list[str]) -> None:
         errors.append(
             "templates.yaml: status is approved but these bindings lack an affirmative "
             f"review decision ({' or '.join(sorted(affirmative))}): {', '.join(negative)}"
+        )
+
+
+AUTHORITATIVE_REQUIRED = ("basis",)
+
+
+def check_authoritative_properties(documents, errors: list[str]) -> None:
+    """The authoritative reference set must be complete and honestly supported.
+
+    `basis` and `corroboration` are optional in the shared schema so that additive
+    fixture contracts authored before this revision stay valid. They are required here,
+    because this is the set that is authoritative for the three reference properties
+    and the set a qualification record cites.
+    """
+    for reference in documents["references.yaml"]["references"]:
+        for name, prop in reference["properties"].items():
+            for field in AUTHORITATIVE_REQUIRED:
+                if field not in prop:
+                    errors.append(
+                        f"{reference['id']}.{name}: missing {field}, which the "
+                        "authoritative set requires so a public projection has something "
+                        "safe to show"
+                    )
+        corroboration = reference.get("corroboration")
+        if not corroboration:
+            errors.append(
+                f"{reference['id']}: no corroboration recorded; generator-held truth, a "
+                "mathematical consistency check and independent corroboration must be "
+                "distinguished rather than conflated"
+            )
+            continue
+        independent = [
+            entry for entry in corroboration
+            if entry["kind"] == "independent_corroboration"
+        ]
+        for entry in independent:
+            if entry["shares_generating_equations"]:
+                errors.append(
+                    f"{reference['id']}: an independent corroboration cannot share the "
+                    "generating equations"
+                )
+        # Correctness may only be fully supported where something does not share the
+        # generating model. Everything else is consistency checking.
+        status = reference["properties"]["reference_correctness"]["status"]
+        if status == "supported" and not independent:
+            errors.append(
+                f"{reference['id']}: reference_correctness is recorded as supported, but "
+                "every corroboration shares the generating equations; without an "
+                "independent determination this can be at most partially_supported"
+            )
+
+
+def check_units_against_catalog(documents, errors: list[str]) -> None:
+    """A reference's estimand unit must agree with the frozen SQI binding.
+
+    Raised by #33 on #203: SQI-0005 specifies uM while this manifest specified mg/L,
+    and the historical CSV carries no unit metadata. The frozen record wins, and the
+    disagreement is now a validation failure rather than a comment.
+    """
+    instances = {i["id"]: i for i in load_yaml(ROOT / "catalog/instances.yaml")["instances"]}
+    for reference in documents["references.yaml"]["references"]:
+        unit = reference["estimand"].get("unit")
+        if not unit:
+            continue
+        for instance_id in reference["instances"]:
+            bindings = instances.get(instance_id, {}).get("bindings") or {}
+            frozen = bindings.get("unit")
+            if not frozen:
+                continue
+            # A rate estimand legitimately composes units, so require containment
+            # rather than equality: "g/L per uM" is consistent with a uM binding.
+            if frozen not in unit:
+                errors.append(
+                    f"{reference['id']}: estimand unit {unit!r} disagrees with the frozen "
+                    f"{instance_id} binding unit {frozen!r}; the catalog record is "
+                    "authoritative"
+                )
+
+
+def check_qualification_linkage(documents, errors: list[str]) -> None:
+    """Keep #32's qualification records in step with the authoritative properties.
+
+    references.yaml is authoritative for the three reference properties; a #32 record is
+    authoritative for the qualification decision and cites them. The two files key
+    differently -- #32 by SQI and evaluation, this manifest by reference -- so the link
+    runs through the bindings, which name instance, evaluation and reference together.
+
+    Where both describe the same reference, their recorded statuses must agree. Read-only
+    on #32's file: this reports a disagreement, it does not edit their record.
+    """
+    path = ROOT / "benchmarks/qualifications.yaml"
+    if not path.exists():
+        return
+    records = (load_yaml(path) or {}).get("records") or []
+
+    # (instance, evaluation) -> reference, from the bindings.
+    reference_for: dict[tuple[str, str], set[str]] = {}
+    for binding in documents["templates.yaml"]["bindings"]:
+        reference_for.setdefault(
+            (binding["instance"], binding["evaluation"]), set()
+        ).add(binding["reference"])
+    references = index_by_id(documents["references.yaml"]["references"])
+
+    # Permissiveness ranking. A qualification record assesses a whole evaluation
+    # context, including dataset and runner factors, so it may legitimately be more
+    # conservative than the reference property it cites. What it may not be is more
+    # permissive: that is drift, or an unjustified upgrade.
+    rank = {"supported": 3, "partially_supported": 2, "not_supported": 1,
+            "not_applicable": 0, "not_assessed": 0, "unknown": 0}
+
+    shared = 0
+    drift: list[str] = []
+    ambiguous: set[str] = set()
+    for record in records:
+        key = (
+            (record.get("sqi") or {}).get("id"),
+            (record.get("evaluation") or {}).get("id"),
+        )
+        candidates = reference_for.get(key)
+        if not candidates:
+            continue
+        declared = {
+            rid for rid in candidates
+            if references.get(rid, {}).get("qualification_ref") == record.get("id")
+        }
+        resolved = sorted(declared) if declared else sorted(
+            c for c in candidates
+            if c in references and "qualification_ref" not in references[c]
+        ) or sorted(c for c in candidates if c in references)
+        if not resolved:
+            continue
+        if len(resolved) > 1:
+            # One SQI and evaluation can carry several contexts with deliberately
+            # different identifiability, and the record names no context, so the
+            # comparison is made against the most permissive candidate only.
+            ambiguous.add(str(record.get("id")))
+        criteria = record.get("criteria") or {}
+        for name in ("reference_correctness", "computational_independence",
+                     "estimand_identifiability"):
+            recorded = criteria.get(name)
+            if not isinstance(recorded, dict) or "status" not in recorded:
+                continue
+            statuses = [
+                references[r]["properties"][name]["status"] for r in resolved
+                if name in references[r]["properties"]
+            ]
+            if not statuses:
+                continue
+            shared += 1
+            ceiling = max(statuses, key=lambda s: rank.get(s, 0))
+            if rank.get(recorded["status"], 0) > rank.get(ceiling, 0):
+                # Advisory, not a build failure. The qualification record belongs to
+                # #32 and may legitimately assess a different proposition under the
+                # same criterion name; failing here would block their workstream on a
+                # change made in this one. Surfaced loudly and reported to them.
+                drift.append(
+                    f"{record.get('id')} / {name}: the qualification record records "
+                    f"{recorded['status']!r}, which is more permissive than the "
+                    f"authoritative reference ({ceiling!r}) for "
+                    f"{', '.join(resolved)}. references.yaml is authoritative for the "
+                    "three reference properties; a qualification may be more "
+                    "conservative but not less"
+                )
+    for line in drift:
+        print(f"warning: {line}")
+    if ambiguous:
+        print(
+            f"note: {len(ambiguous)} qualification record(s) match more than one "
+            "reference context and name none, so their drift check is bounded by the "
+            "most permissive candidate: " + ", ".join(sorted(ambiguous))
+            + ". A binding or reference identifier on the #32 record would make this exact."
+        )
+    if records and not shared:
+        errors.append(
+            "qualification linkage: no qualification record could be matched to an "
+            "authoritative reference, so the drift check is inert. Check that #32's "
+            "records still carry sqi and evaluation identifiers"
         )
 
 
@@ -469,7 +648,9 @@ def check_public_projection(documents, errors: list[str]) -> None:
     projection = public_projection(documents["templates.yaml"], documents["references.yaml"])
     flat = json.dumps(projection, sort_keys=True, default=str)
 
-    allowed_reference_keys = set(PUBLIC_REFERENCE_FIELDS) | {"properties", "split_policy"}
+    allowed_reference_keys = set(PUBLIC_REFERENCE_FIELDS) | {
+        "properties", "split_policy", "corroboration", "numerical_uncertainty"
+    }
     for entry in projection["references"]:
         extra = sorted(set(entry) - allowed_reference_keys)
         if extra:
@@ -484,12 +665,39 @@ def check_public_projection(documents, errors: list[str]) -> None:
                     f"public projection: {entry['id']}.{name} carries non-whitelisted "
                     f"field(s) {prop_extra}"
                 )
+        for item in entry.get("corroboration", []):
+            extra_corr = sorted(set(item) - set(PUBLIC_CORROBORATION_FIELDS))
+            if extra_corr:
+                errors.append(
+                    f"public projection: {entry['id']} corroboration carries "
+                    f"non-whitelisted field(s) {extra_corr}"
+                )
+        extra_unc = sorted(
+            set(entry.get("numerical_uncertainty", {})) - set(PUBLIC_UNCERTAINTY_FIELDS)
+        )
+        if extra_unc:
+            errors.append(
+                f"public projection: {entry['id']} numerical uncertainty carries "
+                f"non-whitelisted field(s) {extra_unc}"
+            )
         split_extra = sorted(set(entry["split_policy"]) - set(PUBLIC_SPLIT_FIELDS))
         if split_extra:
             errors.append(
                 f"public projection: {entry['id']} split policy carries non-whitelisted "
                 f"field(s) {split_extra}"
             )
+
+    # basis is published, so a basis that merely restates evidence would make the
+    # public/restricted distinction vacuous. Enforced rather than left to authoring care.
+    for reference in documents["references.yaml"]["references"]:
+        for name, prop in reference["properties"].items():
+            if "basis" not in prop:
+                continue
+            if " ".join(prop["basis"].split()) == " ".join(prop["evidence"].split()):
+                errors.append(
+                    f"{reference['id']}.{name}: basis restates evidence verbatim, which "
+                    "defeats the public-safe/restricted distinction"
+                )
 
     for reference in documents["references.yaml"]["references"]:
         long_text = {"value_source": reference["value_source"]}
@@ -528,6 +736,9 @@ def main() -> int:
     if not errors:
         check_pin(documents, errors)
         check_status(documents, errors)
+        check_authoritative_properties(documents, errors)
+        check_units_against_catalog(documents, errors)
+        check_qualification_linkage(documents, errors)
         check_zones(documents, errors)
         check_cross_references(documents, errors)
         check_template_split_kinds(documents, errors)

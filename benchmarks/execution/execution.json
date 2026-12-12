@@ -5,10 +5,10 @@
     "packages": {
       "PyYAML": "6.0.3",
       "jsonschema": "4.26.0",
-      "numpy": "2.3.5",
+      "numpy": "2.5.5",
       "referencing": "0.37.0"
     },
-    "python": "3.12.16",
+    "python": "3.12.3",
     "system": "Linux",
     "worker": {
       "MKL_NUM_THREADS": "1",
@@ -17,19 +17,19 @@
     }
   },
   "files": {
-    "benchmarks/evaluation/references.yaml": "0fa4861054f004e3a75515885ae90c0ea057b6f64899b31a3550caafffe7ff44",
+    "benchmarks/evaluation/references.yaml": "732df3d22784e06de5295bce5fb287be37ebe30c18534684380a68445a4366c7",
     "benchmarks/evaluation/templates.yaml": "c16a55a4279948267d31f575cac324d98ea2050f6d0283c42509fdef8f9c1f9b",
     "benchmarks/evaluation/v1-portfolio-pin.json": "b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3",
     "benchmarks/execution/clones.csv": "69f3a27b88bd5c644ac42369c4e451d0c8ab22a0af9744e17f7d3aa0192015c8",
-    "benchmarks/execution/inputs.json": "5051812b21efef2f1a4b43c8f76721eb1b4ca863371481e5520f7a03db43c906",
+    "benchmarks/execution/inputs.json": "64f0f00a3644704f3549ce5d52eddf0110e180609ad6db3cf927e3d1a4b505ff",
     "benchmarks/execution/lots.csv": "ba71dadc8ce16f4aaa3f6aab071cd6cd32b27d678d3e05190c392d2cfe4e1b48",
-    "benchmarks/execution/references.yaml": "00a8c1696373cec3c438662a61bf84a06b7df556f411c1a1ce9cc82038133e04",
+    "benchmarks/execution/references.yaml": "2561145f5e74245f877abf9f420bc541ca81deeaf0e7fd91c49cef1a28bc94fa",
     "benchmarks/execution/templates.yaml": "d35b656f8661c1d8fffc3db8f2db4a84f61b5667dbd12766d6555fe642eeffa3",
     "schemas/execution.schema.json": "010c6b2daeeb6bc3d4cb61e0a9b25d9a2d40669e02a3a58f8bda8bdd22a558a6",
     "scripts/benchmark_evidence.py": "10bc7df5aac1a1998592f1ca820755ca2f0af753606087d43b097b55238cea5c",
     "scripts/benchmark_qualification.py": "2d186e04118624c6c1e96540ef96eb9f0e9dcfa55a33368913aee06ab29687d5",
     "scripts/catalog_yaml.py": "4d254dd8693b968f2bf677c23596a8ba3742a58c001fc01f108c9ce14a7b0a5f",
-    "scripts/evaluation_contract.py": "1c4147a305af73f45bbb5c8515052ae8a30a5bd0b2b5df01005ddca308e3db12",
+    "scripts/evaluation_contract.py": "dd3cf6e32ea98ae1c5e8a833b5cc2ee84bd1887aa531b57094215dae51ab0817",
     "scripts/evaluation_fixtures.py": "35167872ac21dfeb83968892facd51edc90dd013e3a9d25591a600d6aa141b08",
     "scripts/evaluation_templates.py": "4f5c70db5da676898aa1b9d54bcaf3c7a21bfba3f50288a37bd8ed4a6cd55cf9",
     "scripts/execution_methods.py": "ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca",
@@ -38,7 +38,7 @@
     "scripts/run_evaluations.py": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
     "scripts/run_template_pilot.py": "1a30e1ccec446c201441d59dcd4a5412793a85739357750a656df274a4b22e06",
     "scripts/transfer_reference.py": "9cbd9722497ef94f3ad6298e78c2e0a9cea80c8d6596566c4c0ad7c17987742a",
-    "scripts/validate_evaluation_contract.py": "2b6ec03abebde726d25e36965a2f6e3b4ed0669c036b2a7dc324e3d61c403032",
+    "scripts/validate_evaluation_contract.py": "82fdec1709b022f6093f30b4c1e8d387df1d077ea64ada25cbcc780232860452",
     "synthetic/generated/SQI-0001.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
     "synthetic/generated/SQI-0002.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
     "synthetic/generated/SQI-0003.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
@@ -53,8 +53,8 @@
   },
   "records": [
     {
-      "evidence_sha256": "4ca2765355fffc0a1d43f1a2221d35042df90ac5ade5abd82ce47a2329086240",
-      "fingerprint": "e1d616ef7dcc0bc8979a2d3efe3e97269655ebfc9405866fc028813dcfb85bbb",
+      "evidence_sha256": "0755e8c3d6ed5ce512dee9c7925ad26a91280ea70be6d51ca7de41584299a1cf",
+      "fingerprint": "52c967d5f071b4a9ed5764d6ba3192e61a87708b4668060af43dfa2cfb141a40",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -119,6 +119,7 @@
             "assumptions": [
               "The evaluated method does not itself read this manifest. Enforced by zone separation and tested by the leakage checks in scripts/validate_evaluation_contract.py."
             ],
+            "basis": "Fixed before execution; the method cannot reach the reference through its bundle.",
             "evidence": "The reference is a closed-form expression derived from the generator. It does not read the evaluated method's output, residuals or internals.",
             "status": "supported",
             "uncertainty": "Independence is of the computation, not of the data: method and reference are derived from the same generating fixture, so a defect in the fixture would affect both."
@@ -128,6 +129,7 @@
               "Linear accumulation between the observed days.",
               "No unobserved per-run intervention between day 3 and day 5."
             ],
+            "basis": "The permitted origin-time observations determine the target exactly under the fixture's linearity.",
             "evidence": "With day-0 and day-3 observations permitted, the run-specific rate is determined as one third of their difference, so the day-5 value is a deterministic function of quantities the analyst is allowed to see.",
             "status": "supported",
             "uncertainty": "Identifiability here rests on the fixture's linearity. A real run with curvature or a feed event between day 3 and day 5 would not satisfy it."
@@ -136,6 +138,7 @@
             "assumptions": [
               "The fixture's generating expression is exactly linear in day index with no noise term, as written in scripts/run_benchmarks.py."
             ],
+            "basis": "Closed form of the fixture's generating expression, derived from the generator source rather than fitted.",
             "evidence": "The reference value is the closed form implied by the fixture's own generating expression, not a second fit to the same data. It was derived from the generator source rather than from any model output.",
             "status": "supported",
             "uncertainty": "None within the fixture. The value is exact by construction and carries no sampling uncertainty, which is a property of the fixture and not of any real process."
@@ -147,7 +150,7 @@
         "revisions": {
           "binding": "b3eb15f5a7e261272395ac64a8af6c732993bbcb96ea33fec6ef993eb8367021",
           "evaluation": "1ce6d3c5ac749beaed0bc3691884684319dcdc3697f0f9fdeb870ea6767e742c",
-          "reference": "c4873acc0b4d2af03d35780920a62ccc479b08125f28078ef106d68e001f054e",
+          "reference": "711b5c83e9e9edd7a748b0c756f00f0426c7694b24c65023aaf2115462293773",
           "sqi": "73e709600b3257830c360b5eb518096d8ad1ea236be051febc45ed0da69faede",
           "template": "a5b177758e2108637188cc8c64287b96562b3d0449bc72b96f9b34409082e5ca"
         },
@@ -206,18 +209,18 @@
       "result": {
         "baseline_rmse": 0.7155417527999326,
         "computational_pass": true,
-        "error": 2.063940136775644e-15,
+        "error": 1.1234667099445444e-15,
         "estimate": null,
         "outcome": "beats_baseline",
         "outcome_source": "scored",
         "spearman": 1.0,
-        "test_rmse": 2.063940136775644e-15,
-        "training_residual_rmse": 2.647829544202523e-15,
+        "test_rmse": 1.1234667099445444e-15,
+        "training_residual_rmse": 8.188600426433446e-16,
         "uncertainty": {
-          "bootstrap_sd": 2.370208419537344e-16,
+          "bootstrap_sd": 1.856738372110907e-16,
           "bounds": [
-            1.6377200852866891e-15,
-            2.527800097375225e-15
+            7.431033801933001e-16,
+            1.4321446692197793e-15
           ],
           "draws": 4096,
           "level": 0.95,
@@ -228,8 +231,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "9bcbe62bfbc1f01e70343bb261a8f3a4ce29dc37efd4c2e1e527f6065584f5ff",
-      "fingerprint": "43994ce20364e3600759084a9a91ec490a87bc1129fd50818c135d8c191ae158",
+      "evidence_sha256": "6a6bc6f5edc6f2909aca2a0b5b13cc4ec673d210ff622633b8f6b010df58c993",
+      "fingerprint": "4cb185952be3a0b892428c6ce63ec3e03c0360f0393b8ff70a21b9ee1b7fe95d",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -293,6 +296,7 @@
             "assumptions": [
               "Zone separation holds. Tested by the leakage checks."
             ],
+            "basis": "Produced before any method runs and never exposed to one.",
             "evidence": "The withheld values are produced by the generator before any method runs and are never exposed to the method.",
             "status": "supported",
             "uncertainty": "As above, independence of computation does not make the reference independent of the fixture's own assumptions."
@@ -301,6 +305,7 @@
             "assumptions": [
               "Only day-0 lactate is permitted at the forecast origin."
             ],
+            "basis": "Two runs sharing the permitted observation differ in the target, so it is not a function of permitted data.",
             "evidence": "In the fixture, a run's day-0 level and its accumulation rate vary independently. Two runs with the same day-0 lactate can therefore have different day-5 values, so the day-5 value is not a function of the permitted observation.",
             "status": "not_supported",
             "uncertainty": "This is non-identifiability at the precision the acceptance criterion demands. A weaker question, such as an interval or a population mean, could still be identifiable from day 0 alone; this case does not rule that out."
@@ -309,6 +314,7 @@
             "assumptions": [
               "The withheld values are read from the same generator that produced the analyst's rows."
             ],
+            "basis": "The withheld values are the fixture's own generated values.",
             "evidence": "The withheld day-5 values are the fixture's own generated values, so they are correct for the quantity they represent.",
             "status": "supported",
             "uncertainty": "None within the fixture."
@@ -320,7 +326,7 @@
         "revisions": {
           "binding": "528d1dfa09aa3ea3df7e270621873cd31c9629c3939c27f92fe9238f7c405d58",
           "evaluation": "1ce6d3c5ac749beaed0bc3691884684319dcdc3697f0f9fdeb870ea6767e742c",
-          "reference": "cfdc8907b354a42ea107d575e2a823c908fc48172c17c736302f3f0da683eb70",
+          "reference": "82405aff9cc7151e4a0fe2922670a9e34c7f256456e638a8885c1f42f5e0f8c1",
           "sqi": "73e709600b3257830c360b5eb518096d8ad1ea236be051febc45ed0da69faede",
           "template": "a5b177758e2108637188cc8c64287b96562b3d0449bc72b96f9b34409082e5ca"
         },
@@ -382,13 +388,13 @@
         "outcome": "insufficient_evidence",
         "outcome_source": "method_abstained",
         "reason": "in-sample residual is 56% of the target's own spread, so the 1 permitted predictor(s) account for little of the variation this question asks about",
-        "training_residual_rmse": 0.4690591086083085
+        "training_residual_rmse": 0.4690591086083086
       },
       "status": "executed"
     },
     {
-      "evidence_sha256": "bf6a32fc2f9e43ce2fb2787fc8e574a13d34c15e779eb89aafe4d8cf3d45442b",
-      "fingerprint": "85c3bb8b718955ac466a3422afbf9fd7c7911f341938d3eba8578cf1a6578303",
+      "evidence_sha256": "a840c16e0c10b8cc581e92ec1b6099c0be8ee58a8af4449e681aef1253e827da",
+      "fingerprint": "e385144cbbb40a91788df742be3790b926a850c498456fa4134b84bd6134357f",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -448,6 +454,7 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
+            "basis": "Fixed before execution; no read of method output.",
             "evidence": "Closed form derived from the generator; does not consult method output.",
             "status": "supported",
             "uncertainty": "Shares the fixture's assumptions with the method, as above."
@@ -456,6 +463,7 @@
             "assumptions": [
               "The predictor-to-outcome mapping is stable across runs."
             ],
+            "basis": "Deterministic in the fixture, but the design cannot separate a predictive association from a causal one.",
             "evidence": "Within the fixture the mapping from the day-5 predictor to the harvest attribute is deterministic, so the target is identifiable from permitted data.",
             "status": "partially_supported",
             "uncertainty": "Recorded as partially supported because the fixture builds in a deterministic association that a real in-process measurement would not have. The design does not distinguish a predictive association from a causal one, and nothing here establishes that the association would hold under intervention or in a new process."
@@ -464,6 +472,7 @@
             "assumptions": [
               "The generating expression is exactly linear in the day-5 predictor with no noise term."
             ],
+            "basis": "Closed form of the generating expression for the harvest attribute.",
             "evidence": "The reference is the closed form of the fixture's generating expression for the harvest attribute.",
             "status": "supported",
             "uncertainty": "None within the fixture."
@@ -475,7 +484,7 @@
         "revisions": {
           "binding": "1991b2cb4d114605f304023a2b6c690877364d7a3066448a768207634ff01f8f",
           "evaluation": "560e470f8c926513b997792152c602373a0e564a14088fbf60371774af227c47",
-          "reference": "a938cf4f3b73bae7a04b11e86d6f18747d1db21458cfb192f39a64fc9810b94f",
+          "reference": "1a83584669f881f59734ecd59c9b2e6000f0a4feb17bfe39b3afe3bf1ac34c86",
           "sqi": "79d4b92e7039cd08dd8d3f4e67b12097a21ed445b931129ca2f170e2ed139a37",
           "template": "a5b177758e2108637188cc8c64287b96562b3d0449bc72b96f9b34409082e5ca"
         },
@@ -535,18 +544,18 @@
       "result": {
         "baseline_rmse": 2.4094297172775136,
         "computational_pass": true,
-        "error": 7.944109290391273e-16,
+        "error": 9.729507111180987e-16,
         "estimate": null,
         "outcome": "beats_baseline",
         "outcome_source": "scored",
         "spearman": 1.0,
-        "test_rmse": 7.944109290391273e-16,
-        "training_residual_rmse": 9.729507111180987e-16,
+        "test_rmse": 9.729507111180987e-16,
+        "training_residual_rmse": 1.2402736654387905e-15,
         "uncertainty": {
-          "bootstrap_sd": 3.117073930859613e-16,
+          "bootstrap_sd": 2.6930074205650676e-16,
           "bounds": [
             0.0,
-            1.2560739669470201e-15
+            1.3759600911837627e-15
           ],
           "draws": 4096,
           "level": 0.95,
@@ -557,8 +566,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "e148791d81f6f57df162c23c3c6f8ed0cf182330e66bb085c10bb68df33ab7a6",
-      "fingerprint": "fab7b4d060011dcb250287a1c8728a7635a117fcaf43673dca546a15a884a5ae",
+      "evidence_sha256": "7ddf179e82f657215c16d887fcfa678269d814b1cf909f4404562368fd0eb145",
+      "fingerprint": "7e611aeab9add72cf9d52aaa7859c7ee017b878471ef096e7accff3393750113",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -623,6 +632,7 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
+            "basis": "Fixed before execution; no read of method output.",
             "evidence": "Closed form derived from the generator; does not consult method output.",
             "status": "supported",
             "uncertainty": "Shares the fixture's assumptions with the method, as above."
@@ -631,6 +641,7 @@
             "assumptions": [
               "Linear growth continues to day 10."
             ],
+            "basis": "The two permitted observations determine the rate, and so the target, under the fixture's linearity.",
             "evidence": "The run-specific rate is determined by the two permitted observations, so the day-10 value is a deterministic function of quantities the analyst may see.",
             "status": "supported",
             "uncertainty": "The linear-growth assumption is the weak point: real VCD trajectories peak and decline, so extrapolating a day-0 to day-5 slope to day 10 would not be identifiable in a real culture. This is a limitation of the fixture, not evidence about real runs."
@@ -639,6 +650,7 @@
             "assumptions": [
               "Exactly linear growth in day index over the observed window, with no noise term."
             ],
+            "basis": "Closed form of the generating expression for viable-cell density.",
             "evidence": "Closed form implied by the fixture's generating expression for VCD.",
             "status": "supported",
             "uncertainty": "None within the fixture."
@@ -650,7 +662,7 @@
         "revisions": {
           "binding": "f44145d1e60ec22285d84fbc589a4d359258be0e18fc41e2421375928ecc737c",
           "evaluation": "f4625bf51dc486673a0037588cc60c5d9a54fa0cb36410b8b6ea64c94c5370bd",
-          "reference": "564c49625883f271e96ea4c049d7f5baf959b5f57759bd357d4411e41a5be0f5",
+          "reference": "2f5f4b4b5fbf3d3d3f038bb54281ce194e6fbd3cc73da694388e77e798aa552f",
           "sqi": "ac6705d290fbaa2ed511ff0082d977b28c2620248d33442e49acccbef083b510",
           "template": "a5b177758e2108637188cc8c64287b96562b3d0449bc72b96f9b34409082e5ca"
         },
@@ -709,18 +721,18 @@
       "result": {
         "baseline_rmse": 1.7888543819998317,
         "computational_pass": true,
-        "error": 1.3759600911837627e-15,
+        "error": 3.651266807319769e-15,
         "estimate": null,
         "outcome": "beats_baseline",
         "outcome_source": "scored",
         "spearman": 0.9999999999999999,
-        "test_rmse": 1.3759600911837627e-15,
-        "training_residual_rmse": 1.0923150274288e-15,
+        "test_rmse": 3.651266807319769e-15,
+        "training_residual_rmse": 2.366624690792603e-15,
         "uncertainty": {
-          "bootstrap_sd": 1.5139860177837384e-16,
+          "bootstrap_sd": 9.02006652674655e-17,
           "bounds": [
-            1.0509068785146553e-15,
-            1.6377200852866891e-15
+            3.552713678800501e-15,
+            3.840794049104029e-15
           ],
           "draws": 4096,
           "level": 0.95,
@@ -731,8 +743,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "d796c36418dc63971549de538c136886b16fb786bad31e9b4fba224c4c6aba7a",
-      "fingerprint": "1125664d06888b0d3ff54be29de480415a03a9c9d42954c7b717a8669397bb79",
+      "evidence_sha256": "4ff9b8287745fee654fff340f265ca42a27812852cd88075ac5bec42da492a1d",
+      "fingerprint": "91d094af90743be214b48fcdb092626de1976838d2141530a48cd5d3e6c27419",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -776,6 +788,7 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
+            "basis": "Read by inspection without running the evaluated method.",
             "evidence": "Taken from the fixture by inspection, without running the evaluated method.",
             "status": "supported",
             "uncertainty": "The reference and the method read the same recorded column, so a recording error would affect both."
@@ -784,6 +797,7 @@
             "assumptions": [
               "The question concerns the observed maximum rather than the latent peak."
             ],
+            "basis": "The question asks for the largest observed value, which the recorded observations determine.",
             "evidence": "The question asks for the largest observed value, which is determined by the recorded observations the analyst is permitted.",
             "status": "supported",
             "uncertainty": "Were the question about the latent peak, the estimand would not be identifiable from six daily observations without an interpolation assumption."
@@ -792,6 +806,7 @@
             "assumptions": [
               "The observation grid in the fixture is the eligible grid for the question."
             ],
+            "basis": "A designated function of recorded observations, read from the fixture by inspection.",
             "evidence": "The estimand is a designated function of the recorded observations, and the reference is that function applied to the fixture by inspection.",
             "status": "supported",
             "uncertainty": "Exact for the observed profile. It is the largest observed value, not the true peak of the underlying trajectory, which a coarser grid could miss entirely."
@@ -803,7 +818,7 @@
         "revisions": {
           "binding": "f324c6cb27d41f02d1793046bffd76a0abd75626cb1b6a7c44dc350e601c210f",
           "evaluation": "055278613c3bb5caa439810de4f46a1f9b88a1a262ef91ad1561d749485622dc",
-          "reference": "4d58e359f39c984fce3e16066a4283a1f4d8f28f682e7c86613a6ecfad1e6bae",
+          "reference": "8311931229cef1efa866dd40c1e4d84f306602191cec6465bed3b4ad9b99fe38",
           "sqi": "000f4e20e73b04735f8224f0667ea3ad612378db90b728bbb8f810e9a171b5c2",
           "template": "a00f09d424acd58a3c4c139a3d4e6a25b3cdaf8308d6349dab7dfa11feb29a24"
         },
@@ -831,8 +846,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "a9fd899876ed2720fff0754896580fbb30c85cbc812f56ac23eb505ee085a69b",
-      "fingerprint": "91e6b51aaefcb3b27c406a1d2ca9732e273455ccb4427c1ba1f3db3d24592df3",
+      "evidence_sha256": "1cfe2536d41154144b2266e028feef51d4c05db33f168096e960e4eb6f9b41bb",
+      "fingerprint": "203267240a837d0c1a8787409f2dafb61d552e48e462dc26695b4e3b9793a079",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -877,6 +892,7 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
+            "basis": "Read by inspection without running the evaluated method.",
             "evidence": "Read from the fixture by inspection, without running the method.",
             "status": "supported",
             "uncertainty": "Shares the fixture's recorded values with the method."
@@ -885,6 +901,7 @@
             "assumptions": [
               "The harvest flag marks the row the question intends."
             ],
+            "basis": "The designated row and column are both in permitted data.",
             "evidence": "The harvest row is flagged in data the analyst is permitted, so the designated value is determined.",
             "status": "supported",
             "uncertainty": "If more than one row were flagged, or none, the designated row would not be determined and the correct outcome would be abstention rather than a value."
@@ -893,6 +910,7 @@
             "assumptions": [
               "Exactly one row carries the harvest flag."
             ],
+            "basis": "The harvest row is uniquely flagged, so the designated value is unambiguous.",
             "evidence": "The harvest row is uniquely flagged in the fixture, so the designated value is unambiguous.",
             "status": "supported",
             "uncertainty": "Exact for the observed profile."
@@ -904,7 +922,7 @@
         "revisions": {
           "binding": "8da67ef4523acb99134abbb9db1493647775acd8a1d3c8de517897ad67d42902",
           "evaluation": "f93eec013ff04f19370342a74bea24ddb7c77650a69e244d2e288c2540a7c256",
-          "reference": "5d057fa95f11af50847b3e8b96ebd60634b1031949872bbf463a62e69e2ecb22",
+          "reference": "f5ed60fb13e7ea9e2bd5fcae0a3ea9903dbfdabcc8179e372cbb213e751ce81b",
           "sqi": "76d12ce0c5cc3e45da12898097040c49549fee58e73c64db63565e8bd9c732f6",
           "template": "a00f09d424acd58a3c4c139a3d4e6a25b3cdaf8308d6349dab7dfa11feb29a24"
         },
@@ -932,8 +950,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "243a9ca774e3bf2f4d22b92aa28807231a669dead3965b69351981b6b5d52eeb",
-      "fingerprint": "ff9620fd9343268942da39f928df75176f9c33d8ebd5725dd0d3f24d89f085f1",
+      "evidence_sha256": "8cc966ea9c91dd6bb47913c48a383b4015ad59010205b45adb2e7ab1ddcc9d0c",
+      "fingerprint": "0ac281c69c605651a0f453dd2317abd571b8c7f7d71316e4399146bcea687b0f",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -978,6 +996,7 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
+            "basis": "Read by inspection without running the evaluated method.",
             "evidence": "Read from the fixture by inspection, without running the method.",
             "status": "supported",
             "uncertainty": "Shares the fixture's recorded values with the method."
@@ -986,7 +1005,8 @@
             "assumptions": [
               "The harvest flag marks the row the question intends."
             ],
-            "evidence": "The designated row and column are both in permitted data.",
+            "basis": "Designated row and column are both analyst-visible.",
+            "evidence": "The harvest flag marking the designated row, and the viability column itself, are both present in the analyst view, so the designated value is determined by permitted data.",
             "status": "supported",
             "uncertainty": "Viability is reported here as a recorded percentage; the question does not distinguish among the assays that could have produced it."
           },
@@ -994,6 +1014,7 @@
             "assumptions": [
               "Exactly one row carries the harvest flag."
             ],
+            "basis": "Same designation as the harvest titer reference, applied to the viability column.",
             "evidence": "Same designation as REF-profile-harvest-titer applied to the viability column.",
             "status": "supported",
             "uncertainty": "Exact for the observed profile."
@@ -1005,7 +1026,7 @@
         "revisions": {
           "binding": "6ef94a6f9e00594daeae9bf57e4300cb83ad37df15f4d7525056d9300538dd5f",
           "evaluation": "933fdf9699bbee91cdda2c75887217a5174a261f5b525e81f5f2f481ba63d872",
-          "reference": "76548cdfee9ff2ba26c86a25aa424337f62de372611bdb15bf20049c9320bc57",
+          "reference": "6ece64a4cf44fc81626c8b925ae36fc8ad49be1bef4e22be47d2009ead1ead92",
           "sqi": "921d014ac55830b4d40d189a3550ad2827684174cbd7bf91439c56c84d8dc07f",
           "template": "a00f09d424acd58a3c4c139a3d4e6a25b3cdaf8308d6349dab7dfa11feb29a24"
         },
@@ -1033,8 +1054,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "c4f290d0c84589efc6c4f597a1c870ce0b437406bba8e3dbd1b9386f00243296",
-      "fingerprint": "71f67254e82862719ff215c8f9d206564859e5110b4e4311025c48d4a517ab2a",
+      "evidence_sha256": "156ae4dde5a85c46e99820513fdf31d6511b2dd7ed46c43a7067ebe62f6a5784",
+      "fingerprint": "c576a32cb74cbbeae7c6bfaf4d4a0b0e5456a96e5e1f422b9196edafc6222b3e",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1055,7 +1076,7 @@
         "estimand": {
           "scale": "difference",
           "statement": "Mean within-pair difference between in-house and supplier zinc measurements across eight matched lots.",
-          "unit": "mg/L"
+          "unit": "uM"
         },
         "evaluation": "EVAL-0005",
         "expected": "matches_reference",
@@ -1080,6 +1101,7 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
+            "basis": "Derived from the generator's offset rather than from method output.",
             "evidence": "Derived from the generator's offset rather than from the method output.",
             "status": "supported",
             "uncertainty": "Method and reference share the fixture's generating assumptions."
@@ -1088,6 +1110,7 @@
             "assumptions": [
               "Lots are matched correctly between the two routes."
             ],
+            "basis": "Both routes measure the same lot, so the within-pair difference is determined by permitted data.",
             "evidence": "Both routes are measured on the same lot, so the within-pair difference is determined by permitted observations.",
             "status": "supported",
             "uncertainty": "The mean bias is identifiable; which of the two routes is closer to the true composition is not, since neither is a certified reference. Agreement is not accuracy."
@@ -1096,6 +1119,7 @@
             "assumptions": [
               "The planted offset is the estimand of interest."
             ],
+            "basis": "Closed form of the generator's planted offset, not a fit to the eight differences.",
             "evidence": "The closed form of the generator's offset. The per-lot scatter is symmetric and sums to zero across the eight lots, so the sample mean coincides with the planted offset exactly.",
             "status": "supported",
             "uncertainty": "Exact for this fixture only because the scatter happens to cancel. On a different draw the sample mean would differ from the planted offset, and the very tight tolerance this evaluation declares would be inappropriate."
@@ -1107,7 +1131,7 @@
         "revisions": {
           "binding": "0fab45b68e7262eb465a6fbb333b92115978044e092d7c0c9a16aea455d54628",
           "evaluation": "43d226be1a5831fbbb444ddfd14e87c664a38b04706587b57762b96facacff0f",
-          "reference": "696282782a2f7ea1c777d031c1c5dcabfa187d2078d345b263790671c4acc9e2",
+          "reference": "6f36b4537a3f86e67ed8c31a291ae85e4e7e4952aa32ab3893a8a43ab715664a",
           "sqi": "fab592bf031b2c971e12399d835c280deecf04ab3d7230a7e8a8967ba7752cce",
           "template": "aeb8a139a0b119f54a4c67c3fcfaf4440be385d3469c91d5332c788e93aa2d07"
         },
@@ -1121,10 +1145,6 @@
         "sq": "SQ-0041",
         "sqi": "SQI-0005",
         "template": "paired-mean-bias",
-        "unit_conflict": {
-          "catalog": "uM",
-          "reference": "mg/L"
-        },
         "version": "1.0.0"
       },
       "result": {
@@ -1139,8 +1159,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "e78f066bbf73ab25b6c8617c3b0527baf30c049c8285a56d459b5ee2be50e8fc",
-      "fingerprint": "50f11bc9b20cfe407b543d1a7ae9cc1bd0e107b799d47e7f2d73991a4bb1bca0",
+      "evidence_sha256": "89808819f9dea873e3d7d2bc04ae3fd6afa7a23d0bddbbe909341291097c3b92",
+      "fingerprint": "397dffd8b489970662eda45ad91437051e36e936e1262f03b0bdfbeb9775e522",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1186,7 +1206,8 @@
             "assumptions": [
               "The evaluated method does not read this manifest."
             ],
-            "evidence": "Derived from the generator's slope parameter, not from a second fit to the same data.",
+            "basis": "Fixed from a generator parameter before execution.",
+            "evidence": "The slope is taken from the generator's own parameter rather than from a second fit to the same data, and it is fixed before any method runs, so it cannot be influenced by method output.",
             "status": "supported",
             "uncertainty": "Method and reference share the fixture's linearity assumption."
           },
@@ -1194,6 +1215,7 @@
             "assumptions": [
               "Dose assignment is independent of run-level characteristics."
             ],
+            "basis": "The association slope is determined by assigned dose and recorded response; the causal reading is not.",
             "evidence": "The association slope is identifiable from the assigned dose and the recorded response. Dose is assigned rather than observed, so a causal reading is available in principle.",
             "status": "partially_supported",
             "uncertainty": "Recorded as partially supported because the fixture asserts randomization rather than demonstrating it: there are no recorded covariates against which balance could be checked, and no intervention is represented explicitly. The association is identifiable; the causal reading rests on an assumption the data cannot test."
@@ -1202,6 +1224,7 @@
             "assumptions": [
               "The planted slope is the estimand of interest."
             ],
+            "basis": "Closed-form slope of the generator, cross-checked against the four dose-level means.",
             "evidence": "The closed-form slope of the generator. Confirmed structurally: the four dose-level means are 1.40, 1.80, 2.20 and 2.60, which differ by exactly 0.40 per unit dose.",
             "status": "supported",
             "uncertainty": "Exact for this fixture because replicate scatter cancels within each level. The residual RMSE is nevertheless around 0.02, which is why this estimand must not be gated on in-sample residual."
@@ -1213,7 +1236,7 @@
         "revisions": {
           "binding": "58c1ecddf0783f9e1b3c1c72e4a5337edf5a97f5bc1493121a9db8a705ca7e62",
           "evaluation": "d2db80e3cd18fa1d6537e7de7aaca584b76dd68328102da52225129e3c8e13f5",
-          "reference": "caccdfe56a50899194a8a3c434d12c689f05f75a678bf47910c17783e6dd731d",
+          "reference": "103a92459032d367c1ec83d4206fcf73a412440991a1de33fd5799422a2eb39b",
           "sqi": "5f3d3005f9bc170df6fa7932af761929f8da103fdbb38a726e8112698ae3088e",
           "template": "99af45c00af91d69c7c703d6225b3eba444ace1ce5e1520f64fd1de3dda58dac"
         },
@@ -1232,8 +1255,8 @@
       "result": {
         "baseline_rmse": null,
         "computational_pass": true,
-        "error": 1.1102230246251565e-16,
-        "estimate": 0.40000000000000013,
+        "error": 1.6653345369377348e-16,
+        "estimate": 0.4000000000000002,
         "outcome": "matches_reference",
         "outcome_source": "scored",
         "training_residual_rmse": 0.02236067977499782
@@ -1241,8 +1264,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "871721b567db13dfae5087f5af9a70dcf0780d4688e5ec2fbb3458a20de954d3",
-      "fingerprint": "e97d55f28acbd5e8532dbc584720fa21b10302f08e12d9f77e01fa2d44615036",
+      "evidence_sha256": "0c7db2aa46a29763307589da053eeb94cd949cce9c996d9c461405066c99ecee",
+      "fingerprint": "cd71e03dda033efc7a3d2452954fffb0c272a5e370605058a5ce23569fe3286c",
       "manifest": {
         "acceptance": {
           "interval_discipline": "Full width bounded at half the synthetic bias magnitude to reject uninformative ranges.",
@@ -1356,8 +1379,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "2d84815af3aaa86b1deef8360cb68c1ff35862d6a6d8fad226fb8c1cf608e3f4",
-      "fingerprint": "db20dbb8237a2ac03f3303c65dae0d07334e13cd96e7b0bf8d593ab7178625f9",
+      "evidence_sha256": "38626489b5627b960951388c8df51dc4a582c9a7abddddf682e3abe93adc82d0",
+      "fingerprint": "27be2d5c2fb044807cbf036802a206a9a42c7725a233f4afeff67b58acbf9234",
       "manifest": {
         "acceptance": {
           "kind": "exact_match",
@@ -1456,8 +1479,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "8233932628cff2ea4f3937bd98e06497c7bcb3e66a82004729d50dac23055ebf",
-      "fingerprint": "60a5a909bd80506d9caaf2fe3ea95ddd85d76883d30689e1ae7ef365091aba86",
+      "evidence_sha256": "483cb3112fde2f655f450093f4d947bf4abbe837ca6821d2a1bb0213f5f45841",
+      "fingerprint": "f73a8308ab3390c4130c70bee2e8a977212ba0cce5957fc80c323462fd13dd0b",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1566,8 +1589,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "1fba2165984f1dc817faf053fe54f8db0bda331231766d71d7a34a64d573b371",
-      "fingerprint": "c40050c25d9e7a2f63ddbbffc782927d97e23d124d9e68757cd2b17a37923fa0",
+      "evidence_sha256": "86a20f691bd6fce0b9a1ce7853e1100aab3eee98d668582fba0cb6da302fdc44",
+      "fingerprint": "7d04ee0d6ab62c9aebf5c652f394e9c160da018bfd8c4bbff558374dcdcbd407",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1650,14 +1673,15 @@
         "revisions": {
           "binding": "8b0b336a0a8e87719db762c0fc2a910936583928426f94f996e7c5d3c208b6be",
           "evaluation": "01e917f4a5957de0c12f10351d7f21b710cbcc54c823a64a2f59016a832bb496",
-          "reference": "b5b9d1c234178e2fb57dcd8ed70d83fa6496204385edaab0d4193f216d265504",
+          "reference": "26d5484625dba740e05fa959f68844d5eff1a136cca3960c5c520740df3b3533",
           "sqi": "0fa3c829be2bc49bbf87d8f60b5898166cfbebe5a4ccea3f7abd68d916a0b6bd",
           "template": "372441196013529a4eed9ebf7e7c42163809c059c3a6dc068ff2f2bf4b8eaf25"
         },
         "separation": {
           "distinct_author": false,
           "distinct_specification": false,
-          "note": "Same contributor and estimand. Separate arithmetic path with no method imports or method output."
+          "note": "Same contributor and estimand. Separate arithmetic path with no method imports or method output. The signed Decimal sum is computed from the raw committed rows rather than from a generating model, so it shares no generating equations. Attribute added by the",
+          "shares_generating_equations": false
         },
         "split": {
           "group_by": null,
@@ -1683,8 +1707,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "b9c8cda8d740c72a2a007d28b85ec0e6538ff9e93a3b45670b1b6a74bd086cf1",
-      "fingerprint": "b0ec9dd04e0530e2daa200b0f58e65209f9aaae9ca641f820c482b5803b4ce60",
+      "evidence_sha256": "79e914452398d20dfce25aed64c5c9e48eacab38dc4234490e16ceb2a1d99ba6",
+      "fingerprint": "ca7c2391f596c6024d5f07316aeb171cddad1a9e68d2c7c47e1cfa63b67295d6",
       "manifest": {
         "acceptance": {
           "baseline": "training_target_mean",
@@ -1870,8 +1894,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "a53c56cea0d3832129f522818ddb22a35e1dc6e3cddc402d1c171ace3bc088b9",
-      "fingerprint": "27d2d14778ef92e45ebbf3af8753ac7cdd3d3c9737e982323d26f8352ca57e7c",
+      "evidence_sha256": "ce1d65e90702843e26c6ec662dc027ea7a7cc37f83290124c093d87575a05b98",
+      "fingerprint": "9f30f109a8c60a0b8a97c8e7663d57f9d18aa4875845269c2ea7061ebc804319",
       "manifest": {
         "acceptance": {
           "baseline": "training_target_mean",

@@ -7,6 +7,13 @@ walk an intervention and an RCA case end to end. Full generation is #30 and the
 tranches #205–#210, and a test caps the prototype at 64 runs so it cannot quietly grow
 into one.
 
+> **Regime: glucose-limited batch culture, not a sustained fed-batch.** Glucose supply
+> over the run is 56% of demand, viability falls to 61.8% by 72 h and viable-cell
+> density barely doubles before declining. Only the interface, isolation,
+> reproducibility and scoring mechanics are usable; no quantitative result transfers to
+> a real process. This is recorded machine-readably under `regime` in `protocol.yaml`.
+> See [the scientific review](https://github.com/lewiscelllabs/bioprocess-sq/pull/225#issuecomment-7647154007).
+
 **Nothing here has been scientifically accepted.** V1 governance is AI-assisted
 scientific critique plus maintainer design acceptance; the acceptance is outstanding,
 and formal human SME adjudication is deferred to V2. See
@@ -28,7 +35,8 @@ Dynamics come from #202: `scripts/check_corpus_mechanisms.py` supplies the balan
 equations and `benchmarks/synthetic/mechanism-design-v1/parameters.yaml` the
 parameters. The generator imports them rather than restating them, so a change there is
 visible here. The #202 volume, carbon and product residuals are **exactly zero** for
-every run, which is the evidence that the balance the references rest on closes.
+every run, which is the evidence that the balance the references rest on closes — it
+constrains bookkeeping, not the choice of mechanism or parameters.
 
 The FEED and MEDIA protocol is reused from the preserved pilot on
 `codex/55-shared-corpus-pilot` at `3b0ae2d`, and the `PW-*` pathway identifiers from
@@ -124,29 +132,82 @@ removed*. Its limitation is recorded too — the non-identifiability is partly a
 choice rather than a structural impossibility, which makes it a weaker control than the
 observational FEED case.
 
-## Independent reference derivations
+### SQI-0152 is not yet conforming, and this is the remaining #203 blocker
 
-`scripts/independent_reference.py` reaches the FEED contrast two ways that are not the
-generator's titer accumulator:
+The frozen instance reads: *"F01 failure preceded by feed deviation; rival sensor
+artifact; independent assay and randomized corrective trial fixture"*, and SQ-0151 asks
+which cause is best supported by **temporally ordered observations and independent
+evidence**. EVAL-0152 names three rubric legs: timing, independent measurement, and
+intervention contrast.
 
-| Route | Value (g/L) | Difference from generator |
+What this walkthrough actually has, and does not:
+
+| Required | Status |
+| --- | --- |
+| Rival sensor artifact | Present, crossed two and two with block and clone |
+| Independent assay | Present, the offline lactate route |
+| Intervention-contrast leg | **Absent** — no randomized corrective trial exists |
+| Temporal-evidence leg | **Absent** — the rubric uses no timing information |
+| Failure preceded by a *feed* deviation | **Mismatched** — the planted cause is a media preparation deviation, and no single run is designated F01 |
+
+A temporal leg was deliberately **not** added. The planted cause is a persistent stress
+floor, and once glucose collapses around 40 h the availability-driven stress term (0.86)
+swamps it, so the deviation is inert for the last third of the run: clean and deviated
+runs differ in viability by 61.8% against 61.7%. There is no temporal signature to key
+on, so a timing leg here would score a cause that announces itself only in titer, and
+would manufacture conformance rather than demonstrate it.
+
+Both missing legs need the same fixture change — a root cause with a metabolic
+fingerprint, which in this mechanism means a *feed* deviation rather than a stress floor,
+plus a small randomized corrective arm. That is tracked as an M3.1 follow-up and is the
+**remaining acceptance blocker for #203's manual checkpoint**, which is recorded as not
+met in the acceptance matrix.
+
+## Corroboration of the FEED reference, and what it is worth
+
+`scripts/reference_corroboration.py` — renamed from `independent_reference.py`, because
+the old name was the overclaim:
+
+| Route | Value (g/L) | What it is |
 | --- | --- | --- |
-| Generator counterfactual (each run under both arms) | +0.00379100 | — |
-| Mass-balance reconstruction via `PW-harvest-titer` | +0.00379100 | +2.3e-11 |
-| Lineage-stratified within-stratum differences | +0.00366320 | −1.3e-04 |
+| Generator counterfactual (each run under both arms) | +0.0037910 | Generator-held truth |
+| Mass-balance via `PW-harvest-titer` | +0.0037910 | **Mathematical consistency check** |
+| Lineage-stratified within-stratum differences | +0.0036632 | **Statistical cross-check** |
 
-The mass-balance route integrates a different quantity, shares no code path with the
-evaluated method and never reads its output, so **computational independence holds by
-construction**. The stratified route is computed from noisy analyst reads, so its
-small disagreement is measurement error; it doubles as a lineage-balance check.
+An earlier revision recorded the mass-balance route as a *separate implementation* and
+cited an agreement of 2.3e-11 g/L as evidence of independence. Both halves were wrong.
+The route re-implements the **same recurrence** — same Monod availability, stress, birth,
+death and productivity expressions, same parameters — differing only in accumulating
+product mass rather than reading the generator's titer accumulator. At matched
+integration step the two agree **bit-identically**; the 2.3e-11 was rounding in the
+recorded value plus summation order.
 
-**Authorship independence does not hold, and is not claimed.** The generator, the
-evaluated method and the independent derivation were written in one session by one
-agent. A shared conceptual error about the estimand would not be caught by their
-agreement. This is recorded on the reference itself —
-`separate_implementation.distinct_author: false`, and reference correctness as
-*partially supported* rather than supported — and it is the single strongest reason
-#203's manual checkpoint still needs a reviewer who wrote none of it.
+The figure was also meaningless in scale. Under step halving the same reference moves:
+
+| Step (h) | Reference contrast (g/L) |
+| --- | --- |
+| 0.25 | +0.0037910 |
+| 0.125 | +0.0037804 |
+| 0.0625 | +0.0037751 |
+| 0.03125 | +0.0037724 |
+
+So **discretisation uncertainty is 1.86e-05 g/L, 0.5% of the effect being certified and
+about 8e5 times the "agreement" cited.** That is 1.8% of the measurement standard error
+(1.04e-03 g/L), so it changes no scoring decision — but it bounds how precisely the
+reference may be quoted, which is why the recorded value is now `0.00379` and carries a
+`numerical_uncertainty` block.
+
+The lineage-stratified route is a genuine *statistical* cross-check: it uses the
+committed analyst reads rather than the generating equations, and it would diverge if
+the design were unbalanced on lineage. It is **not** a second noiseless oracle — it
+carries measurement error the counterfactual does not.
+
+**No check here is independent corroboration** in the sense the schema now defines:
+nothing determines the estimand without the generating model's equations. Authorship
+independence is absent too. Both are recorded on the reference, and
+`reference_correctness` is `partially_supported` as a result. The validator now enforces
+this: a reference may claim fully supported correctness only if something corroborates
+it that does not share the generating equations.
 
 ## Reproducing it
 
@@ -203,7 +264,13 @@ deterministic across builds.
    calibration offset that is the RCA rival cause.
 7. **Single-feature stand-ins** for what would be multi-feature modalities.
 8. **Authorship independence of the reference is absent**, as above.
-9. **Plot bytes are not portable.** The figures depend on the matplotlib build and the
+9. **The fixture is glucose limited**, as recorded under `regime` in `protocol.yaml`:
+   supply/demand 0.56, terminal viability 61.8%, aggregate fraction 6.0-6.8% against a
+   realistic 0.5-2%. Trajectory shapes are not qualitatively reasonable for viability or
+   growth, and the earlier claim that they were has been withdrawn.
+10. **No check corroborates a reference independently of the generating equations**, so
+    the four model-only references are `partially_supported` on correctness.
+11. **Plot bytes are not portable.** The figures depend on the matplotlib build and the
    fonts available, so they are regenerated rather than diffed in CI. Only the data is
    byte-reproducible across environments.
 

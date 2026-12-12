@@ -786,7 +786,9 @@ class ProjectionTest(unittest.TestCase):
         self.flat = json.dumps(self.projection, sort_keys=True)
 
     def test_projection_keys_stay_inside_the_whitelist(self):
-        allowed = set(PUBLIC_REFERENCE_FIELDS) | {"properties", "split_policy"}
+        allowed = set(PUBLIC_REFERENCE_FIELDS) | {
+            "properties", "split_policy", "corroboration", "numerical_uncertainty"
+        }
         for entry in self.projection["references"]:
             with self.subTest(reference=entry["id"]):
                 self.assertEqual(set(entry) - allowed, set())
@@ -852,6 +854,97 @@ class ProjectionTest(unittest.TestCase):
             precision = binding["parameters"].get("precision_requirement")
             if precision is not None:
                 self.assertNotIn(repr(precision), self.flat)
+
+
+class AuthoritativePropertiesTest(unittest.TestCase):
+    """references.yaml is authoritative for the three reference properties."""
+
+    def setUp(self):
+        self.documents = load_contracts()
+        self.references = self.documents["references.yaml"]["references"]
+
+    def test_every_property_carries_a_public_safe_basis(self):
+        for reference in self.references:
+            for name, prop in reference["properties"].items():
+                with self.subTest(reference=reference["id"], property=name):
+                    self.assertIn("basis", prop)
+                    self.assertNotEqual(
+                        " ".join(prop["basis"].split()),
+                        " ".join(prop["evidence"].split()),
+                    )
+
+    def test_basis_is_projected_and_evidence_is_not(self):
+        projection = public_projection(
+            self.documents["templates.yaml"], self.documents["references.yaml"]
+        )
+        flat = " ".join(json.dumps(projection).split())
+        for reference in self.references:
+            for prop in reference["properties"].values():
+                self.assertIn(" ".join(prop["basis"].split()), flat)
+                self.assertNotIn(" ".join(prop["evidence"].split()), flat)
+
+    def test_corroboration_distinguishes_the_three_kinds(self):
+        for reference in self.references:
+            with self.subTest(reference=reference["id"]):
+                self.assertIn("corroboration", reference)
+                for entry in reference["corroboration"]:
+                    if entry["kind"] == "independent_corroboration":
+                        self.assertFalse(entry["shares_generating_equations"])
+
+    def test_supported_correctness_requires_independent_corroboration(self):
+        for reference in self.references:
+            independent = any(
+                c["kind"] == "independent_corroboration"
+                for c in reference["corroboration"]
+            )
+            status = reference["properties"]["reference_correctness"]["status"]
+            with self.subTest(reference=reference["id"]):
+                if status == "supported":
+                    self.assertTrue(independent)
+
+    def test_model_only_references_are_not_fully_supported(self):
+        """The four whose truth exists only in the generating model."""
+        expected = {
+            "REF-feed-ate-randomized", "REF-feed-ate-observational",
+            "REF-media-root-cause", "REF-media-root-cause-censored",
+        }
+        downgraded = {
+            r["id"] for r in self.references
+            if r["properties"]["reference_correctness"]["status"] == "partially_supported"
+        }
+        self.assertEqual(downgraded, expected)
+
+    def test_corroboration_agreement_is_withheld_from_the_projection(self):
+        """An agreement note can state the reference value itself."""
+        projection = public_projection(
+            self.documents["templates.yaml"], self.documents["references.yaml"]
+        )
+        for entry in projection["references"]:
+            for item in entry.get("corroboration", []):
+                self.assertNotIn("agreement", item)
+
+    def test_units_agree_with_the_frozen_catalog_binding(self):
+        """Raised by #33: SQI-0005 specifies uM and the manifest said mg/L."""
+        instances = {
+            i["id"]: i for i in
+            yaml.safe_load((ROOT / "catalog/instances.yaml").read_text())["instances"]
+        }
+        for reference in self.references:
+            unit = reference["estimand"].get("unit")
+            if not unit:
+                continue
+            for instance_id in reference["instances"]:
+                frozen = (instances[instance_id].get("bindings") or {}).get("unit")
+                if frozen:
+                    with self.subTest(reference=reference["id"]):
+                        self.assertIn(frozen, unit)
+
+    def test_qualification_drift_is_reported_not_silently_dropped(self):
+        """The known QUAL-0099-CONFOUNDED disagreement must stay visible."""
+        result = run_validator(CONTRACT_DIR)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("QUAL-0099-CONFOUNDED", result.stdout)
+        self.assertIn("more permissive", result.stdout)
 
 
 class CoverageTest(unittest.TestCase):

@@ -20,7 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import independent_reference  # noqa: E402
+import reference_corroboration  # noqa: E402
 import run_template_pilot  # noqa: E402
 from evaluation_contract import load_contracts  # noqa: E402
 
@@ -94,6 +94,17 @@ class ReproducibilityTest(unittest.TestCase):
     def test_matplotlib_is_declared_as_a_dependency(self):
         requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
         self.assertIn("matplotlib", requirements)
+
+    def test_regime_is_machine_readable(self):
+        """A consumer must not be able to pick up the fixture without its regime."""
+        protocol = yaml.safe_load((PROTOTYPE / "protocol.yaml").read_text())
+        regime = protocol["regime"]
+        self.assertIn("glucose-limited", regime["classification"])
+        self.assertIn("fed-batch", regime["not_a"])
+        self.assertIn("0.56", regime["evidence"])
+        self.assertIn("61.8", regime["evidence"])
+        self.assertTrue(regime["consequences"])
+        self.assertIn("mechanics", regime["applicability"])
 
     def test_prototype_stays_small(self):
         """#204 caps this at a small integration prototype."""
@@ -333,14 +344,66 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertEqual(set(counts.values()), {2})
 
 
-class IndependentReferenceTest(unittest.TestCase):
-    def setUp(self):
-        self.report = independent_reference.report()
+class CorroborationTest(unittest.TestCase):
+    """What the corroboration checks are worth, stated as tests.
 
-    def test_mass_balance_route_agrees_with_the_generator(self):
-        """Two routes to the same estimand, one integrating a different quantity."""
+    The earlier revision of these tests asserted that a 2.3e-11 agreement demonstrated
+    independence. It demonstrated nothing: the routes share one recurrence.
+    """
+    def setUp(self):
+        self.report = reference_corroboration.report()
+
+    def test_mass_balance_route_is_a_consistency_check_not_corroboration(self):
+        """It shares the equations, so its agreement bounds arithmetic only."""
+        balance = self.report["mass_balance"]
+        self.assertEqual(balance["corroboration_kind"], "mathematical_consistency_check")
+        self.assertTrue(balance["shares_generating_equations"])
         delta = self.report["agreement"]["mass_balance_minus_generator"]
         self.assertLess(abs(delta), 1e-9)
+
+    def test_agreement_is_dwarfed_by_the_reference_numerical_uncertainty(self):
+        """The decisive check: the cited agreement was meaningless in scale."""
+        agreement = abs(self.report["agreement"]["mass_balance_minus_generator"])
+        numerical = self.report["discretisation_uncertainty"]["magnitude"]
+        self.assertGreater(numerical, 1e-5)
+        self.assertGreater(numerical / max(agreement, 1e-18), 1e4)
+
+    def test_discretisation_uncertainty_is_recorded_on_the_reference(self):
+        reference = next(
+            r for r in load_contracts()["references.yaml"]["references"]
+            if r["id"] == "REF-feed-ate-randomized"
+        )
+        recorded = reference["numerical_uncertainty"]
+        self.assertAlmostEqual(
+            recorded["magnitude"],
+            self.report["discretisation_uncertainty"]["magnitude"],
+            delta=2e-6,
+        )
+        self.assertEqual(recorded["units"], "g/L")
+        # The value must not be quoted more precisely than the uncertainty allows.
+        self.assertLessEqual(len(str(reference["value"]).split(".")[-1]), 5)
+
+    def test_no_check_is_independent_of_the_generating_model(self):
+        self.assertIn("Not supported", self.report["independence"]["from_generating_model"])
+        reference = next(
+            r for r in load_contracts()["references.yaml"]["references"]
+            if r["id"] == "REF-feed-ate-randomized"
+        )
+        self.assertNotIn("separate_implementation", reference)
+        self.assertEqual(reference["kind"], "held_back_truth")
+        kinds = {c["kind"] for c in reference["corroboration"]}
+        self.assertNotIn("independent_corroboration", kinds)
+        self.assertEqual(
+            reference["properties"]["reference_correctness"]["status"],
+            "partially_supported",
+        )
+
+    def test_stratified_route_is_a_statistical_cross_check(self):
+        """Useful, and not a second noiseless oracle."""
+        stratified = self.report["stratified"]
+        self.assertEqual(stratified["corroboration_kind"], "statistical_cross_check")
+        self.assertFalse(stratified["shares_generating_equations"])
+        self.assertIn("not a second noiseless oracle", stratified["note"])
 
     def test_stratified_route_agrees_within_measurement_error(self):
         """Computed from noisy reads, so it should be close but not identical."""
@@ -349,17 +412,7 @@ class IndependentReferenceTest(unittest.TestCase):
         self.assertGreater(abs(delta), 0.0)
 
     def test_authorship_independence_is_not_claimed(self):
-        """The honest limitation, and the reason a human reviewer is still needed."""
         self.assertIn("Not supported", self.report["independence"]["authorship"])
-        reference = next(
-            r for r in load_contracts()["references.yaml"]["references"]
-            if r["id"] == "REF-feed-ate-randomized"
-        )
-        self.assertFalse(reference["separate_implementation"]["distinct_author"])
-        self.assertEqual(
-            reference["properties"]["reference_correctness"]["status"],
-            "partially_supported",
-        )
 
     def test_literature_sources_are_recorded(self):
         """#204 permits literature-derived parameters only, with attribution."""
