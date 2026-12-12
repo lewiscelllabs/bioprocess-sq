@@ -36,7 +36,7 @@ class IntegratedReview(unittest.TestCase):
         self.assertIs(gate["production_authorized"], False)
         self.assertIs(gate["m4_evidence_authorized"], False)
         self.assertEqual(gate["corpus_freeze_owner"], 210)
-        self.assertTrue({203, 226, 227, 232} <= gate["outstanding"].keys())
+        self.assertTrue({203, 226, 227, 236} <= gate["outstanding"].keys())
         self.assertEqual(git("rev-parse", BASE["commit"] + "^{tree}"), BASE["tree"])
         self.assertEqual({item["pr"] for item in REPORT["components"]},
                          {212, 214, 215, 216, 217, 219, 221, 223, 224, 225})
@@ -53,7 +53,7 @@ class IntegratedReview(unittest.TestCase):
         integrated = REPORT["integrated"]
         revision = integrated["commit"]
         self.assertEqual(git("rev-parse", revision + "^{tree}"), integrated["tree"])
-        for role in ("policy", "explorer"):
+        for role in ("policy", "explorer", "correction", "architecture"):
             merge = integrated[role + "_merge"]
             git("merge-base", "--is-ancestor", merge, revision)
             self.assertIn(f"pull request #{integrated[role + '_pr']} ", git("show", "-s", "--format=%s", merge))
@@ -76,9 +76,55 @@ class IntegratedReview(unittest.TestCase):
             self.assertEqual(git("rev-parse", BASE["commit"] + ":" + path),
                              git("rev-parse", integrated["explorer_merge"] + ":" + path))
         adapter = git("show", integrated["explorer_merge"] + ":scripts/explorer_prototype.py")
-        self.assertIn(integrated["explorer_input_digest"], adapter)
-        self.assertNotEqual(integrated["sha256"]["benchmarks/evaluation/references.yaml"],
-                            REPORT["candidate"]["reference_sha256"])
+        self.assertIn(integrated["original_explorer_input_digest"], adapter)
+        original = git("rev-parse", integrated["explorer_merge"] + ":benchmarks/evaluation/references.yaml")
+        self.assertNotEqual(original, git("rev-parse", integrated["correction_merge"] +
+                                         ":benchmarks/evaluation/references.yaml"))
+
+    def test_merged_controls_and_typed_slice(self):
+        pin = REPORT["integrated"]
+        correction = REPORT["correction"]
+        merge = pin["correction_merge"]
+        self.assertEqual(git("rev-parse", merge + "^2"), correction["commit"])
+        for rev in (merge, correction["commit"]):
+            self.assertEqual(git("rev-parse", rev + "^{tree}"), correction["tree"])
+        for path, digest in correction["sha256"].items():
+            data = subprocess.check_output(["git", "show", merge + ":" + path], cwd=ROOT)
+            self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
+        typed = REPORT["parallel_evidence"]["architecture_232"]
+        revision = typed["merged_revision"]
+        self.assertEqual(revision, pin["architecture_merge"])
+        self.assertEqual(git("rev-parse", revision + "^2"), pin["architecture_head"])
+        self.assertEqual(git("rev-parse", revision + "^{tree}"), git("rev-parse", revision + "^2^{tree}"))
+        self.assertEqual(git("rev-parse", revision + ":benchmarks"), git("rev-parse", merge + ":benchmarks"))
+        self.assertEqual(pin["sha256"]["scripts/prototype_contract.py"],
+                         typed["sha256"]["scripts/prototype_contract.py"])
+        self.assertEqual(set(typed["resolved"]), {"PW-vcd-unit-alias", "PW-titer-assay-pair"})
+        self.assertEqual(set(typed["unavailable"]), {"PW-harvest-titer", "PW-rna-as-secretion-proxy"})
+        fingerprints = "".join(pin["sha256"][path] for path in pin["explorer_inputs"])
+        self.assertEqual(hashlib.sha256(fingerprints.encode("ascii")).hexdigest(), pin["explorer_input_digest"])
+        self.assertIn(pin["explorer_input_digest"], git("show", pin["commit"] + ":scripts/explorer_prototype.py"))
+        for path in ("catalog", "benchmarks/synthetic/coverage-v1", "benchmarks/synthetic/entity-design-v1",
+                     PILOT.rstrip("/"), "benchmarks/qualifications.yaml"):
+            self.assertEqual(git("rev-parse", pin["commit"] + ":" + path), git("rev-parse", BASE["commit"] + ":" + path))
+
+    def test_merged_execution_and_control_populations(self):
+        def read(path):
+            return git("show", REPORT["integrated"]["commit"] + ":" + path)
+
+        fixtures = "benchmarks/evaluation/fixtures/"
+        rows = list(csv.DictReader(read(fixtures + "censored-forecast/runs.csv").splitlines()))
+        self.assertEqual(sum(row["split"] == "test" for row in rows), 40)
+        # Historical defect only. Never require newer controls to retain these differences.
+        clear, ambiguous = [
+            {row["run"]: row for row in csv.DictReader(read(fixtures + "rca-investigation/" + name).splitlines())}
+            for name in ("clear.csv", "ambiguous.csv")
+        ]
+        self.assertEqual(clear.keys(), ambiguous.keys())
+        self.assertEqual(sum(row["cohort"] == "corrective" for row in clear.values()), 8)
+        for field, count in (("titer_hplc", 12), ("corrective_action", 4)):
+            self.assertEqual(sum(row[field] != ambiguous[k][field] for k, row in clear.items()), count)
+        self.check_pilots(read)
 
     def test_denominators_and_priority(self):
         pin = json.loads(snapshot(BASE["portfolio_pin"]))
@@ -106,6 +152,9 @@ class IntegratedReview(unittest.TestCase):
                          [("association", 19.31), ("optimization", 16.13), ("characterization", 15.57)])
 
     def test_pilot_overlap_failures_and_qualification_scope(self):
+        self.check_pilots(snapshot)
+
+    def check_pilots(self, snapshot):
         template = json.loads(snapshot("benchmarks/template_pilot_results.json"))
         runner = json.loads(snapshot("benchmarks/execution/execution.json"))["records"]
         first = {r["binding"]: r["instance"] for r in template}
