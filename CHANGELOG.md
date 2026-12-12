@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Revalidate and extend the pinned V1 shared-study design, with sequencing sensitivities and a Benchmark Explorer coverage view (#200).
 - Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
 - Add the joint evaluation and reference contract at interface revision 0.2.0 for #49 and #203: reusable evaluation templates with typed, zoned inputs and bindings; a reference manifest recording reference correctness, computational independence and estimand identifiability separately with evidence, assumptions and uncertainty; deliberately non-identifiable cases with insufficient-evidence outcomes; multiple evaluation contexts per SQI that do not inflate coverage; a content digest of the frozen V1 portfolio; a public projection with tested redaction; and an executable pilot running three instances through one template by configuration alone.
 

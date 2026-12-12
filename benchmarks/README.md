@@ -2,6 +2,13 @@
 
 Synthetic fixtures, documented expected outputs, reproducible evaluation procedures and results. Experimental datasets should be referenced with provenance and access conditions. Synthetic correctness does not establish real-world scientific validity.
 
+## V1 shared-study design
+
+The [V1 coverage design](../docs/shared-corpus-coverage.md) links each frozen
+SQI and EVAL to its proposed study or design fixture, reference requirements
+and limitations. Open **Shared-study coverage plan** in Benchmark Explorer
+to inspect those assignments alongside the separate dataset evidence view.
+
 ## Benchmark Explorer manifests and evidence
 
 The optional dataset metadata in [datasets.yaml](datasets.yaml) describes this
