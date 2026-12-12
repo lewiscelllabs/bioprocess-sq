@@ -4,6 +4,7 @@ import unittest
 
 from scripts.validate_corpus_interfaces import load_yaml
 from scripts.validate_multimodal_entities import (
+    BROWSE_BYTES,
     BROWSE_LIMIT,
     EXAMPLE,
     available_assays,
@@ -98,6 +99,17 @@ class MultimodalEntityTests(unittest.TestCase):
         self.assertEqual(projection["counts"]["matrices"], 102)
         self.assertEqual(projection["rows"]["assays"][0]["aliquot"], "Q1")
         self.assertLess(len(payload.encode()), load_yaml(EXAMPLE / "budget.yaml")["caps"]["max_public_projection_bytes"])
+
+    def test_projection_worst_case_identifier_lengths(self):
+        for i in range(25):
+            key = f"x{i:02d}" + "x" * 61
+            for table in ("studies", "cohorts", "arms", "runs", "samples", "aliquots", "assays"):
+                row = {field: key for field in next(iter(self.tables[table].values()))}
+                self.tables[table][key] = row
+            self.tables["matrices"][key] = {"modality": key, "assay_ids": [key] * 100, "feature_ids": [key]}
+        payload = browse_projection(self.doc)
+        self.assertLessEqual(len(json.dumps(payload).encode()), BROWSE_BYTES)
+        self.assertLessEqual(len(payload["rows"]["matrices"][0]["assay_ids"]), 4)
 
     def test_budget_envelope(self):
         budget = load_yaml(EXAMPLE / "budget.yaml")

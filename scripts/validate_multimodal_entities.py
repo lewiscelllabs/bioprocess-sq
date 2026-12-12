@@ -17,6 +17,8 @@ LOCAL_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}")
 RESTRICTED = re.compile(r"(?i)oracle[/\\]|\b(?:ref|bind)-[a-z0-9]")
 BROWSE_TABLES = ("studies", "cohorts", "arms", "runs", "samples", "aliquots", "assays", "matrices")
 BROWSE_LIMIT = 25
+BROWSE_BYTES = 32768
+MATRIX_ASSAY_LINKS = 4
 
 
 def number(value):
@@ -196,6 +198,7 @@ def validate_register(register, doc, dictionary):
         for column in definition["columns"]
     )
     seen = set()
+    target_closures = {}
     for pathway in register["pathways"]:
         label = pathway["id"]
         if label in seen:
@@ -211,6 +214,8 @@ def validate_register(register, doc, dictionary):
         unresolved = semantic | reporting | set(route) | {target}
         if unresolved - identifiers:
             errors.append(f"{label}: unknown corpus identifier {sorted(unresolved - identifiers)}")
+        if semantic != target_closures.setdefault(target, semantic):
+            errors.append(f"{label}: paths to the same target disagree on semantic closure")
         if target not in semantic or not reporting <= semantic:
             errors.append(f"{label}: invalid target or reporting closure")
         if any(len(set(values)) != len(values) for values in closure.values()):
@@ -218,6 +223,8 @@ def validate_register(register, doc, dictionary):
         kind = pathway["kind"]
         if kind in ("equivalent_representation", "independent_measurement") and not set(route) <= semantic:
             errors.append(f"{label}: same-information route omitted from semantic closure")
+        if kind == "derived_reconstruction" and not set(route) & semantic:
+            errors.append(f"{label}: no reconstruction input is cut by semantic closure")
         rationale = pathway["rationale"]
         if rationale["basis"] == "literature_supported" and not rationale.get("citation"):
             errors.append(f"{label}: literature rationale needs a citation")
@@ -242,9 +249,9 @@ def browse_projection(doc):
             if table == "matrices":
                 item.update(modality=row["modality"], assay_count=len(row["assay_ids"]),
                             feature_count=len(row["feature_ids"]),
-                            assay_ids=row["assay_ids"][:BROWSE_LIMIT])
+                            assay_ids=row["assay_ids"][:MATRIX_ASSAY_LINKS])
             rows[table].append(item)
-    return {
+    result = {
         "projection_version": "0.1.0",
         "status": doc["status"],
         "catalog_pin": doc["catalog_pin"],
@@ -252,6 +259,11 @@ def browse_projection(doc):
         "counts": {table: len(tables[table]) for table in BROWSE_TABLES},
         "rows": rows,
     }
+    while len(json.dumps(result).encode()) > BROWSE_BYTES:
+        result["page_size"] -= 1
+        for page in rows.values():
+            del page[result["page_size"]:]
+    return result
 
 
 def validate_artifacts(example=EXAMPLE):
@@ -262,6 +274,11 @@ def validate_artifacts(example=EXAMPLE):
         return errors
     register = load_yaml(example / "derivation-register.yaml")
     errors.extend(validate_register(register, doc, dictionary))
+    budget = load_yaml(example / "budget.yaml")
+    if budget["caps"]["max_public_projection_bytes"] != BROWSE_BYTES:
+        errors.append("browse byte budget differs from the implementation")
+    if budget["caps"]["max_public_records_per_table"] != BROWSE_LIMIT:
+        errors.append("browse page budget differs from the implementation")
     manifest = load_yaml(example / "design-manifest.yaml")
     if any(manifest[key] != doc[key] for key in ("corpus_id", "catalog_pin", "schema_version", "configuration")):
         errors.append("design manifest version, pin, corpus or config mismatch")
