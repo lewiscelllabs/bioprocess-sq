@@ -18,6 +18,7 @@ from explorer_corpus import build_corpus
 from explorer_disclosure import public_plan
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import REDACTED_QUESTION_KEY, build_benchmark_index
+from shared_study_coverage import public_projection
 from generate_catalog_summary import CATALOG, group_instances, load_catalog
 
 ROOT = CATALOG.parent
@@ -171,6 +172,7 @@ def main():
                 index["review_intake_repo"] = args.review_intake_repo
         messages = load_messages(SOURCES / "messages.yaml")
         index["benchmark"] = build_benchmark_index(ROOT, index["questions"], messages=messages)
+        index["benchmark"]["shared_study_plan"] = public_projection(ROOT)
         if not args.lexical_only:
             try:
                 cache = None

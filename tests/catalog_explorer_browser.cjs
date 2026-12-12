@@ -43,6 +43,44 @@ async function assertContributionLinks(page) {
     await page.setViewportSize({width: 390, height: 850});
 }
 
+async function assertSharedStudyPlan(page, plan) {
+    const section = page.locator("#benchmark-shared-study-plan");
+    if (!plan) {
+        assert(!await section.isVisible());
+        return;
+    }
+    const {catalog_pin: pin, mappings} = plan;
+    await section.getByText("Shared-study coverage plan", {exact: true}).click();
+    assert.match(await section.locator("#benchmark-plan-pin").textContent(), new RegExp(pin.commit.slice(0, 7)));
+    const count = section.locator("#benchmark-plan-count");
+    assert.equal(await count.textContent(), `${pin.questions} of ${pin.questions} canonical SQs · ${pin.instances} of ${pin.instances} SQIs`);
+    assert.equal(await section.locator("#benchmark-plan-rows details").count(), 12);
+    await section.getByRole("button", {name: "Show more"}).click();
+    assert.equal(await section.locator("#benchmark-plan-rows details").count(), 24);
+
+    const status = section.getByLabel("Mapping status");
+    await status.selectOption("unsupported");
+    const gaps = mappings.filter(row => row.mapping_status === "unsupported");
+    assert.equal(await section.locator("#benchmark-plan-rows details").count(), gaps.length);
+    const first = gaps[0];
+    const record = section.locator("#benchmark-plan-" + first.sqi_id);
+    await record.locator("summary").click();
+    assert(await record.getByText(first.unsupported_condition, {exact: true}).isVisible());
+    assert.match(await record.getByRole("link", {name: first.eval_id}).getAttribute("href"), new RegExp(pin.commit));
+    await section.getByLabel("Study family").selectOption(first.study);
+    await section.getByLabel("Objective").selectOption(first.objective);
+    await section.getByLabel("Domain").selectOption(first.domains[0]);
+    assert(await record.isVisible());
+    assert.equal(await section.locator("progress").last().getAttribute("max"), String(pin.instances));
+    await status.selectOption("partial");
+    assert(await section.getByText("No matching study assignments.").isVisible());
+    assert(!await section.getByRole("button", {name: "Show more"}).isVisible());
+    await page.setViewportSize({width: 320, height: 850});
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.setViewportSize({width: 390, height: 850});
+    await section.getByText("Shared-study coverage plan", {exact: true}).click();
+}
+
 async function assertCoverageMatrix(page, index) {
     const matrix = page.getByRole("region", {name: "Scrollable objective by domain coverage"});
     const table = matrix.getByRole("table");
@@ -632,6 +670,7 @@ async function test() {
         assert.equal(await benchmark.locator(".benchmark-dataset").count(), 12);
         assert.equal(await benchmark.locator("#benchmark-results > [id^=benchmark-EVAL]").count(), 0);
         await assertBenchmarkOverview(page, index);
+        await assertSharedStudyPlan(page, index.benchmark.shared_study_plan);
         const matrix = benchmark.getByRole("region", {name: "Benchmark coverage matrix"});
         await benchmark.getByLabel("Coverage level").selectOption("sqi");
         const covered = matrix.locator(".benchmark-covered").first();
@@ -650,7 +689,7 @@ async function test() {
         assert.equal(await benchmark.locator("#benchmark-results > details").count(), 24);
         await benchmark.getByRole("button", {name: "Datasets", exact: true}).click();
         await benchmark.getByRole("button", {name: "Clear filters"}).click();
-        await benchmark.getByLabel("Family").selectOption("Media and feed interventions");
+        await benchmark.locator("#benchmark-filters").getByLabel("Family").selectOption("Media and feed interventions");
         assert.match(await benchmark.locator("#benchmark-count").textContent(), /[1-9] matching datasets/);
         await benchmark.getByRole("button", {name: "Clear filters"}).click();
         await benchmarkSearch.fill("peak viable-cell density");

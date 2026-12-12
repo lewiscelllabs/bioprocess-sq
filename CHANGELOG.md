@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Revalidate and extend the pinned V1 shared-study design, with sequencing sensitivities and a Benchmark Explorer coverage view (#200).
 - Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
 
 - Separate frozen V1 study contexts from live catalog and review evidence in both Explorers, with bounded previews and public disclosure tests (#213).
