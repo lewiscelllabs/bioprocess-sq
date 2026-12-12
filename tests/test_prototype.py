@@ -57,6 +57,41 @@ class ReproducibilityTest(unittest.TestCase):
             with self.subTest(check=name):
                 self.assertLessEqual(abs(float(value)), 1e-12)
 
+    def test_generation_degrades_without_matplotlib(self):
+        """Plot rendering is the only step that needs matplotlib.
+
+        Data generation must not depend on it: with the module blocked the generator
+        still writes every data artifact, leaves the committed plots untouched, and
+        exits cleanly. Verified by blocking the import in a subprocess rather than by
+        trusting the try/except to be reachable.
+        """
+        harness = (
+            "import sys, runpy\n"
+            "class Blocker:\n"
+            "    def find_spec(self, name, path=None, target=None):\n"
+            "        if name.split('.')[0] == 'matplotlib':\n"
+            "            raise ModuleNotFoundError(\"No module named 'matplotlib'\")\n"
+            "        return None\n"
+            "sys.meta_path.insert(0, Blocker())\n"
+            "sys.argv = ['scripts/generate_prototype.py']\n"
+            "runpy.run_path('scripts/generate_prototype.py', run_name='__main__')\n"
+        )
+        before = {
+            path: path.read_bytes() for path in sorted((PROTOTYPE / "plots").glob("*.svg"))
+        }
+        self.assertTrue(before, "there should be committed plots to leave alone")
+        result = subprocess.run(
+            [sys.executable, "-c", harness], capture_output=True, text=True, cwd=ROOT
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("matplotlib is unavailable", result.stderr)
+        for path, payload in before.items():
+            self.assertEqual(path.read_bytes(), payload, f"{path.name} was modified")
+
+    def test_matplotlib_is_declared_as_a_dependency(self):
+        requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertIn("matplotlib", requirements)
+
     def test_prototype_stays_small(self):
         """#204 caps this at a small integration prototype."""
         manifest = yaml.safe_load((PROTOTYPE / "manifest.yaml").read_text())

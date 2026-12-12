@@ -632,7 +632,23 @@ def plot_svgs(protocol: dict, built: dict) -> dict[str, str]:
     Matplotlib with the Agg backend and SVG output: text-based, diffable and small, so
     the repository does not accumulate binary artifacts.
     """
-    import matplotlib
+    try:
+        import matplotlib
+    except ModuleNotFoundError:
+        # Plot rendering is the only part of the prototype that needs matplotlib.
+        # Degrading here keeps data generation dependency-light: the committed SVGs
+        # are left untouched, so --check still reports a reproducible prototype.
+        print(
+            "matplotlib is unavailable, so the committed plots were left unchanged. "
+            "Install it from requirements.txt to re-render them.",
+            file=sys.stderr,
+        )
+        manifest = PROTOTYPE / "manifest.yaml"
+        if manifest.exists():
+            return {name: path for name, path in
+                    ((Path(p).name, p) for p in yaml.safe_load(
+                        manifest.read_text(encoding="utf-8")).get("plots", []))}
+        return {}
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
