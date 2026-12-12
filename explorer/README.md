@@ -95,6 +95,10 @@ Share a fragment such as `#benchmark-fixture-SQI-0001` or
 The same build command and **Catalog validation** artifact include this view.
 See the [benchmark manifest and evidence guide](../benchmarks/README.md) for
 data access, provenance, and how to refresh results after changing inputs.
+In an evaluation, expand **Scientific qualification evidence** to review the
+pinned dataset/SQI pairing, criteria, diagnostics, and separate human review
+status. The same read-only evidence appears in Scientific Review packets.
+See the [qualification rubric](../docs/benchmark-qualification.md).
 
 The dashboard starts with dataset types, family bars and a switchable SQ /
 SQI coverage matrix. The numerator counts catalog questions with an

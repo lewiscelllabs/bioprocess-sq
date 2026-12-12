@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Add scoped scientific qualification records, diagnostics and Explorer evidence for the 25 benchmark fixtures and linked FEED pilot (#32).
+
 - Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
 
 - Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.

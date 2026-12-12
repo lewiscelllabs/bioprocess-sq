@@ -666,6 +666,23 @@ async function test() {
         await page.locator("#SQI-0001").getByRole("link", {name: "Inspect benchmark evidence"}).click();
         const directEvaluation = benchmark.locator("#benchmark-EVAL-0001[open]");
         assert.match(await directEvaluation.textContent(), /Synthetic test passed/);
+        if (index.benchmark.qualification) {
+            const legacy = directEvaluation.locator(".benchmark-qualification-records");
+            await legacy.locator(":scope > summary").click();
+            await legacy.getByText(/QUAL-0001-FIXTURE .* Qualified for stated scope/).click();
+            assert(await legacy.getByText("Human scientific review", {exact: true}).isVisible());
+            assert(await legacy.getByText("Pending", {exact: true}).isVisible());
+            await legacy.getByText("Review criteria", {exact: true}).click();
+            assert(await legacy.getByText(/Independent experimental units · Supported/).isVisible());
+            await page.goto(url + "#benchmark-EVAL-0099");
+            const stub = page.locator("#benchmark-EVAL-0099[open] .benchmark-qualification-records");
+            await stub.locator(":scope > summary").click();
+            assert(await stub.getByText(/QUAL-0099-FEED .* Unsuitable/).isVisible());
+            await stub.getByText(/QUAL-0099-CONFOUNDED .* Qualified for stated scope/).click();
+            assert(await stub.getByText("Insufficient evidence", {exact: true}).isVisible());
+            await stub.locator(":scope > details[open]").getByText("Review criteria", {exact: true}).click();
+            assert(await stub.getByText("Estimand identifiability · Unsupported", {exact: true}).isVisible());
+        }
         await page.setViewportSize({width: 320, height: 850});
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.goto(url + "#benchmark-fixture-SQI-0004");
