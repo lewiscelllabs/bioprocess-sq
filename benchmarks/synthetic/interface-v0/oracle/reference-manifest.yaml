@@ -95,6 +95,7 @@ references:
     value_source: The generator's planted effect, held back from the analyst view.
     deliberately_non_identifiable: true
     expected_result: insufficient_evidence
+    withholding: latent_parameter
     oracle_artifact: benchmarks/synthetic/interface-v0/oracle/planted-effects.yaml
     properties:
       reference_correctness:
@@ -135,6 +136,7 @@ references:
     value_source: Censoring intervals derived from observations after day 3 that are
       withheld from the analyst view.
     expected_result: matches_reference
+    withholding: unit_partition
     properties:
       reference_correctness:
         status: partially_supported

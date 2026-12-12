@@ -1,0 +1,9 @@
+run,study,assignment_mechanism,arm,formulation,preparation_block,campaign,clone,lineage,passage,titer_hplc,titer_probe,aggregate_fraction,lactate_probe_final,lactate_ref_final,transcript_rna,vcd_final,vcd_million_ml,split
+FC3-O01,FEED_OBS,observational,early,,,FC3,CL-B,LN-P34,34,0.033302,0.031863,0.058616,5.730395,5.799298,0.435777,0.91394,0.91394,development
+FC3-O02,FEED_OBS,observational,early,,,FC3,CL-A,LN-P12,12,0.038804,0.03793,0.061173,5.615609,5.870506,0.441616,0.958541,0.958541,development
+FC3-O03,FEED_OBS,observational,early,,,FC3,CL-B,LN-P34,34,0.033081,0.032906,0.056721,6.042971,6.020961,0.443665,0.899553,0.899553,development
+FC3-O04,FEED_OBS,observational,early,,,FC3,CL-A,LN-P12,12,0.037693,0.035875,0.06421,6.405205,5.88722,0.432473,0.962357,0.962357,development
+FC3-O05,FEED_OBS,observational,late,,,FC3,CL-B,LN-P34,34,0.029772,0.030687,0.060205,3.681135,3.557329,0.324907,0.894002,0.894002,development
+FC3-O06,FEED_OBS,observational,late,,,FC3,CL-A,LN-P12,12,0.033006,0.032332,0.061158,3.287074,3.735611,0.331762,0.986176,0.986176,development
+FC3-O07,FEED_OBS,observational,late,,,FC3,CL-B,LN-P34,34,0.029167,0.030858,0.063765,3.910245,3.426682,0.323393,0.9409,0.9409,development
+FC3-O08,FEED_OBS,observational,late,,,FC3,CL-A,LN-P12,12,0.033044,0.034552,0.061209,3.740399,3.622294,0.301811,0.935602,0.935602,development

@@ -12,7 +12,7 @@ def paired_interval(bundle):
     rng = np.random.default_rng(bundle.options["seed"])
     draws = rng.choice(differences, (bundle.options["draws"], len(differences))).mean(axis=1)
     bounds = np.quantile(draws, [0.025, 0.975])
-    return MethodResult({}, 0.0, float(differences.mean()), interval=bounds.tolist())
+    return MethodResult({}, 0.0, float(differences.mean()), interval=tuple(bounds.tolist()))
 
 
 def enriched_group(bundle):

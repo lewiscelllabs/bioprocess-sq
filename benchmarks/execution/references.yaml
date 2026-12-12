@@ -96,6 +96,7 @@ references:
   family: screening
   instances: [SQI-0122]
   kind: held_out_observations
+  withholding: unit_partition
   estimand: *screen
   design: observational_cohort
   value_source: Locked harvest_qp labels indexed by test clone. Split sampled without replacement with Python seed 42.

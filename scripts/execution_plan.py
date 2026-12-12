@@ -18,6 +18,14 @@ REPORT = DIRECTORY / "execution.json"
 CODE = ("execution_plan", "execution_worker", "execution_methods", "evaluation_contract",
         "evaluation_templates", "evaluation_fixtures", "transfer_reference", "run_template_pilot",
         "validate_evaluation_contract", "run_evaluations", "benchmark_evidence", "catalog_yaml", "benchmark_qualification")
+# #221 bindings selected for this replay. The joint catalog also drives the
+# separate #204 prototype. New upstream bindings need explicit admission here.
+SHARED_BINDINGS = {
+    "BIND-0001-primary", "BIND-0002-primary", "BIND-0003-primary", "BIND-0004-primary",
+    "BIND-0005-primary", "BIND-0008-primary", "BIND-0008-censored-origin",
+    "BIND-0009-primary", "BIND-0013-primary",
+}
+
 # Explicit design times (sample, available), days for forecasts, stages for screening.
 CLOCKS = {
     "SQI-0008": {"day0_lactate": (0, 0), "day3_lactate": (3, 3), "day5_lactate": (5, 5)},
@@ -42,6 +50,11 @@ def selection():
         errors = schema_errors(docs)
         if errors:
             raise ValueError(errors)
+    shared = base["templates.yaml"]["bindings"]
+    selected = [b for b in shared if b["id"] in SHARED_BINDINGS]
+    if {b["id"] for b in selected} != SHARED_BINDINGS:
+        raise ValueError("Missing shared execution binding")
+    base["templates.yaml"]["bindings"] = selected
     for name, groups in (("templates.yaml", ("templates", "bindings")),
                          ("references.yaml", ("references", "families"))):
         for key in groups:

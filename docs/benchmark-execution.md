@@ -4,6 +4,13 @@ This is the small-fixture runner for [#33](https://github.com/lewiscelllabs/biop
 It consumes the [0.3.0 contract](evaluation-contract.md) at #221 plus
 [additional bindings](../benchmarks/execution/templates.yaml) and
 [references](../benchmarks/execution/references.yaml) in the same format.
+The shared registry also supports the [#204 prototype](prototype-v1.md).
+After #225, `run_template_pilot.py` runs the original nine shared contexts
+plus four intervention and RCA walkthroughs. This runner explicitly selects
+the original nine and six #33 contexts. The coverage table below is scoped
+to this selection and the legacy fixtures. It excludes the four separate
+prototype walkthroughs.
+
 The [execution record](../benchmarks/execution/execution.json) has its own
 [schema](../schemas/execution.schema.json), version 1.0.0. All records are synthetic.
 V1 uses AI-assisted scientific critique and maintainer design acceptance.

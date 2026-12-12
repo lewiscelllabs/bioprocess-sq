@@ -33,7 +33,10 @@ def invoke(method, bundle):
             input=json.dumps([method, asdict(bundle)], allow_nan=False), text=True,
             capture_output=True, check=True, timeout=30, cwd=work, env=WORKER_ENV,
         )
-    return MethodResult(**json.loads(run.stdout))
+    answer = json.loads(run.stdout)
+    if answer.get("interval") is not None:
+        answer["interval"] = tuple(answer["interval"])
+    return MethodResult(**answer)
 
 
 def ranks(values):
