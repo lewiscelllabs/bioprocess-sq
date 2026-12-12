@@ -92,6 +92,12 @@ statistics where available. Open the related SQI from its evaluation detail.
 Share a fragment such as `#benchmark-fixture-SQI-0001` or
 `#benchmark-EVAL-0001` with a copy of the same hosted or offline explorer.
 
+Open **Shared-study coverage plan** for the frozen V1 proposal. The filters
+show planned, partial and unsupported assignments with pinned SQI and EVAL
+links. Historical fixture evidence is labeled separately from the shared-study
+design. The [coverage design](../docs/shared-corpus-coverage.md) documents
+the scientific rationale and the review checkpoint.
+
 The same build command and **Catalog validation** artifact include this view.
 See the [benchmark manifest and evidence guide](../benchmarks/README.md) for
 data access, provenance, and how to refresh results after changing inputs.

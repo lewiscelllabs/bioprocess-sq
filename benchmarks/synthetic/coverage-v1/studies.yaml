@@ -1,0 +1,287 @@
+version: 0.2.0
+catalog_pin_source: benchmarks/synthetic/interface-v0/corpus-manifest.yaml
+recovered_from:
+  coverage_commit: 36fa2f704e5a037410da6559f3c09c6a1d24b4b7
+  pilot_commit: 3b0ae2d8925ae4bea57f4d1de0c4e5aec853f763
+  catalog_commit: 3c56f45b1c406a81ca28f75d1e4b554846813a81
+reference_requirements:
+  calculation:
+    correctness: Reconcile the independently calculated answer to the declared eligible population, units, boundaries, estimand and uncertainty.
+    independence: Compute with a separately specified implementation on frozen eligible observations, with tie and missingness rules fixed.
+    identifiability: Verify observations and support suffice for the stated calculation or association.
+    unsupported_if: Required observations, comparison support or boundary terms are absent.
+  planted_effect:
+    correctness: Match the assigned-arm estimand and population and distinguish simulator expectation from its realized estimate.
+    independence: Derive using an independent calculation or held-back synthetic mechanism and validate the realized contrast independently.
+    identifiability: Check assignment level, support, interference and any additional causal assumptions from analyst-visible evidence.
+    unsupported_if: Assignment, overlap, independent replication or causal evidence required by the estimand is missing.
+  heldout:
+    correctness: Check outcome timing, endpoint definitions, censoring and comparable target populations.
+    independence: Seal validation outcomes and freeze comparators and preprocessing without looking at test labels.
+    identifiability: Check input availability, eligible target support and disjoint grouped splits.
+    unsupported_if: Complete grouped holdouts, eligible released inputs or independently scored outcomes are absent.
+  orthogonal:
+    correctness: Check the independent measurement or adjudication against the same target, unit and time window, including uncertainty.
+    independence: Use blinded or separately produced evidence and document shared sources of measurement error.
+    identifiability: Check that the measurements discriminate the eligible target states or explanations and allow unresolved cases.
+    unsupported_if: The candidate method is its own reference, or the evidence does not discriminate the intended alternatives.
+  model_oracle:
+    correctness: Check frozen inputs, estimand and feasible set, including ties, empty sets and uncertainty.
+    independence: Use independently derived analytic, enumerated or graph reference without evaluated-method internals.
+    identifiability: Establish which features of the declared design or modeled action set the analyst can identify.
+    unsupported_if: Candidate support, validated assumptions or independent model/design results are absent.
+  deferred:
+    correctness: Require a separately governed fit-for-estimand endpoint and error assessment.
+    independence: Require a separately governed independent reference contract.
+    identifiability: Review the intended design under separate product-specific qualification.
+    unsupported_if: The product-specific endpoint, design and reference contract remain outside the current approved scope.
+status: proposed-design
+control_cases:
+  - {id: MEDIA-EQUIVALENCE-BOUNDARY, sqi: SQI-0286, kind: negative, condition: Fully supported weighted contrast outside the locked margin, expected: no_equivalence}
+  - {id: FEED-DILUTION-ONLY, sqi: SQI-0264, kind: 'null', condition: A concentration drop from volume change with no reversal in signed net exchange, expected: no_reversal}
+  - {id: OMICS-SERIAL-NULL, sqi: SQI-0261, kind: 'null', condition: Serial profiles carry no incremental held-out signal given the eligible comparator information, expected: no_increment}
+  - {id: OMICS-EXCHANGE-ONLY, sqi: SQI-0230, kind: non_identifiable, condition: Distinct intracellular mechanisms yield the same observable exchange trajectory without tracer evidence, expected: insufficient_evidence}
+  - {id: RCA-LOT-ALIASED, sqi: SQI-0242, kind: non_identifiable, condition: The candidate lot lineage is inseparable from campaign in the analyst view, expected: insufficient_evidence}
+  - {id: PERF-DEATH-NO-LYSIS, sqi: SQI-0266, kind: non_identifiable, condition: No independent lysis estimate or credible bounds despite complete dead-cell counts, expected: insufficient_evidence}
+studies:
+  FEED:
+    title: Assigned feeding and fed-batch run histories
+    launch: expand-pilot
+    independent_units: [run, campaign]
+    core_data: Run and campaign IDs, feed assignment and actual events, VCD, viability, harvest titer, and a phosphate follow-up subset with assay release times.
+    joins:
+      RCA: Share compatible pre-failure process histories and protect adjudication from analyst inputs.
+      LINEAGE: Seed train and clone supply linked inception history.
+      LOTS: Record realized lots and preparation IDs.
+    panels:
+      core: Feed-timing trial, routine fed-batch trajectories and prospective campaign holdouts.
+      assay-bridge: Shared aliquots measured both by the candidate sensor and independent reference method.
+      delivery-mode: Separate matched delivery-mode arms at comparable total feed.
+      depletion-followup: Richer endpoint-specific follow-up with censor bounds and late harvest where applicable.
+      formulation: Matched feed formulations with fixed basal recipe and timing.
+      growth-state: Timed culture histories with independent growth-phase labels.
+      harvest-window: Matched harvest-time cohorts or validated recovery estimates.
+      schedule-grid: Tested and overlapping feed schedule alternatives plus controlled contrasts where specified.
+      inventory-balance: Volume-changing events and removals with measured inventory boundaries and timed mass or cell-number records.
+      adaptive-policy: Prospectively assigned adaptive rules using a common decision clock, availability and feasible action bounds.
+      harvest-policy: Independent sequential and fixed stopping-policy arms with a shared abort rule and terminal quality assay.
+  MEDIA:
+    title: Blocked media formulation and same-product clone comparison
+    launch: expand-pilot
+    independent_units: [run, preparation_block, clone]
+    core_data: Crossed clone, formulation and preparation blocks, common incumbent and feed, serial VCD and viability, harvest titer and acidic charge fraction.
+    joins:
+      SCALE: Bridge scale only through matched eligible clone, formulation and assay contexts.
+      LINEAGE: Link to independently derived clones in scope.
+      LOTS: Link to actual medium preparation and assayed composition.
+    panels:
+      core: Blocked same-product comparison with crossed candidate and incumbent plus independent holdouts.
+      composition-robustness: Nominal and independently prepared measured deviations.
+      host-bridge: Paired same-product host comparisons under common recipe.
+      ingredient-controls: Randomized complete, omission and replacement arms with matched controls.
+      nutrient-response: Separate assayed observational and assigned concentration subpanels wherever the estimand differs.
+      phase-formulation: Crossed growth and production phase formulations.
+      quality-panel: Same-harvest multiple product quality assays and a comparable incumbent.
+      scale-bridge: Cross formulations within prespecified clone-by-scale contexts and lock target weights before confirmation.
+      mixture-families: Characterized mixtures with composition-defined families and independent preparation blocks.
+      feed-cross: Complete blocked basal-by-feed factorial under a common harvest protocol.
+  BATCH:
+    title: Constant-volume terminal batch and early-run forecasting
+    launch: new-upstream
+    independent_units: [run, campaign]
+    core_data: Batch mode, time-aligned VCD, viability and lactate, constant-volume eligibility and terminal observations with availability clocks.
+    joins:
+      LINEAGE: Link inoculum and clone history.
+      PERF: Use eligible records for the mode bridge only when the matched protocol applies.
+    panels:
+      core: Constant-volume batch histories with early and terminal observations.
+      host-bridge: Matched hosts or clones under one constant-volume protocol.
+      temperature: Independent temperature arms with paired time windows.
+  LOTS:
+    title: Supplier, raw material, preparation and culture traceability
+    launch: new-upstream
+    independent_units: [supplier, lot, preparation, run]
+    core_data: Supplier, lot and preparation IDs, assayed zinc, acceptance rules, recipe and actual lot lineage.
+    joins:
+      FEED: Link tagged upstream run outputs by realized lot or preparation.
+      MEDIA: Link formulation and preparation IDs without conflating formula with lot.
+    panels:
+      core: Independent lot measurements with a common assay and versioned acceptance criteria.
+      culture-link: Lots crossed or nested with explicitly linked independent culture runs.
+      method-bridge: Paired assay comparison on the same lots.
+      preparation: Matched format, physical attributes and independent preparations.
+      stability: Matched aliquots split across storage histories.
+  CONTROL:
+    title: Process sensors, controls and randomized policy comparisons
+    launch: new-upstream
+    independent_units: [run, campaign]
+    core_data: Planned and actual pH, DO and temperature histories, process and harvest phenotype, campaign/recipe and event-time clocks.
+    joins:
+      FEED: Reuse phenotype and run-history conventions for compatible runs.
+      SCALE: Link equipment/scale contexts only where a matched comparison is prespecified.
+    panels:
+      core: Common process monitoring with run and campaign variation.
+      gas-transfer: Calibrated equipment, gas and mass transfer bridge.
+      phase-challenge: Separate phase-specific and matched perturbation arms.
+      policy-trials: Randomized policy and factorial setpoint comparisons with controls.
+  SCALE:
+    title: Paired scale, independent replication and deployment-context transfer
+    launch: new-upstream
+    independent_units: [run, matched_pair, campaign, site]
+    core_data: Independently paired scale and run IDs, aligned culture VCD, viability and harvest titer with assignment and equipment context.
+    joins:
+      CONTROL: Link the controlled policy grids when repeated at both scales.
+      LINEAGE: Preserve clone grouping and independent screening IDs.
+    panels:
+      core: Matched bench/pilot designs at common recipe and endpoint.
+      assay-bridge: Independent assay calibration bridge across clone, study or method.
+      clone-bridge: Screening to matched later pilot runs by clone or clone/recipe pair.
+      policy-bridge: Matched tested control conditions at both scales.
+      replication: Independently randomized studies using a prespecified linked contrast.
+      scale-down: Spatially aligned independent large-scale reference and candidate systems.
+      site-bridge: Independent site campaigns with harmonized assays and matched context.
+  LINEAGE:
+    title: Clone, passage, seed-train and independent screening
+    launch: new-upstream
+    independent_units: [lineage, clone, seed_train, run, campaign]
+    core_data: Abstract construct and clone identifiers, parent-lineage, passage, measured copy number, growth and late productivity linked to production runs.
+    joins:
+      FEED: Link independent seed trains and assigned run context.
+      OMICS: Join preproduction samples by actual clone, run and release time.
+    panels:
+      core: Longitudinal lineages, passage and linked productivity.
+      edit-control: Matched abstract assignment IDs at independently derived clone level.
+      screening: Early clone-screen and later culture phenotypes in distinct contexts.
+      seed-train: Nested seed vessel and downstream production with independent seed-train comparisons.
+  PERF:
+    title: Perfusion and matched culture-mode bridge
+    launch: new-upstream
+    independent_units: [run, campaign]
+    core_data: Culture mode, stream identity, bleed and feed histories, standard trajectory and harvest measurements with collection clocks.
+    joins:
+      BATCH: Matched batch controls for the mode-specific questions.
+      FEED: Matched fed-batch controls for the mode-specific questions.
+    panels:
+      core: Linked culture and permeate streams with positive denominator eligibility.
+      interruption: Independent short-horizon interruption cohorts with actual bleed history.
+      mode-bridge: Explicit matched batch, fed-batch and perfusion comparison subsets.
+      serial-metabolites: Align reactor, transport and release times for serial observations and prospective VCD end points.
+      sampling-audit: Dense audit runs for emulating alternative schedule budgets with actual release timestamps.
+      inventory-balance: Measured feed, effluent and bleed boundaries with transition inventories and reference checks.
+  RCA:
+    title: Matched process deviation, attribution and corrective evidence
+    launch: new-upstream
+    independent_units: [run, matched_set, campaign]
+    core_data: Timestamped observations, planned and actual events, fault and outcome adjudication linkage, pre-exposure covariates and incident lineage.
+    joins:
+      PURIFY: Link actual harvest operations and aliquot handling when separating product and sample artifacts.
+      CONTROL: Link sensor and actuator channels on the same clock.
+      LOTS: Link realized material lineage for overlap and competing explanations.
+      LINEAGE: Link seed history to independently adjudicated deviations.
+    panels:
+      matched-runs: Matched affected and unaffected cohorts with explicit case definitions.
+      adjudicated-classes: Independently adjudicated mechanisms and unknown class.
+      correction-trial: Separate prospective randomization for corrective action.
+      historical-recovery: Observed post-event actions and pre-action severity.
+      seed-deviation: Linked preproduction and plan-versus-execution evidence.
+      sensor-check: Paired independent measurements for real process changes and sensor artifacts.
+      handling-bridge: Split matched harvest aliquots with prompt stabilization and independent assays to distinguish handling artifacts.
+  OMICS:
+    title: Cross-modal state, expression and mechanistic reference studies
+    launch: new-modalities
+    independent_units: [clone, run, lineage, assay_batch]
+    core_data: Linked sample by feature matrices with clone/run/time and assay-batch keys, RNA counts and paired growth, viability and qP on the declared subset.
+    joins:
+      LINEAGE: Link actual sampled clone and passage to independent production measurements.
+      FEED: Link timed samples and the shared process history on the same runs.
+      PERF: Link matched culture-mode samples when collected under the same assay design.
+    panels:
+      clone-screen: Independent clone RNA with early/late productivity linkage.
+      run-omics: Timed run RNA and later phenotype or CQA with batch variation.
+      mode-omics: Matched aliquots at the stated time across culture modes.
+      flux-reference: Separate measurement challenge with independently qualified isotope evidence and mass balance.
+      mediation: Assigned upstream perturbation and temporally paired mediator and endpoint with assumptions.
+      single-cell: Cell markers linked to nested samples and independent state labels.
+      host-bridge: Host-balanced independent culture and assay blocks with paired RNA and protein and matched growth phase.
+      tracked-cells: Follow individual cells nested in cultures, recording loss and competing events separately from composition snapshots.
+  PRODUCT:
+    title: Cross-product or host-product comparison
+    launch: new-modalities
+    independent_units: [product, host_product, run]
+    core_data: Abstract product and host IDs, product descriptor summaries, standardized endpoints and production cohorts with product-level splits.
+    joins:
+      FEED: Use matched process context when crossing independently assigned feed by product.
+    panels:
+      host-product: Crossed host-product cohorts with held-out products.
+      intervention-bridge: Controlled comparison repeated within independently identified product contexts.
+      protein-panel: Diverse protein descriptors under a standardized expression protocol.
+  PURIFY:
+    title: Product recovery, downstream stages and economics
+    launch: new-downstream
+    independent_units: [batch, preparation, operation]
+    core_data: Batch-to-stage IDs, stage conditions, input/output and side-stream mass, turbidity, recovery and purity on linked downstream operations.
+    joins:
+      FEED: Link upstream harvest and actual process history to downstream batches.
+      STABILITY: Carry batch and operation lineage to stability aliquots.
+    panels:
+      core: Clarification, capture and polishing with audited mass balances.
+      upstream-bridge: Matched upstream/downstream batches with whole-batch holdouts.
+      economics: Comparable sequence cost, resource use, throughput and quality outcomes.
+  STABILITY:
+    title: Post-harvest storage, handling and stability
+    launch: new-downstream
+    independent_units: [product_lot, aliquot]
+    core_data: Product lot, aliquot and assigned storage IDs with aligned baseline and follow-up aggregate observations.
+    joins:
+      PURIFY: Link upstream and downstream process history to product lots.
+    panels:
+      core: Matched assigned storage arms within product lot.
+      excipient-panel: Matched excipient variants and viscosity.
+      container-panel: Independent aliquot assignment and particle counting.
+      prediction-panel: Lot-disjoint predictive cohort with initial quality profile.
+      history-bridge: Linked manufacturing exposures in a matched product context.
+      shelf-life: Longitudinal concurrent stability and potency observations.
+  DECISION:
+    title: Frozen model and design fixtures
+    launch: non-study-fixtures
+    independent_units: [candidate, model, graph]
+    core_data: Candidate IDs, frozen predictions or model/prior/graph definitions and fixed assumptions.
+    joins:
+      CONTROL: Optional calibration provenance for frozen predictions.
+      MEDIA: Optional calibration provenance for frozen candidate predictions.
+    panels:
+      calibrated-actions: Holdout-calibrated predictions frozen before independent utility scoring.
+      formal-design: Analytic or graph oracle using independently constructed fixtures.
+  VECTOR:
+    title: Separate vector-product evidence scope
+    launch: deferred-product-scope
+    independent_units: [study, run]
+    core_data: Abstract study, intervention and evaluation identifiers for separate qualification.
+    joins: {}
+    panels:
+      deferred: Separate scientific review and independent reference requirements.
+  POTENCY:
+    title: Separate product potency evidence scope
+    launch: deferred-product-scope
+    independent_units: [batch]
+    core_data: Abstract batch identities and governed independent assay label references.
+    joins: {}
+    panels:
+      deferred: Separate scientific review and independent reference requirements.
+  CELL_THERAPY:
+    title: Donor-level cell therapy process comparison
+    launch: distinct-extension
+    independent_units: [donor, aliquot, run]
+    core_data: Abstract donor and expansion context with validated comparable potency, retaining all related records by donor.
+    joins: {}
+    panels:
+      core: Donor-disjoint prediction cohort with standardized reference potency.
+      paired-donor: Donor-blocked assigned aliquot comparison with independent evidence.
+  BIOMASS:
+    title: Cultivated-cell biomass comparison
+    launch: distinct-extension
+    independent_units: [cell_source, run]
+    core_data: Cell-source-linked process/environment records and independently measured dry biomass.
+    joins: {}
+    panels:
+      core: Source-adjusted association cohort with comparable fixed-time biomass.
