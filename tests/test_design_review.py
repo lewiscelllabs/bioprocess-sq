@@ -36,7 +36,7 @@ class IntegratedReview(unittest.TestCase):
         self.assertIs(gate["production_authorized"], False)
         self.assertIs(gate["m4_evidence_authorized"], False)
         self.assertEqual(gate["corpus_freeze_owner"], 210)
-        self.assertTrue({203, 226, 227, 236} <= gate["outstanding"].keys())
+        self.assertTrue({203, 227, 236} <= gate["outstanding"].keys())
         self.assertEqual(git("rev-parse", BASE["commit"] + "^{tree}"), BASE["tree"])
         self.assertEqual({item["pr"] for item in REPORT["components"]},
                          {212, 214, 215, 216, 217, 219, 221, 223, 224, 225})
@@ -53,7 +53,7 @@ class IntegratedReview(unittest.TestCase):
         integrated = REPORT["integrated"]
         revision = integrated["commit"]
         self.assertEqual(git("rev-parse", revision + "^{tree}"), integrated["tree"])
-        for role in ("policy", "explorer", "correction", "architecture"):
+        for role in ("policy", "explorer", "correction", "architecture", "critique"):
             merge = integrated[role + "_merge"]
             git("merge-base", "--is-ancestor", merge, revision)
             self.assertIn(f"pull request #{integrated[role + '_pr']} ", git("show", "-s", "--format=%s", merge))
@@ -68,6 +68,45 @@ class IntegratedReview(unittest.TestCase):
                     ["git", "--no-replace-objects", "show", revision + ":" + path], cwd=ROOT
                 )
                 self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
+
+    def test_critique_merge_and_replay_scope(self):
+        pin = REPORT["integrated"]
+        review = REPORT["parallel_evidence"]["walkthroughs_226"]
+        merge = pin["critique_merge"]
+        self.assertEqual(review["assessment_pr"], pin["critique_pr"])
+        self.assertEqual(git("rev-parse", merge + "^2"), pin["critique_head"])
+        self.assertEqual(git("rev-parse", merge + "^{tree}"), git("rev-parse", merge + "^2^{tree}"))
+        self.assertEqual(review["replay_commit"], merge)
+        # The historical merge added a review and two diagnostics only.
+        paths = git("diff", "--name-only", pin["architecture_merge"], merge).splitlines()
+        self.assertCountEqual(paths, review["sha256"])
+        for path, digest in review["sha256"].items():
+            with self.subTest(path=path):
+                self.assertEqual(git("rev-parse", merge + ":" + path),
+                                 git("rev-parse", review["reassessment_commit"] + ":" + path))
+                data = subprocess.check_output(["git", "--no-replace-objects", "show", merge + ":" + path], cwd=ROOT)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
+        exposure = review["forecast_exposure"]
+        fixture = git("show", merge + ":benchmarks/evaluation/fixtures/censored-forecast/runs.csv")
+        rows = list(csv.DictReader(fixture.splitlines()))
+        self.assertEqual(Counter(row["split"] for row in rows),
+                         {"train": exposure["training"], "test": exposure["held_out"]})
+        self.assertEqual(len(rows), exposure["summary_population"])
+        self.assertLess(exposure["preview_held_out"], exposure["held_out"])
+
+    def test_trial_timing_probe_inputs(self):
+        review = REPORT["parallel_evidence"]["walkthroughs_226"]
+        probe = review["trial_timing_probe"]
+        section = (REVIEW / "verification.md").read_text(encoding="utf-8").split("### Trial timing challenge", 1)[1]
+        code = section.split("```sh\n", 1)[1].split("```", 1)[0]
+        self.assertEqual(hashlib.sha256(code.encode()).hexdigest(), probe["script_sha256"])
+        source = review["replay_commit"] + ":benchmarks/evaluation/fixtures/rca-investigation/"
+        for name in ("clear.csv", "ambiguous.csv"):
+            rows = list(csv.DictReader(git("show", source + name).splitlines()))
+            trial, = [r for r in rows if r["run"] == probe["run"]]
+            self.assertEqual(trial["cohort"], "corrective")
+            self.assertLess(float(trial["feed_deviation_hour"]), float(trial["excursion_onset_hour"]))
+            self.assertEqual(sum(r["cohort"] == "investigation" for r in rows), 4)
 
     def test_explorer_merge_preserved_the_audited_science(self):
         # Compare historical trees, never constrain a later corrected fixture to match.

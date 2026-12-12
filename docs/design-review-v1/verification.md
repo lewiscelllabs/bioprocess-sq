@@ -4,7 +4,100 @@
 
 ## Integrated recheck
 
-[Merge #230](https://github.com/lewiscelllabs/bioprocess-sq/commit/491a01c171bdf00689bd2088fc4e6aa82b85779e) matches its reviewed head tree. [Merge #239](https://github.com/lewiscelllabs/bioprocess-sq/commit/aba64820b54e6ae3199002fa98867666247618c0) matches its final head and preserves the entire #230 benchmark tree. I repeated the [control probes](#correction-candidate) and [review 1.2 diagnostic](#independent-critique) on both merges. The diagnostic is from open #233. Replaying it adds no independent reviewer.
+### Independent review merged
+
+[Merge #233](https://github.com/lewiscelllabs/bioprocess-sq/commit/8931fe050d390140ef8f857915267d92df2c5d41) adds exactly the review and two diagnostic scripts to the #239 tree. All three files match [review 1.2](https://github.com/lewiscelllabs/bioprocess-sq/tree/5367ef45340a34b37df5128892d12207c295a798). The merged diagnostic produced byte-identical JSON to the #239 replay. The [manifest](manifest.yaml) pins its digest. This completes the critique for these inputs. The recommendation to hold #203 still applies.
+
+The two compatible forecast assignments imply at least 0.41947 mM RMSE in **one or both** for any common prediction. This bound applies only to the restricted inputs. In RCA, the trial contrast tests the constructed intervention. Shared assay noise, pooled incidents and the retained trial rows prevent attribution of an individual cause or a clean comparison of evidence sets. The pre-specified decision options agree even though the observation options differ. No broader simulation is required to fix this pairing.
+
+**Disclosure extends beyond the preview.** The local hosted and offline builds at #233 and both live revisions (#239 and #233) each embedded 20 complete held-out rows. Both day 3 and day 5 means match the full 120 runs and differ from the 80 training runs alone. Each histogram counts 120 observations. Hiding preview rows alone would still disclose held-out aggregate information. This does not establish recovery of every individual target. Repeat after [#240](https://github.com/lewiscelllabs/bioprocess-sq/pull/240) and verify the deployed revision separately. The underlying numerical pair and MEDIA summary need their own checks.
+
+At #233 the 43 focused tests below passed. The execution coverage file matched, the typed digest and alternatives were unchanged and the qualification warnings persisted. I ran the seven historical arithmetic checks only from the #237 checkout, using the merged script. All passed. The eleven draft regression tests passed, including merge identity, checksum and population checks.
+
+```sh
+python scripts/audit_walkthrough_controls.py > /tmp/diag233.json
+sha256sum /tmp/diag233.json
+python scripts/prototype_contract.py
+python scripts/validate_evaluation_contract.py
+python scripts/execution_coverage.py | diff -q benchmarks/execution/coverage.csv -
+python -m unittest tests.test_control_fixtures tests.test_prototype_contract tests.test_explorer_prototype tests.test_explorer_corpus
+# With review and original pointing to #233 and #237 checkouts respectively
+(cd "$original" && python "$review/scripts/check_walkthrough_references.py")
+# From the draft
+python -m unittest tests.test_design_review
+```
+
+I repeated the [browser commands](#what-the-browser-showed) with output suffix 233. Both passed across 511 files and three offline widths. To check the population behind the published statistics, run the following inside the [preview probe](#correction-candidate) loop after loading each benchmark payload, also testing a separately downloaded live index. These are diagnostics of the historical exposure. A corrected metadata-only card should omit the columns entirely.
+
+```python
+    import math, statistics
+    with open("benchmarks/evaluation/fixtures/censored-forecast/runs.csv") as source:
+        rows = list(csv.DictReader(source))
+    for key in ("day3_lactate", "day5_lactate"):
+        c = data["datasets"]["fixture-censored-forecast"]["columns"][key]
+        all_values = [float(r[key]) for r in rows]
+        training = [float(r[key]) for r in rows if r["split"] == "train"]
+        assert c["numeric"] == sum(c["bins"]) == len(all_values) == 120
+        assert len(training) == 80
+        assert math.isclose(c["mean"], statistics.mean(all_values))
+        assert not math.isclose(c["mean"], statistics.mean(training))
+```
+
+**Deployed revision.** On 12 December 2026 I checked the catalog links and review index before and after [deployment of #233](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49020223534). Both advanced from #239 to the #233 merge. The preview result stayed at 20 and False. The manifest records separate SHA-256 values for the latest live HTML and review index. The unchanged browser results do not clear the preview and summary failures.
+
+### Trial timing challenge
+
+**Changing one corrective-trial timestamp switched the reduced decision from abstention to an answer.** I moved T01’s feed deviation to the excursion time in memory. The four investigation rows and the rule stayed fixed. This happened on both source files under both the full and reduced decision contexts. Those four checks are sensitivity tests on the same construction, not four independent experiments. The masked rows lose their cohort selector and enter the precedence check. One trial observation can therefore disqualify a candidate even though the intervention is supposed to be withheld.
+
+Filtering trial rows before projection produced identical four-row inputs, evidence and abstentions under the same perturbation. Require that invariance for the repaired pair. It does not prove that withholding trial evidence alone forces abstention when the second assay remains available. The following assertions reproduce the **historical** defect at the #233 merge only. They should not constrain a corrected implementation to keep it.
+
+```sh
+PYTHONPATH=scripts python - <<'PY'
+from copy import deepcopy
+from dataclasses import replace
+from evaluation_contract import load_contracts
+from evaluation_templates import rca_evidence_rubric
+from run_template_pilot import build_analyst_bundle, read_rows
+
+doc = load_contracts()["templates.yaml"]
+bindings = {b["id"]: b for b in doc["bindings"]}
+templates = {t["id"]: t for t in doc["templates"]}
+full = bindings["BIND-0152-full-evidence"]
+reduced = bindings["BIND-0152-evidence-removed"]
+
+def project(binding, rows):
+    return build_analyst_bundle(binding, templates[binding["template"]], rows)[0]
+
+for source in (full, reduced):
+    rows = read_rows(source["dataset_ref"])
+    changed = deepcopy(rows)
+    trial = next(r for r in changed if r["run"] == "T01")
+    assert trial["cohort"] == "corrective"
+    trial["feed_deviation_hour"] = trial["excursion_onset_hour"]
+    for context in (full, reduced):
+        original = project(context, rows)
+        for strict in (False, True):
+            def view(data):
+                if strict:
+                    data = [r for r in data if r["cohort"] == "investigation"]
+                masked = project(reduced, data)
+                return replace(original, train=masked.train, columns=masked.columns,
+                               predictor_columns=masked.predictor_columns)
+            a, b = view(rows), view(changed)
+            x, y = map(rca_evidence_rubric, (a, b))
+            assert x.abstained and x.label is None
+            if strict:
+                assert len(a.train) == 4 and a == b and x.evidence == y.evidence
+                assert y.abstained and y.label is None
+            else:
+                assert len(a.train) == 12 and x.evidence != y.evidence
+                assert not y.abstained and y.label is not None
+PY
+```
+
+### Prior control and architecture checks
+
+[Merge #230](https://github.com/lewiscelllabs/bioprocess-sq/commit/491a01c171bdf00689bd2088fc4e6aa82b85779e) matches its reviewed head tree. [Merge #239](https://github.com/lewiscelllabs/bioprocess-sq/commit/aba64820b54e6ae3199002fa98867666247618c0) matches its final head and preserves the entire #230 benchmark tree. I repeated the [control probes](#correction-candidate) and [review 1.2 diagnostic](#independent-critique) on both merges. Replaying it adds no independent reviewer.
 
 - All 40 forecast targets can change while the method input stays fixed. The unchanged RCA decision rule abstains under masking on either source but retains all eight trial rows. Strict removal on a single source also abstains. Removing the trial alone does not. The two committed files differ in 12 outcomes and four assignments. Freeze investigation rows and thresholds before attributing the contrast to evidence loss.
 - I repeated [both builds and browser checks](#what-the-browser-showed) with output suffixes 230 and 239. Both passed the 511-file check and offline widths. The separate preview probe returned **20 and True** on each #230 build and **20 and False** on each #239 build. #239 removes the percentage from the numerical pair in the adapter. Neither serialized HTML included the percentage key or its original phrase on #239. The underlying public projection and summary still pair magnitude and percentage. The summary retains the MEDIA cue. Restrict downstream reuse. The browser checks miss the generic preview.

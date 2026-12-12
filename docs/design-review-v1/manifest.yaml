@@ -1,5 +1,5 @@
 # Review snapshot only. Git object IDs refer to lewiscelllabs/bioprocess-sq.
-version: 0.3.0
+version: 0.3.1
 kind: integrated-design-review
 date: "2026-12-12"
 reviewer: OpenAI Codex (GPT-6), AI-assisted integration critique
@@ -14,9 +14,8 @@ gate:
   m4_evidence_authorized: false
   corpus_freeze_owner: 210
   outstanding:
-    203: Keep forecast use conditional. Require matched RCA rows and actual evidence removal.
-    226: Reconcile the #233 review with the final corrected walkthroughs.
-    227: Remove held-out previews, reconcile warnings and check all projections and qualification joins.
+    203: Keep forecast use conditional. Require matched RCA rows, actual evidence removal and replay of the merged critique.
+    227: Remove held-out previews and statistics, reconcile warnings and check all projections and qualification joins.
     236: Check reporting and exclusions when integrated. Styling is outside the scientific gate.
     55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
     30: Record that same accepted version and commit in both tickets before generation.
@@ -28,23 +27,29 @@ deferred:
 
 # Current merged evidence. This review cannot authorize production or freeze the corpus.
 integrated:
-  commit: aba64820b54e6ae3199002fa98867666247618c0
+  commit: 8931fe050d390140ef8f857915267d92df2c5d41
+  critique_pr: 233
+  critique_merge: 8931fe050d390140ef8f857915267d92df2c5d41
+  critique_head: 2c955444493a7d67f23121c71a526a345207549c
   correction_pr: 230
   correction_merge: 491a01c171bdf00689bd2088fc4e6aa82b85779e
   architecture_pr: 239
   architecture_merge: aba64820b54e6ae3199002fa98867666247618c0
   architecture_head: be47c03ce254094581a57969c24861bb5b929eec
-  tree: 69a892ad4cb8e5a33672ca0ddce4e1bf79754cc3
+  tree: 917a8aaf475f4dfe6a3ad01ef6d739391f161943
   policy_pr: 235
   policy_merge: 31332975923d59e813b3d321aaa5be33e4445610
   explorer_pr: 237
   explorer_head: ca1a5886e46c5f2829b8d377ad39e56ef3daef36
   explorer_merge: 7963867c76169f8416ab9b60a7601b64ed39f470
-  pages_run: 49019296046
-  pages_and_review_source: aba64820b54e6ae3199002fa98867666247618c0
+  pages_run: 49020223534
+  pages_and_review_source: 8931fe050d390140ef8f857915267d92df2c5d41
+  pages_html_sha256: 27d477cc6228ebbc188a3ada34421b2d9ad52f6a9ce23c0d22c1a0378fc06f5c
+  pages_review_index_sha256: 016a1c996a1c7ab0b0047e44e0f34213d333cfe6142f340681362cc2b34dbaa4
   deployed_probes:
     - {run: 49018624756, revision: 491a01c171bdf00689bd2088fc4e6aa82b85779e, test_rows: 20, adapter_fraction: true}
     - {run: 49019296046, revision: aba64820b54e6ae3199002fa98867666247618c0, test_rows: 20, adapter_fraction: false}
+    - {run: 49020223534, revision: 8931fe050d390140ef8f857915267d92df2c5d41, test_rows: 20, adapter_fraction: false, summary_population: 120}
   original_explorer_input_digest: 6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585
   explorer_input_digest: da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033
   explorer_inputs:
@@ -176,9 +181,20 @@ parallel_evidence:
     reassessment_commit: 5367ef45340a34b37df5128892d12207c295a798
     reassessment_version: '1.2'
     reassessment_target: bd34a0dbbe4afd4a432b9142a991b0d663f6758e
-    reassessment_status: critique-replayed-on-merged-controls
-    replay_commit: aba64820b54e6ae3199002fa98867666247618c0
+    reassessment_status: merged-critique-reproduced
+    replay_commit: 8931fe050d390140ef8f857915267d92df2c5d41
+    replay_sha256: 52c0efebf290b3d3a3c6c520a02c91159025f68aaaded3f82afa43e349695880
+    trial_timing_probe:
+      script_sha256: 0de0cd8a178df9d0f6ca18af26f317842f7c6afe19a2b52921d031f06094471d
+      run: T01
+      source_files: 2
+      rule_contexts: 2
+      reduced_decision_changes: 4
+      strict_decision_changes: 0
+    # The aggregate disclosure covers more cases than the visible preview.
+    forecast_exposure: {training: 80, held_out: 40, preview_held_out: 20, summary_population: 120}
     sha256:
+      scripts/check_walkthrough_references.py: 513ffb0a18a1322d993243324350e2976232d9fe7d9943141794fffbedc49833
       docs/walkthrough-scientific-review.md: bd187b02f7bc32e659cce65a58a0cf5b726c028895e15aa8dd02dd272da424c5
       scripts/audit_walkthrough_controls.py: 437e245231489bf109042f48a71d37f640491a1f5849238636a66e5512b2d9ba
   explorer_227:
