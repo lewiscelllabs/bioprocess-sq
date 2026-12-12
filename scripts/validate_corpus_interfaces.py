@@ -128,7 +128,7 @@ def check_cross_references(docs: dict, errors: list[str]) -> None:
             errors.append(f"{binding['id']}: unknown reference {binding['reference']}")
 
     for reference in refs.get("references", []):
-        for partition, members in reference["split"]["partitions"].items():
+        for partition, members in (reference["split"].get("partitions") or {}).items():
             overlap = [m for m in members if m in run_ids]
             if reference["split"].get("group_by") is None and not overlap:
                 errors.append(f"{reference['id']}: partition {partition} names no known run")
@@ -145,7 +145,7 @@ def check_cross_references(docs: dict, errors: list[str]) -> None:
 def check_split_disjoint(docs: dict, errors: list[str]) -> None:
     for reference in docs.get("oracle/reference-manifest.yaml", {}).get("references", []):
         seen: dict[str, str] = {}
-        for name, members in reference["split"]["partitions"].items():
+        for name, members in (reference["split"].get("partitions") or {}).items():
             for member in members:
                 if member in seen:
                     errors.append(
