@@ -14,7 +14,7 @@ const [offline, site, screenshots] = process.argv.slice(2);
 const pin = "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe";
 const prefix = "/bioprocess-sq/";
 const read = file => readFileSync(file, "utf8");
-const sensitive = /REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
+const sensitive = /preparation_deviation|sensor_artifact|planted-truth|method_evidence|contrast_threshold|max_interval_halfwidth_sd|0\.00379|3\.79[0-9]*[eE]-0?3|preparation deviation shows|identify the deviation|context_rationale|value_source|REF-media-|BIND-0152-|oracle_artifact|precision_requirement|REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
 
 async function inspect(page, url, hosted) {
     await page.goto(url + "#benchmark-corpus");
@@ -92,6 +92,73 @@ async function inspect(page, url, hosted) {
     assert(await page.locator("#review-submit").isHidden());
 }
 
+async function inspectPrototype(page, url, hosted) {
+    await page.goto(url + "#benchmark-prototype");
+    const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+    const data = index.benchmark.prototype;
+    const panel = page.locator("#benchmark-prototype");
+    assert.equal(data.state, "ready");
+    assert.equal(data.pin.commit, pin);
+    assert.match(await panel.innerText(), /4 executed contexts .* 2 \/ 221 SQs .* 2 \/ 286 SQIs .* 0 qualified for M4/);
+    assert.match(await panel.innerText(), /Human review is pending/);
+    assert.equal(await panel.locator('a[href*="/' + index.build_provenance.sha + '/docs/explorer-prototype.md"]').count(), 1);
+    const charts = panel.locator("figure svg");
+    assert.equal(await charts.count(), 4);
+    assert.equal(await charts.nth(0).locator("circle").count(), 16);
+    assert.equal(await charts.nth(1).locator("circle").count(), 8);
+    assert.equal(await charts.nth(2).locator("polyline").count(), 16);
+    assert.equal(await charts.nth(3).locator("polyline").count(), 16);
+    if (screenshots && hosted) await panel.screenshot({path: join(screenshots, "prototype-plots.png")});
+    for (const row of data.contexts) {
+        const fragment = "#benchmark-prototype-" + row.id;
+        await page.goto(url + fragment);
+        const item = page.locator(fragment);
+        assert(await item.evaluate(n => n.open && n.querySelector("summary") === document.activeElement));
+        const text = await item.innerText();
+        assert.match(text, /No matching prototype qualification/);
+        if (row.abstained) assert.match(text, /Method abstained/);
+        if (row.cohort === "MEDIA") {
+            assert.match(text, /Unsupported/);
+            assert.match(text, /randomized corrective trial/);
+        }
+        if (row.reference) {
+            assert.match(text, /Reference correctness.*\s+partially supported/);
+            assert(text.includes(row.reference.properties.estimand_identifiability.basis));
+        } else assert.match(text, /withheld for this revision/);
+        if (row.cohort === "FEED") {
+            assert.match(text, /0\.004624.*0\.002385.*0\.006864/);
+            for (const width of [320, 390, 1280]) {
+                await page.setViewportSize({width, height: 1450});
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            }
+            if (screenshots && hosted) await item.screenshot({path: join(screenshots, "prototype-interval.png")});
+        }
+        if (row.related) {
+            await item.getByText(/Different dataset only/).click();
+            const target = page.locator("#benchmark-" + row.evaluation + "-" + row.related.id + "-r1");
+            assert.match(await target.innerText(), /cannot qualify a prototype run/);
+            await page.goto(url + fragment);
+        }
+        for (const target of ["#" + row.sq, "#" + row.sqi, "#benchmark-" + row.evaluation]) {
+            await item.locator('a[href="' + target + '"]').click();
+            const opened = page.locator(target);
+            if (target === "#SQI-0099") assert.match(await opened.textContent(), /stub-FEED/);
+            await opened.locator('a[href="' + fragment + '"]').first().click();
+            assert(await item.isVisible());
+        }
+    }
+    await page.goto(url + "#benchmark-prototype-retired");
+    assert.match(await panel.locator('[role="status"]').innerText(), /unavailable/);
+    await panel.getByText("QUAL-0099-CONFOUNDED", {exact: true}).click();
+    assert.match(await page.locator("#benchmark-EVAL-0099-QUAL-0099-CONFOUNDED-r1").innerText(), /argument for abstention/);
+    await page.goto(url + "#benchmark-EVAL-0008");
+    const pilot = page.locator("#benchmark-EVAL-0008 .execution-pilot");
+    await pilot.getByText(/Method abstained .* Computational pass .* Unsuitable for M4/).click();
+    assert.match(await pilot.innerText(), /recorded identifiability assessment below is disputed/);
+    await page.goto(url + "#SQI-0122");
+    assert.match(await page.locator("#SQI-0122").innerText(), /Executions 2 · Computational failures 1/);
+}
+
 async function variants(page) {
     const replace = async mutate => {
         const html = read(offline).replace(/(<script id="catalog-data" type="application\/json">)([^<]*)/,
@@ -159,6 +226,7 @@ async function main() {
             page.on("pageerror", err => errors.push(err.message));
             const url = hosted ? "http://127.0.0.1:" + server.address().port + prefix : pathToFileURL(offline).href;
             await inspect(page, url, hosted);
+            await inspectPrototype(page, url, hosted);
             if (!hosted) await variants(page);
             await page.close();
         }

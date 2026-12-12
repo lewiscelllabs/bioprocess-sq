@@ -20,6 +20,13 @@ The catalog is independent of MIAYBE, the minimum information specification (MIS
 - Keep generated indexes, counts, results, README, and CHANGELOG consistent with authoritative YAML. Preserve the README overview figure.
 - Put new explorer UI copy, including accessibility labels and help, in `explorer/messages.yaml`. Keep scientific record text in its source data and keep stable filter codes, links, and markup in application code.
 
+## Stable paths and artifact revisioning
+
+- Prefer stable, purpose-based filenames and directory names for maintained code, schemas, documentation, data, fixtures, manifests and generated artifacts. Do not append release or milestone version numbers to paths simply to distinguish successive revisions (for example, prefer `benchmarks/synthetic/prototype/` to `benchmarks/synthetic/prototype-v1/` for new maintained artifacts).
+- Keep explicit schema, contract, catalog, dataset, configuration and evidence versions in their content and manifests. Cite immutable full Git commit SHAs and artifact content checksums for exact reproduction; use meaningful release tags as human-readable references, recording the SHA they resolve to. A branch, mutable tag, or version label alone is not an immutable evidence pin. Never move an established release tag or rewrite frozen evidence.
+- Distinguish concurrently required datasets, scenarios, compatibility fixtures and genuinely incompatible interfaces using meaningful stable identifiers; allow versioned paths only when a documented interoperability, distribution, or simultaneous-version requirement makes them necessary. Preserve existing persistent IDs and pinned historical paths.
+- Do not mass-rename existing paths, disrupt active branches, or invalidate historical references as part of unrelated work. Plan any migration as a focused reviewed change with dependency/link updates, compatibility and regression checks, and traceability to prior SHAs. Do not create tags, publish releases, or change external distribution without maintainer authorization.
+
 ## Scientific catalog rules
 
 1. Use two independent classification axes: primary scientific objective (what we want to learn) and one or more domains (what we study). Do not confuse a domain with an analytical objective.

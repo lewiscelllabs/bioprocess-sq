@@ -6,13 +6,14 @@ import json
 from benchmark_evidence import checksum
 from catalog_yaml import safe_load
 from benchmark_qualification import scientific_hash
+from explorer_prototype import REFERENCES, related_qualification
 
 # Authorize only this reviewed synthetic report, not arbitrary future scores.
 REPORT_SHA = "a154bbb2158ec243e7f2524ba50a71b9cdf9b2a927c88c8833f08efaaf020672"
 REPORT = "benchmarks/execution/execution.json"
 
 
-def projection(root, questions, datasets):
+def projection(root, questions, datasets, qualification=None):
     path = root / REPORT
     if not path.is_file():
         return {"version": 1, "state": "missing"}
@@ -21,7 +22,7 @@ def projection(root, questions, datasets):
     if sha256(data).hexdigest() != REPORT_SHA:
         return stale
     report = json.loads(data)
-    # Check bytes only. Never parse a reference document, label file or binding.
+    # Verify the report and all its inputs before reading any public citation.
     if any(not (root / p).is_file() or checksum(root / p) != h for p, h in report["files"].items()):
         return stale
     live = {i["id"]: (q, i) for q in questions for i in q["instances"]}
@@ -31,6 +32,7 @@ def projection(root, questions, datasets):
     public.update({"benchmarks/execution/clones.csv", "benchmarks/execution/lots.csv"})
     registry = safe_load((root / "benchmarks/datasets.yaml").read_bytes())["datasets"]
     public.difference_update(d.get("path") for d in registry if d["distribution"] != "public")
+    references = {r["id"]: r for r in safe_load((root / REFERENCES).read_bytes())["references"]}
     contexts = defaultdict(list)
     for record in report["records"]:
         manifest, result = record["manifest"], record["result"]
@@ -48,17 +50,30 @@ def projection(root, questions, datasets):
         # No free-form method output, thresholds, case labels, raw IDs, target
         # rows, partitions, source paths, property evidence or oracle values.
         metrics = {name: result[name] for name in ("test_rmse", "baseline_rmse", "spearman",
-                   "estimate", "error") if result.get(name) is not None}
+                   "estimate") if isinstance(result.get(name), (int, float))}
+        # Never pair a scalar with its distance to hidden truth or emit labels.
+        reference = references.get(manifest["reference"], {})
+        if reference and reference["properties"] != manifest["properties"]:
+            return stale
+        related = related_qualification(qualification, reference,
+                                        {"instance": key, "evaluation": plan["id"]},
+                                        manifest["dataset"]["sha256"])
+        # #226 refutes the recorded non-identifiability rationale for this
+        # exact control. Keep the observed abstention and flag the dispute.
+        disputed = manifest["binding"] == "BIND-0008-censored-origin"
         if "uncertainty" in result:
             metrics["bounds"] = result["uncertainty"]["bounds"]
         contexts[manifest["evaluation"]].append({
             "id": record["fingerprint"][:16], "template": manifest["template"],
             "version": manifest["version"], "kind": manifest["kind"],
+            "dataset": manifest["dataset"]["sha256"], "related": related,
+            "disputed": disputed,
+            "basis": {} if disputed else {k: v["basis"] for k, v in manifest["properties"].items() if "basis" in v},
             "unit_conflict": manifest.get("unit_conflict"),
             "split": manifest["split"]["kind"], "metrics": metrics,
             "unit": manifest["metric"].get("unit") or manifest["estimand"].get("unit"),
             "properties": {k: v["status"] for k, v in manifest["properties"].items()},
-            "limitations": None if "REF-" in manifest["limitations"] else manifest["limitations"],
+            "limitations": None if disputed or "REF-" in manifest["limitations"] else manifest["limitations"],
             "source": result["outcome_source"],
             "status": "verified-pass" if result["computational_pass"] else "verified-fail",
             "qualification": manifest["qualification"],

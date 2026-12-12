@@ -1,6 +1,6 @@
 benchmark:
   plan-title: Shared-study coverage plan
-  plan-intro: Proposed synthetic study assignments. The historical evidence field describes historical standalone fixtures or design smoke checks. The shared corpus has no generated data, executed results or scientific qualification at this design revision.
+  plan-intro: Proposed synthetic study assignments. The historical evidence field describes historical standalone fixtures or design smoke checks. See the separate prototype for small synthetic smoke checks. Production generation and qualification remain pending.
   plan-pin:
     text: "V1 catalog {commit} · design {version} · {sqs} canonical SQs · {sqis} SQIs · {evals} EVALs"
     parameters:
@@ -807,7 +807,6 @@ execution:
   rejected: Scorer rejected the answer
   reference: Reference type
   split: Partition policy
-  error: Error
   fingerprint: Evidence fingerprint
   interval: 95% bootstrap interval
   correlation: Spearman rank correlation
@@ -826,3 +825,49 @@ execution:
     parameters:
       catalog: text
       reference: text
+prototype:
+  title: Prototype v1 · FEED and MEDIA smoke tests
+  smoke: Prototype smoke test
+  matched: Expected behavior reproduced
+  randomized: Randomized FEED
+  observational: Observational FEED
+  paired: MEDIA with both assays
+  single: MEDIA with one assay
+  summary:
+    text: "{runs} synthetic runs · {observations} measurements · {contexts} executed contexts · {sq} / {questions} SQs · {sqi} / {instances} SQIs · 0 qualified for M4"
+    parameters: {runs: number, observations: number, contexts: number, sq: number, sqi: number, questions: number, instances: number}
+  limits: These smoke tests exercise planned evaluations in a short glucose-limited batch. They establish no production coverage or biological calibration. Human review is pending.
+  audit: Evidence and revisions
+  critique: Scientific review tracker
+  pending: No matching prototype qualification. Human review pending.
+  feed-limit: Eight runs per arm test the interval calculation. The reference check shares the generating equations. Independent validation remains open.
+  obs-limit: Eight observational runs test abstention. Assignment depends on an unobserved factor. The causal contrast cannot be recovered from these observations.
+  rca-limit: The eight runs test a diagnostic rubric. The scenario differs from the frozen feed deviation and lacks temporal evidence and a randomized corrective trial. The one-assay comparison also changes the titer assay and decision rule. Neither context establishes root cause.
+  withheld: The original independence claim is under correction. Property assessments are withheld for this revision.
+  contrast: Early minus late titer in g/L (95% Welch interval)
+  uncertainty: Numerical uncertainty from step halving
+  dataset: Dataset SHA-256
+  related: Related dataset assessment
+  other: Different dataset only
+  comparison: Compare the separate four-run interface assessments
+  stub: This record covers the four-run interface example. It cannot qualify a prototype run.
+  control: Correctness here concerns the argument for abstention. It supplies no evidence for the numerical effect in the prototype.
+  disputed: Unsuitable for M4
+  counterexample: The method abstained, but a pattern in the permitted observations recovers the target. The recorded identifiability assessment below is disputed. This execution cannot demonstrate insufficient information.
+  ambiguous: This fixture assessment names no forecast context. Neither execution inherits its decision.
+  executions:
+    text: "M3 pilot · Executions {count} · Computational failures {failed}. Context qualification pending."
+    parameters: {count: number, failed: number}
+  timing:
+    text: "Harvest HPLC samples were taken at {sample} h. Results became available at {result} h. Each dot represents a run."
+    parameters: {sample: number, result: number}
+  feed: FEED · Harvest titer (g/L)
+  media: MEDIA · Harvest titer (g/L)
+  arms: Eight HPLC measurements per randomized arm. The distributions overlap.
+  blocks: Four HPLC measurements per preparation block. Block differences alone cannot identify a cause.
+  early: Early
+  late: Late
+  vcd: FEED · Viable cells (10⁹/L)
+  lactate: FEED · Probe lactate (mmol/L)
+  noise: Near-zero negative assay readings reflect synthetic noise.
+  lines: Hours since inoculation. Solid teal lines show early feeding and dashed rust lines show late feeding. Only the early arm was sampled at 24 h. Lines connect observations.
