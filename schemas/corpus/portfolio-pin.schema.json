@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/portfolio-pin.schema.json",
+  "title": "V1 scientific question portfolio pin",
+  "description": "Content digests over the frozen V1 portfolio. #212 pinned the portfolio by record counts and by agreement among declarations, which does not detect an edit that preserves counts. This contract digests only the fields that carry scientific meaning, so that evaluation bindings, review status and execution evidence may evolve while a changed question, signature or instance binding is detected and named. Regenerate with scripts/generate_portfolio_pin.py; verify with scripts/validate_evaluation_contract.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "commit", "catalog_tree", "digested_fields", "counts", "aggregate", "records"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "commit": {"$ref": "common.schema.json#/$defs/commit_sha"},
+    "catalog_tree": {"$ref": "common.schema.json#/$defs/tree_sha"},
+    "generated_from": {"type": "string"},
+    "digested_fields": {
+      "description": "Which fields enter each record's digest. Recorded so a later reader can tell what the pin does and does not freeze.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions", "instances", "patterns", "excluded"],
+      "properties": {
+        "questions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "instances": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "patterns": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "excluded": {
+          "description": "Fields deliberately left out of the digest because they are expected to evolve.",
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions", "instances", "evaluations", "patterns"],
+      "properties": {
+        "questions": {"type": "integer", "minimum": 0},
+        "instances": {"type": "integer", "minimum": 0},
+        "evaluations": {"type": "integer", "minimum": 0},
+        "patterns": {"type": "integer", "minimum": 0}
+      }
+    },
+    "aggregate": {
+      "description": "Digest over all per-record digests, in sorted id order.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions", "instances", "patterns"],
+      "properties": {
+        "questions": {"$ref": "#/$defs/digest_map"},
+        "instances": {"$ref": "#/$defs/digest_map"},
+        "patterns": {"$ref": "#/$defs/digest_map"}
+      }
+    }
+  },
+  "$defs": {
+    "digest_map": {
+      "type": "object",
+      "propertyNames": {"type": "string", "minLength": 1},
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }
+  }
+}

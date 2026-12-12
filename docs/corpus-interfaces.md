@@ -47,6 +47,10 @@ silently mismatching.
 Freezing the #49 and #203 interface does not serialise the rest: #200, #201,
 #202 and #32 proceed against these stubs in parallel.
 
+The [multimodal entity design](corpus-entity-design.md) proposes a separate
+versioned preview of #201’s dictionary, storage budget, and derivation register.
+The runnable interface-v0 examples below still exercise the original stubs.
+
 ## Terminology
 
 **Analyst view and oracle view.** The analyst view is what a method under
@@ -177,3 +181,29 @@ Deliberately open. Each belongs to a named ticket and none blocks parallel work.
 8. **Cross-evaluation split compatibility.** When one evaluation's output feeds
    another, a joint split is needed. The contract does not express that
    dependency; #203 decides whether it should.
+
+## Superseded in part by interface revision 0.2.0
+
+#49 and #203 delivered the joint evaluation and reference contract; see
+[the evaluation contract](evaluation-contract.md). The two documents this page
+describes as theirs — the evaluation template and binding contract, and the
+reference manifest — are now at schema 0.2.0, and the authoritative, executable
+instances of both live under `benchmarks/evaluation/`. The stub examples in
+`benchmarks/synthetic/interface-v0/` stay at their existing paths and were migrated
+to 0.2.0; #201's entity and derivation-register stubs are unchanged.
+
+Of the unresolved decisions above:
+
+- **1 (evidence granularity)** and **8 (cross-evaluation split compatibility)** remain
+  open; 8 is still #203's call and is not settled by this revision.
+- **6 (multi-dataset SQIs)** is resolved for the binding side. A binding carries a
+  `context` id unique within an instance, and coverage counts distinct instances with
+  contexts reported separately. The validator fails if contexts are ever counted as
+  instances. How that interacts with #200's coverage denominator is still #200's.
+- The V1 pin is strengthened. #212 compared record counts and pin declarations only; a
+  content digest over the scientific fields now detects a count-preserving edit and
+  names the records that changed. Review, design and execution status are excluded so
+  evaluation evidence can evolve.
+- The `approved` status is no longer rejected unconditionally. It is permitted when
+  every binding carries a recorded human review, which gives the versioned transition
+  the previous validator lacked.

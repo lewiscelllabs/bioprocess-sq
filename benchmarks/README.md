@@ -2,6 +2,13 @@
 
 Synthetic fixtures, documented expected outputs, reproducible evaluation procedures and results. Experimental datasets should be referenced with provenance and access conditions. Synthetic correctness does not establish real-world scientific validity.
 
+## V1 shared-study design
+
+The [V1 coverage design](../docs/shared-corpus-coverage.md) links each frozen
+SQI and EVAL to its proposed study or design fixture, reference requirements
+and limitations. Open **Shared-study coverage plan** in Benchmark Explorer
+to inspect those assignments alongside the separate dataset evidence view.
+
 ## Benchmark Explorer manifests and evidence
 
 The optional dataset metadata in [datasets.yaml](datasets.yaml) describes this
@@ -95,3 +102,17 @@ runner interface are still required for generating execution evidence.
 See [#33](https://github.com/lewiscelllabs/bioprocess-sq/issues/33) for multiple protocol and execution contexts,
 [#30](https://github.com/lewiscelllabs/bioprocess-sq/issues/30) for richer simulations, and [#31](https://github.com/lewiscelllabs/bioprocess-sq/issues/31)
 for experimental data acquisition.
+
+## Evaluation contract
+
+`evaluation/` holds the joint evaluation and reference contract for
+[#49](https://github.com/lewiscelllabs/bioprocess-sq/issues/49) and
+[#203](https://github.com/lewiscelllabs/bioprocess-sq/issues/203): reusable evaluation
+templates with typed inputs, bindings that supply one evaluation context per SQI, and a
+reference manifest recording reference correctness, computational independence and
+estimand identifiability separately with evidence. `templates.yaml` is runner
+configuration and `references.yaml` is oracle evidence; neither is an analyst input, and
+neither is read by the Pages build. See
+[the evaluation contract](../docs/evaluation-contract.md) for the zone model, the public
+projection and the unresolved decisions, and run `python scripts/run_template_pilot.py`
+for the pilot.
