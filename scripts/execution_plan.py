@@ -17,7 +17,7 @@ LOCK = DIRECTORY / "inputs.json"
 REPORT = DIRECTORY / "execution.json"
 CODE = ("execution_plan", "execution_worker", "execution_methods", "evaluation_contract",
         "evaluation_templates", "evaluation_fixtures", "transfer_reference", "run_template_pilot",
-        "validate_evaluation_contract", "run_evaluations", "benchmark_evidence", "catalog_yaml")
+        "validate_evaluation_contract", "run_evaluations", "benchmark_evidence", "catalog_yaml", "benchmark_qualification")
 # Explicit design times (sample, available), days for forecasts, stages for screening.
 CLOCKS = {
     "SQI-0008": {"day0_lactate": (0, 0), "day3_lactate": (3, 3), "day5_lactate": (5, 5)},
@@ -154,4 +154,5 @@ def plan():
         cases.append((b, t, ref, sq, sqi, evaluation, *prepare(b, t, ref)))
     files.update({f"scripts/{name}.py": checksum(ROOT / f"scripts/{name}.py") for name in CODE})
     files["benchmarks/execution/inputs.json"] = checksum(LOCK)
+    files["schemas/execution.schema.json"] = checksum(ROOT / "schemas/execution.schema.json")
     return files, cases
