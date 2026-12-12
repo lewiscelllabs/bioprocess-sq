@@ -2,6 +2,18 @@
 
 Open **Benchmark Explorer → Prototype v1** (`#benchmark-prototype`) in the [standalone build](../explorer/README.md). Follow a context to its SQ, SQI or EVAL and back. The catalog still calls EVAL-0099 and EVAL-0152 planned. The separate synthetic walkthroughs test calculations and abstention. **No prototype context qualifies for M4.** Human review remains pending under #196. Maintainer design acceptance is separate.
 
+## Publication after the forecast correction
+
+The [#230 merge](https://github.com/lewiscelllabs/bioprocess-sq/commit/491a01c171bdf00689bd2088fc4e6aa82b85779e) moved the two scored RCA contexts to separate fixtures. The prototype panel now reports **two FEED contexts**, retaining four measurement plots. The four-context screenshot and audit below describe earlier builds. The two FEED contexts have no matching qualification citation.
+
+Open [EVAL-0008](https://lewiscelllabs.github.io/bioprocess-sq/#benchmark-EVAL-0008) to inspect the observed abstention. The historical counterexample applies only to the censored binding on dataset SHA-256 `b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52`. Its replacement (`3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0`) remains **provisionally unqualified** pending #226. The recorded pass assumes an isolated method without repository or seed access. The finite attack suite cannot establish general non-identifiability. QUAL-0008-FIXTURE does not transfer.
+
+The Explorer treats registered evaluation and execution controls as aggregate-only before reading any rows for display. A browsable metadata card can link to a verified execution by dataset checksum. It contributes no unit totals, previews, group or column statistics, charts or qualification diagnostics. Restricted registry entries still take precedence. The public source CSV remains accessible independently of the Explorer. For FEED numerical uncertainty only magnitude and units pass through. Relative uncertainty could reveal the hidden effect in combination with the magnitude.
+
+Run `python -m unittest discover -s tests -p 'test_explorer_publication.py'` to exercise adversarial CSV values, aliases and extra uncertainty fields. The browser regression scans every file in the hosted directory and the offline HTML for the held-out measurements. After deployment compare the page, review manifest and index to the deployed commit, repeat the disclosure scan and verify the forecast warning, limitations, citations, failures and return links.
+
+## Historical preview
+
 ![Chromium preview of the four smoke checks and the measured FEED and MEDIA series](images/prototype-explorer.png)
 
 ## Evidence audit on 12 December 2026
@@ -71,4 +83,4 @@ Local Python 3.12.16, NumPy 2.3.5, Playwright 1.58.2 and Chromium 143. Main repr
 
 The [browser regression](../tests/corpus_browser.cjs) captures the overview and interval beside the existing pilot screenshot. Offline and local Pages builds exercised all four return paths, a missing fragment, qualification links, review scope, the disputed control and disclosure across 511 files per revision. Widths were 320, 390 and 1280 px. The hosted private form test intercepts handoff without submitting. Review tests also exercise a historical packet and large chunks.
 
-**Live recheck pending.** After maintainer merge and successful Pages deployment, record the Actions run and compare the deployed header and review SHA to that commit. Verify the public queue against its manifest, revisit the four fragments and the two unsuccessful executions, inspect which reference revision is active, then repeat the legacy fixture and private handoff checks without submitting. This inspection does not authorize #55 acceptance, corpus generation or M4 use.
+**Historical recheck.** [The #237 deployment passed](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7656679435). For that revision, record the Actions run and compare the deployed header and review SHA to that commit. Verify the public queue against its manifest, revisit the four fragments and the two unsuccessful executions, inspect which reference revision is active, then repeat the legacy fixture and private handoff checks without submitting. This inspection does not authorize #55 acceptance, corpus generation or M4 use.
