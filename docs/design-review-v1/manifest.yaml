@@ -127,6 +127,13 @@ parallel_evidence:
     assessment_commit: 156cba7c17772090c1b89413c35d1412c7ff02d4
     assessment_path: docs/scientific-review-226-v1.md
     assessment_sha256: 743bdb10e8f5b2cabde858be619ac69cd71cc148bfd2075770452e1a3f02dad8
+    reassessment_commit: 5367ef45340a34b37df5128892d12207c295a798
+    reassessment_version: '1.2'
+    reassessment_target: bd34a0dbbe4afd4a432b9142a991b0d663f6758e
+    reassessment_status: candidate-critique-replayed
+    sha256:
+      docs/walkthrough-scientific-review.md: bd187b02f7bc32e659cce65a58a0cf5b726c028895e15aa8dd02dd272da424c5
+      scripts/audit_walkthrough_controls.py: 437e245231489bf109042f48a71d37f640491a1f5849238636a66e5512b2d9ba
   explorer_227:
     commit: da8161e40a8740da5559b5fbfe1768294392d565
     status: historical-preview-replaced-by-237

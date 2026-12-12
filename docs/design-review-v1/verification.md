@@ -95,6 +95,12 @@ for path in ("/tmp/off228.html", "/tmp/site228/index.html"):
 PY
 ```
 
+### Independent critique
+
+I extracted the [#233 review 1.2 diagnostic](https://github.com/lewiscelllabs/bioprocess-sq/blob/5367ef45340a34b37df5128892d12207c295a798/scripts/audit_walkthrough_controls.py) with `git show 5367ef45340a34b37df5128892d12207c295a798:scripts/audit_walkthrough_controls.py > /tmp/audit_controls228.py` and ran `python /tmp/audit_controls228.py` in the #230 candidate checkout. The wider swap changes 40/40 targets while preserving the analyst bundle. All 40 observed histories are distinct. The ambiguity follows from two compatible sets of hidden observations.
+
+The diagnostic confirms 12 changed outcomes, four changed treatment allocations and eight trial rows retained. Strict removal from the same source still gives abstention. Removing trial rows alone leaves a determination. Limit the claim to confirmation under the declared construction. The reassessment also confirms zero inherited cross-dataset decisions, but flags an obsolete MEDIA answer cue in the prototype summary. Remove that cue and the numerical pair from all public projections. [#226 reports](https://github.com/lewiscelllabs/bioprocess-sq/blob/5367ef45340a34b37df5128892d12207c295a798/docs/walkthrough-scientific-review.md#rechecking-the-revisions) a successful locked replay in its environment. Retain the local environment mismatch above. This is convergence on the candidate defects, with a new comparison required after repair.
+
 ### Architecture candidate
 
 I ran `python scripts/prototype_contract.py`, `python scripts/validate_prototype.py` and `python -m unittest discover -s tests -p 'test_*prototype*.py'` at [#239](https://github.com/lewiscelllabs/bioprocess-sq/tree/9e115564627e62708b98ba025f251341f943f654). All 58 tests passed. I compared the complete `prototype_contract.audit()` result to `audit(path)` with the #230 candidate prototype directory. The typed document, register and h24 counts matched. I traced all four outcomes through measurement, assay and aliquot to the correct harvest sample and run. Moving FC1-R01 HPLC availability from 96 h to 72 h in a temporary copy of the #230 rows failed the lag check.
