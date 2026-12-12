@@ -126,10 +126,11 @@ class ExampleContentTest(unittest.TestCase):
             with self.subTest(contract=rel):
                 self.assertEqual(load(rel)["status"], "provisional-stub")
 
-    def test_catalog_pin_matches_the_catalog_in_tree(self):
+    def test_catalog_pin_matches_frozen_revision(self):
         pin = load("analyst/entities.yaml")["catalog_pin"]
         for key in ("questions", "instances", "evaluations", "patterns"):
-            data = yaml.safe_load((ROOT / "catalog" / f"{key}.yaml").read_text())
+            data = yaml.safe_load(subprocess.check_output(
+                ["git", "show", f"{pin['commit']}:catalog/{key}.yaml"], cwd=ROOT))
             with self.subTest(record=key):
                 self.assertEqual(pin[key], len(data[key]))
 

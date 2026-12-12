@@ -18,12 +18,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
+
+from frozen_portfolio import frozen_records
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schemas/corpus"
@@ -79,21 +82,15 @@ def check_pin_agreement(docs: dict, errors: list[str]) -> None:
 
 
 def check_pin_matches_catalog(docs: dict, errors: list[str]) -> None:
-    """The pinned counts must match the catalog actually present in the tree."""
+    """V2 additions and live review activity must not move the V1 denominator."""
     pin = next((doc["catalog_pin"] for doc in docs.values() if "catalog_pin" in doc), None)
-    if pin is None:
-        return
-    actual = {}
-    for key, filename in (("questions", "questions"), ("instances", "instances"),
-                          ("evaluations", "evaluations"), ("patterns", "patterns")):
-        path = ROOT / "catalog" / f"{filename}.yaml"
-        if not path.exists():
-            return
-        data = load_yaml(path)
-        actual[key] = len(data.get(filename, []))
-    for key, count in actual.items():
-        if pin.get(key) != count:
-            errors.append(f"catalog pin {key}={pin.get(key)} but catalog/{key}.yaml holds {count}")
+    if pin:
+        try:
+            frozen_records(pin)
+        except (ValueError, KeyError) as exc:
+            errors.append(str(exc))
+        except subprocess.CalledProcessError:
+            errors.append("V1 catalog unavailable. Fetch the pinned commit and its tree.")
 
 
 def check_cross_references(docs: dict, errors: list[str]) -> None:
