@@ -17,9 +17,26 @@ class MechanismDesignTests(unittest.TestCase):
     def test_graph_explicitly_lags_feedback(self):
         graph = read_design("dependencies.yaml")
         self.assertEqual(set(same_step_order(graph)), set(graph["nodes"]))
-        graph["edges"].append(["rna", "protein", 0])
+        graph["edges"].append(["metabolism", "cells", 0])
         with self.assertRaises(CycleError):
             same_step_order(graph)
+
+    def test_graph_tracks_inventory_and_molecular_update_inputs(self):
+        graph = read_design("dependencies.yaml")
+        current = {(source, sink) for source, sink, lag in graph["edges"] if lag == 0}
+        next_step = {(source, sink) for source, sink, lag in graph["edges"] if lag == 1}
+        self.assertTrue({
+            ("event", "balance"), ("event", "cells"), ("event", "quality"),
+            ("balance", "metabolism"), ("cells", "metabolism"),
+        } <= current)
+        self.assertTrue({
+            ("balance", "balance"), ("cells", "cells"), ("rna", "rna"),
+            ("protein", "protein"), ("quality", "quality"),
+            ("cells", "balance"), ("metabolism", "cells"), ("metabolism", "balance"),
+            ("genetics", "rna"), ("metabolism", "rna"), ("rna", "protein"),
+            ("cells", "quality"), ("protein", "quality"), ("metabolism", "quality"),
+        } <= next_step)
+        self.assertTrue(current.isdisjoint(next_step))
 
     def test_graph_rejects_restricted_feedback(self):
         graph = read_design("dependencies.yaml")

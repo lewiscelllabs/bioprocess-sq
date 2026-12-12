@@ -11,24 +11,38 @@ flowchart TD
   D["Assigned arm and protocol"] --> E["Executed events"]
   C["Clone, passage, site and scale"] --> E
   C --> G["Dosage and lineage state"]
-  E --> B["Extracellular inventories"]
-  C --> M["Metabolism and stress"]
+  E --> B["Extracellular inventories (t)"]
+  E --> V["Viable and dead cells (t)"]
+  C --> M["Metabolism and stress (t)"]
   B --> M
-  M --> T["Transcripts"]
+  V --> M
+  M --> T["Transcripts (next)"]
+  R["Transcripts (t)"] --> T
   G --> T
-  T -->|lag| P["Proteins and assembly"]
-  P -->|capacity at next step| M
-  M -->|lag| V["Viable and dead cells"]
-  V -->|lag| B
-  M -->|lag| B
-  P --> F["Secretion and product quality"]
-  M --> F
-  V --> F
-  E --> H["Harvest fractions"]
-  F --> H
+  P["Proteins and assembly (t)"] --> M
+  M --> VN["Viable and dead cells (next)"]
+  V --> VN
+  B --> BN["Extracellular inventories (next)"]
+  M --> BN
+  V --> BN
 ```
 
-The [machine-readable graph](../benchmarks/synthetic/mechanism-design-v1/dependencies.yaml) resolves instantaneous dependencies within a step and puts feedback on a lagged edge. It also records assay observations as descendants of states and sampling events, and restricted reference readback as a separate sink. Allocation, planned changes, executed events and contemporaneously available records are separate. An intervention may affect several routes; the graph makes those routes auditable. It does not make all causal contrasts identifiable.
+```mermaid
+flowchart TD
+  T["Transcripts (t)"] --> PN["Proteins and assembly (next)"]
+  P["Proteins and assembly (t)"] --> PN
+  P --> FN["Product inventory (next)"]
+  M["Metabolism and stress (t)"] --> FN
+  V["Viable cells (t)"] --> FN
+  E["Executed events"] --> F["Product inventory (t)"]
+  F --> FN
+  F --> H["Harvest fractions (t)"]
+  E --> H
+```
+
+The [machine-readable graph](../benchmarks/synthetic/mechanism-design-v1/dependencies.yaml) records all update inputs, including the previous value of each integrated state. At time t, executed feed and withdrawals change the opening inventories. Withdrawal records carry the material removed using the concentration at the withdrawal. Compute rates using the resulting amounts and viable-cell inventory at t. The continuous increments advance the inventories, transcripts, proteins and product to the next time step. The desktop diagnostic uses the concentrations and viable cells at t for rate calculation and uses RNA at t for the protein update. Protein-dependent metabolic capacity is a proposed coupling for the richer linked design.
+
+Lag 0 in the graph means a dependency within time t. Lag 1 means an input used in the update to the next time step. A lagged self-edge carries state forward through the balance or relaxation equation. Assays follow their own sampling and result-availability clocks. Restricted reference readback is a separate sink. Preserve the distinction between planned and executed events, account for the position of each sample relative to tied events, and assess causal identifiability from the study design.
 
 ## Mechanisms and state interfaces
 
