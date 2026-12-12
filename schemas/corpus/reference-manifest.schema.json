@@ -1,111 +1,200 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/reference-manifest.schema.json",
-  "title": "Reference and split contract (provisional stub)",
-  "description": "Provisional contract for independent reference answers and leakage-safe partitions. Owned by #203, co-designed with #49 and frozen jointly before substantial #33 implementation. Reference correctness, computational independence and estimand identifiability are three separate properties recorded with evidence, assumptions and uncertainty; none implies another. Held-back simulator truth can supply correctness and computational independence under an identifiable design, but never establishes identifiability.",
+  "title": "Reference, split and configuration contract",
+  "description": "Versioned reference manifest for #203, co-designed with the evaluation template contract (#49). Groups references by scenario family. Each reference states the estimand it represents, the designs under which it is eligible, and the three reference properties recorded separately with evidence, assumptions and uncertainty. The three properties do not imply one another: held-back simulator truth can supply correctness and computational independence for a causal estimand under an identifiable design without establishing identifiability, and neither a separate author nor an analytic solution guarantees correctness. Unsupported combinations are recorded at the estimand-and-design level, never by ruling out a whole scientific objective. This document is oracle-zone and must never reach an analyst input or a public projection.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "status", "catalog_pin", "references", "unsupported"],
+  "required": ["schema_version", "status", "zone", "families", "references"],
   "properties": {
-    "schema_version": {"const": "0.1.0-stub"},
+    "schema_version": {"const": "0.3.0"},
     "status": {"$ref": "common.schema.json#/$defs/contract_status"},
+    "zone": {"const": "oracle"},
     "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
-    "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+    "families": {
+      "description": "Scenario families. #203 requires estimands, eligible designs, reference kinds, expected output, metrics and an acceptance strategy to be defined per family rather than per record.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/family"}
+    },
+    "references": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/reference"}},
     "unsupported": {
-      "description": "Estimand-and-design combinations with no admissible reference. Recorded here rather than discovered during #211. The unsupported unit is the combination, never a whole scientific objective.",
+      "description": "Estimand-and-design combinations for which no defensible reference exists. Recording these is preferred to promising an oracle for every SQI.",
       "type": "array",
       "items": {"$ref": "#/$defs/unsupported_combination"}
+    },
+    "unsupported_authority": {
+      "description": "How these records relate to #200's per-SQI coverage matrix, which records a different thing at a different level. Stated explicitly so the two cannot be read as competing lists.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["this_manifest", "coverage_matrix", "coverage_matrix_path"],
+      "properties": {
+        "this_manifest": {"type": "string", "minLength": 1},
+        "coverage_matrix": {"type": "string", "minLength": 1},
+        "coverage_matrix_path": {"$ref": "common.schema.json#/$defs/relpath"}
+      }
     }
   },
   "$defs": {
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "estimand", "eligible_designs", "acceptance_strategy"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/local_id"},
+        "summary": {"type": "string", "minLength": 1},
+        "estimand": {"$ref": "evaluation-common.schema.json#/$defs/estimand"},
+        "eligible_designs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"enum": ["single_run_profile", "randomized_two_arm", "randomized_factorial",
+                             "dose_series", "paired_comparison", "observational_cohort",
+                             "longitudinal_forecast", "cross_scale_transfer", "case_control_investigation"]}
+        },
+        "acceptance_strategy": {"type": "string", "minLength": 1},
+        "controls": {
+          "description": "Null or negative controls defined for the family: cases where the correct answer is no effect, or no sufficient evidence.",
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
     "reference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "instance", "evaluation", "estimand", "kind", "properties", "split", "expected_output"],
+      "required": ["id", "family", "instances", "kind", "estimand", "design", "value_source",
+                   "properties", "split", "expected_result", "limitations"],
       "properties": {
         "id": {"$ref": "common.schema.json#/$defs/reference_id"},
-        "instance": {"$ref": "common.schema.json#/$defs/sqi_id"},
-        "evaluation": {"$ref": "common.schema.json#/$defs/eval_id"},
-        "estimand": {"type": "string", "minLength": 1},
+        "family": {"$ref": "common.schema.json#/$defs/local_id"},
+        "instances": {
+          "description": "The SQIs this reference can score. A reference may serve several instances; this does not increase coverage.",
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "common.schema.json#/$defs/sqi_id"}
+        },
         "kind": {
-          "description": "held_back_truth scores an answer without showing it was recoverable. separate_implementation is only as independent as its authorship and specification make it.",
-          "enum": ["analytic", "separate_implementation", "held_back_truth", "held_out_observations", "external_reference_assay"]
+          "description": "analytic: closed-form value implied by the generating model. separate_implementation: independently written computation of the same estimand. held_back_truth: a generating-model quantity withheld from the analyst. held_out_observations: observations withheld from the analyst and revealed only for scoring. external_reference_assay: a second measurement route treated as the reference.",
+          "enum": ["analytic", "separate_implementation", "held_back_truth",
+                   "held_out_observations", "external_reference_assay"]
+        },
+        "estimand": {"$ref": "evaluation-common.schema.json#/$defs/estimand"},
+        "design": {
+          "enum": ["single_run_profile", "randomized_two_arm", "randomized_factorial",
+                   "dose_series", "paired_comparison", "observational_cohort",
+                   "longitudinal_forecast", "cross_scale_transfer", "case_control_investigation"]
+        },
+        "value": {
+          "description": "The reference value itself, for a scalar estimand. Oracle-zone: withheld from the public projection. Absent where the reference is a set of withheld per-unit observations rather than a single number.",
+          "type": "number"
+        },
+        "value_source": {
+          "description": "Where the reference value comes from, specifically enough to reproduce it.",
+          "type": "string",
+          "minLength": 1
         },
         "properties": {
           "type": "object",
           "additionalProperties": false,
           "required": ["reference_correctness", "computational_independence", "estimand_identifiability"],
           "properties": {
-            "reference_correctness": {"$ref": "common.schema.json#/$defs/evidenced_property"},
-            "computational_independence": {"$ref": "common.schema.json#/$defs/evidenced_property"},
-            "estimand_identifiability": {"$ref": "common.schema.json#/$defs/evidenced_property"}
+            "reference_correctness": {"$ref": "evaluation-common.schema.json#/$defs/evidenced_property"},
+            "computational_independence": {"$ref": "evaluation-common.schema.json#/$defs/evidenced_property"},
+            "estimand_identifiability": {"$ref": "evaluation-common.schema.json#/$defs/evidenced_property"}
           }
         },
-        "expected_result": {
-          "description": "For a deliberately non-identifiable case the expected result is a recognized absence of sufficient evidence, not a value.",
-          "enum": ["value", "insufficient_evidence"]
-        },
-        "deliberately_non_identifiable": {
-          "description": "Marks a case included to test whether the evaluation recognizes insufficient evidence (#203 amendment).",
-          "type": "boolean"
-        },
-        "expected_output": {"type": "string", "minLength": 1},
-        "split": {"$ref": "#/$defs/split"},
         "separate_implementation": {
           "type": "object",
           "additionalProperties": false,
+          "required": ["distinct_author", "distinct_specification", "note"],
           "properties": {
             "distinct_author": {"type": "boolean"},
             "distinct_specification": {"type": "boolean"},
-            "note": {"type": "string"}
+            "note": {"type": "string", "minLength": 1}
           }
         },
+        "split": {"$ref": "evaluation-common.schema.json#/$defs/split_contract"},
+        "deliberately_non_identifiable": {
+          "description": "True for a case built so that the estimand cannot be recovered from permitted observations. Such a case must expect insufficient_evidence and must not claim supported identifiability.",
+          "type": "boolean"
+        },
+        "expected_result": {
+          "enum": ["matches_reference", "no_effect", "insufficient_evidence", "beats_baseline"]
+        },
         "oracle_artifact": {
-          "description": "Path to the oracle-view artifact. Must live under an oracle view directory and must never be referenced by an analyst-view record.",
+          "description": "Oracle-zone file holding the withheld values, when they are not derivable from the value_source alone.",
           "$ref": "common.schema.json#/$defs/relpath"
+        },
+        "limitations": {
+          "description": "What this reference does not establish. Public-safe: this field is carried into the public projection.",
+          "type": "string",
+          "minLength": 1
         }
       },
       "allOf": [
         {
-          "if": {"properties": {"deliberately_non_identifiable": {"const": true}}, "required": ["deliberately_non_identifiable"]},
-          "then": {"properties": {"expected_result": {"const": "insufficient_evidence"}}, "required": ["expected_result"]}
-        },
-        {
-          "if": {"properties": {"kind": {"const": "separate_implementation"}}, "required": ["kind"]},
-          "then": {"required": ["separate_implementation"]}
-        }
-      ]
-    },
-    "split": {
-      "description": "Leakage-safe partition. group_by names the entity whose whole membership moves together; forecast_origin bounds the observations a method may use by both sampled_at and available_at.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["group_by", "partitions"],
-      "properties": {
-        "group_by": {"type": ["string", "null"], "minLength": 1},
-        "partitions": {
-          "type": "object",
-          "propertyNames": {"type": "string", "minLength": 1},
-          "additionalProperties": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {"$ref": "common.schema.json#/$defs/local_id"}
+          "comment": "A deliberately non-identifiable case must expect insufficient evidence and must not claim identifiability.",
+          "if": {
+            "properties": {"deliberately_non_identifiable": {"const": true}},
+            "required": ["deliberately_non_identifiable"]
+          },
+          "then": {
+            "properties": {
+              "expected_result": {"const": "insufficient_evidence"},
+              "properties": {
+                "properties": {
+                  "estimand_identifiability": {
+                    "properties": {"status": {"enum": ["not_supported", "partially_supported"]}}
+                  }
+                }
+              }
+            }
           }
         },
-        "forecast_origin": {"type": "number"},
-        "horizon": {"type": "number"}
-      }
+        {
+          "comment": "A separate implementation must say how it was kept separate.",
+          "if": {"properties": {"kind": {"const": "separate_implementation"}}, "required": ["kind"]},
+          "then": {"required": ["separate_implementation"]}
+        },
+        {
+          "comment": "Held-back truth and held-out observations are only meaningful with a declared split.",
+          "if": {
+            "properties": {"kind": {"enum": ["held_back_truth", "held_out_observations"]}},
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {"split": {"properties": {"kind": {"not": {"const": "none"}}}}}
+          }
+        }
+      ]
     },
     "unsupported_combination": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["instance", "estimand", "design", "reason"],
+      "required": ["estimand", "design", "reason", "reconsider_if", "related_instances",
+                   "coverage_status", "relationship"],
       "properties": {
-        "instance": {"$ref": "common.schema.json#/$defs/sqi_id"},
         "estimand": {"type": "string", "minLength": 1},
         "design": {"type": "string", "minLength": 1},
-        "reason": {"type": "string", "minLength": 1}
+        "reason": {"type": "string", "minLength": 1},
+        "related_instances": {
+          "description": "The SQIs this record bears on. Empty only for a combination that no current instance asks.",
+          "type": "array",
+          "items": {"$ref": "common.schema.json#/$defs/sqi_id"}
+        },
+        "coverage_status": {
+          "description": "What #200's coverage matrix records as the mapping_status of those instances. Checked against the matrix, so the two records cannot drift apart silently.",
+          "enum": ["planned", "partial", "unsupported", "not_in_matrix", "mixed"]
+        },
+        "relationship": {
+          "description": "How this record relates to the matrix row. different_estimand: the matrix row asks a different question of the same instance, so both are correct. agrees: the matrix also records the combination as unsupported. escalates: this manifest finds no admissible reference where the matrix still records the instance as planned or partial, which needs the maintainer's attention.",
+          "enum": ["different_estimand", "agrees", "escalates"]
+        },
+        "reconsider_if": {
+          "description": "What would have to change for a defensible reference to become available. Keeps the record from hardening into a permanent exclusion.",
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }
