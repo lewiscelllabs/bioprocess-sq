@@ -727,3 +727,34 @@ qualification:
       totalSq: number
       totalSqi: number
       pin: text
+
+execution:
+  title: M3 execution pilot
+  introduction: Synthetic pilots are tracked separately from catalog plans. Context qualification is pending. Fixture assessments apply only to their stated scope.
+  missing: Execution evidence is missing.
+  stale: Execution evidence has changed or is unverified. Scores are withheld.
+  pass: Computational pass
+  failed: Computational failure
+  declined: Method abstained
+  rejected: Scorer rejected the answer
+  reference: Reference type
+  split: Partition policy
+  error: Error
+  fingerprint: Evidence fingerprint
+  interval: 95% bootstrap interval
+  correlation: Spearman rank correlation
+  limits: Reference limitations
+  unit: Units
+  rmse: Test RMSE
+  plot: Test RMSE and its 95% bootstrap interval compared with baseline RMSE. Lower is better.
+  methods: Methods, coverage and limitations
+  overview:
+    text: "{count} pilot contexts across {plans} evaluation plans. Inspect selected results below."
+    parameters:
+      count: number
+      plans: number
+  conflict:
+    text: "Unit conflict. The SQI specifies {catalog} and the reference specifies {reference}. Only the numerical calculation was checked. No conversion was made."
+    parameters:
+      catalog: text
+      reference: text

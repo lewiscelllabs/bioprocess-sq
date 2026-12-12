@@ -1,0 +1,69 @@
+"""Bounded public adapter. New evidence requires explicit publication review."""
+from collections import defaultdict
+from hashlib import sha256
+import json
+
+from benchmark_evidence import checksum
+from catalog_yaml import safe_load
+from benchmark_qualification import scientific_hash
+
+# Authorize only this reviewed synthetic report, not arbitrary future scores.
+REPORT_SHA = "1920ae4a4133e1e624807d6d67e07c0bded1b8652cbf748cfc3aa443da1c0fab"
+REPORT = "benchmarks/execution/execution.json"
+
+
+def projection(root, questions, datasets):
+    path = root / REPORT
+    if not path.is_file():
+        return {"version": 1, "state": "missing"}
+    stale = {"version": 1, "state": "stale"}
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != REPORT_SHA:
+        return stale
+    report = json.loads(data)
+    # Check bytes only. Never parse a reference document, label file or binding.
+    if any(not (root / p).is_file() or checksum(root / p) != h for p, h in report["files"].items()):
+        return stale
+    live = {i["id"]: (q, i) for q in questions for i in q["instances"]}
+    public = {d.get("path") for d in datasets.values() if d["distribution"] == "public" and d["available"]}
+    # These two aggregate-only fixtures have no browsable dataset entry.
+    # A later restriction in the registry takes precedence over this clearance.
+    public.update({"benchmarks/execution/clones.csv", "benchmarks/execution/lots.csv"})
+    registry = safe_load((root / "benchmarks/datasets.yaml").read_bytes())["datasets"]
+    public.difference_update(d.get("path") for d in registry if d["distribution"] != "public")
+    contexts = defaultdict(list)
+    for record in report["records"]:
+        manifest, result = record["manifest"], record["result"]
+        key = manifest["sqi"]
+        if key not in live:
+            continue
+        sq, instance = live[key]
+        plan = instance.get("evaluation") or {}
+        if (sq["id"] != manifest["sq"] or scientific_hash(instance) != manifest["revisions"]["sqi"]
+                or scientific_hash(plan) != manifest["revisions"]["evaluation"]):
+            return stale
+        if manifest["dataset"]["id"] not in public or (
+                plan.get("dataset_ref") and plan["dataset_ref"] not in public):
+            continue
+        # No free-form method output, thresholds, case labels, raw IDs, target
+        # rows, partitions, source paths, property evidence or oracle values.
+        metrics = {name: result[name] for name in ("test_rmse", "baseline_rmse", "spearman",
+                   "estimate", "error") if result.get(name) is not None}
+        if "uncertainty" in result:
+            metrics["bounds"] = result["uncertainty"]["bounds"]
+        contexts[manifest["evaluation"]].append({
+            "id": record["fingerprint"][:16], "template": manifest["template"],
+            "version": manifest["version"], "kind": manifest["kind"],
+            "unit_conflict": manifest.get("unit_conflict"),
+            "split": manifest["split"]["kind"], "metrics": metrics,
+            "unit": manifest["metric"].get("unit") or manifest["estimand"].get("unit"),
+            "properties": {k: v["status"] for k, v in manifest["properties"].items()},
+            "limitations": None if "REF-" in manifest["limitations"] else manifest["limitations"],
+            "source": result["outcome_source"],
+            "status": "verified-pass" if result["computational_pass"] else "verified-fail",
+            "qualification": manifest["qualification"],
+        })
+    view = {"version": 1, "state": "ready", "by_evaluation": dict(contexts)}
+    if len(json.dumps(view).encode()) > 32768 or sum(map(len, contexts.values())) > 25:
+        raise ValueError("Execution preview exceeds the M3 display budget")
+    return view

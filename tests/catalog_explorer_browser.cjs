@@ -722,6 +722,35 @@ async function test() {
             await stub.locator(":scope > details[open]").getByText("Review criteria", {exact: true}).click();
             assert(await stub.getByText("Estimand identifiability · Unsupported", {exact: true}).isVisible());
         }
+        if (index.benchmark.execution_pilot?.state === "ready") {
+            const pilot = index.benchmark.execution_pilot;
+            assert.equal(Object.values(pilot.by_evaluation).flat().length, 15);
+            assert.doesNotMatch(JSON.stringify(pilot), /REF-|BIND-|precision_requirement|harvest_qp|value_source|partitions|oracle_artifact/);
+            const openPilot = async id => {
+                await page.goto(url + "#benchmark-EVAL-" + id);
+                const section = page.locator("#benchmark-EVAL-" + id + "[open] .execution-pilot");
+                await section.waitFor();
+                return section;
+            };
+            const screen = await openPilot("0122");
+            assert.equal(await screen.locator("details").count(), 2);
+            await screen.locator("summary").first().click();
+            assert(await screen.locator("figure svg").isVisible());
+            assert.match(await screen.textContent(), /0\.86303/);
+            assert.match(await screen.textContent(), /0\.61588.*1\.0835/);
+            assert.match(await screen.textContent(), /Scorer rejected the answer · Computational failure/);
+            assert.match(await screen.textContent(), /qualification is pending/);
+            await page.setViewportSize({width: 320, height: 850});
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            const lots = await openPilot("0005");
+            await lots.locator("summary").first().click();
+            assert(await lots.getByText(/Unit conflict/).isVisible());
+            await lots.locator("summary").last().click();
+            assert.match(await lots.textContent(), /paired-bootstrap v1.0.0 · Computational failure/);
+            assert.match(await lots.textContent(), /0\.166.*0\.1969/);
+            assert.match(await (await openPilot("0008")).textContent(), /Method abstained · Computational pass/);
+            assert.match(await (await openPilot("0012")).textContent(), /separate implementation/);
+        }
         await page.setViewportSize({width: 320, height: 850});
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.goto(url + "#benchmark-fixture-SQI-0004");

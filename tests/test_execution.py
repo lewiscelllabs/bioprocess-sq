@@ -1,0 +1,182 @@
+"""Regression and negative controls for the small #33 execution selection."""
+from copy import deepcopy
+import csv
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from jsonschema import Draft202012Validator
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from evaluation_templates import MethodResult
+from execution_coverage import coverage
+from execution_plan import CLOCKS, DIRECTORY, REPORT, digest, plan, prepare, validate_partition
+from explorer_execution import projection
+from generate_benchmark_index import load_datasets
+from generate_catalog_explorer import build_index
+from run_evaluations import execute, invoke, score
+from transfer_reference import scale_interaction
+
+
+class ExecutionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files, cases = plan()
+        cls.cases = {c[0]["id"]: c for c in cases}
+        cls.report = json.loads(REPORT.read_bytes())
+        cls.rows = {r["manifest"]["binding"]: r for r in cls.report["records"]}
+        cls.questions = build_index()["questions"]
+        cls.datasets = load_datasets(ROOT)[0]
+
+    def grade(self, name, answer, reference=None):
+        binding, template, ref, *_, rows, bundle, withheld = self.cases["BIND-" + name]
+        return score(binding, template, reference or ref, rows, withheld, answer)
+
+    def test_replay_every_context_and_verify_digests(self):
+        schema = json.loads((ROOT / "schemas/execution.schema.json").read_bytes())
+        validator = Draft202012Validator(schema)
+        validator.validate(self.report)
+        self.assertEqual(len(self.report["records"]), 15)
+        self.assertEqual(self.cases.keys(), self.rows.keys())
+        self.assertEqual(self.report["files"], self.files)
+        for name, case in self.cases.items():
+            with self.subTest(binding=name):
+                saved = self.rows[name]
+                # Reproduce semantics across BLAS/Python builds. The CLI checks
+                # exact bytes including the actual runtime for a strict replay.
+                fresh = execute(case, self.files, self.report["environment"])
+                self.assertEqual(fresh["fingerprint"], saved["fingerprint"])
+                self.assertEqual(digest([saved["fingerprint"], saved["result"]]), saved["evidence_sha256"])
+                self.assertEqual(saved["result"].keys(), fresh["result"].keys())
+                for k, actual in fresh["result"].items():
+                    expected = saved["result"][k]
+                    if k == "uncertainty":
+                        np.testing.assert_allclose(actual["bounds"], expected["bounds"], atol=1e-12)
+                    elif isinstance(actual, (float, list)):
+                        np.testing.assert_allclose(actual, expected, atol=1e-12)
+                    else:
+                        self.assertEqual(actual, expected)
+        self.assertEqual(sum(r["result"]["computational_pass"] for r in self.rows.values()), 13)
+        self.assertIn("unit_conflict", self.rows["BIND-0005-primary"]["manifest"])
+        self.assertEqual(self.rows["BIND-0004-primary"]["manifest"]["objective"], "association")
+        self.assertTrue(all(r["manifest"]["qualification"] == "pending" for r in self.rows.values()))
+        bad = deepcopy(self.report)
+        bad["records"][-1]["result"]["computational_pass"] = True
+        self.assertFalse(validator.is_valid(bad))
+
+    def test_interval_width_coverage_and_malformed_results(self):
+        def interval(lo, hi):
+            return self.grade("0005-sampling", MethodResult({}, 0, 0.2, interval=[lo, hi]))
+        self.assertTrue(interval(0.175, 0.225)["computational_pass"])
+        self.assertFalse(interval(-10, 10)["computational_pass"])
+        with self.assertRaises(ValueError):
+            interval(0.25, 0.15)
+        with self.assertRaises(ValueError):
+            interval(0.15, float("nan"))
+        recorded = self.rows["BIND-0005-sampling"]["result"]
+        self.assertFalse(recorded["covered"])
+        self.assertTrue(recorded["width_ok"])
+        self.assertFalse(recorded["computational_pass"])
+
+    def test_abstention_is_not_rejection_or_a_correct_point_answer(self):
+        self.assertEqual(self.rows["BIND-0008-censored-origin"]["result"]["outcome_source"], "method_abstained")
+        rejection = self.rows["BIND-0122-resolution"]["result"]
+        self.assertEqual(rejection["outcome_source"], "scorer_rejected")
+        self.assertFalse(rejection["computational_pass"])
+        self.assertNotIn("test_rmse", rejection)
+        abstain = MethodResult({}, 1, abstained=True, abstention_reason="unavailable")
+        self.assertFalse(self.grade("0008-primary", abstain)["computational_pass"])
+        withheld = self.cases["BIND-0008-censored-origin"][-1]
+        for residual in (0, 1):
+            self.assertFalse(self.grade("0008-censored-origin", MethodResult(withheld, residual))["computational_pass"])
+        with self.assertRaises(ValueError):
+            self.grade("0008-primary", MethodResult({"unexpected": 7}, 100))
+        with self.assertRaises(ValueError):
+            self.grade("0008-primary", MethodResult(withheld, -1))
+
+    def test_oracle_failure_missing_reference_and_wrong_category(self):
+        self.assertFalse(self.grade("0010-primary", MethodResult({}, 0, 2))["computational_pass"])
+        self.assertFalse(self.grade("0011-primary", MethodResult({}, 0, 4))["computational_pass"])
+        with self.assertRaises(ValueError):
+            self.grade("0011-primary", MethodResult({}, 0, 3), {"kind": "analytic"})
+        b, t, ref, *_, rows, _, _ = self.cases["BIND-0012-primary"]
+        self.assertAlmostEqual(scale_interaction(rows), -0.3)
+        with self.assertRaises(ValueError):
+            prepare(b, t, {**ref, "value": 0.3})
+        with self.assertRaises(ValueError):
+            scale_interaction(rows[1:])
+
+    def test_split_group_assignment_and_both_clocks(self):
+        b, _, ref, *_, rows, _, _ = self.cases["BIND-0008-primary"]
+        params, split, clock = b["parameters"], ref["split"], CLOCKS[b["instance"]]
+        for altered in (rows[:-1], rows + rows[:1], [{**rows[0], "split": "test"}, *rows[1:]]):
+            with self.assertRaises(ValueError):
+                validate_partition(altered, params, split, clock)
+        for timing in ((3, 4), (4, 4), (5, 3)):
+            with self.assertRaises(ValueError):
+                validate_partition(rows, params, split, {**clock, "day3_lactate": timing})
+        for column in ("day5_lactate", "proxy", "split"):
+            with self.assertRaises(ValueError):
+                validate_partition(rows, {**params, "predictor_columns": [column]}, split, clock)
+
+    def test_worker_only_receives_projection_and_builtin_name(self):
+        _, template, *_, bundle, withheld = self.cases["BIND-0122-primary"]
+        with patch("run_evaluations.subprocess.run") as call:
+            with self.assertRaises(ValueError):
+                invoke("external.module", bundle)
+            call.assert_not_called()
+            call.return_value.stdout = '{"predictions": {}, "training_residual_rmse": 0}'
+            invoke(template["implementation"], bundle)
+            kwargs = call.call_args.kwargs
+            method, payload = json.loads(kwargs["input"])
+            self.assertEqual(method, template["implementation"])
+            self.assertEqual(len(payload["test"]), 10)
+            self.assertEqual(set(kwargs["env"]), {"OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"})
+            self.assertNotIn("precision_requirement", kwargs["input"])
+            self.assertNotIn("reference", kwargs["input"])
+            for row in payload["test"]:
+                self.assertEqual(set(row), {"clone", "early_vcd", "early_qp"})
+            self.assertFalse(set(withheld) & {r["clone"] for r in payload["train"]})
+
+    def test_public_disclosure_and_staleness(self):
+        view = projection(ROOT, self.questions, self.datasets)
+        self.assertEqual(view["state"], "ready")
+        text = json.dumps(view)
+        for token in ("REF-", "BIND-", "parameters", "threshold", "precision_requirement",
+                      "partitions", "value_source", "harvest_qp", "oracle_artifact", "C38"):
+            self.assertNotIn(token, text)
+        datasets = deepcopy(self.datasets)
+        datasets["fixture-SQI-0005"]["distribution"] = "restricted"
+        self.assertNotIn("EVAL-0005", projection(ROOT, self.questions, datasets)["by_evaluation"])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for source in [*self.files, "benchmarks/datasets.yaml", str(REPORT.relative_to(ROOT))]:
+                (root / source).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / source, root / source)
+            for name in ("scripts/run_evaluations.py", "benchmarks/execution/references.yaml",
+                         "benchmarks/execution/templates.yaml", "benchmarks/execution/clones.csv",
+                         "benchmarks/execution/execution.json"):
+                path = root / name
+                original = path.read_bytes()
+                path.write_bytes(original + b"PRIVATE_SENTINEL")
+                self.assertEqual(projection(root, self.questions, self.datasets), {"version": 1, "state": "stale"})
+                path.write_bytes(original)
+            with (root / "benchmarks/datasets.yaml").open("a") as stream:
+                stream.write("\n- {id: locked, distribution: restricted, path: benchmarks/execution/clones.csv}\n")
+            self.assertNotIn("EVAL-0122", projection(root, self.questions, self.datasets)["by_evaluation"])
+            (root / REPORT.relative_to(ROOT)).unlink()
+            self.assertEqual(projection(root, self.questions, self.datasets)["state"], "missing")
+
+    def test_distinct_coverage(self):
+        rows = list(coverage())
+        self.assertEqual([rows[0][k] for k in ("contexts", "pilot_sqi", "executed_sqi", "without_executed_sqi")],
+                         [15, 12, 26, 260])
+        with (DIRECTORY / "coverage.csv").open() as stream:
+            self.assertEqual(list(csv.DictReader(stream)), [{k: str(v) for k, v in r.items()} for r in rows])
