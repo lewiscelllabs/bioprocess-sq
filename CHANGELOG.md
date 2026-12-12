@@ -15,6 +15,8 @@
 
 - Separate frozen V1 study contexts from live catalog and review evidence in both Explorers, with bounded previews and public disclosure tests (#213).
 
+- Review the [integrated V1 design](docs/design-review-v1/README.md) against #55, identify limits on the #204 checkpoint and document the blocked M3.1 handoff (#228).
+
 - Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.
 
 - Review the evidence for question-driven reporting standards and [assess methodological novelty](docs/literature/companion-review/README.md) for #105.
