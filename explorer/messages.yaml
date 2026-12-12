@@ -852,6 +852,8 @@ prototype:
   comparison: Compare the separate four-run interface assessments
   stub: This record covers the four-run interface example. It cannot qualify a prototype run.
   control: Correctness here concerns the argument for abstention. It supplies no evidence for the numerical effect in the prototype.
+  disputed: Unsuitable for M4
+  counterexample: The method abstained, but a pattern in the permitted observations recovers the target. The recorded identifiability assessment below is disputed. This execution cannot demonstrate insufficient information.
   ambiguous: This fixture assessment names no forecast context. Neither execution inherits its decision.
   executions:
     text: "M3 pilot · Executions {count} · Computational failures {failed}. Context qualification pending."
@@ -867,4 +869,5 @@ prototype:
   late: Late
   vcd: FEED · Viable cells (10⁹/L)
   lactate: FEED · Probe lactate (mmol/L)
-  lines: Hours since inoculation. Solid teal lines show early feeding and dashed rust lines show late feeding. Markers indicate observed samples.
+  noise: Near-zero negative assay readings reflect synthetic noise.
+  lines: Hours since inoculation. Solid teal lines show early feeding and dashed rust lines show late feeding. Only the early arm was sampled at 24 h. Lines connect observations.

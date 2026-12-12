@@ -91,7 +91,7 @@ function prototypePlots(parent, plots, element) {
     plot(message("prototype.media"), message("prototype.blocks"), range, [["PB1", "PB1"], ["PB2", "PB2"]]);
     plot(message("prototype.vcd"), message("prototype.lines"), [0.6, 0.8, 1, 1.2, 1.4], null,
         plots.profiles.filter(([assay]) => assay === "vcd_counter"));
-    plot(message("prototype.lactate"), message("prototype.lines"), [-1, 2, 5, 8, 11], null,
+    plot(message("prototype.lactate"), message("prototype.lines") + " " + message("prototype.noise"), [-1, 2, 5, 8, 11], null,
         plots.profiles.filter(([assay]) => assay === "lactate_probe"));
 }
 

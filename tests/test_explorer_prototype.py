@@ -48,6 +48,8 @@ class PrototypeExplorerTests(unittest.TestCase):
         self.assertTrue(all("error" not in r["metrics"] for r in runs))
         self.assertNotIn("estimate", pilot["EVAL-0010"][0]["metrics"])
         self.assertTrue(all(r["related"] is None for r in pilot["EVAL-0008"]))
+        self.assertEqual([r["disputed"] for r in pilot["EVAL-0008"]], [False, True])
+        self.assertEqual(pilot["EVAL-0008"][1]["basis"], {})
         self.assertEqual(len(index["qualification"]["by_instance"]["SQI-0099"]), 2)
         self.assertNotIn("SQI-0152", index["qualification"]["by_instance"])
 
@@ -59,6 +61,7 @@ class PrototypeExplorerTests(unittest.TestCase):
             self.assertIn(assay, ("vcd_counter", "lactate_probe"))
             self.assertEqual(len(series), len(set(h for h, _ in series)))
             self.assertIn(arm, ("early", "late"))
+            self.assertEqual(24 in {h for h, _ in series}, arm == "early")
         groups = plots["titers"]
         self.assertEqual([len(groups[k]) for k in ("early", "late", "PB1", "PB2")], [8, 8, 4, 4])
         row = next(r for r in self.view["contexts"] if r["cohort"] == "FEED")

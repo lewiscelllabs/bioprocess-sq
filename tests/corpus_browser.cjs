@@ -14,7 +14,7 @@ const [offline, site, screenshots] = process.argv.slice(2);
 const pin = "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe";
 const prefix = "/bioprocess-sq/";
 const read = file => readFileSync(file, "utf8");
-const sensitive = /preparation_deviation|sensor_artifact|planted-truth|method_evidence|contrast_threshold|max_interval_halfwidth_sd|0\.003791|3\.79e-03|oracle_artifact|precision_requirement|REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
+const sensitive = /preparation_deviation|sensor_artifact|planted-truth|method_evidence|contrast_threshold|max_interval_halfwidth_sd|0\.00379|3\.79[0-9]*[eE]-0?3|preparation deviation shows|identify the deviation|context_rationale|value_source|REF-media-|BIND-0152-|oracle_artifact|precision_requirement|REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
 
 async function inspect(page, url, hosted) {
     await page.goto(url + "#benchmark-corpus");
@@ -151,6 +151,10 @@ async function inspectPrototype(page, url, hosted) {
     assert.match(await panel.locator('[role="status"]').innerText(), /unavailable/);
     await panel.getByText("QUAL-0099-CONFOUNDED", {exact: true}).click();
     assert.match(await page.locator("#benchmark-EVAL-0099-QUAL-0099-CONFOUNDED-r1").innerText(), /argument for abstention/);
+    await page.goto(url + "#benchmark-EVAL-0008");
+    const pilot = page.locator("#benchmark-EVAL-0008 .execution-pilot");
+    await pilot.getByText(/Method abstained .* Computational pass .* Unsuitable for M4/).click();
+    assert.match(await pilot.innerText(), /recorded identifiability assessment below is disputed/);
     await page.goto(url + "#SQI-0122");
     assert.match(await page.locator("#SQI-0122").innerText(), /Executions 2 · Computational failures 1/);
 }

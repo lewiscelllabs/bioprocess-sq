@@ -58,18 +58,22 @@ def projection(root, questions, datasets, qualification=None):
         related = related_qualification(qualification, reference,
                                         {"instance": key, "evaluation": plan["id"]},
                                         manifest["dataset"]["sha256"])
+        # #226 refutes the recorded non-identifiability rationale for this
+        # exact control. Keep the observed abstention and flag the dispute.
+        disputed = manifest["binding"] == "BIND-0008-censored-origin"
         if "uncertainty" in result:
             metrics["bounds"] = result["uncertainty"]["bounds"]
         contexts[manifest["evaluation"]].append({
             "id": record["fingerprint"][:16], "template": manifest["template"],
             "version": manifest["version"], "kind": manifest["kind"],
             "dataset": manifest["dataset"]["sha256"], "related": related,
-            "basis": {k: v["basis"] for k, v in manifest["properties"].items() if "basis" in v},
+            "disputed": disputed,
+            "basis": {} if disputed else {k: v["basis"] for k, v in manifest["properties"].items() if "basis" in v},
             "unit_conflict": manifest.get("unit_conflict"),
             "split": manifest["split"]["kind"], "metrics": metrics,
             "unit": manifest["metric"].get("unit") or manifest["estimand"].get("unit"),
             "properties": {k: v["status"] for k, v in manifest["properties"].items()},
-            "limitations": None if "REF-" in manifest["limitations"] else manifest["limitations"],
+            "limitations": None if disputed or "REF-" in manifest["limitations"] else manifest["limitations"],
             "source": result["outcome_source"],
             "status": "verified-pass" if result["computational_pass"] else "verified-fail",
             "qualification": manifest["qualification"],

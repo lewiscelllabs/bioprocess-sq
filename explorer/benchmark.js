@@ -211,7 +211,9 @@ function mountBenchmarks(catalog) {
             if (row.source === "method_abstained") labels.push(message("execution.declined"));
             if (row.source === "scorer_rejected") labels.push(message("execution.rejected"));
             labels.push(passed ? message("execution.pass") : message("execution.failed"));
+            if (row.disputed) labels.push(message("prototype.disputed"));
             element("summary", panel, labels.join(" · "));
+            if (row.disputed) element("p", panel, message("prototype.counterexample")).className = "corpus-warning";
             if (row.unit_conflict) {
                 element("p", panel, formatMessage("execution.conflict", row.unit_conflict));
             }
