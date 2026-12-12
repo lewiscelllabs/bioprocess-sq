@@ -72,7 +72,8 @@ such on plots. Roles `latent-truth` and `hidden-oracle` omit the column
 and its metadata from explorer data and summaries. Keep hidden truth
 and restricted records in separate protected assets. Manifest
 `qualification_status` remains a description of supplied review status.
-Future scoped qualification records belong to [#32](https://github.com/lewiscelllabs/bioprocess-sq/issues/32).
+The [scientific qualification rubric](../docs/benchmark-qualification.md) defines
+versioned, scoped records and a reproducible diagnostic pilot for [#32](https://github.com/lewiscelllabs/bioprocess-sq/issues/32).
 
 The generator computes whole-file counts, observed ranges, sample variance
 and means using streaming updates. An additional pass counts observations

@@ -45,7 +45,7 @@ class BenchmarkIndexTests(unittest.TestCase):
     def test_shared_dataset_and_stale_evidence(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name in ("benchmarks", "synthetic", "scripts", "catalog"):
+            for name in ("benchmarks", "synthetic", "scripts", "catalog", "schemas"):
                 shutil.copytree(ROOT / name, root / name)
             questions = copy.deepcopy(self.catalog["questions"])
             instances = [row for question in questions for row in question["instances"]]

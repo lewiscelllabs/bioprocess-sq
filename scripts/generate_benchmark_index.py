@@ -12,6 +12,7 @@ from catalog_yaml import safe_load
 from explorer_messages import load_messages
 
 from benchmark_evidence import checksum, evidence
+from benchmark_qualification import load_qualification
 
 PREVIEW_LIMIT = 100
 HISTOGRAM_BINS = 8
@@ -294,6 +295,7 @@ REDACTED_QUESTION_KEY = "validation.instance-withheld"
 
 def build_benchmark_index(root, questions, *, messages=None):
     datasets, refs = load_datasets(root)
+    qualification = load_qualification(root, datasets, questions)
     entries = []
     runner_inputs = defaultdict(list)
     for question in questions:
@@ -338,6 +340,7 @@ def build_benchmark_index(root, questions, *, messages=None):
             entry["result"] = results.get(evaluation.get("runner"), {}).get(entry["instance_id"])
     return {
         "version": 2, "datasets": datasets, "evaluations": entries,
+        "qualification": qualification,
         "coverage": coverage_index(questions, datasets, entries),
         "counts": {
             "Datasets": len(datasets),

@@ -1,0 +1,2508 @@
+# Public-safe advisory pilot records. Versions pin dataset, SQI and EVAL content.
+# Human adjudication is pending. See docs/benchmark-qualification.md.
+schema_version: 1.0.0
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  questions: 221
+  instances: 286
+records:
+- id: QUAL-0001-FIXTURE
+  revision: 1
+  distribution: public
+  dataset: &id007
+    id: fixture-SQI-0001
+    sha256: b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a
+    source_type: synthetic
+  sqi:
+    id: SQI-0001
+    sha256: 000f4e20e73b04735f8224f0667ea3ad612378db90b728bbb8f810e9a171b5c2
+  evaluation:
+    id: EVAL-0001
+    sha256: 055278613c3bb5caa439810de4f46a1f9b88a1a262ef91ad1561d749485622dc
+  scope: observed-summary
+  estimand: Find peak observed VCD in synthetic CHO run R01.
+  expected_result: value
+  assessment: qualified-for-stated-scope
+  rationale: The observed maximum is the largest of six reported VCD values.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units:
+      status: supported
+      evidence: One named run has repeated samples.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The observed maximum is the largest of six reported VCD values.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: &id001
+      status: partially_supported
+      evidence: Columns and units can be inspected in the dataset manifest.
+      assumptions: []
+      uncertainty: Synthetic values provide no evidence of assay performance or calibration.
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: &id002
+      status: not_supported
+      evidence: The data are deterministic synthetic fixtures.
+      assumptions: []
+      uncertainty: Real-world transport and variability are untested.
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: &id003
+      status: partially_supported
+      evidence: The runner compares with a catalog constant. The design and available arithmetic can be
+        inspected.
+      assumptions: []
+      uncertainty: The original reference derivation and its verification history are not recorded.
+    computational_independence: &id004
+      status: unknown
+      evidence: Expected values are stored separately from the runner computation.
+      assumptions: []
+      uncertainty: Independent authorship and derivation provenance are undocumented.
+    estimand_identifiability: &id005
+      status: supported
+      evidence: The recorded trajectories directly define the requested observed-data summary.
+      assumptions: []
+      uncertainty: Population variation and events between observations are outside scope.
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0001.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0001
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    required:
+    - vcd
+  human_review: &id006
+    status: pending
+    reviewer: null
+    date: null
+    decision: null
+    rationale: null
+    disagreements: []
+- id: QUAL-0002-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0002
+    sha256: b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a
+    source_type: synthetic
+  sqi: &id008
+    id: SQI-0002
+    sha256: 76d12ce0c5cc3e45da12898097040c49549fee58e73c64db63565e8bd9c732f6
+  evaluation: &id009
+    id: EVAL-0002
+    sha256: f93eec013ff04f19370342a74bea24ddb7c77650a69e244d2e288c2540a7c256
+  scope: observed-summary
+  estimand: Find harvest mAb A titer in R01.
+  expected_result: value
+  assessment: qualified-for-stated-scope
+  rationale: Exactly one row is marked as harvest. Its titer is the reference.
+  limitations: &id010
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria: &id011
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units:
+      status: supported
+      evidence: One named run has repeated samples.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: Exactly one row is marked as harvest. Its titer is the reference.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0002.csv
+  - &id012
+    kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0002
+  - &id013
+    kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy: &id014
+    unit_key: run
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    required:
+    - titer
+    - harvest
+  human_review: *id006
+- id: QUAL-0002-SHARED
+  revision: 1
+  distribution: public
+  dataset: *id007
+  sqi: *id008
+  evaluation: *id009
+  scope: observed-summary
+  estimand: Find harvest mAb A titer in R01.
+  expected_result: value
+  assessment: qualified-for-stated-scope
+  rationale: The shared profile includes the same explicitly marked harvest observation and its titer.
+  limitations: *id010
+  criteria: *id011
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0001.csv
+  - *id012
+  - *id013
+  diagnostic_policy: *id014
+  human_review: *id006
+- id: QUAL-0003-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0003
+    sha256: b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a
+    source_type: synthetic
+  sqi:
+    id: SQI-0003
+    sha256: 921d014ac55830b4d40d189a3550ad2827684174cbd7bf91439c56c84d8dc07f
+  evaluation:
+    id: EVAL-0003
+    sha256: 933fdf9699bbee91cdda2c75887217a5174a261f5b525e81f5f2f481ba63d872
+  scope: observed-summary
+  estimand: Find harvest viability in R01.
+  expected_result: value
+  assessment: qualified-for-stated-scope
+  rationale: The uniquely marked harvest row contains the reported viability.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units:
+      status: supported
+      evidence: One named run has repeated samples.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The uniquely marked harvest row contains the reported viability.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0003.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0003
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    required:
+    - viability
+    - harvest
+    ranges:
+      viability: &id017
+        min: 0
+        max: 100
+        basis: mathematical
+        source: Percentage scale, as declared for viability in benchmarks/datasets.yaml.
+  human_review: *id006
+- id: QUAL-0004-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0004
+    sha256: 93bc682eaa208355cb9714f34df93fe743b0a8ec22cf807ab6a380a670bceeb2
+    source_type: synthetic
+  sqi:
+    id: SQI-0004
+    sha256: 5f3d3005f9bc170df6fa7932af761929f8da103fdbb38a726e8112698ae3088e
+  evaluation:
+    id: EVAL-0004
+    sha256: d2db80e3cd18fa1d6537e7de7aaca584b76dd68328102da52225129e3c8e13f5
+  scope: synthetic-intervention
+  estimand: Estimate zinc dose–response for harvest titer in synthetic randomized CHO fed-batch cultures.
+  expected_result: value
+  assessment: unsuitable
+  rationale: The coded run layout is balanced and the generator plants a slope. The fixture does not record
+    how zinc was randomized.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - The generated contrast is useful as a computation check. Its intervention interpretation awaits design
+    evidence.
+  criteria:
+    experimental_design: &id015
+      status: partially_supported
+      evidence: The catalog supplies the target, design labels and planned comparisons.
+      assumptions: []
+      uncertainty: Legacy CSV values do not independently encode all protocol context.
+    independent_units: &id016
+      status: partially_supported
+      evidence: Distinct run identifiers index the designed rows.
+      assumptions: []
+      uncertainty: Distinct identifiers alone cannot verify independence across batches, clones or campaigns.
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: The coded run layout is balanced and the generator plants a slope. The fixture does not
+        record how zinc was randomized.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_supported
+      evidence: Arms are encoded but no allocation or randomization record is supplied.
+      assumptions: []
+      uncertainty: The catalog describes intended controls, not how assignment was carried out.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: partially_supported
+      evidence: The script plants a deterministic contrast with fixed offsets.
+      assumptions: []
+      uncertainty: Assignment, blocking and possible higher-level dependence are not verified.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability:
+      status: partially_supported
+      evidence: An observed contrast is recoverable from the analyst rows.
+      assumptions: []
+      uncertainty: The requested intervention interpretation requires assignment evidence.
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0004.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0004
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    arm_keys:
+    - zinc
+    min_arms: 4
+    min_units_per_arm: 4
+    between_unit_arms: true
+    required:
+    - titer
+    - zinc
+  human_review: *id006
+- id: QUAL-0005-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0005
+    sha256: 3e06ab7d69e695991b4abf5863e849432549a2a0bb52f6be0d6357a427d26ee9
+    source_type: synthetic
+  sqi:
+    id: SQI-0005
+    sha256: fab592bf031b2c971e12399d835c280deecf04ab3d7230a7e8a8967ba7752cce
+  evaluation:
+    id: EVAL-0005
+    sha256: 43d226be1a5831fbbb444ddfd14e87c664a38b04706587b57762b96facacff0f
+  scope: synthetic-association
+  estimand: Quantify agreement of supplier and in-house zinc measurements on eight matched lots.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Eight paired lots support a paired mean bias calculation. Agreement across the assay range
+    needs additional evidence.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: Eight paired lots support a paired mean bias calculation. Agreement across the assay range
+        needs additional evidence.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0005.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0005
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: lot
+    required:
+    - supplier
+    - inhouse
+  human_review: *id006
+- id: QUAL-0006-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0006
+    sha256: c61c01ad1ade3dd77f487111d6511cd4b97c6b9526ddfdd91434e9d3d10f1bf6
+    source_type: synthetic
+  sqi:
+    id: SQI-0006
+    sha256: 42e133ab24a977c4a7b5c734377acfe1e111f82bbb20067edba32d127a8ac31a
+  evaluation:
+    id: EVAL-0006
+    sha256: 3a6970ed51657d4c7ef58d3ffde236092e2f7534054ab1b7a3ac5ed1fe4f72a5
+  scope: synthetic-association
+  estimand: Estimate zinc-by-glucosamine statistical interaction for harvest galactosylation.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: All four factorial cells support the observed interaction. Assignment and confounding are
+    outside this statistical contrast.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: All four factorial cells support the observed interaction. Assignment and confounding
+        are outside this statistical contrast.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0006.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0006
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    arm_keys:
+    - zinc
+    - glucosamine
+    min_arms: 4
+    min_units_per_arm: 4
+    between_unit_arms: true
+    required:
+    - galactosylation
+    - zinc
+    - glucosamine
+  human_review: *id006
+- id: QUAL-0007-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0007
+    sha256: edca0f2cc8325082792ba9062861aa5969c198f983a5ac7a473aaf76f7c45075
+    source_type: synthetic
+  sqi:
+    id: SQI-0007
+    sha256: 0b8ec08579e09e101079c574af232db39f1d52f151a767d2e9034f9824440dbe
+  evaluation:
+    id: EVAL-0007
+    sha256: b49d4ae18f2e69751258a84836ff48a0a666f0f270ed115424cb36a1b471899c
+  scope: synthetic-association
+  estimand: Estimate association of glucose feed rate with day-5 ammonia concentration.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Four feed-rate groups support the fitted association in the fixed synthetic background.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: Four feed-rate groups support the fitted association in the fixed synthetic background.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0007.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0007
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    arm_keys:
+    - feed_rate
+    min_arms: 4
+    min_units_per_arm: 3
+    between_unit_arms: true
+    required:
+    - ammonia
+    - feed_rate
+  human_review: *id006
+- id: QUAL-0008-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0008
+    sha256: b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52
+    source_type: synthetic
+  sqi:
+    id: SQI-0008
+    sha256: 73e709600b3257830c360b5eb518096d8ad1ea236be051febc45ed0da69faede
+  evaluation:
+    id: EVAL-0008
+    sha256: 1ce6d3c5ac749beaed0bc3691884684319dcdc3697f0f9fdeb870ea6767e742c
+  scope: synthetic-forecast
+  estimand: Forecast day-5 lactate from days 0 and 3 in held-out synthetic runs.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The explicit inputs and whole-run split exercise train-only fitting and held-out scoring.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - The hand-coded deterministic law is shared across the split. It supplies no estimate of prospective
+    forecast performance.
+  criteria:
+    experimental_design:
+      status: partially_supported
+      evidence: Fixed 20/10 run split of an ordered synthetic sequence.
+      assumptions: []
+      uncertainty: No independent campaign, clone, site or calendar-time holdout.
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast: *id015
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: partially_supported
+      evidence: Feature times are encoded by the generated columns and compared with the origin.
+      assumptions:
+      - Same-day availability in this fixture.
+      uncertainty: Assay availability is assumed to coincide with measurement time.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: partially_supported
+      evidence: Only declared early features enter fitting and run IDs can be checked across the split.
+      assumptions: []
+      uncertainty: The CSV includes the label for the runner. The pilot does not verify isolation for
+        arbitrary methods.
+    reference_correctness:
+      status: supported
+      evidence: Scoring uses the generated held-out target values and a stated comparator.
+      assumptions: []
+      uncertainty: Targets have no simulated measurement error.
+    computational_independence:
+      status: supported
+      evidence: Generated labels exist before fitting and do not use fitted model output.
+      assumptions: []
+      uncertainty: Generator and evaluated workflow share a script; labels are visible to the runner.
+    estimand_identifiability:
+      status: partially_supported
+      evidence: The observable early features recover the deterministic relation under this design.
+      assumptions: []
+      uncertainty: Recovery under new campaigns or stochastic dynamics is untested.
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0008.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0008
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    split_key: split
+    split_group_key: run
+    forecast_origin: 3
+    features:
+      day0_lactate:
+        sampled_at: 0
+        available_at: 0
+      day3_lactate:
+        sampled_at: 3
+        available_at: 3
+    forbidden_features:
+    - day5_lactate
+    required:
+    - day0_lactate
+    - day3_lactate
+    - day5_lactate
+    - split
+  human_review: *id006
+- id: QUAL-0009-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0009
+    sha256: ecf7a55046e2c72448876c1de5955656500b943fe96797ff4313665a77405f7c
+    source_type: synthetic
+  sqi:
+    id: SQI-0009
+    sha256: 79d4b92e7039cd08dd8d3f4e67b12097a21ed445b931129ca2f170e2ed139a37
+  evaluation:
+    id: EVAL-0009
+    sha256: 560e470f8c926513b997792152c602373a0e564a14088fbf60371774af227c47
+  scope: synthetic-forecast
+  estimand: Forecast day-10 harvest high-mannose fraction from day-5 indirect measurements.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The explicit inputs and whole-run split exercise train-only fitting and held-out scoring.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - The hand-coded deterministic law is shared across the split. It supplies no estimate of prospective
+    forecast performance.
+  criteria:
+    experimental_design:
+      status: partially_supported
+      evidence: Fixed 20/10 run split of an ordered synthetic sequence.
+      assumptions: []
+      uncertainty: No independent campaign, clone, site or calendar-time holdout.
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast: *id015
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: partially_supported
+      evidence: Feature times are encoded by the generated columns and compared with the origin.
+      assumptions:
+      - Same-day availability in this fixture.
+      uncertainty: Assay availability is assumed to coincide with measurement time.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: partially_supported
+      evidence: Only declared early features enter fitting and run IDs can be checked across the split.
+      assumptions: []
+      uncertainty: The CSV includes the label for the runner. The pilot does not verify isolation for
+        arbitrary methods.
+    reference_correctness:
+      status: supported
+      evidence: Scoring uses the generated held-out target values and a stated comparator.
+      assumptions: []
+      uncertainty: Targets have no simulated measurement error.
+    computational_independence:
+      status: supported
+      evidence: Generated labels exist before fitting and do not use fitted model output.
+      assumptions: []
+      uncertainty: Generator and evaluated workflow share a script; labels are visible to the runner.
+    estimand_identifiability:
+      status: partially_supported
+      evidence: The observable early features recover the deterministic relation under this design.
+      assumptions: []
+      uncertainty: Recovery under new campaigns or stochastic dynamics is untested.
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0009.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0009
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    split_key: split
+    split_group_key: run
+    forecast_origin: 5
+    features:
+      day5_lactate:
+        sampled_at: 5
+        available_at: 5
+    forbidden_features:
+    - harvest_high_mannose
+    required:
+    - day5_lactate
+    - harvest_high_mannose
+    - split
+  human_review: *id006
+- id: QUAL-0010-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0010
+    sha256: 168b66572fb5652283b6257591031080231f100c3f23d50461a7bce8b32ebfbe
+    source_type: synthetic
+  sqi:
+    id: SQI-0010
+    sha256: a4aefc483d92054de4a34a9346cb00ebd3771a58c9cfbe97081a66a422610a6b
+  evaluation:
+    id: EVAL-0010
+    sha256: 99a891ed2d2ab51759ef8de5a260db1b5656f2e7b0d0f6cc548efc4f4eb28b06
+  scope: synthetic-diagnosis
+  estimand: Find medium lot enriched among high-mannose failures in matched synthetic runs.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Lot groups allow failure-rate ranking at the declared cutoff. A ranking cannot establish
+    a root cause.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: Lot groups allow failure-rate ranking at the declared cutoff. A ranking cannot establish
+        a root cause.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0010.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0010
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    arm_keys:
+    - lot
+    min_arms: 3
+    min_units_per_arm: 10
+    between_unit_arms: true
+    required:
+    - high_mannose
+    - lot
+  human_review: *id006
+- id: QUAL-0011-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0011
+    sha256: 474b395fe2fca0390de16dee4d7ce496d4c6d4ee879fd1779d642f09a328f1da
+    source_type: synthetic
+  sqi:
+    id: SQI-0011
+    sha256: 1716c073f1ecc350c94c2b282b4eba1950c59b9232879480b129900e7ce7f825
+  evaluation:
+    id: EVAL-0011
+    sha256: 0467884f6fff23b428eb3fd29baac71c0663147b242a478d599f7d3ed03c6f05
+  scope: tested-conditions
+  estimand: Find maximum tested glucose feed rate satisfying all synthetic criteria.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The tested rates support enumeration under the fixture's criteria. The optimum is confined
+    to the tested grid.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: The tested rates support enumeration under the fixture's criteria. The optimum is confined
+        to the tested grid.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0011.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0011
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    arm_keys:
+    - rate
+    min_arms: 5
+    min_units_per_arm: 3
+    between_unit_arms: true
+    required:
+    - ammonia
+    - viability
+    - titer
+    - rate
+    ranges:
+      viability: *id017
+  human_review: *id006
+- id: QUAL-0012-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0012
+    sha256: 94e9831a7b59256d1525233e34dd50f2a7b2b70b01ce8e58fe45d6931e9f62dc
+    source_type: synthetic
+  sqi:
+    id: SQI-0012
+    sha256: 0fa3c829be2bc49bbf87d8f60b5898166cfbebe5a4ccea3f7abd68d916a0b6bd
+  evaluation:
+    id: EVAL-0012
+    sha256: 01e917f4a5957de0c12f10351d7f21b710cbcc54c823a64a2f59016a832bb496
+  scope: synthetic-intervention
+  estimand: Estimate difference in zinc supplementation effect on harvest titer between bench and pilot
+    scale.
+  expected_result: value
+  assessment: pending
+  rationale: The two-by-two layout supports an observed interaction contrast. Scale-level assignment and
+    extra enclosing units are unrecorded.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - The generated contrast is useful as a computation check. Its intervention interpretation awaits design
+    evidence.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: The two-by-two layout supports an observed interaction contrast. Scale-level assignment
+        and extra enclosing units are unrecorded.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_supported
+      evidence: Arms are encoded but no allocation or randomization record is supplied.
+      assumptions: []
+      uncertainty: The catalog describes intended controls, not how assignment was carried out.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: partially_supported
+      evidence: The script plants a deterministic contrast with fixed offsets.
+      assumptions: []
+      uncertainty: Assignment, blocking and possible higher-level dependence are not verified.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability:
+      status: partially_supported
+      evidence: An observed contrast is recoverable from the analyst rows.
+      assumptions: []
+      uncertainty: The requested intervention interpretation requires assignment evidence.
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0012.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0012
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    arm_keys:
+    - scale
+    - supplemented
+    min_arms: 4
+    min_units_per_arm: 4
+    between_unit_arms: true
+    required:
+    - scale
+    - supplemented
+    - titer
+  human_review: *id006
+- id: QUAL-0013-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0013
+    sha256: ed80bb513e09f4c977339db2991efcca5f6ae69c8dc098e352bc451cdcd41aef
+    source_type: synthetic
+  sqi:
+    id: SQI-0013
+    sha256: ac6705d290fbaa2ed511ff0082d977b28c2620248d33442e49acccbef083b510
+  evaluation:
+    id: EVAL-0013
+    sha256: f4625bf51dc486673a0037588cc60c5d9a54fa0cb36410b8b6ea64c94c5370bd
+  scope: synthetic-forecast
+  estimand: Forecast day-10 VCD from observations through day 5 in held-out CHO runs.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The explicit inputs and whole-run split exercise train-only fitting and held-out scoring.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - The hand-coded deterministic law is shared across the split. It supplies no estimate of prospective
+    forecast performance.
+  criteria:
+    experimental_design:
+      status: partially_supported
+      evidence: Fixed 20/10 run split of an ordered synthetic sequence.
+      assumptions: []
+      uncertainty: No independent campaign, clone, site or calendar-time holdout.
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast: *id015
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: partially_supported
+      evidence: Feature times are encoded by the generated columns and compared with the origin.
+      assumptions:
+      - Same-day availability in this fixture.
+      uncertainty: Assay availability is assumed to coincide with measurement time.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: partially_supported
+      evidence: Only declared early features enter fitting and run IDs can be checked across the split.
+      assumptions: []
+      uncertainty: The CSV includes the label for the runner. The pilot does not verify isolation for
+        arbitrary methods.
+    reference_correctness:
+      status: supported
+      evidence: Scoring uses the generated held-out target values and a stated comparator.
+      assumptions: []
+      uncertainty: Targets have no simulated measurement error.
+    computational_independence:
+      status: supported
+      evidence: Generated labels exist before fitting and do not use fitted model output.
+      assumptions: []
+      uncertainty: Generator and evaluated workflow share a script; labels are visible to the runner.
+    estimand_identifiability:
+      status: partially_supported
+      evidence: The observable early features recover the deterministic relation under this design.
+      assumptions: []
+      uncertainty: Recovery under new campaigns or stochastic dynamics is untested.
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0013.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0013
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    split_key: split
+    split_group_key: run
+    forecast_origin: 5
+    features:
+      day0_vcd:
+        sampled_at: 0
+        available_at: 0
+      day5_vcd:
+        sampled_at: 5
+        available_at: 5
+    forbidden_features:
+    - day10_vcd
+    required:
+    - day0_vcd
+    - day5_vcd
+    - day10_vcd
+    - split
+  human_review: *id006
+- id: QUAL-0014-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0014
+    sha256: d52eb4e170a366e8f050538ec31aa7a606639722bb99de781e4e6ab006ceca18
+    source_type: synthetic
+  sqi:
+    id: SQI-0014
+    sha256: 639a4c26a120618829a30bcb7f57b29304eaaaa755af2caadfffbc3dac2e67cb
+  evaluation:
+    id: EVAL-0014
+    sha256: 1839ff4e2393ad66b7aade4bef227b27de9719d1141a60776bfbb842c39a5724
+  scope: synthetic-diagnosis
+  estimand: Locate earliest divergence of an atypical run from matched reference VCD.
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Five reference trajectories and one marked atypical run support locating the planted departure
+    under the specified rule.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  criteria:
+    experimental_design: *id015
+    independent_units: *id016
+    statistical_adequacy:
+      status: partially_supported
+      evidence: Fixture counts permit a deterministic computation.
+      assumptions: []
+      uncertainty: No sizing or precision analysis for a scientific inference is recorded.
+    target_context_contrast:
+      status: supported
+      evidence: Five reference trajectories and one marked atypical run support locating the planted departure
+        under the specified rule.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: All trajectories use a shared daily schedule.
+      assumptions: []
+      uncertainty: The detected first consecutive pair depends on sampling cadence.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0014.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0014
+  - kind: generator_assumption
+    source: scripts/run_benchmarks.py
+  diagnostic_policy:
+    unit_key: run
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    required:
+    - day
+    - vcd
+  human_review: *id006
+- id: QUAL-0015-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0015
+    sha256: 4abadb1138d8e2bac92cb09485703e163d83f9e29786fba5645d18c60bb3e04a
+    source_type: synthetic
+  sqi:
+    id: SQI-0015
+    sha256: f183e0f4c2bc613de21459afdf2d31772971aca8268731aa02141e1fd9c210e6
+  evaluation:
+    id: EVAL-0015
+    sha256: 207aa91d2c7c83665c63010c161fd188b7cc2b0660e1f866c7f621d5e1bc6b73
+  scope: observed-summary
+  estimand: 'Peak VCD timing: R01 daily VCD days 0–10.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Sort by day, then use the earliest observed day tied for the maximum.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: &id018
+      status: partially_supported
+      evidence: The protocol names a single run and repeated observations.
+      assumptions:
+      - The CSV belongs to the protocol's named run.
+      uncertainty: There is no run column in this CSV.
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: Sort by day, then use the earliest observed day tied for the maximum.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0015.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0015
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    required:
+    - vcd
+  human_review: *id006
+- id: QUAL-0016-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0016
+    sha256: 1c14cbfa4987b61107ac43c2ebd461dc1852f4aba1e7f4cdd23c4c8a4c270179
+    source_type: synthetic
+  sqi:
+    id: SQI-0016
+    sha256: 0ad6d079bcb97bc95ed0b736077ebcdbf736c09732acc7594486006f01e6e121
+  evaluation:
+    id: EVAL-0016
+    sha256: b5e92c57fdf8b8fdc1fc435d35ff6218e8ac5b1b76372d052abc0e6502dd03ca
+  scope: observed-summary
+  estimand: 'Maximum net growth rate: R01 exponential-phase daily positive VCD days 0–5; constant volume
+    batch.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Positive daily VCD observations allow adjacent log-ratios under constant volume.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: Positive daily VCD observations allow adjacent log-ratios under constant volume.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0016.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0016
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    required:
+    - vcd
+  human_review: *id006
+- id: QUAL-0017-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0017
+    sha256: 8d8d22270602d8e42487eef37b56b30892d6fd7ed2db35d13b89eec697c7678f
+    source_type: synthetic
+  sqi:
+    id: SQI-0017
+    sha256: 8cb0055ac615bfcad8c70eb18d0ec0367e94cf0139859a4a1aebb39486c5db17
+  evaluation:
+    id: EVAL-0017
+    sha256: 7c9e45be64ced89b737306a47f35c2c8635228fce855aaac5aeef2cbfa62bfaf
+  scope: observed-summary
+  estimand: 'Integrated VCD: R01 daily VCD days 0–5.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The daily schedule supports trapezoids on observed intervals.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The daily schedule supports trapezoids on observed intervals.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0017.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0017
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    required:
+    - vcd
+  human_review: *id006
+- id: QUAL-0018-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0018
+    sha256: 8a2711f0b20fd27e167305a73862b1c849a17dce38d34cec259a39dccc7c5162
+    source_type: synthetic
+  sqi:
+    id: SQI-0018
+    sha256: 5e4f59969071eba670f36311a5bc832014febffec704734d4d8273e0d5cecd07
+  evaluation:
+    id: EVAL-0018
+    sha256: 351cce831bb1e517a627b6376d30d94fe46b7b7a0775e5a4c814882f643914ca
+  scope: observed-summary
+  estimand: 'Net growth rate: R01 batch day 1 to day 3; positive VCD, constant volume.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Both interval endpoints are present and positive, so the specified log-ratio is defined.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: Both interval endpoints are present and positive, so the specified log-ratio is defined.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0018.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0018
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 1
+    - 3
+    required:
+    - vcd
+  human_review: *id006
+- id: QUAL-0020-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0020
+    sha256: a6af8b40b16b8802cf29e1cdfb4ee165a28b0125cb9f3230b5668fe337bdc172
+    source_type: synthetic
+  sqi:
+    id: SQI-0020
+    sha256: 8150307d57c1771da2b4c10438351aff647b082591cd6763fdf9140ca5c2bf0d
+  evaluation:
+    id: EVAL-0020
+    sha256: 40ee333f89d3f8e6ec968943cc5269562514091bc9acdcf005e633760fd7f456
+  scope: observed-summary
+  estimand: 'Viability threshold duration: R01 daily viability days 0–10; 90% threshold.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The specified crossing is bracketed. Its time depends on linear interpolation.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The specified crossing is bracketed. Its time depends on linear interpolation.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0020.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0020
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    required:
+    - viability
+    ranges:
+      viability: *id017
+  human_review: *id006
+- id: QUAL-0021-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0021
+    sha256: f51fb57792eb9f8889f05cde383ef6f56a385034c6e52705a67278da4fca2e4b
+    source_type: synthetic
+  sqi:
+    id: SQI-0021
+    sha256: 67ad24b62f64a06a7f01ca3fe1d76ea061ee58f262b84179d81c3de9a6c4f627
+  evaluation:
+    id: EVAL-0021
+    sha256: 91407a06388441d6cb3fa94c2ffe4ea9189ae2bac9f1bcc287714c6da01b0626
+  scope: observed-summary
+  estimand: 'Glucose threshold timing: R01 glucose days 0–10; first downward crossing of 1 mM.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The specified crossing is bracketed. Its time depends on linear interpolation.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The specified crossing is bracketed. Its time depends on linear interpolation.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0021.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0021
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    required:
+    - glucose
+  human_review: *id006
+- id: QUAL-0022-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0022
+    sha256: 3110c8f8a73d5c6b83d3c9829b007dbf55a5b45ab0c4c8da5575cc16878f7454
+    source_type: synthetic
+  sqi:
+    id: SQI-0022
+    sha256: b53efe0c7f4f0be960439b303c2c2a9a797909b356ae733779f42e5dc563365a
+  evaluation:
+    id: EVAL-0022
+    sha256: ffb8470e8c7d14bff822ffbbf64842bbf3fbf9bf2f583a0e1f4ddbed76642561
+  scope: observed-summary
+  estimand: 'Lactate switch: R01 constant-volume batch daily lactate days 0–7.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The sequence contains a negative slope after rising. Resolution is interval-level.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The sequence contains a negative slope after rising. Resolution is interval-level.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0022.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0022
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    required:
+    - lactate
+  human_review: *id006
+- id: QUAL-0026-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0026
+    sha256: c7158d8afec5a1a7ceb0d1f3740c4fea38f66b17f8264ccc5e741cf678f7aee7
+    source_type: synthetic
+  sqi:
+    id: SQI-0026
+    sha256: 2605af0c4c3ca71221af3989daa809d9ff4a033d9fe89572e38d9c4b59538aee
+  evaluation:
+    id: EVAL-0026
+    sha256: 87c459d35474629ad20000d10e3b2e6c6be4bf1d3768473e520858da08aedd54
+  scope: observed-summary
+  estimand: 'Peak titer timing: R01 daily mAb A titer days 0–10.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The sampled peak can be selected with the specified earliest-day tie rule.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The sampled peak can be selected with the specified earliest-day tie rule.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0026.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0026
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    required:
+    - titer
+  human_review: *id006
+- id: QUAL-0029-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0029
+    sha256: 4c7ee3d5119068bb27feded3daaf49fcc25495ed41a043654ee7d06e3d917aa9
+    source_type: synthetic
+  sqi:
+    id: SQI-0029
+    sha256: f52c9b07f99550a6be6bfb4d61ec59882e9af5b3e7669da118fc8d79365b46ac
+  evaluation:
+    id: EVAL-0029
+    sha256: abcd8e5800fd00168d56f4103c0a65ffea86c33d811c0741e23d5f3d38b1ff50
+  scope: observed-summary
+  estimand: 'Volumetric productivity: R01 constant-volume batch days 2–5; mAb titer.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: Titer endpoints and elapsed time support the specified constant-volume calculation.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: Titer endpoints and elapsed time support the specified constant-volume calculation.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0029.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0029
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 2
+    - 5
+    required:
+    - titer
+  human_review: *id006
+- id: QUAL-0119-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0119
+    sha256: 2af8beb1315725ce0691539116f61a936fad92223ff194deefee5f8651c3530e
+    source_type: synthetic
+  sqi:
+    id: SQI-0119
+    sha256: c5b37418f6630dc02db67a8175960ac85fd5d9eabcb34aa55944417c95cb8a98
+  evaluation:
+    id: EVAL-0119
+    sha256: d4a7c569c3cd6fe48b809fe990a32213c4d75ad94d9ad874f40b49bc44753233
+  scope: observed-summary
+  estimand: 'Perfusion retention: Perfusion R01 day 5, paired culture and permeate total cell concentrations,
+    positive culture density.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The paired observation has a positive denominator and both concentrations.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The paired observation has a positive denominator and both concentrations.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_applicable
+      evidence: Timing and censoring do not enter the fixture calculation.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0119.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0119
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    required:
+    - culture_cells
+    - permeate_cells
+  human_review: *id006
+- id: QUAL-0212-FIXTURE
+  revision: 1
+  distribution: public
+  dataset:
+    id: fixture-SQI-0212
+    sha256: c7158d8afec5a1a7ceb0d1f3740c4fea38f66b17f8264ccc5e741cf678f7aee7
+    source_type: synthetic
+  sqi:
+    id: SQI-0212
+    sha256: 25b7638124aa5632bb3247f3839091677e8f57fcc71816f54d0c1101d8f73709
+  evaluation:
+    id: EVAL-0212
+    sha256: 581f1fb4be984bb1fdda9eda143db5755b244a8cef3e6325756e96299c01f735
+  scope: observed-summary
+  estimand: 'Peak product titer: R01 observed daily titer days 0–10.'
+  expected_result: value
+  assessment: qualified-with-limitations
+  rationale: The maximum is computed on measured observations only.
+  limitations:
+  - Use for synthetic computational validation at the stated scope. Assay and real-world validity remain
+    unverified.
+  - A single run or paired observation does not estimate between-run variation.
+  criteria:
+    experimental_design:
+      status: supported
+      evidence: An observed-data summary is defined for this single profile or pair.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    independent_units: *id018
+    statistical_adequacy:
+      status: not_applicable
+      evidence: This finite set of supplied observations is the target. No population uncertainty is estimated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast:
+      status: supported
+      evidence: The maximum is computed on measured observations only.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    units_assay: *id001
+    controls_assignment:
+      status: not_applicable
+      evidence: No causal claim is evaluated.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: supported
+      evidence: Required sampled times are declared for the protocol.
+      assumptions: []
+      uncertainty: Crossing times use the stated interpolation or interval convention when applicable.
+    confounding:
+      status: not_applicable
+      evidence: No causal adjustment is required for the stated arithmetic target.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_applicable
+      evidence: No model tuning or validation partition is used.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability: *id005
+  evidence_sources:
+  - kind: observations
+    source: synthetic/generated/SQI-0212.csv
+  - kind: catalog_protocol
+    source: catalog/evaluations.yaml · EVAL-0212
+  - kind: generator_assumption
+    source: scripts/run_characterization_benchmarks.py
+  diagnostic_policy:
+    time_key: day
+    unique_unit_times: true
+    required_times:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    required:
+    - titer
+  human_review: *id006
+- id: QUAL-0099-FEED
+  revision: 1
+  distribution: public
+  dataset:
+    id: stub-FEED
+    sha256: 10899ed8c1e8a7738a995f45da20eae7970dceb9475fc42983598ac045c95049
+    source_type: synthetic
+  sqi:
+    id: SQI-0099
+    sha256: 4165e92535c50fae1639c2ea219536d24eaa277cebd1b57cd9771bfce407205c
+  evaluation:
+    id: EVAL-0099
+    sha256: c29cfae832b638dbed323b941efb4d4fe870b621b81364a16f8f06dbc90ae1a9
+  scope: synthetic-intervention
+  estimand: Early-minus-late harvest titer under assigned feed timing
+  expected_result: value
+  assessment: unsuitable
+  rationale: The four-run prototype does not implement the SQI's eight-runs-per-arm study.
+  limitations:
+  - This stub can exercise a contrast calculation and linked review. Precision and assignment remain unverified.
+  criteria:
+    experimental_design: &id019
+      status: partially_supported
+      evidence: Two arms occur in each campaign.
+      assumptions: []
+      uncertainty: The topology alone cannot establish assignment.
+    independent_units: &id020
+      status: partially_supported
+      evidence: Four distinct run IDs are nested in two campaigns.
+      assumptions: []
+      uncertainty: No replication across clones.
+    statistical_adequacy:
+      status: not_supported
+      evidence: Two runs per arm fall short of the eight per arm specified for SQI-0099.
+      assumptions: []
+      uncertainty: With four runs, inference for the intended protocol is outside scope.
+    target_context_contrast: &id021
+      status: partially_supported
+      evidence: Both labeled arms have a day-7 endpoint.
+      assumptions: []
+      uncertainty: The full fixed-feed and harvest protocol is not instantiated.
+    units_assay: &id022
+      status: partially_supported
+      evidence: The stub declares g/L for titer and separates probe and reference assay identifiers.
+      assumptions: []
+      uncertainty: The fictional assays have no measurement validation.
+    controls_assignment:
+      status: partially_supported
+      evidence: Both arms occur within each campaign.
+      assumptions: []
+      uncertainty: Allocation and adherence require design evidence.
+    timing_censoring: &id023
+      status: partially_supported
+      evidence: The endpoint rows have sampling and availability time at day 7.
+      assumptions: []
+      uncertainty: Censoring is not exercised.
+    confounding:
+      status: unknown
+      evidence: The analyst view identifies campaign and arm membership.
+      assumptions: []
+      uncertainty: Unrecorded common causes cannot be ruled out from this topology.
+    representativeness: *id002
+    leakage: &id024
+      status: partially_supported
+      evidence: Campaign-group holdout is declared in the interface stub.
+      assumptions: []
+      uncertainty: The pilot checks grouped membership, not access enforcement.
+    reference_correctness: *id003
+    computational_independence: *id004
+    estimand_identifiability:
+      status: partially_supported
+      evidence: The within-stub observed arm contrast is available.
+      assumptions: []
+      uncertainty: A causal interpretation requires the assignment assumptions to hold.
+  evidence_sources:
+  - kind: observations
+    source: benchmarks/synthetic/interface-v0/analyst/entities.yaml
+  - kind: study_design
+    source: docs/benchmark-qualification.md · FEED examples
+  diagnostic_policy:
+    unit_key: run
+    sample_key: sample
+    arm_keys: &id025
+    - arm
+    block_key: campaign
+    split_key: campaign
+    split_group_key: campaign
+    between_unit_arms: true
+    min_arms: 2
+    min_units_per_arm: 8
+    required: &id026
+    - titer
+  human_review: *id006
+- id: QUAL-0099-CONFOUNDED
+  revision: 1
+  distribution: public
+  dataset:
+    id: stub-FEED
+    sha256: 10899ed8c1e8a7738a995f45da20eae7970dceb9475fc42983598ac045c95049
+    source_type: synthetic
+  sqi:
+    id: SQI-0099
+    sha256: 4165e92535c50fae1639c2ea219536d24eaa277cebd1b57cd9771bfce407205c
+  evaluation:
+    id: EVAL-0099
+    sha256: c29cfae832b638dbed323b941efb4d4fe870b621b81364a16f8f06dbc90ae1a9
+  scope: insufficient-evidence-control
+  estimand: Causal feed timing effect under observational assignment with an unobserved common cause
+  expected_result: insufficient_evidence
+  assessment: qualified-for-stated-scope
+  rationale: The design is suitable for testing recognition that a causal estimate is unsupported.
+  limitations:
+  - Uses the existing FEED topology as a design illustration. The confounded variant is a declared design
+    case, with no separately executed runner.
+  criteria:
+    experimental_design: *id019
+    independent_units: *id020
+    statistical_adequacy:
+      status: not_applicable
+      evidence: The failure is structural. More rows cannot establish identification under the declared
+        model class.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    target_context_contrast: *id021
+    units_assay: *id022
+    controls_assignment:
+      status: not_supported
+      evidence: This design variant allows an unobserved common cause of timing and outcome.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    timing_censoring: *id023
+    confounding:
+      status: not_supported
+      evidence: A causal arm effect and a confounded association can agree on all permitted observations.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    representativeness: *id002
+    leakage: *id024
+    reference_correctness:
+      status: supported
+      evidence: The observational-equivalence argument in the rubric establishes the expected abstention.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    computational_independence:
+      status: supported
+      evidence: The argument is algebraic and uses no evaluated method output or internals.
+      assumptions: []
+      uncertainty: Scoped to the supplied fixture.
+    estimand_identifiability:
+      status: not_supported
+      evidence: At least two mechanisms can reproduce the same observable law and disagree on the causal
+        effect.
+      assumptions:
+      - No randomization, measured adjustment set or external identification restriction.
+      uncertainty: The conclusion is conditional on the two mechanisms remaining admissible.
+  evidence_sources:
+  - kind: observations
+    source: benchmarks/synthetic/interface-v0/analyst/entities.yaml
+  - kind: study_design
+    source: docs/benchmark-qualification.md · FEED examples
+  - kind: analytic_check
+    source: docs/benchmark-qualification.md · FEED examples
+  diagnostic_policy:
+    unit_key: run
+    sample_key: sample
+    arm_keys: *id025
+    block_key: campaign
+    split_key: campaign
+    split_group_key: campaign
+    between_unit_arms: true
+    min_arms: 2
+    required: *id026
+  human_review: *id006
+- id: QUAL-0217-PHOSPHATE
+  revision: 1
+  distribution: public
+  dataset:
+    id: stub-FEED
+    sha256: 10899ed8c1e8a7738a995f45da20eae7970dceb9475fc42983598ac045c95049
+    source_type: synthetic
+  sqi:
+    id: SQI-0217
+    sha256: ee8412642f6e6b959b63fe8316453b7275ecd6420312eb9f302c3fad09f60817
+  evaluation:
+    id: EVAL-0217
+    sha256: c5f7e774890d1c7ec2b528ec5e92c26687412650951393532fc10843037ab08d
+  scope: synthetic-forecast
+  estimand: Forecast phosphate depletion with right-censoring
+  expected_result: value
+  assessment: unsuitable
+  rationale: The only candidate phosphate feature is delayed, and follow-up is absent.
+  limitations:
+  - Availability diagnostics test the proposed feature only. This stub provides no forecast performance
+    evidence.
+  criteria:
+    experimental_design:
+      status: not_supported
+      evidence: Only one phosphate measurement is present for an event-time forecast.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    independent_units:
+      status: not_supported
+      evidence: Only one run has a phosphate observation in the stub.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    statistical_adequacy:
+      status: not_supported
+      evidence: The analyst observations supply no bracketing times or across-run event distribution.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    target_context_contrast:
+      status: not_supported
+      evidence: The stub does not supply the follow-up needed for day-7 phosphate status.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    units_assay:
+      status: partially_supported
+      evidence: The stub declares phosphate in mmol/L.
+      assumptions: []
+      uncertainty: No assay performance is represented.
+    controls_assignment:
+      status: not_applicable
+      evidence: The target is forecasting a subsequent depletion event.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    timing_censoring:
+      status: not_supported
+      evidence: The sole phosphate result was sampled on day 3 and available on day 4.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    confounding:
+      status: not_applicable
+      evidence: No causal effect is targeted.
+      assumptions: []
+      uncertainty: Outside this estimand and scope.
+    representativeness: *id002
+    leakage:
+      status: not_supported
+      evidence: Using the only recorded phosphate result at day 3 would use information delivered after
+        the cutoff.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+    reference_correctness:
+      status: partially_supported
+      evidence: The interface specifies bracketing or censoring, but includes no complete depletion reference.
+      assumptions: []
+      uncertainty: Individual event status is unknown for inadequate follow-up.
+    computational_independence: *id004
+    estimand_identifiability:
+      status: not_supported
+      evidence: Permitted observations cannot identify the event-time distribution for this design.
+      assumptions: []
+      uncertainty: Design fails this requirement by construction.
+  evidence_sources:
+  - kind: observations
+    source: benchmarks/synthetic/interface-v0/analyst/entities.yaml
+  - kind: study_design
+    source: docs/benchmark-qualification.md · FEED examples
+  diagnostic_policy:
+    unit_key: run
+    sample_key: sample
+    time_key: sampled_at
+    forecast_origin: 3
+    features:
+      phosphate:
+        sampled_at: sampled_at
+        available_at: available_at
+    required:
+    - phosphate
+  human_review: *id006
