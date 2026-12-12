@@ -7,11 +7,14 @@
   "additionalProperties": false,
   "required": ["schema_version", "status", "catalog_pin", "pathways"],
   "properties": {
-    "schema_version": {"const": "0.1.0-stub"},
+    "schema_version": {"enum": ["0.1.0-stub", "0.2.0-design"]},
     "status": {"$ref": "common.schema.json#/$defs/contract_status"},
     "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
-    "pathways": {"type": "array", "items": {"$ref": "#/$defs/pathway"}}
+    "pathways": {"type": "array", "items": {"$ref": "#/$defs/pathway"}},
+    "corpus_id": {"$ref": "common.schema.json#/$defs/local_id"}
   },
+  "if": {"properties": {"schema_version": {"const": "0.2.0-design"}}},
+  "then": {"required": ["corpus_id"], "properties": {"status": {"const": "provisional-design"}}},
   "$defs": {
     "pathway": {
       "type": "object",
