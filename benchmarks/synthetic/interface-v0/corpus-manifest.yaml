@@ -20,10 +20,10 @@ contracts:
     sha256: 3a4924789f98653c9c8dc593376f2224dca460fadf78d916e522f8bc487e69bc
   reference_manifest:
     path: benchmarks/synthetic/interface-v0/oracle/reference-manifest.yaml
-    sha256: c0136696085455fd028b45ad445fb4c733273cc88a1fd5620ce5d70a3b054f38
+    sha256: cb92c9b27bf0989b8465d1a00a18f07e5d9bdbbb7a8d32afa55d25e9062ec489
   evaluation_templates:
     path: benchmarks/synthetic/interface-v0/evaluation-templates.yaml
-    sha256: 3ab2a602ad97516a353085ef6f88ffdb85dda2ff52827546a09b4ce40f62d54a
+    sha256: 4d269431a1b486fcb4379fc7f05e09368e997df61a59af769a16fc1f747c9824
 views:
   analyst:
   - path: benchmarks/synthetic/interface-v0/analyst/entities.yaml
@@ -32,7 +32,7 @@ views:
     sha256: 3a4924789f98653c9c8dc593376f2224dca460fadf78d916e522f8bc487e69bc
   oracle:
   - path: benchmarks/synthetic/interface-v0/oracle/reference-manifest.yaml
-    sha256: c0136696085455fd028b45ad445fb4c733273cc88a1fd5620ce5d70a3b054f38
+    sha256: cb92c9b27bf0989b8465d1a00a18f07e5d9bdbbb7a8d32afa55d25e9062ec489
   - path: benchmarks/synthetic/interface-v0/oracle/planted-effects.yaml
     sha256: f117e0c1cf80292a54f7607e92ffcd50bb8cdc9a52883062377abde650aed0f4
 availability_variants:

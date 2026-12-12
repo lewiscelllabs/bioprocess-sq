@@ -86,7 +86,15 @@ def check_pin(documents, errors: list[str]) -> None:
             f"{PIN_PATH.relative_to(ROOT)}: commit {stored['commit']} disagrees with the "
             f"contract pin {reference_pin.get('commit')}"
         )
-    errors.extend(compare_to_pin(stored, portfolio_digests()))
+    problems, admissions = compare_to_pin(stored, portfolio_digests())
+    errors.extend(problems)
+    if admissions:
+        # Not an error: V2 admission continues while V1 stays frozen.
+        print(
+            f"note: {len(admissions)} record(s) admitted after the V1 pin and outside the "
+            f"frozen denominator: {', '.join(admissions[:5])}"
+            + (" ..." if len(admissions) > 5 else "")
+        )
 
 
 def check_status(documents, errors: list[str]) -> None:
@@ -100,20 +108,23 @@ def check_status(documents, errors: list[str]) -> None:
     templates_doc = documents["templates.yaml"]
     if templates_doc["status"] != "approved":
         return
-    unreviewed = [b["id"] for b in templates_doc["bindings"] if "human_review" not in b]
-    if unreviewed:
+    affirmative = {"fit", "fit_with_reservations"}
+    missing = [b["id"] for b in templates_doc["bindings"] if "human_review" not in b]
+    if missing:
         errors.append(
             "templates.yaml: status is approved but these bindings carry no recorded "
-            f"human review: {', '.join(unreviewed)}"
+            f"human review: {', '.join(missing)}"
         )
-    not_fit = [
+    # Require an affirmative decision rather than merely the absence of a negative one,
+    # so a new decision value cannot be approved by default.
+    negative = [
         b["id"] for b in templates_doc["bindings"]
-        if b.get("human_review", {}).get("decision") == "not_fit"
+        if "human_review" in b and b["human_review"].get("decision") not in affirmative
     ]
-    if not_fit:
+    if negative:
         errors.append(
-            "templates.yaml: status is approved but a reviewer judged these bindings "
-            f"not fit for their question: {', '.join(not_fit)}"
+            "templates.yaml: status is approved but these bindings lack an affirmative "
+            f"review decision ({' or '.join(sorted(affirmative))}): {', '.join(negative)}"
         )
 
 
@@ -304,6 +315,131 @@ def check_template_split_kinds(documents, errors: list[str]) -> None:
             )
 
 
+def check_isolation(documents, errors: list[str]) -> None:
+    """Build every executable binding's analyst bundle and verify what it exposes.
+
+    The validator does this rather than leaving it to the tests, so a binding that
+    would hand a method an unpermitted column fails the contract itself. The check is
+    on in-memory interface isolation only; it says nothing about filesystem or process
+    isolation, which this contract does not provide.
+    """
+    import run_template_pilot
+
+    templates = index_by_id(documents["templates.yaml"]["templates"])
+    for binding in documents["templates.yaml"]["bindings"]:
+        template = templates.get(binding["template"])
+        if template is None or "implementation" not in template:
+            continue
+        if not binding.get("dataset_ref"):
+            continue
+        path = ROOT / binding["dataset_ref"]
+        if not path.exists():
+            continue
+        try:
+            rows = run_template_pilot.read_rows(binding["dataset_ref"])
+            bundle, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+        except ValueError as error:
+            errors.append(f"{binding['id']}: {error}")
+            continue
+
+        target = binding["parameters"].get("target_column")
+        permitted_train = set(bundle.train_columns)
+        permitted_test = set(bundle.test_columns)
+        for row in bundle.train:
+            extra = sorted(set(row) - permitted_train)
+            if extra:
+                errors.append(f"{binding['id']}: training row exposes {extra}")
+                break
+        for row in bundle.test:
+            extra = sorted(set(row) - permitted_test)
+            if extra:
+                errors.append(f"{binding['id']}: test row exposes {extra}")
+                break
+        if withheld and target is not None:
+            if target in permitted_test:
+                errors.append(
+                    f"{binding['id']}: the withheld target {target} is a permitted test "
+                    "column, so the answer is visible to the method"
+                )
+            leaked = sorted(
+                str(row[bundle.unit_key]) for row in bundle.train
+                if str(row[bundle.unit_key]) in withheld
+            )
+            if leaked:
+                errors.append(
+                    f"{binding['id']}: training rows include held-out unit(s) {leaked}"
+                )
+        split_column = binding["parameters"].get("split_column")
+        if split_column and (split_column in permitted_train or split_column in permitted_test):
+            errors.append(
+                f"{binding['id']}: the split assignment {split_column} is a permitted "
+                "analyst column"
+            )
+
+
+def check_unsupported_linkage(documents, errors: list[str]) -> None:
+    """Keep the unsupported records in step with #200's coverage matrix.
+
+    The two record different things: this manifest records whether an admissible
+    reference exists for an estimand-and-design pairing, while #200's matrix records a
+    per-SQI portfolio disposition. Both can be right at once, which is exactly why the
+    relationship has to be stated and checked rather than inferred.
+    """
+    references_doc = documents["references.yaml"]
+    unsupported = references_doc.get("unsupported", [])
+    authority = references_doc.get("unsupported_authority")
+    if unsupported and not authority:
+        errors.append(
+            "references.yaml: unsupported combinations are recorded without an "
+            "unsupported_authority block saying how they relate to the coverage matrix"
+        )
+        return
+    if not authority:
+        return
+
+    matrix_path = ROOT / authority["coverage_matrix_path"]
+    if not matrix_path.exists():
+        errors.append(
+            f"references.yaml: coverage_matrix_path {authority['coverage_matrix_path']} "
+            "does not exist"
+        )
+        return
+    with matrix_path.open(newline="", encoding="utf-8") as handle:
+        matrix = {row["sqi_id"]: row for row in csv.DictReader(handle)}
+
+    for entry in unsupported:
+        label = f"unsupported[{entry['estimand'][:40]}...]"
+        instances = entry["related_instances"]
+        statuses = set()
+        for instance_id in instances:
+            row = matrix.get(instance_id)
+            if row is None:
+                statuses.add("not_in_matrix")
+            else:
+                statuses.add(row.get("mapping_status", "not_in_matrix"))
+        if not instances:
+            actual = "not_in_matrix"
+        elif len(statuses) == 1:
+            actual = statuses.pop()
+        else:
+            actual = "mixed"
+        if entry["coverage_status"] != actual:
+            errors.append(
+                f"{label}: records coverage_status {entry['coverage_status']!r} but the "
+                f"coverage matrix says {actual!r} for {', '.join(instances) or 'no instances'}"
+            )
+        if entry["relationship"] == "agrees" and actual != "unsupported":
+            errors.append(
+                f"{label}: claims to agree with the coverage matrix, which records "
+                f"{actual!r} rather than 'unsupported'"
+            )
+        if entry["relationship"] == "escalates" and actual == "unsupported":
+            errors.append(
+                f"{label}: claims to escalate beyond the coverage matrix, which already "
+                "records the instances as unsupported"
+            )
+
+
 def check_coverage(documents, errors: list[str]) -> None:
     summary = coverage_summary(documents["templates.yaml"])
     if summary["distinct_instances"] > summary["evaluation_contexts"]:
@@ -395,6 +531,8 @@ def main() -> int:
         check_zones(documents, errors)
         check_cross_references(documents, errors)
         check_template_split_kinds(documents, errors)
+        check_isolation(documents, errors)
+        check_unsupported_linkage(documents, errors)
         check_coverage(documents, errors)
         check_public_projection(documents, errors)
 

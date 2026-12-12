@@ -49,104 +49,230 @@ def read_rows(dataset_ref: str) -> list[dict]:
 
 
 def build_analyst_bundle(binding, template, rows) -> tuple[AnalystBundle, dict[str, float]]:
-    """Split the fixture into what the method may read and what the runner withholds.
+    """Project the fixture onto what the method may read, and keep the rest.
 
-    Returns the bundle and the withheld test targets. The withheld values stay with the
-    runner; the bundle's test rows have the target column removed.
+    Returns the bundle and the withheld test targets. Every row handed to the method is
+    rebuilt from an explicit permitted-column list, so an excluded column is absent from
+    the bundle rather than filtered by an accessor. The raw rows stay in the caller.
     """
     parameters = binding["parameters"]
     unit_key = parameters["unit_key"]
-    split_column = parameters["split_column"]
-    target_column = parameters["target_column"]
+    specs = {i["name"]: i for i in template["inputs"]}
 
-    train_units = tuple(str(r[unit_key]) for r in rows if r[split_column] == "train")
-    test_units = tuple(str(r[unit_key]) for r in rows if r[split_column] == "test")
-    if set(train_units) & set(test_units):
-        raise ValueError(f"{binding['id']}: train and test units overlap")
+    # The permitted column list is derived from the template's own declarations rather
+    # than hard-coded, so adding a template cannot accidentally widen what a method
+    # sees. Only analyst-zone column inputs are permitted; runner-zone inputs such as
+    # the split assignment are never permitted, whatever they are named.
+    analyst_columns: list[str] = []
+    withheld_columns: list[str] = []
+    options: dict = {}
+    columns: dict = {}
+    for name, spec in specs.items():
+        if name == "unit_key" or spec["type"] == "table":
+            continue
+        if name not in parameters:
+            continue
+        value = parameters[name]
+        if spec["zone"] != "analyst":
+            continue
+        if spec["type"] == "column":
+            analyst_columns.append(value)
+            columns[name] = value
+            if spec.get("withheld_in_test"):
+                withheld_columns.append(value)
+        elif spec["type"] == "column_list":
+            analyst_columns.extend(value)
+            columns[name] = list(value)
+            if spec.get("withheld_in_test"):
+                withheld_columns.extend(value)
+        else:
+            options[name] = value
 
-    withheld = {
-        str(r[unit_key]): float(r[target_column]) for r in rows if r[split_column] == "test"
-    }
+    duplicated = sorted({c for c in analyst_columns if analyst_columns.count(c) > 1})
+    if duplicated:
+        raise ValueError(f"{binding['id']}: column(s) {duplicated} serve two roles at once")
 
-    # The bundle carries the split assignment already applied, never the scorer-only
-    # parameters. Asserting it here keeps the isolation claim honest if the template
-    # gains a runner-zone input later.
-    forbidden = runner_inputs(template) - {"split_column"}
-    leaked = sorted(forbidden & set(parameters) & set(AnalystBundle.__dataclass_fields__))
+    train_permitted = (unit_key, *analyst_columns)
+    test_permitted = tuple(c for c in train_permitted if c not in set(withheld_columns))
+
+    split_column = parameters.get("split_column")
+    if split_column is not None and split_column in train_permitted:
+        raise ValueError(
+            f"{binding['id']}: the split assignment is runner-zone and must not be a "
+            "permitted analyst column"
+        )
+    # A runner-zone input must not be expressible as a bundle field either.
+    leaked = sorted(runner_inputs(template) & set(AnalystBundle.__dataclass_fields__))
     if leaked:
         raise ValueError(f"{binding['id']}: runner-zone inputs would reach the method: {leaked}")
+
+    def project(row, permitted):
+        missing = [column for column in permitted if column not in row]
+        if missing:
+            raise ValueError(f"{binding['id']}: dataset lacks permitted column(s) {missing}")
+        return {column: row[column] for column in permitted}
+
+    target_column = parameters.get("target_column") if withheld_columns else None
+    train_rows, test_rows, withheld = [], [], {}
+
+    if split_column is None:
+        # No held-out partition: the estimand is a property of the observed units.
+        train_rows = [project(row, train_permitted) for row in rows]
+    else:
+        for row in rows:
+            partition = row[split_column]
+            if partition == "train":
+                train_rows.append(project(row, train_permitted))
+            elif partition == "test":
+                test_rows.append(project(row, test_permitted))
+                if target_column is not None:
+                    withheld[str(row[unit_key])] = float(row[target_column])
+            else:
+                raise ValueError(f"{binding['id']}: unexpected partition {partition!r}")
+        if {str(r[unit_key]) for r in train_rows} & set(withheld):
+            raise ValueError(f"{binding['id']}: train and test units overlap")
 
     bundle = AnalystBundle(
         instance=binding["instance"],
         context=binding["context"],
-        rows=tuple(rows),
-        predictor_columns=tuple(parameters["predictor_columns"]),
-        target_column=target_column,
         unit_key=unit_key,
-        train_units=train_units,
-        test_units=test_units,
+        predictor_columns=tuple(c for c in analyst_columns if c not in set(withheld_columns)),
+        target_column=target_column,
+        train=tuple(train_rows),
+        test=tuple(test_rows),
+        options=options,
+        columns=columns,
     )
     return bundle, withheld
 
 
-def baseline_rmse(strategy: str, bundle: AnalystBundle, withheld: dict[str, float]) -> float:
-    """Compute the declared baseline. Scorer-side: the method never sees the choice."""
+def baseline_rmse(strategy, binding, rows, withheld: dict[str, float]) -> float:
+    """Compute the declared baseline from the runner's own copy of the data.
+
+    Deliberately takes the raw rows rather than the bundle. The baseline is scoring
+    configuration, so it is computed on the runner side; reading it off the bundle
+    would mean the bundle had to carry data the method does not need.
+    """
+    parameters = binding["parameters"]
+    unit_key = parameters["unit_key"]
     units = sorted(withheld)
     truth = np.array([withheld[u] for u in units])
+    by_unit = {str(r[unit_key]): r for r in rows}
     if strategy == "last_observed_value":
-        last_column = bundle.predictor_columns[-1]
-        by_unit = {str(r[bundle.unit_key]): r for r in bundle.rows}
+        last_column = parameters["predictor_columns"][-1]
         guess = np.array([float(by_unit[u][last_column]) for u in units])
     elif strategy == "training_target_mean":
-        training = bundle.training_rows()
-        mean = float(np.mean([float(r[bundle.target_column]) for r in training]))
+        target = parameters["target_column"]
+        mean = float(
+            np.mean(
+                [float(r[target]) for r in rows if r[parameters["split_column"]] == "train"]
+            )
+        )
         guess = np.full(len(units), mean)
     else:
         raise ValueError(f"unknown baseline strategy {strategy!r}")
     return float(np.sqrt(np.mean((guess - truth) ** 2)))
 
 
-def score(binding, template, reference, bundle, withheld, result) -> dict:
-    """Decide the outcome. The precision requirement is held here, not by the method."""
+def score(binding, template, reference, rows, withheld, result) -> dict:
+    """Decide the outcome, and record on whose authority.
+
+    Three routes to an insufficient-evidence outcome, kept distinct because they carry
+    different scientific weight:
+
+    ``method_abstained``
+        The method declined on grounds it could evaluate from analyst-visible data
+        alone. This is the method's own judgement about its inputs.
+    ``scorer_rejected``
+        The method returned an answer, and the runner rejected it because the
+        in-sample residual exceeds the precision this evaluation requires. This is a
+        statement about the evaluation's precision requirement, not a finding about the
+        estimand.
+    ``scored``
+        The answer was compared against the reference.
+
+    Neither of the first two establishes that an estimand is non-identifiable. The
+    residual is a limited precision diagnostic: a large residual is consistent with
+    non-identifiability but also with a misspecified method, an unlucky sample or an
+    estimand that is identifiable only at a coarser resolution. Non-identifiability is
+    established, where it is established at all, analytically in the reference's own
+    ``estimand_identifiability`` evidence.
+    """
     parameters = binding["parameters"]
-    precision = float(parameters["identifiability_precision"])
-    units = sorted(withheld)
-    truth = np.array([withheld[u] for u in units])
-    predicted = np.array([result.predictions[u] for u in units])
-    test_rmse = float(np.sqrt(np.mean((predicted - truth) ** 2)))
-    base = baseline_rmse(parameters["baseline"], bundle, withheld)
-
-    identified = result.training_residual_rmse <= precision
     expected = reference["expected_result"]
+    tolerance = float(template["acceptance"]["tolerance"])
+    # The precision gate applies only where the template declares it, which means only
+    # where the estimand is a per-unit prediction. A slope or a contrast can be
+    # recovered exactly from data with substantial residual scatter, so gating those on
+    # the in-sample residual would reject correct answers.
+    precision = parameters.get("precision_requirement")
+    gate = template.get("precision_gate", False) and precision is not None
+    error = base = test_rmse = None
 
-    if not identified:
-        outcome = "insufficient_evidence"
+    if result.abstained:
+        outcome, source = "insufficient_evidence", "method_abstained"
+        detail = f"method abstained: {result.abstention_reason}"
+    elif gate and result.training_residual_rmse > float(precision):
+        outcome, source = "insufficient_evidence", "scorer_rejected"
         detail = (
-            f"training residual RMSE {result.training_residual_rmse:.6g} exceeds the required "
-            f"precision {precision:.6g}: the permitted predictors do not determine the target"
+            f"in-sample residual RMSE {result.training_residual_rmse:.6g} exceeds the "
+            f"precision this evaluation requires ({float(precision):.6g}), so no answer is "
+            "admitted at that precision"
         )
-    elif test_rmse <= float(template["acceptance"]["tolerance"]) and test_rmse < base:
-        outcome = "beats_baseline"
-        detail = f"test RMSE {test_rmse:.3g} within tolerance and below baseline {base:.6g}"
+    elif template["scoring"] == "per_unit_rmse":
+        units = sorted(withheld)
+        truth = np.array([withheld[u] for u in units])
+        predicted = np.array([result.predictions[u] for u in units])
+        test_rmse = error = float(np.sqrt(np.mean((predicted - truth) ** 2)))
+        base = baseline_rmse(parameters["baseline"], binding, rows, withheld)
+        if test_rmse <= tolerance and test_rmse < base:
+            outcome, source = "beats_baseline", "scored"
+            detail = f"test RMSE {test_rmse:.3g} within tolerance and below baseline {base:.6g}"
+        elif test_rmse <= tolerance:
+            outcome, source = "matches_reference", "scored"
+            detail = f"test RMSE {test_rmse:.3g} within tolerance; baseline {base:.6g} not beaten"
+        else:
+            outcome, source = "failed", "scored"
+            detail = f"test RMSE {test_rmse:.6g} vs baseline {base:.6g}"
     else:
-        outcome = "failed"
-        detail = f"test RMSE {test_rmse:.6g} vs baseline {base:.6g}"
+        if result.value is None:
+            raise ValueError(f"{binding['id']}: scalar scoring needs a value, got none")
+        if "value" not in reference:
+            raise ValueError(
+                f"{binding['id']}: reference {reference['id']} carries no value, which "
+                "scalar scoring requires"
+            )
+        error = abs(result.value - float(reference["value"]))
+        if error <= tolerance:
+            outcome, source = "matches_reference", "scored"
+            detail = f"estimate {result.value:.6g}, absolute error {error:.3g} within tolerance"
+        else:
+            outcome, source = "failed", "scored"
+            detail = (
+                f"estimate {result.value:.6g}, absolute error {error:.6g} exceeds "
+                f"tolerance {tolerance:.3g}"
+            )
 
-    if not template.get("supports_insufficient_evidence", False) and outcome == "insufficient_evidence":
+    if outcome == "insufficient_evidence" and not template.get("supports_insufficient_evidence", False):
         raise ValueError(
             f"{binding['id']}: template {template['id']} does not support an "
-            "insufficient-evidence outcome but the runner produced one"
+            f"insufficient-evidence outcome but the runner produced one via {source}"
         )
 
     return {
         "binding": binding["id"],
         "instance": binding["instance"],
+        "evaluation": binding["evaluation"],
         "context": binding["context"],
         "template": f"{binding['template']}@{binding['template_version']}",
         "reference": reference["id"],
         "outcome": outcome,
+        "outcome_source": source,
         "expected": expected,
         "passed": outcome == expected,
+        "scoring": template["scoring"],
+        "estimate": result.value,
+        "error": error,
         "test_rmse": test_rmse,
         "baseline_rmse": base,
         "training_residual_rmse": result.training_residual_rmse,
@@ -173,7 +299,7 @@ def run(directory: Path | None = None) -> list[dict]:
         rows = read_rows(binding["dataset_ref"])
         bundle, withheld = build_analyst_bundle(binding, template, rows)
         result = method(bundle)
-        results.append(score(binding, template, reference, bundle, withheld, result))
+        results.append(score(binding, template, reference, rows, withheld, result))
     return results
 
 

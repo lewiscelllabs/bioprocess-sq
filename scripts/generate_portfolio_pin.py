@@ -34,6 +34,7 @@ from evaluation_contract import (
     PIN_QUESTION_FIELDS,
     ROOT,
     compare_to_pin,
+    v1_denominator,
     portfolio_digests,
 )
 
@@ -100,16 +101,24 @@ def main() -> int:
             print(f"{PIN_PATH.relative_to(ROOT)}: missing; generate it first")
             return 1
         pin = json.loads(PIN_PATH.read_text(encoding="utf-8"))
-        problems = compare_to_pin(pin, current)
+        problems, admissions = compare_to_pin(pin, current)
         for problem in problems:
             print(problem)
         if problems:
             return 1
+        frozen = v1_denominator(pin)
         print(
-            f"V1 portfolio pin verified by content: {current['counts']['questions']} SQs, "
-            f"{current['counts']['instances']} SQIs, {current['counts']['patterns']} SQPs; "
-            f"aggregate {current['aggregate'][:12]}"
+            f"V1 portfolio pin verified by content: {frozen['questions']} SQs, "
+            f"{frozen['instances']} SQIs, {frozen['patterns']} SQPs in the frozen "
+            f"denominator; aggregate {pin['aggregate'][:12]}"
         )
+        if admissions:
+            print(
+                f"{len(admissions)} record(s) admitted after the pin, outside V1 scope "
+                "and not counted in the denominator:"
+            )
+            for admission in admissions:
+                print(f"  {admission}")
         return 0
 
     document = build()

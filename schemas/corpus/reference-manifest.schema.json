@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "status", "zone", "families", "references"],
   "properties": {
-    "schema_version": {"const": "0.2.0"},
+    "schema_version": {"const": "0.3.0"},
     "status": {"$ref": "common.schema.json#/$defs/contract_status"},
     "zone": {"const": "oracle"},
     "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
@@ -22,6 +22,17 @@
       "description": "Estimand-and-design combinations for which no defensible reference exists. Recording these is preferred to promising an oracle for every SQI.",
       "type": "array",
       "items": {"$ref": "#/$defs/unsupported_combination"}
+    },
+    "unsupported_authority": {
+      "description": "How these records relate to #200's per-SQI coverage matrix, which records a different thing at a different level. Stated explicitly so the two cannot be read as competing lists.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["this_manifest", "coverage_matrix", "coverage_matrix_path"],
+      "properties": {
+        "this_manifest": {"type": "string", "minLength": 1},
+        "coverage_matrix": {"type": "string", "minLength": 1},
+        "coverage_matrix_path": {"$ref": "common.schema.json#/$defs/relpath"}
+      }
     }
   },
   "$defs": {
@@ -72,6 +83,10 @@
           "enum": ["single_run_profile", "randomized_two_arm", "randomized_factorial",
                    "dose_series", "paired_comparison", "observational_cohort",
                    "longitudinal_forecast", "cross_scale_transfer", "case_control_investigation"]
+        },
+        "value": {
+          "description": "The reference value itself, for a scalar estimand. Oracle-zone: withheld from the public projection. Absent where the reference is a set of withheld per-unit observations rather than a single number.",
+          "type": "number"
         },
         "value_source": {
           "description": "Where the reference value comes from, specifically enough to reproduce it.",
@@ -156,11 +171,25 @@
     "unsupported_combination": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["estimand", "design", "reason", "reconsider_if"],
+      "required": ["estimand", "design", "reason", "reconsider_if", "related_instances",
+                   "coverage_status", "relationship"],
       "properties": {
         "estimand": {"type": "string", "minLength": 1},
         "design": {"type": "string", "minLength": 1},
         "reason": {"type": "string", "minLength": 1},
+        "related_instances": {
+          "description": "The SQIs this record bears on. Empty only for a combination that no current instance asks.",
+          "type": "array",
+          "items": {"$ref": "common.schema.json#/$defs/sqi_id"}
+        },
+        "coverage_status": {
+          "description": "What #200's coverage matrix records as the mapping_status of those instances. Checked against the matrix, so the two records cannot drift apart silently.",
+          "enum": ["planned", "partial", "unsupported", "not_in_matrix", "mixed"]
+        },
+        "relationship": {
+          "description": "How this record relates to the matrix row. different_estimand: the matrix row asks a different question of the same instance, so both are correct. agrees: the matrix also records the combination as unsupported. escalates: this manifest finds no admissible reference where the matrix still records the instance as planned or partial, which needs the maintainer's attention.",
+          "enum": ["different_estimand", "agrees", "escalates"]
+        },
         "reconsider_if": {
           "description": "What would have to change for a defensible reference to become available. Keeps the record from hardening into a permanent exclusion.",
           "type": "string",

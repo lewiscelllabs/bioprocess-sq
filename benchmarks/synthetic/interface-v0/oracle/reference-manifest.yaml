@@ -3,9 +3,9 @@
 # Three reference properties are recorded separately with evidence; none of them
 # implies another. Includes one deliberately non-identifiable case.
 #
-# Migrated to schema 0.2.0 by the #49/#203 joint contract. The instance ids here are
+# Migrated to schema 0.3.0 by the #49/#203 joint contract. The instance ids here are
 # illustrative; the authoritative, executable contract lives in benchmarks/evaluation/.
-schema_version: 0.2.0
+schema_version: 0.3.0
 status: provisional-stub
 zone: oracle
 catalog_pin:
@@ -162,9 +162,20 @@ references:
       leakage_controls: [future_measurement, group_membership]
     limitations: Supports a synthetic timing evaluation only. Right-censored runs are
       not individually identifiable, so the aggregate score hides per-run uncertainty.
+# The illustrative instance ids here are not in #200's coverage matrix, so the status
+# is recorded as not_in_matrix rather than guessed.
+unsupported_authority:
+  this_manifest: >-
+    Authoritative for reference-level availability in this stub example only.
+  coverage_matrix: >-
+    Authoritative for per-SQI portfolio disposition across the real V1 portfolio.
+  coverage_matrix_path: benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv
 unsupported:
   - estimand: Real-world transferability of the feed-timing effect to a manufacturing site.
     design: Synthetic single-site corpus
+    related_instances: []
+    coverage_status: not_in_matrix
+    relationship: different_estimand
     reason: Held-out target-domain observations support a synthetic transfer evaluation
       only. No admissible reference establishes real-world transferability in V1;
       recorded here rather than discovered during #211.

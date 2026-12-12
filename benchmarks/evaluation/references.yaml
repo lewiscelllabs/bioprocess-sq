@@ -7,7 +7,7 @@
 #
 # The three reference properties are recorded separately, each with evidence,
 # assumptions and uncertainty. They do not imply one another.
-schema_version: 0.2.0
+schema_version: 0.3.0
 status: provisional-design
 zone: oracle
 
@@ -64,6 +64,68 @@ families:
   - >-
     The training-mean baseline functions as the null comparison, since a predictor
     carrying no information cannot beat it.
+
+- id: single-run-profile-summary
+  summary: >-
+    Scalar summaries of one run's observed profile: a peak value, or the value recorded
+    at the row the question designates.
+  estimand:
+    statement: A designated scalar summary of the observed profile of a single culture
+      run.
+    scale: absolute
+    unit: Declared per reference.
+    population: One synthetic CHO run profile, R01, on a declared observation grid.
+  eligible_designs:
+  - single_run_profile
+  acceptance_strategy: >-
+    Absolute agreement with the value implied by the recorded observations, within the
+    tolerance the evaluation plan declares. No unit is held out, because the estimand is
+    a property of the observed profile rather than a prediction.
+  controls:
+  - A profile with no uniquely flagged harvest row, where the correct outcome is that
+    the designated row is not determined and the method abstains.
+
+- id: method-agreement-bias
+  summary: >-
+    Systematic difference between two measurement routes applied to the same material
+    lot.
+  estimand:
+    statement: Mean within-pair difference between the in-house and supplier
+      measurement of the same lot.
+    scale: difference
+    unit: mg/L
+    population: Eight matched synthetic medium lots.
+  eligible_designs:
+  - paired_comparison
+  acceptance_strategy: >-
+    Absolute agreement with the planted bias within tolerance. The pairing is the unit
+    of analysis, so a method that averages each route separately and subtracts is not
+    estimating this estimand.
+  controls:
+  - The planted bias is constant, so a route-order error reverses the sign rather than
+    shrinking the estimate.
+
+- id: dose-response-association
+  summary: >-
+    Slope of a response on a controlled dose across independently assigned units.
+  estimand:
+    statement: Change in harvest titer per unit change in assigned zinc concentration,
+      across runs.
+    scale: rate
+    unit: g/L per uM
+    population: Sixteen synthetic randomized fed-batch runs at four dose levels.
+  eligible_designs:
+  - dose_series
+  acceptance_strategy: >-
+    Absolute agreement with the planted slope within tolerance. Deliberately not gated
+    on in-sample residual: the fixture carries replicate scatter at each dose level
+    while the dose-level means are exactly linear, so the slope is recovered exactly
+    from data whose residual is far from zero. Gating this estimand on residual would
+    reject a correct answer.
+  controls:
+  - Four replicates per dose level, symmetric about the level mean, so a method that
+    ignores replication still recovers the slope and a method that fits the wrong
+    variable does not.
 
 references:
 - id: REF-forecast-0008-day5
@@ -326,9 +388,299 @@ references:
     10 is not representative of a real fed-batch VCD trajectory, so this gives no
     evidence about real forecast accuracy.
 
+- id: REF-profile-peak-vcd
+  family: single-run-profile-summary
+  instances:
+  - SQI-0001
+  kind: analytic
+  estimand:
+    statement: Largest observed viable-cell density in run R01.
+    scale: absolute
+    unit: 10^6 cells/mL
+  design: single_run_profile
+  value: 8.0
+  value_source: >-
+    The maximum of the recorded vcd column in synthetic/generated/SQI-0001.csv, which is
+    the day-3 observation. Read directly from the fixture rather than recomputed by the
+    evaluated method.
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        The estimand is a designated function of the recorded observations, and the
+        reference is that function applied to the fixture by inspection.
+      assumptions:
+      - The observation grid in the fixture is the eligible grid for the question.
+      uncertainty: >-
+        Exact for the observed profile. It is the largest observed value, not the true
+        peak of the underlying trajectory, which a coarser grid could miss entirely.
+    computational_independence:
+      status: supported
+      evidence: >-
+        Taken from the fixture by inspection, without running the evaluated method.
+      assumptions:
+      - The evaluated method does not read this manifest.
+      uncertainty: >-
+        The reference and the method read the same recorded column, so a recording error
+        would affect both.
+    estimand_identifiability:
+      status: supported
+      evidence: >-
+        The question asks for the largest observed value, which is determined by the
+        recorded observations the analyst is permitted.
+      assumptions:
+      - The question concerns the observed maximum rather than the latent peak.
+      uncertainty: >-
+        Were the question about the latent peak, the estimand would not be identifiable
+        from six daily observations without an interpolation assumption.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    Confirms that a configured summary statistic is computed over the right column of a
+    single profile. It is evidence about plumbing, not about any biological claim.
+
+- id: REF-profile-harvest-titer
+  family: single-run-profile-summary
+  instances:
+  - SQI-0002
+  kind: analytic
+  estimand:
+    statement: Product titer recorded at the harvest row of run R01.
+    scale: absolute
+    unit: g/L
+  design: single_run_profile
+  value: 2.4
+  value_source: >-
+    The titer on the single row where the harvest flag is true in
+    synthetic/generated/SQI-0002.csv, read by inspection.
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        The harvest row is uniquely flagged in the fixture, so the designated value is
+        unambiguous.
+      assumptions:
+      - Exactly one row carries the harvest flag.
+      uncertainty: Exact for the observed profile.
+    computational_independence:
+      status: supported
+      evidence: Read from the fixture by inspection, without running the method.
+      assumptions:
+      - The evaluated method does not read this manifest.
+      uncertainty: Shares the fixture's recorded values with the method.
+    estimand_identifiability:
+      status: supported
+      evidence: >-
+        The harvest row is flagged in data the analyst is permitted, so the designated
+        value is determined.
+      assumptions:
+      - The harvest flag marks the row the question intends.
+      uncertainty: >-
+        If more than one row were flagged, or none, the designated row would not be
+        determined and the correct outcome would be abstention rather than a value.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    Exercises the value-at-flag statistic. It says nothing about whether the recorded
+    harvest titer is accurate as a measurement.
+
+- id: REF-profile-harvest-viability
+  family: single-run-profile-summary
+  instances:
+  - SQI-0003
+  kind: analytic
+  estimand:
+    statement: Viability recorded at the harvest row of run R01.
+    scale: proportion
+    unit: percent
+  design: single_run_profile
+  value: 91.0
+  value_source: >-
+    The viability on the uniquely flagged harvest row of
+    synthetic/generated/SQI-0003.csv, read by inspection.
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        Same designation as REF-profile-harvest-titer applied to the viability column.
+      assumptions:
+      - Exactly one row carries the harvest flag.
+      uncertainty: Exact for the observed profile.
+    computational_independence:
+      status: supported
+      evidence: Read from the fixture by inspection, without running the method.
+      assumptions:
+      - The evaluated method does not read this manifest.
+      uncertainty: Shares the fixture's recorded values with the method.
+    estimand_identifiability:
+      status: supported
+      evidence: The designated row and column are both in permitted data.
+      assumptions:
+      - The harvest flag marks the row the question intends.
+      uncertainty: >-
+        Viability is reported here as a recorded percentage; the question does not
+        distinguish among the assays that could have produced it.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    Shares its template and statistic with REF-profile-harvest-titer, so the two
+    together test configuration reuse rather than two independent capabilities.
+
+- id: REF-zinc-method-bias
+  family: method-agreement-bias
+  instances:
+  - SQI-0005
+  kind: analytic
+  estimand:
+    statement: Mean within-pair difference between in-house and supplier zinc
+      measurements across eight matched lots.
+    scale: difference
+    unit: mg/L
+  design: paired_comparison
+  value: 0.2
+  value_source: >-
+    The fixture generates the in-house value as the supplier value plus a constant
+    0.2 offset with symmetric per-lot scatter, so the mean within-pair difference is
+    0.2 in closed form. Derived from the generator, not from the eight differences.
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        The closed form of the generator's offset. The per-lot scatter is symmetric and
+        sums to zero across the eight lots, so the sample mean coincides with the
+        planted offset exactly.
+      assumptions:
+      - The planted offset is the estimand of interest.
+      uncertainty: >-
+        Exact for this fixture only because the scatter happens to cancel. On a
+        different draw the sample mean would differ from the planted offset, and the
+        very tight tolerance this evaluation declares would be inappropriate.
+    computational_independence:
+      status: supported
+      evidence: Derived from the generator's offset rather than from the method output.
+      assumptions:
+      - The evaluated method does not read this manifest.
+      uncertainty: Method and reference share the fixture's generating assumptions.
+    estimand_identifiability:
+      status: supported
+      evidence: >-
+        Both routes are measured on the same lot, so the within-pair difference is
+        determined by permitted observations.
+      assumptions:
+      - Lots are matched correctly between the two routes.
+      uncertainty: >-
+        The mean bias is identifiable; which of the two routes is closer to the true
+        composition is not, since neither is a certified reference. Agreement is not
+        accuracy.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    Establishes that a paired mean bias is recovered when the pairing is respected. It
+    does not establish accuracy of either measurement route, and the exact agreement it
+    achieves is an artefact of cancelling scatter in this particular fixture rather than
+    evidence of a well-behaved estimator.
+
+- id: REF-zinc-dose-slope
+  family: dose-response-association
+  instances:
+  - SQI-0004
+  kind: analytic
+  estimand:
+    statement: Change in harvest titer per unit assigned zinc concentration across
+      randomized runs.
+    scale: rate
+    unit: g/L per uM
+  design: dose_series
+  value: 0.4
+  value_source: >-
+    The fixture generates titer as a linear function of assigned zinc with slope 0.4
+    plus symmetric replicate scatter. Because the scatter is symmetric within each dose
+    level, the dose-level means are exactly linear and the least-squares slope is 0.4
+    in closed form.
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        The closed-form slope of the generator. Confirmed structurally: the four
+        dose-level means are 1.40, 1.80, 2.20 and 2.60, which differ by exactly 0.40
+        per unit dose.
+      assumptions:
+      - The planted slope is the estimand of interest.
+      uncertainty: >-
+        Exact for this fixture because replicate scatter cancels within each level. The
+        residual RMSE is nevertheless around 0.02, which is why this estimand must not
+        be gated on in-sample residual.
+    computational_independence:
+      status: supported
+      evidence: >-
+        Derived from the generator's slope parameter, not from a second fit to the same
+        data.
+      assumptions:
+      - The evaluated method does not read this manifest.
+      uncertainty: Method and reference share the fixture's linearity assumption.
+    estimand_identifiability:
+      status: partially_supported
+      evidence: >-
+        The association slope is identifiable from the assigned dose and the recorded
+        response. Dose is assigned rather than observed, so a causal reading is
+        available in principle.
+      assumptions:
+      - Dose assignment is independent of run-level characteristics.
+      uncertainty: >-
+        Recorded as partially supported because the fixture asserts randomization
+        rather than demonstrating it: there are no recorded covariates against which
+        balance could be checked, and no intervention is represented explicitly. The
+        association is identifiable; the causal reading rests on an assumption the data
+        cannot test.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    Demonstrates recovery of a planted linear slope under replicate scatter, and is the
+    case that shows why a precision gate must be template-specific. It is not evidence
+    of a real zinc effect, and it does not establish a causal dose-response.
+
+# These records and #200's coverage matrix describe different things at different
+# levels, so they are linked explicitly rather than left to be read as competing lists.
+# The validator checks each coverage_status against the matrix, so the two cannot drift
+# apart silently.
+unsupported_authority:
+  this_manifest: >-
+    Authoritative for reference-level availability: whether an admissible reference
+    exists for a given estimand-and-design pairing, and on what evidence.
+  coverage_matrix: >-
+    Authoritative for per-SQI portfolio disposition across all 286 instances, which
+    #200 records as planned, partial or unsupported.
+  coverage_matrix_path: benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv
+
 unsupported:
 - estimand: Real-world forecast accuracy for any of the above targets.
   design: longitudinal_forecast
+  related_instances:
+  - SQI-0008
+  - SQI-0009
+  - SQI-0013
+  coverage_status: planned
+  relationship: different_estimand
   reason: >-
     V1 is synthetic-only. No reference derived from a synthetic generator can establish
     accuracy on real runs, and no real experimental dataset is in scope.
@@ -338,6 +690,10 @@ unsupported:
 - estimand: Causal effect of the day-5 in-process predictor on the harvest quality
     attribute.
   design: observational_cohort
+  related_instances:
+  - SQI-0009
+  coverage_status: planned
+  relationship: different_estimand
   reason: >-
     The fixture for SQI-0009 generates an association with no intervention and no
     randomization, so no contrast in it identifies a causal effect. Recording this at the
@@ -346,3 +702,18 @@ unsupported:
   reconsider_if: >-
     A mechanism-bearing generator with explicit interventions becomes available under
     #202 and #210, allowing a randomized or do-intervened contrast on the same quantity.
+- estimand: Causal dose-response of zinc on harvest titer, as distinct from the
+    association slope.
+  design: dose_series
+  related_instances:
+  - SQI-0004
+  coverage_status: planned
+  relationship: different_estimand
+  reason: >-
+    The fixture asserts randomized dose assignment but records no covariates against
+    which balance could be checked, and represents no intervention explicitly. The
+    association slope is referenced and scored; the causal reading rests on an
+    assumption the data cannot test, so no admissible reference is claimed for it.
+  reconsider_if: >-
+    An explicit intervention representation with recorded assignment covariates lands
+    under #202, allowing a do-intervened contrast on the same quantity.

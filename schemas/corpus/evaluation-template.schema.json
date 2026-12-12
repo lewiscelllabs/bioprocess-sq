@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "status", "zone", "templates", "bindings"],
   "properties": {
-    "schema_version": {"const": "0.2.0"},
+    "schema_version": {"const": "0.3.0"},
     "status": {"$ref": "common.schema.json#/$defs/contract_status"},
     "zone": {"const": "runner"},
     "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
@@ -19,7 +19,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "version", "objective", "summary", "inputs", "output",
-                   "metric", "acceptance", "requires_reference_properties", "split_kinds"],
+                   "metric", "acceptance", "scoring", "requires_reference_properties",
+                   "split_kinds"],
       "properties": {
         "id": {"$ref": "common.schema.json#/$defs/local_id"},
         "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
@@ -40,6 +41,14 @@
         },
         "metric": {"$ref": "evaluation-common.schema.json#/$defs/metric_spec"},
         "acceptance": {"$ref": "evaluation-common.schema.json#/$defs/acceptance_spec"},
+        "scoring": {
+          "description": "How the runner compares the result to the reference. scalar_absolute_error: one estimate against the reference value. per_unit_rmse: a prediction per held-out unit against withheld targets.",
+          "enum": ["scalar_absolute_error", "per_unit_rmse"]
+        },
+        "precision_gate": {
+          "description": "Whether the runner may decline to admit an answer whose in-sample residual exceeds the binding's precision_requirement. Meaningful only where the estimand is a per-unit prediction. A contrast or slope can be estimated exactly from data with substantial residual scatter, so applying the gate there would reject correct answers; such templates must leave this false.",
+          "type": "boolean"
+        },
         "requires_reference_properties": {
           "description": "Which reference properties a binding of this template must have supported. A causal template demands estimand_identifiability; a descriptive one need not.",
           "type": "array",
@@ -79,8 +88,24 @@
           "$ref": "evaluation-common.schema.json#/$defs/zone"
         },
         "unit": {"type": "string"},
+        "withheld_in_test": {
+          "description": "For an analyst-zone column input: the column is permitted on training units but withheld on test units. The runner omits it when projecting test rows, so it is absent from the analyst bundle rather than filtered on access.",
+          "type": "boolean"
+        },
         "note": {"type": "string"}
-      }
+      },
+      "allOf": [
+        {
+          "comment": "Only an analyst-zone column can be withheld at test time; runner-zone inputs never reach the method at all.",
+          "if": {"properties": {"withheld_in_test": {"const": true}}, "required": ["withheld_in_test"]},
+          "then": {
+            "properties": {
+              "zone": {"const": "analyst"},
+              "type": {"enum": ["column", "column_list"]}
+            }
+          }
+        }
+      ]
     },
     "binding": {
       "description": "One evaluation context for one SQI. An SQI may carry several bindings; coverage counts distinct SQs and SQIs, never bindings.",

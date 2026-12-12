@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -117,35 +117,66 @@ def index_by_id(records: Iterable[Mapping[str, Any]]) -> dict[str, Mapping[str, 
 
 @dataclass(frozen=True)
 class AnalystBundle:
-    """What a method under evaluation is permitted to see.
+    """What a method under evaluation is permitted to see, and nothing else.
 
-    Built by :func:`build_analyst_bundle` from analyst-zone inputs only. It carries no
-    reference id, no reference value, no acceptance threshold and no partition
-    assignment beyond the column the runner has already applied, so a method cannot
-    reach scoring information even by accident. The runner keeps the withheld target
-    values; the bundle never holds them for test units.
+    The bundle holds **allowlisted projections** of the dataset, not the dataset. Each
+    row was rebuilt field by field from a permitted column list: training rows carry
+    the unit key, the permitted predictors and the target; test rows carry the unit key
+    and the permitted predictors only. A column the binding did not permit — the
+    withheld target of a test unit, a predictor excluded to create a censored-origin
+    context, the partition assignment, any other column of the source file — is absent
+    from the object graph rather than filtered on the way out.
+
+    This matters because a filtering accessor protects nothing: an earlier revision of
+    this class kept the complete source rows in a ``rows`` field and filtered only in
+    ``test_features()``, so any method could read the withheld targets directly. The
+    allowlist is applied once, at construction, by
+    :func:`~run_template_pilot.build_analyst_bundle`. Raw rows and withheld values stay
+    with the runner and never enter this object.
+
+    The isolation this provides is **in-memory interface isolation**: a method handed
+    this object cannot reach scoring information through it. That is not filesystem or
+    process isolation. A method is ordinary in-process Python and could still open
+    ``benchmarks/evaluation/references.yaml`` itself, import the runner, or read the
+    source CSV. Enforcing that requires running untrusted methods in a separate
+    process with a restricted filesystem view, which this contract does not attempt and
+    which #33 should decide on before any externally contributed method is executed.
     """
 
     instance: str
     context: str
-    rows: tuple[Mapping[str, Any], ...]
-    predictor_columns: tuple[str, ...]
-    target_column: str
     unit_key: str
-    train_units: tuple[str, ...]
-    test_units: tuple[str, ...]
+    predictor_columns: tuple[str, ...]
+    target_column: str | None
+    train: tuple[Mapping[str, Any], ...]
+    test: tuple[Mapping[str, Any], ...]
+    options: Mapping[str, Any] = field(default_factory=dict)
+    """Analyst-zone inputs that are not columns, such as a statistic to compute. Built
+    from the template's own input declarations, so a runner-zone input cannot appear
+    here."""
+    columns: Mapping[str, Any] = field(default_factory=dict)
+    """Analyst-zone column inputs keyed by the template's input name, so a method names
+    the role it wants (``columns["summary_column"]``) instead of indexing a positional
+    list. Only columns the binding permitted appear; a column withheld at test time is
+    still named here because training rows carry it."""
+
+    @property
+    def train_columns(self) -> tuple[str, ...]:
+        """Columns a training row may carry."""
+        columns = (self.unit_key, *self.predictor_columns)
+        return columns if self.target_column is None else (*columns, self.target_column)
+
+    @property
+    def test_columns(self) -> tuple[str, ...]:
+        """Columns a test row may carry. A column withheld at test time is not among
+        them."""
+        return (self.unit_key, *self.predictor_columns)
 
     def training_rows(self) -> tuple[Mapping[str, Any], ...]:
-        return tuple(r for r in self.rows if str(r[self.unit_key]) in set(self.train_units))
+        return self.train
 
     def test_features(self) -> tuple[Mapping[str, Any], ...]:
-        """Test rows with the target removed, which is what the method may read."""
-        test = set(self.test_units)
-        return tuple(
-            {k: v for k, v in r.items() if k != self.target_column}
-            for r in self.rows
-            if str(r[self.unit_key]) in test
-        )
+        return self.test
 
 
 def analyst_inputs(template: Mapping[str, Any]) -> set[str]:
@@ -212,7 +243,7 @@ def public_projection(templates_doc: Mapping[str, Any], references_doc: Mapping[
         references.append(entry)
 
     return {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "status": templates_doc["status"],
         "catalog_pin": templates_doc.get("catalog_pin", {}),
         "templates": templates,
@@ -278,29 +309,50 @@ def aggregate_digest(records: Mapping[str, Mapping[str, str]]) -> str:
     return digest.hexdigest()
 
 
-def compare_to_pin(pin: Mapping[str, Any], current: Mapping[str, Any]) -> list[str]:
-    """Name what changed against the pin, rather than only that something changed."""
+def compare_to_pin(
+    pin: Mapping[str, Any], current: Mapping[str, Any]
+) -> tuple[list[str], list[str]]:
+    """Compare the catalog to the pin, naming what changed.
+
+    Returns ``(problems, admissions)``.
+
+    A record that was pinned must not change its scientific fields or disappear: those
+    are problems. A record admitted *after* the pin is not a problem — V2 admission is
+    expected to continue while V1 stays frozen — so it is reported separately as an
+    admission outside V1 scope. The V1 denominator is the pinned record set, not the
+    current file length, so counts are compared over pinned records only and a later
+    admission cannot move it.
+    """
     problems: list[str] = []
+    admissions: list[str] = []
     for kind in ("questions", "instances", "patterns"):
         pinned = pin["records"][kind]
         now = current["records"][kind]
         for record_id in sorted(set(pinned) - set(now)):
-            problems.append(f"V1 pin: {kind[:-1]} {record_id} removed from the catalog")
-        for record_id in sorted(set(now) - set(pinned)):
             problems.append(
-                f"V1 pin: {kind[:-1]} {record_id} added after the pin; "
-                "the V1 denominator is frozen, so regenerate the pin only for an "
-                "authorized portfolio change"
+                f"V1 pin: {kind[:-1]} {record_id} is in the frozen V1 portfolio but is "
+                "no longer in the catalog"
             )
+        for record_id in sorted(set(now) - set(pinned)):
+            admissions.append(f"{kind[:-1]} {record_id}")
         for record_id in sorted(set(pinned) & set(now)):
             if pinned[record_id] != now[record_id]:
                 problems.append(
                     f"V1 pin: {kind[:-1]} {record_id} changed in a field the pin digests "
                     "(scientific meaning), not merely in review or execution status"
                 )
-    for field, pinned_value in pin["counts"].items():
-        if current["counts"][field] != pinned_value:
+    # The frozen denominator is the pinned record count. Re-deriving it from the pin
+    # rather than from the current catalog is what lets V2 admissions proceed.
+    for kind in ("questions", "instances", "patterns"):
+        pinned_count = len(pin["records"][kind])
+        if pin["counts"][kind] != pinned_count:
             problems.append(
-                f"V1 pin: {field} count {current['counts'][field]} != pinned {pinned_value}"
+                f"V1 pin: declared {kind} count {pin['counts'][kind]} disagrees with the "
+                f"{pinned_count} digested records; the pin file is inconsistent"
             )
-    return problems
+    return problems, admissions
+
+
+def v1_denominator(pin: Mapping[str, Any]) -> dict[str, int]:
+    """The frozen V1 denominator, taken from the pin and never from the live catalog."""
+    return {kind: len(pin["records"][kind]) for kind in ("questions", "instances", "patterns")}

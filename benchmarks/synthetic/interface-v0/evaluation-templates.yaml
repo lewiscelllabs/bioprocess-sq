@@ -4,10 +4,10 @@
 # Runner configuration, deliberately NOT under analyst/: a binding names the
 # reference that scores it, which a method under evaluation must not see.
 #
-# Migrated to schema 0.2.0 by the #49/#203 joint contract. The instance ids here are
+# Migrated to schema 0.3.0 by the #49/#203 joint contract. The instance ids here are
 # illustrative and are not checked against the catalog; the authoritative, executable
 # contract lives in benchmarks/evaluation/ and is cross-checked against real SQIs.
-schema_version: 0.2.0
+schema_version: 0.3.0
 status: provisional-stub
 zone: runner
 templates:
@@ -21,6 +21,7 @@ templates:
       - {name: test_arm, type: entity_set, required: true, zone: analyst}
       - {name: comparator_arm, type: entity_set, required: true, zone: analyst}
     output: scalar_contrast
+    scoring: scalar_absolute_error
     metric: {name: absolute difference in means, direction: target_value}
     acceptance:
       kind: interval_covers_reference
@@ -42,6 +43,7 @@ templates:
       - {name: origin, type: time, required: true, zone: analyst}
       - {name: horizon, type: time, required: true, zone: analyst}
     output: event_time_distribution
+    scoring: per_unit_rmse
     metric: {name: censoring-aware probabilistic score, direction: lower_is_better}
     acceptance:
       kind: beats_baseline
