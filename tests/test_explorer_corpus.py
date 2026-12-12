@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from catalog_yaml import safe_load
 from explorer_corpus import DIRECTORY, MAX_BYTES, MAX_ROWS, build_corpus, contexts, coverage, study_preview
+from explorer_prototype import BASE, build_prototype
 from frozen_portfolio import V1, frozen_records
 from generate_catalog_explorer import build_index
 
@@ -109,6 +110,7 @@ class ExplorerCorpusTests(unittest.TestCase):
             subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", str(ROOT), str(root)], check=True)
             pilot = root / DIRECTORY
             (pilot / "oracle/planted-effects.yaml").write_text("truth: SECRET_ORACLE")
+            (root / BASE / "oracle/planted-truth.yaml").write_text("truth: SECRET_PROTOTYPE")
             (root / "review/private.json").write_text('{"note":"SECRET_REVIEW"}')
             manifest = root / "benchmarks/datasets.yaml"
             data = safe_load(manifest.read_bytes())
@@ -141,6 +143,7 @@ class ExplorerCorpusTests(unittest.TestCase):
             for file in site.rglob("*"):
                 if file.is_file():
                     self.assertFalse(b"SECRET_" in file.read_bytes(), str(file))
+            self.assertEqual(build_prototype(root, self.index), {"version": 1, "state": "stale"})
             for relative in ["evaluation-templates.yaml", "analyst/entities.yaml"]:
                 source = pilot / relative
                 original = source.read_bytes()

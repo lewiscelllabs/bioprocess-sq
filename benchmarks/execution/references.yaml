@@ -84,7 +84,8 @@ references:
   separate_implementation:
     distinct_author: false
     distinct_specification: false
-    note: Same contributor and estimand. Separate arithmetic path with no method imports or method output.
+    shares_generating_equations: false
+    note: Same contributor and estimand. Separate arithmetic path with no method imports or method output. The signed Decimal sum is computed from the raw committed rows rather than from a generating model, so it shares no generating equations. Attribute added by the #203 reference-independence correction, which made it required because an implementation that shares the equations is a consistency check rather than a separate implementation.
   properties:
     reference_correctness: {status: supported, evidence: Balanced interaction weights reproduce the analytic scale contrast., assumptions: [Balanced cells], uncertainty: Decimal conversion may retain rounding in source rows.}
     computational_independence: {status: supported, evidence: Uses raw records and fixed interaction signs in a separate module., assumptions: [No method dependency], uncertainty: Shared authorship and interpretation.}

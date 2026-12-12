@@ -32,6 +32,8 @@ population stays fixed as review decisions and the live catalog evolve.
 The [compatibility guide](../docs/explorer-compatibility.md) covers source
 pins, display limits, withheld records and the regression commands.
 
+Open **Prototype v1** or use `#benchmark-prototype` to compare measured FEED and MEDIA series, inspect four smoke outcomes and follow the scoped evidence links. See the [revision audit and screenshots](../docs/explorer-prototype.md).
+
 ## Offline search
 
 Open **Help** beside the search mode for a short explanation of the search available in your build.

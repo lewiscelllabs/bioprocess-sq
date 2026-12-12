@@ -53,3 +53,5 @@ Unpack into a checkout of the private `lewiscelllabs/bioprocess-sq` repository o
 [Build or download the offline catalog explorer](explorer/README.md) to browse questions, instances and evaluation plans.
 
 The same offline artifact includes the [Benchmark Explorer](explorer/README.md#benchmark-explorer) for dataset design, fixture rows, scientific coverage and recorded evaluation evidence.
+
+[Inspect the FEED and MEDIA prototype](docs/explorer-prototype.md) for measured trajectories, interval evidence and limits on scientific use.

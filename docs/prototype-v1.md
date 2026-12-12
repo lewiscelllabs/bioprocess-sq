@@ -7,6 +7,13 @@ walk an intervention and an RCA case end to end. Full generation is #30 and the
 tranches #205–#210, and a test caps the prototype at 64 runs so it cannot quietly grow
 into one.
 
+> **Regime: glucose-limited batch culture, not a sustained fed-batch.** Glucose supply
+> over the run is 56% of demand, viability falls to 61.8% by 72 h and viable-cell
+> density barely doubles before declining. Only the interface, isolation,
+> reproducibility and scoring mechanics are usable; no quantitative result transfers to
+> a real process. This is recorded machine-readably under `regime` in `protocol.yaml`.
+> See [the scientific review](https://github.com/lewiscelllabs/bioprocess-sq/pull/225#issuecomment-7647154007).
+
 **Nothing here has been scientifically accepted.** V1 governance is AI-assisted
 scientific critique plus maintainer design acceptance; the acceptance is outstanding,
 and formal human SME adjudication is deferred to V2. See
@@ -28,7 +35,8 @@ Dynamics come from #202: `scripts/check_corpus_mechanisms.py` supplies the balan
 equations and `benchmarks/synthetic/mechanism-design-v1/parameters.yaml` the
 parameters. The generator imports them rather than restating them, so a change there is
 visible here. The #202 volume, carbon and product residuals are **exactly zero** for
-every run, which is the evidence that the balance the references rest on closes.
+every run, which is the evidence that the balance the references rest on closes — it
+constrains bookkeeping, not the choice of mechanism or parameters.
 
 The FEED and MEDIA protocol is reused from the preserved pilot on
 `codex/55-shared-corpus-pilot` at `3b0ae2d`, and the `PW-*` pathway identifiers from
@@ -102,51 +110,119 @@ the data.
 
 ## The RCA walkthrough — SQI-0152
 
-A harvest-titer excursion in the MEDIA study with two recorded candidate causes. The
-rubric is the one EVAL-0152 names: outcome contrast plus corroboration by an
-independent measurement route.
+SQI-0152's frozen text reads: *"F01 failure preceded by feed deviation; rival sensor
+artifact; independent assay and randomized corrective trial fixture"*, and SQ-0151 asks
+which cause is best supported by **temporally ordered observations and independent
+evidence**. EVAL-0152 names three rubric legs: timing, independent measurement, and
+intervention contrast.
 
-| Candidate | Outcome contrast (g/L) | Route discrepancy (mmol/L) | Verdict |
-| --- | --- | --- | --- |
-| `preparation_deviation` | −0.0058 | ≈ 0 | Supported: a process cause |
-| `sensor_artifact` | −0.0006 | ≈ 1.61 | Rejected: a recording artifact |
+An earlier version of this walkthrough ran on the prototype's MEDIA rows and had neither
+a timing leg nor a corrective trial, which was recorded as #203's remaining blocker. It
+is now built on a purpose-built fixture that carries all four required elements, at
+`benchmarks/evaluation/fixtures/rca-investigation/`.
 
-`BIND-0152-full-evidence` → identifies `preparation_deviation`, matching the reference.
-The artifact is **crossed two and two** with both preparation block and clone, so it
-cannot masquerade as the deviation; a test asserts that balance. A rubric that ranked by
-association alone would have selected it, which is why the route discrepancy is part of
-the rubric.
+### Why it moved off the prototype rows
 
-`BIND-0152-evidence-removed` → `insufficient_evidence`. With the independent lactate
-route withheld, a reported-value shift cannot be separated from a process change. This
-is EVAL-0152's own stated acceptance criterion: *return inconclusive if evidence
-removed*. Its limitation is recorded too — the non-identifiability is partly a threshold
-choice rather than a structural impossibility, which makes it a weaker control than the
-observational FEED case.
+The prototype's MEDIA mechanism plants a persistent stress floor, and once glucose
+collapses around 40 h the availability-driven stress term (0.86) swamps it: clean and
+deviated runs differ in viability by 61.8% against 61.7%. The cause is effectively inert
+for the last third of the run, so there is no temporal signature to key on, and a timing
+leg bolted onto those rows would have manufactured conformance rather than demonstrated
+it. The prototype rows also carry no onset times and no corrective cohort.
 
-## Independent reference derivations
+Giving that mechanism a metabolic fingerprint and a corrective arm is a generator change,
+which is V2 work under #229 and #222 — not what V1 needs. V1's objective is the
+companion paper and the MIAYBE/TERROIR specifications, and what the methodology requires
+here is a walkthrough whose evidence legs demonstrably do work. So the scored context now
+uses a small transparent fixture, and the prototype's MEDIA rows keep the role they can
+actually support: the dual measurement route, asserted directly in
+`tests/test_prototype.py`.
 
-`scripts/independent_reference.py` reaches the FEED contrast two ways that are not the
-generator's titer accumulator:
+### The fixture
 
-| Route | Value (g/L) | Difference from generator |
+12 runs per scenario. Titer is `3.0 − 0.60·(deviation and not corrected) + N(0, 0.02)`;
+the artifact adds a constant 1.5 to the probe route only. No physiological claim is made
+or implied — it is simple arithmetic, chosen so every number in the table below can be
+checked by hand.
+
+| Element SQI-0152 requires | How the fixture carries it |
+| --- | --- |
+| F01 failure | Run F01, flagged `designated_failure` |
+| Preceded by a feed deviation | `feed_deviation_hour` 24 h, before the 30 h excursion |
+| Rival sensor artifact | `sensor_artifact_hour` 20 h, also before the excursion |
+| Independent assay | `lactate_probe` against `lactate_ref` |
+| Randomized corrective trial | Cohort T01–T08, `corrective_action` balanced four and four |
+
+### Each leg eliminates a different candidate
+
+A third candidate, `late_handling`, was added after a first attempt in which the timing
+leg alone settled the answer and the other two legs were decorative.
+
+| Candidate | Timing | Independent route | Corrective trial | Verdict |
+| --- | --- | --- | --- | --- |
+| `feed_deviation` | 2/2 precede | gap ≈ 0.0 | +0.579 g/L recovery | Survives all three |
+| `sensor_artifact` | 1/1 precedes | gap ≈ 1.5 | — | Rejected: a recording artifact |
+| `late_handling` | 0/1 precede | — | — | Rejected: recorded after the excursion |
+
+`BIND-0152-full-evidence` → identifies `feed_deviation`, matching the reference.
+
+Necessity is asserted, not assumed. Withholding the independent route makes the method
+abstain, so leg 2 is load-bearing; so is leg 1, since timing alone leaves two candidates
+standing. The intervention leg is confirmatory in this scenario rather than decisive,
+which `tests/test_control_fixtures.py` records as it is.
+
+`BIND-0152-evidence-removed` → `insufficient_evidence`, on the ambiguous scenario with
+the corroboration columns and the corrective cohort withheld. Two candidates survive the
+timing leg, and the method says which legs it did not have. This is EVAL-0152's own
+stated acceptance criterion: *return inconclusive if evidence removed*. A further test
+restores the withheld legs and recovers a determinate answer, which shows the abstention
+is caused by the missing evidence rather than by the data.
+
+## Corroboration of the FEED reference, and what it is worth
+
+`scripts/reference_corroboration.py` — renamed from `independent_reference.py`, because
+the old name was the overclaim:
+
+| Route | Value (g/L) | What it is |
 | --- | --- | --- |
-| Generator counterfactual (each run under both arms) | +0.00379100 | — |
-| Mass-balance reconstruction via `PW-harvest-titer` | +0.00379100 | +2.3e-11 |
-| Lineage-stratified within-stratum differences | +0.00366320 | −1.3e-04 |
+| Generator counterfactual (each run under both arms) | +0.0037910 | Generator-held truth |
+| Mass-balance via `PW-harvest-titer` | +0.0037910 | **Mathematical consistency check** |
+| Lineage-stratified within-stratum differences | +0.0036632 | **Statistical cross-check** |
 
-The mass-balance route integrates a different quantity, shares no code path with the
-evaluated method and never reads its output, so **computational independence holds by
-construction**. The stratified route is computed from noisy analyst reads, so its
-small disagreement is measurement error; it doubles as a lineage-balance check.
+An earlier revision recorded the mass-balance route as a *separate implementation* and
+cited an agreement of 2.3e-11 g/L as evidence of independence. Both halves were wrong.
+The route re-implements the **same recurrence** — same Monod availability, stress, birth,
+death and productivity expressions, same parameters — differing only in accumulating
+product mass rather than reading the generator's titer accumulator. At matched
+integration step the two agree **bit-identically**; the 2.3e-11 was rounding in the
+recorded value plus summation order.
 
-**Authorship independence does not hold, and is not claimed.** The generator, the
-evaluated method and the independent derivation were written in one session by one
-agent. A shared conceptual error about the estimand would not be caught by their
-agreement. This is recorded on the reference itself —
-`separate_implementation.distinct_author: false`, and reference correctness as
-*partially supported* rather than supported — and it is the single strongest reason
-#203's manual checkpoint still needs a reviewer who wrote none of it.
+The figure was also meaningless in scale. Under step halving the same reference moves:
+
+| Step (h) | Reference contrast (g/L) |
+| --- | --- |
+| 0.25 | +0.0037910 |
+| 0.125 | +0.0037804 |
+| 0.0625 | +0.0037751 |
+| 0.03125 | +0.0037724 |
+
+So **discretisation uncertainty is 1.86e-05 g/L, 0.5% of the effect being certified and
+about 8e5 times the "agreement" cited.** That is 1.8% of the measurement standard error
+(1.04e-03 g/L), so it changes no scoring decision — but it bounds how precisely the
+reference may be quoted, which is why the recorded value is now `0.00379` and carries a
+`numerical_uncertainty` block.
+
+The lineage-stratified route is a genuine *statistical* cross-check: it uses the
+committed analyst reads rather than the generating equations, and it would diverge if
+the design were unbalanced on lineage. It is **not** a second noiseless oracle — it
+carries measurement error the counterfactual does not.
+
+**No check here is independent corroboration** in the sense the schema now defines:
+nothing determines the estimand without the generating model's equations. Authorship
+independence is absent too. Both are recorded on the reference, and
+`reference_correctness` is `partially_supported` as a result. The validator now enforces
+this: a reference may claim fully supported correctness only if something corroborates
+it that does not share the generating equations.
 
 ## Reproducing it
 
@@ -203,7 +279,13 @@ deterministic across builds.
    calibration offset that is the RCA rival cause.
 7. **Single-feature stand-ins** for what would be multi-feature modalities.
 8. **Authorship independence of the reference is absent**, as above.
-9. **Plot bytes are not portable.** The figures depend on the matplotlib build and the
+9. **The fixture is glucose limited**, as recorded under `regime` in `protocol.yaml`:
+   supply/demand 0.56, terminal viability 61.8%, aggregate fraction 6.0-6.8% against a
+   realistic 0.5-2%. Trajectory shapes are not qualitatively reasonable for viability or
+   growth, and the earlier claim that they were has been withdrawn.
+10. **No check corroborates a reference independently of the generating equations**, so
+    the four model-only references are `partially_supported` on correctness.
+11. **Plot bytes are not portable.** The figures depend on the matplotlib build and the
    fonts available, so they are regenerated rather than diffed in CI. Only the data is
    byte-reproducible across environments.
 

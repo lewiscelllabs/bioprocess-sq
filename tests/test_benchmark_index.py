@@ -11,6 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from generate_benchmark_index import PREVIEW_LIMIT, build_benchmark_index, coverage_index, load_datasets, summarize
+from catalog_yaml import safe_load
 from generate_catalog_explorer import build_index, render
 
 
@@ -21,9 +22,20 @@ class BenchmarkIndexTests(unittest.TestCase):
 
     def test_joins_and_counts(self):
         index = build_benchmark_index(ROOT, self.catalog["questions"])
-        fixtures = list((ROOT / "synthetic/generated").glob("*.csv"))
-        self.assertEqual(len(fixtures), index["counts"]["Browsable datasets"])
-        self.assertEqual(len(fixtures), index["counts"]["Recorded synthetic passes"])
+        legacy = list((ROOT / "synthetic/generated").glob("*.csv"))
+        # Browsable datasets follow the registry, which since #233's replacement
+        # control also carries purpose-built fixtures outside synthetic/generated
+        # (#235). Recorded synthetic passes still count only the legacy fixtures,
+        # because a newly registered fixture has no recorded pass until it is run
+        # through the benchmark runners.
+        registry = safe_load((ROOT / "benchmarks/datasets.yaml").read_bytes())["datasets"]
+        browsable = [d for d in registry if d["distribution"] == "public"]
+        self.assertEqual(len(browsable), index["counts"]["Browsable datasets"])
+        self.assertGreater(len(browsable), len(legacy))
+        self.assertEqual(len(legacy), index["counts"]["Recorded synthetic passes"])
+        for dataset in registry:
+            with self.subTest(dataset=dataset["id"]):
+                self.assertTrue((ROOT / dataset["path"]).exists())
         self.assertEqual(self.catalog["counts"]["evaluations"], len(index["evaluations"]))
         self.assertEqual(self.catalog["evaluation_statuses"]["planned"], index["counts"]["Planned evaluations"])
         self.assertEqual(index, build_benchmark_index(ROOT, self.catalog["questions"]))
@@ -36,7 +48,7 @@ class BenchmarkIndexTests(unittest.TestCase):
         self.assertTrue(all(dataset["title"] and dataset["description"] and dataset["families"]
                             for dataset in index["datasets"].values()))
         self.assertEqual(index["coverage"]["sq"][1], self.catalog["counts"]["questions"])
-        self.assertEqual(index["coverage"]["sqi"], [len(fixtures), self.catalog["counts"]["instances"]])
+        self.assertEqual(index["coverage"]["sqi"], [len(legacy), self.catalog["counts"]["instances"]])
         for sq in self.catalog["questions"]:
             for domain in sq["domain_ids"]:
                 self.assertGreater(index["coverage"]["cells"][sq["objective_id"]][domain]["sq"][1], 0)
@@ -74,7 +86,8 @@ class BenchmarkIndexTests(unittest.TestCase):
             self.assertEqual(index["coverage"]["sqi"][0], 25)
             self.assertTrue(all(row["result"]["status"] == "unverified" for row in linked))
             self.assertTrue(all(row["result"]["observed"] is None for row in linked))
-            self.assertEqual(index["counts"]["Datasets"], len(list((root / "synthetic/generated").glob("*.csv"))))
+            registry = safe_load((root / "benchmarks/datasets.yaml").read_bytes())["datasets"]
+            self.assertEqual(index["counts"]["Datasets"], len(registry))
 
     def test_large_csv_and_malformed_rows(self):
         with tempfile.TemporaryDirectory() as folder:

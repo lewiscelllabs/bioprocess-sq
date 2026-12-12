@@ -10,6 +10,8 @@
 
 The [pin reader](../scripts/frozen_portfolio.py) verifies the full V1 commit, catalog tree, version and distinct IDs. It reads all four frozen collections from Git. A same-size replacement cannot change membership. The [adapter](../scripts/explorer_corpus.py) compares canonical records, their patterns and each instance, ignoring review metadata and operational status. Added records stay outside V1. Missing or changed intent, parent changes and broken reciprocal links disable live shortcuts. A changed evaluation retains the compatible SQ/SQI links and suppresses the live EVAL shortcut. A supersession needs explicit adjudication, never an automatic redirect.
 
+The [prototype evidence audit](explorer-prototype.md) covers the separate `benchmark.prototype` view, its disclosure rules and the scoped qualification links. Counts for the illustrative interface below apply only to that example.
+
 ## Public browser contract
 
 The build embeds `benchmark.corpus` alongside the legacy version 2 dataset index. Its version 1 format is a read-only display contract. Scientific owners retain the source records. In particular, the full study plan in #200 has a different scope from this binding example.
