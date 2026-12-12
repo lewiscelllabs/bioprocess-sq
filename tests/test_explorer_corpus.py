@@ -12,7 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from catalog_yaml import safe_load
-from explorer_corpus import DIRECTORY, MAX_BYTES, MAX_ROWS, build_corpus, coverage, study_preview
+from explorer_corpus import DIRECTORY, MAX_BYTES, MAX_ROWS, build_corpus, contexts, coverage, study_preview
 from frozen_portfolio import V1, frozen_records
 from generate_catalog_explorer import build_index
 
@@ -37,6 +37,24 @@ class ExplorerCorpusTests(unittest.TestCase):
         for field in ("commit", "catalog_tree"):
             with self.assertRaises(ValueError):
                 frozen_records({**pilot["pin"], field: "0" * 40})
+
+    def test_zoned_protocol_bindings(self):
+        config = safe_load((ROOT / DIRECTORY / "evaluation-templates.yaml").read_bytes())
+        entities = safe_load((ROOT / DIRECTORY / "analyst/entities.yaml").read_bytes())["entities"]
+        frozen = frozen_records(self.pilot["pin"])
+        template = config["templates"][0]
+        template["inputs"].append({"name": "SECRET_INPUT", "zone": "runner", "required": True})
+        template["acceptance"]["statement"] = "SECRET_RULE"
+        rows = contexts(config, entities, frozen, {}, set())
+        self.assertNotIn("SECRET_", json.dumps(rows))
+        self.assertEqual(rows[0]["inputs"], ["outcome", "test_arm", "comparator_arm"])
+        self.assertEqual(rows[0]["reference"]["requires"], template["requires_reference_properties"])
+        self.assertEqual(rows[0]["execution"]["status"], "planned")
+        self.assertEqual(rows[0]["studies"], ["FEED"])
+        for status in ("executable-fixture", "executed"):
+            config["bindings"][0]["design_status"] = status
+            with self.assertRaisesRegex(ValueError, "cannot attest"):
+                contexts(config, entities, frozen, {}, set())
 
     def test_stage_counts_do_not_propagate(self):
         rows = deepcopy(self.pilot["contexts"])

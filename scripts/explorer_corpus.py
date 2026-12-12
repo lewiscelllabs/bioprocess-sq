@@ -5,11 +5,13 @@ from pathlib import Path
 import subprocess
 
 from catalog_yaml import safe_load
+from evaluation_contract import analyst_inputs
 from frozen_portfolio import frozen_records, git_text
 
 # A publication decision covers these exact stub bytes only. A new manifest in
 # the working tree cannot grant clearance to new data or runner configuration.
-PILOT = "f5904867e01588643bd6660cebfb30066b66522d"
+# #221 migrated the illustrative bindings to the zoned 0.3.0 template schema.
+PILOT = "722cd85a43c190a1d5ab54ef81e25770edbcbac7"
 DIRECTORY = Path("benchmarks/synthetic/interface-v0")
 MAX_BYTES = 32 * 1024
 MAX_ROWS = 25
@@ -62,6 +64,8 @@ def study_preview(entities):
 
 
 def contexts(config, entities, frozen, live, mismatches):
+    if config["schema_version"] != "0.3.0" or config["status"] != "provisional-stub":
+        raise ValueError("Expected provisional 0.3.0 evaluation templates")
     templates = {(t["id"], t["version"]): t for t in config["templates"]}
     rows = []
     for binding in config["bindings"]:
@@ -71,13 +75,14 @@ def contexts(config, entities, frozen, live, mismatches):
         if instance["evaluation_id"] != plan or evaluation["instance_id"] != key:
             raise ValueError("Binding does not resolve to a reciprocal frozen evaluation")
         template = templates[binding["template"], binding["template_version"]]
-        if binding["execution_status"] != "planned" or binding["dataset_ref"] is not None:
+        if binding["design_status"] != "protocol-only" or binding["dataset_ref"] is not None:
             raise ValueError("Stub adapter cannot attest to execution or dataset availability")
         # Only the assignment arms explicitly name a study. Never infer a
         # forecast cohort from a matching analyte or a shared SQI.
+        visible = analyst_inputs(template)
         parameters = binding["parameters"]
         studies = {entities["arms"][parameters[name]]["parents"]["study"]
-                   for name in ("test_arm", "comparator_arm") if name in parameters}
+                   for name in ("test_arm", "comparator_arm") if name in visible and name in parameters}
         current = live.get(key, {}).get("evaluation") or {}
         link = ("mismatch" if key in mismatches or current.get("id") != plan or
                 current.get("instance_id") != key else "current" if current == evaluation else "revised")
@@ -86,8 +91,8 @@ def contexts(config, entities, frozen, live, mismatches):
             "id": sha256(binding["id"].encode()).hexdigest()[:16],
             "sq": instance["question_id"], "sqi": key, "evaluation": plan, "link": link,
             "studies": sorted(studies), "template": template["id"], "version": template["version"],
-            "inputs": [p["name"] for p in template["inputs"] if p["required"]],
-            "reference": {"requires": template["requires_reference"]},
+            "inputs": [p["name"] for p in template["inputs"] if p["required"] and p["name"] in visible],
+            "reference": {"requires": template["requires_reference_properties"]},
             "mapping": "proposed", "available": False,
             "qualification": {"status": "pending"}, "execution": {"status": "planned"},
         })
