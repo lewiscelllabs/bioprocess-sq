@@ -1,0 +1,37 @@
+fixture_version: 1.0.0
+status: provisional-design
+purpose: A forecast control whose target is not a function of the permitted origin-time observation,
+  so a censored-origin context is genuinely non-identifiable.
+generated_by: scripts/generate_control_fixtures.py
+seed: 20261212
+files:
+- path: benchmarks/evaluation/fixtures/censored-forecast/runs.csv
+  sha256: 3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0
+notes:
+- 'Replaces the censored-origin control on synthetic/generated/SQI-0008.csv, which #233 showed
+  was recoverable from day 0 alone to 2.8e-16 because the day-0 level was injective in the run
+  index and the rate periodic in it.'
+- The accumulation rate is drawn independently of the day-0 level, and run identifiers carry no
+  information about either.
+- 'Non-identifiability is certified by attack, not asserted: see scripts/certify_non_identifiability.py.'
+- With day 0 and day 3 permitted the rate is recoverable exactly, so the same fixture also supports
+  an identifiable context.
+- Simple arithmetic, not a process model. No physiological claim is made or implied.
+contexts:
+  censored_origin:
+    permitted_columns:
+    - day0_lactate
+    target: day5_lactate
+    claim: not identifiable
+    irreducible_spread: 0.420618
+    note: Given day 0 the target varies only through five times the independently drawn rate.
+      The certificate compares every attack against this declared floor.
+  identifiable:
+    permitted_columns:
+    - day0_lactate
+    - day3_lactate
+    target: day5_lactate
+    claim: identifiable
+    irreducible_spread: 0.0
+    note: 'Positive control on the certificate itself: a certificate that passes every context
+      would be worthless.'

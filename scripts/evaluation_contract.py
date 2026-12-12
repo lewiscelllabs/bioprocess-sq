@@ -58,8 +58,19 @@ PUBLIC_REFERENCE_FIELDS = (
     "candidates",
     "limitations",
 )
-PUBLIC_PROPERTY_FIELDS = ("status", "assumptions", "uncertainty")
+# `basis` is public-safe by contract and `evidence` is restricted: evidence can
+# describe how a reference value is derived, which is why it never leaves the oracle
+# zone. references.yaml is authoritative for these three properties; a #32
+# qualification record cites them and must not restate them.
+PUBLIC_PROPERTY_FIELDS = ("status", "basis", "assumptions", "uncertainty")
 PUBLIC_SPLIT_FIELDS = ("kind", "group_by", "forecast_origin", "horizon", "leakage_controls")
+# Corroboration is what a reviewer most needs in order to judge how much a reference is
+# worth, so it is projected -- but `agreement` is withheld, because an agreement note can
+# state the reference value itself ("0.4 by construction").
+PUBLIC_CORROBORATION_FIELDS = ("kind", "statement", "shares_generating_equations", "limits")
+# The magnitude of numerical uncertainty is safe and useful; `method` and the comparison
+# note are withheld because they quote the value at several integration steps.
+PUBLIC_UNCERTAINTY_FIELDS = ("magnitude", "units", "share_of_estimand")
 
 # Scientific fields of the frozen V1 portfolio. Anything outside these lists may
 # change without breaking the pin.
@@ -243,6 +254,17 @@ def public_projection(templates_doc: Mapping[str, Any], references_doc: Mapping[
         entry["split_policy"] = {
             k: reference["split"][k] for k in PUBLIC_SPLIT_FIELDS if k in reference["split"]
         }
+        if "corroboration" in reference:
+            entry["corroboration"] = [
+                {k: item[k] for k in PUBLIC_CORROBORATION_FIELDS if k in item}
+                for item in reference["corroboration"]
+            ]
+        if "numerical_uncertainty" in reference:
+            entry["numerical_uncertainty"] = {
+                k: reference["numerical_uncertainty"][k]
+                for k in PUBLIC_UNCERTAINTY_FIELDS
+                if k in reference["numerical_uncertainty"]
+            }
         references.append(entry)
 
     return {

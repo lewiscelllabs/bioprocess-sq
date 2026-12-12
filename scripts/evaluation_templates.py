@@ -386,7 +386,157 @@ def candidate_cause_rubric(bundle: AnalystBundle) -> MethodResult:
     )
 
 
+def rca_evidence_rubric(bundle: AnalystBundle) -> MethodResult:
+    """Root-cause attribution by the three legs SQ-0151 and EVAL-0152 require.
+
+    The previous RCA method applied an outcome-contrast threshold and an optional route
+    discrepancy. #233 found both SQI-0152 contexts failed the frozen requirements: the
+    instance names a failure *preceded in time* by a feed deviation, an independent
+    assay, and a randomized corrective trial, and SQ-0151 asks which cause is best
+    supported by temporally ordered observations and independent evidence.
+
+    The three legs, applied in order, and a candidate must clear all three it can be
+    assessed on:
+
+    **Temporal.** The candidate's onset must precede the excursion onset. A candidate
+    whose onset follows the effect it is supposed to explain is rejected outright,
+    whatever its association.
+
+    **Independent measurement.** Where two routes measure the same quantity, a candidate
+    that moves the reported value without moving the independent route is a recording
+    artifact rather than a process cause.
+
+    **Intervention contrast.** Where a randomized corrective cohort is permitted,
+    correcting the candidate must recover the outcome. This is the only leg that
+    distinguishes a cause from a correlate, which is why its absence forces abstention
+    rather than a confident answer.
+
+    Returns inconclusive when the legs do not isolate exactly one candidate, or when the
+    intervention leg is unavailable and timing alone leaves more than one standing.
+    """
+    rows = bundle.training_rows()
+    outcome = bundle.columns["outcome_column"]
+    candidates = list(bundle.columns["candidate_columns"])
+    onsets = list(bundle.columns["onset_columns"])
+    excursion = bundle.columns["excursion_onset_column"]
+    corroboration = bundle.columns.get("corroboration_columns") or []
+    corrective = bundle.columns.get("corrective_action_column")
+    cohort_column = bundle.columns.get("cohort_column")
+    corrective_cohort = bundle.options.get("corrective_cohort")
+
+    def truthy(row, column):
+        return str(row.get(column, "")).strip().lower() == "true"
+
+    def number(value):
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return None
+
+    investigation = [
+        r for r in rows
+        if not (cohort_column and corrective_cohort and r.get(cohort_column) == corrective_cohort)
+    ]
+    trial = [
+        r for r in rows
+        if cohort_column and corrective_cohort and r.get(cohort_column) == corrective_cohort
+    ]
+
+    evidence: dict = {"temporal": {}, "route_discrepancy": {}, "intervention": {},
+                      "legs_available": {
+                          "temporal": True,
+                          "independent_measurement": len(corroboration) == 2,
+                          "intervention_contrast": bool(trial) and bool(corrective)}}
+    standing = []
+    for candidate, onset_column in zip(candidates, onsets):
+        affected = [r for r in investigation if truthy(r, candidate)]
+        if not affected:
+            evidence["temporal"][candidate] = "candidate does not occur"
+            continue
+
+        # Leg 1: the candidate must precede the excursion wherever both are recorded.
+        ordered, comparable = 0, 0
+        for row in affected:
+            onset, effect = number(row.get(onset_column)), number(row.get(excursion))
+            if onset is None or effect is None:
+                continue
+            comparable += 1
+            if onset < effect:
+                ordered += 1
+        evidence["temporal"][candidate] = {
+            "precedes": ordered, "comparable": comparable,
+        }
+        if comparable == 0 or ordered < comparable:
+            continue
+
+        # Leg 2: a candidate that moves only the reported value is an artifact.
+        if len(corroboration) == 2:
+            primary, reference = corroboration
+            present = [
+                number(r.get(primary)) - number(r.get(reference))
+                for r in investigation if truthy(r, candidate)
+                and number(r.get(primary)) is not None and number(r.get(reference)) is not None
+            ]
+            absent = [
+                number(r.get(primary)) - number(r.get(reference))
+                for r in investigation if not truthy(r, candidate)
+                and number(r.get(primary)) is not None and number(r.get(reference)) is not None
+            ]
+            if present and absent:
+                gap = float(np.mean(present) - np.mean(absent))
+                evidence["route_discrepancy"][candidate] = gap
+                if abs(gap) >= float(bundle.options["artifact_threshold"]):
+                    continue
+
+        standing.append(candidate)
+
+    if not standing:
+        return MethodResult(
+            predictions={}, training_residual_rmse=0.0, abstained=True,
+            abstention_reason=(
+                "no candidate both precedes the excursion and survives the independent "
+                "measurement check"
+            ),
+            evidence=evidence,
+        )
+
+    # Leg 3: the randomized corrective trial.
+    if trial and corrective:
+        confirmed = []
+        for candidate in standing:
+            treated = [number(r.get(outcome)) for r in trial
+                       if truthy(r, candidate) and truthy(r, corrective)]
+            untreated = [number(r.get(outcome)) for r in trial
+                         if truthy(r, candidate) and not truthy(r, corrective)]
+            if not treated or not untreated:
+                evidence["intervention"][candidate] = "not represented in the trial"
+                continue
+            recovery = float(np.mean(treated) - np.mean(untreated))
+            evidence["intervention"][candidate] = recovery
+            if recovery >= float(bundle.options["recovery_threshold"]):
+                confirmed.append(candidate)
+        standing = confirmed
+
+    if len(standing) != 1:
+        missing = [k for k, v in evidence["legs_available"].items() if not v]
+        return MethodResult(
+            predictions={}, training_residual_rmse=0.0, abstained=True,
+            abstention_reason=(
+                f"{len(standing)} candidate(s) survive the available evidence"
+                + (f"; unavailable leg(s): {', '.join(missing)}" if missing else "")
+            ),
+            evidence=evidence,
+        )
+
+    return MethodResult(
+        predictions={}, label=standing[0], training_residual_rmse=0.0,
+        note=f"three-leg rubric isolated {standing[0]} from {len(candidates)} candidates",
+        evidence=evidence,
+    )
+
+
 IMPLEMENTATIONS = {
+    "scripts.evaluation_templates.rca_evidence_rubric": rca_evidence_rubric,
     **{f"scripts.execution_methods.{fn.__name__}": fn for fn in (
         execution_methods.paired_interval, execution_methods.enriched_group,
         execution_methods.constrained_maximum, execution_methods.transfer_contrast,

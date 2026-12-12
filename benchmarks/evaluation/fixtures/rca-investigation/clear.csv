@@ -1,0 +1,13 @@
+run,cohort,designated_failure,feed_deviation,feed_deviation_hour,sensor_artifact,sensor_artifact_hour,late_handling,late_handling_hour,excursion_onset_hour,corrective_action,titer_hplc,lactate_probe,lactate_ref,split
+F01,investigation,True,True,24.0,True,20.0,True,36.0,30.0,False,2.409959,16.506544,15.006544,development
+F02,investigation,False,True,24.0,False,,False,,30.0,False,2.368945,15.292742,15.292742,development
+C01,investigation,False,False,,True,20.0,True,36.0,,False,3.008446,13.404542,11.904542,development
+C02,investigation,False,False,,False,,False,,,False,3.034679,11.937361,11.937361,development
+T01,corrective,False,True,24.0,True,20.0,True,36.0,30.0,False,2.426742,16.450717,14.950717,development
+T02,corrective,False,True,24.0,False,,False,,30.0,True,2.978159,15.098291,15.098291,development
+T03,corrective,False,True,24.0,True,20.0,False,,30.0,True,2.985174,16.559766,15.059766,development
+T04,corrective,False,True,24.0,False,,True,36.0,30.0,True,2.976474,15.067142,15.067142,development
+T05,corrective,False,True,24.0,True,20.0,False,,30.0,False,2.404502,16.405223,14.905223,development
+T06,corrective,False,True,24.0,False,,False,,30.0,True,3.009375,15.026322,15.026322,development
+T07,corrective,False,True,24.0,True,20.0,True,36.0,30.0,False,2.417488,16.581144,15.081144,development
+T08,corrective,False,True,24.0,False,,False,,30.0,False,2.384543,15.129061,15.129061,development

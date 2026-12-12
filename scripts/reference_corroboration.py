@@ -1,33 +1,46 @@
 #!/usr/bin/env python3
-"""Independently derived references for the #204 prototype.
+"""Corroboration checks for the #204 prototype references.
 
-#203 asks for references that independently operationalise the same estimand, and is
-explicit that neither a different author nor an analytic solution guarantees
-correctness. What this module can honestly claim is **computational independence by
-construction**: it reaches the FEED contrast by a different route from the generator,
-reads none of the evaluated method's output, and shares no code path with
-``scripts/evaluation_templates.py``.
+#203 asks for references that independently operationalise the same estimand. An
+earlier revision of this module claimed to provide that and cited an agreement of
+2.3e-11 g/L as the evidence. **Both halves of that claim were wrong**, which is why the
+module is now named for what it actually does.
 
-What it cannot claim: independence of *author*. The generator, the evaluated method and
-this derivation were all written in the same session by the same agent, so a conceptual
-error about the estimand could appear in all three at once. That is recorded as a
-limitation on the reference rather than papered over, and it is the main reason #203's
-manual checkpoint still needs a human reviewer who did not write any of it.
+The mass-balance route re-implements the *same recurrence* as the generator: the same
+Monod availability, the same stress term, the same birth, death and productivity
+expressions, with the same parameters. It differs only in accumulating secreted product
+mass and dividing by recovered volume instead of reading the generator's titer
+accumulator. So:
 
-Two derivations:
+* at a matched integration step the two agree **bit-identically**, not to 2.3e-11; the
+  2.3e-11 was float summation order in the per-run averaging;
+* the figure was meaningless as corroboration anyway, because the reference's own
+  discretisation uncertainty is 1.86e-05 g/L -- larger by a factor of about 8e5.
+
+What this module provides, named honestly:
 
 ``mass_balance_contrast``
-    The FEED arm contrast reached through the derived-reconstruction pathway
-    ``PW-harvest-titer``: product mass over recovered volume, integrated from the
-    specific-productivity trajectory, rather than read from the generator's titer
-    output. A different quantity is integrated, so an error in the generator's titer
-    bookkeeping would show up as a disagreement.
+    A **mathematical consistency check**. Bounds arithmetic and bookkeeping error in
+    the product balance. It cannot detect an error in the equations, because it shares
+    them.
 
 ``stratified_contrast``
-    The same contrast computed as a lineage-stratified average of within-stratum arm
-    differences, rather than a difference of marginal arm means. Under the balanced
-    randomization these estimate the same thing; they diverge if the design is
-    unbalanced on lineage, so the pair doubles as a design check.
+    A **statistical cross-check** on the committed analyst reads: the contrast as a
+    lineage-stratified average of within-stratum differences rather than a difference
+    of marginal means. Under balanced randomization these estimate the same quantity,
+    and they diverge if the design is unbalanced on lineage, so it is a useful check on
+    the design. It is **not** a second noiseless oracle: it carries measurement error
+    that the generator's counterfactual does not.
+
+``discretisation_uncertainty``
+    The reference value recomputed under step halving, which is the uncertainty that
+    should be quoted alongside it and that the earlier revision omitted entirely.
+
+No function here provides independent corroboration in the sense
+``evaluation-common.schema.json`` defines: nothing determines the estimand without the
+generating model's equations. Authorship independence is also absent -- generator,
+method and checks were written in one session by one agent -- so a shared conceptual
+error would survive all of them. Both facts are recorded on the reference itself.
 
 Usage:
     python scripts/independent_reference.py
@@ -45,6 +58,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from check_corpus_mechanisms import diagnostic as _diagnostic  # noqa: E402
 from check_corpus_mechanisms import parameters, read_design  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,7 +129,7 @@ def mass_balance_titer(*, feed_hour: float, stress_floor: float, qp_scale: float
 
 
 def mass_balance_contrast(protocol: dict) -> dict:
-    """The FEED average treatment effect, by the mass-balance route."""
+    """The FEED contrast by the mass-balance route: a consistency check, not a second oracle."""
     study = protocol["studies"]["FEED"]
     links = protocol["links"]["lineage"]
     with (PROTOTYPE / "analyst/feed-runs.csv").open(newline="", encoding="utf-8") as handle:
@@ -134,6 +148,8 @@ def mass_balance_contrast(protocol: dict) -> dict:
     return {
         "estimand": "Early-minus-late average treatment effect on harvest titer.",
         "route": "derived_reconstruction via PW-harvest-titer (mass over volume)",
+        "corroboration_kind": "mathematical_consistency_check",
+        "shares_generating_equations": True,
         "value": float(np.mean(effects)),
         "spread": float(np.std(effects)),
         "units": len(effects),
@@ -159,14 +175,62 @@ def stratified_contrast() -> dict:
     return {
         "estimand": "Early-minus-late average treatment effect on harvest titer.",
         "route": "lineage-stratified average of within-stratum arm differences",
+        "corroboration_kind": "statistical_cross_check",
+        "shares_generating_equations": False,
         "value": value,
         "strata": {lineage: sorted(arms) for lineage, arms in sorted(strata.items())},
         "note": (
             "Computed from the noisy analyst reads, so it carries measurement error "
-            "that the mass-balance derivation does not. It is a design check on "
-            "lineage balance, not a second noiseless oracle."
+            "that the generator's counterfactual does not. A statistical cross-check on "
+            "lineage balance, not a second noiseless oracle, and not a determination "
+            "independent of the generating model."
         ),
     }
+
+
+def discretisation_uncertainty(steps: tuple[int, ...] = (1, 2, 4, 8)) -> dict:
+    """Recompute the reference contrast under step halving.
+
+    This is the uncertainty that belongs next to the reference value and that the
+    earlier revision omitted. If the two routes agreed only because they share one
+    recurrence, then the spread across integration steps is the honest statement of how
+    well the value is determined -- and it is far larger than any cross-route agreement.
+    """
+    protocol = load_protocol()
+    values = {}
+    for divisor in steps:
+        effects = []
+        for run in csv.DictReader(
+            (PROTOTYPE / "analyst/feed-runs.csv").open(newline="", encoding="utf-8")
+        ):
+            scale = protocol["links"]["lineage"]["lineages"][run["lineage"]]["qp_scale"]
+            under = {}
+            for arm, settings in protocol["studies"]["FEED"]["arms"].items():
+                p = parameters()
+                p["step_hours"] = p["step_hours"] / divisor
+                p["qp_ceiling"] = p["qp_ceiling"] * scale
+                under[arm] = _diagnostic(p, feed_hour=settings["feed_hour"], stress_floor=0.0)[
+                    "harvest_titer_g_l"
+                ]
+            effects.append(under["early"] - under["late"])
+        values[round(protocol_step(protocol) / divisor, 6)] = float(np.mean(effects))
+
+    ordered = [values[k] for k in sorted(values, reverse=True)]
+    magnitude = abs(ordered[0] - ordered[-1])
+    return {
+        "values_by_step_hours": values,
+        "magnitude": magnitude,
+        "units": "g/L",
+        "method": "step halving over the generator's integration step",
+        "note": (
+            "The value has not converged at the step the fixture uses, so digits beyond "
+            "this magnitude are not meaningful."
+        ),
+    }
+
+
+def protocol_step(protocol: dict) -> float:
+    return float(parameters()["step_hours"])
 
 
 def report() -> dict:
@@ -176,9 +240,11 @@ def report() -> dict:
     planted = yaml.safe_load(
         (PROTOTYPE / "oracle/planted-truth.yaml").read_text(encoding="utf-8")
     )["planted"]["feed_effect"]["average_treatment_effect_g_l"]
+    numerical = discretisation_uncertainty()
     return {
         "mass_balance": balance,
         "stratified": stratified,
+        "discretisation_uncertainty": numerical,
         "generator_counterfactual": planted,
         "agreement": {
             "mass_balance_minus_generator": balance["value"] - planted,
@@ -186,13 +252,19 @@ def report() -> dict:
         },
         "independence": {
             "computational": (
-                "Supported by construction: a different integrated quantity, no shared "
-                "code path with the evaluated method, and no read of its output."
+                "Supported for the comparison against the evaluated method: no shared "
+                "code path with it and no read of its output."
+            ),
+            "from_generating_model": (
+                "Not supported. The mass-balance route re-expresses the generator's own "
+                "recurrence, so it agrees bit-identically at matched step and cannot "
+                "detect an error in the equations. It is a mathematical consistency "
+                "check, not independent corroboration."
             ),
             "authorship": (
-                "Not supported. The generator, the method and this derivation were "
-                "written in one session by one agent, so a shared conceptual error "
-                "about the estimand would not be caught by their agreement."
+                "Not supported. The generator, the method and these checks were written "
+                "in one session by one agent, so a shared conceptual error about the "
+                "estimand would survive all of them."
             ),
         },
         "sources": {
@@ -210,15 +282,23 @@ def main() -> int:
         print(json.dumps(payload, indent=2))
         return 0
     balance, stratified = payload["mass_balance"], payload["stratified"]
-    print("Independent reference derivations for the FEED contrast")
+    print("Corroboration checks for the FEED contrast reference")
     print(f"  generator counterfactual : {payload['generator_counterfactual']:+.8f} g/L")
     print(f"  mass-balance route       : {balance['value']:+.8f} g/L "
-          f"(delta {payload['agreement']['mass_balance_minus_generator']:+.2e})")
+          f"(delta {payload['agreement']['mass_balance_minus_generator']:+.2e}, which is "
+          "rounding in the recorded value and summation order, not corroboration)")
     print(f"  lineage-stratified route : {stratified['value']:+.8f} g/L "
-          f"(delta {payload['agreement']['stratified_minus_generator']:+.2e})")
+          f"(delta {payload['agreement']['stratified_minus_generator']:+.2e}, measurement error)")
     print()
-    print("  computational independence: supported by construction")
-    print("  authorship independence   : NOT supported, see module docstring")
+    numerical = payload["discretisation_uncertainty"]
+    print(f"  discretisation uncertainty : {numerical['magnitude']:.2e} g/L "
+          f"({100 * numerical['magnitude'] / payload['generator_counterfactual']:.1f}% of the effect)")
+    for step in sorted(numerical["values_by_step_hours"], reverse=True):
+        print(f"    step {step:>7} h -> {numerical['values_by_step_hours'][step]:+.8f}")
+    print()
+    print("  mass-balance route      : mathematical consistency check (shares the equations)")
+    print("  lineage-stratified route: statistical cross-check on the analyst reads")
+    print("  independent corroboration: NONE -- see the module docstring")
     return 0
 
 

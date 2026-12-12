@@ -6,51 +6,108 @@
   "$defs": {
     "zone": {
       "description": "Access zone. Directory placement does not establish isolation; this declaration does, and scripts/validate_evaluation_contract.py enforces it. analyst: readable by the method under evaluation. runner: scorer-only configuration, including which reference scores a binding and how a split is assigned. oracle: reference values and latent truth.",
-      "enum": ["analyst", "runner", "oracle"]
+      "enum": [
+        "analyst",
+        "runner",
+        "oracle"
+      ]
     },
     "estimand": {
       "description": "What the evaluation is trying to recover, stated precisely enough that two implementations would compute the same thing.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["statement", "scale"],
+      "required": [
+        "statement",
+        "scale"
+      ],
       "properties": {
-        "statement": {"type": "string", "minLength": 1},
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
         "scale": {
           "description": "The scale the estimand is expressed on. A contrast on a difference scale and the same contrast on a ratio scale are different estimands.",
-          "enum": ["absolute", "difference", "ratio", "log_ratio", "proportion", "rate", "time_to_event", "probability", "rank", "categorical"]
+          "enum": [
+            "absolute",
+            "difference",
+            "ratio",
+            "log_ratio",
+            "proportion",
+            "rate",
+            "time_to_event",
+            "probability",
+            "rank",
+            "categorical"
+          ]
         },
-        "unit": {"type": "string"},
-        "population": {"type": "string"}
+        "unit": {
+          "type": "string"
+        },
+        "population": {
+          "type": "string"
+        }
       }
     },
     "metric_spec": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "direction"],
+      "required": [
+        "name",
+        "direction"
+      ],
       "properties": {
-        "name": {"type": "string", "minLength": 1},
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
         "direction": {
           "description": "Whether a lower or higher value is better. Required because an acceptance criterion cannot be checked without it.",
-          "enum": ["lower_is_better", "higher_is_better", "target_value"]
+          "enum": [
+            "lower_is_better",
+            "higher_is_better",
+            "target_value"
+          ]
         },
-        "unit": {"type": "string"}
+        "unit": {
+          "type": "string"
+        }
       }
     },
     "acceptance_spec": {
       "description": "How a result becomes a pass. A tolerance alone rewards wide intervals, so an interval-valued output must also declare a calibration or width check.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "statement"],
+      "required": [
+        "kind",
+        "statement"
+      ],
       "properties": {
         "kind": {
-          "enum": ["absolute_tolerance", "relative_tolerance", "equivalence_margin",
-                   "beats_baseline", "interval_covers_reference", "exact_match",
-                   "recognised_insufficient_evidence"]
+          "enum": [
+            "absolute_tolerance",
+            "relative_tolerance",
+            "equivalence_margin",
+            "beats_baseline",
+            "interval_covers_reference",
+            "exact_match",
+            "recognised_insufficient_evidence"
+          ]
         },
-        "statement": {"type": "string", "minLength": 1},
-        "tolerance": {"type": "number", "minimum": 0},
-        "margin": {"type": "number", "minimum": 0},
-        "baseline": {"type": "string"},
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 0
+        },
+        "baseline": {
+          "type": "string"
+        },
         "interval_discipline": {
           "description": "Required when kind is interval_covers_reference: what stops a trivially wide interval from passing.",
           "type": "string",
@@ -59,12 +116,38 @@
       },
       "allOf": [
         {
-          "if": {"properties": {"kind": {"const": "interval_covers_reference"}}, "required": ["kind"]},
-          "then": {"required": ["interval_discipline"]}
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "interval_covers_reference"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "interval_discipline"
+            ]
+          }
         },
         {
-          "if": {"properties": {"kind": {"const": "beats_baseline"}}, "required": ["kind"]},
-          "then": {"required": ["baseline"]}
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "beats_baseline"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "baseline"
+            ]
+          }
         }
       ]
     },
@@ -72,37 +155,194 @@
       "description": "Leakage-safe partition. group_by names the entity whose whole membership moves together. Both sampled_at and available_at must be at or before a forecast origin for an observation to be admissible.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "group_by", "leakage_controls"],
+      "required": [
+        "kind",
+        "group_by",
+        "leakage_controls"
+      ],
       "properties": {
-        "kind": {"enum": ["grouped_holdout", "fixed_assignment", "forecast_origin", "none"]},
-        "group_by": {"type": ["string", "null"]},
-        "assignment_column": {"type": "string"},
+        "kind": {
+          "enum": [
+            "grouped_holdout",
+            "fixed_assignment",
+            "forecast_origin",
+            "none"
+          ]
+        },
+        "group_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assignment_column": {
+          "type": "string"
+        },
         "partitions": {
           "type": "object",
-          "propertyNames": {"type": "string", "minLength": 1},
-          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         },
-        "forecast_origin": {"type": "number"},
-        "horizon": {"type": "number"},
+        "forecast_origin": {
+          "type": "number"
+        },
+        "horizon": {
+          "type": "number"
+        },
         "leakage_controls": {
           "description": "Named leakage routes this split closes. Stating none is a claim, so an empty list is rejected.",
           "type": "array",
           "minItems": 1,
-          "items": {"enum": ["future_measurement", "group_membership", "latent_truth",
-                             "proxy_of_outcome", "reference_assay", "none_required"]}
+          "items": {
+            "enum": [
+              "future_measurement",
+              "group_membership",
+              "latent_truth",
+              "proxy_of_outcome",
+              "reference_assay",
+              "none_required"
+            ]
+          }
         }
       }
     },
     "evidenced_property": {
-      "description": "A reference property recorded with its supporting evidence, assumptions and uncertainty rather than as a Boolean flag.",
+      "description": "A reference property recorded with its supporting evidence, assumptions and uncertainty rather than as a Boolean flag. `basis` is a short public-safe statement of what the assessment rests on; `evidence` is the full account and is restricted, because it can describe how a reference value is derived. A public projection carries basis and withholds evidence.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "evidence", "assumptions", "uncertainty"],
+      "required": [
+        "status",
+        "evidence",
+        "assumptions",
+        "uncertainty"
+      ],
       "properties": {
-        "status": {"enum": ["supported", "partially_supported", "not_supported", "not_assessed", "not_applicable"]},
-        "evidence": {"type": "string", "minLength": 1},
-        "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
-        "uncertainty": {"type": "string", "minLength": 1}
+        "status": {
+          "enum": [
+            "supported",
+            "partially_supported",
+            "not_supported",
+            "not_assessed",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uncertainty": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Public-safe one-line statement of what this assessment rests on. Must not disclose a reference value, a derivation route detailed enough to reproduce it, or a split assignment. Optional for compatibility with contracts authored before this revision; the authoritative set under benchmarks/evaluation/ is required to carry it, which scripts/validate_evaluation_contract.py enforces."
+        }
+      }
+    },
+    "corroboration": {
+      "description": "How a reference value is supported. The three kinds are deliberately separate because they carry very different weight and were previously conflated. generator_held_truth: the value is a quantity the generating model holds and the analyst cannot see; it is correct by construction for the generator but says nothing about whether the generator is right. mathematical_consistency_check: a second computation that re-expresses the same equations, so agreement bounds arithmetic and bookkeeping error only and is near-tautological if the recurrence is shared. independent_corroboration: a determination that does not share the generating model's equations or parameters, which is the only kind that can detect a conceptual error in the model itself.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "statement",
+        "shares_generating_equations"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "generator_held_truth",
+            "mathematical_consistency_check",
+            "independent_corroboration"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shares_generating_equations": {
+          "type": "boolean",
+          "description": "True when this support re-uses the generating model's equations or parameters. An independent_corroboration must set this false, since support that shares the equations cannot detect an error in them."
+        },
+        "agreement": {
+          "type": "string",
+          "description": "Observed agreement, with the comparison that produced it."
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "independent_corroboration"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "shares_generating_equations": {
+                "const": false
+              }
+            },
+            "required": [
+              "limits"
+            ]
+          }
+        }
+      ]
+    },
+    "numerical_uncertainty": {
+      "description": "Uncertainty in the reference value arising from how it was computed rather than from measurement. A reference quoted to more digits than this is overstated.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magnitude",
+        "units",
+        "method"
+      ],
+      "properties": {
+        "magnitude": {
+          "type": "number",
+          "minimum": 0
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "share_of_estimand": {
+          "type": "string"
+        },
+        "comparison_to_measurement_error": {
+          "type": "string"
+        }
       }
     }
   }
