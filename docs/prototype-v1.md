@@ -110,58 +110,73 @@ the data.
 
 ## The RCA walkthrough — SQI-0152
 
-A harvest-titer excursion in the MEDIA study with two recorded candidate causes. The
-rubric is the one EVAL-0152 names: outcome contrast plus corroboration by an
-independent measurement route.
-
-| Candidate | Outcome contrast (g/L) | Route discrepancy (mmol/L) | Verdict |
-| --- | --- | --- | --- |
-| `preparation_deviation` | −0.0058 | ≈ 0 | Supported: a process cause |
-| `sensor_artifact` | −0.0006 | ≈ 1.61 | Rejected: a recording artifact |
-
-`BIND-0152-full-evidence` → identifies `preparation_deviation`, matching the reference.
-The artifact is **crossed two and two** with both preparation block and clone, so it
-cannot masquerade as the deviation; a test asserts that balance. A rubric that ranked by
-association alone would have selected it, which is why the route discrepancy is part of
-the rubric.
-
-`BIND-0152-evidence-removed` → `insufficient_evidence`. With the independent lactate
-route withheld, a reported-value shift cannot be separated from a process change. This
-is EVAL-0152's own stated acceptance criterion: *return inconclusive if evidence
-removed*. Its limitation is recorded too — the non-identifiability is partly a threshold
-choice rather than a structural impossibility, which makes it a weaker control than the
-observational FEED case.
-
-### SQI-0152 is not yet conforming, and this is the remaining #203 blocker
-
-The frozen instance reads: *"F01 failure preceded by feed deviation; rival sensor
+SQI-0152's frozen text reads: *"F01 failure preceded by feed deviation; rival sensor
 artifact; independent assay and randomized corrective trial fixture"*, and SQ-0151 asks
 which cause is best supported by **temporally ordered observations and independent
 evidence**. EVAL-0152 names three rubric legs: timing, independent measurement, and
 intervention contrast.
 
-What this walkthrough actually has, and does not:
+An earlier version of this walkthrough ran on the prototype's MEDIA rows and had neither
+a timing leg nor a corrective trial, which was recorded as #203's remaining blocker. It
+is now built on a purpose-built fixture that carries all four required elements, at
+`benchmarks/evaluation/fixtures/rca-investigation/`.
 
-| Required | Status |
+### Why it moved off the prototype rows
+
+The prototype's MEDIA mechanism plants a persistent stress floor, and once glucose
+collapses around 40 h the availability-driven stress term (0.86) swamps it: clean and
+deviated runs differ in viability by 61.8% against 61.7%. The cause is effectively inert
+for the last third of the run, so there is no temporal signature to key on, and a timing
+leg bolted onto those rows would have manufactured conformance rather than demonstrated
+it. The prototype rows also carry no onset times and no corrective cohort.
+
+Giving that mechanism a metabolic fingerprint and a corrective arm is a generator change,
+which is V2 work under #229 and #222 — not what V1 needs. V1's objective is the
+companion paper and the MIAYBE/TERROIR specifications, and what the methodology requires
+here is a walkthrough whose evidence legs demonstrably do work. So the scored context now
+uses a small transparent fixture, and the prototype's MEDIA rows keep the role they can
+actually support: the dual measurement route, asserted directly in
+`tests/test_prototype.py`.
+
+### The fixture
+
+12 runs per scenario. Titer is `3.0 − 0.60·(deviation and not corrected) + N(0, 0.02)`;
+the artifact adds a constant 1.5 to the probe route only. No physiological claim is made
+or implied — it is simple arithmetic, chosen so every number in the table below can be
+checked by hand.
+
+| Element SQI-0152 requires | How the fixture carries it |
 | --- | --- |
-| Rival sensor artifact | Present, crossed two and two with block and clone |
-| Independent assay | Present, the offline lactate route |
-| Intervention-contrast leg | **Absent** — no randomized corrective trial exists |
-| Temporal-evidence leg | **Absent** — the rubric uses no timing information |
-| Failure preceded by a *feed* deviation | **Mismatched** — the planted cause is a media preparation deviation, and no single run is designated F01 |
+| F01 failure | Run F01, flagged `designated_failure` |
+| Preceded by a feed deviation | `feed_deviation_hour` 24 h, before the 30 h excursion |
+| Rival sensor artifact | `sensor_artifact_hour` 20 h, also before the excursion |
+| Independent assay | `lactate_probe` against `lactate_ref` |
+| Randomized corrective trial | Cohort T01–T08, `corrective_action` balanced four and four |
 
-A temporal leg was deliberately **not** added. The planted cause is a persistent stress
-floor, and once glucose collapses around 40 h the availability-driven stress term (0.86)
-swamps it, so the deviation is inert for the last third of the run: clean and deviated
-runs differ in viability by 61.8% against 61.7%. There is no temporal signature to key
-on, so a timing leg here would score a cause that announces itself only in titer, and
-would manufacture conformance rather than demonstrate it.
+### Each leg eliminates a different candidate
 
-Both missing legs need the same fixture change — a root cause with a metabolic
-fingerprint, which in this mechanism means a *feed* deviation rather than a stress floor,
-plus a small randomized corrective arm. That is tracked as an M3.1 follow-up and is the
-**remaining acceptance blocker for #203's manual checkpoint**, which is recorded as not
-met in the acceptance matrix.
+A third candidate, `late_handling`, was added after a first attempt in which the timing
+leg alone settled the answer and the other two legs were decorative.
+
+| Candidate | Timing | Independent route | Corrective trial | Verdict |
+| --- | --- | --- | --- | --- |
+| `feed_deviation` | 2/2 precede | gap ≈ 0.0 | +0.579 g/L recovery | Survives all three |
+| `sensor_artifact` | 1/1 precedes | gap ≈ 1.5 | — | Rejected: a recording artifact |
+| `late_handling` | 0/1 precede | — | — | Rejected: recorded after the excursion |
+
+`BIND-0152-full-evidence` → identifies `feed_deviation`, matching the reference.
+
+Necessity is asserted, not assumed. Withholding the independent route makes the method
+abstain, so leg 2 is load-bearing; so is leg 1, since timing alone leaves two candidates
+standing. The intervention leg is confirmatory in this scenario rather than decisive,
+which `tests/test_control_fixtures.py` records as it is.
+
+`BIND-0152-evidence-removed` → `insufficient_evidence`, on the ambiguous scenario with
+the corroboration columns and the corrective cohort withheld. Two candidates survive the
+timing leg, and the method says which legs it did not have. This is EVAL-0152's own
+stated acceptance criterion: *return inconclusive if evidence removed*. A further test
+restores the withheld legs and recovers a determinate answer, which shows the abstention
+is caused by the missing evidence rather than by the data.
 
 ## Corroboration of the FEED reference, and what it is worth
 

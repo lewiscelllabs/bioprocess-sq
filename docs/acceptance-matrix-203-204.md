@@ -36,7 +36,7 @@ executable-and-inspectable rather than complete.
 | Criterion | Status | Evidence | Review |
 | --- | --- | --- | --- |
 | Per scenario family: estimands, eligible designs, reference oracles, expected output, metrics, acceptance strategy | Met | 7 families in `benchmarks/evaluation/references.yaml`, each with estimand, scale, eligible designs, acceptance strategy and controls | AI-assisted |
-| Reference-complete, null/negative and non-identifiable cases | Met | 13 references; 3 deliberately non-identifiable (`BIND-0008-censored-origin`, `BIND-0099-observational`, `BIND-0152-evidence-removed`); negative controls recorded per family | AI-assisted |
+| Reference-complete, null/negative and non-identifiable cases | Met | 13 references; 3 deliberately non-identifiable (`BIND-0008-censored-origin`, `BIND-0099-observational`, `BIND-0152-evidence-removed`); negative controls recorded per family. The censored-origin control was replaced after #233 showed the previous one was recoverable from the permitted observation alone to 2.8e-16; non-identifiability is now certified by attack in `scripts/certify_non_identifiability.py`, with the old fixture retained as a regression witness | AI-assisted |
 | Independent reference validation | **Not met — corrected** | The mass-balance route re-implements the generator's own recurrence, so it agrees bit-identically and corroborates nothing; the 2.3e-11 figure was rounding plus summation order, and was 8e5 times smaller than the reference's own discretisation uncertainty of 1.86e-05 g/L. Now recorded as a *mathematical consistency check*; the lineage-stratified route as a *statistical cross-check*. **No independent corroboration exists**, and the four model-only references are `partially_supported` on correctness as a result. The validator enforces this | AI-assisted |
 | Distinguish knowledge of simulator truth from identifiability on observable data | Met | `BIND-0099-observational`: the method refuses on the recorded assignment mechanism, not on planted truth. `REF-feed-ate-observational` records correctness and computational independence as supported and identifiability as not supported | AI-assisted |
 | Independent units, randomized/block designs, seeds, holdouts, time origins, availability cutoffs | Met | `protocol.yaml` records assignment, seeds and the observation grid; `sampled_at`/`available_at` on every read with a 24–48 h lag; campaign-level partition keeps whole runs and clones together, checked by `validate_prototype.py` | AI-assisted |
@@ -44,7 +44,7 @@ executable-and-inspectable rather than complete.
 | Versioned reference manifest and split/config contract usable by #49/#33/#32 | Met | Interface revision 0.3.0; `withholding` distinguishes unit partition from field omission and latent parameter; `corroboration` distinguishes generator-held truth, consistency checks and independent corroboration; `basis` is public-safe and `evidence` restricted, with `references.yaml` authoritative for the three properties and `qualification_ref` linking #32's records | AI-assisted |
 | Known reference examples and negative tests for broken or leaky splits | Met | 68 tests in `tests/test_evaluation_contract.py`, most of them negative; 33 in `tests/test_prototype.py` | AI-assisted |
 | Record unsupported reference types rather than promise an oracle for every SQI | Met | 3 unsupported estimand-and-design records, each linked to #200's coverage matrix with a drift check | AI-assisted |
-| **Manual checkpoint: walk through characterization, forecast, intervention and RCA; inspect independent reference derivation and test isolation** | **Not met** | Characterization, forecast and intervention execute and conform. **RCA does not:** SQI-0152 requires temporal evidence and a randomized corrective trial, and the walkthrough has neither; its planted cause is a media preparation deviation rather than the feed deviation the frozen instance names, and no run is designated F01. A temporal leg was deliberately not bolted on, because the cause is inert after ~40 h (viability 61.8% against 61.7%) and a timing leg would manufacture conformance. There is also no independent reference derivation to inspect, per the row above | **Blocker — see the M3.1 follow-up** |
+| **Manual checkpoint: walk through characterization, forecast, intervention and RCA; inspect independent reference derivation and test isolation** | Met for the walkthroughs; reference derivation remains limited | All four walkthroughs now execute and conform. RCA was the blocker and is resolved: SQI-0152 runs on a purpose-built fixture carrying the designated failure, a preceding feed deviation, a rival artifact, an independent assay and a randomized corrective trial, and each evidence leg is shown to eliminate a different candidate rather than merely being computed. Reference derivation is still not an independent oracle for the two model-only references, which is recorded above and in references.yaml rather than claimed otherwise | AI-assisted; no human SME adjudication |
 
 ## #204 — small integrated multimodal design prototype
 
@@ -96,3 +96,21 @@ requirement derivation, field mapping or semantic ablation. Literature anchors f
 records zero fitted parameters, so no number here is a process recommendation.
 Computational validation remains distinct from human scientific approval, and this
 matrix records the latter as outstanding throughout.
+
+## Changes in this revision
+
+Prompted by the independent findings in #233 and #234.
+
+| Finding | Resolution |
+| --- | --- |
+| Censored SQI-0008 was recoverable from day 0 alone (RMSE 2.8e-16), because the day-0 level was injective in the run index and the rate periodic in it | `BIND-0008-censored-origin` rebound to a purpose-built fixture whose accumulation rate is drawn independently of the origin level. Non-identifiability is certified by attack — training mean, OLS, polynomials to degree 5, nearest neighbour, periodic lookups on the quantised column, identifier-suffix lookups — against a floor declared in the fixture manifest. Best attack 4.06e-01 against a 0.421 conditional floor. The old fixture is kept as a regression witness, so the attack suite cannot become vacuous |
+| SQI-0152 had neither temporal evidence nor a randomized corrective trial | Rebuilt on a purpose-built fixture with all four required elements and a new `rca-evidence-rubric` template. Each leg is shown to eliminate a different candidate; withholding a leg forces abstention. See `docs/prototype-v1.md` |
+| The public projection passed through answer-bearing prose (planted FEED magnitude, RCA rationale, corroboration statements, family controls) | Six leaks corrected, and a `check_projection_prose` validator check added that scans every projected string for reference values, categorical answers outside the admitted candidate set, and phrases stating an expected outcome. A negative test asserts the check still fires |
+| Both QUAL-0099 records target stub-FEED, not the prototype rows | Those two `qualification_ref` pairings removed; a test asserts every remaining pairing names the reference's own data |
+| Candidate sets listed the answer first | Candidate sets are now canonically ordered, asserted by test, so position carries no information |
+
+### Disclosed gaps
+
+- `fixture-censored-forecast` has no #32 qualification record. Qualification records live in `benchmarks/qualifications.yaml` under #32/#227, so this revision registers the dataset and reports the gap rather than writing someone else's record. A test pins the gap to exactly this dataset, so it cannot widen silently.
+- `QUAL-0099-CONFOUNDED` still records `supported` where references.yaml records `partially_supported`. Reported as an advisory warning for #227.
+- The intervention leg of the RCA rubric is confirmatory rather than decisive in the clear scenario. Making it decisive needs a fourth candidate surviving the first two legs; recorded rather than overstated.

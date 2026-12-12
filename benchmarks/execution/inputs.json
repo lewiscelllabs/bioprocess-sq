@@ -1,6 +1,8 @@
 {
-  "benchmarks/evaluation/references.yaml": "732df3d22784e06de5295bce5fb287be37ebe30c18534684380a68445a4366c7",
-  "benchmarks/evaluation/templates.yaml": "c16a55a4279948267d31f575cac324d98ea2050f6d0283c42509fdef8f9c1f9b",
+  "benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml": "66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a",
+  "benchmarks/evaluation/fixtures/censored-forecast/runs.csv": "3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0",
+  "benchmarks/evaluation/references.yaml": "1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb",
+  "benchmarks/evaluation/templates.yaml": "2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953",
   "benchmarks/evaluation/v1-portfolio-pin.json": "b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3",
   "benchmarks/execution/clones.csv": "69f3a27b88bd5c644ac42369c4e451d0c8ab22a0af9744e17f7d3aa0192015c8",
   "benchmarks/execution/lots.csv": "ba71dadc8ce16f4aaa3f6aab071cd6cd32b27d678d3e05190c392d2cfe4e1b48",

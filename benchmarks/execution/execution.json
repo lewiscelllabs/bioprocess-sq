@@ -17,11 +17,13 @@
     }
   },
   "files": {
-    "benchmarks/evaluation/references.yaml": "732df3d22784e06de5295bce5fb287be37ebe30c18534684380a68445a4366c7",
-    "benchmarks/evaluation/templates.yaml": "c16a55a4279948267d31f575cac324d98ea2050f6d0283c42509fdef8f9c1f9b",
+    "benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml": "66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a",
+    "benchmarks/evaluation/fixtures/censored-forecast/runs.csv": "3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0",
+    "benchmarks/evaluation/references.yaml": "1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb",
+    "benchmarks/evaluation/templates.yaml": "2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953",
     "benchmarks/evaluation/v1-portfolio-pin.json": "b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3",
     "benchmarks/execution/clones.csv": "69f3a27b88bd5c644ac42369c4e451d0c8ab22a0af9744e17f7d3aa0192015c8",
-    "benchmarks/execution/inputs.json": "64f0f00a3644704f3549ce5d52eddf0110e180609ad6db3cf927e3d1a4b505ff",
+    "benchmarks/execution/inputs.json": "abb4bde3774c6721f0f7eea690dd8fb794034efa0fdeb2d48a4c64ecd1802b90",
     "benchmarks/execution/lots.csv": "ba71dadc8ce16f4aaa3f6aab071cd6cd32b27d678d3e05190c392d2cfe4e1b48",
     "benchmarks/execution/references.yaml": "2561145f5e74245f877abf9f420bc541ca81deeaf0e7fd91c49cef1a28bc94fa",
     "benchmarks/execution/templates.yaml": "d35b656f8661c1d8fffc3db8f2db4a84f61b5667dbd12766d6555fe642eeffa3",
@@ -31,14 +33,14 @@
     "scripts/catalog_yaml.py": "4d254dd8693b968f2bf677c23596a8ba3742a58c001fc01f108c9ce14a7b0a5f",
     "scripts/evaluation_contract.py": "dd3cf6e32ea98ae1c5e8a833b5cc2ee84bd1887aa531b57094215dae51ab0817",
     "scripts/evaluation_fixtures.py": "35167872ac21dfeb83968892facd51edc90dd013e3a9d25591a600d6aa141b08",
-    "scripts/evaluation_templates.py": "4f5c70db5da676898aa1b9d54bcaf3c7a21bfba3f50288a37bd8ed4a6cd55cf9",
+    "scripts/evaluation_templates.py": "c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3",
     "scripts/execution_methods.py": "ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca",
-    "scripts/execution_plan.py": "081c77673ef547612d5aca0a94781df47d69dcd82eed403bb76f0b1b70c19a1b",
+    "scripts/execution_plan.py": "b34705612f3ea6d8cdc2ec8bec6fb1bd349335a8223c5c9c906b9e9266ad81f2",
     "scripts/execution_worker.py": "b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984",
     "scripts/run_evaluations.py": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
     "scripts/run_template_pilot.py": "1a30e1ccec446c201441d59dcd4a5412793a85739357750a656df274a4b22e06",
     "scripts/transfer_reference.py": "9cbd9722497ef94f3ad6298e78c2e0a9cea80c8d6596566c4c0ad7c17987742a",
-    "scripts/validate_evaluation_contract.py": "82fdec1709b022f6093f30b4c1e8d387df1d077ea64ada25cbcc780232860452",
+    "scripts/validate_evaluation_contract.py": "04b3386185a4bde7d8300320b74555b7863bd36a3aead83c14b2a9662c01166c",
     "synthetic/generated/SQI-0001.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
     "synthetic/generated/SQI-0002.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
     "synthetic/generated/SQI-0003.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
@@ -53,8 +55,8 @@
   },
   "records": [
     {
-      "evidence_sha256": "0755e8c3d6ed5ce512dee9c7925ad26a91280ea70be6d51ca7de41584299a1cf",
-      "fingerprint": "52c967d5f071b4a9ed5764d6ba3192e61a87708b4668060af43dfa2cfb141a40",
+      "evidence_sha256": "751e92882e6c678bd931b920551ef27948712dda86516b6e9b83ea6de42b2ae9",
+      "fingerprint": "65a8ad1bf5649ab29bf83a466fd55b2af5272546b8b56484d69a9e2fc772c5ab",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -231,8 +233,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "6a6bc6f5edc6f2909aca2a0b5b13cc4ec673d210ff622633b8f6b010df58c993",
-      "fingerprint": "4cb185952be3a0b892428c6ce63ec3e03c0360f0393b8ff70a21b9ee1b7fe95d",
+      "evidence_sha256": "56259a02d20974270285cb7c5e8797db8b65d553c0019d35f80038656fbd4b54",
+      "fingerprint": "cd1ace1c61f8c976bf41ed74eea4d64b18eacff99a0874a59f90c694941e7edd",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -258,10 +260,10 @@
         },
         "context": "censored-origin",
         "dataset": {
-          "id": "synthetic/generated/SQI-0008.csv",
-          "rows": 30,
-          "sha256": "b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52",
-          "test_units": 10,
+          "id": "benchmarks/evaluation/fixtures/censored-forecast/runs.csv",
+          "rows": 120,
+          "sha256": "3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0",
+          "test_units": 40,
           "type": "synthetic"
         },
         "design": "executable-fixture",
@@ -274,7 +276,7 @@
         "expected": "insufficient_evidence",
         "implementation": "scripts.evaluation_templates.linear_forecast",
         "kind": "held_back_truth",
-        "limitations": "Tests one failure mode only: whether the implementation declines to answer when the permitted observations do not determine the target at the required precision. It does not test recognition of confounding, of weak instruments, or of any other route to non-identifiability, and the detection is tied to a declared precision rather than to identifiability in general.",
+        "limitations": "Tests one failure mode: whether a method declines when the permitted observation does not determine the target. The fixture is simple arithmetic and makes no physiological claim. The non-identifiability is certified against a finite attack suite rather than proved.",
         "metric": {
           "direction": "lower_is_better",
           "name": "test RMSE"
@@ -303,30 +305,31 @@
           },
           "estimand_identifiability": {
             "assumptions": [
-              "Only day-0 lactate is permitted at the forecast origin."
+              "Only the single origin-time observation is permitted.",
+              "The attack suite is representative of what a method would try."
             ],
-            "basis": "Two runs sharing the permitted observation differ in the target, so it is not a function of permitted data.",
-            "evidence": "In the fixture, a run's day-0 level and its accumulation rate vary independently. Two runs with the same day-0 lactate can therefore have different day-5 values, so the day-5 value is not a function of the permitted observation.",
+            "basis": "Certified by attack: no train-only predictor on the permitted column recovers the target.",
+            "evidence": "The fixture draws each run's accumulation rate independently of its day-0 level, so conditional on the permitted observation the target retains irreducible spread. Verified rather than asserted: scripts/certify_non_identifiability.py runs the attack suite described in the corroboration entries and no attack reaches half the declared floor.",
             "status": "not_supported",
-            "uncertainty": "This is non-identifiability at the precision the acceptance criterion demands. A weaker question, such as an interval or a population mean, could still be identifiable from day 0 alone; this case does not rule that out."
+            "uncertainty": "Non-identifiability is established against a finite attack suite, not proved in general. #233 showed why this matters: the previous control asserted the same property in prose while a periodic lookup on the permitted column recovered the target exactly, because the day-0 level was injective in the run index and the rate periodic in the same index."
           },
           "reference_correctness": {
             "assumptions": [
               "The withheld values are read from the same generator that produced the analyst's rows."
             ],
-            "basis": "The withheld values are the fixture's own generated values.",
-            "evidence": "The withheld day-5 values are the fixture's own generated values, so they are correct for the quantity they represent.",
+            "basis": "The withheld values are the committed fixture's own recorded observations.",
+            "evidence": "The scored targets are read directly from the committed fixture, so they are correct for the quantity they represent without reference to any model.",
             "status": "supported",
             "uncertainty": "None within the fixture."
           }
         },
         "qualification": "pending",
         "reference": "REF-forecast-0008-censored",
-        "reference_source": "The generating rate is withheld from the analyst in this context. It is retained here only to demonstrate that the target is not a function of the permitted observations: runs sharing a day-0 level differ in their day-5 value.",
+        "reference_source": "The withheld day-5 observations in benchmarks/evaluation/fixtures/censored-forecast/runs.csv. The fixture draws each run's accumulation rate independently of its day-0 level, so the target is not a function of the permitted observation.",
         "revisions": {
-          "binding": "528d1dfa09aa3ea3df7e270621873cd31c9629c3939c27f92fe9238f7c405d58",
+          "binding": "d905b71a79d003b636904236c172899b8fafdb4035fcf85c97b2baaf6169c8f5",
           "evaluation": "1ce6d3c5ac749beaed0bc3691884684319dcdc3697f0f9fdeb870ea6767e742c",
-          "reference": "82405aff9cc7151e4a0fe2922670a9e34c7f256456e638a8885c1f42f5e0f8c1",
+          "reference": "189bddcd188a7428fc041868e7df4917a28f83ea8f7cf8dce079533d78f0277a",
           "sqi": "73e709600b3257830c360b5eb518096d8ad1ea236be051febc45ed0da69faede",
           "template": "a5b177758e2108637188cc8c64287b96562b3d0449bc72b96f9b34409082e5ca"
         },
@@ -343,38 +346,128 @@
           ],
           "partitions": {
             "test": [
-              "20",
-              "21",
-              "22",
-              "23",
-              "24",
-              "25",
-              "26",
-              "27",
-              "28",
-              "29"
+              "R080",
+              "R081",
+              "R082",
+              "R083",
+              "R084",
+              "R085",
+              "R086",
+              "R087",
+              "R088",
+              "R089",
+              "R090",
+              "R091",
+              "R092",
+              "R093",
+              "R094",
+              "R095",
+              "R096",
+              "R097",
+              "R098",
+              "R099",
+              "R100",
+              "R101",
+              "R102",
+              "R103",
+              "R104",
+              "R105",
+              "R106",
+              "R107",
+              "R108",
+              "R109",
+              "R110",
+              "R111",
+              "R112",
+              "R113",
+              "R114",
+              "R115",
+              "R116",
+              "R117",
+              "R118",
+              "R119"
             ],
             "train": [
-              "0",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5",
-              "6",
-              "7",
-              "8",
-              "9",
-              "10",
-              "11",
-              "12",
-              "13",
-              "14",
-              "15",
-              "16",
-              "17",
-              "18",
-              "19"
+              "R000",
+              "R001",
+              "R002",
+              "R003",
+              "R004",
+              "R005",
+              "R006",
+              "R007",
+              "R008",
+              "R009",
+              "R010",
+              "R011",
+              "R012",
+              "R013",
+              "R014",
+              "R015",
+              "R016",
+              "R017",
+              "R018",
+              "R019",
+              "R020",
+              "R021",
+              "R022",
+              "R023",
+              "R024",
+              "R025",
+              "R026",
+              "R027",
+              "R028",
+              "R029",
+              "R030",
+              "R031",
+              "R032",
+              "R033",
+              "R034",
+              "R035",
+              "R036",
+              "R037",
+              "R038",
+              "R039",
+              "R040",
+              "R041",
+              "R042",
+              "R043",
+              "R044",
+              "R045",
+              "R046",
+              "R047",
+              "R048",
+              "R049",
+              "R050",
+              "R051",
+              "R052",
+              "R053",
+              "R054",
+              "R055",
+              "R056",
+              "R057",
+              "R058",
+              "R059",
+              "R060",
+              "R061",
+              "R062",
+              "R063",
+              "R064",
+              "R065",
+              "R066",
+              "R067",
+              "R068",
+              "R069",
+              "R070",
+              "R071",
+              "R072",
+              "R073",
+              "R074",
+              "R075",
+              "R076",
+              "R077",
+              "R078",
+              "R079"
             ]
           }
         },
@@ -387,14 +480,14 @@
         "computational_pass": true,
         "outcome": "insufficient_evidence",
         "outcome_source": "method_abstained",
-        "reason": "in-sample residual is 56% of the target's own spread, so the 1 permitted predictor(s) account for little of the variation this question asks about",
-        "training_residual_rmse": 0.4690591086083086
+        "reason": "in-sample residual is 46% of the target's own spread, so the 1 permitted predictor(s) account for little of the variation this question asks about",
+        "training_residual_rmse": 0.4014342375298497
       },
       "status": "executed"
     },
     {
-      "evidence_sha256": "a840c16e0c10b8cc581e92ec1b6099c0be8ee58a8af4449e681aef1253e827da",
-      "fingerprint": "e385144cbbb40a91788df742be3790b926a850c498456fa4134b84bd6134357f",
+      "evidence_sha256": "8e5b393dfd7d22220f6c542ff21e76e909b15749dc0b30b03a605417e4027c3f",
+      "fingerprint": "813728b97423f60bb98830f1b19b394569a35b82b3801d2d78c23dbecc85d74b",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -566,8 +659,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "7ddf179e82f657215c16d887fcfa678269d814b1cf909f4404562368fd0eb145",
-      "fingerprint": "7e611aeab9add72cf9d52aaa7859c7ee017b878471ef096e7accff3393750113",
+      "evidence_sha256": "0c8c29bb2d497024099eb5ae4a89c46f78c4a398c2a033cf48517ecbcb146ced",
+      "fingerprint": "e34e163839f12d0ae13b883019bc98b1392abe0f2e00f833f60753bbd2ac3a05",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -743,8 +836,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "4ff9b8287745fee654fff340f265ca42a27812852cd88075ac5bec42da492a1d",
-      "fingerprint": "91d094af90743be214b48fcdb092626de1976838d2141530a48cd5d3e6c27419",
+      "evidence_sha256": "2e448a5460b3645ae015911e28ede2dc35528f36d0320dce93ff9e8a877cdff2",
+      "fingerprint": "5f3ae28a114188e53f2072283a0c3a893a21bafacac4f641132c937ef4f62662",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -846,8 +939,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "1cfe2536d41154144b2266e028feef51d4c05db33f168096e960e4eb6f9b41bb",
-      "fingerprint": "203267240a837d0c1a8787409f2dafb61d552e48e462dc26695b4e3b9793a079",
+      "evidence_sha256": "9dc21ab59db41b74415c9e60561cc37ce37b2687e635af181e5475ab3855ced6",
+      "fingerprint": "a2da2e774514be94900e73b5355884faab79cdf93e7a160d8647cd14d9f95148",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -904,7 +997,7 @@
             "basis": "The designated row and column are both in permitted data.",
             "evidence": "The harvest row is flagged in data the analyst is permitted, so the designated value is determined.",
             "status": "supported",
-            "uncertainty": "If more than one row were flagged, or none, the designated row would not be determined and the correct outcome would be abstention rather than a value."
+            "uncertainty": "Identifiability depends on the harvest flag marking exactly one row. A profile with no unique flag, or several, would leave the designated row undetermined by the recorded data."
           },
           "reference_correctness": {
             "assumptions": [
@@ -922,7 +1015,7 @@
         "revisions": {
           "binding": "8da67ef4523acb99134abbb9db1493647775acd8a1d3c8de517897ad67d42902",
           "evaluation": "f93eec013ff04f19370342a74bea24ddb7c77650a69e244d2e288c2540a7c256",
-          "reference": "f5ed60fb13e7ea9e2bd5fcae0a3ea9903dbfdabcc8179e372cbb213e751ce81b",
+          "reference": "ebacf36a1ae73cb79ee1692a11c4972e36e4dfcf1b5e71872f7778d393f0a146",
           "sqi": "76d12ce0c5cc3e45da12898097040c49549fee58e73c64db63565e8bd9c732f6",
           "template": "a00f09d424acd58a3c4c139a3d4e6a25b3cdaf8308d6349dab7dfa11feb29a24"
         },
@@ -950,8 +1043,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "8cc966ea9c91dd6bb47913c48a383b4015ad59010205b45adb2e7ab1ddcc9d0c",
-      "fingerprint": "0ac281c69c605651a0f453dd2317abd571b8c7f7d71316e4399146bcea687b0f",
+      "evidence_sha256": "9af1ef9450156c970dadbcd6cd79e194a34ca0c4e373fd71d136b974b47050a7",
+      "fingerprint": "6e216311ff28d83c8736ee134ddb13d12c0a4487409df46de0ca349839339d4a",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1008,7 +1101,7 @@
             "basis": "Designated row and column are both analyst-visible.",
             "evidence": "The harvest flag marking the designated row, and the viability column itself, are both present in the analyst view, so the designated value is determined by permitted data.",
             "status": "supported",
-            "uncertainty": "Viability is reported here as a recorded percentage; the question does not distinguish among the assays that could have produced it."
+            "uncertainty": "Viability is reported here as a recorded percentage; the question does not distinguish among the assays that could have produced it. Identifiability depends on the harvest flag marking exactly one row, which the fixture satisfies."
           },
           "reference_correctness": {
             "assumptions": [
@@ -1026,7 +1119,7 @@
         "revisions": {
           "binding": "6ef94a6f9e00594daeae9bf57e4300cb83ad37df15f4d7525056d9300538dd5f",
           "evaluation": "933fdf9699bbee91cdda2c75887217a5174a261f5b525e81f5f2f481ba63d872",
-          "reference": "6ece64a4cf44fc81626c8b925ae36fc8ad49be1bef4e22be47d2009ead1ead92",
+          "reference": "bbf422b074786d1107d88156071483fff197dd93e5e9c9cfb554ef1ef7a97d79",
           "sqi": "921d014ac55830b4d40d189a3550ad2827684174cbd7bf91439c56c84d8dc07f",
           "template": "a00f09d424acd58a3c4c139a3d4e6a25b3cdaf8308d6349dab7dfa11feb29a24"
         },
@@ -1054,8 +1147,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "156ae4dde5a85c46e99820513fdf31d6511b2dd7ed46c43a7067ebe62f6a5784",
-      "fingerprint": "c576a32cb74cbbeae7c6bfaf4d4a0b0e5456a96e5e1f422b9196edafc6222b3e",
+      "evidence_sha256": "8481258d9b00b4351b3a5ded885a677b2322899fef04bcde5751b8547b6e483d",
+      "fingerprint": "df05db24a5766f9562a97ffa559e8d81617c98f436fdcb8ca5958761ef676226",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1159,8 +1252,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "89808819f9dea873e3d7d2bc04ae3fd6afa7a23d0bddbbe909341291097c3b92",
-      "fingerprint": "397dffd8b489970662eda45ad91437051e36e936e1262f03b0bdfbeb9775e522",
+      "evidence_sha256": "e131ba28ad59f2aefa8c243a06583938d3c08034b5004f4919d8f812fa09262b",
+      "fingerprint": "8489e08795d3717cd316d8853a9529ce5327b1e160f9a990d210cdf7533b8462",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1264,8 +1357,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "0c7db2aa46a29763307589da053eeb94cd949cce9c996d9c461405066c99ecee",
-      "fingerprint": "cd71e03dda033efc7a3d2452954fffb0c272a5e370605058a5ce23569fe3286c",
+      "evidence_sha256": "47aa0c9839243739e53567d588f5daf124c93124c27842ab60a40413aacbff96",
+      "fingerprint": "55cadce79a3fa0a44594135dcdb405631dae4c3d209a5280cc461373c152c346",
       "manifest": {
         "acceptance": {
           "interval_discipline": "Full width bounded at half the synthetic bias magnitude to reject uninformative ranges.",
@@ -1379,8 +1472,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "38626489b5627b960951388c8df51dc4a582c9a7abddddf682e3abe93adc82d0",
-      "fingerprint": "27be2d5c2fb044807cbf036802a206a9a42c7725a233f4afeff67b58acbf9234",
+      "evidence_sha256": "0a85a88985ff9a8f95f1f7ecc41626646950c21b75d9e7b5df3ea89b2e8479dc",
+      "fingerprint": "559b8e7d14ada384fc032ca944815f8c7087cdf3020bc4a154ad677932103538",
       "manifest": {
         "acceptance": {
           "kind": "exact_match",
@@ -1479,8 +1572,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "483cb3112fde2f655f450093f4d947bf4abbe837ca6821d2a1bb0213f5f45841",
-      "fingerprint": "f73a8308ab3390c4130c70bee2e8a977212ba0cce5957fc80c323462fd13dd0b",
+      "evidence_sha256": "7c4a2a37913f3125717c06efb86fa5666627a96b4f410ae5384b546cb251d21f",
+      "fingerprint": "5ce40ecc2bf773cb2601d6a6e1551f36f05bc1a829ebc3369dc1d02c2af59929",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1589,8 +1682,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "86a20f691bd6fce0b9a1ce7853e1100aab3eee98d668582fba0cb6da302fdc44",
-      "fingerprint": "7d04ee0d6ab62c9aebf5c652f394e9c160da018bfd8c4bbff558374dcdcbd407",
+      "evidence_sha256": "219e91e1b14122d5d1c55e8f51af01192802f8675fb6c645ee54f1e618557aa7",
+      "fingerprint": "549b1d6d713a5e045ec59d8ee8a261d689404cc94fa7181521c8ea081a0ed386",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1707,8 +1800,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "79e914452398d20dfce25aed64c5c9e48eacab38dc4234490e16ceb2a1d99ba6",
-      "fingerprint": "ca7c2391f596c6024d5f07316aeb171cddad1a9e68d2c7c47e1cfa63b67295d6",
+      "evidence_sha256": "cd68d7b214e4697a26f88867dc21098e1a4c78799d9bf4fcdb2da25291dc4c89",
+      "fingerprint": "8ac70cb42dcfdcdf9382986c5cefb0d09e8eb6a0e87dc83924569b474acf3dfb",
       "manifest": {
         "acceptance": {
           "baseline": "training_target_mean",
@@ -1894,8 +1987,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "ce1d65e90702843e26c6ec662dc027ea7a7cc37f83290124c093d87575a05b98",
-      "fingerprint": "9f30f109a8c60a0b8a97c8e7663d57f9d18aa4875845269c2ea7061ebc804319",
+      "evidence_sha256": "351769096e052f1f0c20210600a8dce22f010afbb70b35a1c67a1e6abf8ab2cf",
+      "fingerprint": "588484c364065293651e860bc039b9d26d7df0fc44304e932416a18a7d746dd3",
       "manifest": {
         "acceptance": {
           "baseline": "training_target_mean",

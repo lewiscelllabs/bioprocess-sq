@@ -14,6 +14,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from statistics import mean
 
 import yaml
 
@@ -310,26 +311,38 @@ class WalkthroughTest(unittest.TestCase):
         self.assertIn("observational", row["detail"])
         self.assertIn("assignment_mechanisms", row["method_evidence"])
 
-    def test_rca_identifies_the_planted_root_cause(self):
-        row = self.results["BIND-0152-full-evidence"]
-        self.assertEqual(row["outcome"], "matches_reference")
-        self.assertEqual(row["label"], "preparation_deviation")
+    def test_media_pathway_carries_two_independent_measurement_routes(self):
+        """#204's alternative information pathways, asserted on the prototype rows.
 
-    def test_rca_rival_cause_shows_a_route_discrepancy_and_no_outcome_contrast(self):
-        """The artifact must be rejected for the right reason, not by luck."""
-        evidence = self.results["BIND-0152-full-evidence"]["method_evidence"]
-        contrasts = evidence["contrasts"]
-        self.assertGreater(abs(contrasts["preparation_deviation"]["contrast"]), 0.003)
-        self.assertLess(abs(contrasts["sensor_artifact"]["contrast"]), 0.003)
-        self.assertGreater(evidence["route_discrepancy"]["sensor_artifact"], 1.0)
-        self.assertLess(abs(evidence["route_discrepancy"]["preparation_deviation"]), 1.0)
+        The scored SQI-0152 rubric no longer runs on these rows: SQI-0152 requires
+        temporal evidence and a randomized corrective trial, and the prototype has
+        neither an onset time nor a corrective cohort. That walkthrough moved to
+        benchmarks/evaluation/fixtures/rca-investigation and is tested in
+        tests/test_control_fixtures.py. What these rows still demonstrate is the
+        dual-route structure that lets a recording artifact be told from a real
+        excursion, so that is what is checked here.
+        """
+        rows = read_csv("analyst/media-runs.csv")
+        artifact = [r for r in rows if r["sensor_artifact"] == "True"]
+        clean = [r for r in rows if r["sensor_artifact"] == "False"]
+        self.assertTrue(artifact and clean)
 
-    def test_rca_returns_inconclusive_when_evidence_is_removed(self):
-        """EVAL-0152's own acceptance criterion."""
-        row = self.results["BIND-0152-evidence-removed"]
-        self.assertEqual(row["outcome"], "insufficient_evidence")
-        self.assertEqual(row["outcome_source"], "method_abstained")
-        self.assertIsNone(row["method_evidence"]["route_discrepancy"])
+        def gap(subset):
+            return mean([float(r["lactate_probe_final"]) - float(r["lactate_ref_final"])
+                         for r in subset])
+
+        # The artifact moves the probe route only, so the two routes disagree.
+        self.assertGreater(abs(gap(artifact)), 1.0)
+        self.assertLess(abs(gap(clean)), 1.0)
+        # And it leaves the outcome untouched, which is what makes it an artifact.
+        titer = lambda subset: mean([float(r["titer_hplc"]) for r in subset])
+        self.assertLess(abs(titer(artifact) - titer(clean)), 0.003)
+
+    def test_media_pathway_lacks_the_structure_sqi_0152_requires(self):
+        """Guards the decision above: if these columns ever appear, revisit the move."""
+        rows = read_csv("analyst/media-runs.csv")
+        columns = set(rows[0])
+        self.assertFalse({"excursion_onset_hour", "corrective_action"} & columns)
 
     def test_rca_candidate_balance_makes_attribution_identifiable(self):
         """The artifact must be crossed with block and clone, not nested."""

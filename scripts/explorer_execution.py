@@ -8,7 +8,7 @@ from catalog_yaml import safe_load
 from benchmark_qualification import scientific_hash
 
 # Authorize only this reviewed synthetic report, not arbitrary future scores.
-REPORT_SHA = "a08249bd9ae2400a152884341e86c39208805d1ad861ba70fa42fd83531edd1c"
+REPORT_SHA = "a154bbb2158ec243e7f2524ba50a71b9cdf9b2a927c88c8833f08efaaf020672"
 REPORT = "benchmarks/execution/execution.json"
 
 

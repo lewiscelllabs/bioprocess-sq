@@ -619,6 +619,96 @@ def check_unsupported_linkage(documents, errors: list[str]) -> None:
             )
 
 
+# Phrases that state what the right answer is, rather than what the evaluation does.
+# Projected prose may describe mechanics and limits; it may not tell an analyst the
+# outcome. Raised by #233, which found several of these passing through.
+ANSWER_BEARING = (
+    "the correct outcome",
+    "the correct answer",
+    "correct answer is",
+    "expected abstention",
+    "should identify",
+    "the cause is ",
+    "points to the",
+)
+
+
+def check_projection_prose(documents, errors: list[str]) -> None:
+    """Scan every projected string for content that gives the answer away.
+
+    Three classes, because withholding the `evidence` and `agreement` keys is not
+    sufficient on its own:
+
+    * a reference value rendered into prose at any reasonable precision;
+    * a categorical answer appearing outside the admitted candidate set;
+    * a phrase that states the expected outcome of a context.
+
+    Also checks that a candidate set is ordered independently of the answer. The answer
+    being the first element every time is a positional tell, which no amount of
+    withholding elsewhere repairs.
+    """
+    projection = public_projection(documents["templates.yaml"], documents["references.yaml"])
+    references = documents["references.yaml"]["references"]
+
+    def walk(node, path="projection"):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                yield from walk(value, f"{path}.{key}")
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                yield from walk(value, f"{path}[{index}]")
+        elif isinstance(node, str):
+            yield path, node
+
+    strings = list(walk(projection))
+
+    for path, text in strings:
+        lowered = " ".join(text.lower().split())
+        for phrase in ANSWER_BEARING:
+            if phrase in lowered:
+                errors.append(
+                    f"public projection: {path} states the expected outcome "
+                    f"({phrase!r}); projected prose may describe mechanics and limits, "
+                    "not the answer"
+                )
+                break
+
+    for reference in references:
+        if "value" in reference:
+            renderings = {
+                f"{reference['value']:g}", f"{reference['value']}",
+                f"{reference['value']:.6g}",
+            }
+            for rendering in renderings:
+                if len(rendering) < 3:
+                    continue
+                for path, text in strings:
+                    # The catalog version string is not a disclosure.
+                    if path.endswith("catalog_version"):
+                        continue
+                    if rendering in text:
+                        errors.append(
+                            f"public projection: {path} contains {reference['id']}'s "
+                            f"reference value {rendering!r}"
+                        )
+                        break
+        if "label" in reference:
+            label = reference["label"]
+            for path, text in strings:
+                if label in text and ".candidates[" not in path:
+                    errors.append(
+                        f"public projection: {path} names {reference['id']}'s answer "
+                        f"{label!r} outside the admitted candidate set"
+                    )
+                    break
+            candidates = reference.get("candidates") or []
+            if candidates and list(candidates) != sorted(candidates):
+                errors.append(
+                    f"{reference['id']}: candidates are not in a canonical order, so "
+                    "their position can reveal the answer"
+                )
+
+
 def check_coverage(documents, errors: list[str]) -> None:
     summary = coverage_summary(documents["templates.yaml"])
     if summary["distinct_instances"] > summary["evaluation_contexts"]:
@@ -746,6 +836,7 @@ def main() -> int:
         check_unsupported_linkage(documents, errors)
         check_coverage(documents, errors)
         check_public_projection(documents, errors)
+        check_projection_prose(documents, errors)
 
     if errors:
         print(f"{len(errors)} problem(s) in the joint evaluation contract:")

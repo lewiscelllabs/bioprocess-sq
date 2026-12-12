@@ -184,14 +184,41 @@ A reference may be marked `deliberately_non_identifiable`. Such a case must expe
 `insufficient_evidence`, must not claim supported identifiability, and must bind a
 template that can express the outcome.
 
-The shipped example is `BIND-0008-censored-origin`: the same instance, SQI-0008, with
-only day-0 lactate permitted at the forecast origin. Non-identifiability here is
-established from the generator's structure, not from a fit — in the fixture a run's
-day-0 level and its accumulation rate vary independently, so two runs sharing a day-0
-value have different day-5 values and the target is not a function of the permitted
-observation. The pilot reaches `insufficient_evidence` by method abstention, and a test
-asserts the excluded column is absent from the bundle, since a censored context that
-still exposes day-3 lactate would not be censored at all.
+The shipped example is `BIND-0008-censored-origin`: SQI-0008 with only the origin-time
+lactate permitted.
+
+**This control was replaced.** #233 found that the original fixture,
+`synthetic/generated/SQI-0008.csv`, was recoverable from the permitted column alone to
+an RMSE of 2.8e-16 — the day-0 level was injective in the run index and the accumulation
+rate was periodic in it, so a train-only lookup keyed on the quantised level reproduced
+the withheld target essentially exactly. The claim had been argued from the generator's
+structure and never attacked, and the argument was wrong: independence of level and rate
+does not prevent the *index* from carrying the rate.
+
+The replacement, `benchmarks/evaluation/fixtures/censored-forecast/runs.csv`, draws the
+rate independently and shuffles it against the level, so neither the level nor the run
+identifier carries information about it.
+
+### Non-identifiability is certified by attack, not asserted
+
+`scripts/certify_non_identifiability.py` tries to break the claim: the training mean,
+OLS, polynomials to degree 5, nearest neighbour, periodic lookups over a range of
+quantisation steps and moduli, and identifier-suffix lookups. A context is certified
+only when the best attack's test RMSE stays above half the *irreducible spread* declared
+in the fixture's manifest — the spread that remains given the permitted data, not the
+marginal spread, which would make the comparison circular and which an earlier version
+of this certificate got wrong.
+
+Three cases run, and two of them must fail certification:
+
+| Case | Result |
+| --- | --- |
+| The replacement control | Not identifiable: best attack 4.06e-01 against a 0.421 floor |
+| Day 0 and day 3 permitted | Identifiable: OLS recovers the rate to 1.6e-15 |
+| The original fixture | Identifiable: a periodic lookup reaches 0.0 — retained as a regression witness |
+
+The third case is the one that matters for trust in the first: without a case the suite
+is known to break, a certificate that passes everything would be worthless.
 
 The case tests one route to non-identifiability. It does not test recognition of
 confounding, which the `interface-v0` stub covers, nor weak identification.
@@ -255,10 +282,51 @@ must not appear in the projection. Short enum tokens are deliberately not
 substring-matched — `beats_baseline` legitimately occurs elsewhere in the projection,
 and matching it reports collisions rather than leaks.
 
+### Withholding keys is not sufficient
+
+#233 also found that omitting the `evidence` and `agreement` keys left the answer
+reachable through prose that was itself projected: an identifiability `uncertainty` field
+that named the planted FEED magnitude, an RCA `context_rationale` that named the cause,
+corroboration statements, and family `controls` that stated the expected outcome. Six
+such fields were corrected.
+
+`check_projection_prose` now scans every string in the projection for three things: a
+reference value rendered at any reasonable precision; a categorical answer appearing
+outside the admitted candidate set; and a phrase that states an expected outcome ("the
+correct outcome", "should identify", and similar). Candidate sets are canonically
+ordered for the same reason — the answer being first every time is a positional tell that
+no amount of withholding elsewhere repairs. A negative test mutates a reference to carry
+answer-bearing prose and asserts the check fires, so it cannot quietly become vacuous.
+
+Projected prose may describe mechanics, assumptions and limits. It may not describe the
+answer. Where a magnitude is needed to make a limitation meaningful, it belongs in the
+restricted `evidence`, and the public `basis` says so.
+
 Nothing in this workstream is wired into the Pages build. `benchmarks/datasets.yaml`
 drives the benchmark index by explicit manifest rather than by directory scan, so no
-new artifact is swept into a published projection by being added to the tree. Keeping
+new artifact is swept into a published projection by being added to the tree. That held
+in practice when the replacement control was added: the Explorer withheld the rebound
+context until the fixture was registered, which is the redaction behaving as designed
+rather than a defect. Keeping
 that property is a constraint on #213, not an accident.
+
+## Purpose-built control fixtures
+
+`benchmarks/evaluation/fixtures/<purpose>/` holds fixtures built for a specific
+evaluation property rather than for a scientific instance. Each carries a
+`manifest.yaml` recording a `fixture_version`, the generating script and seed, a sha256
+per file, the permitted columns and claim per context, and the notes that keep the
+fixture honest — including, for the censored control, the declared irreducible spread the
+certificate compares against.
+
+Paths are purpose-based and carry no version (#235); versions and checksums live in the
+manifest. `scripts/generate_control_fixtures.py --check` regenerates and asserts
+byte-identical output. `scripts/execution_plan.py` registers these fixtures through their
+manifests, so a change to a fixture's recorded version, seed or checksum invalidates
+#224's frozen-input lock exactly as a change to the fixture bytes does.
+
+These fixtures are arithmetic, not process models, and each manifest says so. Their
+purpose is to make an evaluation property checkable by hand.
 
 ## Running it
 

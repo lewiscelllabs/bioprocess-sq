@@ -329,8 +329,11 @@ class PilotTest(unittest.TestCase):
         )
         self.assertGreater(rows[("SQI-0008", "censored-origin")]["training_residual_rmse"], 1e-6)
         self.assertIn("observational", rows[("SQI-0099", "observational")]["detail"])
-        self.assertIn("independent measurement route",
-                      rows[("SQI-0152", "evidence-removed")]["detail"])
+        detail = rows[("SQI-0152", "evidence-removed")]["detail"]
+        self.assertIn("candidate(s) survive", detail)
+        # The abstention must name the evidence it did not have, so a reader can
+        # tell a declined answer from a failed one.
+        self.assertIn("independent_measurement", detail)
         for row in rows.values():
             self.assertEqual(row["outcome_source"], "method_abstained")
 
@@ -906,7 +909,7 @@ class AuthoritativePropertiesTest(unittest.TestCase):
         """The four whose truth exists only in the generating model."""
         expected = {
             "REF-feed-ate-randomized", "REF-feed-ate-observational",
-            "REF-media-root-cause", "REF-media-root-cause-censored",
+            "REF-rca-root-cause", "REF-rca-root-cause-censored",
         }
         downgraded = {
             r["id"] for r in self.references
