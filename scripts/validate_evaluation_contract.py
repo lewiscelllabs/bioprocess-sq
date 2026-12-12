@@ -635,6 +635,51 @@ ANSWER_BEARING = (
 )
 
 
+def check_withheld_rows(documents, errors: list[str]) -> None:
+    """Each declared row withholding must describe the dataset it is bound to.
+
+    `withhold_rows` is deliberately tolerant at runtime, because a caller may pass rows
+    from which the population has already been removed. The declaration is therefore
+    checked here, once, against the bound dataset: a mistyped column or value would
+    otherwise withhold nothing and the context would silently carry the population it
+    claims to withhold, which is the defect #228 found.
+    """
+    for binding in documents["templates.yaml"]["bindings"]:
+        declaration = binding.get("withheld_rows")
+        if not declaration:
+            continue
+        if binding["design_status"] == "protocol-only":
+            continue
+        import run_template_pilot as pilot
+
+        rows = pilot.read_rows(binding["dataset_ref"])
+        column, values = declaration["column"], set(declaration["values"])
+        if any(column not in row for row in rows):
+            errors.append(
+                f"{binding['id']}: withheld_rows names column {column!r}, which the "
+                "bound dataset does not have"
+            )
+            continue
+        withheld = [row for row in rows if row[column] in values]
+        if not withheld:
+            errors.append(
+                f"{binding['id']}: withheld_rows on {column!r} matches no row of the "
+                f"bound dataset, so nothing is withheld; values are {sorted(values)}"
+            )
+        if len(withheld) == len(rows):
+            errors.append(
+                f"{binding['id']}: withheld_rows on {column!r} matches every row"
+            )
+        # The rationale is projected, so it must not give the answer away.
+        reference = index_by_id(documents["references.yaml"]["references"]).get(
+            binding["reference"], {})
+        label = reference.get("label")
+        if label and label in declaration["rationale"]:
+            errors.append(
+                f"{binding['id']}: withheld_rows rationale names the reference answer"
+            )
+
+
 def check_projection_prose(documents, errors: list[str]) -> None:
     """Scan every projected string for content that gives the answer away.
 
@@ -839,6 +884,7 @@ def main() -> int:
         check_coverage(documents, errors)
         check_public_projection(documents, errors)
         check_projection_prose(documents, errors)
+        check_withheld_rows(documents, errors)
 
     if errors:
         print(f"{len(errors)} problem(s) in the joint evaluation contract:")

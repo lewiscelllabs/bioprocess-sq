@@ -390,13 +390,40 @@ class WithheldPopulationTest(unittest.TestCase):
             runner.build_analyst_bundle(self.reduced, template, rows)
         self.assertIn("call withhold_rows", str(caught.exception))
 
-    def test_a_declaration_that_matches_nothing_is_rejected(self):
+    def test_removing_nothing_is_tolerated_at_runtime(self):
+        """A caller may pass rows the population was already removed from.
+
+        #226's audit does exactly that as a strict in-memory deletion check, so the
+        runtime path must not punish it. Whether a declaration describes its bound
+        dataset is a contract question, checked once by the validator instead; the test
+        below covers that.
+        """
         binding = {**self.reduced,
                    "withheld_rows": {"column": "cohort", "values": ["absent"],
                                      "rationale": "x"}}
         rows = runner.read_rows(self.reduced["dataset_ref"])
-        with self.assertRaises(ValueError):
-            runner.withhold_rows(binding, rows)
+        retained, withheld = runner.withhold_rows(binding, rows)
+        self.assertEqual(len(retained), len(rows))
+        self.assertEqual(withheld, [])
+
+    def test_validator_rejects_a_declaration_that_matches_nothing(self):
+        """So a mistyped column or value cannot silently withhold nothing."""
+        import tempfile, shutil
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder) / "evaluation"
+            shutil.copytree(ROOT / "benchmarks/evaluation", directory)
+            document = yaml.safe_load((directory / "templates.yaml").read_text())
+            for binding in document["bindings"]:
+                if binding["id"] == "BIND-0152-evidence-removed":
+                    binding["withheld_rows"]["values"] = ["no-such-cohort"]
+            (directory / "templates.yaml").write_text(yaml.safe_dump(document))
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/validate_evaluation_contract.py"),
+                 "--directory", str(directory)],
+                capture_output=True, text=True, cwd=ROOT,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("matches no row of the bound dataset", result.stdout)
 
     def test_a_binding_without_a_declaration_keeps_every_row(self):
         rows = runner.read_rows(self.full["dataset_ref"])

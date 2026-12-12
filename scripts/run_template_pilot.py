@@ -76,13 +76,12 @@ def withhold_rows(binding, rows) -> tuple[list[dict], list[dict]]:
         raise ValueError(f"{binding['id']}: dataset lacks withholding column {column!r}")
     retained = [row for row in rows if row[column] not in values]
     withheld = [row for row in rows if row[column] in values]
-    if not withheld:
-        raise ValueError(
-            f"{binding['id']}: withholding on {column!r} removed nothing, so the "
-            "declaration does not describe this dataset"
-        )
-    if not retained:
+    if rows and not retained:
         raise ValueError(f"{binding['id']}: withholding on {column!r} removed every row")
+    # Removing nothing is not an error here: a caller may legitimately pass rows from
+    # which the population has already been removed, which is what #226's strict
+    # in-memory deletion audit does. That the declaration describes its bound dataset is
+    # checked once, against that dataset, by check_withheld_rows in the validator.
     return retained, withheld
 
 

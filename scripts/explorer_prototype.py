@@ -31,13 +31,13 @@ REVISIONS = {
     # hence the same label. This allowlist belongs to #227; the entry is recorded
     # so the view is not left stale and is flagged on #227 for the owner to
     # confirm or replace, not a claim that #227 has reviewed this combination.
-    "2d412a6906fb00dd97d7c8eddd93b1a75593121aead29a29b5cbb3e5e42af432": "corrected",
-    # The #228/#226 follow-up: the corrective cohort is now removed before projection,
-    # the RCA pair binds one source case, the censored control's claim rests on a
-    # two-world witness rather than attack resistance, and share_of_estimand is withheld
-    # from the public uncertainty. Reported to #226/#228/#232 with the lock and report
-    # hashes. #227 owns this allowlist and the Explorer-side disclosure work.
-    "96d270e57bcdd6425ff0baed2eca2716ab802dca9332038a2ad414c18c170a40": "corrected",
+    # The #228/#226 follow-up, merged with #239, #233 and #240: the corrective cohort is
+    # removed before projection, the RCA pair binds one source case, the censored
+    # control's claim rests on a two-world witness rather than attack resistance, and
+    # share_of_estimand is withheld from the public uncertainty. Superseded branch-only
+    # digests are not left allowlisted. Reported to #226/#228/#232 with the lock and
+    # report hashes. #227 owns this allowlist and the Explorer-side disclosure work.
+    "a875cb9c1000f3a2cd62dfd1f0d89295bc5340b8204b64a400ebad3dba2580e0": "corrected",
 }
 FILES = (BASE / "manifest.yaml", BASE / "protocol.yaml", TEMPLATES, REFERENCES, RESULTS,
          "scripts/evaluation_contract.py", "scripts/evaluation_templates.py",
