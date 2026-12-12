@@ -13,6 +13,8 @@
 
 - Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.
 
+- Review the evidence for question-driven reporting standards and [assess methodological novelty](docs/literature/companion-review/README.md) for #105.
+
 - Restore four Europe PMC strata and publish the provisional pinned screening and study ledger for #167.
 
 - Verify the companion bibliography and DOI list, add Hecht and Dunn, and document limits on novelty claims for #198.
