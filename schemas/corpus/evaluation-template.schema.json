@@ -42,8 +42,9 @@
         "metric": {"$ref": "evaluation-common.schema.json#/$defs/metric_spec"},
         "acceptance": {"$ref": "evaluation-common.schema.json#/$defs/acceptance_spec"},
         "scoring": {
-          "description": "How the runner compares the result to the reference. scalar_absolute_error: one estimate against the reference value. per_unit_rmse: a prediction per held-out unit against withheld targets.",
-          "enum": ["scalar_absolute_error", "per_unit_rmse"]
+          "description": "How the runner compares the result to the reference. scalar_absolute_error: one estimate against the reference value. per_unit_rmse: a prediction per held-out unit against withheld targets. interval_covers_reference: an interval estimate must contain the reference value and satisfy the template's width discipline, so a trivially wide interval cannot pass. categorical_match: a named answer, such as a root cause, against the reference label.",
+          "enum": ["scalar_absolute_error", "per_unit_rmse", "interval_covers_reference",
+                   "categorical_match"]
         },
         "precision_gate": {
           "description": "Whether the runner may decline to admit an answer whose in-sample residual exceeds the binding's precision_requirement. Meaningful only where the estimand is a per-unit prediction. A contrast or slope can be estimated exactly from data with substantial residual scatter, so applying the gate there would reject correct answers; such templates must leave this false.",

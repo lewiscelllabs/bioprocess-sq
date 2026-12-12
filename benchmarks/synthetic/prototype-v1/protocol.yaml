@@ -1,0 +1,189 @@
+# Integrated multimodal design prototype — #204, completing #203's manual checkpoint.
+#
+# A small integration prototype, not a miniature production corpus. It exists to show
+# that the pieces designed separately in #200-#203 and #49 fit together, and to let a
+# reviewer inspect an intervention and an RCA case end to end. Full generation is #30
+# and the tranches #205-#210.
+#
+# Reuses the FEED and MEDIA protocol preserved on codex/55-shared-corpus-pilot at
+# 3b0ae2d rather than reinventing the analyst and reference separation, extended per
+# #204's amendment with one lineage link and one molecular link.
+#
+# Dynamics come from the #202 mechanism design: scripts/check_corpus_mechanisms.py
+# supplies the balance equations and benchmarks/synthetic/mechanism-design-v1 the
+# parameters. Those parameters are literature-anchored for plausibility and context
+# only; none is fitted to experimental data, so no number here is a process
+# recommendation.
+schema_version: 0.1.0
+status: provisional-design
+corpus_id: prototype-v1
+configuration: feed-media-v1
+
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+
+# Deterministic generation. Every stochastic draw is measurement noise from a seeded
+# generator keyed by run, so the corpus is reproducible byte for byte and a reviewer
+# can regenerate it from this file alone.
+generation:
+  master_seed: 20261212
+  noise_model: >-
+    Independent Gaussian measurement error per assay read, specified as a coefficient
+    of variation so it scales with the signal rather than swamping it. The process
+    trajectory itself is deterministic given the arm and the recorded covariates; only
+    the reads carry noise. This is what makes an interval-valued output meaningful
+    while keeping the planted effect exact.
+  grid_hours: [0, 24, 48, 72]
+  mechanism_source: benchmarks/synthetic/mechanism-design-v1/parameters.yaml
+
+studies:
+  FEED:
+    summary: Randomized feed-schedule intervention with a fixed total feed plan.
+    experimental_unit: run
+    time_origin: inoculation
+    instances: [SQI-0099]
+    arms:
+      early: {feed_hour: 24}
+      late: {feed_hour: 48}
+    runs_per_arm: 8
+    campaigns: [FC1, FC2]
+    assignment: randomized
+    assignment_note: >-
+      Randomized within campaign by the seeded generator, balanced four and four per
+      arm per campaign. The mechanism is recorded in the analyst view, so a method can
+      tell from permitted data that the causal contrast is identifiable here and not in
+      the observational cohort.
+  FEED_OBS:
+    summary: >-
+      An observational cohort on the same feed question. Assignment follows an operator
+      preference that also depresses productivity, and that preference is NOT recorded
+      in the analyst view. The causal contrast is therefore not identifiable from
+      permitted data, however large the cohort.
+    experimental_unit: run
+    time_origin: inoculation
+    instances: [SQI-0099]
+    arms:
+      early: {feed_hour: 24}
+      late: {feed_hour: 48}
+    runs_per_arm: 4
+    campaigns: [FC3]
+    assignment: observational
+    latent_confounder:
+      name: operator_preference
+      recorded: false
+      mechanism: >-
+        Runs under the preference are assigned the late arm and also carry a residual
+        nutrient limitation, represented as a raised stress floor. The naive arm
+        contrast therefore mixes the feed effect with the preference effect, and no
+        adjustment on recorded covariates can separate them because the preference is
+        absent from the analyst view.
+      stress_floor: 0.2
+
+  MEDIA:
+    summary: >-
+      Blocked formulation comparison on same-product clones, carrying a preparation
+      deviation that drives a titer excursion in one block. Supplies the RCA case.
+    experimental_unit: run
+    time_origin: inoculation
+    instances: [SQI-0152]
+    formulations: [A, I]
+    preparation_blocks: [PB1, PB2]
+    runs_per_cell: 2
+    deviation:
+      root_cause: preparation_deviation
+      mechanism: >-
+        A media preparation deviation in block PB2 leaves a residual nutrient
+        limitation, represented as a raised stress floor in the #202 dynamics. It
+        depresses harvest titer and raises the aggregate fraction.
+      stress_floor: 0.35
+      rival_cause: sensor_artifact
+      rival_mechanism: >-
+        A probe calibration offset on a subset of runs shifts the reported lactate read
+        without changing the process. It is a recording artifact, not a cause of the
+        excursion. The offline reference assay lactate_ref measures the same quantity
+        without the offset, so the discrepancy between the two routes is what
+        identifies the artifact, and withholding lactate_ref is what makes the
+        evidence-removed context inconclusive.
+      rival_assignment: >-
+        The artifact is crossed with both the preparation block and the clone: present
+        for the first replicate in PB1 and the second in PB2, so it is balanced two and
+        two on each. An artifact confounded with the block would be indistinguishable
+        from the deviation, which is a different case and not the one this context
+        tests.
+
+# One lineage link and one molecular link, per #204's amendment. Both are genuine
+# structure rather than decoration: the lineage is a grouping that holdouts must
+# respect, and the transcript read is the imperfect-proxy pathway in the register.
+links:
+  lineage:
+    summary: >-
+      Clones descend from two cell banks at different passage. The later-passage
+      lineage carries a reduced specific productivity ceiling, so lineage is a
+      recorded run-level covariate and a grouping that whole-clone holdouts respect.
+    lineages:
+      LN-P12: {bank: MCB, passage: 12, qp_scale: 1.0}
+      LN-P34: {bank: WCB, passage: 34, qp_scale: 0.88}
+    clones:
+      CL-A: {lineage: LN-P12}
+      CL-B: {lineage: LN-P34}
+  molecular:
+    summary: >-
+      A transcript read on the day-2 sample measures the transgene RNA state from the
+      #202 dynamics. It is an imperfect proxy for specific productivity: informative,
+      lagged by the translation time constant, and not a substitute for the product
+      measurement.
+    modality: transcript
+    feature: rna_relative
+    sampled_at_hours: 48
+
+# Assay methods. Two titer routes make the independent-measurement pathway real; the
+# aliased VCD representation makes the alias pathway real.
+assays:
+  titer_hplc: {modality: product, unit: g/L, noise_cv: 0.02, reference_standard: RS1}
+  titer_probe: {modality: product, unit: g/L, noise_cv: 0.06, reference_standard: RS1}
+  vcd_counter: {modality: cell, unit: billion_cell/L, noise_cv: 0.04}
+  lactate_probe: {modality: metabolite, unit: mmol/L, noise_cv: 0.05, floor_sd: 0.01}
+  lactate_ref: {modality: metabolite, unit: mmol/L, noise_cv: 0.03, floor_sd: 0.01}
+  transcript_qpcr: {modality: transcript, unit: relative, noise_cv: 0.05}
+  aggregate_sec: {modality: quality, unit: fraction, noise_cv: 0.05}
+
+# Availability cutoffs. sampled_at is when material was taken; available_at is when the
+# result could be known. Both must be at or before a forecast origin for an observation
+# to be admissible, a convention inherited from #136 and carried by #201's schema.
+availability:
+  titer_hplc_lag_hours: 24
+  lactate_ref_lag_hours: 24
+  titer_probe_lag_hours: 0
+  transcript_qpcr_lag_hours: 48
+  aggregate_sec_lag_hours: 24
+
+limits:
+  - >-
+    Sixteen FEED runs and eight MEDIA runs. Enough to estimate the planted contrast
+    with an interval and to separate two RCA candidates; not enough to characterise
+    estimator behaviour, power or tail risk.
+  - >-
+    One site, one product, one scale. Nothing here supports a transfer or scale-up
+    claim.
+  - >-
+    The dynamics are a desktop diagnostic with illustrative parameters. Trajectory
+    shapes are qualitatively reasonable and quantitatively arbitrary.
+  - >-
+    Measurement noise is independent Gaussian by assay. Real assays have drift,
+    batch effects and limits of quantitation, none of which is represented except the
+    deliberate calibration offset in the RCA rival cause.
+  - >-
+    The aggregate fraction and transcript reads are single-feature stand-ins for what
+    would be multi-feature modalities in the full corpus.
+  - >-
+    The #202 diagnostic runs 72 hours and yields a harvest titer around 0.03 g/L, one
+    to two orders below a real fed-batch harvest. Relative effects and trajectory
+    shapes are the usable content; absolute concentrations are not. This is a property
+    of the desktop diagnostic, not a modelling choice made here, and it is left visible
+    rather than rescaled to look plausible.

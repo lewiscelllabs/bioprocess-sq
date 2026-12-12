@@ -1,0 +1,9 @@
+run,study,assignment_mechanism,arm,formulation,preparation_block,campaign,clone,lineage,passage,titer_hplc,titer_probe,aggregate_fraction,lactate_probe_final,lactate_ref_final,transcript_rna,vcd_final,vcd_million_ml,preparation_deviation,sensor_artifact,split
+PB1-A1,MEDIA,unspecified,,A,PB1,,CL-A,LN-P12,12,0.037633,0.037506,0.063003,7.801493,5.994642,0.445202,0.937481,0.937481,False,True,development
+PB1-A2,MEDIA,unspecified,,A,PB1,,CL-B,LN-P34,34,0.034603,0.031669,0.05678,6.208092,5.732334,0.436251,0.91891,0.91891,False,False,development
+PB1-I1,MEDIA,unspecified,,I,PB1,,CL-A,LN-P12,12,0.036328,0.040485,0.061801,6.852321,6.040508,0.417349,0.932364,0.932364,False,True,development
+PB1-I2,MEDIA,unspecified,,I,PB1,,CL-B,LN-P34,34,0.033352,0.032637,0.058454,5.624034,5.936265,0.452409,0.898876,0.898876,False,False,development
+PB2-A1,MEDIA,unspecified,,A,PB2,,CL-A,LN-P12,12,0.032146,0.031001,0.065967,7.150595,7.539698,0.470058,0.845485,0.845485,True,False,development
+PB2-A2,MEDIA,unspecified,,A,PB2,,CL-B,LN-P34,34,0.027014,0.026524,0.069766,9.378332,7.128486,0.444944,0.840588,0.840588,True,True,development
+PB2-I1,MEDIA,unspecified,,I,PB2,,CL-A,LN-P12,12,0.031481,0.031352,0.071335,7.339742,7.039072,0.472826,0.841504,0.841504,True,False,development
+PB2-I2,MEDIA,unspecified,,I,PB2,,CL-B,LN-P34,34,0.02823,0.025399,0.069249,9.196726,7.607135,0.523574,0.858187,0.858187,True,True,development
