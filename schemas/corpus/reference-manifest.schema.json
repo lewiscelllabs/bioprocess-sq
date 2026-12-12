@@ -88,6 +88,17 @@
           "description": "The reference value itself, for a scalar estimand. Oracle-zone: withheld from the public projection. Absent where the reference is a set of withheld per-unit observations rather than a single number.",
           "type": "number"
         },
+        "label": {
+          "description": "The reference answer for a categorical estimand, such as the planted root cause. Oracle-zone: withheld from the public projection.",
+          "type": "string",
+          "minLength": 1
+        },
+        "candidates": {
+          "description": "For a categorical estimand, the answer set the question admits. Public-safe: knowing which causes were considered does not disclose which one is correct, and a reviewer needs it to judge whether the question was well posed.",
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "string", "minLength": 1}
+        },
         "value_source": {
           "description": "Where the reference value comes from, specifically enough to reproduce it.",
           "type": "string",
@@ -120,6 +131,10 @@
         },
         "expected_result": {
           "enum": ["matches_reference", "no_effect", "insufficient_evidence", "beats_baseline"]
+        },
+        "withholding": {
+          "description": "How the truth is kept from the analyst. unit_partition: some units are held out, so a leakage-safe split is required. field_omission: every unit is visible but a column is absent from the analyst view, which is view separation rather than partitioning. latent_parameter: the withheld quantity is a generator parameter that was never a column at all.",
+          "enum": ["unit_partition", "field_omission", "latent_parameter"]
         },
         "oracle_artifact": {
           "description": "Oracle-zone file holding the withheld values, when they are not derivable from the value_source alone.",
@@ -157,10 +172,18 @@
           "then": {"required": ["separate_implementation"]}
         },
         {
-          "comment": "Held-back truth and held-out observations are only meaningful with a declared split.",
+          "comment": "A reference whose truth is withheld must say how. Withholding by unit partition needs a real split; withholding a field or a latent parameter does not, because no unit is held out.",
           "if": {
             "properties": {"kind": {"enum": ["held_back_truth", "held_out_observations"]}},
             "required": ["kind"]
+          },
+          "then": {"required": ["withholding"]}
+        },
+        {
+          "comment": "Withholding by unit partition is only meaningful with a declared split.",
+          "if": {
+            "properties": {"withholding": {"const": "unit_partition"}},
+            "required": ["withholding"]
           },
           "then": {
             "properties": {"split": {"properties": {"kind": {"not": {"const": "none"}}}}}

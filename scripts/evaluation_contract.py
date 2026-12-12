@@ -44,7 +44,9 @@ CONTRACTS = {
 
 # Fields of a reference record that may appear in a public projection. Everything
 # else is withheld, including value_source, which would disclose the reference value,
-# and the split partitions, which would disclose the test assignment.
+# and the split partitions, which would disclose the test assignment. `candidates` is
+# carried: knowing which causes a diagnosis question admits does not say which one is
+# correct, and a reviewer needs it to judge whether the question was well posed.
 PUBLIC_REFERENCE_FIELDS = (
     "id",
     "family",
@@ -53,6 +55,7 @@ PUBLIC_REFERENCE_FIELDS = (
     "estimand",
     "design",
     "deliberately_non_identifiable",
+    "candidates",
     "limitations",
 )
 PUBLIC_PROPERTY_FIELDS = ("status", "assumptions", "uncertainty")

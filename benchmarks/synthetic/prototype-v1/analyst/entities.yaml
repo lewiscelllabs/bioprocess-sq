@@ -1,0 +1,487 @@
+schema_version: 0.2.0-design
+status: provisional-design
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+corpus_id: prototype-v1
+configuration: feed-media-v1
+tables:
+  hosts:
+    HOST-CHO:
+      background: CHO-K1 derived, mock antibody product
+  constructs:
+    CON-IGG:
+      product: mock-IgG
+      revision: r1
+  lineages:
+    LN-P12:
+      host: HOST-CHO
+      bank: MCB
+      passage: 12
+      parent: null
+    LN-P34:
+      host: HOST-CHO
+      bank: WCB
+      passage: 34
+      parent: LN-P12
+  clones:
+    CL-A:
+      construct: CON-IGG
+      host: HOST-CHO
+      lineage: LN-P12
+    CL-B:
+      construct: CON-IGG
+      host: HOST-CHO
+      lineage: LN-P34
+  studies:
+    FEED:
+      experimental_unit: run
+      protocol: Randomized feed-schedule intervention with a fixed total feed plan.
+      time_origin: inoculation
+      assignment_mechanism: randomized
+    FEED_OBS:
+      experimental_unit: run
+      protocol: An observational cohort on the same feed question. Assignment follows an operator
+        preference that also depresses productivity, and that preference is NOT recorded in the
+        analyst view. The causal contrast is therefore not identifiable from permitted data, however
+        large the cohort.
+      time_origin: inoculation
+      assignment_mechanism: observational
+    MEDIA:
+      experimental_unit: run
+      protocol: Blocked formulation comparison on same-product clones, carrying a preparation
+        deviation that drives a titer excursion in one block. Supplies the RCA case.
+      time_origin: inoculation
+      assignment_mechanism: unspecified
+  arms:
+    FEED-early:
+      cohort: FEED
+      assignment: feed at hour 24
+    FEED-late:
+      cohort: FEED
+      assignment: feed at hour 48
+  runs:
+    FC1-R01:
+      study: FEED
+      arm: FEED-late
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R02:
+      study: FEED
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R03:
+      study: FEED
+      arm: FEED-late
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R04:
+      study: FEED
+      arm: FEED-early
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R05:
+      study: FEED
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R06:
+      study: FEED
+      arm: FEED-early
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R07:
+      study: FEED
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC1-R08:
+      study: FEED
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC1
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R01:
+      study: FEED
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R02:
+      study: FEED
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R03:
+      study: FEED
+      arm: FEED-late
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R04:
+      study: FEED
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R05:
+      study: FEED
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R06:
+      study: FEED
+      arm: FEED-early
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R07:
+      study: FEED
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC2-R08:
+      study: FEED
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC2
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O01:
+      study: FEED_OBS
+      arm: FEED-early
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O02:
+      study: FEED_OBS
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O03:
+      study: FEED_OBS
+      arm: FEED-early
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O04:
+      study: FEED_OBS
+      arm: FEED-early
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O05:
+      study: FEED_OBS
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O06:
+      study: FEED_OBS
+      arm: FEED-late
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O07:
+      study: FEED_OBS
+      arm: FEED-late
+      clone: CL-B
+      lineage: LN-P34
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    FC3-O08:
+      study: FEED_OBS
+      arm: FEED-late
+      clone: CL-A
+      lineage: LN-P12
+      campaign: FC3
+      block: null
+      formulation: null
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB1-A1:
+      study: MEDIA
+      arm: null
+      clone: CL-A
+      lineage: LN-P12
+      campaign: null
+      block: PB1
+      formulation: A
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB1-A2:
+      study: MEDIA
+      arm: null
+      clone: CL-B
+      lineage: LN-P34
+      campaign: null
+      block: PB1
+      formulation: A
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB1-I1:
+      study: MEDIA
+      arm: null
+      clone: CL-A
+      lineage: LN-P12
+      campaign: null
+      block: PB1
+      formulation: I
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB1-I2:
+      study: MEDIA
+      arm: null
+      clone: CL-B
+      lineage: LN-P34
+      campaign: null
+      block: PB1
+      formulation: I
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB2-A1:
+      study: MEDIA
+      arm: null
+      clone: CL-A
+      lineage: LN-P12
+      campaign: null
+      block: PB2
+      formulation: A
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB2-A2:
+      study: MEDIA
+      arm: null
+      clone: CL-B
+      lineage: LN-P34
+      campaign: null
+      block: PB2
+      formulation: A
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB2-I1:
+      study: MEDIA
+      arm: null
+      clone: CL-A
+      lineage: LN-P12
+      campaign: null
+      block: PB2
+      formulation: I
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+    PB2-I2:
+      study: MEDIA
+      arm: null
+      clone: CL-B
+      lineage: LN-P34
+      campaign: null
+      block: PB2
+      formulation: I
+      scale_l: 1.0
+      site: SITE-1
+      unit: run
+  features:
+    vcd_billion_l:
+      modality: cell
+      unit: billion_cell/L
+      datatype: number
+      representation: concentration
+    vcd_million_ml:
+      modality: cell
+      unit: 10^6 cells/mL
+      datatype: number
+      representation: concentration
+    lactate_mmol_l:
+      modality: metabolite
+      unit: mmol/L
+      datatype: number
+      representation: concentration
+    harvest_titer_g_l:
+      modality: product
+      unit: g/L
+      datatype: number
+      representation: concentration
+    aggregate_fraction:
+      modality: quality
+      unit: fraction
+      datatype: number
+      representation: fraction
+    rna_relative:
+      modality: transcript
+      unit: relative
+      datatype: number
+      representation: ratio
+  assays:
+    titer_hplc:
+      modality: product
+      method: titer_hplc
+      batch: B1
+      available_at: null
+    titer_probe:
+      modality: product
+      method: titer_probe
+      batch: B1
+      available_at: null
+    vcd_counter:
+      modality: cell
+      method: vcd_counter
+      batch: B1
+      available_at: null
+    lactate_probe:
+      modality: metabolite
+      method: lactate_probe
+      batch: B1
+      available_at: null
+    lactate_ref:
+      modality: metabolite
+      method: lactate_ref
+      batch: B1
+      available_at: null
+    transcript_qpcr:
+      modality: transcript
+      method: transcript_qpcr
+      batch: B1
+      available_at: null
+    aggregate_sec:
+      modality: quality
+      method: aggregate_sec
+      batch: B1
+      available_at: null

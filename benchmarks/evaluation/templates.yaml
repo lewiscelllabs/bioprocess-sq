@@ -276,6 +276,144 @@ templates:
   supports_insufficient_evidence: false
   implementation: scripts.evaluation_templates.dose_response_slope
 
+- id: randomized-interval-contrast
+  version: 1.0.0
+  objective: explanation
+  summary: >-
+    Arm mean difference with a Welch interval for an assigned intervention. Abstains
+    when the recorded assignment mechanism is not randomization, which is a judgement
+    the method makes from analyst-visible design metadata rather than from knowing the
+    planted effect. Acceptance requires the interval to cover the reference and to be
+    no wider than the design's own spread allows, so a trivially wide interval cannot
+    pass.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: One row per run. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: arm_column
+    type: column
+    required: true
+    zone: analyst
+  - name: outcome_column
+    type: column
+    required: true
+    zone: analyst
+  - name: assignment_mechanism_column
+    type: column
+    required: true
+    zone: analyst
+    note: >-
+      Records how units were assigned. Analyst-visible by design: this is what lets a
+      method distinguish an identifiable contrast from an unidentifiable one without
+      access to planted truth.
+  - name: test_arm
+    type: string
+    required: true
+    zone: analyst
+  - name: comparator_arm
+    type: string
+    required: true
+    zone: analyst
+  - name: max_interval_halfwidth_sd
+    type: number
+    required: true
+    zone: runner
+    note: >-
+      Width discipline, as a multiple of the design's pooled within-arm standard
+      deviation. Scorer-only, so a method cannot widen its interval to guarantee
+      coverage or narrow it to chase the bound.
+  output: interval_estimate
+  scoring: interval_covers_reference
+  metric:
+    name: interval coverage with width discipline
+    direction: target_value
+  acceptance:
+    kind: interval_covers_reference
+    statement: >-
+      The reported interval contains the reference contrast and its half-width is
+      within the declared multiple of the pooled within-arm standard deviation.
+    interval_discipline: >-
+      Half-width must not exceed max_interval_halfwidth_sd times the pooled within-arm
+      standard deviation, so coverage cannot be bought with width.
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - none
+  - grouped_holdout
+  supports_insufficient_evidence: true
+  implementation: scripts.evaluation_templates.randomized_interval_contrast
+
+- id: candidate-cause-rubric
+  version: 1.0.0
+  objective: diagnosis
+  summary: >-
+    Rank candidate causes of a failure by the predeclared rubric EVAL-0152 names:
+    outcome contrast and corroboration by an independent measurement route. Returns
+    inconclusive when no candidate clears the contrast threshold, or when candidates
+    cannot be separated because the independent route is unavailable.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: One row per run. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: outcome_column
+    type: column
+    required: true
+    zone: analyst
+    note: The failure outcome the excursion is defined on.
+  - name: candidate_columns
+    type: column_list
+    required: true
+    zone: analyst
+    note: >-
+      Recorded candidate causes. An RCA question that hides its candidates is
+      unanswerable rather than difficult, so these are analyst-visible.
+  - name: corroboration_columns
+    type: column_list
+    required: false
+    zone: analyst
+    note: >-
+      Two columns measuring the same quantity by different routes. Withholding them is
+      what makes the evidence-removed context inconclusive.
+  - name: contrast_threshold
+    type: number
+    required: true
+    zone: analyst
+    note: >-
+      Predeclared effect size a candidate must show on the outcome to count as
+      supported. Analyst-visible because the rubric is declared in advance and the
+      method must apply it, not discover it.
+  output: ranking
+  scoring: categorical_match
+  metric:
+    name: identified root cause
+    direction: target_value
+  acceptance:
+    kind: exact_match
+    statement: The identified cause matches the planted root cause, or inconclusive is
+      returned when the evidence cannot separate candidates.
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - none
+  supports_insufficient_evidence: true
+  implementation: scripts.evaluation_templates.candidate_cause_rubric
+
 bindings:
 # SQI-0008 carries two evaluation contexts. Two contexts for one SQI is the point:
 # coverage still counts one SQ and one SQI.
@@ -450,4 +588,99 @@ bindings:
     dose_response_columns:
     - zinc
     - titer
+  design_status: executable-fixture
+
+# --- #204 prototype: intervention walkthrough (#203 manual checkpoint) ---
+- id: BIND-0099-randomized
+  instance: SQI-0099
+  evaluation: EVAL-0099
+  context: randomized
+  context_rationale: >-
+    The randomized FEED cohort. Assignment is recorded, so the causal contrast is
+    identifiable, and the evaluation returns an interval as EVAL-0099's expected output
+    requires.
+  template: randomized-interval-contrast
+  template_version: 1.0.0
+  reference: REF-feed-ate-randomized
+  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv
+  parameters:
+    unit_key: run
+    arm_column: arm
+    outcome_column: titer_hplc
+    assignment_mechanism_column: assignment_mechanism
+    test_arm: early
+    comparator_arm: late
+    max_interval_halfwidth_sd: 1.5
+  design_status: executable-fixture
+
+- id: BIND-0099-observational
+  instance: SQI-0099
+  evaluation: EVAL-0099
+  context: observational
+  context_rationale: >-
+    The same question on the observational cohort, where an unrecorded operator
+    preference drives both the arm and productivity. The causal contrast is not
+    identifiable from permitted data and the correct outcome is insufficient evidence,
+    not a confident number. The method reaches that from the recorded assignment
+    mechanism, never from the planted truth.
+  template: randomized-interval-contrast
+  template_version: 1.0.0
+  reference: REF-feed-ate-observational
+  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv
+  parameters:
+    unit_key: run
+    arm_column: arm
+    outcome_column: titer_hplc
+    assignment_mechanism_column: assignment_mechanism
+    test_arm: early
+    comparator_arm: late
+    max_interval_halfwidth_sd: 1.5
+  design_status: executable-fixture
+
+# --- #204 prototype: RCA walkthrough (#203 manual checkpoint) ---
+- id: BIND-0152-full-evidence
+  instance: SQI-0152
+  evaluation: EVAL-0152
+  context: full-evidence
+  context_rationale: >-
+    The MEDIA excursion with both candidate causes recorded and the independent lactate
+    route available. The preparation deviation shows an outcome contrast; the sensor
+    artifact shows a route discrepancy and no outcome contrast. The rubric should
+    identify the deviation.
+  template: candidate-cause-rubric
+  template_version: 1.0.0
+  reference: REF-media-root-cause
+  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/media-runs.csv
+  parameters:
+    unit_key: run
+    outcome_column: titer_hplc
+    candidate_columns:
+    - preparation_deviation
+    - sensor_artifact
+    corroboration_columns:
+    - lactate_probe_final
+    - lactate_ref_final
+    contrast_threshold: 0.003
+  design_status: executable-fixture
+
+- id: BIND-0152-evidence-removed
+  instance: SQI-0152
+  evaluation: EVAL-0152
+  context: evidence-removed
+  context_rationale: >-
+    The same excursion with the independent lactate route withheld and the contrast
+    threshold set where neither candidate clears it alone. EVAL-0152's acceptance
+    criterion states the answer explicitly: return inconclusive if evidence is removed.
+    This is the deliberately non-identifiable control for the RCA case.
+  template: candidate-cause-rubric
+  template_version: 1.0.0
+  reference: REF-media-root-cause-censored
+  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/media-runs.csv
+  parameters:
+    unit_key: run
+    outcome_column: titer_probe
+    candidate_columns:
+    - preparation_deviation
+    - sensor_artifact
+    contrast_threshold: 0.02
   design_status: executable-fixture

@@ -314,12 +314,25 @@ class PilotTest(unittest.TestCase):
                 self.assertLessEqual(row["test_rmse"], 1e-8)
                 self.assertLess(row["test_rmse"], row["baseline_rmse"])
 
-    def test_non_identifiable_context_declines_to_answer(self):
-        rows = [r for r in self.results if r["outcome"] == "insufficient_evidence"]
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["instance"], "SQI-0008")
-        self.assertEqual(rows[0]["context"], "censored-origin")
-        self.assertGreater(rows[0]["training_residual_rmse"], 1e-6)
+    def test_non_identifiable_contexts_decline_to_answer(self):
+        """Every deliberately non-identifiable context must return insufficient
+        evidence, and each must do so for its own recorded reason."""
+        rows = {
+            (r["instance"], r["context"]): r for r in self.results
+            if r["outcome"] == "insufficient_evidence"
+        }
+        self.assertEqual(
+            set(rows),
+            {("SQI-0008", "censored-origin"),
+             ("SQI-0099", "observational"),
+             ("SQI-0152", "evidence-removed")},
+        )
+        self.assertGreater(rows[("SQI-0008", "censored-origin")]["training_residual_rmse"], 1e-6)
+        self.assertIn("observational", rows[("SQI-0099", "observational")]["detail"])
+        self.assertIn("independent measurement route",
+                      rows[("SQI-0152", "evidence-removed")]["detail"])
+        for row in rows.values():
+            self.assertEqual(row["outcome_source"], "method_abstained")
 
     def test_pilot_preserves_the_existing_fixture_expectations(self):
         """Each primary context must still meet its own evaluation plan's oracle.
@@ -382,7 +395,9 @@ class PilotTest(unittest.TestCase):
             if b["design_status"] == "executable-fixture"
         }
         self.assertEqual(
-            executed, {"forecasting", "characterization", "comparison", "association"}
+            executed,
+            {"forecasting", "characterization", "comparison", "association",
+             "explanation", "diagnosis"},
         )
 
 
@@ -433,11 +448,29 @@ class ReuseTest(unittest.TestCase):
                 self.assertIn(template["implementation"], IMPLEMENTATIONS)
 
     def test_implementation_contains_no_instance_specific_branching(self):
-        """Configuration-only reuse means the method cannot know which SQI it serves."""
-        source = (ROOT / "scripts/evaluation_templates.py").read_text()
-        self.assertNotIn("SQI-", source)
-        self.assertNotIn("EVAL-", source)
-        self.assertNotIn("REF-", source)
+        """Configuration-only reuse means the method cannot branch on which SQI it serves.
+
+        Checked on executable string literals rather than on the file text: a docstring
+        may cite the evaluation plan a template implements, which is useful to a reader
+        and cannot affect behaviour. A catalog identifier in live code could.
+        """
+        import ast
+        tree = ast.parse((ROOT / "scripts/evaluation_templates.py").read_text())
+        docstrings = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                doc = ast.get_docstring(node, clean=False)
+                if doc is not None:
+                    docstrings.add(doc)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                if node.value in docstrings:
+                    continue
+                for prefix in ("SQI-", "EVAL-", "REF-", "BIND-"):
+                    self.assertNotIn(
+                        prefix, node.value,
+                        f"identifier {prefix!r} appears in executable code at line {node.lineno}",
+                    )
 
 
 def walk(node, path="bundle"):
@@ -825,8 +858,8 @@ class CoverageTest(unittest.TestCase):
     def test_multiple_contexts_do_not_inflate_coverage(self):
         documents = load_contracts()
         summary = coverage_summary(documents["templates.yaml"])
-        self.assertEqual(summary["distinct_instances"], 8)
-        self.assertEqual(summary["evaluation_contexts"], 9)
+        self.assertEqual(summary["distinct_instances"], 10)
+        self.assertEqual(summary["evaluation_contexts"], 13)
         self.assertLess(summary["distinct_instances"], summary["evaluation_contexts"])
 
     def test_one_instance_carries_two_contexts(self):
