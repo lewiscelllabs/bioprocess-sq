@@ -744,7 +744,12 @@ async function test() {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             const lots = await openPilot("0005");
             await lots.locator("summary").first().click();
-            assert(await lots.getByText(/Unit conflict/).isVisible());
+            // #33 surfaced a unit-conflict banner here because SQI-0005 specifies uM
+            // while the reference manifest specified mg/L. The #203 correction resolved
+            // that at the source, so the banner must no longer appear. The rendering
+            // capability in benchmark.js and its copy in messages.yaml stay as a live
+            // guard for any future disagreement.
+            assert.equal(await lots.getByText(/Unit conflict/).count(), 0);
             await lots.locator("summary").last().click();
             assert.match(await lots.textContent(), /paired-bootstrap v1.0.0 · Computational failure/);
             assert.match(await lots.textContent(), /0\.166.*0\.1969/);
