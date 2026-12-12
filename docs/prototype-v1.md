@@ -1,6 +1,6 @@
 # Integrated multimodal design prototype (prototype-v1)
 
-Delivered for #204, and completing the manual-checkpoint criterion of #203. A **small
+Delivered for #204 to support the #203 manual checkpoint. A **small
 integration prototype**, not a miniature production corpus: it exists to show that the
 pieces designed separately in #200–#203 and #49 fit together, and to let a reviewer
 walk an intervention and an RCA case end to end. Full generation is #30 and the
@@ -24,10 +24,10 @@ and formal human SME adjudication is deferred to V2. See
 | | |
 | --- | --- |
 | Runs | 32 — 16 FEED (randomized), 8 FEED_OBS (observational), 8 MEDIA |
-| Measurements | 476 across 7 assays and 5 modalities |
-| Entity tables | 8 linked tables conforming to #201's `multimodal-entities.schema.json` |
-| Pathways | 4, one of each register kind, including an alias |
-| Evaluation contexts | 4 new, across SQI-0099 and SQI-0152 |
+| Measurements | 476 across 7 methods and 5 modalities |
+| Entity tables | 9 compact tables. The [two-run FEED adapter](prototype-contract.md) validates all 18 #201 tables |
+| Pathways | 4 declared, 2 resolved on the typed slice |
+| Evaluation contexts | See the current [bindings](../benchmarks/evaluation/templates.yaml) for the datasets used by SQI-0099 and SQI-0152 |
 | Plots | 4 reproducible SVGs, 84 KB total |
 | Size | under 350 KB |
 
@@ -44,9 +44,11 @@ The FEED and MEDIA protocol is reused from the preserved pilot on
 
 ## The three views
 
-`analyst/` is what a method may read. `oracle/` holds planted truth and the
-counterfactual arm each run was not assigned. `plots/` is built from the analyst view
-only, so a figure cannot disclose planted truth, and a test checks it.
+Methods receive allowlisted columns only. Full analyst files and review plots may
+reveal assignment or candidate labels. Use the [bounded Explorer projection](explorer-prototype.md)
+for public display. FEED separates campaigns FC1 and FC2 by whole runs. CL-A and
+CL-B occur in both. The h24 schedule reveals the arm. See the
+[clock, split and route checks](prototype-contract.md) before reusing any read.
 
 - `analyst/measurements.csv` — the long multimodal view, one row per assay read, with
   `sampled_at` and `available_at` on every row. This is the view that demonstrates the
@@ -78,10 +80,10 @@ in this prototype scores the proxy against productivity.
 | --- | --- | --- |
 | `PW-vcd-unit-alias` | equivalent_representation | Two unit conventions for the same quantity. The alias claim is checkable and a test checks it numerically |
 | `PW-titer-assay-pair` | independent_measurement | Two titer routes with different precision and lag, and `errors_independent: not_supported` because both calibrate against the same standard RS1 |
-| `PW-harvest-titer` | derived_reconstruction | Mass over volume — the route the independent reference derivation actually uses |
-| `PW-rna-as-secretion-proxy` | imperfect_proxy | A transcript read standing in for productivity, with sufficiency untested |
+| `PW-harvest-titer` | derived_reconstruction | Unavailable. The analyst rows lack measured recovered volume and mass |
+| `PW-rna-as-secretion-proxy` | imperfect_proxy | RNA is observed. Specific productivity is unavailable and sufficiency untested |
 
-Each records both closure relations #201 defines: `semantic_closure` is what must be
+Only the alias and assay pair have resolved #201 selectors. For these pairs, `semantic_closure` is what must be
 removed together to remove the underlying information; `reporting_field_closure` is
 what may be withheld individually while an alternative representation survives.
 

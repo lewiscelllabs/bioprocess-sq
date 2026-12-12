@@ -19,6 +19,9 @@ RESULTS = "benchmarks/template_pilot_results.json"
 # Reviewed together. A new manifest or an individually valid report from
 # another revision cannot authorize a new combination of files.
 REVISIONS = {
+    # Same reviewed inputs with only the wide_tables partition docstring corrected (#232).
+    "c31c030abd5cba190e9d370e5940daa3a8833c89addb4e7b47b63e9e2c18163e": "original",
+    "da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033": "corrected",
     "6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585": "original",
     "c88fabe4effb14fd4c5ccdc6daf4eafddbf69cac320e96d5d4a409adfb9edb33": "corrected",
     # Added by the #203 blocker-resolution PR, which changes templates.yaml,
