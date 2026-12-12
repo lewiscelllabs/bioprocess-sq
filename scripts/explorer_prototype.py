@@ -135,11 +135,14 @@ def build_prototype(root, catalog):
         # backport an assessment from a different reference revision.
         if REVISIONS[digest] == "corrected":
             reference = public[ref]
+            # A percentage alongside the magnitude would reveal the hidden effect.
+            uncertainty = reference.get("numerical_uncertainty")
             row["reference"] = {
                 "kind": reference["kind"], "split": reference["split_policy"]["kind"],
                 "properties": {k: {"status": p["status"], "basis": p["basis"]}
                                for k, p in reference["properties"].items()},
-                "numerical": reference.get("numerical_uncertainty"),
+                "numerical": ({key: uncertainty[key] for key in ("magnitude", "units")}
+                              if uncertainty else None),
             }
         rows.append(row)
     view = {"version": 1, "state": "ready", "pin": pin, "revision": digest,

@@ -52,8 +52,18 @@ class PrototypeExplorerTests(unittest.TestCase):
         self.assertTrue(all("error" not in r["metrics"] for r in runs))
         self.assertNotIn("estimate", pilot["EVAL-0010"][0]["metrics"])
         self.assertTrue(all(r["related"] is None for r in pilot["EVAL-0008"]))
-        self.assertEqual([r["disputed"] for r in pilot["EVAL-0008"]], [False, True])
-        self.assertEqual(pilot["EVAL-0008"][1]["basis"], {})
+        answered, origin = pilot["EVAL-0008"]
+        self.assertFalse(answered["disputed"] or answered["provisional"])
+        self.assertEqual((origin["source"], origin["status"]), ("method_abstained", "verified-pass"))
+        legacy = origin["dataset"] == "b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52"
+        self.assertEqual((origin["disputed"], origin["provisional"]), (legacy, not legacy))
+        if legacy:
+            self.assertEqual((origin["basis"], origin["limitations"]), ({}, None))
+        else:
+            self.assertEqual(origin["qualification"], "pending")
+            self.assertEqual(origin["dataset"], index["datasets"]["fixture-censored-forecast"]["sha256"])
+            self.assertTrue(origin["basis"]["estimand_identifiability"])
+            self.assertTrue(origin["limitations"])
         self.assertEqual(len(index["qualification"]["by_instance"]["SQI-0099"]), 2)
         self.assertNotIn("SQI-0152", index["qualification"]["by_instance"])
 

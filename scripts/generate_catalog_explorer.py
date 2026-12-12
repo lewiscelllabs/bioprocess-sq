@@ -18,7 +18,7 @@ from explorer_corpus import build_corpus
 from explorer_prototype import build_prototype
 from explorer_disclosure import public_plan
 from explorer_messages import REFERENCE, load_messages, validate_references
-from generate_benchmark_index import REDACTED_QUESTION_KEY, build_benchmark_index
+from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
 from shared_study_coverage import public_projection
 from generate_catalog_summary import CATALOG, group_instances, load_catalog
 
@@ -117,7 +117,7 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
     }
     scripts = {name: (SOURCES / name).read_text(encoding="utf-8") for name in script_files.values()}
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
-    validate_references(messages, template, scripts, build_keys=(REDACTED_QUESTION_KEY,))
+    validate_references(messages, template, scripts, build_keys=(REDACTED_QUESTION_KEY, *AGGREGATE_KEYS))
     if source_base:
         index = {**index, "catalog_source_base": source_base.rstrip("/") + "/"}
     def script_json(value):

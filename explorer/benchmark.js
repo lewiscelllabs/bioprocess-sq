@@ -212,8 +212,10 @@ function mountBenchmarks(catalog) {
             if (row.source === "scorer_rejected") labels.push(message("execution.rejected"));
             labels.push(passed ? message("execution.pass") : message("execution.failed"));
             if (row.disputed) labels.push(message("prototype.disputed"));
+            if (row.provisional) labels.push(message("prototype.provisional-control"));
             element("summary", panel, labels.join(" · "));
             if (row.disputed) element("p", panel, message("prototype.counterexample")).className = "corpus-warning";
+            if (row.provisional) element("p", panel, message("prototype.control-limits")).className = "corpus-warning";
             if (row.unit_conflict) {
                 element("p", panel, formatMessage("execution.conflict", row.unit_conflict));
             }
@@ -404,6 +406,7 @@ function mountBenchmarks(catalog) {
                 message("benchmark.fixture-suitability") : "") +
                 message("benchmark.suitability-description"));
             linked.forEach(entry => evaluation(item, entry));
+            if (dataset.distribution === "aggregate-only") return;
             if (!dataset.available) {
                 element("p", item, message("benchmark.observations-unavailable"));
                 return;
@@ -439,6 +442,14 @@ function mountBenchmarks(catalog) {
         card.className = "benchmark-dataset";
         element("h4", card, dataset.title ?? dataset.id);
         element("p", card, dataset.description ?? message("benchmark.scientific-description-unavailable"));
+        if (dataset.distribution === "aggregate-only") {
+            for (const [id, rows] of Object.entries(pilot?.by_evaluation ?? {})) {
+                if (rows.some(row => row.dataset === dataset.sha256)) link(card, id, "#benchmark-" + id);
+            }
+            const detail = datasetDetail(card, dataset, entries);
+            detail.item.querySelector("summary").textContent = dataset.id;
+            return detail;
+        }
         element("p", card, [dataset.design ?? message("benchmark.design-unknown"), typeLabel(dataset),
             dataset.qualification_status ?? message("benchmark.qualification-unknown")].join(" · "));
         element("p", card, formatMessage("benchmark.dataset-counts", {rows: dataset.row_count, units: show(dataset.unit_count), questions: sqCountLabel(new Set(entries.map(row => row.question_id)).size), instances: sqiCountLabel(new Set(entries.map(row => row.instance_id)).size)}));
@@ -777,13 +788,14 @@ function mountBenchmarks(catalog) {
         if (!completeness.open || root.childElementCount) return;
         const label = element("label", root, message("benchmark.dataset-for-completeness"));
         const choice = element("select", label);
-        options(choice, available.map(dataset => [dataset.id, dataset.title ?? dataset.id]));
+        const inspectable = available.filter(dataset => dataset.distribution !== "aggregate-only");
+        options(choice, inspectable.map(dataset => [dataset.id, dataset.title ?? dataset.id]));
         const holder = element("div", root);
         function showCompleteness() {
             holder.replaceChildren();
             const dataset = index.datasets[choice.value];
             if (!dataset) return;
-            const peers = available.filter(row => families(row).some(name => families(dataset).includes(name)));
+            const peers = inspectable.filter(row => families(row).some(name => families(dataset).includes(name)));
             const columns = [...new Set(peers.flatMap(row => row.headers))].sort();
             table(holder, message("benchmark.variable-completeness-compared-with-family-members"), [message("benchmark.column"), message("benchmark.observations-missing"), message("benchmark.unit-metadata")],
                 columns.map(key => [key, dataset.columns[key] ? fraction(dataset.columns[key].missing, dataset.row_count) :
