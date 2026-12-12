@@ -635,14 +635,14 @@ function mountScientificReview(explorer) {
             const panel = section(formatMessage("review.instance", {
                 id: instanceId, status: entry.execution?.status ?? message("review.missing"),
             }), {instance: entry.instance, evaluation: entry.evaluation, execution: entry.execution}, instanceId === id);
+            if (packet.chunks && !readOnly() && packet.session.source_sha === explorer.build_provenance?.sha &&
+                entry.execution?.status !== "withheld") appendCorpusLinks(panel, explorer, instanceId);
             if (instanceId !== id && /^SQI-\d+$/.test(instanceId)) {
                 panel.append(catalogLink(instanceId));
                 if (rows.has(instanceId)) {
                     panel.append(" · ", link(message("review.open-instance"), "#review-" + instanceId));
                 }
             }
-            if (packet.chunks && !readOnly() && packet.session.source_sha === explorer.build_provenance?.sha &&
-                entry.execution?.status !== "withheld") appendCorpusLinks(panel, explorer, instanceId);
             panel.append(sourceLinks({runner: entry.execution?.runner_source}));
             const links = sourceLinks(entry.sources);
             if (links.childElementCount) {

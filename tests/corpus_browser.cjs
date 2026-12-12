@@ -70,8 +70,26 @@ async function inspect(page, url, hosted) {
     await page.locator('#review-detail a[href="' + fragment + '"]').waitFor();
     assert.equal(await page.locator("#review-queue a").count(), review.queue.filter(r => r.kind === "SQI").length);
     assert(await page.locator("#review-source").textContent().then(t => t.includes(review.session.source_sha)));
+    // A historical offline packet might have been current at its own build.
+    // On Pages a comparison with another revision permits inspection only.
+    const id = context.sqi;
+    const chunk = JSON.parse(read(join(site, "review", review.chunks[id] + ".json")));
+    const historical = {
+        version: 1, revision: {status: "current", comparison_sha: pin}, advisory_findings: [],
+        session: {...review.session, source_sha: pin, prior_decisions: [], scope: {include: [{id}], exclude: []}},
+        queue: review.queue.filter(r => r.id === id), packets: {[id]: chunk.packet},
+    };
     await page.locator('#review-detail a[href="' + fragment + '"]').click();
     assert(await detail.isVisible());
+    await page.goto(url + "#review-" + id);
+    await page.locator("#review-packet").setInputFiles({
+        name: "historical.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(historical)),
+    });
+    await page.locator("#review-revision").filter({hasText: "different build"}).waitFor();
+    assert(await page.locator("#review-import").isDisabled());
+    assert.equal(await page.locator("#review-detail .review-form").count(), 0);
+    assert.equal(await page.locator('#review-detail a[href^="#benchmark-context-"]').count(), 0);
+    assert(await page.locator("#review-submit").isHidden());
 }
 
 async function variants(page) {

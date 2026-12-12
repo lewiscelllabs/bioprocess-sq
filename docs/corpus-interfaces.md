@@ -29,9 +29,10 @@ hash is recorded alongside the commit and the equivalence is checkable.
 
 **Later V2M2 admissions do not enter V1** (#200 amendment). Thirteen question
 proposals were filed on V2M2 on 11 December; if any are admitted, the V1
-denominator does not move. The validator checks the pinned counts against the
-catalog actually present in the tree, so a drifting pin fails rather than
-silently mismatching.
+denominator does not move. The validator resolves the exact frozen Git commit
+and catalog tree, then checks version and distinct counts against that snapshot.
+Use a full checkout. The [Explorer compatibility guide](explorer-compatibility.md)
+explains how the build compares live scientific records and later evidence.
 
 ## Contracts and ownership
 
