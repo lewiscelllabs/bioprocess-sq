@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Revalidate and extend the pinned V1 shared-study design, with sequencing sensitivities and a Benchmark Explorer coverage view (#200).
 - Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
 
 - Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.
