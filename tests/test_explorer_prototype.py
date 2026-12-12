@@ -72,7 +72,7 @@ class PrototypeExplorerTests(unittest.TestCase):
         self.assertAlmostEqual(row["estimate"], (sum(groups["early"]) - sum(groups["late"])) / 8)
         self.assertLess(row["interval"][0], row["estimate"])
         self.assertLess(row["estimate"], row["interval"][1])
-        for token in ("BIND-", "REF-", "oracle/", "threshold", "method_evidence", "preparation_deviation",
+        for token in ("share_of_estimand", "BIND-", "REF-", "oracle/", "threshold", "method_evidence", "preparation_deviation",
                       "sensor_artifact", "planted-truth", "0.00379", "3.79e-03", "FC1-R01", "agreement"):
             self.assertNotIn(token, json.dumps(self.view))
 

@@ -572,8 +572,8 @@ def wide_tables(protocol: dict, built: dict) -> dict[str, list[dict]]:
     built here rather than by each evaluation so the join is written once and is
     inspectable.
 
-    The split column assigns confirmation to the second campaign, keeping whole runs
-    and whole clones together within a partition.
+    FEED holds out the second campaign with its entire runs. Both campaigns
+    include both clones. This split cannot test transfer to unseen clones.
     """
     rows = built["measurements"]
     runs = {run["run"]: run for run in built["runs"]}
