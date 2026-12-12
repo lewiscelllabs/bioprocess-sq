@@ -21,6 +21,17 @@ The overview shows **Evaluations planned** and **Synthetic evaluations run** as 
 
 Use **Contribute to the catalog** above the overview to open the contribution guide or the appropriate GitHub issue form. These links require internet access from both the hosted explorer and downloaded HTML.
 
+## V1 shared studies
+
+In **Benchmark Explorer**, open **V1 shared studies** or use
+`#benchmark-corpus`. Trace observed samples to runs and assays, compare
+sampling with result availability and expand an evaluation context. Each
+context has a stable link and identifies its template version. Follow
+compatible SQ, SQI and EVAL links back to this build. The original V1
+population stays fixed as review decisions and the live catalog evolve.
+The [compatibility guide](../docs/explorer-compatibility.md) covers source
+pins, display limits, withheld records and the regression commands.
+
 ## Offline search
 
 Open **Help** beside the search mode for a short explanation of the search available in your build.
@@ -225,4 +236,4 @@ Pages project path and revision-pinned links.
 
 ### Hosted scientific review
 
-On GitHub Pages, open **Scientific Review** and click **Load catalog** to open the pending SQ and SQI queue for the deployed commit. Select your decisions with **Submit for review**, then create the prefilled GitHub issue. An Action validates the decisions and posts the pull request link or validation feedback. See the [review workflow and repository setup](../docs/catalog-review.md#review-the-current-catalog-on-github-pages).
+On GitHub Pages, open **Scientific Review** and click **Load catalog** to open the public SQ and SQI queue across all dispositions for the deployed commit. Select your decisions with **Submit for review**, then create the prefilled GitHub issue. An Action validates the decisions and posts the pull request link or validation feedback. See the [review workflow and repository setup](../docs/catalog-review.md#review-the-current-catalog-on-github-pages).

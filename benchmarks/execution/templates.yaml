@@ -1,0 +1,161 @@
+schema_version: 0.3.0
+zone: runner
+status: provisional-design
+templates:
+- id: paired-bootstrap
+  version: 1.0.0
+  objective: comparison
+  summary: Mean signed measurement difference with a paired percentile interval.
+  inputs:
+  - &unit {name: unit_key, type: column, zone: analyst, required: true}
+  - {name: paired_columns, type: column_list, zone: analyst, required: true}
+  - {name: seed, type: number, zone: analyst, required: true}
+  - {name: draws, type: number, zone: analyst, required: true}
+  output: interval_estimate
+  metric: {name: absolute error and interval width, direction: lower_is_better}
+  acceptance:
+    kind: interval_covers_reference
+    statement: Both endpoints inclusive, with width at most the declared margin.
+    interval_discipline: Full width bounded at half the synthetic bias magnitude to reject uninformative ranges.
+    margin: 0.1
+  scoring: scalar_absolute_error
+  requires_reference_properties: &properties [reference_correctness, computational_independence, estimand_identifiability]
+  split_kinds: [none]
+  implementation: scripts.execution_methods.paired_interval
+- id: enriched-group
+  version: 1.0.0
+  objective: diagnosis
+  summary: Highest observed failure fraction with lexical tie break.
+  inputs:
+  - *unit
+  - {name: group_endpoint, type: column_list, zone: analyst, required: true}
+  - {name: cutoff, type: number, zone: analyst, required: true}
+  output: classification
+  metric: {name: category mismatch, direction: lower_is_better}
+  acceptance: {kind: exact_match, tolerance: 0, statement: Exact group identity using zero-based lexical codes.}
+  scoring: scalar_absolute_error
+  requires_reference_properties: *properties
+  split_kinds: [none]
+  implementation: scripts.execution_methods.enriched_group
+- id: constrained-maximum
+  version: 1.0.0
+  objective: optimization
+  summary: Maximum observed setting satisfying every bound in every replicate.
+  inputs:
+  - *unit
+  - {name: decision_columns, type: column_list, zone: analyst, required: true}
+  - {name: limits, type: entity_set, zone: analyst, required: true}
+  output: scalar
+  metric: {name: absolute error, direction: lower_is_better, unit: mmol/L/day}
+  acceptance: {kind: absolute_tolerance, tolerance: 1.0e-9, statement: Recover the discrete optimum to numerical precision.}
+  scoring: scalar_absolute_error
+  requires_reference_properties: *properties
+  supports_insufficient_evidence: true
+  split_kinds: [none]
+  implementation: scripts.execution_methods.constrained_maximum
+- id: effect-transfer
+  version: 1.0.0
+  objective: transfer
+  summary: Target minus source contrast of two arm means.
+  inputs:
+  - *unit
+  - {name: contrast_columns, type: column_list, zone: analyst, required: true}
+  - {name: strata, type: entity_set, zone: analyst, required: true}
+  - {name: arms, type: entity_set, zone: analyst, required: true}
+  output: scalar_contrast
+  metric: {name: absolute error, direction: lower_is_better, unit: g/L}
+  acceptance: {kind: absolute_tolerance, tolerance: 1.0e-9, statement: Recover the finite balanced contrast to numerical precision.}
+  scoring: scalar_absolute_error
+  requires_reference_properties: *properties
+  split_kinds: [none]
+  implementation: scripts.execution_methods.transfer_contrast
+- id: screen-ridge
+  version: 1.0.0
+  objective: prediction
+  summary: Standardize on training clones only and fit fixed-penalty ridge with an unpenalized intercept.
+  inputs:
+  - *unit
+  - {name: predictor_columns, type: column_list, zone: analyst, required: true}
+  - {name: target_column, type: column, zone: analyst, required: true, withheld_in_test: true}
+  - {name: penalty, type: number, zone: analyst, required: true}
+  - {name: split_column, type: column, zone: runner, required: true}
+  - {name: baseline, type: string, zone: runner, required: true}
+  - {name: precision_requirement, type: number, zone: runner, required: true}
+  output: scalar
+  metric: {name: test RMSE, direction: lower_is_better, unit: pg/cell/day}
+  acceptance:
+    kind: beats_baseline
+    baseline: training_target_mean
+    margin: 0.7
+    statement: Test RMSE strictly below the training mean baseline and Spearman at least the declared margin.
+  scoring: per_unit_rmse
+  precision_gate: true
+  supports_insufficient_evidence: true
+  requires_reference_properties: *properties
+  split_kinds: [grouped_holdout]
+  implementation: scripts.execution_methods.ridge_prediction
+bindings:
+- id: BIND-0005-sampling
+  instance: SQI-0005
+  evaluation: EVAL-0005
+  context: sampling
+  context_rationale: Sampling uncertainty around population bias on a separate noisy eight-lot fixture.
+  template: paired-bootstrap
+  template_version: 1.0.0
+  reference: REF-sampling-bias
+  dataset_ref: benchmarks/execution/lots.csv
+  parameters: {unit_key: lot, paired_columns: [inhouse, supplier], seed: 5005, draws: 4096}
+  design_status: executable-fixture
+- id: BIND-0010-primary
+  instance: SQI-0010
+  evaluation: EVAL-0010
+  context: primary
+  template: enriched-group
+  template_version: 1.0.0
+  reference: REF-enrichment
+  dataset_ref: synthetic/generated/SQI-0010.csv
+  parameters: {unit_key: run, group_endpoint: [lot, high_mannose], cutoff: 10}
+  design_status: executable-fixture
+- id: BIND-0011-primary
+  instance: SQI-0011
+  evaluation: EVAL-0011
+  context: primary
+  template: constrained-maximum
+  template_version: 1.0.0
+  reference: REF-optimum
+  dataset_ref: synthetic/generated/SQI-0011.csv
+  parameters: {unit_key: run, decision_columns: [rate, ammonia, viability, titer], limits: [2, 90, 2]}
+  design_status: executable-fixture
+- id: BIND-0012-primary
+  instance: SQI-0012
+  evaluation: EVAL-0012
+  context: primary
+  template: effect-transfer
+  template_version: 1.0.0
+  reference: REF-transfer
+  dataset_ref: synthetic/generated/SQI-0012.csv
+  parameters: {unit_key: run, contrast_columns: [scale, supplemented, titer], strata: ['2', '200'], arms: ['0', '1']}
+  design_status: executable-fixture
+- &screen
+  id: BIND-0122-primary
+  instance: SQI-0122
+  evaluation: EVAL-0122
+  context: primary
+  template: screen-ridge
+  template_version: 1.0.0
+  reference: REF-screen
+  dataset_ref: benchmarks/execution/clones.csv
+  parameters: &screen_inputs
+    unit_key: clone
+    predictor_columns: [early_vcd, early_qp]
+    target_column: harvest_qp
+    penalty: 1
+    split_column: split
+    baseline: training_target_mean
+    precision_requirement: 2
+  design_status: executable-fixture
+- <<: *screen
+  id: BIND-0122-resolution
+  context: resolution
+  context_rationale: Stress the scorer at a requested resolution finer than the simulated measurement noise.
+  parameters: {<<: *screen_inputs, precision_requirement: 0.05}

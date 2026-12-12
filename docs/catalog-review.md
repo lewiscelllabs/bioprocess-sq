@@ -7,6 +7,12 @@
 
 The Pages build generates a review manifest and an audience-cleared bundle from the deployed commit. The queue includes public SQs and SQIs across all five review statuses.
 
+Hosted review may show read-only links to provisional V1 contexts for matching
+SQIs. Follow the [revision and evidence guide](explorer-compatibility.md) when
+comparing those examples with a live evaluation. The links never set a review
+status. Pages opens local packets compared with another build for inspection
+only. Use the matching standalone build for historical review.
+
 Hosted review uses the manifest’s default Reviewer label for new drafts. GitHub records the submitting issue author, which intake uses as the reviewer of record. Hosted drafts store the UTC date and reviewer label as metadata. Saved progress preserves both values. Legacy hosted drafts with an empty or invalid date receive the current UTC date when imported.
 
 Use **Save progress** for incomplete work. To resume, load the matching catalog or packet and choose **Debug → Import draft JSON**. **Debug** also contains **Open review packet**, **Download draft JSON** and raw catalog source links for the open record. Offline builds show the file controls directly and continue to use the packet's assigned reviewers and editable decision dates.

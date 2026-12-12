@@ -19,6 +19,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from evaluation_contract import AnalystBundle
+import execution_methods
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,7 @@ class MethodResult:
     abstained: bool = False
     abstention_reason: str = ""
     note: str = ""
+    coefficients: list[float] | None = None
 
 
 def _design(rows, columns, unit_key) -> tuple[np.ndarray, list[str]]:
@@ -385,6 +387,11 @@ def candidate_cause_rubric(bundle: AnalystBundle) -> MethodResult:
 
 
 IMPLEMENTATIONS = {
+    **{f"scripts.execution_methods.{fn.__name__}": fn for fn in (
+        execution_methods.paired_interval, execution_methods.enriched_group,
+        execution_methods.constrained_maximum, execution_methods.transfer_contrast,
+        execution_methods.ridge_prediction,
+    )},
     "scripts.evaluation_templates.randomized_interval_contrast": randomized_interval_contrast,
     "scripts.evaluation_templates.candidate_cause_rubric": candidate_cause_rubric,
     "scripts.evaluation_templates.linear_forecast": linear_forecast,
