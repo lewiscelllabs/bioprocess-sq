@@ -21,7 +21,7 @@ from execution_plan import CLOCKS, DIRECTORY, REPORT, digest, plan, prepare, val
 from explorer_execution import projection
 from generate_benchmark_index import load_datasets
 from generate_catalog_explorer import build_index
-from run_evaluations import execute, invoke, score
+from run_evaluations import execute, invoke, predictive_metrics, score
 from transfer_reference import scale_interaction
 
 
@@ -70,6 +70,15 @@ class ExecutionTests(unittest.TestCase):
         bad = deepcopy(self.report)
         bad["records"][-1]["result"]["computational_pass"] = True
         self.assertFalse(validator.is_valid(bad))
+
+    def test_rank_ties_survive_machine_roundoff_without_rounding_rmse(self):
+        truth = {"a": 1., "b": 2., "c": 2., "d": 3.}
+        noisy = {**truth, "b": 2. + 1e-15, "c": 2. - 1e-15}
+        metrics = predictive_metrics(noisy, truth)
+        self.assertAlmostEqual(metrics["spearman"], 1.)
+        self.assertGreater(metrics["test_rmse"], 0.)
+        self.assertLess(predictive_metrics({**truth, "b": 2.001}, truth)["spearman"], 1.)
+        self.assertIsNone(predictive_metrics(dict.fromkeys(truth, 1.), truth)["spearman"])
 
     def test_interval_width_coverage_and_malformed_results(self):
         def interval(lo, hi):

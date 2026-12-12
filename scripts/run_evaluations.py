@@ -37,7 +37,8 @@ def invoke(method, bundle):
 
 
 def ranks(values):
-    """Midranks for tied outcomes on the small screening fixture."""
+    """Midranks at a fixed resolution, so BLAS roundoff cannot break ties."""
+    values = np.round(values, decimals=12)
     return np.array([(values < x).sum() + ((values == x).sum() + 1) / 2 for x in values])
 
 
@@ -50,8 +51,9 @@ def predictive_metrics(predictions, withheld):
     samples = rng.choice(squared, (RESAMPLING["draws"], len(units)))
     draws = np.sqrt(samples.mean(axis=1))
     rho = None
-    if np.ptp(y) and np.ptp(estimate):
-        rho = float(np.corrcoef(ranks(y), ranks(estimate))[0, 1])
+    y_rank, estimate_rank = ranks(y), ranks(estimate)
+    if np.ptp(y_rank) and np.ptp(estimate_rank):
+        rho = float(np.corrcoef(y_rank, estimate_rank)[0, 1])
     return {"test_rmse": float(np.sqrt(squared.mean())), "spearman": rho,
             "uncertainty": {**RESAMPLING, "method": "test-unit percentile RMSE",
                             "bounds": np.quantile(draws, [0.025, 0.975]).tolist(),

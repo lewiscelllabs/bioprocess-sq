@@ -88,7 +88,9 @@ the frozen instance.
   tuning or inner model selection. Standardized coefficients for VCD and qP
   were 0.539 and 4.322 pg/cell/day per training SD. They describe the fit.
   The primary criterion requires improvement over a training constant and
-  Spearman ≥0.7 per EVAL-0122. The two precision gates bracket the simulated
+  Spearman ≥0.7 per EVAL-0122. Rank both vectors using midranks at 12
+  decimal places to preserve ties across BLAS implementations. Compute
+  RMSE on unrounded predictions. Constant ranks yield an undefined correlation. The two precision gates bracket the simulated
   noise scale. Training RMSE 0.520 clears the coarse gate and exceeds the
   stricter one. Rejection cannot satisfy a negative intended to test abstention.
 - Prediction uncertainty uses 4,096 paired prediction–label resamples of whole
