@@ -1,0 +1,78 @@
+schema_version: 0.1.0-design
+status: provisional-design
+scope: CHO mock antibody desktop diagnostic
+sources:
+  targeted_igg: https://doi.org/10.1002/btpr.3433
+  single_copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC7058118/
+  cys_multiomics: https://doi.org/10.1002/biot.201900565
+  lactate_shift: https://pmc.ncbi.nlm.nih.gov/articles/PMC7320070/
+  aggregation_mode: https://pmc.ncbi.nlm.nih.gov/articles/PMC7538420/
+observational_anchors:
+  copy_number_plateau:
+    range: [4, 5]
+    unit: integrated_gene_copies
+    basis: literature_supported
+    source: targeted_igg
+    context: Plateau in one targeted-integration test for mRNA and titer. The diagnostic saturation constant is separate.
+  selected_single_copy_qp:
+    range: [18, 29]
+    unit: pg/cell/day
+    basis: literature_supported
+    source: single_copy
+    context: Three selected high producers. Selection prevents using these as population bounds.
+  cys_perturbation:
+    range: [-15, 20]
+    unit: percent_change_from_control
+    basis: literature_supported
+    source: cys_multiomics
+    context: Low and high experimental feed arms in one clone with one product; not a distribution or safety window.
+qualitative_anchors:
+  signed_lactate_flux: lactate_shift
+  stress_and_glycan_change: cys_multiomics
+  intracellular_stress_and_aggregates: aggregation_mode
+  context_dependent_gene_ratio: targeted_igg
+diagnostic_parameters:
+  initial_volume: {value: 1.0, range: [1.0, 1.0], unit: L, basis: illustrative}
+  initial_vcd: {value: 0.8, range: [0.4, 1.2], unit: billion_cell/L, basis: illustrative}
+  initial_dead_density: {value: 0.02, range: [0, 0.10], unit: billion_cell/L, basis: illustrative}
+  initial_glucose: {value: 8.0, range: [4, 12], unit: mmol/L, basis: illustrative}
+  initial_lactate: {value: 0, range: [0, 2], unit: mmol/L, basis: illustrative}
+  initial_rna: {value: 0.70, range: [0.20, 1.2], unit: relative, basis: illustrative}
+  initial_protein: {value: 0.70, range: [0.20, 1.2], unit: relative, basis: illustrative}
+  growth_max: {value: 0.03, range: [0.016, 0.04], unit: 1/h, basis: illustrative}
+  glucose_half_saturation: {value: 1.0, range: [0.5, 2], unit: mmol/L, basis: illustrative}
+  death_base: {value: 0.002, range: [0.001, 0.006], unit: 1/h, basis: illustrative}
+  death_stress: {value: 0.010, range: [0.003, 0.020], unit: 1/h, basis: illustrative}
+  glucose_use: {value: 0.31, range: [0.15, 0.45], unit: mmol/billion_cell/h, basis: illustrative}
+  lactate_yield: {value: 1.45, range: [0.8, 1.8], unit: mmol/mmol, basis: illustrative}
+  lactate_use: {value: 0.09, range: [0, 0.2], unit: mmol/billion_cell/h, basis: illustrative}
+  flux_switch: {value: 3.0, range: [1, 4], unit: mmol/L, basis: illustrative}
+  copy_mean: {value: 2.0, range: [1, 6], unit: copy/cell, basis: illustrative}
+  copy_half_saturation: {value: 1.2, range: [0.6, 3], unit: copy/cell, basis: illustrative}
+  rna_tau: {value: 6.0, range: [3, 15], unit: h, basis: illustrative}
+  protein_tau: {value: 12.0, range: [6, 24], unit: h, basis: illustrative}
+  qp_ceiling: {value: 1.2, range: [0.5, 1.8], unit: pg/cell/h, basis: illustrative}
+  aggregate_baseline: {value: 0.02, range: [0.01, 0.05], unit: fraction, basis: illustrative}
+  aggregate_stress: {value: 0.10, range: [0, 0.18], unit: fraction, basis: illustrative}
+  glucose_feed_level: {value: 30, range: [15, 40], unit: mmol/L, basis: illustrative}
+  feed_volume: {value: 0.15, range: [0.10, 0.2], unit: L, basis: illustrative}
+  sample_volume: {value: 0.02, range: [0.01, 0.04], unit: L, basis: illustrative}
+  feed_hour: {value: 24, range: [24, 24], unit: h, basis: illustrative}
+  sample_hour: {value: 48, range: [48, 48], unit: h, basis: illustrative}
+  final_hour: {value: 72, range: [72, 72], unit: h, basis: illustrative}
+  step_hours: {value: 0.25, range: [0.125, 0.5], unit: h, basis: illustrative}
+proposed_observation_parameters:
+  site_log_sd: {range: [0, 0.25], unit: log_ratio, distribution: normal_log_effect, basis: illustrative}
+  clone_log_sd: {range: [0.05, 0.35], unit: log_ratio, distribution: normal_log_effect, basis: illustrative}
+  passage_drift_log_sd: {range: [0, 0.10], unit: log_ratio_per_transition, distribution: normal_log_increment, basis: illustrative}
+  batch_log_sd: {range: [0, 0.20], unit: log_ratio, distribution: normal_log_effect, basis: illustrative}
+  shared_sample_log_sd: {range: [0, 0.12], unit: log_ratio, distribution: normal_log_effect, basis: illustrative}
+  continuous_assay_log_sd: {range: [0.01, 0.25], unit: log_ratio, distribution: log_normal_residual, basis: illustrative}
+  rna_nb_size: {range: [3, 100], unit: dimensionless, distribution: negative_binomial_size, basis: illustrative}
+  quality_pseudocount_total: {range: [100, 10000], unit: dimensionless, distribution: multinomial_count, basis: illustrative}
+  assay_delay: {range: [0, 72], unit: h, distribution: bounded_by_assay, basis: illustrative}
+  assay_miss_probability: {range: [0, 0.2], unit: fraction, distribution: bernoulli, basis: illustrative}
+  stress_dropout_log_odds_ratio: {range: [0, 2], unit: log_odds_per_stress_fraction, distribution: logistic_weight, basis: illustrative}
+calibration_status:
+  fitted_parameters: []
+  note: Literature observations anchor plausibility and context only. No numerical parameters were fitted to experimental data.
