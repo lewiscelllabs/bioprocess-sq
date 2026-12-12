@@ -671,3 +671,59 @@ review:
   patterns: Question patterns
   pair-help: Complete both fields if you record an equivalence decision for this pair.
   pair-rationale: Equivalence rationale
+qualification:
+  title: Scientific qualification evidence
+  pending: Pending
+  scoped: Qualified for stated scope
+  limited: Qualified with limitations
+  unsuitable: Unsuitable
+  approved: Approved
+  rejected: Rejected
+  design: Experimental design
+  units: Independent experimental units
+  adequacy: Statistical adequacy
+  target: Target, context and contrast
+  assay: Units and assay validity
+  assignment: Controls and assignment
+  timing: Timing and censoring
+  confounding: Confounding
+  representativeness: Representativeness and shift
+  leakage: Leakage safeguards
+  correctness: Reference correctness
+  independence: Computational independence
+  identifiability: Estimand identifiability
+  supported: Supported
+  partial: Partially supported
+  unsupported: Unsupported
+  inapplicable: Inapplicable
+  stale: Stale evidence
+  stale-help: The pinned dataset, SQI or evaluation differs from the current view.
+  record-summary:
+    text: "{id} r{revision} · {status}"
+    parameters:
+      id: text
+      revision: number
+      status: text
+  versions: Dataset, SQI and evaluation fingerprints
+  scope: Intended scope
+  estimand: Estimand
+  expected: Expected result type
+  insufficient-evidence: Insufficient evidence
+  value: Estimate or observed value
+  advisory: Provisional scientific assessment
+  human: Human scientific review
+  rationale: Rationale
+  criteria: Review criteria
+  evidence: Evidence
+  uncertainty: Uncertainty
+  diagnostics: Observed diagnostic counts
+  constraints: Declared diagnostic constraints
+  sources: Evidence provenance
+  coverage:
+    text: Qualification pilot evidence covers {sq}/{totalSq} SQs and {sqi}/{totalSqi} SQIs at V1 pin {pin}.
+    parameters:
+      sq: number
+      sqi: number
+      totalSq: number
+      totalSqi: number
+      pin: text
