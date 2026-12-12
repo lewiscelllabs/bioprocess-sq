@@ -14,8 +14,8 @@ datasets:
       description: Viable-cell density
       unit: 10^6 cells/mL
   title: CHO growth and productivity — peak viable-cell density
-  description: Daily growth, titer and viability measurements in the synthetic CHO
-    run R01. The evaluation finds its peak viable-cell density.
+  description: Daily growth, titer and viability measurements in the synthetic CHO run R01. The evaluation
+    finds its peak viable-cell density.
   families:
   - Culture kinetics
   design: Longitudinal synthetic fed-batch
@@ -36,8 +36,8 @@ datasets:
       description: Product titer
       unit: g/L
   title: Product titer at harvest
-  description: A daily culture profile with a marked harvest row tests extraction
-    of mAb A titer at harvest.
+  description: A daily culture profile with a marked harvest row tests extraction of mAb A titer at
+    harvest.
   families:
   - Culture kinetics
   design: Longitudinal profile with a harvest flag
@@ -58,8 +58,8 @@ datasets:
       description: Cell viability
       unit: '%'
   title: Cell viability at harvest
-  description: A daily culture profile with a marked harvest row tests extraction
-    of viability at harvest.
+  description: A daily culture profile with a marked harvest row tests extraction of viability at
+    harvest.
   families:
   - Culture kinetics
   design: Longitudinal profile with a harvest flag
@@ -74,8 +74,8 @@ datasets:
   group_keys:
   - zinc
   title: Zinc intervention and product titer
-  description: Titer across controlled zinc levels in a balanced synthetic run design
-    tests slope recovery.
+  description: Titer across controlled zinc levels in a balanced synthetic run design tests slope
+    recovery.
   families:
   - Media and feed interventions
   design: Balanced controlled intervention
@@ -91,8 +91,8 @@ datasets:
   distribution: public
   unit_key: lot
   title: Paired zinc assay results by medium lot
-  description: Supplier and in-house readings are paired within each lot to test recovery
-    of a method offset.
+  description: Supplier and in-house readings are paired within each lot to test recovery of a method
+    offset.
   families:
   - Process variability and transfer
   - Media and feed interventions
@@ -112,8 +112,8 @@ datasets:
   - zinc
   - glucosamine
   title: Zinc–glucosamine interaction on galactosylation
-  description: Run-level galactosylation across a balanced two-factor synthetic design
-    tests recovery of an interaction contrast.
+  description: Run-level galactosylation across a balanced two-factor synthetic design tests recovery
+    of an interaction contrast.
   families:
   - Media and feed interventions
   - Product quality
@@ -132,8 +132,8 @@ datasets:
   group_keys:
   - feed_rate
   title: Feed-rate association with ammonia
-  description: Run-level ammonia observations at several feed rates test recovery
-    of an association slope.
+  description: Run-level ammonia observations at several feed rates test recovery of an association
+    slope.
   families:
   - Media and feed interventions
   design: Fixed-background comparison across feed rates
@@ -151,8 +151,8 @@ datasets:
   group_keys:
   - split
   title: Early lactate measurements for day-5 forecasting
-  description: One row per run records early lactate values and a later reference
-    outcome for a disjoint train/test comparison.
+  description: One row per run records early lactate values and a later reference outcome for a disjoint
+    train/test comparison.
   families:
   - Forecasting and prediction
   - Culture kinetics
@@ -173,8 +173,7 @@ datasets:
   group_keys:
   - split
   title: Early lactate and harvest high-mannose prediction
-  description: Day-5 lactate and a held-out harvest label test prediction of a product
-    quality endpoint.
+  description: Day-5 lactate and a held-out harvest label test prediction of a product quality endpoint.
   families:
   - Forecasting and prediction
   - Product quality
@@ -195,8 +194,8 @@ datasets:
   group_keys:
   - lot
   title: High-mannose excursions by lot
-  description: Matched synthetic runs across lots test identification of the lot with
-    the greatest threshold exceedance frequency.
+  description: Matched synthetic runs across lots test identification of the lot with the greatest
+    threshold exceedance frequency.
   families:
   - Product quality
   - Process variability and transfer
@@ -215,8 +214,8 @@ datasets:
   group_keys:
   - rate
   title: Feed-rate selection under ammonia, viability and titer constraints
-  description: Run-level endpoints from tested feed rates support a bounded selection
-    test under three outcome constraints.
+  description: Run-level endpoints from tested feed rates support a bounded selection test under three
+    outcome constraints.
   families:
   - Media and feed interventions
   design: Replicated synthetic rate groups
@@ -235,8 +234,8 @@ datasets:
   - scale
   - supplemented
   title: Supplement response across culture scales
-  description: Titer values for supplemented and unsupplemented runs across two scales
-    test a difference-in-differences contrast.
+  description: Titer values for supplemented and unsupplemented runs across two scales test a difference-in-differences
+    contrast.
   families:
   - Process variability and transfer
   - Media and feed interventions
@@ -255,8 +254,7 @@ datasets:
   group_keys:
   - split
   title: Early viable-cell density for day-10 forecasting
-  description: One row per run records early and later VCD with disjoint training
-    and test runs.
+  description: One row per run records early and later VCD with disjoint training and test runs.
   families:
   - Forecasting and prediction
   - Culture kinetics
@@ -282,8 +280,8 @@ datasets:
     vcd:
       description: Viable-cell density
   title: Atypical growth trajectory against reference runs
-  description: Aligned daily VCD profiles compare an atypical run with matched successful
-    runs to test deviation detection.
+  description: Aligned daily VCD profiles compare an atypical run with matched successful runs to
+    test deviation detection.
   families:
   - Process deviations and RCA
   - Culture kinetics
@@ -322,8 +320,8 @@ datasets:
     vcd:
       description: Viable-cell density
   title: Maximum net growth rate from viable-cell density
-  description: Daily positive VCD values test calculation of the largest interval-specific
-    log growth rate.
+  description: Daily positive VCD values test calculation of the largest interval-specific log growth
+    rate.
   families:
   - Culture kinetics
   design: Longitudinal batch profile
@@ -361,8 +359,7 @@ datasets:
     vcd:
       description: Viable-cell density
   title: Net growth rate over a batch window
-  description: VCD observations across a batch interval test end-to-end log growth
-    rate.
+  description: VCD observations across a batch interval test end-to-end log growth rate.
   families:
   - Culture kinetics
   design: Longitudinal batch profile
@@ -382,8 +379,8 @@ datasets:
       description: Cell viability
       unit: '%'
   title: Viability threshold crossing
-  description: A viability profile tests timing of a downward crossing of the specified
-    viability threshold.
+  description: A viability profile tests timing of a downward crossing of the specified viability
+    threshold.
   families:
   - Culture kinetics
   design: Longitudinal threshold-crossing profile
@@ -403,8 +400,8 @@ datasets:
       description: Glucose
       unit: mM
   title: Glucose depletion threshold timing
-  description: A glucose profile tests interpolated timing of the first downward crossing
-    of the declared concentration threshold.
+  description: A glucose profile tests interpolated timing of the first downward crossing of the declared
+    concentration threshold.
   families:
   - Culture kinetics
   design: Longitudinal threshold-crossing profile
@@ -423,8 +420,7 @@ datasets:
     lactate:
       description: Lactate
   title: Lactate production-to-consumption transition
-  description: Daily lactate values test detection of a direction change in the lactate
-    profile.
+  description: Daily lactate values test detection of a direction change in the lactate profile.
   families:
   - Culture kinetics
   design: Longitudinal batch profile
@@ -443,8 +439,7 @@ datasets:
     titer:
       description: Product titer
   title: Time of peak mAb A titer
-  description: A daily titer profile tests extraction of the time of its observed
-    maximum.
+  description: A daily titer profile tests extraction of the time of its observed maximum.
   families:
   - Culture kinetics
   design: Longitudinal profile
@@ -463,8 +458,8 @@ datasets:
     titer:
       description: Product titer
   title: Volumetric productivity over a batch window
-  description: Titer over a constant-volume batch interval tests the calculation of
-    average volumetric productivity.
+  description: Titer over a constant-volume batch interval tests the calculation of average volumetric
+    productivity.
   families:
   - Culture kinetics
   design: Longitudinal batch profile
@@ -476,8 +471,8 @@ datasets:
   source_type: synthetic
   distribution: public
   title: Paired culture and permeate cell concentrations
-  description: A paired sample from perfusion run R01 tests calculation of cell retention
-    from culture and permeate concentrations.
+  description: A paired sample from perfusion run R01 tests calculation of cell retention from culture
+    and permeate concentrations.
   families:
   - Perfusion and retention
   design: Single paired perfusion observation
@@ -499,11 +494,37 @@ datasets:
     titer:
       description: Product titer
   title: Maximum observed product titer
-  description: A daily titer profile tests extraction of the maximum observed product
-    titer.
+  description: A daily titer profile tests extraction of the maximum observed product titer.
   families:
   - Culture kinetics
   design: Longitudinal profile
   dataset_type: computational-fixture
   featured_variable: titer
+  qualification_status: Unqualified computational fixture
+- id: fixture-censored-forecast
+  path: benchmarks/evaluation/fixtures/censored-forecast/runs.csv
+  source_type: synthetic
+  distribution: public
+  unit_key: run
+  variables:
+    day0_lactate:
+      description: Lactate at the forecast origin
+      unit: mM
+    day3_lactate:
+      description: Lactate on day 3
+      unit: mM
+    day5_lactate:
+      description: Lactate on day 5, the forecast target
+      unit: mM
+  title: Lactate forecast control with an independent accumulation rate
+  description: 'A purpose-built forecast control. The accumulation rate is drawn independently of
+    the origin-time level, so a context permitting the origin observation alone does not determine
+    the day-5 target, while a context permitting day 0 and day 3 determines it exactly. Replaces a
+    control that #233 showed was recoverable from the origin observation alone. Simple arithmetic,
+    not a process model.'
+  families:
+  - Culture kinetics
+  design: Cross-sectional synthetic runs with a frozen train/test partition
+  dataset_type: computational-fixture
+  featured_variable: day5_lactate
   qualification_status: Unqualified computational fixture

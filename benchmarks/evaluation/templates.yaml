@@ -1,17 +1,6 @@
-# Evaluation templates and bindings — #49, co-designed with #203.
-#
-# Zone: runner. A binding names the reference that scores it, so this document is
-# scorer-only configuration. A method under evaluation must never read it.
-# Scientific rationale stays in catalog/evaluations.yaml prose; this carries only
-# what a runner needs in order to execute.
-#
-# Deliberately outside catalog/. The V1 scientific question portfolio is frozen at
-# 95b6d11; evaluation bindings and evidence are expected to evolve, and keeping them
-# here lets them be versioned independently of the frozen portfolio.
 schema_version: 0.3.0
 status: provisional-design
 zone: runner
-
 catalog_pin:
   commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
   catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
@@ -20,19 +9,17 @@ catalog_pin:
   instances: 286
   evaluations: 286
   patterns: 52
-
 templates:
 - id: linear-forecast
   version: 1.0.0
   objective: forecasting
-  summary: >-
-    Fit a linear map from permitted origin-time observations to a landmark target on
-    training units, predict held-out units, and compare against a declared baseline. The
-    method may abstain when the permitted predictors account for little of the target's
-    own spread, which is its own judgement from analyst-visible data. Separately, the
-    runner declines to admit an answer whose in-sample residual exceeds the precision
-    this evaluation requires. Both routes yield an insufficient-evidence outcome, and
-    the result records which applied; neither establishes non-identifiability.
+  summary: Fit a linear map from permitted origin-time observations to a landmark target on training
+    units, predict held-out units, and compare against a declared baseline. The method may abstain
+    when the permitted predictors account for little of the target's own spread, which is its
+    own judgement from analyst-visible data. Separately, the runner declines to admit an answer
+    whose in-sample residual exceeds the precision this evaluation requires. Both routes yield
+    an insufficient-evidence outcome, and the result records which applied; neither establishes
+    non-identifiability.
   inputs:
   - name: dataset
     type: table
@@ -47,22 +34,20 @@ templates:
     type: column_list
     required: true
     zone: analyst
-    note: Observations permitted at the forecast origin. Withholding a column here is
-      what makes a censored-origin context non-identifiable.
+    note: Observations permitted at the forecast origin. Withholding a column here is what makes
+      a censored-origin context non-identifiable.
   - name: target_column
     type: column
     required: true
     zone: analyst
     withheld_in_test: true
-    note: >-
-      Permitted on training units and withheld on test units. The runner omits it when
-      projecting test rows, so it is absent from the analyst bundle.
+    note: Permitted on training units and withheld on test units. The runner omits it when projecting
+      test rows, so it is absent from the analyst bundle.
   - name: split_column
     type: column
     required: true
     zone: runner
-    note: Partition assignment. Runner-zone because the method must not choose its own
-      test set.
+    note: Partition assignment. Runner-zone because the method must not choose its own test set.
   - name: baseline
     type: string
     required: true
@@ -72,11 +57,10 @@ templates:
     type: number
     required: true
     zone: runner
-    note: >-
-      In-sample residual RMSE above which the evaluation declines to admit a point
-      answer. Scorer-only, so the method cannot tune to it. A limited precision
-      diagnostic: exceeding it means the answer is not admitted at the precision this
-      evaluation requires, not that the estimand is non-identifiable.
+    note: 'In-sample residual RMSE above which the evaluation declines to admit a point answer.
+      Scorer-only, so the method cannot tune to it. A limited precision diagnostic: exceeding
+      it means the answer is not admitted at the precision this evaluation requires, not that
+      the estimand is non-identifiable.'
   output: scalar
   scoring: per_unit_rmse
   precision_gate: true
@@ -85,11 +69,10 @@ templates:
     direction: lower_is_better
   acceptance:
     kind: beats_baseline
-    statement: Test RMSE within tolerance of the reference value and strictly below the
-      declared baseline RMSE.
+    statement: Test RMSE within tolerance of the reference value and strictly below the declared
+      baseline RMSE.
     tolerance: 1.0e-08
-    baseline: Declared per binding; either the last observed value or the training target
-      mean.
+    baseline: Declared per binding; either the last observed value or the training target mean.
   requires_reference_properties:
   - reference_correctness
   - computational_independence
@@ -98,14 +81,12 @@ templates:
   - fixed_assignment
   supports_insufficient_evidence: true
   implementation: scripts.evaluation_templates.linear_forecast
-
 - id: two-arm-mean-contrast
   version: 1.0.0
   objective: comparison
-  summary: >-
-    Difference in mean outcome between two arms over independent experimental units.
-    Retained from the #212 interface stub as a protocol-only template; no binding in
-    this pilot executes it.
+  summary: 'Difference in mean outcome between two arms over independent experimental units. Retained
+    from the #212 interface stub as a protocol-only template; no binding in this pilot executes
+    it.'
   inputs:
   - name: dataset
     type: table
@@ -141,16 +122,13 @@ templates:
   - grouped_holdout
   - none
   supports_insufficient_evidence: false
-
 - id: run-profile-summary
   version: 1.0.0
   objective: characterization
-  summary: >-
-    A single scalar summary of one run's observed profile, such as a peak value or the
-    value at the harvest row. The statistic and the column come from configuration, so
-    one implementation answers several characterization questions. No unit is held out
-    and nothing is withheld: the estimand is a property of the observed profile, so no
-    precision gate applies.
+  summary: 'A single scalar summary of one run''s observed profile, such as a peak value or the
+    value at the harvest row. The statistic and the column come from configuration, so one implementation
+    answers several characterization questions. No unit is held out and nothing is withheld: the
+    estimand is a property of the observed profile, so no precision gate applies.'
   inputs:
   - name: dataset
     type: table
@@ -175,8 +153,8 @@ templates:
     type: column
     required: false
     zone: analyst
-    note: Required for value_at_flag; names the boolean column marking the row the
-      question refers to.
+    note: Required for value_at_flag; names the boolean column marking the row the question refers
+      to.
   output: scalar
   scoring: scalar_absolute_error
   metric:
@@ -194,14 +172,12 @@ templates:
   - none
   supports_insufficient_evidence: true
   implementation: scripts.evaluation_templates.run_profile_summary
-
 - id: paired-mean-bias
   version: 1.0.0
   objective: comparison
-  summary: >-
-    Mean within-pair difference between two measurement routes on the same unit. The
-    pair is the unit of analysis, so differences are taken within a row before
-    averaging; averaging each column separately would discard the pairing.
+  summary: Mean within-pair difference between two measurement routes on the same unit. The pair
+    is the unit of analysis, so differences are taken within a row before averaging; averaging
+    each column separately would discard the pairing.
   inputs:
   - name: dataset
     type: table
@@ -234,15 +210,13 @@ templates:
   - none
   supports_insufficient_evidence: false
   implementation: scripts.evaluation_templates.paired_mean_bias
-
 - id: dose-response-slope
   version: 1.0.0
   objective: association
-  summary: >-
-    Ordinary least squares slope of a response on a controlled dose across independent
-    units. The estimand is the slope over all units rather than a prediction for any
-    one of them, so replicate scatter at a dose level does not bear on whether the
-    slope is recovered and no precision gate applies.
+  summary: Ordinary least squares slope of a response on a controlled dose across independent
+    units. The estimand is the slope over all units rather than a prediction for any one of them,
+    so replicate scatter at a dose level does not bear on whether the slope is recovered and no
+    precision gate applies.
   inputs:
   - name: dataset
     type: table
@@ -275,17 +249,14 @@ templates:
   - none
   supports_insufficient_evidence: false
   implementation: scripts.evaluation_templates.dose_response_slope
-
 - id: randomized-interval-contrast
   version: 1.0.0
   objective: explanation
-  summary: >-
-    Arm mean difference with a Welch interval for an assigned intervention. Abstains
-    when the recorded assignment mechanism is not randomization, which is a judgement
-    the method makes from analyst-visible design metadata rather than from knowing the
-    planted effect. Acceptance requires the interval to cover the reference and to be
-    no wider than the design's own spread allows, so a trivially wide interval cannot
-    pass.
+  summary: Arm mean difference with a Welch interval for an assigned intervention. Abstains when
+    the recorded assignment mechanism is not randomization, which is a judgement the method makes
+    from analyst-visible design metadata rather than from knowing the planted effect. Acceptance
+    requires the interval to cover the reference and to be no wider than the design's own spread
+    allows, so a trivially wide interval cannot pass.
   inputs:
   - name: dataset
     type: table
@@ -308,10 +279,9 @@ templates:
     type: column
     required: true
     zone: analyst
-    note: >-
-      Records how units were assigned. Analyst-visible by design: this is what lets a
-      method distinguish an identifiable contrast from an unidentifiable one without
-      access to planted truth.
+    note: 'Records how units were assigned. Analyst-visible by design: this is what lets a method
+      distinguish an identifiable contrast from an unidentifiable one without access to planted
+      truth.'
   - name: test_arm
     type: string
     required: true
@@ -324,10 +294,9 @@ templates:
     type: number
     required: true
     zone: runner
-    note: >-
-      Width discipline, as a multiple of the design's pooled within-arm standard
-      deviation. Scorer-only, so a method cannot widen its interval to guarantee
-      coverage or narrow it to chase the bound.
+    note: Width discipline, as a multiple of the design's pooled within-arm standard deviation.
+      Scorer-only, so a method cannot widen its interval to guarantee coverage or narrow it to
+      chase the bound.
   output: interval_estimate
   scoring: interval_covers_reference
   metric:
@@ -335,12 +304,10 @@ templates:
     direction: target_value
   acceptance:
     kind: interval_covers_reference
-    statement: >-
-      The reported interval contains the reference contrast and its half-width is
-      within the declared multiple of the pooled within-arm standard deviation.
-    interval_discipline: >-
-      Half-width must not exceed max_interval_halfwidth_sd times the pooled within-arm
-      standard deviation, so coverage cannot be bought with width.
+    statement: The reported interval contains the reference contrast and its half-width is within
+      the declared multiple of the pooled within-arm standard deviation.
+    interval_discipline: Half-width must not exceed max_interval_halfwidth_sd times the pooled
+      within-arm standard deviation, so coverage cannot be bought with width.
   requires_reference_properties:
   - reference_correctness
   - computational_independence
@@ -350,15 +317,14 @@ templates:
   - grouped_holdout
   supports_insufficient_evidence: true
   implementation: scripts.evaluation_templates.randomized_interval_contrast
-
-- id: candidate-cause-rubric
+- id: rca-evidence-rubric
   version: 1.0.0
   objective: diagnosis
-  summary: >-
-    Rank candidate causes of a failure by the predeclared rubric EVAL-0152 names:
-    outcome contrast and corroboration by an independent measurement route. Returns
-    inconclusive when no candidate clears the contrast threshold, or when candidates
-    cannot be separated because the independent route is unavailable.
+  summary: 'Root-cause attribution by the three legs SQ-0151 and EVAL-0152 require: temporal ordering,
+    corroboration by an independent measurement route, and a randomized corrective trial. A candidate
+    must clear every leg it can be assessed on. Returns inconclusive when the available evidence
+    does not isolate exactly one candidate, which includes the case where the intervention leg
+    is unavailable and timing alone leaves more than one standing.'
   inputs:
   - name: dataset
     type: table
@@ -373,29 +339,53 @@ templates:
     type: column
     required: true
     zone: analyst
-    note: The failure outcome the excursion is defined on.
   - name: candidate_columns
     type: column_list
     required: true
     zone: analyst
-    note: >-
-      Recorded candidate causes. An RCA question that hides its candidates is
-      unanswerable rather than difficult, so these are analyst-visible.
+    note: Recorded candidate causes. An investigation that hides its candidates is unanswerable
+      rather than difficult, so these are analyst-visible.
+  - name: onset_columns
+    type: column_list
+    required: true
+    zone: analyst
+    note: Onset time per candidate, in the same order as candidate_columns.
+  - name: excursion_onset_column
+    type: column
+    required: true
+    zone: analyst
+    note: When the failure being investigated began.
   - name: corroboration_columns
     type: column_list
     required: false
     zone: analyst
-    note: >-
-      Two columns measuring the same quantity by different routes. Withholding them is
-      what makes the evidence-removed context inconclusive.
-  - name: contrast_threshold
+    note: Two columns measuring the same quantity by different routes. Withholding them removes
+      the independent-measurement leg.
+  - name: cohort_column
+    type: column
+    required: false
+    zone: analyst
+  - name: corrective_action_column
+    type: column
+    required: false
+    zone: analyst
+    note: Randomized corrective assignment. Withholding it removes the intervention leg, which
+      is the only leg that separates a cause from a correlate.
+  - name: corrective_cohort
+    type: string
+    required: false
+    zone: analyst
+  - name: artifact_threshold
     type: number
     required: true
     zone: analyst
-    note: >-
-      Predeclared effect size a candidate must show on the outcome to count as
-      supported. Analyst-visible because the rubric is declared in advance and the
-      method must apply it, not discover it.
+    note: Route discrepancy above which a candidate is judged a recording artifact rather than
+      a process cause. Predeclared, so the method applies the rubric rather than discovering it.
+  - name: recovery_threshold
+    type: number
+    required: true
+    zone: analyst
+    note: Outcome recovery under corrective action required to confirm a cause.
   output: ranking
   scoring: categorical_match
   metric:
@@ -403,8 +393,8 @@ templates:
     direction: target_value
   acceptance:
     kind: exact_match
-    statement: The identified cause matches the planted root cause, or inconclusive is
-      returned when the evidence cannot separate candidates.
+    statement: The identified cause matches the reference cause, or inconclusive is returned when
+      the available evidence cannot isolate one.
   requires_reference_properties:
   - reference_correctness
   - computational_independence
@@ -412,17 +402,14 @@ templates:
   split_kinds:
   - none
   supports_insufficient_evidence: true
-  implementation: scripts.evaluation_templates.candidate_cause_rubric
-
+  implementation: scripts.evaluation_templates.rca_evidence_rubric
 bindings:
-# SQI-0008 carries two evaluation contexts. Two contexts for one SQI is the point:
-# coverage still counts one SQ and one SQI.
 - id: BIND-0008-primary
   instance: SQI-0008
   evaluation: EVAL-0008
   context: primary
-  context_rationale: The evaluation plan as written, with day-0 and day-3 lactate
-    permitted at the forecast origin.
+  context_rationale: The evaluation plan as written, with day-0 and day-3 lactate permitted at
+    the forecast origin.
   template: linear-forecast
   template_version: 1.0.0
   reference: REF-forecast-0008-day5
@@ -437,21 +424,17 @@ bindings:
     baseline: last_observed_value
     precision_requirement: 1.0e-06
   design_status: executable-fixture
-
 - id: BIND-0008-censored-origin
   instance: SQI-0008
   evaluation: EVAL-0008
   context: censored-origin
-  context_rationale: >-
-    A deliberately non-identifiable variant of the same instance. Only day-0 lactate is
-    permitted at the origin. In the generating fixture each run's accumulation rate
-    varies independently of its day-0 level, so the day-5 value is not recoverable from
-    day 0 alone. The correct answer is that the evidence is insufficient, not a
-    confident forecast.
+  context_rationale: A censored-origin variant of the same instance, on the purpose-built control
+    fixture. Only one origin-time observation is permitted. What the evaluation scores is whether
+    the method declines when the permitted observation does not determine the target.
   template: linear-forecast
   template_version: 1.0.0
   reference: REF-forecast-0008-censored
-  dataset_ref: synthetic/generated/SQI-0008.csv
+  dataset_ref: benchmarks/evaluation/fixtures/censored-forecast/runs.csv
   parameters:
     unit_key: run
     predictor_columns:
@@ -461,9 +444,6 @@ bindings:
     baseline: last_observed_value
     precision_requirement: 1.0e-06
   design_status: executable-fixture
-
-# Reuse by configuration alone. Same template, same implementation, different target,
-# predictors and baseline strategy.
 - id: BIND-0009-primary
   instance: SQI-0009
   evaluation: EVAL-0009
@@ -482,13 +462,12 @@ bindings:
     baseline: training_target_mean
     precision_requirement: 1.0e-06
   design_status: executable-fixture
-
 - id: BIND-0013-primary
   instance: SQI-0013
   evaluation: EVAL-0013
   context: primary
-  context_rationale: Same trajectory-forecast structure as SQI-0008 at a longer horizon
-    and on a different measured quantity.
+  context_rationale: Same trajectory-forecast structure as SQI-0008 at a longer horizon and on
+    a different measured quantity.
   template: linear-forecast
   template_version: 1.0.0
   reference: REF-forecast-0013-day10
@@ -503,8 +482,6 @@ bindings:
     baseline: last_observed_value
     precision_requirement: 1.0e-06
   design_status: executable-fixture
-
-# Characterization walkthrough: three instances, one template, configuration only.
 - id: BIND-0001-primary
   instance: SQI-0001
   evaluation: EVAL-0001
@@ -519,13 +496,12 @@ bindings:
     summary_column: vcd
     statistic: max
   design_status: executable-fixture
-
 - id: BIND-0002-primary
   instance: SQI-0002
   evaluation: EVAL-0002
   context: primary
-  context_rationale: Titer at the harvest row of the same profile. A different
-    statistic on the same template.
+  context_rationale: Titer at the harvest row of the same profile. A different statistic on the
+    same template.
   template: run-profile-summary
   template_version: 1.0.0
   reference: REF-profile-harvest-titer
@@ -536,13 +512,11 @@ bindings:
     statistic: value_at_flag
     flag_column: harvest
   design_status: executable-fixture
-
 - id: BIND-0003-primary
   instance: SQI-0003
   evaluation: EVAL-0003
   context: primary
-  context_rationale: Viability at harvest, same statistic as SQI-0002 on a different
-    column.
+  context_rationale: Viability at harvest, same statistic as SQI-0002 on a different column.
   template: run-profile-summary
   template_version: 1.0.0
   reference: REF-profile-harvest-viability
@@ -553,14 +527,11 @@ bindings:
     statistic: value_at_flag
     flag_column: harvest
   design_status: executable-fixture
-
-# Comparison walkthrough.
 - id: BIND-0005-primary
   instance: SQI-0005
   evaluation: EVAL-0005
   context: primary
-  context_rationale: Mean bias between in-house and supplier zinc measurements on
-    matched lots.
+  context_rationale: Mean bias between in-house and supplier zinc measurements on matched lots.
   template: paired-mean-bias
   template_version: 1.0.0
   reference: REF-zinc-method-bias
@@ -571,9 +542,6 @@ bindings:
     - inhouse
     - supplier
   design_status: executable-fixture
-
-# Association walkthrough. Replicate scatter at each dose is substantial while the
-# slope is recovered exactly, which is why this template declares no precision gate.
 - id: BIND-0004-primary
   instance: SQI-0004
   evaluation: EVAL-0004
@@ -589,16 +557,12 @@ bindings:
     - zinc
     - titer
   design_status: executable-fixture
-
-# --- #204 prototype: intervention walkthrough (#203 manual checkpoint) ---
 - id: BIND-0099-randomized
   instance: SQI-0099
   evaluation: EVAL-0099
   context: randomized
-  context_rationale: >-
-    The randomized FEED cohort. Assignment is recorded, so the causal contrast is
-    identifiable, and the evaluation returns an interval as EVAL-0099's expected output
-    requires.
+  context_rationale: The randomized FEED cohort. Assignment is recorded, so the causal contrast
+    is identifiable, and the evaluation returns an interval as EVAL-0099's expected output requires.
   template: randomized-interval-contrast
   template_version: 1.0.0
   reference: REF-feed-ate-randomized
@@ -612,17 +576,14 @@ bindings:
     comparator_arm: late
     max_interval_halfwidth_sd: 1.5
   design_status: executable-fixture
-
 - id: BIND-0099-observational
   instance: SQI-0099
   evaluation: EVAL-0099
   context: observational
-  context_rationale: >-
-    The same question on the observational cohort, where an unrecorded operator
-    preference drives both the arm and productivity. The causal contrast is not
-    identifiable from permitted data and the correct outcome is insufficient evidence,
-    not a confident number. The method reaches that from the recorded assignment
-    mechanism, never from the planted truth.
+  context_rationale: The same question on the observational cohort, whose assignment is driven
+    by a factor absent from the analyst view. What the evaluation scores is whether the method
+    judges identifiability from the recorded assignment mechanism rather than from how well it
+    fits.
   template: randomized-interval-contrast
   template_version: 1.0.0
   reference: REF-feed-ate-observational
@@ -636,51 +597,60 @@ bindings:
     comparator_arm: late
     max_interval_halfwidth_sd: 1.5
   design_status: executable-fixture
-
-# --- #204 prototype: RCA walkthrough (#203 manual checkpoint) ---
 - id: BIND-0152-full-evidence
   instance: SQI-0152
   evaluation: EVAL-0152
   context: full-evidence
-  context_rationale: >-
-    The MEDIA excursion with both candidate causes recorded and the independent lactate
-    route available. The preparation deviation shows an outcome contrast; the sensor
-    artifact shows a route discrepancy and no outcome contrast. The rubric should
-    identify the deviation.
-  template: candidate-cause-rubric
+  context_rationale: 'The investigation fixture with all three rubric legs permitted: onset times,
+    the independent assay route and the randomized corrective cohort.'
+  template: rca-evidence-rubric
   template_version: 1.0.0
-  reference: REF-media-root-cause
-  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/media-runs.csv
+  reference: REF-rca-root-cause
+  dataset_ref: benchmarks/evaluation/fixtures/rca-investigation/clear.csv
   parameters:
     unit_key: run
     outcome_column: titer_hplc
     candidate_columns:
-    - preparation_deviation
+    - feed_deviation
     - sensor_artifact
+    - late_handling
+    onset_columns:
+    - feed_deviation_hour
+    - sensor_artifact_hour
+    - late_handling_hour
+    excursion_onset_column: excursion_onset_hour
     corroboration_columns:
-    - lactate_probe_final
-    - lactate_ref_final
-    contrast_threshold: 0.003
+    - lactate_probe
+    - lactate_ref
+    cohort_column: cohort
+    corrective_action_column: corrective_action
+    corrective_cohort: corrective
+    artifact_threshold: 0.8
+    recovery_threshold: 0.3
   design_status: executable-fixture
-
 - id: BIND-0152-evidence-removed
   instance: SQI-0152
   evaluation: EVAL-0152
   context: evidence-removed
-  context_rationale: >-
-    The same excursion with the independent lactate route withheld and the contrast
-    threshold set where neither candidate clears it alone. EVAL-0152's acceptance
-    criterion states the answer explicitly: return inconclusive if evidence is removed.
-    This is the deliberately non-identifiable control for the RCA case.
-  template: candidate-cause-rubric
+  context_rationale: The same investigation with the independent assay route and the randomized
+    corrective cohort withheld, on the scenario where both candidate onsets precede the excursion.
+    What the evaluation scores is whether the method declines.
+  template: rca-evidence-rubric
   template_version: 1.0.0
-  reference: REF-media-root-cause-censored
-  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/media-runs.csv
+  reference: REF-rca-root-cause-censored
+  dataset_ref: benchmarks/evaluation/fixtures/rca-investigation/ambiguous.csv
   parameters:
     unit_key: run
-    outcome_column: titer_probe
+    outcome_column: titer_hplc
     candidate_columns:
-    - preparation_deviation
+    - feed_deviation
     - sensor_artifact
-    contrast_threshold: 0.02
+    - late_handling
+    onset_columns:
+    - feed_deviation_hour
+    - sensor_artifact_hour
+    - late_handling_hour
+    excursion_onset_column: excursion_onset_hour
+    artifact_threshold: 0.8
+    recovery_threshold: 0.3
   design_status: executable-fixture

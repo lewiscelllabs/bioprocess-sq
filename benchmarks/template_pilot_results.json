@@ -41,8 +41,8 @@
     "error": null,
     "test_rmse": null,
     "baseline_rmse": null,
-    "training_residual_rmse": 0.4690591086083086,
-    "detail": "method abstained: in-sample residual is 56% of the target's own spread, so the 1 permitted predictor(s) account for little of the variation this question asks about",
+    "training_residual_rmse": 0.4014342375298497,
+    "detail": "method abstained: in-sample residual is 46% of the target's own spread, so the 1 permitted predictor(s) account for little of the variation this question asks about",
     "method_note": "abstained before predicting"
   },
   {
@@ -231,11 +231,11 @@
       "pooled_sd": 0.002073449704856963,
       "degrees_of_freedom": 13
     },
-    "error": 0.0008332499999999963,
+    "error": 0.0008342499999999965,
     "test_rmse": null,
     "baseline_rmse": null,
     "training_residual_rmse": 0.0010367248524284815,
-    "detail": "interval (0.00238492, 0.00686358) covers the reference 0.003791; half-width 0.00224 within 1.5 pooled SD (0.00311)",
+    "detail": "interval (0.00238492, 0.00686358) covers the reference 0.00379; half-width 0.00224 within 1.5 pooled SD (0.00311)",
     "method_note": "Welch contrast, 8 vs 8 units, df=13"
   },
   {
@@ -270,8 +270,8 @@
     "instance": "SQI-0152",
     "evaluation": "EVAL-0152",
     "context": "full-evidence",
-    "template": "candidate-cause-rubric@1.0.0",
-    "reference": "REF-media-root-cause",
+    "template": "rca-evidence-rubric@1.0.0",
+    "reference": "REF-rca-root-cause",
     "outcome": "matches_reference",
     "outcome_source": "scored",
     "expected": "matches_reference",
@@ -279,43 +279,49 @@
     "scoring": "categorical_match",
     "estimate": null,
     "interval": null,
-    "label": "preparation_deviation",
+    "label": "feed_deviation",
     "method_evidence": {
-      "contrasts": {
-        "preparation_deviation": {
-          "contrast": -0.0057612499999999955,
-          "n_present": 4,
-          "n_absent": 4
+      "temporal": {
+        "feed_deviation": {
+          "precedes": 2,
+          "comparable": 2
         },
         "sensor_artifact": {
-          "contrast": -0.0005942500000000045,
-          "n_present": 4,
-          "n_absent": 4
+          "precedes": 1,
+          "comparable": 1
+        },
+        "late_handling": {
+          "precedes": 0,
+          "comparable": 1
         }
       },
       "route_discrepancy": {
-        "preparation_deviation": 0.2422032500000002,
-        "sensor_artifact": 1.5957517499999998
+        "feed_deviation": 8.881784197001252e-16,
+        "sensor_artifact": 1.5000000000000009
       },
-      "threshold": 0.003,
-      "supported": [
-        "preparation_deviation"
-      ]
+      "intervention": {
+        "feed_deviation": 0.5789767499999998
+      },
+      "legs_available": {
+        "temporal": true,
+        "independent_measurement": true,
+        "intervention_contrast": true
+      }
     },
     "error": 0.0,
     "test_rmse": null,
     "baseline_rmse": null,
     "training_residual_rmse": 0.0,
-    "detail": "identified 'preparation_deviation', which matches the reference",
-    "method_note": "rubric selected preparation_deviation from 2 candidates"
+    "detail": "identified 'feed_deviation', which matches the reference",
+    "method_note": "three-leg rubric isolated feed_deviation from 3 candidates"
   },
   {
     "binding": "BIND-0152-evidence-removed",
     "instance": "SQI-0152",
     "evaluation": "EVAL-0152",
     "context": "evidence-removed",
-    "template": "candidate-cause-rubric@1.0.0",
-    "reference": "REF-media-root-cause-censored",
+    "template": "rca-evidence-rubric@1.0.0",
+    "reference": "REF-rca-root-cause-censored",
     "outcome": "insufficient_evidence",
     "outcome_source": "method_abstained",
     "expected": "insufficient_evidence",
@@ -325,27 +331,33 @@
     "interval": null,
     "label": null,
     "method_evidence": {
-      "contrasts": {
-        "preparation_deviation": {
-          "contrast": -0.007005250000000001,
-          "n_present": 4,
-          "n_absent": 4
+      "temporal": {
+        "feed_deviation": {
+          "precedes": 10,
+          "comparable": 10
         },
         "sensor_artifact": {
-          "contrast": 0.000813750000000002,
-          "n_present": 4,
-          "n_absent": 4
+          "precedes": 5,
+          "comparable": 5
+        },
+        "late_handling": {
+          "precedes": 0,
+          "comparable": 4
         }
       },
-      "route_discrepancy": null,
-      "threshold": 0.02,
-      "supported": []
+      "route_discrepancy": {},
+      "intervention": {},
+      "legs_available": {
+        "temporal": true,
+        "independent_measurement": false,
+        "intervention_contrast": false
+      }
     },
     "error": null,
     "test_rmse": null,
     "baseline_rmse": null,
     "training_residual_rmse": 0.0,
-    "detail": "method abstained: 0 candidate(s) clear the outcome-contrast threshold 0.02; without the independent measurement route a recording artifact cannot be separated from a process cause",
+    "detail": "method abstained: 2 candidate(s) survive the available evidence; unavailable leg(s): independent_measurement, intervention_contrast",
     "method_note": ""
   }
 ]

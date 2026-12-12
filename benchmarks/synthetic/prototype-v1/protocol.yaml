@@ -163,6 +163,36 @@ availability:
   transcript_qpcr_lag_hours: 48
   aggregate_sec_lag_hours: 24
 
+# Scientific applicability. Named here, in the machine-readable protocol, so a
+# consumer cannot pick up the fixture without the regime it was produced in.
+regime:
+  classification: glucose-limited batch culture
+  not_a: sustained fed-batch
+  evidence: >-
+    Total glucose supplied over the run is 12.5 mmol (8.0 initial plus 4.5 from the
+    single bolus) against a demand of 22.3 mmol at 1e9 cells/L over 72 h, so
+    supply/demand is 0.56. Viability falls to 61.8 percent by 72 h and viable-cell
+    density rises only from 0.80 to 1.22e6 cells/mL before declining. A CHO fed-batch at
+    day 3 would sit at 95 to 98 percent viability in mid-exponential growth.
+  consequences:
+  - >-
+    The harvest titer of about 0.038 g/L follows arithmetically from the resulting
+    integrated viable-cell count. It is not an independent shortcoming and cannot be
+    fixed by scaling.
+  - >-
+    The feed-timing contrast this fixture supports is largely a contrast in how long the
+    culture spent nutrient-limited. SQI-0099's frozen definition specifies randomized
+    early versus late feed timing at fixed total feed with 8 runs per arm and harvest
+    titer, and sets no culture duration, so the binding is legitimate; but the mechanism
+    through which the effect arises is narrower than the words "feed schedule" suggest.
+  - >-
+    The aggregate fraction of 6.0 to 6.8 percent is well above the 0.5 to 2 percent a
+    real monoclonal antibody harvest would show, and follows from the same stress.
+  applicability: >-
+    Interface, isolation, reproducibility and scoring mechanics only. No quantitative
+    result here transfers to a real process, and the regime must be restated wherever
+    the fixture is reused.
+
 limits:
   - >-
     Sixteen FEED runs and eight MEDIA runs. Enough to estimate the planted contrast
@@ -182,8 +212,9 @@ limits:
     The aggregate fraction and transcript reads are single-feature stand-ins for what
     would be multi-feature modalities in the full corpus.
   - >-
-    The #202 diagnostic runs 72 hours and yields a harvest titer around 0.03 g/L, one
-    to two orders below a real fed-batch harvest. Relative effects and trajectory
-    shapes are the usable content; absolute concentrations are not. This is a property
-    of the desktop diagnostic, not a modelling choice made here, and it is left visible
-    rather than rescaled to look plausible.
+    The #202 diagnostic runs 72 hours and yields a harvest titer around 0.038 g/L, one
+    to two orders below a real fed-batch harvest. This is a property of the desktop
+    diagnostic, not a modelling choice made here, and it is left visible rather than
+    rescaled to look plausible. See the regime block above: the culture is glucose
+    limited, so trajectory shapes are NOT qualitatively reasonable for viability or
+    growth, and only the scoring mechanics are usable.

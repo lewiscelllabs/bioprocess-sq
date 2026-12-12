@@ -64,7 +64,18 @@ class ExecutionTests(unittest.TestCase):
                     else:
                         self.assertEqual(actual, expected)
         self.assertEqual(sum(r["result"]["computational_pass"] for r in self.rows.values()), 13)
-        self.assertIn("unit_conflict", self.rows["BIND-0005-primary"]["manifest"])
+        # #33 recorded a unit_conflict marker here because SQI-0005 specifies uM while
+        # the reference manifest specified mg/L. The #203 correction resolved that at the
+        # source: both reference entries are now uM, matching the frozen SQI binding, and
+        # a unit-consistency check in scripts/validate_evaluation_contract.py keeps them
+        # aligned. The detector in run_evaluations.py stays as a live guard; what changes
+        # is that it must no longer fire.
+        self.assertNotIn("unit_conflict", self.rows["BIND-0005-primary"]["manifest"])
+        self.assertEqual(
+            self.rows["BIND-0005-primary"]["manifest"]["estimand"]["unit"], "uM")
+        self.assertFalse(
+            any("unit_conflict" in r["manifest"] for r in self.rows.values()),
+            "no execution context should carry a unit conflict after the #203 correction")
         self.assertEqual(self.rows["BIND-0004-primary"]["manifest"]["objective"], "association")
         self.assertTrue(all(r["manifest"]["qualification"] == "pending" for r in self.rows.values()))
         bad = deepcopy(self.report)

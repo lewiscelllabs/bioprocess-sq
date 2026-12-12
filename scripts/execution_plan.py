@@ -65,18 +65,44 @@ def selection():
     return base
 
 
+def registered_fixtures():
+    """Fixture paths a binding may name, with the manifests that declare them.
+
+    Purpose-built control fixtures live under benchmarks/evaluation/fixtures and
+    declare their own files, versions and checksums in a manifest (#235), rather
+    than encoding a version in the path. Registering them through the manifest puts
+    the manifest itself under the lock, so editing one invalidates the frozen inputs
+    exactly as editing a fixture does.
+    """
+    declared_by = {path: None for path in
+                   ("benchmarks/execution/clones.csv", "benchmarks/execution/lots.csv")}
+    fixture_root = ROOT / "benchmarks/evaluation/fixtures"
+    for manifest_path in sorted(fixture_root.glob("*/manifest.yaml")):
+        manifest = safe_load(manifest_path.read_text())
+        for entry in manifest["files"]:
+            declared_by[entry["path"]] = str(manifest_path.relative_to(ROOT))
+    return declared_by
+
+
 def source_files(docs):
     paths = ["benchmarks/evaluation/v1-portfolio-pin.json", "scripts/evaluation_fixtures.py",
              "scripts/transfer_reference.py"]
     paths += [f"benchmarks/{folder}/{name}" for folder in ("evaluation", "execution") for name in docs]
+    declared_by = registered_fixtures()
     for binding in docs["templates.yaml"]["bindings"]:
         if binding["design_status"] == "protocol-only":
             continue
         path = binding["dataset_ref"]
-        if path not in {f"synthetic/generated/{binding['instance']}.csv",
-                        "benchmarks/execution/clones.csv", "benchmarks/execution/lots.csv"}:
-            raise ValueError("Unregistered fixture")
+        if path == f"synthetic/generated/{binding['instance']}.csv":
+            paths.append(path)
+            continue
+        if path not in declared_by:
+            raise ValueError(f"Unregistered fixture: {path}")
         paths.append(path)
+        # Lock the declaring manifest too, so a change to the fixture's recorded
+        # version, seed or checksum invalidates the frozen inputs.
+        if declared_by[path]:
+            paths.append(declared_by[path])
     return {name: checksum(ROOT / name) for name in sorted(set(paths))}
 
 
