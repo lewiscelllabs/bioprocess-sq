@@ -41,6 +41,7 @@ function mountBenchmarks(catalog) {
             const row = element("tr", body);
             values.forEach(value => element("td", row, show(value)));
         });
+        return grid;
     }
     function disclosure(parent, id, title) {
         const item = element("details", parent);
@@ -61,6 +62,7 @@ function mountBenchmarks(catalog) {
         unverified: message("evaluation.unverified"),
         "missing-result": message("evaluation.missing-result"),
     };
+    const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
     const statusLabel = entry => evidenceLabels[status(entry)];
     function evaluation(parent, entry) {
         const id = entry.evaluation.id;
@@ -71,6 +73,7 @@ function mountBenchmarks(catalog) {
             element("br", item);
         }
         link(item, formatMessage("navigation.open-instance", {id: entry.instance_id}), "#" + entry.instance_id);
+        appendCorpusLinks(item, catalog, entry.instance_id);
         fields(item, [
             [message("benchmark.canonical-question"), entry.canonical_question],
             [message("benchmark.bindings"), entry.bindings],
@@ -589,6 +592,8 @@ function mountBenchmarks(catalog) {
     function reveal(fragment) {
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
+        const context = revealCorpus(fragment);
+        if (context) return context;
         const target = fragment.slice("benchmark-".length);
         const entry = index.evaluations.find(row => row.evaluation.id === target);
         const dataset = index.datasets[target];

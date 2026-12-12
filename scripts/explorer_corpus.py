@@ -1,0 +1,138 @@
+"""Bounded public display adapter for the #212 example. No oracle files are inputs."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+
+from catalog_yaml import safe_load
+from frozen_portfolio import frozen_records, git_text
+
+# A publication decision covers these exact stub bytes only. A new manifest in
+# the working tree cannot grant clearance to new data or runner configuration.
+PILOT = "f5904867e01588643bd6660cebfb30066b66522d"
+DIRECTORY = Path("benchmarks/synthetic/interface-v0")
+MAX_BYTES = 32 * 1024
+MAX_ROWS = 25
+
+
+def scientific(record):
+    # Review and operational readiness may evolve without changing the design.
+    return {k: v for k, v in record.items() if k not in {
+        "review_status", "review_note", "pattern_review_status", "design_status", "status", "instances", "evaluation",
+    }}
+
+
+def compare_portfolio(catalog, frozen):
+    """Compare complete records by ID, not their order, label, or population size."""
+    live_sq = {sq["id"]: sq for sq in catalog["questions"]}
+    live_sqi = {child["id"]: child for sq in live_sq.values() for child in sq["instances"]}
+    changed = {key for key, row in frozen["questions"].items()
+               if scientific(live_sq.get(key, {})) != scientific(row)
+               or any(catalog["patterns"].get(p) != frozen["patterns"][p] for p in row["pattern_ids"])}
+    mismatches = {key for key, row in frozen["instances"].items()
+                  if row["question_id"] in changed or scientific(live_sqi.get(key, {})) != scientific(row)}
+    return {
+        "added_sq": len(live_sq.keys() - frozen["questions"].keys()),
+        "added_sqi": len(live_sqi.keys() - frozen["instances"].keys()),
+        "changed_sq": len(changed), "changed_sqi": len(mismatches),
+    }, mismatches, live_sqi
+
+
+def study_preview(entities):
+    """Resolve each public observation through its sample, run and study."""
+    rows = []
+    runs = entities["runs"]
+    for observation in entities["observations"]:
+        sample = observation["sample"]
+        run = entities["samples"][sample]["parents"]["run"]
+        parents = runs[run]["parents"]
+        study, arm, assay = parents["study"], parents["arm"], observation["assay"]
+        if (entities["arms"][arm]["parents"]["study"] != study or
+                any(row["view"] != "analyst" for row in (
+                    observation, entities["assays"][assay], entities["samples"][sample],
+                    runs[run], entities["arms"][arm], entities["studies"][study]))):
+            raise ValueError("Invalid or non-analyst study join")
+        if len(rows) < MAX_ROWS:
+            rows.append({
+                "study": study, "cohort": parents.get("campaign"), "arm": arm, "run": run,
+                "sample": sample, **{k: observation[k] for k in
+                                      ("assay", "variable", "unit", "value", "sampled_at", "available_at")},
+            })
+    return {"rows": rows, "total": len(entities["observations"])}
+
+
+def contexts(config, entities, frozen, live, mismatches):
+    templates = {(t["id"], t["version"]): t for t in config["templates"]}
+    rows = []
+    for binding in config["bindings"]:
+        key, plan = binding["instance"], binding["evaluation"]
+        instance = frozen["instances"][key]
+        evaluation = frozen["evaluations"][plan]
+        if instance["evaluation_id"] != plan or evaluation["instance_id"] != key:
+            raise ValueError("Binding does not resolve to a reciprocal frozen evaluation")
+        template = templates[binding["template"], binding["template_version"]]
+        if binding["execution_status"] != "planned" or binding["dataset_ref"] is not None:
+            raise ValueError("Stub adapter cannot attest to execution or dataset availability")
+        # Only the assignment arms explicitly name a study. Never infer a
+        # forecast cohort from a matching analyte or a shared SQI.
+        parameters = binding["parameters"]
+        studies = {entities["arms"][parameters[name]]["parents"]["study"]
+                   for name in ("test_arm", "comparator_arm") if name in parameters}
+        current = live.get(key, {}).get("evaluation") or {}
+        link = ("mismatch" if key in mismatches or current.get("id") != plan or
+                current.get("instance_id") != key else "current" if current == evaluation else "revised")
+        rows.append({
+            # Opaque public fragment. Raw binding IDs can reveal case labels.
+            "id": sha256(binding["id"].encode()).hexdigest()[:16],
+            "sq": instance["question_id"], "sqi": key, "evaluation": plan, "link": link,
+            "studies": sorted(studies), "template": template["id"], "version": template["version"],
+            "inputs": [p["name"] for p in template["inputs"] if p["required"]],
+            "reference": {"requires": template["requires_reference"]},
+            "mapping": "proposed", "available": False,
+            "qualification": {"status": "pending"}, "execution": {"status": "planned"},
+        })
+    if len(rows) > MAX_ROWS or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Duplicate or oversized context preview")
+    return rows
+
+
+def coverage(rows):
+    """Distinct pilot associations. Multiple contexts never inflate coverage."""
+    return {kind: {key: len({row[key] for row in rows if predicate(row)}) for key in ("sq", "sqi")}
+            for kind, predicate in (
+                ("proposed", lambda row: row["mapping"] == "proposed"),
+                ("available", lambda row: row["available"]),
+                ("executed", lambda row: row["execution"]["status"] in {"verified-pass", "verified-fail"}),
+                ("qualified", lambda row: row["qualification"]["status"] == "qualified"),
+            )}
+
+
+def build_corpus(root, catalog):
+    empty = {"version": 1, "state": "unavailable"}
+    try:
+        manifest = safe_load(git_text(root, "show", f"{PILOT}:{DIRECTORY}/corpus-manifest.yaml"))
+        pin = manifest["catalog_pin"]
+        frozen = frozen_records(pin, root)
+    except subprocess.CalledProcessError:
+        # Shallow and exported checkouts still support the legacy explorer.
+        return empty
+    if safe_load((root / DIRECTORY / "corpus-manifest.yaml").read_bytes())["catalog_pin"] != pin:
+        raise ValueError("Local V1 pin differs from the original interface manifest")
+    comparison, mismatches, live = compare_portfolio(catalog, frozen)
+    result = {"version": 1, "state": "ready", "pin": pin, "comparison": comparison,
+              "source": PILOT, "schema": manifest["schema_version"]}
+    sources = {}
+    for name, filename in (("entities", "analyst/entities.yaml"), ("evaluation_templates", "evaluation-templates.yaml")):
+        path = root / DIRECTORY / filename
+        if not path.is_file():
+            return empty
+        source = path.read_bytes()
+        if sha256(source).hexdigest() != manifest["contracts"][name]["sha256"]:
+            return {**result, "state": "stale"}
+        sources[name] = safe_load(source)
+    entities = sources["entities"]["entities"]
+    rows = contexts(sources["evaluation_templates"], entities, frozen, live, mismatches)
+    result.update(preview=study_preview(entities), contexts=rows, coverage=coverage(rows))
+    if len(json.dumps(result, allow_nan=False).encode()) > MAX_BYTES:
+        raise ValueError("Public study projection exceeds 32 KiB")
+    return result

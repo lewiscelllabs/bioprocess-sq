@@ -591,6 +591,7 @@ review:
   findings: Advisory and preflight findings
   replace: Replace the review packet and discard draft changes from this tab?
   replace-canceled: Current review and drafts kept.
+  other-build: This packet was compared with a different build. Load the deployed catalog to draft decisions.
   drift: The comparison revision changes the evidence. Inspect the pinned packet and regenerate it for the intended revision before drafting decisions.
   loaded: Review packet opened.
   packet-error: Could not open this packet. Check the packet version, scope and revision.
@@ -634,3 +635,70 @@ review:
   patterns: Question patterns
   pair-help: Complete both fields if you record an equivalence decision for this pair.
   pair-rationale: Equivalence rationale
+corpus:
+  title: V1 shared studies · provisional interface pilot
+  open:
+    text: 'V1 pilot · {template} · context {id}'
+    parameters: {template: text, id: text}
+  frozen:
+    text: 'Frozen V1 questions · {sha}'
+    parameters: {sha: text}
+  preview-source:
+    text: 'Illustrative observations · {version} · {sha}'
+    parameters: {version: text, sha: text}
+  scope:
+    text: 'V1 fixes {questions} SQs and {instances} SQIs, with {evaluations} original plans and {patterns} patterns. The catalog, review queue and fixture dashboard describe this build. The counts below cover only the pilot.'
+    parameters: {questions: number, instances: number, evaluations: number, patterns: number}
+  changes:
+    text: 'Outside V1 in this build — {newSq} SQs and {newSqi} SQIs. Changed or missing since V1, including affected children — {changedSq} SQs and {changedSqi} SQIs. Follow frozen sources for those records.'
+    parameters: {newSq: number, newSqi: number, changedSq: number, changedSqi: number}
+  totals:
+    text: '{sq} / {questions} SQs · {sqi} / {instances} SQIs'
+    parameters: {sq: number, sqi: number, questions: number, instances: number}
+  definitions: Each stage counts distinct questions and instances. A proposal associates a template with an SQI. Available data require a linked dataset. Verified executions include passes and failures. Qualification assesses scientific fitness for a specific use. Human approval is a separate catalog decision.
+  proposed: Proposed
+  available: Data available
+  executed: Verified executions
+  qualified: Qualified
+  pending: Pending assessment
+  provisional: Provisional
+  limited: Limited
+  unsuitable: Unsuitable
+  unsupported: Unsupported
+  relationships: From study to assay
+  cohort:
+    text: 'Showing {shown} of {total} illustrative observations. Campaign groups runs into cohorts. Green shows time from inoculation to sampling. Amber marks the wait for results. A forecast can use a result only after it becomes available.'
+    parameters: {shown: number, total: number}
+  measurements: Sample and result timing
+  study: Study
+  campaign: Campaign
+  arm: Arm
+  run: Run
+  sample: Sample
+  assay: Assay
+  sampled: Sampled (day)
+  available-at: Available (day)
+  lag: Delayed result
+  contexts:
+    text: 'Evaluation contexts ({count})'
+    parameters: {count: number}
+  context-help: Bindings can share an SQI and evaluation. These examples illustrate joins only. The observations above do not establish eligibility, sufficient replication or reference quality. Scoring inputs and reference answers are withheld.
+  permalink: Link to context
+  historical: Frozen SQIs
+  mapping: Mapping
+  unassigned: No explicit study
+  template: Template and version
+  inputs: Required inputs
+  reference: Required reference checks
+  correctness: Correctness
+  independence: Computational independence
+  identifiability: Estimand identifiability
+  data: Data
+  execution: Execution
+  empty: No public observations in this preview.
+  no-contexts: No evaluation contexts in this preview.
+  unavailable: The verified V1 preview is unavailable in this build.
+  stale: Pilot inputs differ from the reviewed revision. Preview withheld pending verification.
+  mismatch: This record is missing, superseded or different in the current catalog. Live links are disabled.
+  revised: The current evaluation has changed. This context retains its historical plan.
+  unknown-context: This context is unavailable in this revision.

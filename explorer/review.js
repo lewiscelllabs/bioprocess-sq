@@ -133,6 +133,8 @@ function mountScientificReview(explorer) {
             Array.isArray(session.reviewers) && session.reviewers.length &&
             session.reviewers.every(nonempty) &&
             ["current", "different-commit-same-evidence", "evidence-drift"].includes(data.revision?.status));
+        assert(sha.test(data.revision.comparison_sha) &&
+            (data.revision.status !== "current" || data.revision.comparison_sha === session.source_sha));
         if (hosted) {
             assert(session.source_sha === explorer.build_provenance?.sha &&
                 session.catalog_version === explorer.catalog_version && data.revision.status === "current" &&
@@ -550,8 +552,13 @@ function mountScientificReview(explorer) {
         return form;
     }
 
+    function readOnly() {
+        return packet.revision.status === "evidence-drift" ||
+            (explorer.hosted_review && packet.revision.comparison_sha !== explorer.build_provenance?.sha);
+    }
+
     function canDraft(row) {
-        return packet.revision.status !== "evidence-drift" &&
+        return !readOnly() &&
             (row.kind === "SQ" || packet.packets[row.id].catalog_records.instances
                 .some(entry => entry.instance?.id === row.id && entry.execution?.status !== "withheld"));
     }
@@ -600,7 +607,7 @@ function mountScientificReview(explorer) {
         const evidence = element("div");
         evidence.className = "review-evidence";
         if (canDraft(row)) body.append(decisionForm(row));
-        else if (packet.revision.status !== "evidence-drift") body.append(element("p", message("review.withheld")));
+        else if (!readOnly()) body.append(element("p", message("review.withheld")));
         body.append(evidence);
         detail.append(body);
         const rawSources = element("div");
@@ -634,6 +641,8 @@ function mountScientificReview(explorer) {
                     panel.append(" · ", link(message("review.open-instance"), "#review-" + instanceId));
                 }
             }
+            if (packet.chunks && !readOnly() && packet.session.source_sha === explorer.build_provenance?.sha &&
+                entry.execution?.status !== "withheld") appendCorpusLinks(panel, explorer, instanceId);
             panel.append(sourceLinks({runner: entry.execution?.runner_source}));
             const links = sourceLinks(entry.sources);
             if (links.childElementCount) {
@@ -730,8 +739,9 @@ function mountScientificReview(explorer) {
             get("source").replaceChildren(
                 commitDisclosure(formatMessage("review.source", {version: catalog_version}), source_sha)
             );
-            const drift = packet.revision.status === "evidence-drift";
-            get("revision").textContent = drift ? message("review.drift") :
+            const drift = readOnly();
+            get("revision").textContent = packet.revision.status === "evidence-drift" ? message("review.drift") :
+                drift ? message("review.other-build") :
                 formatMessage("review.revision", {status: packet.revision.status});
             get("import").disabled = drift;
             get("workspace").hidden = false;
@@ -828,7 +838,7 @@ function mountScientificReview(explorer) {
         try {
             const file = await read(input.files[0]);
             const data = file?.progress ?? file;
-            assert(packet === currentPacket && packet.revision.status !== "evidence-drift");
+            assert(packet === currentPacket && !readOnly());
             const expected = identity();
             if (Object.entries(expected).some(([key, value]) => JSON.stringify(data?.[key]) !== JSON.stringify(value))) {
                 feedback(message("review.mismatch"));
