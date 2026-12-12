@@ -170,7 +170,13 @@ def chart_summaries(path, columns, headers, unit_key, time_key, series_counts):
     return samples
 
 
-def load_datasets(root):
+# Public source access does not authorize distribution of evaluation inputs.
+# Catch aliases of the reviewed replacement, including copies outside its directory.
+CONTROL_SHA = "3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0"
+AGGREGATE_KEYS = ("benchmark.aggregate-title", "benchmark.aggregate-description", "benchmark.aggregate-family")
+
+
+def load_datasets(root, *, messages=None):
     document = safe_load((root / "benchmarks/datasets.yaml").read_text(encoding="utf-8"))
     if not isinstance(document, dict) or document.get("version") != 1 or not isinstance(document.get("datasets"), list):
         raise ValueError("benchmarks/datasets.yaml: expected version 1 and a dataset list")
@@ -217,6 +223,26 @@ def load_datasets(root):
         datasets[dataset_id] = dataset
         if entry["distribution"] != "public":
             continue
+        digest = None
+        if path_ref:
+            path = (root / path_ref).resolve()
+            if Path(path_ref).is_absolute() or not path.is_relative_to(root.resolve()) or path.suffix != ".csv":
+                raise ValueError(f"{dataset_id}: expected a repository-relative CSV path")
+            digest = checksum(path) if path.is_file() else None
+            # Apply the effective Explorer distribution before copying free text,
+            # sampling rows, computing statistics or authorizing diagnostics.
+            if (dataset_id == "fixture-censored-forecast" or digest == CONTROL_SHA
+                    or path.relative_to(root.resolve()).parts[:2] in {
+                        ("benchmarks", "evaluation"), ("benchmarks", "execution")}):
+                dataset["distribution"] = "aggregate-only"
+                if digest:
+                    if messages is None:
+                        messages = load_messages(Path(__file__).resolve().parents[1] / "explorer/messages.yaml")
+                    title, description, family = (messages[key] for key in AGGREGATE_KEYS)
+                    dataset.update(available=True, sha256=digest, title=title, description=description,
+                                   families=[family], dataset_type=entry.get("dataset_type"),
+                                   columns={}, unit_count=None)
+                continue
         dataset.update({key: entry[key] for key in (
             "path", "source_ref", "access_conditions", "generation_method", "seed", "design",
             "variables", "time_key", "unit_key", "group_keys", "assumptions",
@@ -229,14 +255,10 @@ def load_datasets(root):
         }
         if dataset.get("featured_variable") in set(variables) - set(dataset["variables"]):
             raise ValueError(f"{dataset_id}: featured_variable must be visible")
-        if path_ref:
-            path = (root / path_ref).resolve()
-            if Path(path_ref).is_absolute() or not path.is_relative_to(root.resolve()) or path.suffix != ".csv":
-                raise ValueError(f"{dataset_id}: expected a repository-relative CSV path")
-            if path.is_file():
-                dataset.update(available=True, sha256=checksum(path), **summarize(path, entry))
-                if "featured_variable" in dataset and dataset["featured_variable"] not in dataset["columns"]:
-                    raise ValueError(f"{dataset_id}: featured_variable must identify a CSV column")
+        if digest:
+            dataset.update(available=True, sha256=digest, **summarize(path, entry))
+            if "featured_variable" in dataset and dataset["featured_variable"] not in dataset["columns"]:
+                raise ValueError(f"{dataset_id}: featured_variable must identify a CSV column")
     return datasets, refs
 
 
@@ -300,7 +322,7 @@ REDACTED_QUESTION_KEY = "validation.instance-withheld"
 
 
 def build_benchmark_index(root, questions, *, messages=None):
-    datasets, refs = load_datasets(root)
+    datasets, refs = load_datasets(root, messages=messages)
     qualification = load_qualification(root, datasets, questions)
     entries = []
     runner_inputs = defaultdict(list)
@@ -329,7 +351,7 @@ def build_benchmark_index(root, questions, *, messages=None):
                 instance["binding_notes"] = None
                 instance["question"] = withheld
             runner = evaluation.get("runner")
-            if dataset and dataset["available"] and runner in RUNNERS and evaluation.get("dataset_ref") == dataset["path"]:
+            if approved and dataset["available"] and runner in RUNNERS and dataset_ref == dataset["path"]:
                 runner_inputs[runner].append(evaluation)
             entries.append({
                 "question_id": question["id"], "instance_id": instance["id"], "dataset_id": dataset_id,
