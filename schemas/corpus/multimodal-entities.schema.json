@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewiscelllabs/bioprocess-sq/schemas/corpus/multimodal-entities.schema.json",
+  "title": "Linked multimodal analyst tables, design preview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "catalog_pin", "corpus_id", "configuration", "tables"],
+  "properties": {
+    "schema_version": {"const": "0.2.0-design"},
+    "status": {"const": "provisional-design"},
+    "catalog_pin": {"$ref": "entities.schema.json#/$defs/catalog_pin"},
+    "corpus_id": {"$ref": "common.schema.json#/$defs/local_id"},
+    "configuration": {"$ref": "common.schema.json#/$defs/local_id"},
+    "tables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {"$ref": "common.schema.json#/$defs/local_id"},
+        "additionalProperties": {"type": "object"}
+      }
+    }
+  }
+}
