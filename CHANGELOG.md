@@ -17,6 +17,8 @@
 
 - Restore four Europe PMC strata and publish the provisional pinned screening and study ledger for #167.
 
+- Verify the companion bibliography and DOI list, add Hecht and Dunn, and document limits on novelty claims for #198.
+
 - Add a weighted clone-population basal-medium equivalence design and planned evaluation for #156.
 
 - Propose two media-design questions and reusable patterns, and add 17 protocol-only SQI/evaluation pairs for #160.
