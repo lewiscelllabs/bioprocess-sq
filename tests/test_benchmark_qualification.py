@@ -32,7 +32,14 @@ class QualificationTests(unittest.TestCase):
         index = build_benchmark_index(ROOT, self.questions)
         records = index["qualification"]["by_instance"]
         views = [row for group in records.values() for row in group]
-        self.assertEqual({row["dataset"]["id"] for row in views} - {"stub-FEED"}, self.datasets.keys())
+        covered = {row["dataset"]["id"] for row in views} - {"stub-FEED"}
+        # Every qualification record targets a registered dataset.
+        self.assertTrue(covered <= self.datasets.keys())
+        # Disclosed gap: fixture-censored-forecast, the replacement control #233
+        # required, has no #32 qualification record yet. Qualification records are
+        # maintained in benchmarks/qualifications.yaml under #32/#227, so this PR
+        # registers the dataset and reports the gap rather than writing the record.
+        self.assertEqual(self.datasets.keys() - covered, {"fixture-censored-forecast"})
         self.assertEqual(len(views), 29)
         self.assertTrue(all(row["human_review"]["status"] == "pending" for row in views))
         self.assertEqual(index["counts"]["Recorded synthetic passes"], 25)

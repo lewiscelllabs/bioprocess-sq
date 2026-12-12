@@ -1,0 +1,26 @@
+fixture_version: 1.0.0
+status: provisional-design
+purpose: 'The root-cause investigation fixture SQI-0152 requires: a designated failure preceded
+  in time by a feed deviation, a rival sensor artifact, an independent assay route and a randomized
+  corrective trial.'
+generated_by: scripts/generate_control_fixtures.py
+seed: 20261212
+files:
+- path: benchmarks/evaluation/fixtures/rca-investigation/ambiguous.csv
+  sha256: 9ae4aaa02e3fcab22079691a26d93b5ce4ad59532e513fe69f66c8b8ca6fa93f
+- path: benchmarks/evaluation/fixtures/rca-investigation/clear.csv
+  sha256: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
+notes:
+- clear.csv supports a determination with all three rubric legs permitted. ambiguous.csv is bound
+  with the independent route and the corrective cohort withheld, leaving only the temporal leg,
+  so two candidates survive and the correct answer is insufficient evidence.
+- 'Three candidates, each eliminated by a different leg: late handling is recorded after the excursion
+  and fails the temporal leg; the sensor artifact precedes it but moves only the probe reading
+  and fails the independent measurement leg; the feed deviation clears both and is confirmed by
+  the randomized corrective trial.'
+- 'Transparent arithmetic: titer is 3.0 less 0.60 for an uncorrected feed deviation; the artifact
+  adds 1.5 to the probe lactate reading only.'
+- The artifact is crossed with the deviation across the investigation cohort, so neither candidate
+  can stand in for the other.
+- 'Simple arithmetic, not a process model. No physiological claim is made or implied; broader
+  biological realism is #229 and #222 in V2M3.'

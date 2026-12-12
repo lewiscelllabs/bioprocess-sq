@@ -32,11 +32,15 @@ class PrototypeExplorerTests(unittest.TestCase):
         self.assertLess(len(json.dumps(view)), 32768)
         self.assertEqual((view["pin"]["questions"], view["pin"]["instances"]), (221, 286))
         rows = view["contexts"]
-        self.assertEqual(len({row["id"] for row in rows}), 4)
-        self.assertEqual(len({row["dataset"] for row in rows}), 3)
-        self.assertEqual({row["sqi"] for row in rows}, {"SQI-0099", "SQI-0152"})
-        self.assertEqual(sum(row["abstained"] for row in rows), 2)
-        self.assertEqual({row["scope"] for row in rows if row["cohort"] == "MEDIA"}, {"unsupported"})
+        # Reconciled with the #203 blocker-resolution PR, which moved SQI-0152's
+        # scored contexts onto a purpose-built fixture outside the prototype: this
+        # view covers only bindings whose dataset is prototype output, so SQI-0099's
+        # two FEED contexts remain and the two MEDIA ones no longer appear.
+        self.assertEqual(len({row["id"] for row in rows}), 2)
+        self.assertEqual(len({row["dataset"] for row in rows}), 2)
+        self.assertEqual({row["sqi"] for row in rows}, {"SQI-0099"})
+        self.assertEqual(sum(row["abstained"] for row in rows), 1)
+        self.assertEqual({row["cohort"] for row in rows}, {"FEED", "FEED_OBS"})
         self.assertEqual({row["status"] for row in rows}, {"matched"})
         index = self.index["benchmark"]
         self.assertEqual(index["counts"]["Planned evaluations"], 261)
@@ -108,7 +112,10 @@ class PrototypeExplorerTests(unittest.TestCase):
 
     def test_drift_withholds_entire_join(self):
         changed = deepcopy(self.index)
-        instance = next(i for q in changed["questions"] for i in q["instances"] if i["id"] == "SQI-0152")
+        # SQI-0099, not SQI-0152: since the #203 blocker-resolution PR this view
+        # covers only the prototype's FEED contexts, so drift must be injected into
+        # an instance the view actually joins for the assertion to mean anything.
+        instance = next(i for q in changed["questions"] for i in q["instances"] if i["id"] == "SQI-0099")
         instance["evaluation"]["eligibility"] = "edited"
         self.assertEqual(build_prototype(ROOT, changed), {"version": 1, "state": "stale"})
         with TemporaryDirectory() as directory:

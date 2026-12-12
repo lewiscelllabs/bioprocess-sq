@@ -14,13 +14,14 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from statistics import mean
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import independent_reference  # noqa: E402
+import reference_corroboration  # noqa: E402
 import run_template_pilot  # noqa: E402
 from evaluation_contract import load_contracts  # noqa: E402
 
@@ -94,6 +95,17 @@ class ReproducibilityTest(unittest.TestCase):
     def test_matplotlib_is_declared_as_a_dependency(self):
         requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
         self.assertIn("matplotlib", requirements)
+
+    def test_regime_is_machine_readable(self):
+        """A consumer must not be able to pick up the fixture without its regime."""
+        protocol = yaml.safe_load((PROTOTYPE / "protocol.yaml").read_text())
+        regime = protocol["regime"]
+        self.assertIn("glucose-limited", regime["classification"])
+        self.assertIn("fed-batch", regime["not_a"])
+        self.assertIn("0.56", regime["evidence"])
+        self.assertIn("61.8", regime["evidence"])
+        self.assertTrue(regime["consequences"])
+        self.assertIn("mechanics", regime["applicability"])
 
     def test_prototype_stays_small(self):
         """#204 caps this at a small integration prototype."""
@@ -299,26 +311,38 @@ class WalkthroughTest(unittest.TestCase):
         self.assertIn("observational", row["detail"])
         self.assertIn("assignment_mechanisms", row["method_evidence"])
 
-    def test_rca_identifies_the_planted_root_cause(self):
-        row = self.results["BIND-0152-full-evidence"]
-        self.assertEqual(row["outcome"], "matches_reference")
-        self.assertEqual(row["label"], "preparation_deviation")
+    def test_media_pathway_carries_two_independent_measurement_routes(self):
+        """#204's alternative information pathways, asserted on the prototype rows.
 
-    def test_rca_rival_cause_shows_a_route_discrepancy_and_no_outcome_contrast(self):
-        """The artifact must be rejected for the right reason, not by luck."""
-        evidence = self.results["BIND-0152-full-evidence"]["method_evidence"]
-        contrasts = evidence["contrasts"]
-        self.assertGreater(abs(contrasts["preparation_deviation"]["contrast"]), 0.003)
-        self.assertLess(abs(contrasts["sensor_artifact"]["contrast"]), 0.003)
-        self.assertGreater(evidence["route_discrepancy"]["sensor_artifact"], 1.0)
-        self.assertLess(abs(evidence["route_discrepancy"]["preparation_deviation"]), 1.0)
+        The scored SQI-0152 rubric no longer runs on these rows: SQI-0152 requires
+        temporal evidence and a randomized corrective trial, and the prototype has
+        neither an onset time nor a corrective cohort. That walkthrough moved to
+        benchmarks/evaluation/fixtures/rca-investigation and is tested in
+        tests/test_control_fixtures.py. What these rows still demonstrate is the
+        dual-route structure that lets a recording artifact be told from a real
+        excursion, so that is what is checked here.
+        """
+        rows = read_csv("analyst/media-runs.csv")
+        artifact = [r for r in rows if r["sensor_artifact"] == "True"]
+        clean = [r for r in rows if r["sensor_artifact"] == "False"]
+        self.assertTrue(artifact and clean)
 
-    def test_rca_returns_inconclusive_when_evidence_is_removed(self):
-        """EVAL-0152's own acceptance criterion."""
-        row = self.results["BIND-0152-evidence-removed"]
-        self.assertEqual(row["outcome"], "insufficient_evidence")
-        self.assertEqual(row["outcome_source"], "method_abstained")
-        self.assertIsNone(row["method_evidence"]["route_discrepancy"])
+        def gap(subset):
+            return mean([float(r["lactate_probe_final"]) - float(r["lactate_ref_final"])
+                         for r in subset])
+
+        # The artifact moves the probe route only, so the two routes disagree.
+        self.assertGreater(abs(gap(artifact)), 1.0)
+        self.assertLess(abs(gap(clean)), 1.0)
+        # And it leaves the outcome untouched, which is what makes it an artifact.
+        titer = lambda subset: mean([float(r["titer_hplc"]) for r in subset])
+        self.assertLess(abs(titer(artifact) - titer(clean)), 0.003)
+
+    def test_media_pathway_lacks_the_structure_sqi_0152_requires(self):
+        """Guards the decision above: if these columns ever appear, revisit the move."""
+        rows = read_csv("analyst/media-runs.csv")
+        columns = set(rows[0])
+        self.assertFalse({"excursion_onset_hour", "corrective_action"} & columns)
 
     def test_rca_candidate_balance_makes_attribution_identifiable(self):
         """The artifact must be crossed with block and clone, not nested."""
@@ -333,14 +357,66 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertEqual(set(counts.values()), {2})
 
 
-class IndependentReferenceTest(unittest.TestCase):
-    def setUp(self):
-        self.report = independent_reference.report()
+class CorroborationTest(unittest.TestCase):
+    """What the corroboration checks are worth, stated as tests.
 
-    def test_mass_balance_route_agrees_with_the_generator(self):
-        """Two routes to the same estimand, one integrating a different quantity."""
+    The earlier revision of these tests asserted that a 2.3e-11 agreement demonstrated
+    independence. It demonstrated nothing: the routes share one recurrence.
+    """
+    def setUp(self):
+        self.report = reference_corroboration.report()
+
+    def test_mass_balance_route_is_a_consistency_check_not_corroboration(self):
+        """It shares the equations, so its agreement bounds arithmetic only."""
+        balance = self.report["mass_balance"]
+        self.assertEqual(balance["corroboration_kind"], "mathematical_consistency_check")
+        self.assertTrue(balance["shares_generating_equations"])
         delta = self.report["agreement"]["mass_balance_minus_generator"]
         self.assertLess(abs(delta), 1e-9)
+
+    def test_agreement_is_dwarfed_by_the_reference_numerical_uncertainty(self):
+        """The decisive check: the cited agreement was meaningless in scale."""
+        agreement = abs(self.report["agreement"]["mass_balance_minus_generator"])
+        numerical = self.report["discretisation_uncertainty"]["magnitude"]
+        self.assertGreater(numerical, 1e-5)
+        self.assertGreater(numerical / max(agreement, 1e-18), 1e4)
+
+    def test_discretisation_uncertainty_is_recorded_on_the_reference(self):
+        reference = next(
+            r for r in load_contracts()["references.yaml"]["references"]
+            if r["id"] == "REF-feed-ate-randomized"
+        )
+        recorded = reference["numerical_uncertainty"]
+        self.assertAlmostEqual(
+            recorded["magnitude"],
+            self.report["discretisation_uncertainty"]["magnitude"],
+            delta=2e-6,
+        )
+        self.assertEqual(recorded["units"], "g/L")
+        # The value must not be quoted more precisely than the uncertainty allows.
+        self.assertLessEqual(len(str(reference["value"]).split(".")[-1]), 5)
+
+    def test_no_check_is_independent_of_the_generating_model(self):
+        self.assertIn("Not supported", self.report["independence"]["from_generating_model"])
+        reference = next(
+            r for r in load_contracts()["references.yaml"]["references"]
+            if r["id"] == "REF-feed-ate-randomized"
+        )
+        self.assertNotIn("separate_implementation", reference)
+        self.assertEqual(reference["kind"], "held_back_truth")
+        kinds = {c["kind"] for c in reference["corroboration"]}
+        self.assertNotIn("independent_corroboration", kinds)
+        self.assertEqual(
+            reference["properties"]["reference_correctness"]["status"],
+            "partially_supported",
+        )
+
+    def test_stratified_route_is_a_statistical_cross_check(self):
+        """Useful, and not a second noiseless oracle."""
+        stratified = self.report["stratified"]
+        self.assertEqual(stratified["corroboration_kind"], "statistical_cross_check")
+        self.assertFalse(stratified["shares_generating_equations"])
+        self.assertIn("not a second noiseless oracle", stratified["note"])
 
     def test_stratified_route_agrees_within_measurement_error(self):
         """Computed from noisy reads, so it should be close but not identical."""
@@ -349,17 +425,7 @@ class IndependentReferenceTest(unittest.TestCase):
         self.assertGreater(abs(delta), 0.0)
 
     def test_authorship_independence_is_not_claimed(self):
-        """The honest limitation, and the reason a human reviewer is still needed."""
         self.assertIn("Not supported", self.report["independence"]["authorship"])
-        reference = next(
-            r for r in load_contracts()["references.yaml"]["references"]
-            if r["id"] == "REF-feed-ate-randomized"
-        )
-        self.assertFalse(reference["separate_implementation"]["distinct_author"])
-        self.assertEqual(
-            reference["properties"]["reference_correctness"]["status"],
-            "partially_supported",
-        )
 
     def test_literature_sources_are_recorded(self):
         """#204 permits literature-derived parameters only, with attribution."""

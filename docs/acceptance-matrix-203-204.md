@@ -3,6 +3,15 @@
 Branch `codex/204-203-integrated-prototype`. Interface revision 0.3.0 of the joint
 evaluation contract, built on the merged #200, #201, #202 and #221 deliverables.
 
+> **Revised after scientific review.** Four rows below were overstated in the original
+> matrix and are corrected here: independent reference validation, the #203 manual
+> checkpoint, the prototype's coherence claim, and reference correctness across the
+> board. The review is at
+> [#225](https://github.com/lewiscelllabs/bioprocess-sq/pull/225#issuecomment-7647154007).
+> V1 governance no longer gates on human SME review; AI-assisted critique plus
+> maintainer design acceptance is the standard, and formal SME adjudication remains
+> deferred to V2.
+
 ## How to read the review column
 
 V1 governance, as the maintainer set it for this cycle:
@@ -27,41 +36,54 @@ executable-and-inspectable rather than complete.
 | Criterion | Status | Evidence | Review |
 | --- | --- | --- | --- |
 | Per scenario family: estimands, eligible designs, reference oracles, expected output, metrics, acceptance strategy | Met | 7 families in `benchmarks/evaluation/references.yaml`, each with estimand, scale, eligible designs, acceptance strategy and controls | AI-assisted |
-| Reference-complete, null/negative and non-identifiable cases | Met | 13 references; 3 deliberately non-identifiable (`BIND-0008-censored-origin`, `BIND-0099-observational`, `BIND-0152-evidence-removed`); negative controls recorded per family | AI-assisted |
-| Independent reference validation | Met, with a recorded limitation | `scripts/independent_reference.py`: mass-balance route agrees with the generator counterfactual to 2.3e-11 g/L by integrating a different quantity; lineage-stratified route agrees to 1.3e-4 from noisy reads. Authorship independence **not** claimed | AI-assisted |
+| Reference-complete, null/negative and non-identifiable cases | Met | 13 references; 3 deliberately non-identifiable (`BIND-0008-censored-origin`, `BIND-0099-observational`, `BIND-0152-evidence-removed`); negative controls recorded per family. The censored-origin control was replaced after #233 showed the previous one was recoverable from the permitted observation alone to 2.8e-16; non-identifiability is now certified by attack in `scripts/certify_non_identifiability.py`, with the old fixture retained as a regression witness | AI-assisted |
+| Independent reference validation | **Not met — corrected** | The mass-balance route re-implements the generator's own recurrence, so it agrees bit-identically and corroborates nothing; the 2.3e-11 figure was rounding plus summation order, and was 8e5 times smaller than the reference's own discretisation uncertainty of 1.86e-05 g/L. Now recorded as a *mathematical consistency check*; the lineage-stratified route as a *statistical cross-check*. **No independent corroboration exists**, and the four model-only references are `partially_supported` on correctness as a result. The validator enforces this | AI-assisted |
 | Distinguish knowledge of simulator truth from identifiability on observable data | Met | `BIND-0099-observational`: the method refuses on the recorded assignment mechanism, not on planted truth. `REF-feed-ate-observational` records correctness and computational independence as supported and identifiability as not supported | AI-assisted |
 | Independent units, randomized/block designs, seeds, holdouts, time origins, availability cutoffs | Scoped | Whole FEED runs in disjoint campaigns FC1 and FC2, both with CL-A and CL-B. No clone holdout or held-out scoring. Release lags span 0–48 h. The h24 mask reveals assignment. See the [#232 acceptance matrix](prototype-contract.md). | AI-assisted |
 | Separate oracle and analyst views; prevent latent-truth, future-measurement, group and proxy leakage | Met | Allowlisted analyst bundles from #221; `validate_prototype.py` checks analyst files against the oracle's own planted values; adversarial tests in `tests/test_evaluation_contract.py` | AI-assisted |
-| Versioned reference manifest and split/config contract usable by #49/#33/#32 | Met | Interface revision 0.3.0; `withholding` now distinguishes unit partition from field omission and latent parameter | AI-assisted |
+| Versioned reference manifest and split/config contract usable by #49/#33/#32 | Met | Interface revision 0.3.0; `withholding` distinguishes unit partition from field omission and latent parameter; `corroboration` distinguishes generator-held truth, consistency checks and independent corroboration; `basis` is public-safe and `evidence` restricted, with `references.yaml` authoritative for the three properties and `qualification_ref` linking #32's records | AI-assisted |
 | Known reference examples and negative tests for broken or leaky splits | Met | 68 tests in `tests/test_evaluation_contract.py`, most of them negative; 33 in `tests/test_prototype.py` | AI-assisted |
 | Record unsupported reference types rather than promise an oracle for every SQI | Met | 3 unsupported estimand-and-design records, each linked to #200's coverage matrix with a drift check | AI-assisted |
-| **Manual checkpoint: walk through characterization, forecast, intervention and RCA; inspect independent reference derivation and test isolation** | **Executable and inspectable; maintainer walkthrough outstanding** | All four objectives execute: characterization (SQI-0001/0002/0003), forecast (SQI-0008/0009/0013), intervention (SQI-0099), RCA (SQI-0152). 13/13 contexts reach their expected outcome | **Outstanding — this row is the gate** |
+| **Manual checkpoint: walk through characterization, forecast, intervention and RCA; inspect independent reference derivation and test isolation** | Met for the walkthroughs; reference derivation remains limited | All four walkthroughs now execute and conform. RCA was the blocker and is resolved: SQI-0152 runs on a purpose-built fixture carrying the designated failure, a preceding feed deviation, a rival artifact, an independent assay and a randomized corrective trial, and each evidence leg is shown to eliminate a different candidate rather than merely being computed. Reference derivation is still not an independent oracle for the two model-only references, which is recorded above and in references.yaml rather than claimed otherwise | AI-assisted; no human SME adjudication |
 
 ## #204 — small integrated multimodal design prototype
 
 | Criterion | Status | Evidence | Review |
 | --- | --- | --- | --- |
 | Small linked example with shared study/run/sample/assay/feature identities | Scoped | 32 runs, 476 reads and 7 methods in the compact pilot. Nine tables pass the envelope only. The separate [two-run FEED adapter](prototype-contract.md) passes all 18 #201 dictionary tables. | AI-assisted |
-| Coherent process, lineage/genetic, molecular and product outcomes | Met | Trajectories from #202's balance equations; two lineages at different passage with a productivity scale; a transcript read; titer and aggregate-fraction outcomes | AI-assisted |
+| Coherent process, lineage/genetic, molecular and product outcomes | **Partially met — corrected** | Linkage and modalities are coherent and the balances close exactly. The *process* is not physiologically coherent as a fed-batch: glucose supply/demand 0.56, terminal viability 61.8%, aggregate fraction 6.0-6.8% against a realistic 0.5-2%. Recorded machine-readably under `regime` in `protocol.yaml` and scoped to interface and scoring mechanics only | AI-assisted |
 | Controlled comparisons, independent reference and analyst views, held-out/negative-control case | Met | Randomized FEED contrast; observational cohort as negative control; `analyst/` and `oracle/` separated and tested | AI-assisted |
 | Reuse prior prototype ideas where valid | Met | FEED and MEDIA protocol reused from `codex/55-shared-corpus-pilot` at `3b0ae2d`; `PW-*` pathway identifiers reused from #201 | AI-assisted |
 | At least one pathway of each register kind, including an alias and a non-identifiable case | Partial | Four declared. Two observed alternatives resolve on the typed slice. VCD is an alias and the titer methods share a standard. Measured mass and recovery are unavailable. RNA sufficiency remains untested. | AI-assisted |
 | One lineage link and one molecular link | Met | Lineage crossed with the feed arm rather than nested, verified by test; transcript read with a 48 h availability lag | AI-assisted |
 | Multiple SQIs and multiple eligible contexts where justified | Met, deliberately narrow | 10 instances across 13 contexts; SQI-0008, SQI-0099 and SQI-0152 each carry two contexts. Broad SQI demonstration belongs to #210 | AI-assisted |
 | Exercise schema, joins, temporal availability, independent units, units, deterministic generation, oracle isolation | Met | Long measurement view joined to per-run tables; `--check` proves byte-identical regeneration; conservation residuals exactly zero | AI-assisted |
-| Document limits of smoke fixtures | Met | 6 limits in `protocol.yaml`, per-reference `limitations`, and the limitations section of `docs/prototype-v1.md` | AI-assisted |
+| Document limits of smoke fixtures | Met | A machine-readable `regime` block naming the glucose-limited classification with evidence and consequences, 7 limits in `protocol.yaml`, per-reference `limitations`, and 11 limitations in `docs/prototype-v1.md` | AI-assisted |
 | Render actual plots and data summaries | Met for artifacts; Explorer wiring outstanding | 4 reproducible SVGs (84 KB total) built from the analyst view only, plus a public-safe summary. Rendering inside Benchmark Explorer is #213's deliverable and is **not** done here | Outstanding (#213) |
 | Inspectable configurations, reproducible commands, tests, example artifacts, no huge files | Met | Commands in `docs/prototype-v1.md`; prototype totals under 350 KB | AI-assisted |
 | **Explicit maintainer review of architecture, coverage map, biological assumptions, reference/qualification contracts and prototype** | **Outstanding** | Nothing here constitutes acceptance | **Outstanding — this row is the gate** |
 | Record approved design revision in #55/#30; list remaining gaps and phased backlog | Partially met | Gaps and backlog listed in `docs/prototype-v1.md`; recording an *approved* revision requires the acceptance above | Outstanding |
 | Do not start full generator until this gate is merged and accepted | Honoured | No production corpus generation; the prototype is unchanged at 32 runs with a 64-run test ceiling | AI-assisted |
 
+## Corrections applied in this revision
+
+| # | What was wrong | Correction |
+| --- | --- | --- |
+| 1 | The mass-balance route was recorded as a separate implementation and its 2.3e-11 agreement cited as evidence of independence | Recorded as a mathematical consistency check sharing the generating equations; `kind` changed to `held_back_truth`; the schema now requires `corroboration` to distinguish the three kinds, and forbids an independent corroboration that shares the equations |
+| 2 | The reference carried no numerical uncertainty and was quoted to seven digits | `numerical_uncertainty` of 1.86e-05 g/L by step halving, with the value requoted as `0.00379` |
+| 3 | Four references claimed fully supported correctness on model-only truth | Downgraded to `partially_supported`; the validator rejects supported correctness without an independent corroboration |
+| 4 | The three properties were duplicated between this manifest and #32's records with no linkage | `references.yaml` is authoritative; `basis` public and `evidence` restricted; `qualification_ref` declares the pairing; a drift check reports any qualification recorded *more permissively* than its reference |
+| 5 | `REF-zinc-method-bias` specified mg/L while frozen SQI-0005 specifies uM (raised by #33) | Both entries corrected to uM, and a unit-consistency check against the frozen SQI binding added |
+| 6 | The fixture was described as having qualitatively reasonable trajectories | Withdrawn; the glucose-limited regime is now machine-readable with evidence |
+| 7 | SQI-0099 was described as a 10-14 day fed-batch question | Withdrawn. The frozen instance sets no duration, so the binding is legitimate; only the mechanism's narrowness is noted |
+| 8 | #203's manual checkpoint was reported as executable and inspectable | Corrected to not met, with the RCA conformance gap named |
+
 ## Coordination status
 
 | Ticket | What this PR provides | What remains theirs |
 | --- | --- | --- |
 | #33 execution | Interval-valued acceptance with a width discipline, and an independent-reference demonstration, both previously unexercised. `scorer_rejected` is still only unit-tested | General runner; process isolation for untrusted methods; exercising scorer rejection on a noisy held-out fixture |
-| #32 qualification | Per-reference three-property assessments with evidence, assumptions and uncertainty, in the shape a rubric can consume; `withholding` distinguishes partition from field omission | The rubric itself and the qualification decision |
+| #32 qualification | `references.yaml` is authoritative for the three properties; `basis` is the public-safe line a record may show, `evidence` stays restricted; `qualification_ref` declares the pairing and a drift check runs read-only over their file | The rubric and the qualification decision. **Two items for them:** QUAL-0099-CONFOUNDED records `reference_correctness: supported` where the authoritative reference is now `partially_supported` (warning, not a build failure, and its `human_review` is pending); and QUAL-0008-FIXTURE names no context, so its check is bounded by the most permissive candidate — a binding or reference identifier would make it exact |
 | #213 visualization | Reproducible SVGs and a public-safe projection carrying reference kind, estimand, split policy, three-property assessments and limitations; no oracle material | Rendering inside SQ/SQI and Benchmark Explorer; Scientific Review regression check |
 | #200 coverage | Unsupported records linked to the coverage matrix with a validated drift check | Whether the matrix should derive from the manifest |
 | #30 / #205–#210 | A design to build against | Production generation, after this gate is accepted |
@@ -74,3 +96,21 @@ requirement derivation, field mapping or semantic ablation. Literature anchors f
 records zero fitted parameters, so no number here is a process recommendation.
 Computational validation remains distinct from human scientific approval, and this
 matrix records the latter as outstanding throughout.
+
+## Changes in this revision
+
+Prompted by the independent findings in #233 and #234.
+
+| Finding | Resolution |
+| --- | --- |
+| Censored SQI-0008 was recoverable from day 0 alone (RMSE 2.8e-16), because the day-0 level was injective in the run index and the rate periodic in it | `BIND-0008-censored-origin` rebound to a purpose-built fixture whose accumulation rate is drawn independently of the origin level. Non-identifiability is certified by attack — training mean, OLS, polynomials to degree 5, nearest neighbour, periodic lookups on the quantised column, identifier-suffix lookups — against a floor declared in the fixture manifest. Best attack 4.06e-01 against a 0.421 conditional floor. The old fixture is kept as a regression witness, so the attack suite cannot become vacuous |
+| SQI-0152 had neither temporal evidence nor a randomized corrective trial | Rebuilt on a purpose-built fixture with all four required elements and a new `rca-evidence-rubric` template. Each leg is shown to eliminate a different candidate; withholding a leg forces abstention. See `docs/prototype-v1.md` |
+| The public projection passed through answer-bearing prose (planted FEED magnitude, RCA rationale, corroboration statements, family controls) | Six leaks corrected, and a `check_projection_prose` validator check added that scans every projected string for reference values, categorical answers outside the admitted candidate set, and phrases stating an expected outcome. A negative test asserts the check still fires |
+| Both QUAL-0099 records target stub-FEED, not the prototype rows | Those two `qualification_ref` pairings removed; a test asserts every remaining pairing names the reference's own data |
+| Candidate sets listed the answer first | Candidate sets are now canonically ordered, asserted by test, so position carries no information |
+
+### Disclosed gaps
+
+- `fixture-censored-forecast` has no #32 qualification record. Qualification records live in `benchmarks/qualifications.yaml` under #32/#227, so this revision registers the dataset and reports the gap rather than writing someone else's record. A test pins the gap to exactly this dataset, so it cannot widen silently.
+- `QUAL-0099-CONFOUNDED` still records `supported` where references.yaml records `partially_supported`. Reported as an advisory warning for #227.
+- The intervention leg of the RCA rubric is confirmatory rather than decisive in the clear scenario. Making it decisive needs a fourth candidate surviving the first two legs; recorded rather than overstated.

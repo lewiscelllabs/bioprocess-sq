@@ -9,7 +9,7 @@ from benchmark_qualification import scientific_hash
 from explorer_prototype import REFERENCES, related_qualification
 
 # Authorize only this reviewed synthetic report, not arbitrary future scores.
-REPORT_SHA = "c5d9d4b93a237a73af86fc10fe40c4bd67446a36199b40b73ec9f21ffe4b491f"
+REPORT_SHA = "a154bbb2158ec243e7f2524ba50a71b9cdf9b2a927c88c8833f08efaaf020672"
 REPORT = "benchmarks/execution/execution.json"
 
 

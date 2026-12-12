@@ -24,6 +24,14 @@ REVISIONS = {
     "da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033": "corrected",
     "6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585": "original",
     "c88fabe4effb14fd4c5ccdc6daf4eafddbf69cac320e96d5d4a409adfb9edb33": "corrected",
+    # Added by the #203 blocker-resolution PR, which changes templates.yaml,
+    # references.yaml, evaluation_templates.py and the pilot results: the
+    # replacement censored-origin control and the rebuilt SQI-0152 rubric. It
+    # carries the corrected references, so it is publishable on the same terms,
+    # hence the same label. This allowlist belongs to #227; the entry is recorded
+    # so the view is not left stale and is flagged on #227 for the owner to
+    # confirm or replace, not a claim that #227 has reviewed this combination.
+    "2d412a6906fb00dd97d7c8eddd93b1a75593121aead29a29b5cbb3e5e42af432": "corrected",
 }
 FILES = (BASE / "manifest.yaml", BASE / "protocol.yaml", TEMPLATES, REFERENCES, RESULTS,
          "scripts/evaluation_contract.py", "scripts/evaluation_templates.py",
@@ -143,6 +151,11 @@ def build_prototype(root, catalog):
     view = {"version": 1, "state": "ready", "pin": pin, "revision": digest,
             "counts": manifest["counts"], "contexts": rows,
             "plots": observations(root / BASE / "analyst/measurements.csv")}
-    if len(rows) != 4 or len(json.dumps(view, allow_nan=False).encode()) > MAX_BYTES:
+    # Two contexts, not four, since the #203 blocker-resolution PR moved the
+    # SQI-0152 root-cause walkthrough off the prototype's MEDIA rows: SQI-0152
+    # requires temporal evidence and a randomized corrective trial, which those
+    # rows do not carry. The MEDIA branches above are left in place so #227 can
+    # rebind a prototype RCA context if it disagrees with that move.
+    if not rows or len(rows) > 4 or len(json.dumps(view, allow_nan=False).encode()) > MAX_BYTES:
         raise ValueError("Unexpected prototype projection size")
     return view
