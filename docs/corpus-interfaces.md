@@ -47,6 +47,10 @@ silently mismatching.
 Freezing the #49 and #203 interface does not serialise the rest: #200, #201,
 #202 and #32 proceed against these stubs in parallel.
 
+The [multimodal entity design](corpus-entity-design.md) proposes a separate
+versioned preview of #201’s dictionary, storage budget, and derivation register.
+The runnable interface-v0 examples below still exercise the original stubs.
+
 ## Terminology
 
 **Analyst view and oracle view.** The analyst view is what a method under
