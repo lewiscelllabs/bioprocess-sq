@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Verify the companion bibliography and DOI list, add Hecht and Dunn, and document limits on novelty claims for #198.
+
 - Add provisional shared corpus interface stubs, the V1 catalog pin and their validator for #55.
 
 - Export provisional literature priority scenarios, coverage, and feasibility from the archived run and reconciled ledger for #173.

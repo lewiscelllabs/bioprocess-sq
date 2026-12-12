@@ -216,10 +216,9 @@ reproduces without a model call.
 
 Dunn CW, Schultz DT, Musser JM. *Designing reproducible large-language-model-assisted
 scientific analyses.* Patterns 7(9):101644, published online 4 September 2026.
-doi:10.1016/j.patter.2026.101644. Verified 2026-12-11. Issue #99 requires this reference
-in the methods bibliography, but it is absent from both
-`docs/literature/MIAYBE_companion_annotated_bibliography.md` and
-`docs/literature/MIAYBE_companion_DOIs.txt`; a follow-up issue records that gap.
+[DOI](https://doi.org/10.1016/j.patter.2026.101644). See entry 28 in the
+[annotated bibliography](../docs/literature/MIAYBE_companion_annotated_bibliography.md)
+and the [DOI import list](../docs/literature/MIAYBE_companion_DOIs.txt).
 
 Catalog inputs were read at commit `987dd205c1fe33d42d6cbc4ff6eda36d029a4c2f`.
 
