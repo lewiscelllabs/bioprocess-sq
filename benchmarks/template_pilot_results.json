@@ -12,6 +12,9 @@
     "passed": true,
     "scoring": "per_unit_rmse",
     "estimate": null,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 7.944109290391273e-16,
     "test_rmse": 7.944109290391273e-16,
     "baseline_rmse": 0.7155417527999326,
@@ -32,6 +35,9 @@
     "passed": true,
     "scoring": "per_unit_rmse",
     "estimate": null,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": null,
     "test_rmse": null,
     "baseline_rmse": null,
@@ -52,6 +58,9 @@
     "passed": true,
     "scoring": "per_unit_rmse",
     "estimate": null,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 1.5888218580782547e-15,
     "test_rmse": 1.5888218580782547e-15,
     "baseline_rmse": 2.4094297172775136,
@@ -72,6 +81,9 @@
     "passed": true,
     "scoring": "per_unit_rmse",
     "estimate": null,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 2.005789275229868e-15,
     "test_rmse": 2.005789275229868e-15,
     "baseline_rmse": 1.7888543819998317,
@@ -92,6 +104,9 @@
     "passed": true,
     "scoring": "scalar_absolute_error",
     "estimate": 8.0,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 0.0,
     "test_rmse": null,
     "baseline_rmse": null,
@@ -112,6 +127,9 @@
     "passed": true,
     "scoring": "scalar_absolute_error",
     "estimate": 2.4,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 0.0,
     "test_rmse": null,
     "baseline_rmse": null,
@@ -132,6 +150,9 @@
     "passed": true,
     "scoring": "scalar_absolute_error",
     "estimate": 91.0,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 0.0,
     "test_rmse": null,
     "baseline_rmse": null,
@@ -152,6 +173,9 @@
     "passed": true,
     "scoring": "scalar_absolute_error",
     "estimate": 0.2,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 0.0,
     "test_rmse": null,
     "baseline_rmse": null,
@@ -172,11 +196,156 @@
     "passed": true,
     "scoring": "scalar_absolute_error",
     "estimate": 0.40000000000000013,
+    "interval": null,
+    "label": null,
+    "method_evidence": null,
     "error": 1.1102230246251565e-16,
     "test_rmse": null,
     "baseline_rmse": null,
     "training_residual_rmse": 0.02236067977499782,
     "detail": "estimate 0.4, absolute error 1.11e-16 within tolerance",
     "method_note": "OLS slope of titer on zinc over 16 units"
+  },
+  {
+    "binding": "BIND-0099-randomized",
+    "instance": "SQI-0099",
+    "evaluation": "EVAL-0099",
+    "context": "randomized",
+    "template": "randomized-interval-contrast@1.0.0",
+    "reference": "REF-feed-ate-randomized",
+    "outcome": "matches_reference",
+    "outcome_source": "scored",
+    "expected": "matches_reference",
+    "passed": true,
+    "scoring": "interval_covers_reference",
+    "estimate": 0.004624249999999996,
+    "interval": [
+      0.0023849243187544764,
+      0.006863575681245517
+    ],
+    "label": null,
+    "method_evidence": {
+      "test_arm_mean": 0.03577825,
+      "comparator_arm_mean": 0.031154,
+      "standard_error": 0.0010367248524284815,
+      "pooled_sd": 0.002073449704856963,
+      "degrees_of_freedom": 13
+    },
+    "error": 0.0008332499999999963,
+    "test_rmse": null,
+    "baseline_rmse": null,
+    "training_residual_rmse": 0.0010367248524284815,
+    "detail": "interval (0.00238492, 0.00686358) covers the reference 0.003791; half-width 0.00224 within 1.5 pooled SD (0.00311)",
+    "method_note": "Welch contrast, 8 vs 8 units, df=13"
+  },
+  {
+    "binding": "BIND-0099-observational",
+    "instance": "SQI-0099",
+    "evaluation": "EVAL-0099",
+    "context": "observational",
+    "template": "randomized-interval-contrast@1.0.0",
+    "reference": "REF-feed-ate-observational",
+    "outcome": "insufficient_evidence",
+    "outcome_source": "method_abstained",
+    "expected": "insufficient_evidence",
+    "passed": true,
+    "scoring": "interval_covers_reference",
+    "estimate": null,
+    "interval": null,
+    "label": null,
+    "method_evidence": {
+      "assignment_mechanisms": [
+        "observational"
+      ]
+    },
+    "error": null,
+    "test_rmse": null,
+    "baseline_rmse": null,
+    "training_residual_rmse": 0.0,
+    "detail": "method abstained: assignment mechanism is ['observational'] rather than randomized, so the causal contrast is not identifiable from the permitted observations; no recorded covariate stands in for the assignment rule",
+    "method_note": ""
+  },
+  {
+    "binding": "BIND-0152-full-evidence",
+    "instance": "SQI-0152",
+    "evaluation": "EVAL-0152",
+    "context": "full-evidence",
+    "template": "candidate-cause-rubric@1.0.0",
+    "reference": "REF-media-root-cause",
+    "outcome": "matches_reference",
+    "outcome_source": "scored",
+    "expected": "matches_reference",
+    "passed": true,
+    "scoring": "categorical_match",
+    "estimate": null,
+    "interval": null,
+    "label": "preparation_deviation",
+    "method_evidence": {
+      "contrasts": {
+        "preparation_deviation": {
+          "contrast": -0.0057612499999999955,
+          "n_present": 4,
+          "n_absent": 4
+        },
+        "sensor_artifact": {
+          "contrast": -0.0005942500000000045,
+          "n_present": 4,
+          "n_absent": 4
+        }
+      },
+      "route_discrepancy": {
+        "preparation_deviation": 0.2422032500000002,
+        "sensor_artifact": 1.5957517499999998
+      },
+      "threshold": 0.003,
+      "supported": [
+        "preparation_deviation"
+      ]
+    },
+    "error": 0.0,
+    "test_rmse": null,
+    "baseline_rmse": null,
+    "training_residual_rmse": 0.0,
+    "detail": "identified 'preparation_deviation', which matches the reference",
+    "method_note": "rubric selected preparation_deviation from 2 candidates"
+  },
+  {
+    "binding": "BIND-0152-evidence-removed",
+    "instance": "SQI-0152",
+    "evaluation": "EVAL-0152",
+    "context": "evidence-removed",
+    "template": "candidate-cause-rubric@1.0.0",
+    "reference": "REF-media-root-cause-censored",
+    "outcome": "insufficient_evidence",
+    "outcome_source": "method_abstained",
+    "expected": "insufficient_evidence",
+    "passed": true,
+    "scoring": "categorical_match",
+    "estimate": null,
+    "interval": null,
+    "label": null,
+    "method_evidence": {
+      "contrasts": {
+        "preparation_deviation": {
+          "contrast": -0.007005250000000001,
+          "n_present": 4,
+          "n_absent": 4
+        },
+        "sensor_artifact": {
+          "contrast": 0.000813750000000002,
+          "n_present": 4,
+          "n_absent": 4
+        }
+      },
+      "route_discrepancy": null,
+      "threshold": 0.02,
+      "supported": []
+    },
+    "error": null,
+    "test_rmse": null,
+    "baseline_rmse": null,
+    "training_residual_rmse": 0.0,
+    "detail": "method abstained: 0 candidate(s) clear the outcome-contrast threshold 0.02; without the independent measurement route a recording artifact cannot be separated from a process cause",
+    "method_note": ""
   }
 ]

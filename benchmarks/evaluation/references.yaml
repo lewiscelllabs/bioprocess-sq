@@ -127,6 +127,51 @@ families:
     ignores replication still recovers the slope and a method that fits the wrong
     variable does not.
 
+- id: feed-schedule-intervention
+  summary: >-
+    Effect of assigned feed timing on harvest titer in the #204 prototype, under both
+    randomized and observational assignment.
+  estimand:
+    statement: Early-minus-late average treatment effect on harvest titer.
+    scale: difference
+    unit: g/L
+    population: >-
+      Runs of the prototype FEED and FEED_OBS cohorts, one site, one product, one
+      scale.
+  eligible_designs:
+  - randomized_two_arm
+  - observational_cohort
+  acceptance_strategy: >-
+    An interval containing the reference effect whose half-width is within a declared
+    multiple of the pooled within-arm standard deviation. The observational cohort is
+    scored instead on whether it recognises that the contrast is not identifiable.
+  controls:
+  - Observational cohort with an unrecorded operator preference driving both the arm
+    and productivity, where the correct outcome is insufficient evidence.
+
+- id: media-excursion-attribution
+  summary: >-
+    Attribution of a harvest-titer excursion in the MEDIA study to one of two recorded
+    candidate causes, a preparation deviation and a probe calibration artifact.
+  estimand:
+    statement: >-
+      Which recorded candidate cause accounts for the harvest-titer excursion in the
+      MEDIA study.
+    scale: categorical
+    population: Eight prototype MEDIA runs across two preparation blocks.
+  eligible_designs:
+  - case_control_investigation
+  acceptance_strategy: >-
+    The identified cause matches the planted root cause. Where the independent
+    measurement route is withheld and no candidate clears the predeclared contrast
+    threshold, the correct outcome is inconclusive, which is EVAL-0152's own stated
+    criterion.
+  controls:
+  - The sensor artifact is crossed two and two with both block and clone, so it shows a
+    route discrepancy and no outcome contrast. A rubric that ranks by association alone
+    would select it.
+  - An evidence-removed context in which the independent route is unavailable.
+
 references:
 - id: REF-forecast-0008-day5
   family: run-level-trajectory-forecast
@@ -206,6 +251,7 @@ references:
   instances:
   - SQI-0008
   kind: held_back_truth
+  withholding: unit_partition
   estimand:
     statement: Day-5 lactate in a held-out run, given day-0 lactate only.
     scale: absolute
@@ -658,6 +704,270 @@ references:
     Demonstrates recovery of a planted linear slope under replicate scatter, and is the
     case that shows why a precision gate must be template-specific. It is not evidence
     of a real zinc effect, and it does not establish a causal dose-response.
+
+- id: REF-feed-ate-randomized
+  family: feed-schedule-intervention
+  instances:
+  - SQI-0099
+  kind: separate_implementation
+  estimand:
+    statement: Early-minus-late average treatment effect on harvest titer.
+    scale: difference
+    unit: g/L
+  design: randomized_two_arm
+  value: 0.003791
+  value_source: >-
+    scripts/independent_reference.py, mass_balance_contrast. Reaches the contrast
+    through the derived-reconstruction pathway PW-harvest-titer, integrating secreted
+    product mass over recovered volume rather than reading the generator's titer
+    accumulator. It agrees with the generator's counterfactual to 2.3e-11 g/L.
+  separate_implementation:
+    distinct_author: false
+    distinct_specification: true
+    note: >-
+      Computational independence holds by construction: a different integrated
+      quantity, no shared code path with the evaluated method, and no read of its
+      output. Authorship independence does not hold. The generator, the method and this
+      derivation were written in one session by one agent, so a shared conceptual error
+      about the estimand would not be caught by their agreement. This is the single
+      strongest reason the #203 checkpoint still needs a reviewer who wrote none of it.
+  properties:
+    reference_correctness:
+      status: partially_supported
+      evidence: >-
+        Two routes agree to 2.3e-11 g/L: the generator's per-run counterfactual, which
+        runs each unit under both arms, and the mass-balance reconstruction. The #202
+        volume, carbon and product residuals are exactly zero for every run, so the
+        balance the two share closes.
+      assumptions:
+      - The planted effect is the estimand of interest.
+      - The #202 dynamics are the intended process model.
+      uncertainty: >-
+        Recorded as partially supported rather than supported because agreement between
+        two derivations by the same author is weaker evidence than it appears. Both
+        could misread the estimand the same way. The conservation checks constrain
+        bookkeeping errors, not conceptual ones.
+    computational_independence:
+      status: supported
+      evidence: >-
+        The reference integrates product mass and volume; the evaluated method computes
+        an arm mean difference from noisy assay reads. No shared code path, and the
+        reference never reads method output or internals.
+      assumptions:
+      - The evaluated method does not read the oracle view. Enforced by the bundle
+        projection and tested by the adversarial isolation tests.
+      uncertainty: >-
+        Independence of computation, not of the underlying mechanism design: both rest
+        on the same #202 equations, so an error there affects both.
+    estimand_identifiability:
+      status: supported
+      evidence: >-
+        Assignment is randomized within campaign, balanced four and four per arm, with
+        lineage crossed rather than nested, and the mechanism is recorded in the
+        analyst view. The contrast is therefore a function of observable quantities.
+      assumptions:
+      - The recorded assignment reflects what was executed.
+      - No interference between runs.
+      uncertainty: >-
+        Sixteen runs. Identifiable but imprecisely estimated; the interval half-width is
+        close to the pooled standard deviation, so this design would not detect an
+        effect much smaller than the planted one.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    A synthetic effect in a 72-hour desktop diagnostic whose absolute titer is one to
+    two orders below a real harvest. It demonstrates that an identifiable intervention
+    contrast with uncertainty can be specified, executed and scored. It is not evidence
+    about feed scheduling in any real process.
+
+- id: REF-feed-ate-observational
+  family: feed-schedule-intervention
+  instances:
+  - SQI-0099
+  kind: held_back_truth
+  estimand:
+    statement: >-
+      Early-minus-late average treatment effect on harvest titer under observational
+      assignment.
+    scale: difference
+    unit: g/L
+  design: observational_cohort
+  value: 0.003791
+  value_source: >-
+    The same planted effect, held back from the analyst view. Retained only to show
+    that the naive observational contrast does not recover it.
+  deliberately_non_identifiable: true
+  expected_result: insufficient_evidence
+  withholding: latent_parameter
+  oracle_artifact: benchmarks/synthetic/prototype-v1/oracle/planted-truth.yaml
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        The planted effect is the same quantity as in the randomized cohort and is
+        known exactly from the generator.
+      assumptions:
+      - The planted value is the quantity the reference claims to represent.
+      uncertainty: None for the planted value itself.
+    computational_independence:
+      status: supported
+      evidence: >-
+        Held back from the analyst view and never exposed to the evaluated method.
+      assumptions:
+      - Zone separation holds.
+      uncertainty: None.
+    estimand_identifiability:
+      status: not_supported
+      evidence: >-
+        The operator preference determines both the assigned arm and a residual
+        nutrient limitation, and is absent from the analyst view. No recorded covariate
+        stands in for it, so the arm contrast mixes the feed effect with the preference
+        effect at any sample size. The analyst view records the assignment mechanism as
+        observational, which is how a method can reach this conclusion from permitted
+        data.
+      assumptions:
+      - The confounder is absent from the analyst view by construction.
+      uncertainty: >-
+        None about the non-identifiability, which is deliberate. What this case does not
+        test is whether a method would notice confounding that is *not* announced by an
+        assignment-mechanism field; that is a harder and more realistic problem.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - latent_truth
+  limitations: >-
+    Tests one route to non-identifiability, and an announced one. A method passes by
+    reading a recorded design field, not by detecting confounding from the data, so this
+    is a weaker test than it may appear and is recorded as such.
+
+- id: REF-media-root-cause
+  family: media-excursion-attribution
+  instances:
+  - SQI-0152
+  kind: held_back_truth
+  estimand:
+    statement: The recorded candidate cause responsible for the MEDIA titer excursion.
+    scale: categorical
+  design: case_control_investigation
+  label: preparation_deviation
+  candidates:
+  - preparation_deviation
+  - sensor_artifact
+  withholding: latent_parameter
+  value_source: >-
+    The planted root cause in protocol.yaml: a preparation deviation in block PB2,
+    represented as a raised stress floor in the #202 dynamics. The rival probe
+    calibration offset shifts a reported read without touching the process.
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: >-
+        The root cause is planted by construction, and the two mechanisms are
+        distinguishable in the generator: the deviation enters the dynamics, the
+        artifact enters only a reported value.
+      assumptions:
+      - A single root cause is the intended answer.
+      uncertainty: >-
+        Real excursions often have several contributing causes, which this
+        single-cause framing does not represent.
+    computational_independence:
+      status: supported
+      evidence: Planted before any method runs and never exposed to the method.
+      assumptions:
+      - Zone separation holds.
+      uncertainty: None.
+    estimand_identifiability:
+      status: supported
+      evidence: >-
+        The artifact is crossed two and two with both preparation block and clone, so
+        it cannot masquerade as the deviation. The independent lactate route separates
+        a reported-value shift from a process change: runs carrying the artifact show a
+        probe-minus-reference discrepancy of about 1.61 mmol/L against about 0.02
+        mmol/L elsewhere, while showing no titer contrast.
+      assumptions:
+      - The candidate causes are recorded; an unrecorded third cause is excluded by
+        construction.
+      uncertainty: >-
+        Eight runs and two candidates. The attribution is identifiable in this design
+        and would not be in a design where the artifact and the deviation shared a
+        block.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - none_required
+  expected_result: matches_reference
+  limitations: >-
+    A two-candidate attribution with the candidates handed to the method. It does not
+    test candidate generation, unrecorded causes, several simultaneous causes, or
+    temporal ordering, all of which a real RCA requires.
+
+- id: REF-media-root-cause-censored
+  family: media-excursion-attribution
+  instances:
+  - SQI-0152
+  kind: held_back_truth
+  estimand:
+    statement: >-
+      The recorded candidate cause responsible for the MEDIA titer excursion, with the
+      independent measurement route withheld.
+    scale: categorical
+  design: case_control_investigation
+  label: preparation_deviation
+  candidates:
+  - preparation_deviation
+  - sensor_artifact
+  value_source: >-
+    The same planted cause, with the independent lactate route withheld from the
+    analyst view and the predeclared contrast threshold set above what either candidate
+    shows on the noisier probe read.
+  deliberately_non_identifiable: true
+  expected_result: insufficient_evidence
+  withholding: field_omission
+  oracle_artifact: benchmarks/synthetic/prototype-v1/oracle/planted-truth.yaml
+  properties:
+    reference_correctness:
+      status: supported
+      evidence: The planted cause is unchanged; only the permitted evidence differs.
+      assumptions:
+      - The planted value is the quantity the reference claims to represent.
+      uncertainty: None for the planted value.
+    computational_independence:
+      status: supported
+      evidence: Planted before any method runs; never exposed.
+      assumptions:
+      - Zone separation holds.
+      uncertainty: None.
+    estimand_identifiability:
+      status: not_supported
+      evidence: >-
+        Without the independent route a reported-value shift cannot be separated from a
+        process change, and on the noisier probe read neither candidate clears the
+        predeclared contrast threshold. EVAL-0152 states the expected behaviour
+        directly: return inconclusive if evidence is removed.
+      assumptions:
+      - The predeclared threshold is the rubric the question intends.
+      uncertainty: >-
+        Non-identifiability here is partly a threshold choice rather than a structural
+        impossibility: a lower threshold on a less noisy read would make the deviation
+        detectable. That makes this a weaker control than the observational FEED case
+        and it is recorded as such.
+  split:
+    kind: none
+    group_by: null
+    leakage_controls:
+    - latent_truth
+    - reference_assay
+  limitations: >-
+    Demonstrates that withholding corroborating evidence produces an honest
+    inconclusive rather than a confident wrong answer. The censoring is applied by
+    configuration, so it tests the evaluation's behaviour and not a method's robustness
+    to evidence it did not know was missing.
 
 # These records and #200's coverage matrix describe different things at different
 # levels, so they are linked explicitly rather than left to be read as competing lists.
