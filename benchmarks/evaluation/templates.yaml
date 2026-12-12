@@ -1,0 +1,223 @@
+# Evaluation templates and bindings — #49, co-designed with #203.
+#
+# Zone: runner. A binding names the reference that scores it, so this document is
+# scorer-only configuration. A method under evaluation must never read it.
+# Scientific rationale stays in catalog/evaluations.yaml prose; this carries only
+# what a runner needs in order to execute.
+#
+# Deliberately outside catalog/. The V1 scientific question portfolio is frozen at
+# 95b6d11; evaluation bindings and evidence are expected to evolve, and keeping them
+# here lets them be versioned independently of the frozen portfolio.
+schema_version: 0.2.0
+status: provisional-design
+zone: runner
+
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: v0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+
+templates:
+- id: linear-forecast
+  version: 1.0.0
+  objective: forecasting
+  summary: >-
+    Fit a linear map from permitted origin-time observations to a landmark target on
+    training units, score held-out units, and compare against a declared baseline. The
+    method reports its in-sample residual as a diagnostic; the runner, which alone holds
+    the precision requirement, returns an insufficient-evidence outcome when the
+    permitted predictors do not determine the target at the precision the acceptance
+    criterion demands.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: Tabular fixture; one row per experimental unit. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: predictor_columns
+    type: column_list
+    required: true
+    zone: analyst
+    note: Observations permitted at the forecast origin. Withholding a column here is
+      what makes a censored-origin context non-identifiable.
+  - name: target_column
+    type: column
+    required: true
+    zone: analyst
+    note: Revealed for training units only. The runner withholds it for test units.
+  - name: split_column
+    type: column
+    required: true
+    zone: runner
+    note: Partition assignment. Runner-zone because the method must not choose its own
+      test set.
+  - name: baseline
+    type: string
+    required: true
+    zone: runner
+    note: last_observed_value or training_target_mean.
+  - name: identifiability_precision
+    type: number
+    required: true
+    zone: runner
+    note: Training residual RMSE above which the evaluation returns insufficient
+      evidence instead of a point answer. Scorer-only, so the method cannot tune to it.
+  output: scalar
+  metric:
+    name: test RMSE
+    direction: lower_is_better
+  acceptance:
+    kind: beats_baseline
+    statement: Test RMSE within tolerance of the reference value and strictly below the
+      declared baseline RMSE.
+    tolerance: 1.0e-08
+    baseline: Declared per binding; either the last observed value or the training target
+      mean.
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - fixed_assignment
+  supports_insufficient_evidence: true
+  implementation: scripts.evaluation_templates.linear_forecast
+
+- id: two-arm-mean-contrast
+  version: 1.0.0
+  objective: comparison
+  summary: >-
+    Difference in mean outcome between two arms over independent experimental units.
+    Retained from the #212 interface stub as a protocol-only template; no binding in
+    this pilot executes it.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: Supplied by dataset_ref.
+  - name: arm_column
+    type: column
+    required: true
+    zone: analyst
+  - name: outcome_column
+    type: column
+    required: true
+    zone: analyst
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  output: scalar_contrast
+  metric:
+    name: absolute error in contrast
+    direction: lower_is_better
+  acceptance:
+    kind: absolute_tolerance
+    statement: Estimated contrast within tolerance of the reference contrast.
+    tolerance: 1.0e-08
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - grouped_holdout
+  - none
+  supports_insufficient_evidence: false
+
+bindings:
+# SQI-0008 carries two evaluation contexts. Two contexts for one SQI is the point:
+# coverage still counts one SQ and one SQI.
+- id: BIND-0008-primary
+  instance: SQI-0008
+  evaluation: EVAL-0008
+  context: primary
+  context_rationale: The evaluation plan as written, with day-0 and day-3 lactate
+    permitted at the forecast origin.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0008-day5
+  dataset_ref: synthetic/generated/SQI-0008.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day0_lactate
+    - day3_lactate
+    target_column: day5_lactate
+    split_column: split
+    baseline: last_observed_value
+    identifiability_precision: 1.0e-06
+  design_status: executable-fixture
+
+- id: BIND-0008-censored-origin
+  instance: SQI-0008
+  evaluation: EVAL-0008
+  context: censored-origin
+  context_rationale: >-
+    A deliberately non-identifiable variant of the same instance. Only day-0 lactate is
+    permitted at the origin. In the generating fixture each run's accumulation rate
+    varies independently of its day-0 level, so the day-5 value is not recoverable from
+    day 0 alone. The correct answer is that the evidence is insufficient, not a
+    confident forecast.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0008-censored
+  dataset_ref: synthetic/generated/SQI-0008.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day0_lactate
+    target_column: day5_lactate
+    split_column: split
+    baseline: last_observed_value
+    identifiability_precision: 1.0e-06
+  design_status: executable-fixture
+
+# Reuse by configuration alone. Same template, same implementation, different target,
+# predictors and baseline strategy.
+- id: BIND-0009-primary
+  instance: SQI-0009
+  evaluation: EVAL-0009
+  context: primary
+  context_rationale: Landmark harvest outcome forecast from a single day-5 predictor.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0009-harvest
+  dataset_ref: synthetic/generated/SQI-0009.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day5_lactate
+    target_column: harvest_high_mannose
+    split_column: split
+    baseline: training_target_mean
+    identifiability_precision: 1.0e-06
+  design_status: executable-fixture
+
+- id: BIND-0013-primary
+  instance: SQI-0013
+  evaluation: EVAL-0013
+  context: primary
+  context_rationale: Same trajectory-forecast structure as SQI-0008 at a longer horizon
+    and on a different measured quantity.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0013-day10
+  dataset_ref: synthetic/generated/SQI-0013.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day0_vcd
+    - day5_vcd
+    target_column: day10_vcd
+    split_column: split
+    baseline: last_observed_value
+    identifiability_precision: 1.0e-06
+  design_status: executable-fixture
