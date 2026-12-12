@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Reconcile [prototype smoke evidence](docs/explorer-prototype.md), scoped qualifications and execution failures in both Explorers with revision and disclosure checks (#227).
+
 - Add reproducible M3 execution evidence, split and precision checks, interval and transfer references, distinct coverage and verified Benchmark Explorer plots for 15 small synthetic contexts (#33).
 - Revalidate and extend the pinned V1 shared-study design, with sequencing sensitivities and a Benchmark Explorer coverage view (#200).
 - Add scoped scientific qualification records, diagnostics and Explorer evidence for the 25 benchmark fixtures and linked FEED pilot (#32).

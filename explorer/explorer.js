@@ -440,6 +440,7 @@ function mount(index) {
             body = element("div", null, node);
             body.className = "details-body";
             showRecords(body, "questions", sq);
+            appendPrototypeLinks(body, index, sq.id);
             element("h3", message("catalog.scientific-signature"), body);
             fields(body, sq.signature);
             element("h3", message("catalog.language-patterns"), body);
@@ -460,6 +461,14 @@ function mount(index) {
                     if (index.benchmark) link(section, message("evaluation.inspect-benchmark-evidence"), "#benchmark-" + evaluation.id);
                     link(section, message("evaluation.evaluation-source-yaml"), catalogSourceBase + "evaluations.yaml");
                     appendCorpusLinks(section, index, sqi.id);
+                    appendPrototypeLinks(section, index, sqi.id);
+                    const runs = index.benchmark?.execution_pilot?.by_evaluation?.[evaluation.id];
+                    if (runs?.length) element("p", formatMessage("prototype.executions", {
+                        count: runs.length, failed: runs.filter(r => r.status === "verified-fail").length,
+                    }), section);
+                    if (index.benchmark?.qualification) {
+                        renderQualifications(section, index.benchmark.qualification.by_instance[sqi.id]);
+                    }
                 } else {
                     element("p", message("evaluation.no-linked-evaluation-plan"), section);
                 }
