@@ -1,0 +1,78 @@
+# Review snapshot only. Git object IDs refer to lewiscelllabs/bioprocess-sq.
+version: 0.1.0
+kind: integrated-design-review
+date: "2026-12-12"
+reviewer: OpenAI Codex (GPT-6), AI-assisted integration critique
+issue: 228
+gate:
+  issue: 55
+  status: blocked
+  maintainer_decision: pending
+  accepted_revision: null
+  human_adjudication: deferred-to-196
+  production_authorized: false
+  m4_evidence_authorized: false
+  corpus_freeze_owner: 210
+  outstanding:
+    203: Correct reference evidence and complete the scoped RCA checkpoint.
+    226: Review the corrected walkthroughs independently and reconcile limitations.
+    227: Reconcile binding-specific evidence, redaction and rendered views.
+    232: Resolve or explicitly scope the entity, schedule, split and pathway gaps.
+    55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
+    30: Record that same accepted version and commit in both tickets before generation.
+deferred:
+  229: Broader physiology, feed regimes and mechanistic discrimination
+  222: Calibration and empirical mechanism validation
+  31: Authorized experimental data acquisition
+  196: Formal human review
+
+# The integrated tree fixes all source, schemas, docs, tables, plots and results together.
+baseline:
+  commit: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d
+  tree: 3a7c0df947c83a852857afde2e4b5fc75405c6e6
+  portfolio_pin: benchmarks/evaluation/v1-portfolio-pin.json
+  catalog_commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  counts: {questions: 221, instances: 286, evaluations: 286, patterns: 52}
+  mapping: {planned: 250, partial: 33, unsupported: 3}
+  parents_with_any_planned: 204
+  parents_with_all_planned: 192
+  unsupported_instances: [SQI-0206, SQI-0207, SQI-0208]
+  priority_input: review/priorities/v0.2/handoff-v0.2.1/weights.json
+  qualification_records: {qualified-for-stated-scope: 5, qualified-with-limitations: 20, unsuitable: 3, pending: 1}
+  pilot_bindings: {template: 13, runner: 15, shared: 9, distinct: 19, distinct_instances: 14}
+  runner_failures: [BIND-0005-sampling, BIND-0122-resolution]
+
+# Provenance of contributions, not independent heads to combine. Read paths at baseline.commit.
+components:
+  - {pr: 212, issues: [55], merge: f5904867e01588643bd6660cebfb30066b66522d, path: benchmarks/synthetic/interface-v0}
+  - {pr: 214, issues: [200], merge: 268fb74628ab1bc310c0149d829cde3fa2a359e7, path: benchmarks/synthetic/coverage-v1}
+  - {pr: 216, issues: [201], merge: cca2e436a69b7dc754af707b003b380fdc93d20b, path: benchmarks/synthetic/entity-design-v1}
+  - {pr: 215, issues: [202], merge: 06ca5dac6c1539af5e1e9ae22677ac985b246ce1, path: benchmarks/synthetic/mechanism-design-v1}
+  - {pr: 223, issues: [202], merge: f223829a8ed5f0c0aa92ee566a0c86e5175fefea, path: scripts/check_corpus_mechanisms.py}
+  - {pr: 221, issues: [49, 203], merge: 722cd85a43c190a1d5ab54ef81e25770edbcbac7, path: benchmarks/evaluation}
+  - {pr: 217, issues: [32], merge: c66e26ef94a682b329220943f6a9feb41296d298, path: benchmarks/qualifications.yaml}
+  - {pr: 225, issues: [204, 203], merge: 177459319cc8e4880a9b8306167d7114a8fc971f, path: benchmarks/synthetic/prototype-v1}
+  - {pr: 219, issues: [213], merge: fe3fd496dfd3ec29fa4cb1fa752d61920bc7add7, path: scripts/explorer_corpus.py}
+  - {pr: 224, issues: [33], merge: 2adf155305ac3bb58ea142edd65a2c0f1694b3c4, path: benchmarks/execution}
+
+# Compared separately. No adoption or transitive approval of a PR head.
+candidate:
+  pr: 230
+  commit: 9fb87d52cddf4d6daa447af3f8a7104561116acc
+  tree: 1c9102d000dcfcc7d74db99f72c069d409f074dc
+  status: reviewed-separately
+  reference_source: benchmarks/evaluation/references.yaml
+  reference_blob: e96f093e030d3315437d1e98a5c22fcea233a265
+  independent_review: pending
+  explorer_reconciliation: pending
+
+parallel_evidence:
+  walkthroughs_226:
+    commit: e46c174ad26a0e2d1d530c511e74b4df27ad02cb
+    path: scripts/review_walkthroughs_226.py
+    status: interim-checks-replayed
+  explorer_227:
+    status: awaiting-integrated-evidence
+    baseline_inspected: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d

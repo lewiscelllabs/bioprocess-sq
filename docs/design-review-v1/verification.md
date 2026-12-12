@@ -1,0 +1,116 @@
+# Verification and visual inspection
+
+[Review matrix](README.md) · [Findings](findings.md) · [Manifest](manifest.yaml)
+
+## Reproduce the inspection
+
+Use a full Git checkout. The five review tests read immutable objects at `baseline.commit`. They check the decision boundary, component ancestry, coverage and priorities, overlapping pilot bindings, qualification fingerprints, split and clock findings and local documentation links. They do not require later fixtures to preserve historical defects. PR-specific checks below use separate worktrees. Nothing here regenerates a production dataset.
+
+Linux x86-64, Python 3.12.16, NumPy 2.3.5, Matplotlib 3.10.8, Node 24.24.0, Playwright 1.62.1, headless Chromium 143.0.7499.0. The system Chromium wrapper had no binary. I used the Chromium binary from `@sparticuz/chromium@143.0.4` via `CHROMIUM_PATH`, outside the repository.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest tests.test_design_review
+python -m unittest discover -s tests
+```
+
+The review branch passed 297 tests including the five review tests. The existing prototype test renders SVGs in place. Use disposable worktrees to preserve the originals. Local Matplotlib font, text layout and metadata changes were excluded.
+
+### Merged inputs
+
+Run in a detached checkout of `fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d`. Run the legacy and template replays last or in a second disposable checkout because they rewrite evidence.
+
+```sh
+python scripts/validate_catalog.py
+python scripts/generate_catalog_summary.py --check
+python scripts/validate_corpus_interfaces.py
+python scripts/generate_portfolio_pin.py --check
+python scripts/shared_study_coverage.py > /tmp/sqc228.json
+python scripts/validate_multimodal_entities.py
+python scripts/check_corpus_mechanisms.py
+python scripts/validate_evaluation_contract.py
+python scripts/validate_prototype.py
+python scripts/benchmark_qualification.py --summary
+python scripts/run_evaluations.py --check
+python scripts/execution_coverage.py > /tmp/cov228.csv
+diff -u benchmarks/execution/coverage.csv /tmp/cov228.csv
+```
+
+All completed successfully. Catalog coverage was 221/221. The separate #201 and #204 checks passed individually. The exact #33 report replay retained both computational failures and the coverage CSV matched. Environment-dependent evidence digests remain a reproducibility constraint tracked in [#231](https://github.com/lewiscelllabs/bioprocess-sq/issues/231).
+
+This additional cross-contract comparison reproduced the #232 gap. The expected diagnostic was `entity tables or version disagree with the data dictionary`. The versions coincide, the sets of tables differ.
+
+```sh
+PYTHONPATH=scripts python - <<'PY'
+from validate_multimodal_entities import EXAMPLE, load_yaml, validate_entities
+prototype = load_yaml(EXAMPLE.parent / "prototype-v1/analyst/entities.yaml")
+print(validate_entities(prototype, load_yaml(EXAMPLE / "dictionary.yaml")))
+PY
+```
+
+```sh
+python scripts/run_benchmarks.py
+python scripts/run_characterization_benchmarks.py
+python scripts/run_template_pilot.py
+```
+
+Results were 14/14, 11/11 and 13/13 expected outcomes. The first two are legacy smoke suites. The characterization sidecar changed five instance hashes. The [index verifier](../../scripts/generate_benchmark_index.py) explicitly checks historical review statuses. The template replay changed floating-point residuals at machine precision and associated descriptions. Neither changed the recorded decisions. These scratch changes were excluded.
+
+### Parallel review evidence
+
+I tested #230 first at `20629d75357716b6a7f4657a5ca2572090ea23cc`, including `python scripts/run_template_pilot.py` (13/13 expected). After the update to `9fb87d52cddf4d6daa447af3f8a7104561116acc` only the changelog, literature review and its test differed. The reference blob remained `e96f093e030d3315437d1e98a5c22fcea233a265`. I repeated the following contract, prototype, corroboration and unit checks at that revision and inspected the candidate summary and offline build separately.
+
+```sh
+python scripts/validate_evaluation_contract.py
+python scripts/validate_prototype.py
+python scripts/reference_corroboration.py
+python scripts/validate_prototype.py --public-summary > /tmp/summary228.json
+python scripts/generate_catalog_explorer.py --output /tmp/candidate228.html
+node tests/catalog_explorer_browser.cjs /tmp/candidate228.html
+python -m unittest tests.test_execution tests.test_evaluation_contract tests.test_prototype
+```
+
+Both revisions passed 131 focused tests, with a file-handle ResourceWarning from `reference_corroboration.py`. Candidate offline browser checks passed. The validator warned about QUAL-0099-CONFOUNDED and the ambiguous QUAL-0008-FIXTURE match. The corroboration diagnostic reports no independent corroboration. Inspect the serialized summary before any release. Identifiability uncertainty discloses the planted magnitude and the MEDIA study prose names the answer. Key removal alone misses this. [Reported on #230](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7656237604). This is a source-projection risk. I did not observe the candidate summary in the baseline Pages build.
+
+I ran the [interim #226 script](https://github.com/lewiscelllabs/bioprocess-sq/blob/e46c174ad26a0e2d1d530c511e74b4df27ad02cb/scripts/review_walkthroughs_226.py) from the baseline and updated candidate roots. All seven checks passed in each. Crossing both RCA endpoints with both rules selected one candidate under one rule and none under the other for either endpoint. This supports the decision-rule objection independently of the chosen endpoint. Replaying another agent’s checks adds no new independent reviewer.
+
+```sh
+git show e46c174ad26a0e2d1d530c511e74b4df27ad02cb:scripts/review_walkthroughs_226.py > /tmp/walk228.py
+python /tmp/walk228.py
+```
+
+## What the browser showed
+
+I built standalone and locally served project-path artifacts at the baseline SHA. No deployment, intake submission or live-site certification was performed. Use an installed Playwright Chromium or set `CHROMIUM_PATH` to a working executable.
+
+```sh
+sha=$(git rev-parse HEAD)
+python scripts/generate_catalog_explorer.py --output /tmp/off228.html
+python scripts/build_hosted_review.py /tmp/site228/review --source "$sha"
+python scripts/generate_catalog_explorer.py --hosted-review \
+  --review-intake-repo lewiscelllabs/bioprocess-sq-review-intake \
+  --output /tmp/site228/index.html \
+  --catalog-source-base "https://github.com/lewiscelllabs/bioprocess-sq/blob/$sha/catalog/"
+node tests/corpus_browser.cjs /tmp/off228.html /tmp/site228 /tmp/captures228
+node tests/catalog_explorer_browser.cjs /tmp/off228.html
+```
+
+Both checks passed. The first inspected 511 files across both builds including hosted review chunks, exercised pinned links and a mismatched review revision, and checked selected disclosure sentinels. The second passed at 320, 390 and 1280 px. These checks cover the existing views and known prohibited fields. They cannot certify future free text.
+
+| View inspected in Chromium | Interpretation |
+| --- | --- |
+| `#benchmark-corpus` and SQ/SQI links | Three planned contexts for two SQIs in the earlier stub. Sampling and release are distinguished. Its zero linked datasets and frozen 95b6d11 denominators do not describe prototype-v1. |
+| `#benchmark-EVAL-0099` | Two qualification labels show unsuitable and qualified for stated scope. The latter concerns abstention on a stub. Display the dataset and purpose alongside the assessment before showing prototype evidence. |
+| `#benchmark-EVAL-0005` | Baseline shows the unit warning, numerical pass and separate sampling failure. Candidate browser regression checks the corrected units. Retain the failure. |
+| `#benchmark-EVAL-0122` | The RMSE and baseline bars, interval and units are legible. A separate rejection remains visible and the heading states context qualification is pending. |
+
+![EVAL-0122 at fc88f6f shows the test RMSE with uncertainty and the separate scorer rejection](execution-0122.png)
+
+I also opened all four [committed prototype SVGs](https://github.com/lewiscelllabs/bioprocess-sq/tree/fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d/benchmarks/synthetic/prototype-v1/plots) directly in Chromium and checked their series against the [plot code](../../scripts/generate_prototype.py). They are not rendered as integrated prototype evidence by the baseline.
+
+- **FEED trajectories.** Early VCD rises and then declines. Late traces connect across the absent hour-24 observation. Lactate joins two assays at the same clock into one line. Separate methods and mark actual observation times.
+- **Titer by arm.** The two assay routes show different scatter. The legend names two methods while colors change across arms. Use consistent method encoding and units.
+- **Availability.** RNA sampling at 48 and release at 96 are distinct. Pooled timing marks conceal per-arm completeness. Show counts and missingness alongside release times.
+- **MEDIA excursion.** The blocks separate, but markers reveal artifact membership. Keep this diagnostic out of public and method projections. A block contrast cannot supply chronology or a randomized correction.
+
+[Handoff to #227](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7656175965). Recheck actual linked molecular/phenotype and design views, approved reference summaries, negative and limited cases, revision links, serialized HTML/search/review assets, private intake and legacy navigation at the integrated revision. Record the deployed build SHA after merge or explicitly leave that verification pending.
