@@ -99,6 +99,21 @@
     <div id="benchmark-matrix" class="matrix" role="region" aria-label="@@MSG:benchmark.benchmark-coverage-matrix@@" tabindex="0"></div>
   </section>
 </div>
+<details id="benchmark-shared-study-plan" hidden>
+<summary>@@MSG:benchmark.plan-title@@</summary>
+<p>@@MSG:benchmark.plan-intro@@</p>
+<p id="benchmark-plan-pin"></p>
+<div class="filters">
+<label>@@MSG:benchmark.plan-study@@<select id="benchmark-plan-study"><option value="">@@MSG:benchmark.plan-all-studies@@</option></select></label>
+<label>@@MSG:shared.objective@@<select id="benchmark-plan-objective"><option value="">@@MSG:shared.all-objectives@@</option></select></label>
+<label>@@MSG:shared.domain@@<select id="benchmark-plan-domain"><option value="">@@MSG:benchmark.all-domains@@</option></select></label>
+<label>@@MSG:benchmark.plan-status@@<select id="benchmark-plan-status"><option value="">@@MSG:benchmark.plan-all-statuses@@</option></select></label>
+</div>
+<p id="benchmark-plan-count" role="status"></p>
+<div id="benchmark-plan-chart"></div>
+<div id="benchmark-plan-rows"></div>
+<button type="button" id="benchmark-plan-more" hidden>@@MSG:benchmark.show-more@@</button>
+</details>
 <details id="benchmark-completeness"><summary>@@MSG:benchmark.inspect-dataset-completeness@@</summary>
 <p>@@MSG:benchmark.completeness-intro@@</p>
 <div id="benchmark-missingness"></div>
