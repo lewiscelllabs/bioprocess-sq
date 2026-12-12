@@ -99,7 +99,10 @@ async function inspectPrototype(page, url, hosted) {
     const panel = page.locator("#benchmark-prototype");
     assert.equal(data.state, "ready");
     assert.equal(data.pin.commit, pin);
-    assert.match(await panel.innerText(), /4 executed contexts .* 2 \/ 221 SQs .* 2 \/ 286 SQIs .* 0 qualified for M4/);
+    // Two contexts since the #203 blocker-resolution PR moved SQI-0152's scored
+    // contexts onto a purpose-built fixture outside the prototype. The MEDIA runs
+    // and plots remain; what left is the scored RCA binding.
+    assert.match(await panel.innerText(), /2 executed contexts .* 1 \/ 221 SQs .* 1 \/ 286 SQIs .* 0 qualified for M4/);
     assert.match(await panel.innerText(), /Human review is pending/);
     assert.equal(await panel.locator('a[href*="/' + index.build_provenance.sha + '/docs/explorer-prototype.md"]').count(), 1);
     const charts = panel.locator("figure svg");

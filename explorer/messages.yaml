@@ -836,7 +836,7 @@ prototype:
   summary:
     text: "{runs} synthetic runs · {observations} measurements · {contexts} executed contexts · {sq} / {questions} SQs · {sqi} / {instances} SQIs · 0 qualified for M4"
     parameters: {runs: number, observations: number, contexts: number, sq: number, sqi: number, questions: number, instances: number}
-  limits: These smoke tests exercise planned evaluations in a short glucose-limited batch. They establish no production coverage or biological calibration. Human review is pending.
+  limits: These smoke tests exercise planned evaluations in a short glucose-limited batch. They establish no production coverage or biological calibration. Human review is pending. The scored root-cause evaluation now runs on a purpose-built fixture outside this prototype, because it requires temporal evidence and a randomized corrective trial that these runs do not carry; the MEDIA runs and plots shown here remain.
   audit: Evidence and revisions
   critique: Scientific review tracker
   pending: No matching prototype qualification. Human review pending.
