@@ -4,7 +4,7 @@
 // standalone artifact. Never follow an external link or submit a decision.
 const assert = require("node:assert/strict");
 const {once} = require("node:events");
-const {readFileSync, readdirSync, mkdirSync} = require("node:fs");
+const {existsSync, readFileSync, readdirSync, mkdirSync} = require("node:fs");
 const {createServer} = require("node:http");
 const {join} = require("node:path");
 const {pathToFileURL} = require("node:url");
@@ -14,7 +14,7 @@ const [offline, site, screenshots] = process.argv.slice(2);
 const pin = "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe";
 const prefix = "/bioprocess-sq/";
 const read = file => readFileSync(file, "utf8");
-const sensitive = /preparation_deviation|sensor_artifact|planted-truth|method_evidence|contrast_threshold|max_interval_halfwidth_sd|0\.00379|3\.79[0-9]*[eE]-0?3|preparation deviation shows|identify the deviation|context_rationale|value_source|REF-media-|BIND-0152-|oracle_artifact|precision_requirement|REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
+const sensitive = /share_of_estimand|0\.5 percent of the effect|censored-forecast\/runs\.csv|preparation_deviation|sensor_artifact|planted-truth|method_evidence|contrast_threshold|max_interval_halfwidth_sd|0\.00379|3\.79[0-9]*[eE]-0?3|preparation deviation shows|identify the deviation|context_rationale|value_source|REF-media-|BIND-0152-|oracle_artifact|precision_requirement|REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
 
 async function inspect(page, url, hosted) {
     await page.goto(url + "#benchmark-corpus");
@@ -156,8 +156,27 @@ async function inspectPrototype(page, url, hosted) {
     assert.match(await page.locator("#benchmark-EVAL-0099-QUAL-0099-CONFOUNDED-r1").innerText(), /argument for abstention/);
     await page.goto(url + "#benchmark-EVAL-0008");
     const pilot = page.locator("#benchmark-EVAL-0008 .execution-pilot");
-    await pilot.getByText(/Method abstained .* Computational pass .* Unsuitable for M4/).click();
-    assert.match(await pilot.innerText(), /recorded identifiability assessment below is disputed/);
+    const control = index.benchmark.datasets["fixture-censored-forecast"];
+    const warning = /recorded identifiability assessment below is disputed/;
+    if (control) {
+        assert.equal(control.distribution, "aggregate-only");
+        assert.deepEqual(control.columns, {});
+        for (const key of ["preview", "chart_rows", "headers", "groups", "schedule", "path", "variables"]) {
+            assert(!Object.hasOwn(control, key));
+        }
+        await pilot.getByText(/Method abstained .* Computational pass .* Provisionally unqualified/).click();
+        assert.match(await pilot.innerText(), /isolated analyst inputs/);
+        assert.doesNotMatch(await pilot.textContent(), warning);
+        await page.goto(url + "#benchmark-" + control.id);
+        const detail = page.locator("#benchmark-" + control.id);
+        assert.match(await detail.innerText(), /withholds observations and derived statistics/);
+        assert.equal(await detail.locator("table, svg").count(), 0);
+        await detail.locator("..").getByRole("link", {name: "EVAL-0008", exact: true}).click();
+        assert(await pilot.isVisible());
+    } else {
+        await pilot.getByText(/Method abstained .* Computational pass .* Unsuitable for M4/).click();
+        assert.match(await pilot.innerText(), warning);
+    }
     await page.goto(url + "#SQI-0122");
     assert.match(await page.locator("#SQI-0122").innerText(), /Executions 2 · Computational failures 1/);
 }
@@ -207,8 +226,18 @@ async function variants(page) {
 }
 
 async function main() {
-    const files = [offline, join(site, "index.html"), ...readdirSync(join(site, "review")).map(f => join(site, "review", f))];
-    for (const file of files) assert(!sensitive.test(read(file)), "Unexpected restricted field in " + file);
+    const files = [offline, ...readdirSync(site, {recursive: true, withFileTypes: true})
+        .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name))];
+    const fixture = "benchmarks/evaluation/fixtures/censored-forecast/runs.csv";
+    const withheld = existsSync(fixture) ? read(fixture).trim().split(/\r?\n/)
+        .map(line => line.split(",")).filter(row => row[1] === "test").flatMap(row => row.slice(3)) : [];
+    for (const file of files) {
+        const payload = read(file);
+        assert(!sensitive.test(payload), "Unexpected restricted field in " + file);
+        // Match complete numeric tokens to avoid substrings of unrelated hashes and floats.
+        const numbers = new Set(payload.match(/(?<![\w.])\d+\.\d+(?![\w.])/g));
+        assert(!withheld.some(value => numbers.has(value)), "Held-out measurement in " + file);
+    }
     const server = createServer((req, res) => {
         const path = new URL(req.url, "http://localhost").pathname;
         const file = path.slice(prefix.length) || "index.html";

@@ -94,8 +94,11 @@ benchmark:
       units: text
       questions: text
       instances: text
-  available-datasets-help: Dataset files you can inspect in this build, including computational fixtures.
+  available-datasets-help: Dataset records you can inspect in this build. Some expose only aggregate evidence.
     Restricted files and files missing from the build are excluded.
+  aggregate-title: Aggregate execution evidence only
+  aggregate-description: This control withholds observations and derived statistics. Its public source files are outside the isolated analyst input.
+  aggregate-family: Evaluation controls
   dataset-for-completeness: Dataset for completeness
   dataset-id: Dataset ID
   observations-unavailable: Dataset observations unavailable in this build.
@@ -853,6 +856,8 @@ prototype:
   stub: This record covers the four-run interface example. It cannot qualify a prototype run.
   control: Correctness here concerns the argument for abstention. It supplies no evidence for the numerical effect in the prototype.
   disputed: Unsuitable for M4
+  provisional-control: Provisionally unqualified
+  control-limits: Scientific review is pending. This computational check assumes isolated analyst inputs without access to source files or seeds. It does not qualify the control for M4.
   counterexample: The method abstained, but a pattern in the permitted observations recovers the target. The recorded identifiability assessment below is disputed. This execution cannot demonstrate insufficient information.
   ambiguous: This fixture assessment names no forecast context. Neither execution inherits its decision.
   executions:
