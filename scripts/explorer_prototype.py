@@ -19,6 +19,9 @@ RESULTS = "benchmarks/template_pilot_results.json"
 # Reviewed together. A new manifest or an individually valid report from
 # another revision cannot authorize a new combination of files.
 REVISIONS = {
+    # Same reviewed inputs with only the wide_tables partition docstring corrected (#232).
+    "c31c030abd5cba190e9d370e5940daa3a8833c89addb4e7b47b63e9e2c18163e": "original",
+    "da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033": "corrected",
     "6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585": "original",
     "c88fabe4effb14fd4c5ccdc6daf4eafddbf69cac320e96d5d4a409adfb9edb33": "corrected",
 }
@@ -127,11 +130,14 @@ def build_prototype(root, catalog):
         # backport an assessment from a different reference revision.
         if REVISIONS[digest] == "corrected":
             reference = public[ref]
+            # A percentage alongside the magnitude would reveal the hidden effect.
+            uncertainty = reference.get("numerical_uncertainty")
             row["reference"] = {
                 "kind": reference["kind"], "split": reference["split_policy"]["kind"],
                 "properties": {k: {"status": p["status"], "basis": p["basis"]}
                                for k, p in reference["properties"].items()},
-                "numerical": reference.get("numerical_uncertainty"),
+                "numerical": ({key: uncertainty[key] for key in ("magnitude", "units")}
+                              if uncertainty else None),
             }
         rows.append(row)
     view = {"version": 1, "state": "ready", "pin": pin, "revision": digest,

@@ -30,7 +30,7 @@ executable-and-inspectable rather than complete.
 | Reference-complete, null/negative and non-identifiable cases | Met | 13 references; 3 deliberately non-identifiable (`BIND-0008-censored-origin`, `BIND-0099-observational`, `BIND-0152-evidence-removed`); negative controls recorded per family | AI-assisted |
 | Independent reference validation | Met, with a recorded limitation | `scripts/independent_reference.py`: mass-balance route agrees with the generator counterfactual to 2.3e-11 g/L by integrating a different quantity; lineage-stratified route agrees to 1.3e-4 from noisy reads. Authorship independence **not** claimed | AI-assisted |
 | Distinguish knowledge of simulator truth from identifiability on observable data | Met | `BIND-0099-observational`: the method refuses on the recorded assignment mechanism, not on planted truth. `REF-feed-ate-observational` records correctness and computational independence as supported and identifiability as not supported | AI-assisted |
-| Independent units, randomized/block designs, seeds, holdouts, time origins, availability cutoffs | Met | `protocol.yaml` records assignment, seeds and the observation grid; `sampled_at`/`available_at` on every read with a 24–48 h lag; campaign-level partition keeps whole runs and clones together, checked by `validate_prototype.py` | AI-assisted |
+| Independent units, randomized/block designs, seeds, holdouts, time origins, availability cutoffs | Scoped | Whole FEED runs in disjoint campaigns FC1 and FC2, both with CL-A and CL-B. No clone holdout or held-out scoring. Release lags span 0–48 h. The h24 mask reveals assignment. See the [#232 acceptance matrix](prototype-contract.md). | AI-assisted |
 | Separate oracle and analyst views; prevent latent-truth, future-measurement, group and proxy leakage | Met | Allowlisted analyst bundles from #221; `validate_prototype.py` checks analyst files against the oracle's own planted values; adversarial tests in `tests/test_evaluation_contract.py` | AI-assisted |
 | Versioned reference manifest and split/config contract usable by #49/#33/#32 | Met | Interface revision 0.3.0; `withholding` now distinguishes unit partition from field omission and latent parameter | AI-assisted |
 | Known reference examples and negative tests for broken or leaky splits | Met | 68 tests in `tests/test_evaluation_contract.py`, most of them negative; 33 in `tests/test_prototype.py` | AI-assisted |
@@ -41,11 +41,11 @@ executable-and-inspectable rather than complete.
 
 | Criterion | Status | Evidence | Review |
 | --- | --- | --- | --- |
-| Small linked example with shared study/run/sample/assay/feature identities | Met | `prototype-v1`: 32 runs over 3 cohorts, 476 measurements, 7 assays, 18 entity tables conforming to #201's `multimodal-entities.schema.json` | AI-assisted |
+| Small linked example with shared study/run/sample/assay/feature identities | Scoped | 32 runs, 476 reads and 7 methods in the compact pilot. Nine tables pass the envelope only. The separate [two-run FEED adapter](prototype-contract.md) passes all 18 #201 dictionary tables. | AI-assisted |
 | Coherent process, lineage/genetic, molecular and product outcomes | Met | Trajectories from #202's balance equations; two lineages at different passage with a productivity scale; a transcript read; titer and aggregate-fraction outcomes | AI-assisted |
 | Controlled comparisons, independent reference and analyst views, held-out/negative-control case | Met | Randomized FEED contrast; observational cohort as negative control; `analyst/` and `oracle/` separated and tested | AI-assisted |
 | Reuse prior prototype ideas where valid | Met | FEED and MEDIA protocol reused from `codex/55-shared-corpus-pilot` at `3b0ae2d`; `PW-*` pathway identifiers reused from #201 | AI-assisted |
-| At least one pathway of each register kind, including an alias and a non-identifiable case | Met | 4 pathways: alias (`PW-vcd-unit-alias`, checked numerically), independent measurement with a recorded shared bias, derived reconstruction, imperfect proxy with untested sufficiency | AI-assisted |
+| At least one pathway of each register kind, including an alias and a non-identifiable case | Partial | Four declared. Two observed alternatives resolve on the typed slice. VCD is an alias and the titer methods share a standard. Measured mass and recovery are unavailable. RNA sufficiency remains untested. | AI-assisted |
 | One lineage link and one molecular link | Met | Lineage crossed with the feed arm rather than nested, verified by test; transcript read with a 48 h availability lag | AI-assisted |
 | Multiple SQIs and multiple eligible contexts where justified | Met, deliberately narrow | 10 instances across 13 contexts; SQI-0008, SQI-0099 and SQI-0152 each carry two contexts. Broad SQI demonstration belongs to #210 | AI-assisted |
 | Exercise schema, joins, temporal availability, independent units, units, deterministic generation, oracle isolation | Met | Long measurement view joined to per-run tables; `--check` proves byte-identical regeneration; conservation residuals exactly zero | AI-assisted |
@@ -54,7 +54,7 @@ executable-and-inspectable rather than complete.
 | Inspectable configurations, reproducible commands, tests, example artifacts, no huge files | Met | Commands in `docs/prototype-v1.md`; prototype totals under 350 KB | AI-assisted |
 | **Explicit maintainer review of architecture, coverage map, biological assumptions, reference/qualification contracts and prototype** | **Outstanding** | Nothing here constitutes acceptance | **Outstanding — this row is the gate** |
 | Record approved design revision in #55/#30; list remaining gaps and phased backlog | Partially met | Gaps and backlog listed in `docs/prototype-v1.md`; recording an *approved* revision requires the acceptance above | Outstanding |
-| Do not start full generator until this gate is merged and accepted | Honoured | No production corpus generation; the prototype is capped at 32 runs and a test enforces the cap | AI-assisted |
+| Do not start full generator until this gate is merged and accepted | Honoured | No production corpus generation; the prototype is unchanged at 32 runs with a 64-run test ceiling | AI-assisted |
 
 ## Coordination status
 

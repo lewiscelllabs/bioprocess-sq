@@ -4,9 +4,8 @@
 Checks the properties the prototype exists to demonstrate, not only that its files
 parse:
 
-- the analyst entity tables conform to #201's shared multimodal contract;
-- the alternative-derivation register exercises one pathway of each kind, including an
-  alias, with the closure relations #201 defines;
+- the compact analyst envelope and a separate typed FEED slice pass their respective checks;
+- the compact register declares four kinds and two resolve to typed, observed routes;
 - the lineage and molecular links #204's amendment requires are present and actually
   joined, rather than declared and unused;
 - no analyst file carries a planted parameter, a latent confounder or an oracle value,
@@ -28,8 +27,10 @@ import sys
 from pathlib import Path
 
 try:
+    from .prototype_contract import audit
     from .validate_corpus_interfaces import ROOT, build_registry, load_yaml, validator_for
 except ImportError:  # Direct script invocation
+    from prototype_contract import audit
     from validate_corpus_interfaces import ROOT, build_registry, load_yaml, validator_for
 
 PROTOTYPE = ROOT / "benchmarks/synthetic/prototype-v1"
@@ -113,7 +114,7 @@ def check_register(errors: list[str]) -> None:
     kinds = {pathway["kind"] for pathway in pathways}
     missing = sorted(REQUIRED_PATHWAY_KINDS - kinds)
     if missing:
-        errors.append(f"derivation register does not exercise pathway kind(s) {missing}")
+        errors.append(f"derivation register does not declare pathway kind(s) {missing}")
 
     aliases = [p for p in pathways if p["kind"] == "equivalent_representation"]
     if not aliases:
@@ -187,25 +188,24 @@ def check_availability(errors: list[str]) -> None:
 
 
 def check_holdout(errors: list[str]) -> None:
-    """A partition must keep whole runs and whole clones together."""
-    path = PROTOTYPE / "analyst/feed-runs.csv"
-    with path.open(newline="", encoding="utf-8") as handle:
+    """FEED holds out a campaign of whole runs. Both clones recur by design."""
+    with (PROTOTYPE / "analyst/feed-runs.csv").open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    partitions: dict[str, set[str]] = {}
+    expected = {"FC1": "development", "FC2": "confirmation"}
+    clones = {campaign: set() for campaign in expected}
+    seen = set()
     for row in rows:
-        partitions.setdefault(row["split"], set()).add(row["run"])
-    names = sorted(partitions)
-    for index, left in enumerate(names):
-        for right in names[index + 1:]:
-            shared = sorted(partitions[left] & partitions[right])
-            if shared:
-                errors.append(f"feed-runs.csv: run(s) {shared} appear in two partitions")
-    by_campaign: dict[str, set[str]] = {}
-    for row in rows:
-        by_campaign.setdefault(row["campaign"], set()).add(row["split"])
-    for campaign, splits in sorted(by_campaign.items()):
-        if len(splits) > 1:
-            errors.append(f"campaign {campaign} is split across partitions {sorted(splits)}")
+        run, campaign = row["run"], row["campaign"]
+        if not run or run in seen:
+            errors.append(f"feed-runs.csv: duplicate or empty run {run}")
+        seen.add(run)
+        if campaign not in expected or row["split"] != expected[campaign]:
+            errors.append(f"feed-runs.csv: {run} violates campaign partition {campaign}")
+            continue
+        clones[campaign].add(row["clone"])
+    for campaign, members in clones.items():
+        if members != {"CL-A", "CL-B"}:
+            errors.append(f"{campaign}: expected both FEED clones, found {sorted(members)}")
 
 
 def check_conservation(errors: list[str]) -> None:
@@ -318,6 +318,10 @@ def main() -> int:
     check_view_separation(errors)
     check_availability(errors)
     check_holdout(errors)
+    try:
+        audit(PROTOTYPE)
+    except (KeyError, ValueError, TypeError) as exc:
+        errors.append(f"FEED contract: {exc}")
     check_conservation(errors)
     check_manifest(errors)
 
@@ -331,13 +335,14 @@ def main() -> int:
     counts = manifest["counts"]
     register = load_yaml(PROTOTYPE / "analyst/derivation-register.yaml")
     print("prototype-v1 OK")
+    print("  typed FEED slice: 2 runs, 2 resolved routes (VCD alias and paired titer)")
     print(
         f"  runs: {counts['runs']} ({counts['feed_runs']} FEED, "
         f"{counts['feed_obs_runs']} FEED_OBS, {counts['media_runs']} MEDIA); "
         f"measurements: {counts['measurements']}"
     )
     print(
-        f"  pathways: {len(register['pathways'])} "
+        f"  declared pathways: {len(register['pathways'])} "
         f"({', '.join(sorted({p['kind'] for p in register['pathways']}))})"
     )
     print(f"  plots: {len(manifest['plots'])}; conservation residuals all below 1e-9")
