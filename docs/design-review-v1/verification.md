@@ -114,3 +114,32 @@ I also opened all four [committed prototype SVGs](https://github.com/lewiscellla
 - **MEDIA excursion.** The blocks separate, but markers reveal artifact membership. Keep this diagnostic out of public and method projections. A block contrast cannot supply chronology or a randomized correction.
 
 [Handoff to #227](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7656175965). Recheck actual linked molecular/phenotype and design views, approved reference summaries, negative and limited cases, revision links, serialized HTML/search/review assets, private intake and legacy navigation at the integrated revision. Record the deployed build SHA after merge or explicitly leave that verification pending.
+
+## Parallel Explorer preview
+
+I repeated the standalone and hosted build commands above at [#227 revision da8161e](https://github.com/lewiscelllabs/bioprocess-sq/tree/da8161e40a8740da5559b5fbfe1768294392d565) using `/tmp/preview228.html`, `/tmp/site228b` and `/tmp/captures228b`. The expanded `node tests/corpus_browser.cjs /tmp/preview228.html /tmp/site228b /tmp/captures228b` check passed across 511 files. All six tests in `python -m unittest tests.test_explorer_prototype` passed. I inspected the resulting `prototype-plots.png` and `prototype-interval.png`.
+
+The new panel distinguishes the four contexts covering two SQs and two SQIs, with zero qualified for M4. FEED points overlap between arms. MEDIA shows four observations per block without marking the rival artifact. Probe lactate has its own traces and observed markers reveal the time-grid difference. The interval panel labels the contrast limited and withholds the disputed reference assessment on the original inputs. These views improve on the source SVGs. The evidence link targets `docs/explorer-prototype.md`, absent at this preview commit. Verify that destination and demonstrate linked molecular timing and completeness at final inspection.
+
+I also loaded the #227 adapter against #230 data and contract code **without combining the branches**. From the 9fb87d5 worktree with da8161e checked out alongside it as `../preview228`, the following check returned four contexts. Both FEED citations resolved to other data. All four correctness assessments were partial. The selected leakage strings were absent from this narrower payload. This does not clear the raw summary above or verify a joint deployment.
+
+```sh
+PYTHONPATH=scripts:../preview228/scripts python - <<'PY'
+from pathlib import Path
+from generate_catalog_explorer import build_index
+from generate_benchmark_index import build_benchmark_index
+from explorer_prototype import build_prototype
+import json
+root = Path.cwd()
+index = build_index()
+index["benchmark"] = build_benchmark_index(root, index["questions"])
+view = build_prototype(root, index)
+assert view["state"] == "ready" and len(view["contexts"]) == 4
+for row in view["contexts"]:
+    assert row["reference"]["properties"]["reference_correctness"]["status"] == "partially_supported"
+    if row["cohort"].startswith("FEED"):
+        assert row["related"]["dataset"] == "stub-FEED" and not row["related"]["same_data"]
+for token in ("sensor_artifact", "preparation_deviation", "agreement", "threshold", "BIND-", "REF-"):
+    assert token not in json.dumps(view)
+PY
+```
