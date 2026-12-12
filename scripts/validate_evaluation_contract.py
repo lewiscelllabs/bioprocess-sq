@@ -516,7 +516,9 @@ def check_isolation(documents, errors: list[str]) -> None:
             continue
         try:
             rows = run_template_pilot.read_rows(binding["dataset_ref"])
-            bundle, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+            retained, _ = run_template_pilot.withhold_rows(binding, rows)
+            bundle, withheld = run_template_pilot.build_analyst_bundle(
+                binding, template, retained)
         except ValueError as error:
             errors.append(f"{binding['id']}: {error}")
             continue

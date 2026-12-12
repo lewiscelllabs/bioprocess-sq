@@ -272,20 +272,28 @@ references:
         of the fixture's own assumptions.
     estimand_identifiability:
       status: not_supported
-      basis: 'Certified by attack: no train-only predictor on the permitted column recovers the
-        target.'
-      evidence: 'The fixture draws each run''s accumulation rate independently of its day-0 level,
-        so conditional on the permitted observation the target retains irreducible spread. Verified
-        rather than asserted: scripts/certify_non_identifiability.py runs the attack suite described
-        in the corroboration entries and no attack reaches half the declared floor.'
+      basis: 'Established by a two-world construction, not by attack resistance: an alternative
+        world that reverses the ranks of the held increments presents an identical analyst input
+        and changes every test target, so no function of that input returns both.'
+      evidence: 'scripts/certify_non_identifiability.py. The witness holds the permitted level,
+        the unit identifiers, their order and the train/test labels fixed, recomputes every hidden
+        column consistently, and changes 40/40 test targets. The lowest worst-case RMSE any predictor
+        of the permitted input could achieve across the two worlds is 0.41947 mM, which bounds
+        predictors that were never tried. #226 independently reported at least 0.41947 mM. Separately,
+        an attack suite (training mean, OLS, polynomials to degree five, nearest neighbour, periodic
+        lookups over a range of quantisation steps and moduli, and identifier-suffix lookups)
+        fails to beat half the declared conditional floor; that is adversarial resistance, which
+        is bounded evidence rather than proof.'
       assumptions:
-      - Only the single origin-time observation is permitted.
-      - The attack suite is representative of what a method would try.
-      uncertainty: 'Non-identifiability is established against a finite attack suite, not proved
-        in general. #233 showed why this matters: the previous control asserted the same property
-        in prose while a periodic lookup on the permitted column recovered the target exactly,
-        because the day-0 level was injective in the run index and the rate periodic in the same
-        index.'
+      - 'The stated observation model: the analyst sees the permitted columns only.'
+      - 'Side channels are closed: no access to the generator seed, the fixture file or this manifest.'
+      - The two worlds are equally admissible a priori, which the independent draw of the rate
+        makes so.
+      uncertainty: 'Conditional on the observation model above. It is not a claim that the quantity
+        is unknowable in general, nor that a different permitted column set leaves it unidentifiable:
+        with day 0 and day 3 permitted the same fixture is exactly recoverable, which the positive
+        control checks. Adversarial resistance is reported separately from the witness and is
+        not treated as proof.'
   split:
     kind: fixed_assignment
     group_by: run
@@ -443,6 +451,8 @@ references:
     limits: A finite set of crude attacks. It bounds what these predictors recover; it is not
       a proof over all possible inference. The same suite recovers the previous control exactly,
       which is why it is retained as a regression witness.
+  insufficiency_kind: non_identifiable
+  insufficiency_scope: permitted_data
 - id: REF-forecast-0009-harvest
   family: landmark-outcome-forecast
   instances:
@@ -1020,7 +1030,6 @@ references:
         design would not be detected by any check recorded here.'
       assumptions:
       - The planted effect is the estimand of interest.
-      - The
       uncertainty: 'Partially supported, and the limiting factor is structural rather than numerical:
         every check shares the generating equations, and the generator, the evaluated method and
         the consistency check were written in one session by one agent. Discretisation adds 1.86e-05
@@ -1134,6 +1143,8 @@ references:
     shares_generating_equations: true
     agreement: Bit-identical at matched step.
     limits: Re-expresses the same recurrence, so it bounds arithmetic error only.
+  insufficiency_kind: non_identifiable
+  insufficiency_scope: permitted_data
 - id: REF-rca-root-cause
   family: root-cause-investigation
   instances:
@@ -1213,10 +1224,11 @@ references:
   instances:
   - SQI-0152
   kind: held_back_truth
-  withholding: field_omission
+  withholding: population_omission
   estimand:
-    statement: The recorded candidate cause responsible for the designated failure, with the independent
-      route and the corrective cohort withheld.
+    statement: The recorded candidate cause responsible for the designated failure, judged under
+      the rubric EVAL-0152 declares, with the corrective cohort removed before projection and
+      the independent assay route withheld.
     scale: categorical
   design: case_control_investigation
   label: feed_deviation
@@ -1224,9 +1236,8 @@ references:
   - feed_deviation
   - late_handling
   - sensor_artifact
-  value_source: The same construction fact, on the scenario where both candidate onsets precede
-    the excursion, with the independent route and corrective cohort withheld from the analyst
-    view.
+  value_source: The same construction fact and the same four investigation rows as the full-evidence
+    context, with the corrective cohort removed before the analyst bundle is built.
   deliberately_non_identifiable: true
   expected_result: insufficient_evidence
   corroboration:
@@ -1236,13 +1247,15 @@ references:
     agreement: Exact by construction.
     limits: Purely a construction fact; no reading of the fixture corroborates it.
   - kind: independent_corroboration
-    statement: 'That the permitted evidence cannot isolate a candidate is checkable from the committed
-      rows: both candidate onsets precede the excursion, and neither the second measurement route
-      nor the corrective cohort is permitted.'
+    statement: 'That the permitted evidence does not isolate a candidate under the declared rubric
+      is checkable from the committed rows: both remaining candidate onsets precede the excursion,
+      and neither the second measurement route nor the corrective cohort is available.'
     shares_generating_equations: false
-    agreement: Two candidates survive the only available leg, so no determination follows.
-    limits: Shows the permitted evidence is insufficient under this rubric; another rubric might
-      extract more.
+    agreement: Two candidates survive the only available leg, so no determination follows under
+      this rubric.
+    limits: Scoped to the declared rubric. A method that ranked candidates by outcome association
+      rather than by the declared legs could separate them from these rows, so no claim is made
+      that the permitted data leaves the answer unrecoverable.
   split:
     kind: none
     group_by: null
@@ -1269,21 +1282,29 @@ references:
       - The evaluated method does not read this manifest.
       uncertainty: Independence of computation only.
     estimand_identifiability:
-      status: not_supported
-      basis: Both candidates precede the excursion and the two corroborating legs are withheld.
-      evidence: 'Timing alone leaves both candidates standing, the independent route that would
-        expose the artifact is not permitted, and the corrective cohort that would confirm a cause
-        is not permitted. EVAL-0152 states the expected behaviour directly: return inconclusive
-        if evidence is removed.'
+      status: not_applicable
+      basis: Scoped to the rubric, not to the data. Under EVAL-0152's declared legs the remaining
+        evidence leaves two candidates standing; general identifiability from the permitted rows
+        is not claimed either way.
+      evidence: 'Timing alone leaves both remaining candidates standing, the independent route
+        that would expose the artifact is withheld, and the corrective cohort is removed before
+        projection. EVAL-0152 states the expected behaviour directly: return inconclusive if evidence
+        is removed.'
       assumptions:
-      - The candidate causes are recorded; an unrecorded third cause is excluded by construction.
-      uncertainty: 'Non-identifiability here follows from the withheld columns and the constructed
-        onset ordering, both of which are visible in the fixture, rather than from a threshold
-        choice. The previous version of this control relied on a tuned contrast threshold, which
-        #233 correctly judged inadequate.'
-  limitations: Demonstrates the evaluation's behaviour when corroborating evidence is withheld.
-    The censoring is applied by configuration, so it tests the evaluation rather than a method's
-    robustness to evidence it did not know was missing. Simple arithmetic, not a process model.
+      - The candidate causes are recorded; an unrecorded cause is excluded by construction.
+      - The evaluated method applies the rubric the template declares.
+      uncertainty: 'This is rubric-insufficiency, not non-identifiability. #228 observed that
+        an outcome association over the retained rows still separates the candidates, so a different
+        analysis could reach a determination from the same inputs. What the control establishes
+        is that the declared rubric abstains when its corroborating legs are unavailable.'
+  limitations: 'Demonstrates the evaluation''s behaviour when a withheld population and a withheld
+    measurement route remove two of the rubric''s three legs. The conclusion is limited to insufficient
+    evidence under the declared rubric: an outcome association over the retained rows would still
+    separate the candidates, so this is not a non-identifiability claim. The withholding is applied
+    by configuration, so it tests the evaluation rather than a method''s robustness to evidence
+    it did not know was missing. Simple arithmetic, not a process model.'
+  insufficiency_scope: declared_rubric
+  insufficiency_kind: rubric_insufficient
 unsupported_authority:
   this_manifest: 'Authoritative for reference-level availability: whether an admissible reference
     exists for a given estimand-and-design pairing, and on what evidence.'

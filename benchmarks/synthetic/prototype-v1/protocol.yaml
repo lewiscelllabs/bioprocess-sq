@@ -87,11 +87,13 @@ studies:
 
   MEDIA:
     summary: >-
-      Blocked formulation comparison on same-product clones, carrying a preparation
-      deviation that drives a titer excursion in one block. Supplies the RCA case.
+      Blocked formulation comparison on same-product clones, with a titer excursion confined
+      to one preparation block and two recorded candidate explanations. No scored evaluation
+      binds these runs, because SQI-0152 requires temporal evidence and a randomized
+      corrective trial that this study does not carry.
     experimental_unit: run
     time_origin: inoculation
-    instances: [SQI-0152]
+    instances: []
     formulations: [A, I]
     preparation_blocks: [PB1, PB2]
     runs_per_cell: 2

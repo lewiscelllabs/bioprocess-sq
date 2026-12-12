@@ -333,16 +333,16 @@
     "method_evidence": {
       "temporal": {
         "feed_deviation": {
-          "precedes": 10,
-          "comparable": 10
+          "precedes": 2,
+          "comparable": 2
         },
         "sensor_artifact": {
-          "precedes": 5,
-          "comparable": 5
+          "precedes": 1,
+          "comparable": 1
         },
         "late_handling": {
           "precedes": 0,
-          "comparable": 4
+          "comparable": 1
         }
       },
       "route_discrepancy": {},

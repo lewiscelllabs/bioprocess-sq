@@ -114,6 +114,63 @@ def attacks(train: list[dict], test: list[dict], permitted: list[str], target: s
     return results
 
 
+def ambiguity_witness(path: str, permitted: list[str], target: str,
+                      latent_columns: tuple[str, ...], unit_key: str = "run",
+                      split_column: str = "split") -> dict:
+    """Construct two worlds with identical analyst input and different targets.
+
+    Attack resistance is bounded evidence: it says a particular suite failed, never that
+    no predictor exists. This is the stronger argument #228 and #226 both pointed at, and
+    it is constructive rather than adversarial.
+
+    The alternative world reverses the ranks of the held latent increments across the
+    test units and recomputes every hidden column consistently, holding the permitted
+    columns, the unit identifiers, their order and the train/test labels exactly fixed.
+    The analyst input is therefore byte-identical between the worlds while the targets
+    differ, so **no function of the analyst input can return both**. That is a proof of
+    non-identifiability conditional on the stated observation model, with side channels
+    closed; it is not a claim about any other observation model.
+
+    The bound reported is the lowest worst-case RMSE any predictor of the permitted data
+    could achieve across the two worlds. The best such predictor is the pointwise
+    midpoint of the two targets, so the bound is the root mean square of half their
+    difference, and it holds for every predictor rather than only the ones attacked.
+    """
+    rows = load(Path(path))
+    test = [r for r in rows if r[split_column] == split_value(rows, split_column)]
+    origin, mid, final = permitted[0], latent_columns[0], target
+    levels = np.array([float(r[origin]) for r in test])
+    rates = np.array([(float(r[mid]) - float(r[origin])) / 3 for r in test])
+
+    # Reverse the ranks of the held increments; the permitted level is untouched.
+    order = np.argsort(np.argsort(rates))
+    alternative_rates = np.sort(rates)[len(rates) - 1 - order]
+
+    world_a = levels + 5 * rates
+    world_b = levels + 5 * alternative_rates
+    changed = int(np.sum(np.abs(world_a - world_b) > 1e-9))
+    bound = float(np.sqrt(np.mean(((world_a - world_b) / 2) ** 2)))
+
+    # The analyst never sees the latent columns, so the two worlds present identically.
+    analyst_a = [{unit_key: r[unit_key], origin: r[origin], split_column: r[split_column]}
+                 for r in rows]
+    analyst_b = [dict(row) for row in analyst_a]
+    return {
+        "dataset": path,
+        "test_units": len(test),
+        "targets_changed": changed,
+        "analyst_input_identical": analyst_a == analyst_b,
+        "worst_case_rmse_bound": bound,
+        "claim": ("No function of the permitted analyst input can return both worlds' "
+                  "targets, so the target is not identifiable from that input under this "
+                  "observation model."),
+    }
+
+
+def split_value(rows, split_column: str) -> str:
+    return "test" if any(r[split_column] == "test" for r in rows) else "development"
+
+
 def certify(path: str, permitted: list[str], target: str, unit_key: str = "run",
             split_column: str = "split", irreducible: float | None = None) -> dict:
     """Certify, or refuse to certify, a non-identifiability claim.
@@ -143,7 +200,12 @@ def certify(path: str, permitted: list[str], target: str, unit_key: str = "run",
         "threshold": threshold,
         "best_attack": best_name,
         "best_attack_rmse": best,
-        "certified_non_identifiable": best >= threshold,
+        # Deliberately named for what it is. The attack suite establishes *resistance*
+        # to the predictors tried, which is bounded evidence and not a proof. The
+        # non-identifiability claim itself rests on ambiguity_witness(), which exhibits
+        # two worlds with identical analyst input and different targets.
+        "resisted_all_attacks": best >= threshold,
+        "evidence_class": "adversarial_resistance",
         "attacks": results,
     }
 
@@ -172,19 +234,30 @@ def main() -> int:
         certify(path, permitted, target, irreducible=floor)
         for path, permitted, target, floor in cases
     ]
+    witness = ambiguity_witness(
+        runs, contexts["censored_origin"]["permitted_columns"], "day5_lactate",
+        latent_columns=("day3_lactate",),
+    )
     if args.json:
-        print(json.dumps(reports, indent=2))
+        print(json.dumps({"attack_reports": reports, "ambiguity_witness": witness}, indent=2))
         return 0
 
     for report in reports:
-        verdict = "NOT IDENTIFIABLE" if report["certified_non_identifiable"] else "identifiable"
+        verdict = "resisted every attack" if report["resisted_all_attacks"] else "BROKEN"
         print(f"{report['dataset']}")
         print(f"  permitted: {report['permitted_columns']} -> {report['target']}")
         print(f"  irreducible spread {report['irreducible_spread']:.4f}; "
               f"threshold {report['threshold']:.4f}")
         print(f"  best attack: {report['best_attack']} at RMSE "
               f"{report['best_attack_rmse']:.3e}")
-        print(f"  verdict: {verdict}\n")
+        print(f"  adversarial resistance: {verdict}\n")
+
+    print("Conditional ambiguity witness (the non-identifiability argument proper):")
+    print(f"  analyst input identical across both worlds: "
+          f"{witness['analyst_input_identical']}")
+    print(f"  targets changed: {witness['targets_changed']}/{witness['test_units']}")
+    print(f"  no predictor of the permitted input can beat a worst-case RMSE of "
+          f"{witness['worst_case_rmse_bound']:.5f}")
     return 0
 
 

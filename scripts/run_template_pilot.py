@@ -48,6 +48,44 @@ def read_rows(dataset_ref: str) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
+def withhold_rows(binding, rows) -> tuple[list[dict], list[dict]]:
+    """Remove the observations a binding withholds, before anything projects them.
+
+    Column withholding is not enough when a context withholds a whole population. #228
+    found the reduced SQI-0152 bundle still carried the eight corrective-trial rows with
+    their outcomes: dropping the cohort selector from the parameters stopped the
+    intervention leg from running but left those rows to be counted as investigation
+    evidence, giving ten comparable feed timings where the investigation has two.
+
+    A binding may therefore declare::
+
+        withheld_rows:
+          column: cohort
+          values: [corrective]
+
+    and the runner calls this before `build_analyst_bundle`, so the withheld rows are
+    absent from the method's inputs rather than present and unused. Returns the retained
+    rows and the withheld ones, which stay runner-side.
+    """
+    declaration = binding.get("withheld_rows")
+    if not declaration:
+        return list(rows), []
+    column, values = declaration["column"], set(declaration["values"])
+    missing = [row for row in rows if column not in row]
+    if missing:
+        raise ValueError(f"{binding['id']}: dataset lacks withholding column {column!r}")
+    retained = [row for row in rows if row[column] not in values]
+    withheld = [row for row in rows if row[column] in values]
+    if not withheld:
+        raise ValueError(
+            f"{binding['id']}: withholding on {column!r} removed nothing, so the "
+            "declaration does not describe this dataset"
+        )
+    if not retained:
+        raise ValueError(f"{binding['id']}: withholding on {column!r} removed every row")
+    return retained, withheld
+
+
 def build_analyst_bundle(binding, template, rows) -> tuple[AnalystBundle, dict[str, float]]:
     """Project the fixture onto what the method may read, and keep the rest.
 
@@ -58,6 +96,17 @@ def build_analyst_bundle(binding, template, rows) -> tuple[AnalystBundle, dict[s
     parameters = binding["parameters"]
     unit_key = parameters["unit_key"]
     specs = {i["name"]: i for i in template["inputs"]}
+
+    # Defence in depth: a caller that forgets withhold_rows fails here rather than
+    # quietly projecting the withheld population.
+    declaration = binding.get("withheld_rows")
+    if declaration:
+        column, values = declaration["column"], set(declaration["values"])
+        if any(row.get(column) in values for row in rows):
+            raise ValueError(
+                f"{binding['id']}: rows withheld by declaration are still present; "
+                "call withhold_rows before building the bundle"
+            )
 
     # The permitted column list is derived from the template's own declarations rather
     # than hard-coded, so adding a template cannot accidentally widen what a method
@@ -351,7 +400,8 @@ def run(directory: Path | None = None) -> list[dict]:
         method = IMPLEMENTATIONS[implementation_path]
         reference = references[binding["reference"]]
         rows = read_rows(binding["dataset_ref"])
-        bundle, withheld = build_analyst_bundle(binding, template, rows)
+        retained, _ = withhold_rows(binding, rows)
+        bundle, withheld = build_analyst_bundle(binding, template, retained)
         result = method(bundle)
         results.append(score(binding, template, reference, rows, withheld, result))
     return results

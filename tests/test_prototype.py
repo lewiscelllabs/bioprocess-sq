@@ -293,7 +293,9 @@ class WalkthroughTest(unittest.TestCase):
         reference = next(r for r in self.documents["references.yaml"]["references"]
                          if r["id"] == binding["reference"])
         rows = run_template_pilot.read_rows(binding["dataset_ref"])
-        _, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+        retained, _ = run_template_pilot.withhold_rows(binding, rows)
+        _, withheld = run_template_pilot.build_analyst_bundle(
+            binding, template, retained)
         wide = MethodResult(
             predictions={}, value=0.0, interval=(-1000.0, 1000.0),
             training_residual_rmse=0.0, evidence={"pooled_sd": 0.001},

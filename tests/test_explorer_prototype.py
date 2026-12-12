@@ -16,7 +16,7 @@ from explorer_prototype import (BASE, FILES, REFERENCES, RESULTS, TEMPLATES, bui
                                 related_qualification)
 from generate_benchmark_index import build_benchmark_index
 from generate_catalog_explorer import build_index
-from run_template_pilot import build_analyst_bundle, read_rows
+from run_template_pilot import build_analyst_bundle, withhold_rows, read_rows
 
 
 class PrototypeExplorerTests(unittest.TestCase):
@@ -142,7 +142,8 @@ class PrototypeExplorerTests(unittest.TestCase):
             for row in rows:
                 row.update(oracle_answer="SECRET", hidden_label="SECRET")
             template = templates[b["template"]]
-            bundle, _ = build_analyst_bundle(b, template, rows)
+            retained, _ = withhold_rows(b, rows)
+            bundle, _ = build_analyst_bundle(b, template, retained)
             payload = json.dumps(asdict(bundle))
             for field in ["SECRET", "qualification_ref", "reference_correctness", "REF-", "BIND-"] + [
                     item["name"] for item in template["inputs"] if item["zone"] == "runner"]:

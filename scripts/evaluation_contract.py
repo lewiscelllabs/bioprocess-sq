@@ -70,7 +70,9 @@ PUBLIC_SPLIT_FIELDS = ("kind", "group_by", "forecast_origin", "horizon", "leakag
 PUBLIC_CORROBORATION_FIELDS = ("kind", "statement", "shares_generating_equations", "limits")
 # The magnitude of numerical uncertainty is safe and useful; `method` and the comparison
 # note are withheld because they quote the value at several integration steps.
-PUBLIC_UNCERTAINTY_FIELDS = ("magnitude", "units", "share_of_estimand")
+# share_of_estimand is withheld: #233 found that combined with magnitude it recovers the
+# withheld effect to within 2 percent, since the share is the magnitude over the effect.
+PUBLIC_UNCERTAINTY_FIELDS = ("magnitude", "units")
 
 # Scientific fields of the frozen V1 portfolio. Anything outside these lists may
 # change without breaking the pin.
