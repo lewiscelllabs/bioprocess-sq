@@ -17,7 +17,7 @@ gate:
     203: Verify the replacement forecast and correct trial withholding and disclosure on the merged revision.
     226: Reconcile the #233 review with the final corrected walkthroughs.
     227: Recheck the merged projection against final corrected inputs and any #232 source changes.
-    232: Resolve or explicitly scope the entity, schedule, split and pathway gaps.
+    232: Verify the bounded typed pair, split and schedule restrictions after integration.
     236: Check reporting and exclusions when integrated. Styling is outside the scientific gate.
     55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
     30: Record that same accepted version and commit in both tickets before generation.
@@ -134,7 +134,15 @@ parallel_evidence:
     baseline_inspected: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d
   architecture_232:
     merged_revision: null
-    status: awaiting-conformance-evidence
+    status: supported-in-isolation
+    pr: 239
+    commit: 9e115564627e62708b98ba025f251341f943f654
+    tree: 682ac38c64ddb655491decb79d5e82e0b6483d82
+    version: 0.1.0
+    slice_sha256: ce74c80218cfa392c8ca8e9da376c7a42a88496f3726d101834eae3ac21ad5a6
+    sha256:
+      scripts/prototype_contract.py: 6394f1c31a4fdca261bd703e0d32a76132207f43de2f5290174ec72354a0e335
+      scripts/explorer_prototype.py: bcd9025dd7c313968775f2c6e9362d64a831ec23c617ca5b896edecb776ec889
   dashboard_236:
     merged_revision: null
     status: awaiting-dashboard-evidence

@@ -95,6 +95,14 @@ for path in ("/tmp/off228.html", "/tmp/site228/index.html"):
 PY
 ```
 
+### Architecture candidate
+
+I ran `python scripts/prototype_contract.py`, `python scripts/validate_prototype.py` and `python -m unittest discover -s tests -p 'test_*prototype*.py'` at [#239](https://github.com/lewiscelllabs/bioprocess-sq/tree/9e115564627e62708b98ba025f251341f943f654). All 58 tests passed. I compared the complete `prototype_contract.audit()` result to `audit(path)` with the #230 candidate prototype directory. The typed document, register and h24 counts matched. I traced all four outcomes through measurement, assay and aliquot to the correct harvest sample and run. Moving FC1-R01 HPLC availability from 96 h to 72 h in a temporary copy of the #230 rows failed the lag check.
+
+The two selected vessels exercise all 18 tables with six samples, ten digital aliquots, a two-row transcript matrix and two harvests. The VCD alias changes reporting only. Probe and HPLC provide separate measurements sharing a standard, and only the probe is available at harvest. Derived sample keys, scheduled events and assumed full recovery cannot establish specimen tracking, execution deviations or measured mass. The h24 mask separates all 12 early from 12 late runs across randomized and observational cohorts. Exclude the schedule and its proxies from blinded claims. The two current contrasts explicitly use assignment. The campaign split cannot measure clone transfer. Those restrictions are sufficient for a V1 representation example.
+
+The candidate narrows numerical uncertainty to magnitude and units. This does not address the separate generic row preview. A conflict preview with #230 identified adjacent changes in `docs/acceptance-matrix-203-204.md`. Preserve both scientific scope and typed coverage, then recheck the digest, corrected projections and merged documentation. This review did not combine branches.
+
 ## Original audit and reproduction
 
 Use a full Git checkout. The original five review tests read immutable objects at `baseline.commit`. They check the decision boundary, component ancestry, coverage and priorities, overlapping pilot bindings, qualification fingerprints, split and clock findings and local documentation links. They do not require later fixtures to preserve historical defects. PR-specific checks below use separate worktrees. Nothing here regenerates a production dataset.
