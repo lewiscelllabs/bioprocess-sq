@@ -347,7 +347,7 @@ def build_benchmark_index(root, questions, *, messages=None):
     return {
         "version": 2, "datasets": datasets, "evaluations": entries,
         "qualification": qualification,
-        "execution_pilot": execution_projection(root, questions, datasets),
+        "execution_pilot": execution_projection(root, questions, datasets, qualification),
         "coverage": coverage_index(questions, datasets, entries),
         "counts": {
             "Datasets": len(datasets),

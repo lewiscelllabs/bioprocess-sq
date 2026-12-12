@@ -225,3 +225,11 @@ html { scroll-padding-top: 5rem; }
 #benchmark-corpus table { white-space: nowrap; }
 .corpus-time { display: inline-block; width: 5rem; height: .6rem; margin-inline: .45rem; border-radius: .2rem;
     background: linear-gradient(to right, #227563 var(--sampled), #d6922f var(--sampled) var(--available), #e1ebe7 var(--available)); }
+
+#benchmark-prototype { border-left: .3rem solid #237866; margin-block: 1rem; overflow-wrap: anywhere; }
+#benchmark-prototype > summary { color: #15594f; font-weight: 700; }
+.prototype-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+.prototype-plots svg { margin-block: .4rem; }
+.prototype-plots figcaption { font-size: .9rem; }
+@media (max-width: 48rem) { .prototype-plots { grid-template-columns: minmax(0, 1fr); } }
+.benchmark-qualification-records, .execution-pilot { overflow-wrap: anywhere; }

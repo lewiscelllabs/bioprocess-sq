@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
 from explorer_corpus import build_corpus
+from explorer_prototype import build_prototype
 from explorer_disclosure import public_plan
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import REDACTED_QUESTION_KEY, build_benchmark_index
@@ -107,6 +108,7 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
         messages = load_messages(SOURCES / "messages.yaml")
     script_files = {
         "CORPUS_SCRIPT": "corpus.js",
+        "PROTOTYPE_SCRIPT": "prototype.js",
         "REVIEW_SCRIPT": "review.js",
         "MESSAGE_SCRIPT": "messages.js",
         "NAVIGATION_SCRIPT": "navigation.js",
@@ -191,6 +193,7 @@ def main():
                     args.write_semantic_index.write_text(json.dumps(semantic, separators=(",", ":")) + "\n",
                                                         encoding="utf-8")
         index["benchmark"]["corpus"] = build_corpus(ROOT, index)
+        index["benchmark"]["prototype"] = build_prototype(ROOT, index)
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.
