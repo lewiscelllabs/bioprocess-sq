@@ -1,0 +1,111 @@
+schema_version: 0.2.0-design
+status: provisional-design
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+corpus_id: entity-review
+pathways:
+- id: PW-vcd-unit-alias
+  kind: equivalent_representation
+  information_categories:
+  - measured_data
+  target: feature.vcd
+  route:
+  - feature.vcd-ml
+  closure:
+    semantic_closure: &id001
+    - feature.vcd
+    - feature.vcd-ml
+    - feature.vcd-alt
+    reporting_field_closure:
+    - feature.vcd
+    - feature.vcd-ml
+  rationale:
+    basis: illustrative
+    note: Exact conversion per mL to per L multiplies by 1000. Preserve precision
+      and sample time.
+- id: PW-vcd-alternate-assay
+  kind: independent_measurement
+  information_categories:
+  - measured_data
+  target: feature.vcd
+  route:
+  - feature.vcd-alt
+  closure:
+    semantic_closure: *id001
+    reporting_field_closure:
+    - feature.vcd
+    - feature.vcd-alt
+  rationale:
+    basis: illustrative
+    note: Imaging and a separate cell-counting method estimate the same viable-cell
+      density.
+  measurement_independence:
+    methods_independent:
+      status: supported
+      evidence: Two deliberately distinct synthetic channels.
+      assumptions:
+      - Matched definitions and sample.
+      uncertainty: Experimental method comparability is unverified.
+    errors_independent:
+      status: not_supported
+      evidence: Shared sample preparation and handling can move both measurements
+        together.
+      assumptions:
+      - Common sample-preparation error.
+      uncertainty: Bias covariance is an illustrative assumption.
+    shared_bias_note: Shared sample preparation and handling can move both measurements
+      together.
+- id: PW-harvest-titer
+  kind: derived_reconstruction
+  information_categories:
+  - measured_data
+  - contextual_annotation
+  - identifier_linkage
+  target: feature.titer
+  route:
+  - feature.product-mass
+  - harvests.recovered_l
+  - outcomes.harvest
+  - reporting.stream_model
+  - reporting.loss_model
+  closure:
+    semantic_closure:
+    - feature.titer
+    - feature.product-mass
+    reporting_field_closure:
+    - feature.titer
+  rationale:
+    basis: illustrative
+    note: Mass divided by recovered volume reconstructs the matched fraction concentration.
+  assumptions:
+  - Matched homogeneous harvest fraction and positive recovered volume.
+  - Product mass is measured independently of the titer column and uses the same recovery
+    basis.
+  - The benchmark variant withholds the dedicated product mass report as the designated
+    route cut.
+- id: PW-rna-as-secretion-proxy
+  kind: imperfect_proxy
+  information_categories:
+  - measured_data
+  target: feature.titer
+  route:
+  - feature.rna-hc
+  closure:
+    semantic_closure:
+    - feature.titer
+    - feature.product-mass
+    reporting_field_closure: []
+  rationale:
+    basis: illustrative
+    note: Heavy-chain RNA can predict variation only through context-dependent translation,
+      assembly and secretion.
+  assumptions:
+  - Matched clone, sampling window, assigned context and availability.
+  sufficiency:
+    state: assumed_untested

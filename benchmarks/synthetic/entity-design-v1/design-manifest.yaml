@@ -1,0 +1,26 @@
+schema_version: 0.2.0-design
+status: provisional-design
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+corpus_id: entity-review
+configuration: feed-example-v1
+scope: design-fixture
+artifacts:
+  entities:
+    path: analyst/entities.yaml
+    sha256: 95f679a469e8a007648b5fe48828c1de7a334eb16cf8e077399ad014e1f948d5
+  dictionary:
+    path: dictionary.yaml
+    sha256: 3cca4cf9dbd7f9adaea25d0c481081d750aa6aead02785ad35e008efcecde433
+  derivation_register:
+    path: derivation-register.yaml
+    sha256: e34e6d644ce9ef6ff14994082b8b6da1e6bbed84a19aeb364e237ad463fae8f5
+  budget:
+    path: budget.yaml
+    sha256: 269f32bf52598423b2a74414ef5c367e5d48d2adf9d77e329408adb524854ce6

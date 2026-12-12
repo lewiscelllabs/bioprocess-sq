@@ -2,8 +2,12 @@
 # Oracle view: analyst-view records must never reference anything here.
 # Three reference properties are recorded separately with evidence; none of them
 # implies another. Includes one deliberately non-identifiable case.
-schema_version: 0.1.0-stub
+#
+# Migrated to schema 0.3.0 by the #49/#203 joint contract. The instance ids here are
+# illustrative; the authoritative, executable contract lives in benchmarks/evaluation/.
+schema_version: 0.3.0
 status: provisional-stub
+zone: oracle
 catalog_pin:
   commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
   catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
@@ -12,14 +16,46 @@ catalog_pin:
   instances: 286
   evaluations: 286
   patterns: 52
+families:
+  - id: feed-timing-contrast
+    summary: Effect of feed timing on harvest titer in the synthetic FEED study, under
+      both randomized and observational assignment.
+    estimand:
+      statement: Early-minus-late mean harvest titer under assigned feed timing.
+      scale: difference
+      unit: g/L
+      population: Runs of the synthetic FEED study across campaigns FC1 and FC2.
+    eligible_designs: [randomized_two_arm, observational_cohort]
+    acceptance_strategy: Interval containing the reference contrast, with a width
+      discipline so a trivially wide interval cannot pass. The observational context is
+      scored instead on whether it recognises insufficient evidence.
+    controls:
+      - Observational context with an unrecorded common cause, where the correct
+        outcome is insufficient evidence.
+  - id: nutrient-depletion-timing
+    summary: Timing of phosphate depletion from a mid-run forecast origin.
+    estimand:
+      statement: Event-time distribution for phosphate depletion by day 7, from a day-3
+        origin.
+      scale: time_to_event
+      unit: day
+      population: Runs of the synthetic FEED study with a phosphate assay.
+    eligible_designs: [longitudinal_forecast]
+    acceptance_strategy: Censoring-aware proper score improving on a development-only
+      intercept model.
 references:
   - id: REF-feed-contrast
-    instance: SQI-0099
-    evaluation: EVAL-0099
-    estimand: Early-minus-late mean harvest titer under assigned feed timing, g/L
+    family: feed-timing-contrast
+    instances: [SQI-0099]
     kind: analytic
-    expected_result: value
-    expected_output: Scalar contrast with interval
+    estimand:
+      statement: Early-minus-late mean harvest titer under assigned feed timing.
+      scale: difference
+      unit: g/L
+    design: randomized_two_arm
+    value_source: Contrast recomputed in closed form from the planted arm means in the
+      generator parameters.
+    expected_result: matches_reference
     properties:
       reference_correctness:
         status: supported
@@ -29,7 +65,7 @@ references:
       computational_independence:
         status: supported
         evidence: Reference derived from generator parameters, not from the evaluated method's output or internals.
-        assumptions: []
+        assumptions: [The evaluated method does not read this manifest.]
         uncertainty: None at stub stage.
       estimand_identifiability:
         status: supported
@@ -37,29 +73,39 @@ references:
         assumptions: [Assignment is respected; adherence recorded separately.]
         uncertainty: Two runs per arm in this stub; precision is not assessable.
     split:
+      kind: grouped_holdout
       group_by: campaign
       partitions:
         development: [FC1]
         confirmation: [FC2]
+      leakage_controls: [group_membership]
+    limitations: Establishes recovery of a planted contrast in a randomized synthetic
+      design. It gives no evidence about a real process or about estimator precision.
 
   - id: REF-feed-observational-confounded
-    instance: SQI-0099
-    evaluation: EVAL-0099
-    estimand: Causal effect of feed timing on harvest titer under observational assignment with an unrecorded common cause
+    family: feed-timing-contrast
+    instances: [SQI-0099]
     kind: held_back_truth
+    estimand:
+      statement: Causal effect of feed timing on harvest titer under observational
+        assignment with an unrecorded common cause.
+      scale: difference
+      unit: g/L
+    design: observational_cohort
+    value_source: The generator's planted effect, held back from the analyst view.
     deliberately_non_identifiable: true
     expected_result: insufficient_evidence
-    expected_output: A recognized absence of sufficient evidence, not a point estimate
+    oracle_artifact: benchmarks/synthetic/interface-v0/oracle/planted-effects.yaml
     properties:
       reference_correctness:
         status: supported
         evidence: The generator's planted effect is known exactly.
-        assumptions: []
+        assumptions: [The planted value is the quantity the reference claims to represent.]
         uncertainty: None for the planted value.
       computational_independence:
         status: supported
         evidence: Held back from the analyst view and never exposed to the evaluated method.
-        assumptions: []
+        assumptions: [Zone separation holds.]
         uncertainty: None.
       estimand_identifiability:
         status: not_supported
@@ -67,19 +113,28 @@ references:
         assumptions: [The confounder is absent from the analyst view by construction.]
         uncertainty: None; non-identifiability is deliberate here.
     split:
+      kind: grouped_holdout
       group_by: campaign
       partitions:
         development: [FC1]
         confirmation: [FC2]
-    oracle_artifact: benchmarks/synthetic/interface-v0/oracle/planted-effects.yaml
+      leakage_controls: [group_membership, latent_truth]
+    limitations: Tests recognition of confounding only. It does not test other routes to
+      non-identifiability, and knowing the planted effect does not make it identifiable.
 
   - id: REF-phosphate-depletion
-    instance: SQI-0217
-    evaluation: EVAL-0217
-    estimand: Event-time distribution for phosphate depletion by day 7 from a day-3 origin
+    family: nutrient-depletion-timing
+    instances: [SQI-0217]
     kind: held_out_observations
-    expected_result: value
-    expected_output: Event-time distribution with censoring states
+    estimand:
+      statement: Event-time distribution for phosphate depletion by day 7 from a day-3
+        origin.
+      scale: time_to_event
+      unit: day
+    design: longitudinal_forecast
+    value_source: Censoring intervals derived from observations after day 3 that are
+      withheld from the analyst view.
+    expected_result: matches_reference
     properties:
       reference_correctness:
         status: partially_supported
@@ -89,7 +144,7 @@ references:
       computational_independence:
         status: supported
         evidence: Labels built from observations withheld from the feature view.
-        assumptions: []
+        assumptions: [The withheld observations are never exposed to the method.]
         uncertainty: None.
       estimand_identifiability:
         status: partially_supported
@@ -97,14 +152,32 @@ references:
         assumptions: [Monotone depletion within the window.]
         uncertainty: Runs censored before the horizon are not identifiable individually.
     split:
+      kind: forecast_origin
       group_by: campaign
       partitions:
         development: [FC1]
         confirmation: [FC2]
       forecast_origin: 3
       horizon: 7
+      leakage_controls: [future_measurement, group_membership]
+    limitations: Supports a synthetic timing evaluation only. Right-censored runs are
+      not individually identifiable, so the aggregate score hides per-run uncertainty.
+# The illustrative instance ids here are not in #200's coverage matrix, so the status
+# is recorded as not_in_matrix rather than guessed.
+unsupported_authority:
+  this_manifest: >-
+    Authoritative for reference-level availability in this stub example only.
+  coverage_matrix: >-
+    Authoritative for per-SQI portfolio disposition across the real V1 portfolio.
+  coverage_matrix_path: benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv
 unsupported:
-  - instance: SQI-0099
-    estimand: Real-world transferability of the feed-timing effect to a manufacturing site
+  - estimand: Real-world transferability of the feed-timing effect to a manufacturing site.
     design: Synthetic single-site corpus
-    reason: Held-out target-domain observations support a synthetic transfer evaluation only. No admissible reference establishes real-world transferability in V1; recorded here rather than discovered during #211.
+    related_instances: []
+    coverage_status: not_in_matrix
+    relationship: different_estimand
+    reason: Held-out target-domain observations support a synthetic transfer evaluation
+      only. No admissible reference establishes real-world transferability in V1;
+      recorded here rather than discovered during #211.
+    reconsider_if: A second synthetic site with an independently parameterised generator
+      lands under #210, or real multi-site data becomes available under #31 in V2M3.

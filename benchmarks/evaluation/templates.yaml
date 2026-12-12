@@ -1,0 +1,453 @@
+# Evaluation templates and bindings — #49, co-designed with #203.
+#
+# Zone: runner. A binding names the reference that scores it, so this document is
+# scorer-only configuration. A method under evaluation must never read it.
+# Scientific rationale stays in catalog/evaluations.yaml prose; this carries only
+# what a runner needs in order to execute.
+#
+# Deliberately outside catalog/. The V1 scientific question portfolio is frozen at
+# 95b6d11; evaluation bindings and evidence are expected to evolve, and keeping them
+# here lets them be versioned independently of the frozen portfolio.
+schema_version: 0.3.0
+status: provisional-design
+zone: runner
+
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: v0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+
+templates:
+- id: linear-forecast
+  version: 1.0.0
+  objective: forecasting
+  summary: >-
+    Fit a linear map from permitted origin-time observations to a landmark target on
+    training units, predict held-out units, and compare against a declared baseline. The
+    method may abstain when the permitted predictors account for little of the target's
+    own spread, which is its own judgement from analyst-visible data. Separately, the
+    runner declines to admit an answer whose in-sample residual exceeds the precision
+    this evaluation requires. Both routes yield an insufficient-evidence outcome, and
+    the result records which applied; neither establishes non-identifiability.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: Tabular fixture; one row per experimental unit. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: predictor_columns
+    type: column_list
+    required: true
+    zone: analyst
+    note: Observations permitted at the forecast origin. Withholding a column here is
+      what makes a censored-origin context non-identifiable.
+  - name: target_column
+    type: column
+    required: true
+    zone: analyst
+    withheld_in_test: true
+    note: >-
+      Permitted on training units and withheld on test units. The runner omits it when
+      projecting test rows, so it is absent from the analyst bundle.
+  - name: split_column
+    type: column
+    required: true
+    zone: runner
+    note: Partition assignment. Runner-zone because the method must not choose its own
+      test set.
+  - name: baseline
+    type: string
+    required: true
+    zone: runner
+    note: last_observed_value or training_target_mean.
+  - name: precision_requirement
+    type: number
+    required: true
+    zone: runner
+    note: >-
+      In-sample residual RMSE above which the evaluation declines to admit a point
+      answer. Scorer-only, so the method cannot tune to it. A limited precision
+      diagnostic: exceeding it means the answer is not admitted at the precision this
+      evaluation requires, not that the estimand is non-identifiable.
+  output: scalar
+  scoring: per_unit_rmse
+  precision_gate: true
+  metric:
+    name: test RMSE
+    direction: lower_is_better
+  acceptance:
+    kind: beats_baseline
+    statement: Test RMSE within tolerance of the reference value and strictly below the
+      declared baseline RMSE.
+    tolerance: 1.0e-08
+    baseline: Declared per binding; either the last observed value or the training target
+      mean.
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - fixed_assignment
+  supports_insufficient_evidence: true
+  implementation: scripts.evaluation_templates.linear_forecast
+
+- id: two-arm-mean-contrast
+  version: 1.0.0
+  objective: comparison
+  summary: >-
+    Difference in mean outcome between two arms over independent experimental units.
+    Retained from the #212 interface stub as a protocol-only template; no binding in
+    this pilot executes it.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: Supplied by dataset_ref.
+  - name: arm_column
+    type: column
+    required: true
+    zone: analyst
+  - name: outcome_column
+    type: column
+    required: true
+    zone: analyst
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  output: scalar_contrast
+  scoring: scalar_absolute_error
+  metric:
+    name: absolute error in contrast
+    direction: lower_is_better
+  acceptance:
+    kind: absolute_tolerance
+    statement: Estimated contrast within tolerance of the reference contrast.
+    tolerance: 1.0e-08
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - grouped_holdout
+  - none
+  supports_insufficient_evidence: false
+
+- id: run-profile-summary
+  version: 1.0.0
+  objective: characterization
+  summary: >-
+    A single scalar summary of one run's observed profile, such as a peak value or the
+    value at the harvest row. The statistic and the column come from configuration, so
+    one implementation answers several characterization questions. No unit is held out
+    and nothing is withheld: the estimand is a property of the observed profile, so no
+    precision gate applies.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: One row per observation of a single run. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: summary_column
+    type: column
+    required: true
+    zone: analyst
+    note: The observed quantity the question asks about.
+  - name: statistic
+    type: string
+    required: true
+    zone: analyst
+    note: max, min, mean or value_at_flag.
+  - name: flag_column
+    type: column
+    required: false
+    zone: analyst
+    note: Required for value_at_flag; names the boolean column marking the row the
+      question refers to.
+  output: scalar
+  scoring: scalar_absolute_error
+  metric:
+    name: absolute error
+    direction: lower_is_better
+  acceptance:
+    kind: absolute_tolerance
+    statement: Estimate within tolerance of the reference value.
+    tolerance: 1.0e-09
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - none
+  supports_insufficient_evidence: true
+  implementation: scripts.evaluation_templates.run_profile_summary
+
+- id: paired-mean-bias
+  version: 1.0.0
+  objective: comparison
+  summary: >-
+    Mean within-pair difference between two measurement routes on the same unit. The
+    pair is the unit of analysis, so differences are taken within a row before
+    averaging; averaging each column separately would discard the pairing.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: One row per matched pair. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: paired_columns
+    type: column_list
+    required: true
+    zone: analyst
+    note: Exactly two columns, the test route first and the reference route second.
+  output: scalar_contrast
+  scoring: scalar_absolute_error
+  metric:
+    name: absolute error in mean bias
+    direction: lower_is_better
+  acceptance:
+    kind: absolute_tolerance
+    statement: Estimated mean bias within tolerance of the reference bias.
+    tolerance: 1.0e-09
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - none
+  supports_insufficient_evidence: false
+  implementation: scripts.evaluation_templates.paired_mean_bias
+
+- id: dose-response-slope
+  version: 1.0.0
+  objective: association
+  summary: >-
+    Ordinary least squares slope of a response on a controlled dose across independent
+    units. The estimand is the slope over all units rather than a prediction for any
+    one of them, so replicate scatter at a dose level does not bear on whether the
+    slope is recovered and no precision gate applies.
+  inputs:
+  - name: dataset
+    type: table
+    required: true
+    zone: analyst
+    note: One row per unit. Supplied by dataset_ref.
+  - name: unit_key
+    type: column
+    required: true
+    zone: analyst
+  - name: dose_response_columns
+    type: column_list
+    required: true
+    zone: analyst
+    note: Exactly two columns, the controlled dose first and the response second.
+  output: scalar
+  scoring: scalar_absolute_error
+  metric:
+    name: absolute error in slope
+    direction: lower_is_better
+  acceptance:
+    kind: absolute_tolerance
+    statement: Estimated slope within tolerance of the reference slope.
+    tolerance: 1.0e-09
+  requires_reference_properties:
+  - reference_correctness
+  - computational_independence
+  - estimand_identifiability
+  split_kinds:
+  - none
+  supports_insufficient_evidence: false
+  implementation: scripts.evaluation_templates.dose_response_slope
+
+bindings:
+# SQI-0008 carries two evaluation contexts. Two contexts for one SQI is the point:
+# coverage still counts one SQ and one SQI.
+- id: BIND-0008-primary
+  instance: SQI-0008
+  evaluation: EVAL-0008
+  context: primary
+  context_rationale: The evaluation plan as written, with day-0 and day-3 lactate
+    permitted at the forecast origin.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0008-day5
+  dataset_ref: synthetic/generated/SQI-0008.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day0_lactate
+    - day3_lactate
+    target_column: day5_lactate
+    split_column: split
+    baseline: last_observed_value
+    precision_requirement: 1.0e-06
+  design_status: executable-fixture
+
+- id: BIND-0008-censored-origin
+  instance: SQI-0008
+  evaluation: EVAL-0008
+  context: censored-origin
+  context_rationale: >-
+    A deliberately non-identifiable variant of the same instance. Only day-0 lactate is
+    permitted at the origin. In the generating fixture each run's accumulation rate
+    varies independently of its day-0 level, so the day-5 value is not recoverable from
+    day 0 alone. The correct answer is that the evidence is insufficient, not a
+    confident forecast.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0008-censored
+  dataset_ref: synthetic/generated/SQI-0008.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day0_lactate
+    target_column: day5_lactate
+    split_column: split
+    baseline: last_observed_value
+    precision_requirement: 1.0e-06
+  design_status: executable-fixture
+
+# Reuse by configuration alone. Same template, same implementation, different target,
+# predictors and baseline strategy.
+- id: BIND-0009-primary
+  instance: SQI-0009
+  evaluation: EVAL-0009
+  context: primary
+  context_rationale: Landmark harvest outcome forecast from a single day-5 predictor.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0009-harvest
+  dataset_ref: synthetic/generated/SQI-0009.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day5_lactate
+    target_column: harvest_high_mannose
+    split_column: split
+    baseline: training_target_mean
+    precision_requirement: 1.0e-06
+  design_status: executable-fixture
+
+- id: BIND-0013-primary
+  instance: SQI-0013
+  evaluation: EVAL-0013
+  context: primary
+  context_rationale: Same trajectory-forecast structure as SQI-0008 at a longer horizon
+    and on a different measured quantity.
+  template: linear-forecast
+  template_version: 1.0.0
+  reference: REF-forecast-0013-day10
+  dataset_ref: synthetic/generated/SQI-0013.csv
+  parameters:
+    unit_key: run
+    predictor_columns:
+    - day0_vcd
+    - day5_vcd
+    target_column: day10_vcd
+    split_column: split
+    baseline: last_observed_value
+    precision_requirement: 1.0e-06
+  design_status: executable-fixture
+
+# Characterization walkthrough: three instances, one template, configuration only.
+- id: BIND-0001-primary
+  instance: SQI-0001
+  evaluation: EVAL-0001
+  context: primary
+  context_rationale: Peak observed VCD within a single run profile.
+  template: run-profile-summary
+  template_version: 1.0.0
+  reference: REF-profile-peak-vcd
+  dataset_ref: synthetic/generated/SQI-0001.csv
+  parameters:
+    unit_key: run
+    summary_column: vcd
+    statistic: max
+  design_status: executable-fixture
+
+- id: BIND-0002-primary
+  instance: SQI-0002
+  evaluation: EVAL-0002
+  context: primary
+  context_rationale: Titer at the harvest row of the same profile. A different
+    statistic on the same template.
+  template: run-profile-summary
+  template_version: 1.0.0
+  reference: REF-profile-harvest-titer
+  dataset_ref: synthetic/generated/SQI-0002.csv
+  parameters:
+    unit_key: run
+    summary_column: titer
+    statistic: value_at_flag
+    flag_column: harvest
+  design_status: executable-fixture
+
+- id: BIND-0003-primary
+  instance: SQI-0003
+  evaluation: EVAL-0003
+  context: primary
+  context_rationale: Viability at harvest, same statistic as SQI-0002 on a different
+    column.
+  template: run-profile-summary
+  template_version: 1.0.0
+  reference: REF-profile-harvest-viability
+  dataset_ref: synthetic/generated/SQI-0003.csv
+  parameters:
+    unit_key: run
+    summary_column: viability
+    statistic: value_at_flag
+    flag_column: harvest
+  design_status: executable-fixture
+
+# Comparison walkthrough.
+- id: BIND-0005-primary
+  instance: SQI-0005
+  evaluation: EVAL-0005
+  context: primary
+  context_rationale: Mean bias between in-house and supplier zinc measurements on
+    matched lots.
+  template: paired-mean-bias
+  template_version: 1.0.0
+  reference: REF-zinc-method-bias
+  dataset_ref: synthetic/generated/SQI-0005.csv
+  parameters:
+    unit_key: lot
+    paired_columns:
+    - inhouse
+    - supplier
+  design_status: executable-fixture
+
+# Association walkthrough. Replicate scatter at each dose is substantial while the
+# slope is recovered exactly, which is why this template declares no precision gate.
+- id: BIND-0004-primary
+  instance: SQI-0004
+  evaluation: EVAL-0004
+  context: primary
+  context_rationale: Zinc dose-response slope for harvest titer across randomized runs.
+  template: dose-response-slope
+  template_version: 1.0.0
+  reference: REF-zinc-dose-slope
+  dataset_ref: synthetic/generated/SQI-0004.csv
+  parameters:
+    unit_key: run
+    dose_response_columns:
+    - zinc
+    - titer
+  design_status: executable-fixture
