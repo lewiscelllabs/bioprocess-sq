@@ -1,0 +1,62 @@
+[
+  {
+    "binding": "BIND-0008-primary",
+    "instance": "SQI-0008",
+    "context": "primary",
+    "template": "linear-forecast@1.0.0",
+    "reference": "REF-forecast-0008-day5",
+    "outcome": "beats_baseline",
+    "expected": "beats_baseline",
+    "passed": true,
+    "test_rmse": 7.944109290391273e-16,
+    "baseline_rmse": 0.7155417527999326,
+    "training_residual_rmse": 8.128167125020237e-16,
+    "detail": "test RMSE 7.94e-16 within tolerance and below baseline 0.715542",
+    "method_note": "OLS on 2 predictor(s) over 20 training units"
+  },
+  {
+    "binding": "BIND-0008-censored-origin",
+    "instance": "SQI-0008",
+    "context": "censored-origin",
+    "template": "linear-forecast@1.0.0",
+    "reference": "REF-forecast-0008-censored",
+    "outcome": "insufficient_evidence",
+    "expected": "insufficient_evidence",
+    "passed": true,
+    "test_rmse": 0.6429250859975733,
+    "baseline_rmse": 1.7888543819998317,
+    "training_residual_rmse": 0.4690591086083086,
+    "detail": "training residual RMSE 0.469059 exceeds the required precision 1e-06: the permitted predictors do not determine the target",
+    "method_note": "OLS on 1 predictor(s) over 20 training units"
+  },
+  {
+    "binding": "BIND-0009-primary",
+    "instance": "SQI-0009",
+    "context": "primary",
+    "template": "linear-forecast@1.0.0",
+    "reference": "REF-forecast-0009-harvest",
+    "outcome": "beats_baseline",
+    "expected": "beats_baseline",
+    "passed": true,
+    "test_rmse": 1.5888218580782547e-15,
+    "baseline_rmse": 2.4094297172775136,
+    "training_residual_rmse": 1.6256334250040474e-15,
+    "detail": "test RMSE 1.59e-15 within tolerance and below baseline 2.40943",
+    "method_note": "OLS on 1 predictor(s) over 20 training units"
+  },
+  {
+    "binding": "BIND-0013-primary",
+    "instance": "SQI-0013",
+    "context": "primary",
+    "template": "linear-forecast@1.0.0",
+    "reference": "REF-forecast-0013-day10",
+    "outcome": "beats_baseline",
+    "expected": "beats_baseline",
+    "passed": true,
+    "test_rmse": 2.005789275229868e-15,
+    "baseline_rmse": 1.7888543819998317,
+    "training_residual_rmse": 1.4895204919483639e-15,
+    "detail": "test RMSE 2.01e-15 within tolerance and below baseline 1.78885",
+    "method_note": "OLS on 2 predictor(s) over 20 training units"
+  }
+]
