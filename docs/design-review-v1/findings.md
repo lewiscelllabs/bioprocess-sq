@@ -2,6 +2,8 @@
 
 [Decision and acceptance matrix](README.md) · [Exact revisions](manifest.yaml) · [Checks and plots](verification.md)
 
+The original audit below covers main at `fc88f6f` and #230 through `9fb87d5`. The benchmark and catalog trees remained unchanged through #237. For the live Explorer and the later #230 changes to control data, references and qualification links, use the [revision-specific evidence](verification.md#integrated-recheck) and [current decisions](README.md#what-remains-for-v1). The older #226 dispositions do not transfer to replacement fixtures.
+
 ## What the design covers
 
 I counted distinct parents in the [study matrix](../../benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv) at the merged snapshot. The 18 study homes contain 84 distinct study/panel combinations. Each SQI has a result type, design condition, unit, input additions, reference proposal, split/timing and conditional gap. Source locators refer to the [frozen catalog](https://github.com/lewiscelllabs/bioprocess-sq/tree/95b6d11cb7ebdc3f0b9634b53038e535495b6dfe/catalog). These are planned links. Dataset and reference identities must be bound separately before scoring.

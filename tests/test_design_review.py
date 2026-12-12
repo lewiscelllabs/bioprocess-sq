@@ -1,5 +1,6 @@
 """Reproduce #228's historical audit without requiring future fixtures to keep its defects."""
 import csv
+import hashlib
 import json
 import re
 import subprocess
@@ -47,6 +48,37 @@ class IntegratedReview(unittest.TestCase):
         # Unmerged PR objects need not be available in a main-only checkout.
         self.assertEqual(REPORT["candidate"]["status"], "reviewed-separately")
         self.assertNotEqual(REPORT["candidate"]["commit"], BASE["commit"])
+
+    def test_integrated_review_pins(self):
+        integrated = REPORT["integrated"]
+        revision = integrated["commit"]
+        self.assertEqual(git("rev-parse", revision + "^{tree}"), integrated["tree"])
+        for role in ("policy", "explorer"):
+            merge = integrated[role + "_merge"]
+            git("merge-base", "--is-ancestor", merge, revision)
+            self.assertIn(f"pull request #{integrated[role + '_pr']} ", git("show", "-s", "--format=%s", merge))
+        self.assertEqual(git("rev-parse", integrated["explorer_merge"] + "^2"), integrated["explorer_head"])
+        required = {BASE["portfolio_pin"], "benchmarks/qualifications.yaml",
+                    "benchmarks/evaluation/references.yaml", "benchmarks/execution/execution.json",
+                    "benchmarks/synthetic/prototype-v1/manifest.yaml", "scripts/explorer_prototype.py"}
+        self.assertTrue(required <= integrated["sha256"].keys())
+        for path, expected in integrated["sha256"].items():
+            with self.subTest(path=path):
+                data = subprocess.check_output(
+                    ["git", "--no-replace-objects", "show", revision + ":" + path], cwd=ROOT
+                )
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
+
+    def test_explorer_merge_preserved_the_audited_science(self):
+        # Compare historical trees, never constrain a later corrected fixture to match.
+        integrated = REPORT["integrated"]
+        for path in ("catalog", "benchmarks", "synthetic", "schemas"):
+            self.assertEqual(git("rev-parse", BASE["commit"] + ":" + path),
+                             git("rev-parse", integrated["explorer_merge"] + ":" + path))
+        adapter = git("show", integrated["explorer_merge"] + ":scripts/explorer_prototype.py")
+        self.assertIn(integrated["explorer_input_digest"], adapter)
+        self.assertNotEqual(integrated["sha256"]["benchmarks/evaluation/references.yaml"],
+                            REPORT["candidate"]["reference_sha256"])
 
     def test_denominators_and_priority(self):
         pin = json.loads(snapshot(BASE["portfolio_pin"]))

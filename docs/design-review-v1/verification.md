@@ -2,9 +2,102 @@
 
 [Review matrix](README.md) · [Findings](findings.md) · [Manifest](manifest.yaml)
 
-## Reproduce the inspection
+## Integrated recheck
 
-Use a full Git checkout. The five review tests read immutable objects at `baseline.commit`. They check the decision boundary, component ancestry, coverage and priorities, overlapping pilot bindings, qualification fingerprints, split and clock findings and local documentation links. They do not require later fixtures to preserve historical defects. PR-specific checks below use separate worktrees. Nothing here regenerates a production dataset.
+The [merged tree](https://github.com/lewiscelllabs/bioprocess-sq/tree/7963867c76169f8416ab9b60a7601b64ed39f470) passed **305 tests** with this review overlaid, including seven review regressions. The tests pin the baseline, compare the unchanged catalog, schema and benchmark trees through #237 and verify the merged file checksums. Use a disposable full checkout. Unmerged heads below are separate observations and are never prerequisites for main's CI.
+
+- At #235 I repeated the catalog, summary, portfolio, interface, entity, mechanism, contract, prototype, qualification, execution and coverage checks below. Legacy and template replays retained 14/14, 11/11 and 13/13 expected decisions with the same sidecar and floating-point qualifications.
+- At #237 I repeated catalog validation, the pin check, contract and prototype validation and exact execution replay. Both expected failures remained. The submitted Explorer head and the merge have the same tree. On each, `python -m unittest tests.test_explorer_prototype tests.test_explorer_corpus tests.test_execution` passed 21 tests and the two-build corpus browser check covered 511 files. I also reran the earlier #230 adapter comparison below against the merged adapter.
+- The rendered [plot panel](https://github.com/lewiscelllabs/bioprocess-sq/blob/7963867c76169f8416ab9b60a7601b64ed39f470/docs/images/prototype-explorer.png) matched the capture byte for byte. The actual points distinguish the missing late-arm 24 h sample from an interpolated value. The assay clock separates harvest at 72 h from release at 96 h. The probe has its own plot. The evidence destination now exists. Four contexts cover two SQs and two SQIs with zero M4 qualifications. This view still cannot establish a molecular-to-phenotype join.
+- [Deployment run](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49004671234) succeeded. I fetched the [live index](https://lewiscelllabs.github.io/bioprocess-sq/) and [review index](https://lewiscelllabs.github.io/bioprocess-sq/review/index.json). The embedded `build_provenance.sha` and review `session.source_sha` both equalled the merge commit. The ready prototype digest matched the manifest, with 32 runs and 476 measurements. See [#227 live checks](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7656679435). This verifies only the deployed revision at inspection.
+
+### Correction candidate
+
+I tested [#230 at bd34a0d](https://github.com/lewiscelllabs/bioprocess-sq/tree/bd34a0dbbe4afd4a432b9142a991b0d663f6758e) separately. It includes #237 and supersedes the compatibility results below. It has **no merged or deployed status in this review**.
+
+```sh
+python scripts/validate_evaluation_contract.py
+python scripts/validate_prototype.py
+python scripts/certify_non_identifiability.py
+python -m unittest tests.test_control_fixtures tests.test_explorer_prototype tests.test_explorer_corpus tests.test_execution tests.test_evaluation_contract tests.test_prototype
+python scripts/run_evaluations.py --check
+python scripts/run_evaluations.py --output /tmp/runner228.json
+diff -u benchmarks/execution/execution.json /tmp/runner228.json
+```
+
+The validators and 162 focused tests passed. The reference reader still emitted a file-handle warning. QUAL-0099-CONFOUNDED remains more permissive than the reference. Three joins remain ambiguous (QUAL-0008-FIXTURE and both 0099 records). Do not promote a context on that basis. **Exact replay failed** against the submitted report. Local Python 3.12.16 and NumPy 2.3.5 differ from the recorded 3.12.3 and 2.5.5. Fingerprints and some numerical results differ. The 15 decisions, including the interval miss and scorer rejection, agree. Retain the distinct evidence digests and repeat on a matched environment under [#231](https://github.com/lewiscelllabs/bioprocess-sq/issues/231).
+
+**Forecast.** The previous periodic shortcut reproduced the old target. On the replacement the strongest tested day-0 attack had RMSE about 0.406. Adding day 3 gave about 1.8 × 10⁻¹⁵. Finite attacks alone cannot prove non-identifiability. The swap below preserves all projected rows, split, ordering and training labels while varying two valid future trajectories under the fixture's rate model. The hidden answers change beyond tolerance. This supports ambiguity conditional on a method seeing only its allowed observations. The generator seed and published data are outside that assumption. The replacement has no matching qualification.
+
+**RCA.** The assay discrepancy now matters and setting trial outcomes equal vetoes confirmation. Timing excludes the late event. On each source, the full and restricted bindings share endpoint, rubric and thresholds and return a determination and abstention respectively. The intervention confirms a survivor. It need not identify the unique cause on its own. However, the two files differ in outcomes and randomized allocations. Removing the cohort selector still passes T01–T08 and their outcomes to the analyst. These rows become investigation rows, increasing the comparable feed timings from 2 to 10. A visible outcome association remains even in the restricted view. This is evidence for rubric behavior only. [Reported to #203 and #226](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7658521357).
+
+Run from that candidate checkout. The probe changes in-memory copies only. The printed row counts diagnose the defect. After correction verify that changing withheld trial data cannot change the reduced bundle or its evidence.
+
+```sh
+PYTHONPATH=scripts python - <<'PY'
+from evaluation_contract import load_contracts
+from evaluation_templates import rca_evidence_rubric
+from run_template_pilot import build_analyst_bundle, read_rows
+
+doc = load_contracts()["templates.yaml"]
+bindings = {b["id"]: b for b in doc["bindings"]}
+templates = {t["id"]: t for t in doc["templates"]}
+
+def project(binding, rows):
+    return build_analyst_bundle(binding, templates[binding["template"]], rows)
+
+binding = bindings["BIND-0008-censored-origin"]
+rows = read_rows(binding["dataset_ref"])
+before, truth = project(binding, rows)
+a, b = [r for r in rows if r["split"] == "test"][:2]
+for key in ("day3_lactate", "day5_lactate"):
+    x, y = (float(r[key]) - float(r["day0_lactate"]) for r in (a, b))
+    for row, increment in ((a, y), (b, x)):
+        row[key] = str(round(float(row["day0_lactate"]) + increment, 6))
+after, alternate = project(binding, rows)
+assert before == after
+assert all(abs(truth[r["run"]] - alternate[r["run"]]) > 1e-6 for r in (a, b))
+
+full = bindings["BIND-0152-full-evidence"]
+reduced = bindings["BIND-0152-evidence-removed"]
+for source in (full, reduced):
+    rows = read_rows(source["dataset_ref"])
+    for spec in (full, reduced):
+        bundle, _ = project(spec, rows)
+        result = rca_evidence_rubric(bundle)
+        assert result.abstained == (spec is reduced)
+        print(source["id"], spec["id"], len(bundle.train), result.evidence["temporal"])
+    for row in rows:
+        if row["cohort"] == "corrective":
+            row["titer_hplc"] = "3.0"
+    assert rca_evidence_rubric(project(full, rows)[0]).abstained
+PY
+```
+
+**Explorer.** Both [browser commands](#what-the-browser-showed) passed on the candidate, covering 511 files and 320/390/1280 px. I inspected the updated plot panel. It now attributes only the two FEED contexts to the prototype (1/221 SQs, 1/286 SQIs, zero M4). MEDIA plots remain illustrative. Scored RCA has moved to separate fixtures. The two stub qualifications are comparisons only. The execution warning still selects a disputed forecast by binding ID alone in [the adapter](https://github.com/lewiscelllabs/bioprocess-sq/blob/bd34a0dbbe4afd4a432b9142a991b0d663f6758e/scripts/explorer_execution.py#L61-L63), so the old rationale follows changed data.
+
+I reproduced [#227's disclosure finding](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7658505486) outside those passing browser tests. Both serialized builds included **20 of 40** complete test rows and a numerical magnitude with the fraction needed to recover the approximate effect size. The generic preview bypasses the narrower adapter. This is public disclosure, with no demonstrated data flow back to the isolated worker. Recheck previews, charts, prose and derived statistics after correction. The following diagnostic should return zero and False on both corrected builds.
+
+```sh
+python - <<'PY'
+import csv, json, re
+from pathlib import Path
+
+with open("benchmarks/evaluation/fixtures/censored-forecast/runs.csv") as source:
+    held = {tuple(row) for row in csv.reader(source) if row[1] == "test"}
+for path in ("/tmp/off228.html", "/tmp/site228/index.html"):
+    match = re.search(r'<script id="catalog-data" type="application/json">(.*?)</script>',
+                      Path(path).read_text(), re.S)
+    data = json.loads(match[1])["benchmark"]
+    preview = data["datasets"].get("fixture-censored-forecast", {}).get("preview") or []
+    print(len(held.intersection(tuple(map(str, row)) for row in preview)),
+          "share_of_estimand" in json.dumps(data["prototype"]))
+PY
+```
+
+## Original audit and reproduction
+
+Use a full Git checkout. The original five review tests read immutable objects at `baseline.commit`. They check the decision boundary, component ancestry, coverage and priorities, overlapping pilot bindings, qualification fingerprints, split and clock findings and local documentation links. They do not require later fixtures to preserve historical defects. PR-specific checks below use separate worktrees. Nothing here regenerates a production dataset.
 
 Linux x86-64, Python 3.12.16, NumPy 2.3.5, Matplotlib 3.10.8, Node 24.24.0, Playwright 1.62.1, headless Chromium 143.0.7499.0. The system Chromium wrapper had no binary. I used the Chromium binary from `@sparticuz/chromium@143.0.4` via `CHROMIUM_PATH`, outside the repository.
 
@@ -14,7 +107,7 @@ python -m unittest tests.test_design_review
 python -m unittest discover -s tests
 ```
 
-The review branch passed 297 tests including the five review tests. The existing prototype test renders SVGs in place. Use disposable worktrees to preserve the originals. Local Matplotlib font, text layout and metadata changes were excluded.
+The v0.1.0 review branch passed 297 tests including the five review tests. The existing prototype test renders SVGs in place. Use disposable worktrees to preserve the originals. Local Matplotlib font, text layout and metadata changes were excluded.
 
 ### Merged inputs
 

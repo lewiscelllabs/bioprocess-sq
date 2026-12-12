@@ -1,5 +1,5 @@
 # Review snapshot only. Git object IDs refer to lewiscelllabs/bioprocess-sq.
-version: 0.1.0
+version: 0.2.0
 kind: integrated-design-review
 date: "2026-12-12"
 reviewer: OpenAI Codex (GPT-6), AI-assisted integration critique
@@ -14,10 +14,11 @@ gate:
   m4_evidence_authorized: false
   corpus_freeze_owner: 210
   outstanding:
-    203: Correct reference evidence and complete the scoped RCA checkpoint.
+    203: Verify the replacement forecast and correct trial withholding and disclosure on the merged revision.
     226: Reconcile the #233 review with the final corrected walkthroughs.
-    227: Reconcile binding-specific evidence, redaction and rendered views.
+    227: Recheck the merged projection against final corrected inputs and any #232 source changes.
     232: Resolve or explicitly scope the entity, schedule, split and pathway gaps.
+    236: Check reporting and exclusions when integrated. Styling is outside the scientific gate.
     55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
     30: Record that same accepted version and commit in both tickets before generation.
 deferred:
@@ -26,7 +27,37 @@ deferred:
   31: Authorized experimental data acquisition
   196: Formal human review
 
-# The integrated tree fixes all source, schemas, docs, tables, plots and results together.
+# Current merged evidence. This review cannot authorize production or freeze the corpus.
+integrated:
+  commit: 7963867c76169f8416ab9b60a7601b64ed39f470
+  tree: 56f3cb582e2689d78dcff54f183cd0e57ddd33af
+  policy_pr: 235
+  policy_merge: 31332975923d59e813b3d321aaa5be33e4445610
+  explorer_pr: 237
+  explorer_head: ca1a5886e46c5f2829b8d377ad39e56ef3daef36
+  explorer_merge: 7963867c76169f8416ab9b60a7601b64ed39f470
+  pages_run: 49004671234
+  pages_and_review_source: 7963867c76169f8416ab9b60a7601b64ed39f470
+  explorer_input_digest: 6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585
+  sha256:
+    AGENTS.md: 793f1e9f6d6f7b3cbb427d2bdf5d9e1925f3b7b8c0c8614226ae26898e850a45
+    benchmarks/evaluation/v1-portfolio-pin.json: b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3
+    benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv: a7fc2a68b364085028334ff56ab221fba16b2bc32026cce5f2ace3c6c9c9ef91
+    benchmarks/synthetic/entity-design-v1/design-manifest.yaml: 3b102a974e83870f6ed7adfef2556b07403f0a4f176848fb0bd38d0c6a8a92f0
+    benchmarks/synthetic/mechanism-design-v1/dependencies.yaml: d2591b34468dd5ec7ebea76731af68423e24c308596ac77ae6d784a70397af62
+    benchmarks/synthetic/mechanism-design-v1/parameters.yaml: e2e0f652b5c5618ee3a5dd12fda942a58243fe6325735c6160a6f57ba3b7b95f
+    benchmarks/synthetic/prototype-v1/manifest.yaml: a11c39e8bf1230269f980324a9af674d2545cd775024961303db4a095af6c01b
+    benchmarks/evaluation/templates.yaml: c16a55a4279948267d31f575cac324d98ea2050f6d0283c42509fdef8f9c1f9b
+    benchmarks/evaluation/references.yaml: 0fa4861054f004e3a75515885ae90c0ea057b6f64899b31a3550caafffe7ff44
+    benchmarks/qualifications.yaml: dbd8a0a24622176cd191451e632f944435079e38d109eb3cb78cd1dd181891a7
+    benchmarks/template_pilot_results.json: 05f0187afcadc54e7ffc0dfccfb0411c8387fb9367811199c6ff08eccf55fc2e
+    benchmarks/execution/inputs.json: 5051812b21efef2f1a4b43c8f76721eb1b4ca863371481e5520f7a03db43c906
+    benchmarks/execution/execution.json: c5d9d4b93a237a73af86fc10fe40c4bd67446a36199b40b73ec9f21ffe4b491f
+    scripts/explorer_prototype.py: 24ce3b1ff5f6eb2ce3b28dbfc6eb79e2a45223f8bbc98d62884b23f3fd0a7e82
+    docs/explorer-prototype.md: 7e32d1283f9c1e2f1ed71c26d5633b71d035b258aa86c93580c331e29e20f64e
+    docs/images/prototype-explorer.png: c8249f219db73fb6fc5b90dfee3ea47f5bde2e869367fcca54d440a3ba80af05
+
+# Original scientific audit. The immutable findings below apply only to this snapshot.
 baseline:
   commit: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d
   tree: 3a7c0df947c83a852857afde2e4b5fc75405c6e6
@@ -65,8 +96,27 @@ candidate:
   status: reviewed-separately
   reference_source: benchmarks/evaluation/references.yaml
   reference_blob: e96f093e030d3315437d1e98a5c22fcea233a265
+  reference_sha256: 732df3d22784e06de5295bce5fb287be37ebe30c18534684380a68445a4366c7
   independent_review: proposed-in-233
   explorer_reconciliation: pending
+
+# Later, still unmerged. Keep the earlier head above for the initial #226 findings.
+correction:
+  pr: 230
+  commit: bd34a0dbbe4afd4a432b9142a991b0d663f6758e
+  tree: 6d4c18e755339612d3562c167b07bf37812a111b
+  status: candidate-only-blocked
+  explorer_input_digest: 2d412a6906fb00dd97d7c8eddd93b1a75593121aead29a29b5cbb3e5e42af432
+  forecast: conditional-ambiguity-demonstrated
+  rca: trial-rows-retained
+  disclosure: held-out-rows-and-scale-exposed
+  sha256:
+    benchmarks/evaluation/templates.yaml: 2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953
+    benchmarks/evaluation/references.yaml: 1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb
+    benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml: 66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a
+    benchmarks/evaluation/fixtures/rca-investigation/manifest.yaml: 5aff8b3bd1ada5b794c76f8a50ba4fff798209e2e84e240ab132d7ff8d5c226a
+    scripts/evaluation_templates.py: c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3
+    scripts/explorer_prototype.py: aaabf6f27b8723971707c03e7f1181b0e359f988b82a30f850c38003f092e047
 
 parallel_evidence:
   walkthroughs_226:
@@ -76,8 +126,15 @@ parallel_evidence:
     assessment_pr: 233
     assessment_commit: 156cba7c17772090c1b89413c35d1412c7ff02d4
     assessment_path: docs/scientific-review-226-v1.md
+    assessment_sha256: 743bdb10e8f5b2cabde858be619ac69cd71cc148bfd2075770452e1a3f02dad8
   explorer_227:
     commit: da8161e40a8740da5559b5fbfe1768294392d565
-    status: preview-inspected-integration-pending
+    status: historical-preview-replaced-by-237
     corrected_projection_digest: c88fabe4effb14fd4c5ccdc6daf4eafddbf69cac320e96d5d4a409adfb9edb33
     baseline_inspected: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d
+  architecture_232:
+    merged_revision: null
+    status: awaiting-conformance-evidence
+  dashboard_236:
+    merged_revision: null
+    status: awaiting-dashboard-evidence
