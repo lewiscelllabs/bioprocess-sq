@@ -1,0 +1,66 @@
+schema_version: 0.2.0-design
+# Compact column types: a table name means a required foreign key.
+# A question mark means the column is present with a nullable value.
+tables:
+  hosts:
+    grain: host background
+    columns: {background: text}
+  constructs:
+    grain: abstract product construct revision
+    columns: {product: id, revision: text}
+  clones:
+    grain: independently established clone
+    columns: {host: hosts, construct: constructs, lineage: lineages}
+  lineages:
+    grain: banking or passage node
+    columns: {host: hosts, parent: "lineages?", passage: integer, bank: id}
+  cohorts:
+    grain: shared design stratum within a study
+    columns: {study: studies, label: text}
+  studies:
+    grain: shared scientific study design
+    columns: {protocol: id, time_origin: inoculation, experimental_unit: id}
+  arms:
+    grain: assigned treatment or observational arm within cohort
+    columns: {cohort: cohorts, assignment: id}
+  runs:
+    grain: one independent vessel trajectory or nested run
+    columns: {arm: arms, clone: clones, lineage: lineages, site: id, campaign: id, block: id, unit: id, scale_l: positive}
+  events:
+    grain: planned or executed intervention, sample withdrawal or process transition
+    columns: {run: runs, kind: id, phase: event_phase, at: hour, available_at: hour, volume_l: "positive?"}
+  samples:
+    grain: sampled material or sensor observation window
+    columns: {run: runs, event: "events?", compartment: id, sampled_at: hour}
+  aliquots:
+    grain: physical or digital partition of one sample
+    columns: {sample: samples, preparation: id}
+  assays:
+    grain: assay instance on one aliquot including technical repeats
+    columns: {aliquot: aliquots, modality: id, method: id, batch: id, available_at: hour}
+  features:
+    grain: versioned analyte or derived variable in a modality and representation
+    columns: {modality: id, unit: text, datatype: datatype, representation: id}
+  measurements:
+    grain: one scalar per assay and feature
+    columns: {assay: assays, feature: features, value: "scalar?", state: measurement_state, limit: "number?"}
+    unique: [assay, feature]
+  harvests:
+    grain: one harvested fraction linked to a sampled run event
+    columns: {sample: samples, fraction: id, recovered_l: positive}
+    unique: [sample, fraction]
+  outcomes:
+    grain: one product measurement attributed to a harvest fraction
+    columns: {harvest: harvests, measurement: measurements}
+    unique: [measurement]
+  matrices:
+    grain: one rectangular modality-specific block with ordered axes
+    columns: {modality: id, assay_ids: "assays[]", feature_ids: "features[]", cells: cells}
+  reporting:
+    grain: one reporting profile for stream completeness and mass-balance assumptions
+    columns: {run: runs, interval: id, stream_model: id, loss_model: id}
+    unique: [run, interval]
+types:
+  event_phase: [planned, executed]
+  datatype: [number, integer, text]
+  measurement_state: [observed, unknown, not_measured, not_applicable, failed_qc, below_limit, above_limit]
