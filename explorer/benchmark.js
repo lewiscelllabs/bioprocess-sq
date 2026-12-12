@@ -50,10 +50,13 @@ function renderQualifications(parent, records) {
     element("summary", wrapper, message("qualification.title"));
     for (const record of records) {
         const panel = element("details", wrapper);
+        if (parent.id.startsWith("benchmark-EVAL-")) {
+            panel.id = parent.id + "-" + record.id + "-r" + record.revision;
+        }
         const label = record.evidence_status === "stale"
             ? message("qualification.stale") : statusLabels[record.assessment];
         element("summary", panel, formatMessage("qualification.record-summary", {
-            id: record.id, revision: record.revision, status: label,
+            id: record.id, revision: record.revision, status: label + " · " + record.dataset.id,
         }));
         const versions = element("details", panel);
         element("summary", versions, message("qualification.versions"));
@@ -72,6 +75,9 @@ function renderQualifications(parent, records) {
                 statusLabels[record.human_review.decision], record.human_review.date].filter(Boolean).join(" · ")],
             [message("qualification.rationale"), record.rationale],
         ]);
+        if (record.dataset.id === "stub-FEED") element("p", panel, message("prototype.stub"));
+        if (record.id === "QUAL-0099-CONFOUNDED") element("p", panel, message("prototype.control"));
+        if (record.id === "QUAL-0008-FIXTURE") element("p", panel, message("prototype.ambiguous"));
         const limits = element("ul", panel);
         for (const item of record.limitations) element("li", limits, item);
         const criteria = element("details", panel);
@@ -162,6 +168,7 @@ function mountBenchmarks(catalog) {
         unverified: message("evaluation.unverified"),
         "missing-result": message("evaluation.missing-result"),
     };
+    const revealPrototype = mountPrototype(catalog, {element, link, fields, disclosure});
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
     const statusLabel = entry => evidenceLabels[status(entry)];
     function pilotPlot(parent, metrics) {
@@ -213,7 +220,7 @@ function mountBenchmarks(catalog) {
             const format = value => typeof value === "number" ? Number(value.toPrecision(5)) : value;
             fields(panel, [
                 [message("benchmark.observed"), format(m.estimate)],
-                [message("execution.error"), format(m.error)],
+                [message("prototype.dataset"), row.dataset],
                 [message("execution.rmse"), format(m.test_rmse)],
                 [message("benchmark.baseline-rmse"), format(m.baseline_rmse)],
                 [message("execution.interval"), m.bounds?.map(format).join(" – ")],
@@ -221,12 +228,11 @@ function mountBenchmarks(catalog) {
                 [message("execution.unit"), row.unit],
                 [message("execution.reference"), row.kind.replaceAll("_", " ")],
                 [message("execution.split"), row.split.replaceAll("_", " ")],
-                [message("qualification.correctness"), row.properties.reference_correctness.replaceAll("_", " ")],
-                [message("qualification.independence"), row.properties.computational_independence.replaceAll("_", " ")],
-                [message("qualification.identifiability"), row.properties.estimand_identifiability.replaceAll("_", " ")],
+                ...propertyFields(row.properties, row.basis),
                 [message("execution.limits"), row.limitations],
                 [message("execution.fingerprint"), row.id],
             ].filter(([, value]) => value != null));
+            if (row.related) qualificationLink(panel, link, id, row.related);
         }
     }
     function evaluation(parent, entry) {
@@ -239,6 +245,7 @@ function mountBenchmarks(catalog) {
         }
         link(item, formatMessage("navigation.open-instance", {id: entry.instance_id}), "#" + entry.instance_id);
         appendCorpusLinks(item, catalog, entry.instance_id);
+        appendPrototypeLinks(item, catalog, entry.instance_id);
         fields(item, [
             [message("benchmark.canonical-question"), entry.canonical_question],
             [message("benchmark.bindings"), entry.bindings],
@@ -874,9 +881,10 @@ function mountBenchmarks(catalog) {
     function reveal(fragment) {
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
-        const context = revealCorpus(fragment);
+        const context = revealPrototype(fragment) ?? revealCorpus(fragment);
         if (context) return context;
-        const target = fragment.slice("benchmark-".length);
+        const qualification = fragment.match(/^(benchmark-EVAL-\d+)-QUAL-[A-Z0-9-]+-r\d+$/);
+        const target = (qualification?.[1] ?? fragment).slice("benchmark-".length);
         const entry = index.evaluations.find(row => row.evaluation.id === target);
         const dataset = index.datasets[target];
         if (!entry && !dataset) return;
@@ -894,6 +902,7 @@ function mountBenchmarks(catalog) {
                 evaluation(linkedRecord, entry);
             }
             item = linkedRecord.querySelector("#" + CSS.escape(fragment));
+            if (!item && qualification) item = linkedRecord.querySelector("#" + qualification[1]);
         }
         for (let parent = item.parentElement; parent && parent !== output; parent = parent.parentElement) {
             if (parent.matches("details")) parent.open = true;
