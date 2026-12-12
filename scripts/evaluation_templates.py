@@ -19,6 +19,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from evaluation_contract import AnalystBundle
+import execution_methods
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,8 @@ class MethodResult:
     abstained: bool = False
     abstention_reason: str = ""
     note: str = ""
+    interval: list[float] | None = None
+    coefficients: list[float] | None = None
 
 
 def _design(rows, columns, unit_key) -> tuple[np.ndarray, list[str]]:
@@ -200,6 +203,11 @@ def dose_response_slope(bundle: AnalystBundle) -> MethodResult:
 
 
 IMPLEMENTATIONS = {
+    **{f"scripts.execution_methods.{fn.__name__}": fn for fn in (
+        execution_methods.paired_interval, execution_methods.enriched_group,
+        execution_methods.constrained_maximum, execution_methods.transfer_contrast,
+        execution_methods.ridge_prediction,
+    )},
     "scripts.evaluation_templates.linear_forecast": linear_forecast,
     "scripts.evaluation_templates.run_profile_summary": run_profile_summary,
     "scripts.evaluation_templates.paired_mean_bias": paired_mean_bias,
