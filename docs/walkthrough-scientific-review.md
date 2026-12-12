@@ -1,6 +1,178 @@
 # Scientific review of the V1 reference walkthroughs
 
-**Review 1.0 · 2026-12-12 · [#226](https://github.com/lewiscelllabs/bioprocess-sq/issues/226) · Refs #203, #55**
+**Review 1.2 · 2026-12-12 · [#226](https://github.com/lewiscelllabs/bioprocess-sq/issues/226) · Refs #203, #55**
+
+## Revision-specific disposition
+
+**Keep the #203 checkpoint open.** The replacement forecast demonstrates
+individual ambiguity under the permitted inputs. The RCA rule responds to
+removing evidence, but the bound pair also changes the case. The maintainer
+accepted the independent critique. Design acceptance remains separate.
+This is an AI-assisted scientific review without human SME adjudication.
+
+| Evidence | Exact revision |
+| --- | --- |
+| M · merged #227 via #237, including #235 | [7963867c76169f8416ab9b60a7601b64ed39f470](https://github.com/lewiscelllabs/bioprocess-sq/tree/7963867c76169f8416ab9b60a7601b64ed39f470) |
+| P · earlier #230 proposal in the original assessment | [9fb87d52cddf4d6daa447af3f8a7104561116acc](https://github.com/lewiscelllabs/bioprocess-sq/tree/9fb87d52cddf4d6daa447af3f8a7104561116acc) |
+| R · revised #230, includes M, tested locally | [bd34a0dbbe4afd4a432b9142a991b0d663f6758e](https://github.com/lewiscelllabs/bioprocess-sq/tree/bd34a0dbbe4afd4a432b9142a991b0d663f6758e) |
+
+This matrix supersedes review 1.0 for these revisions. The historical
+counts and the original exclusions remain attached to their evidence.
+
+| Finding | M | R and minimum V1 disposition |
+| --- | --- | --- |
+| 0008 censored forecast | Fails. A periodic rule recovers all ten targets. | **Pass for the isolated stochastic control.** All 40 held targets can change with identical method inputs. Keep the original primary forecast as a limited arithmetic example. The new control uses a different population, so the binding comparison cannot measure the value of day 3. |
+| 0152 incident | Wrong incident, no corrective trial. | **Limited pass.** Ordered evidence and a randomized contrast support a constructed single-cause example. Three candidates are listed despite two-candidate prose. The method pools incidents and never receives the designated-failure flag. Limit claims to this construction. |
+| 0152 evidence removal | Endpoint and rule change. Removing the two route fields alone repeats the answer. | **Rule corrected. Paired control still fails.** Identical thresholds and endpoint. A strict reconstruction abstains, but the shipped comparison retains trial outcomes and changes values. Use one underlying case and verify each retained cell. |
+| Public prose | Deployed Explorer omits old answer cues. Contract projection and prototype summary still leak them. | **Partly resolved.** R removes the literal FEED magnitude and RCA answer cue from the contract projection. The prototype summary still attributes an excursion to MEDIA and says it supplies RCA, now obsolete. Correct the summary before public reuse. |
+| Numerical disclosure | No paired fields in deployed HTML. | **Open.** The FEED magnitude divided by its reported fractional share estimates the withheld effect within 2%. Both fields survive in the projection, summary and serialized Explorer data. Suppress the share. |
+| Forecast exposure and warnings | Dispute justified on the old digest. | **Open.** R embeds both hidden readings for 20/40 test units in the preview and still flags the replacement as recoverable. Redact at serialization and key the explanation to the reviewed digest. |
+| Qualification | Display withholds disputed citations. Both source 0099 pointers still lead to a stub. | **Wrong links removed. Qualification remains limited.** No stub inheritance, seven exact-data citations, no disputed 0008 or 0099 decision applied, no 0152 qualification. Three records lack a unique reference context. The confounded record still overstates correctness. Require binding, data, reference and revision agreement before promotion. |
+| Units and independent references | Zinc unit conflict and overstated FEED independence. | **Corrected as in P.** Keep the four narrow arithmetic uses in the original matrix. Numerical sensitivity and shared-equation agreement support arithmetic only. Mechanistic truth remains conditional. |
+| Other forecasts, association, FEED and clocks | Limited. | **Unchanged scope.** Descriptive association, deterministic extrapolation, within-study randomized contrast and observational refusal only. Shared clones, arm-specific schedules, observation versus availability times and aggregate uncertainty constrain reuse. Track proxy and entity checks in #232. |
+
+**V1 decision for the companion paper and MIAYBE/TERROIR.** Require a
+well-defined estimand, defensible contrast, explicit units and clocks,
+honest uncertainty, faithful evidence removal and a clean disclosure
+boundary. Conditional fixture claims suffice. Retain the original exclusions
+and explicit null-case work in #205–#210. Broader CHO calibration, multiple
+regimes, mixed causes, realistic trajectories and empirical transport belong
+with V2M3 #229 and related work. No M4 suitability, minimum information set,
+production generation or #55 acceptance follows from these checks.
+
+### Independent challenges on R
+
+**0008.** The source draws level and rate sequentially from one seeded
+stream and shuffles rates before assigning sequential keys. Under the
+stated random design, the rate is independent of the level. The bundle
+has 80 labeled training rows and 40 held keys with day 0 only. Each
+history is unique. A duplicate-row search alone would miss the ambiguity.
+
+I verified the day-3 and day-5 relations exactly with decimal arithmetic,
+then reversed the ranks of the 40 held rates in memory, retaining their
+multiset and changing both hidden columns consistently. This is an
+admissible alternate assignment under the shuffle. All 40 targets changed.
+The entire method bundle, including training data, keys, order, options
+and context, compared equal. By the triangle inequality, any common
+prediction has RMSE at least half the distance between the two target
+vectors in at least one assignment, **0.41947 mM**. This is a two-assignment
+bound, not a floor on every realized error.
+
+The old seven-bin training lookup now gives RMSE 0.42253 mM. The observed
+SD of the 40 increments is 0.42062 mM. The conditional SD under the
+unrounded uniform model is 5 × (0.50 − 0.20) / √12 ≈ 0.43301 mM.
+A conditional mean remains estimable. Restoring day 3 determines each
+target. The proof concerns individual point recovery with the bundle alone.
+A failed attack cannot establish that result by itself. The public seed,
+linked files and Explorer are outside that boundary. Anyone with the
+source can replay or look up the fixed sample.
+
+**0152.** F01 has two candidate onsets before the recorded excursion and
+one after. The four investigation rows cross the first two candidates.
+The assay difference is an exact offset on shared noise, so it checks
+route disagreement without demonstrating independent measurement errors.
+The corrective trial randomizes four of eight distinct runs. From the
+clear rows, treated minus untreated is **+0.57898 g/L**, independent-arm
+SE 0.01189 g/L. Under the sharp null and complete 4-of-8 randomization,
+2 of 70 allocations have an absolute contrast at least this large.
+This checks the finite synthetic contrast. It cannot establish the cause
+of an individual incident without the stipulated single-cause design.
+
+| Challenge holding full context and decision options fixed | Observed response |
+| --- | --- |
+| Either source file with full columns, then with reduced columns | Answers, then abstains on each file |
+| Original four investigation rows only, reduced columns | Abstains |
+| Original case without the two route fields only | Abstains |
+| Original case without the eight trial rows only | Still answers |
+| Move the implicated F01 onset to the excursion, equalize assay readings, null the trial contrast or reverse assignments, one at a time | Abstains in each challenge |
+
+R removes the cohort selector alongside its columns. The decision
+thresholds, candidate ordering, outcome and implementation agree.
+Different seeds change 12/12 titers and 4/8 treatment assignments between
+files. All eight trial rows enter the reduced investigation after losing
+their cohort indicator. Remove them before stripping metadata. Keep every
+surviving observation unchanged. Qualify the claim that a trial is always
+necessary. Two timing-compatible candidates demonstrate ambiguity for this
+rubric. Abstention does not prove that all alternative explanations or
+outcome-based shortcuts have been excluded.
+
+### Rechecking the revisions
+
+[Protocol shared with Claude](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7656582441) ·
+[R findings](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7658554275) ·
+[Explorer handoff](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7658542740)
+
+Run the [adversarial diagnostics](../scripts/audit_walkthrough_controls.py)
+from the evidence root with `review` set to this PR's checkout.
+The [historical arithmetic](../scripts/check_walkthrough_references.py)
+is for M and the earlier fixtures only. Both scripts report review
+evidence independently of the pilot scorer.
+
+```sh
+python "$review/scripts/audit_walkthrough_controls.py"
+python scripts/validate_catalog.py
+python scripts/generate_catalog_summary.py --check
+python scripts/generate_portfolio_pin.py --check
+python scripts/validate_corpus_interfaces.py
+python scripts/validate_evaluation_contract.py
+python scripts/validate_prototype.py
+python scripts/run_evaluations.py --check
+python scripts/execution_coverage.py | diff -u benchmarks/execution/coverage.csv -
+PYTHONPATH=scripts python -c 'from run_template_pilot import run; print(sum(x["passed"] for x in run()))'
+```
+
+M and R passed the validators, locked execution replay and coverage
+comparison, preserving the two expected unsuccessful executions. R retains
+the qualification diagnostics above. In-memory pilot runs matched all
+13 expected decisions on each. Floating-point residuals differed at
+about 10⁻¹⁵ and affected formatted text. No output was refreshed.
+On M the seven historical checks also passed. On R I additionally ran
+`python scripts/certify_non_identifiability.py` and checked the two
+controls independently as described above.
+
+Using the regression command at the end of the historical review, add
+`test_explorer_prototype test_explorer_corpus` after `test_execution`
+on M and R. On R also import `test_control_fixtures` and include its
+suites with the same two generation exclusions. M passed **128/128**,
+R **159/159**, and P **129/129** with the historical selection and
+native Git history. R emitted a nonfatal unclosed-file warning in
+`reference_corroboration.py`. No corpus or fixture regeneration.
+
+On M and R the 12 Explorer tests passed. I built standalone and local
+Pages artifacts using the [Explorer reproduction commands](explorer-compatibility.md#repeat-locally).
+`CHROMIUM_PATH="$browser" node tests/corpus_browser.cjs "$out/offline.html" "$out/site"`
+passed across 511 files per build with Chromium 143.0.7499.0.
+Duplicate, stale and wrong-EVAL probes returned no prototype citations.
+Injecting sentinel prose into rationale, uncertainty, evidence,
+corroboration statement and agreement left the display object unchanged.
+These checks do not establish redaction of other fields.
+
+The [deployed Explorer](https://lewiscelllabs.github.io/bioprocess-sq/)
+reported M. I compared the prototype, execution pilot and qualification
+objects in `#catalog-data` to the local hosted build. All three matched.
+The old answer cues and paired scale fields were absent. Both local R
+builds expose the forecast readings through
+`benchmark.datasets.fixture-censored-forecast.preview`. The execution
+warning uses only the binding ID. The R observations concern a proposed
+deployment. The earlier [numerical disclosure](https://github.com/lewiscelllabs/bioprocess-sq/pull/237#issuecomment-7656617943)
+was first reproduced on M + P, compatibility tree
+`9f83f70ec14ef996da41b679dc1ba60e4dd89a8f`.
+
+| SHA-256 under `benchmarks/` | M | R |
+| --- | --- | --- |
+| `evaluation/references.yaml` | `0fa4861054f004e3a75515885ae90c0ea057b6f64899b31a3550caafffe7ff44` | `1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb` |
+| `evaluation/templates.yaml` | `c16a55a4279948267d31f575cac324d98ea2050f6d0283c42509fdef8f9c1f9b` | `2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953` |
+| `qualifications.yaml` | `dbd8a0a24622176cd191451e632f944435079e38d109eb3cb78cd1dd181891a7` | `dbd8a0a24622176cd191451e632f944435079e38d109eb3cb78cd1dd181891a7` |
+| `template_pilot_results.json` | `05f0187afcadc54e7ffc0dfccfb0411c8387fb9367811199c6ff08eccf55fc2e` | `7228c6487217fb6fbb499272d5365c7fd749e2c56fba7cc7a7bd5bca5379802d` |
+| `evaluation/fixtures/censored-forecast/runs.csv` | Absent | `3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0` |
+| `evaluation/fixtures/rca-investigation/clear.csv` | Absent | `83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429` |
+| `evaluation/fixtures/rca-investigation/ambiguous.csv` | Absent | `9ae4aaa02e3fcab22079691a26d93b5ce4ad59532e513fe69f66c8b8ca6fa93f` |
+
+## Original assessment at review 1.0
+
+The [original paths and evidence](https://github.com/lewiscelllabs/bioprocess-sq/tree/156cba7c17772090c1b89413c35d1412c7ff02d4)
+remain available by commit. The findings below refer to the initial
+snapshots. Use the disposition above for subsequent changes.
 
 **Keep #203 open.** The profile summaries work, the primary forecasts exercise
 scoring, and the randomized study estimates a defensible synthetic schedule
@@ -32,7 +204,7 @@ validation is recorded.
 | Merged #221, #225, #224 | [fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d](https://github.com/lewiscelllabs/bioprocess-sq/tree/fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d) · main at review start, [original matrix](https://github.com/lewiscelllabs/bioprocess-sq/blob/fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d/docs/acceptance-matrix-203-204.md) |
 | [Correction #230](https://github.com/lewiscelllabs/bioprocess-sq/pull/230) | [9fb87d52cddf4d6daa447af3f8a7104561116acc](https://github.com/lewiscelllabs/bioprocess-sq/tree/9fb87d52cddf4d6daa447af3f8a7104561116acc) · reviewed as a proposal. Scientific files identical to c01af91c52d369541e103b521cd4a800428b39c4. Verified the intervening browser-test change at 20629d7 and subsequent literature-only main merge. [Revised matrix](https://github.com/lewiscelllabs/bioprocess-sq/blob/9fb87d52cddf4d6daa447af3f8a7104561116acc/docs/acceptance-matrix-203-204.md) |
 
-Paths below are relative to these snapshots. Use the [offline review checks](../scripts/review_walkthroughs_226.py)
+Paths below are relative to these snapshots. Use the [offline review checks](../scripts/check_walkthrough_references.py)
 for the calculations. The prototype paths refer to `benchmarks/synthetic/prototype-v1/`.
 The matrices are advisory and do not override
 `benchmarks/evaluation/references.yaml`, `benchmarks/qualifications.yaml`
@@ -348,7 +520,7 @@ file. The checks deliberately reproduce historical defects and are outside
 routine test discovery so future repairs need not preserve them.
 
 ```sh
-python /path/to/review/scripts/review_walkthroughs_226.py
+python /path/to/review/scripts/check_walkthrough_references.py
 python scripts/validate_catalog.py
 python scripts/generate_portfolio_pin.py --check
 python scripts/validate_evaluation_contract.py
