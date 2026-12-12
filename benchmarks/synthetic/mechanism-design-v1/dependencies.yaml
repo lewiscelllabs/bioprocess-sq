@@ -16,20 +16,29 @@ nodes:
   observation: {role: measurement, output: sample join assay readout QC and time of availability}
   reference: {role: restricted_reference, output: independent readback calculation and design evidence}
 edges:
-  # lag 0 denotes a within-step dependency, lag 1 advances to the next step.
+  # Lag 0 supplies time-t inputs. Lag 1 supplies a time-t input to the t+step update,
+  # including the prior value of each state. It is not an assay reporting delay.
   - [context, genetics, 0]
   - [design, event, 0]
   - [context, event, 0]
   - [context, metabolism, 0]
   - [event, balance, 0]
-  - [genetics, rna, 0]
+  - [event, cells, 0]
+  - [event, quality, 0]
   - [balance, metabolism, 0]
-  - [metabolism, rna, 0]
-  - [rna, protein, 1]
+  - [cells, metabolism, 0]
   - [protein, metabolism, 0]
-  - [metabolism, cells, 1]
+  - [balance, balance, 1]
   - [cells, balance, 1]
   - [metabolism, balance, 1]
+  - [cells, cells, 1]
+  - [metabolism, cells, 1]
+  - [genetics, rna, 1]
+  - [metabolism, rna, 1]
+  - [rna, rna, 1]
+  - [rna, protein, 1]
+  - [protein, protein, 1]
+  - [quality, quality, 1]
   - [protein, quality, 1]
   - [metabolism, quality, 1]
   - [cells, quality, 1]
