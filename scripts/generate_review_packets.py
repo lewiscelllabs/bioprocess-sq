@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator
 import yaml
 
 from catalog_yaml import safe_load
+from explorer_disclosure import public_plan
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
 from benchmark_qualification import QUALIFICATION_FILES, load_qualification
 import review_preflight
@@ -209,7 +210,8 @@ def assemble(root, manifest, catalog, datasets, refs):
             }
             continue
 
-        evaluation_view = {key: value for key, value in evaluation.items() if key != "dataset_ref"}
+        evaluation_view = public_plan(evaluation)
+        evaluation_view.pop("dataset_ref", None)
         result = results.get(evaluation.get("runner"), {}).get(instance_id)
         if evaluation["execution_status"] == "planned":
             execution = {"status": "planned"}

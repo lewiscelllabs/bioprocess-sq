@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M3 runner evidence, including non-public scoring configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "contract", "zone", "files", "environment", "records"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "contract": {"const": "0.3.0"},
+    "zone": {"const": "runner"},
+    "files": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/hash"}},
+    "environment": {"type": "object", "required": ["python", "packages", "system", "machine", "worker"]},
+    "records": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/record"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest", "fingerprint", "evidence_sha256", "status", "result"],
+      "properties": {
+        "status": {"const": "executed"},
+        "fingerprint": {"$ref": "#/$defs/hash"},
+        "evidence_sha256": {"$ref": "#/$defs/hash"},
+        "manifest": {
+          "type": "object",
+          "required": ["sq", "sqi", "evaluation", "binding", "context", "design", "template", "version",
+            "objective", "catalog_objective", "implementation", "parameters", "revisions", "dataset",
+            "output", "metric", "acceptance", "reference", "kind", "estimand", "split", "properties",
+            "expected", "qualification", "reference_source", "limitations"],
+          "properties": {
+            "qualification": {"const": "pending"},
+            "dataset": {"type": "object", "required": ["id", "sha256", "type", "rows", "test_units"],
+              "properties": {"type": {"const": "synthetic"}, "sha256": {"$ref": "#/$defs/hash"}}},
+            "revisions": {"type": "object", "required": ["sqi", "evaluation", "binding", "template", "reference"],
+              "additionalProperties": {"$ref": "#/$defs/hash"}},
+            "properties": {"type": "object", "required": ["reference_correctness", "computational_independence", "estimand_identifiability"],
+              "additionalProperties": {"type": "object", "required": ["status", "assumptions", "evidence", "uncertainty"]}}
+          }
+        },
+        "result": {
+          "type": "object",
+          "required": ["outcome_source", "outcome", "computational_pass"],
+          "properties": {
+            "outcome_source": {"enum": ["method_abstained", "scorer_rejected", "scored"]},
+            "outcome": {"enum": ["failed", "matches_reference", "beats_baseline", "insufficient_evidence"]},
+            "computational_pass": {"type": "boolean"}
+          },
+          "allOf": [
+            {"if": {"properties": {"outcome_source": {"const": "scorer_rejected"}}},
+             "then": {"properties": {"computational_pass": {"const": false}}}},
+            {"if": {"properties": {"outcome": {"const": "failed"}}},
+             "then": {"properties": {"computational_pass": {"const": false}}}},
+            {"if": {"properties": {"outcome_source": {"enum": ["method_abstained", "scorer_rejected"]}}},
+             "then": {"properties": {"outcome": {"const": "insufficient_evidence"}}}}
+          ]
+        }
+      }
+    }
+  }
+}

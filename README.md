@@ -13,7 +13,7 @@ A machine-readable catalog of scientific questions for mammalian cell bioprocess
 - 10 scientific objectives, 22 domain terms, 52 language patterns.
 - 221 canonical scientific questions (203 upstream, 18 extension), all with provisional structured signatures and pattern references.
 - 286 concrete instance designs and 286 linked evaluation plans across 221 canonical questions. See the [catalog summary](catalog/README.md) for the distribution. Original SQ and SQI identifiers preserved. The supporting model-evaluation question SQ-0138 remains outside the canonical count.
-- 25 executable synthetic fixtures (14 inherited, 11 added); all 25 pass. The other 261 are protocol-only designs, without materialized test datasets or numeric/categorical reference answers. They are not executed benchmarks.
+- 25 executable synthetic fixtures (14 inherited, 11 added); all 25 pass. The catalog lists 261 planned evaluations. The separate [M3 execution pilot](docs/benchmark-execution.md) runs 15 contexts for 12 SQIs, including a prototype for planned EVAL-0122.
 - 57 preliminary scientific equivalence pair assessments inherited from v0.3; no new independent review or exhaustive equivalence adjudication. No human scientific approval claimed.
 
 ## Files

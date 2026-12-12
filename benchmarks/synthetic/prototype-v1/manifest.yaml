@@ -1,0 +1,47 @@
+schema_version: 0.1.0
+status: provisional-design
+corpus_id: prototype-v1
+configuration: feed-media-v1
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+generated_by: scripts/generate_prototype.py
+counts:
+  runs: 32
+  measurements: 476
+  feed_runs: 16
+  feed_obs_runs: 8
+  media_runs: 8
+views:
+  analyst:
+  - path: benchmarks/synthetic/prototype-v1/analyst/derivation-register.yaml
+    sha256: fbf3438d0a45b630220d66ff0f5f656d2067b4afd6f0ca4b56da99a1004b805b
+  - path: benchmarks/synthetic/prototype-v1/analyst/entities.yaml
+    sha256: 4f22e2992aafee43957468b7cdbd0a469acd5328b0651debcfa7fd8b46760692
+  - path: benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv
+    sha256: 3b0288a941153c7b03ba25641b41a65c4454e8bc7beb3b6a767576c42e41ffb3
+  - path: benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv
+    sha256: 082b62c7cd6fcf429cc795276a07a2c7e41ec4d90074d405fcaffdec1ac757f9
+  - path: benchmarks/synthetic/prototype-v1/analyst/measurements.csv
+    sha256: 0fcc5a0212891049906a42c294799997a8a5706d88c39bc58211c19bdf9a2dcf
+  - path: benchmarks/synthetic/prototype-v1/analyst/media-runs.csv
+    sha256: 510c0c4d84012d149de6faf2ab004a91cd27ff36a3201f0f2aa478753446d45d
+  - path: benchmarks/synthetic/prototype-v1/analyst/runs.csv
+    sha256: 9578816001f6ff1635b888ac64557c74847a76b82d8819e0f9e7fd407f4a4979
+  oracle:
+  - path: benchmarks/synthetic/prototype-v1/oracle/planted-truth.yaml
+    sha256: 7003c64ff51af442178d7e3a8e008db20782431bcb0eda3e774636b173d3d3e4
+plots:
+- benchmarks/synthetic/prototype-v1/plots/availability.svg
+- benchmarks/synthetic/prototype-v1/plots/feed-titer-by-arm.svg
+- benchmarks/synthetic/prototype-v1/plots/feed-trajectories.svg
+- benchmarks/synthetic/prototype-v1/plots/media-excursion.svg
+conservation_checks:
+  max_abs_volume_residual_l: 0.0
+  max_abs_carbon_residual_mmol: 0.0
+  max_abs_product_residual_g: 0.0

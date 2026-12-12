@@ -1,0 +1,95 @@
+schema_version: 0.1.0
+status: provisional-design
+corpus_id: prototype-v1
+pathways:
+- id: PW-vcd-unit-alias
+  kind: equivalent_representation
+  target: vcd_billion_l
+  elements:
+  - vcd_billion_l
+  - vcd_million_ml
+  rationale: Billion cells per litre and 10^6 cells per mL are the same number in these units,
+    so the two features are exact aliases. Either alone answers any question about viable-cell
+    density.
+  information_categories:
+  - measured_data
+  closure:
+    semantic_closure:
+    - vcd_billion_l
+    - vcd_million_ml
+    reporting_field_closure:
+    - vcd_billion_l
+- id: PW-titer-assay-pair
+  kind: independent_measurement
+  target: harvest_titer_g_l
+  elements:
+  - titer_hplc
+  - titer_probe
+  rationale: Two measurement routes to the same harvest titer, with different precision and different
+    availability lag.
+  information_categories:
+  - measured_data
+  measurement_independence:
+    methods_independent:
+      status: supported
+      evidence: Chromatographic separation and an in-line probe are physically distinct measurement
+        principles.
+      assumptions:
+      - Both are applied to the same harvest material.
+      uncertainty: Independence of principle, not of calibration.
+    errors_independent:
+      status: not_supported
+      evidence: Both routes are calibrated against the same reference standard RS1 in protocol.yaml,
+        so a standard error biases both in the same direction.
+      assumptions:
+      - The shared standard is the dominant systematic term.
+      uncertainty: The shared-standard magnitude is not represented in this prototype, so the
+        size of the common bias is unknown.
+    shared_bias_note: Agreement between these routes is therefore weak evidence of accuracy and
+      reasonable evidence of precision.
+  closure:
+    semantic_closure:
+    - titer_hplc
+    - titer_probe
+    reporting_field_closure:
+    - titer_probe
+- id: PW-harvest-titer
+  kind: derived_reconstruction
+  target: harvest_titer_g_l
+  elements:
+  - harvest_mass_g
+  - harvest_volume_l
+  rationale: Titer can be reconstructed as recovered product mass over recovered volume, which
+    is the route the independent reference derivation uses.
+  information_categories:
+  - measured_data
+  - contextual_annotation
+  assumptions:
+  - Recovered volume is measured, not inferred from a nominal batch size.
+  - 'Product mass accounting closes, which the generator checks via the #202 product residual.'
+  closure:
+    semantic_closure:
+    - harvest_mass_g
+    - harvest_volume_l
+    reporting_field_closure:
+    - harvest_mass_g
+- id: PW-rna-as-secretion-proxy
+  kind: imperfect_proxy
+  target: specific_productivity
+  elements:
+  - rna_relative
+  rationale: The transgene transcript read is informative about specific productivity but lagged
+    by the translation time constant and attenuated under stress.
+  information_categories:
+  - measured_data
+  sufficiency:
+    state: assumed_untested
+    note: 'No evaluation in this prototype scores the proxy against specific productivity, so
+      its sufficiency is asserted by the #202 mechanism design and not demonstrated here. Productivity
+      is not an analyst-visible column in this prototype at all.'
+  closure:
+    semantic_closure:
+    - rna_relative
+    - specific_productivity
+    reporting_field_closure:
+    - rna_relative

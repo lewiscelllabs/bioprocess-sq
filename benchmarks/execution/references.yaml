@@ -1,0 +1,116 @@
+schema_version: 0.3.0
+zone: oracle
+status: provisional-design
+families:
+- id: sampling-bias
+  summary: Paired measurement agreement.
+  estimand: &bias {statement: Population mean in-house minus supplier measurement, scale: difference, unit: µM}
+  eligible_designs: [paired_comparison]
+  acceptance_strategy: Cover the generating offset with bounded width.
+- id: failure-enrichment
+  summary: Descriptive group ranking.
+  estimand: &group {statement: Lot with largest observed failure fraction, scale: categorical}
+  eligible_designs: [observational_cohort]
+  acceptance_strategy: Exact identity.
+- id: tested-optimum
+  summary: Constrained selection over observed candidates.
+  estimand: &best {statement: Largest feasible tested rate, scale: absolute, unit: mmol/L/day}
+  eligible_designs: [dose_series]
+  acceptance_strategy: Match the discrete feasible maximum.
+- id: scale-contrast
+  summary: Finite difference in observed response across scales.
+  estimand: &transfer {statement: Pilot minus bench difference of supplemented minus control means, scale: difference, unit: g/L}
+  eligible_designs: [cross_scale_transfer]
+  acceptance_strategy: Reproduce a separately computed contrast.
+- id: screening
+  summary: Predict later productivity from an early clone screen.
+  estimand: &screen {statement: Harvest specific productivity at 2 L for unseen clones, scale: absolute, unit: pg/cell/day}
+  eligible_designs: [observational_cohort]
+  acceptance_strategy: Beat a training-only constant and preserve rank ordering.
+references:
+- id: REF-sampling-bias
+  family: sampling-bias
+  instances: [SQI-0005]
+  kind: analytic
+  estimand: *bias
+  design: paired_comparison
+  value: 0.2
+  value_source: Additive offset in evaluation_fixtures.samples before rounding and zero-mean noise.
+  properties:
+    reference_correctness: {status: supported, evidence: Symmetric noise preserves the generating shift in expectation., assumptions: [Centered additive error], uncertainty: Finite samples vary.}
+    computational_independence: &analytic {status: supported, evidence: Derived directly from the fixture specification without fitting., assumptions: [Faithful transcription], uncertainty: Shared specification errors remain possible.}
+    estimand_identifiability: {status: supported, evidence: Both routes are observed on every lot., assumptions: [Independent representative lots], uncertainty: Eight pairs give unstable tails.}
+  split: &none {kind: none, group_by: null, leakage_controls: [none_required]}
+  expected_result: matches_reference
+  limitations: A single interval cannot establish calibration.
+- id: REF-enrichment
+  family: failure-enrichment
+  instances: [SQI-0010]
+  kind: analytic
+  estimand: *group
+  design: observational_cohort
+  value: 1
+  value_source: Generator assigns 2, 8 and 1 failures per ten runs to A, B and C. B is lexical index 1.
+  properties:
+    reference_correctness: {status: supported, evidence: Equal group sizes make the largest count the largest fraction., assumptions: [Complete groups], uncertainty: Descriptive result only.}
+    computational_independence: *analytic
+    estimand_identifiability: {status: supported, evidence: All lots and binary events are observed., assumptions: [Fixed cutoff], uncertainty: No causal attribution.}
+  split: *none
+  expected_result: matches_reference
+  limitations: Enrichment alone cannot identify a cause.
+- id: REF-optimum
+  family: tested-optimum
+  instances: [SQI-0011]
+  kind: analytic
+  estimand: *best
+  design: dose_series
+  value: 3
+  value_source: Worst-case ammonia is 0.72 + 0.35r, viability 98 - 2r and titer 1.5 + 0.4r. Intersection on the tested grid is {2,3}.
+  properties:
+    reference_correctness: {status: supported, evidence: Monotone synthetic bounds imply the feasible grid directly., assumptions: [Complete grid], uncertainty: No interpolated optima.}
+    computational_independence: *analytic
+    estimand_identifiability: {status: supported, evidence: Every required endpoint is supplied for each replicate., assumptions: [Fixed constraints], uncertainty: Unseen replicates can differ.}
+  split: *none
+  expected_result: matches_reference
+  limitations: Applies only to these tested synthetic candidates.
+- id: REF-transfer
+  family: scale-contrast
+  instances: [SQI-0012]
+  kind: separate_implementation
+  estimand: *transfer
+  design: cross_scale_transfer
+  value: -0.3
+  value_source: scripts/transfer_reference.py computes a signed Decimal sum from raw data before execution.
+  separate_implementation:
+    distinct_author: false
+    distinct_specification: false
+    note: Same contributor and estimand. Separate arithmetic path with no method imports or method output.
+  properties:
+    reference_correctness: {status: supported, evidence: Balanced interaction weights reproduce the analytic scale contrast., assumptions: [Balanced cells], uncertainty: Decimal conversion may retain rounding in source rows.}
+    computational_independence: {status: supported, evidence: Uses raw records and fixed interaction signs in a separate module., assumptions: [No method dependency], uncertainty: Shared authorship and interpretation.}
+    estimand_identifiability: {status: supported, evidence: Both arms are observed at both scales., assumptions: [Comparable measurements], uncertainty: Only the observed contrast is identified.}
+  split: *none
+  expected_result: matches_reference
+  limitations: No claim about transport to a third scale.
+- id: REF-screen
+  family: screening
+  instances: [SQI-0122]
+  kind: held_out_observations
+  withholding: unit_partition
+  estimand: *screen
+  design: observational_cohort
+  value_source: Locked harvest_qp labels indexed by test clone. Split sampled without replacement with Python seed 42.
+  properties:
+    reference_correctness: {status: supported, evidence: Endpoint is generated once per clone before model fitting., assumptions: [Correct clone linkage], uncertainty: Realized endpoint contains noise.}
+    computational_independence: {status: supported, evidence: Independent random streams for labels and partition with no model inputs to generator., assumptions: [Frozen samples], uncertainty: One synthetic mechanism.}
+    estimand_identifiability: {status: partially_supported, evidence: Held-out labels permit estimation of predictive error but individual residuals are unknown., assumptions: [Exchangeable clones], uncertainty: Ten test clones give imprecise rank and error estimates.}
+  split:
+    kind: grouped_holdout
+    group_by: clone
+    assignment_column: split
+    partitions:
+      train: [C00, C02, C03, C04, C09, C10, C11, C12, C13, C16, C18, C19, C20, C21, C22, C23, C24, C25, C26, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C39]
+      test: [C01, C05, C06, C07, C08, C14, C15, C17, C27, C38]
+    leakage_controls: [group_membership, future_measurement, proxy_of_outcome]
+  expected_result: beats_baseline
+  limitations: One prespecified split. Early descriptors only. No external validation.

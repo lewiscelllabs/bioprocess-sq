@@ -200,7 +200,9 @@ def score(binding, template, reference, rows, withheld, result) -> dict:
     """
     parameters = binding["parameters"]
     expected = reference["expected_result"]
-    tolerance = float(template["acceptance"]["tolerance"])
+    # Absent for scorings that do not use a numeric tolerance, such as interval
+    # coverage and exact match.
+    tolerance = float(template["acceptance"].get("tolerance", 0.0))
     # The precision gate applies only where the template declares it, which means only
     # where the estimand is a per-unit prediction. A slope or a contrast can be
     # recovered exactly from data with substantial residual scatter, so gating those on
@@ -219,6 +221,55 @@ def score(binding, template, reference, rows, withheld, result) -> dict:
             f"precision this evaluation requires ({float(precision):.6g}), so no answer is "
             "admitted at that precision"
         )
+    elif template["scoring"] == "interval_covers_reference":
+        if result.interval is None or result.value is None:
+            raise ValueError(f"{binding['id']}: interval scoring needs an interval")
+        if "value" not in reference:
+            raise ValueError(f"{binding['id']}: reference carries no value")
+        low, high = result.interval
+        target = float(reference["value"])
+        covered = low <= target <= high
+        half_width = (high - low) / 2
+        error = abs(result.value - target)
+        # Width discipline: an interval wide enough to cover anything is not an answer.
+        # The bound is a multiple of the design's own pooled spread, so it scales with
+        # the measurement rather than being an absolute number.
+        multiple = float(parameters["max_interval_halfwidth_sd"])
+        pooled = float((result.evidence or {}).get("pooled_sd") or 0.0)
+        bound = multiple * pooled
+        disciplined = pooled > 0 and half_width <= bound
+        if covered and disciplined:
+            outcome, source = "matches_reference", "scored"
+            detail = (
+                f"interval ({low:.6g}, {high:.6g}) covers the reference {target:.6g}; "
+                f"half-width {half_width:.3g} within {multiple:g} pooled SD ({bound:.3g})"
+            )
+        elif not covered:
+            outcome, source = "failed", "scored"
+            detail = f"interval ({low:.6g}, {high:.6g}) excludes the reference {target:.6g}"
+        else:
+            outcome, source = "failed", "scored"
+            detail = (
+                f"interval covers the reference but half-width {half_width:.3g} exceeds "
+                f"{multiple:g} pooled SD ({bound:.3g}): too wide to count as an answer"
+            )
+    elif template["scoring"] == "categorical_match":
+        if result.label is None:
+            raise ValueError(f"{binding['id']}: categorical scoring needs a label")
+        if "label" not in reference:
+            raise ValueError(f"{binding['id']}: reference carries no label")
+        candidates = reference.get("candidates", [])
+        if candidates and result.label not in candidates:
+            outcome, source = "failed", "scored"
+            detail = f"answer {result.label!r} is not among the admitted candidates"
+        elif result.label == reference["label"]:
+            outcome, source = "matches_reference", "scored"
+            detail = f"identified {result.label!r}, which matches the reference"
+            error = 0.0
+        else:
+            outcome, source = "failed", "scored"
+            detail = f"identified {result.label!r}, reference is {reference['label']!r}"
+            error = 1.0
     elif template["scoring"] == "per_unit_rmse":
         units = sorted(withheld)
         truth = np.array([withheld[u] for u in units])
@@ -272,6 +323,9 @@ def score(binding, template, reference, rows, withheld, result) -> dict:
         "passed": outcome == expected,
         "scoring": template["scoring"],
         "estimate": result.value,
+        "interval": list(result.interval) if result.interval else None,
+        "label": result.label,
+        "method_evidence": result.evidence,
         "error": error,
         "test_rmse": test_rmse,
         "baseline_rmse": base,
