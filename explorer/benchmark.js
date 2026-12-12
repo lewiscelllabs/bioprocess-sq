@@ -164,6 +164,71 @@ function mountBenchmarks(catalog) {
     };
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
     const statusLabel = entry => evidenceLabels[status(entry)];
+    function pilotPlot(parent, metrics) {
+        const figure = element("figure", parent);
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 440 90");
+        svg.setAttribute("aria-hidden", "true");
+        figure.append(svg);
+        const [lo, hi] = metrics.bounds;
+        const scale = x => 124 + x * 230 / Math.max(hi, metrics.baseline_rmse, Number.EPSILON);
+        function mark(tag, attrs, text) {
+            const node = document.createElementNS(svg.namespaceURI, tag);
+            for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+            if (text) node.textContent = text;
+            svg.append(node);
+        }
+        for (const [y, label, value, fill] of [
+            [24, message("execution.rmse"), metrics.test_rmse, "#15645a"],
+            [64, message("benchmark.baseline-rmse"), metrics.baseline_rmse, "#526681"],
+        ]) {
+            mark("text", {x: 6, y: y + 5, "font-size": 13}, label);
+            mark("rect", {x: 124, y: y - 9, width: scale(value) - 124, height: 18, fill});
+            mark("text", {x: 434, y: y + 5, "text-anchor": "end", "font-size": 13}, value.toPrecision(3));
+        }
+        mark("path", {d: `M${scale(lo)} 36 v8 m0 -4 H${scale(hi)} m0 -4 v8`, stroke: "#142e39", "stroke-width": 2});
+        element("figcaption", figure, message("execution.plot"));
+    }
+    const pilot = index.execution_pilot;
+    function renderExecutions(parent, id) {
+        const contexts = pilot?.by_evaluation?.[id];
+        if (!contexts) return;
+        const section = element("section", parent);
+        section.className = "execution-pilot";
+        element("h4", section, message("execution.title"));
+        element("p", section, message("execution.introduction"));
+        for (const row of contexts) {
+            const panel = element("details", section);
+            const passed = row.status === "verified-pass";
+            const labels = [row.template + " v" + row.version];
+            if (row.source === "method_abstained") labels.push(message("execution.declined"));
+            if (row.source === "scorer_rejected") labels.push(message("execution.rejected"));
+            labels.push(passed ? message("execution.pass") : message("execution.failed"));
+            element("summary", panel, labels.join(" · "));
+            if (row.unit_conflict) {
+                element("p", panel, formatMessage("execution.conflict", row.unit_conflict));
+            }
+            const m = row.metrics;
+            if (m.test_rmse != null) pilotPlot(panel, m);
+            const format = value => typeof value === "number" ? Number(value.toPrecision(5)) : value;
+            fields(panel, [
+                [message("benchmark.observed"), format(m.estimate)],
+                [message("execution.error"), format(m.error)],
+                [message("execution.rmse"), format(m.test_rmse)],
+                [message("benchmark.baseline-rmse"), format(m.baseline_rmse)],
+                [message("execution.interval"), m.bounds?.map(format).join(" – ")],
+                [message("execution.correlation"), format(m.spearman)],
+                [message("execution.unit"), row.unit],
+                [message("execution.reference"), row.kind.replaceAll("_", " ")],
+                [message("execution.split"), row.split.replaceAll("_", " ")],
+                [message("qualification.correctness"), row.properties.reference_correctness.replaceAll("_", " ")],
+                [message("qualification.independence"), row.properties.computational_independence.replaceAll("_", " ")],
+                [message("qualification.identifiability"), row.properties.estimand_identifiability.replaceAll("_", " ")],
+                [message("execution.limits"), row.limitations],
+                [message("execution.fingerprint"), row.id],
+            ].filter(([, value]) => value != null));
+        }
+    }
     function evaluation(parent, entry) {
         const id = entry.evaluation.id;
         const item = disclosure(parent, "benchmark-" + id, id + " · " + entry.instance_id + " · " + statusLabel(entry));
@@ -190,6 +255,7 @@ function mountBenchmarks(catalog) {
             [message("benchmark.baseline-rmse"), entry.result?.baseline_rmse],
             [message("benchmark.execution-provenance"), entry.result?.provenance],
         ]);
+        renderExecutions(item, id);
         renderQualifications(item, index.qualification?.by_instance[entry.instance_id]);
     }
     function numeric(value) {
@@ -390,6 +456,27 @@ function mountBenchmarks(catalog) {
     const output = byId("benchmark-results");
     const qualificationCoverage = index.qualification?.coverage.find(
         row => row.objective === null && row.domain === null && row.scope === null);
+    if (pilot) {
+        const intro = element("details", byId("benchmark-qualification-coverage"));
+        element("summary", intro, message("execution.title"));
+        if (pilot.state === "ready") {
+            const entries = Object.entries(pilot.by_evaluation);
+            element("p", intro, formatMessage("execution.overview", {
+                count: entries.flatMap(([, rows]) => rows).length, plans: entries.length,
+            }));
+            for (const [id] of entries.sort()) {
+                link(intro, id, "#benchmark-" + id);
+                intro.append(" ");
+            }
+        } else {
+            element("p", intro, pilot.state === "missing" ? message("execution.missing") : message("execution.stale"));
+        }
+        if (catalog.build_provenance?.sha) {
+            element("br", intro);
+            link(intro, message("execution.methods"), "https://github.com/lewiscelllabs/bioprocess-sq/blob/" +
+                catalog.build_provenance.sha + "/docs/benchmark-execution.md");
+        }
+    }
     if (qualificationCoverage) {
         const pin = index.qualification.catalog_pin;
         element("p", byId("benchmark-qualification-coverage"), formatMessage("qualification.coverage", {

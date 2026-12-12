@@ -9,6 +9,14 @@ SQI and EVAL to its proposed study or design fixture, reference requirements
 and limitations. Open **Shared-study coverage plan** in Benchmark Explorer
 to inspect those assignments alongside the separate dataset evidence view.
 
+## Reproducible small-fixture execution
+
+See [the M3 execution guide](../docs/benchmark-execution.md) for the 0.3.0
+contract consumer, locked smoke fixtures, scorer outcomes, uncertainty,
+coverage and disclosure controls. Run `python scripts/run_evaluations.py --check`
+for exact replay in the recorded environment. The original fixtures and
+template pilot retain their own results and commands.
+
 ## Benchmark Explorer manifests and evidence
 
 The optional dataset metadata in [datasets.yaml](datasets.yaml) describes this

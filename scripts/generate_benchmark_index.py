@@ -14,6 +14,7 @@ from explorer_messages import load_messages
 
 from benchmark_evidence import checksum, evidence
 from benchmark_qualification import load_qualification
+from explorer_execution import projection as execution_projection
 
 PREVIEW_LIMIT = 100
 HISTOGRAM_BINS = 8
@@ -346,6 +347,7 @@ def build_benchmark_index(root, questions, *, messages=None):
     return {
         "version": 2, "datasets": datasets, "evaluations": entries,
         "qualification": qualification,
+        "execution_pilot": execution_projection(root, questions, datasets),
         "coverage": coverage_index(questions, datasets, entries),
         "counts": {
             "Datasets": len(datasets),
