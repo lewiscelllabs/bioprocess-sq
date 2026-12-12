@@ -1,0 +1,64 @@
+schema_version: 0.1.0-design
+status: provisional-design
+clock: elapsed hours from inoculation
+nodes:
+  design: {role: intervention, output: assigned arm and planned schedule}
+  event: {role: intervention, output: executed events and stream composition}
+  genetics: {role: state, output: abstract construct dosage and clone state}
+  context: {role: context, output: site scale lineage block and equipment conditions}
+  balance: {role: state, output: volume and extracellular inventories}
+  metabolism: {role: state, output: process fluxes and stress pathways}
+  cells: {role: state, output: viable and dead whole-vessel inventories}
+  rna: {role: state, output: transgene and pathway transcript states}
+  protein: {role: state, output: translation and enzyme or assembly capacity}
+  quality: {role: state, output: product species inventory and secretion rate}
+  harvest: {role: state, output: stream mass and quality}
+  observation: {role: measurement, output: sample join assay readout QC and time of availability}
+  reference: {role: restricted_reference, output: independent readback calculation and design evidence}
+edges:
+  # Lag 0 supplies time-t inputs. Lag 1 supplies a time-t input to the t+step update,
+  # including the prior value of each state. It is not an assay reporting delay.
+  - [context, genetics, 0]
+  - [design, event, 0]
+  - [context, event, 0]
+  - [context, metabolism, 0]
+  - [event, balance, 0]
+  - [event, cells, 0]
+  - [event, quality, 0]
+  - [balance, metabolism, 0]
+  - [cells, metabolism, 0]
+  - [protein, metabolism, 0]
+  - [balance, balance, 1]
+  - [cells, balance, 1]
+  - [metabolism, balance, 1]
+  - [cells, cells, 1]
+  - [metabolism, cells, 1]
+  - [genetics, rna, 1]
+  - [metabolism, rna, 1]
+  - [rna, rna, 1]
+  - [rna, protein, 1]
+  - [protein, protein, 1]
+  - [quality, quality, 1]
+  - [protein, quality, 1]
+  - [metabolism, quality, 1]
+  - [cells, quality, 1]
+  - [quality, harvest, 0]
+  - [event, harvest, 0]
+  - [event, observation, 0]
+  - [context, observation, 0]
+  - [genetics, observation, 0]
+  - [cells, observation, 0]
+  - [balance, observation, 0]
+  - [metabolism, observation, 0]
+  - [rna, observation, 0]
+  - [protein, observation, 0]
+  - [quality, observation, 0]
+  - [harvest, observation, 0]
+  - [harvest, reference, 0]
+  - [design, reference, 0]
+scenarios:
+  paired_positive: {assignment: randomized within blocks, contrast: prespecified early-versus-late feed with limiting substrate, expected: scoped_direction}
+  null: {assignment: randomized within blocks, contrast: same executed schedule under two labels, expected: null}
+  negative: {assignment: randomized within blocks, contrast: context-specific sustained stress removes or reverses a productive response, expected: adverse_direction}
+  confounded: {assignment: site determines arm with no overlap, contrast: direct feed effect, expected: insufficient_evidence}
+  missing_flux: {assignment: matched process schedules, contrast: unique intracellular flux decomposition from extracellular totals, expected: insufficient_evidence}
