@@ -1,0 +1,90 @@
+schema_version: 0.2.0-design
+status: provisional-design
+catalog_pin:
+  commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  questions: 221
+  instances: 286
+  evaluations: 286
+  patterns: 52
+corpus_id: entity-review
+configuration: feed-example-v1
+tables:
+  hosts:
+    H1: {background: CHO}
+  constructs:
+    K1: {product: mock-igg, revision: abstract-v1}
+  clones:
+    C1: {host: H1, construct: K1, lineage: L0}
+  lineages:
+    L0: {host: H1, parent: null, passage: 0, bank: master}
+    L1: {host: H1, parent: L0, passage: 3, bank: working}
+  studies:
+    ST1: {protocol: feed-example-v1, time_origin: inoculation, experimental_unit: vessel}
+  cohorts:
+    CO1: {study: ST1, label: Shared feed and molecular time course}
+  arms:
+    A1: {cohort: CO1, assignment: scheduled-feed}
+  runs:
+    R1: {arm: A1, clone: C1, lineage: L1, site: site-a, campaign: campaign-a, block: one, unit: vessel-a, scale_l: 2.0}
+  events:
+    E1: {run: R1, kind: feed, phase: planned, at: 24, available_at: 0, volume_l: 0.20}
+    E2: {run: R1, kind: feed, phase: executed, at: 25, available_at: 25, volume_l: 0.20}
+    E3: {run: R1, kind: harvest, phase: executed, at: 49, available_at: 49, volume_l: 0.10}
+  samples:
+    S1: {run: R1, event: null, compartment: broth, sampled_at: 24}
+    S2: {run: R1, event: E3, compartment: harvest, sampled_at: 49}
+  aliquots:
+    Q1: {sample: S1, preparation: cells}
+    Q2: {sample: S1, preparation: supernatant}
+    Q3: {sample: S2, preparation: clarified}
+  assays:
+    RNA1: {aliquot: Q1, modality: rna, method: sequencing, batch: b1, available_at: 54}
+    PR1: {aliquot: Q1, modality: protein, method: mass-spectrometry, batch: b1, available_at: 58}
+    CN1: {aliquot: Q1, modality: genetics, method: copy-assay, batch: b1, available_at: 52}
+    MET1: {aliquot: Q2, modality: metabolite, method: analyzer, batch: b1, available_at: 26}
+    CELL1: {aliquot: Q1, modality: process, method: imaging, batch: b1, available_at: 24}
+    CELL2: {aliquot: Q1, modality: process, method: counting, batch: b1, available_at: 27}
+    PROD1: {aliquot: Q3, modality: product, method: chromatography, batch: b2, available_at: 62}
+  features:
+    rna-hc: {modality: rna, unit: count, datatype: integer, representation: native}
+    stress-marker: {modality: protein, unit: relative_abundance, datatype: number, representation: native}
+    copies: {modality: genetics, unit: copy/cell, datatype: number, representation: population_mean}
+    lactate: {modality: metabolite, unit: mmol/L, datatype: number, representation: native}
+    glucose: {modality: metabolite, unit: mmol/L, datatype: number, representation: native}
+    vcd: {modality: process, unit: cell/L, datatype: number, representation: native}
+    vcd-ml: {modality: process, unit: cell/mL, datatype: number, representation: scaled}
+    vcd-alt: {modality: process, unit: cell/L, datatype: number, representation: alternative}
+    product-mass: {modality: product, unit: g, datatype: number, representation: fraction_mass}
+    titer: {modality: product, unit: g/L, datatype: number, representation: concentration}
+    aggregate: {modality: product, unit: fraction, datatype: number, representation: mass_fraction}
+  measurements:
+    ME1: {assay: MET1, feature: lactate, value: 2.0, state: observed, limit: null}
+    ME2: {assay: MET1, feature: glucose, value: null, state: below_limit, limit: 0.5}
+    ME3: {assay: CELL1, feature: vcd, value: 900000000, state: observed, limit: null}
+    ME4: {assay: CELL1, feature: vcd-ml, value: 900000, state: observed, limit: null}
+    ME5: {assay: CELL2, feature: vcd-alt, value: 860000000, state: observed, limit: null}
+    ME6: {assay: PROD1, feature: titer, value: 0.5, state: observed, limit: null}
+    ME7: {assay: PROD1, feature: product-mass, value: 0.05, state: observed, limit: null}
+    ME8: {assay: PROD1, feature: aggregate, value: 0.02, state: observed, limit: null}
+    ME9: {assay: CN1, feature: copies, value: 2.0, state: observed, limit: null}
+  harvests:
+    H1: {sample: S2, fraction: one, recovered_l: 0.10}
+  outcomes:
+    O1: {harvest: H1, measurement: ME6}
+    O2: {harvest: H1, measurement: ME7}
+    O3: {harvest: H1, measurement: ME8}
+  matrices:
+    MX1:
+      modality: rna
+      assay_ids: [RNA1]
+      feature_ids: [rna-hc]
+      cells: [[{value: 54, state: observed, limit: null}]]
+    MX2:
+      modality: protein
+      assay_ids: [PR1]
+      feature_ids: [stress-marker]
+      cells: [[{value: 1.15, state: observed, limit: null}]]
+  reporting:
+    RP1: {run: R1, interval: harvest, stream_model: homogeneous-fraction, loss_model: assay-defined-recovery}
