@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from catalog_yaml import safe_load
+from explorer_disclosure import cleared_result, public_plan
 from explorer_messages import load_messages
 
 from benchmark_evidence import checksum, evidence
@@ -218,12 +219,14 @@ def load_datasets(root):
             continue
         dataset.update({key: entry[key] for key in (
             "path", "source_ref", "access_conditions", "generation_method", "seed", "design",
-            "variables", "time_key", "unit_key", "group_keys", "assumptions", "reference_truth",
+            "variables", "time_key", "unit_key", "group_keys", "assumptions",
             "limitations", "qualification_status", "title", "description", "families", "dataset_type",
             "featured_variable", "intended_use",
         ) if key in entry})
-        dataset["variables"] = {key: value for key, value in variables.items()
-                                if value.get("role") not in PRIVATE_ROLES}
+        dataset["variables"] = {
+            key: {field: value[field] for field in ("description", "unit", "role") if field in value}
+            for key, value in variables.items() if value.get("role") not in PRIVATE_ROLES
+        }
         if dataset.get("featured_variable") in set(variables) - set(dataset["variables"]):
             raise ValueError(f"{dataset_id}: featured_variable must be visible")
         if path_ref:
@@ -254,6 +257,7 @@ def read_results(root, runner, evaluations):
         "version", "runner", "runner_sha256", "evidence_writer_sha256", "results_sha256",
     ))
     output = {}
+    plans = {plan["instance_id"]: plan for plan in evaluations}
     instances = None
     for record in records:
         if not isinstance(record, dict) or not isinstance(record.get("instance_id"), str):
@@ -278,12 +282,13 @@ def read_results(root, runner, evaluations):
                 == recorded.get("instance_sha256")
                 for status in ("pending", "reviewed", "deferred", "approved", "rejected")
             )
+        cleared = verified and cleared_result(record, plans.get(key))
         output[key] = {
             "status": ("verified-pass" if record["passed"] else "verified-fail")
             if verified else "unverified",
-            "observed": record["actual"] if verified else None,
-            "recorded_reference": record["expected"] if verified else None,
-            "baseline_rmse": record.get("baseline_rmse") if verified else None,
+            "observed": record["actual"] if cleared else None,
+            "recorded_reference": record["expected"] if cleared else None,
+            "baseline_rmse": record.get("baseline_rmse") if cleared else None,
             "provenance": {k: saved[k] for k in (
                 "runner", "runner_sha256", "results_sha256", "python", "numpy",
             ) if k in saved} if verified else None,
@@ -309,7 +314,7 @@ def build_benchmark_index(root, questions, *, messages=None):
             dataset = datasets.get(dataset_id)
             approved = dataset is not None and dataset.get("distribution") == "public"
             redacted = bool(dataset_ref) and not approved
-            evaluation_view = dict(evaluation)
+            evaluation_view = public_plan(evaluation)
             evaluation_view.pop("dataset_ref", None)
             if redacted:
                 if messages is None:

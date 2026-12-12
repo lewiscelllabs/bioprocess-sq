@@ -177,7 +177,8 @@ def collect(review, catalog, schema_dir):
                     emit_question("pattern-objective", "structural", {"pattern_id": pattern["id"]},
                                   "Reconcile the pattern and classified objective.", "deterministic")
         visible = [item for item in packet["instances"] if item["execution"]["status"] != "withheld"]
-        visible_evaluations = {item["evaluation"]["id"]: item["evaluation"] for item in visible}
+        visible_evaluations = {item["evaluation"]["id"]: catalog["evaluations"][item["evaluation"]["id"]]
+                               for item in visible}
         for record_id, rule, evidence in sibling_comparisons(
                 (item["instance"] for item in visible), visible_evaluations):
             if rule != "sqi-binding-differences":

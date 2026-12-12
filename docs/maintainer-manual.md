@@ -156,6 +156,11 @@ Set the public repository Actions variable `REVIEW_INTAKE_REPO` to
 Verify **Submit for review** opens the private moderator form. With the variable
 unset, hosted review still supports drafting, saving and exporting decisions.
 
+After a deployment, follow the [three-view checks](explorer-compatibility.md#baseline-and-verification).
+The workflow watches the catalog, generated instance index, public decision audits,
+pair assessments and benchmark inputs. Inspect **explorer-corpus-preview** for
+the provisional study view. The V1 pin stays fixed across site rebuilds.
+
 ## Troubleshooting
 
 | Symptom | Where to look |

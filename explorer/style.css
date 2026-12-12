@@ -215,3 +215,13 @@ html { scroll-padding-top: 5rem; }
   .review-layout { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   #review-queue { max-height: 12rem; }
 }
+
+#benchmark-corpus { border-left: .3rem solid #237866; margin-block: 1rem; }
+#benchmark-corpus > summary { color: #15594f; font-weight: 700; }
+#benchmark-corpus > [role=status]:empty { display: none; }
+.corpus-counts { margin-block: .8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.corpus-counts > div { background: #edf6f3; padding: .65rem; border-radius: .35rem; }
+.corpus-warning { color: #803e28; }
+#benchmark-corpus table { white-space: nowrap; }
+.corpus-time { display: inline-block; width: 5rem; height: .6rem; margin-inline: .45rem; border-radius: .2rem;
+    background: linear-gradient(to right, #227563 var(--sampled), #d6922f var(--sampled) var(--available), #e1ebe7 var(--available)); }

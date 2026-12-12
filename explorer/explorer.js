@@ -459,6 +459,7 @@ function mount(index) {
                     fields(section, evaluation);
                     if (index.benchmark) link(section, message("evaluation.inspect-benchmark-evidence"), "#benchmark-" + evaluation.id);
                     link(section, message("evaluation.evaluation-source-yaml"), catalogSourceBase + "evaluations.yaml");
+                    appendCorpusLinks(section, index, sqi.id);
                 } else {
                     element("p", message("evaluation.no-linked-evaluation-plan"), section);
                 }

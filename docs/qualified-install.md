@@ -139,6 +139,7 @@ Record **Pass**, **Fail**, or **Not applicable** with a rationale, the target SH
 | Check | Expected result |
 | --- | --- |
 | Catalog and site | Validation passes. The explorer loads the expected deployed commit and opens a pending SQ and SQI with their evidence. The site's access boundary matches policy. |
+| Explorer revision and scope | Follow the [compatibility checks](explorer-compatibility.md#baseline-and-verification). Record the deployed commit and public scope separately from the V1 pin and pilot source. Confirm prohibited evidence is absent from both builds and review chunks. |
 | Scientific Review PR queue | A cleared mixed or deferral-only proposal opens one labeled PR with grouped decisions, a commit-pinned audit link and no private issue link. A verified retry returns the same PR and restores the label if the first label request failed. |
 | Access boundary | An authorized reviewer can open a private intake issue. An account without a grant cannot access that intake or create an issue there. |
 | Submission | The explorer prefills the destination issue form. Submitting a cleared deferral creates one catalog PR and returns its link in a private reply. The audit credits the GitHub issue author. |
