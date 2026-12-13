@@ -12,6 +12,7 @@ from itertools import combinations
 from math import sqrt
 from statistics import mean, pstdev, variance
 import json
+import re
 from pathlib import Path
 import sys
 from unittest.mock import patch
@@ -216,6 +217,15 @@ def check_forecast_publication(datasets):
         raise ValueError("Unexpected data in protected forecast publication")
 
 
+def scale_in_prose(reference):
+    """Check for the previously exposed ratio even when its key is absent."""
+    if "magnitude" not in reference.get("numerical_uncertainty", {}):
+        return False
+    prose = json.dumps(reference.get("properties", {}))
+    return bool(re.search(r"\d\s*(?:%|percent)\s+of\s+(?:the\s+)?(?:effect|estimand)\b",
+                          prose, re.IGNORECASE))
+
+
 def disclosure(t, r):
     view = public_projection(t, r)
     summary = public_summary()
@@ -224,6 +234,7 @@ def disclosure(t, r):
         text = json.dumps(data)
         result[name] = {
             "old_answer_cue": "The rubric should identify" in text or "drives a titer excursion" in text,
+            "paired_scale_prose": any(scale_in_prose(ref) for ref in data["references"]),
             "paired_scale_fields": "share_of_estimand" in text and "magnitude" in text,
         }
     if not (ROOT / "scripts/explorer_prototype.py").is_file():
