@@ -204,6 +204,18 @@ def trial_checks(full, reduced, templates, a, b, method):
     }
 
 
+def check_forecast_publication(datasets):
+    """Require the protected control's aggregate entry without inspecting any rows."""
+    entry = datasets.get("fixture-censored-forecast")
+    if not entry or not entry.get("available") or entry.get("distribution") != "aggregate-only":
+        raise ValueError("Expected aggregate-only forecast evidence")
+    # Reject even empty previews and any new, unreviewed publication fields.
+    metadata = {"id", "source_type", "distribution", "available", "sha256", "title",
+                "description", "families", "dataset_type", "columns", "unit_count"}
+    if set(entry) - metadata or entry.get("columns", {}) != {} or entry.get("unit_count") is not None:
+        raise ValueError("Unexpected data in protected forecast publication")
+
+
 def disclosure(t, r):
     view = public_projection(t, r)
     summary = public_summary()
@@ -223,13 +235,8 @@ def disclosure(t, r):
 
     index = build_index()
     index["benchmark"] = build_benchmark_index(ROOT, index["questions"])
-    dataset = index["benchmark"]["datasets"].get("fixture-censored-forecast")
-    if dataset:
-        preview = [dict(zip(dataset["headers"], row)) for row in dataset["preview"]]
-        for name in ("day3_lactate", "day5_lactate"):
-            result["preview_test_values_" + name] = sum(
-                row.get("split") == "test" and row.get(name) not in (None, "")
-                for row in preview)
+    check_forecast_publication(index["benchmark"]["datasets"])
+    result["forecast_publication"] = "aggregate-only"
     actual = adapter.build_prototype(ROOT, index)
     result["adapter_state"] = actual["state"]
     if actual["state"] != "ready":
