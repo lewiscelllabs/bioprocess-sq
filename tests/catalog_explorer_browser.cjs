@@ -724,6 +724,22 @@ async function test() {
         }
         if (index.benchmark.execution_pilot?.state === "ready") {
             const pilot = index.benchmark.execution_pilot;
+            const notices = await page.evaluate(() => [
+                {state: "missing"},
+                {state: "stale", reason: "artifact-unverified"},
+                {state: "stale", reason: "inputs-changed"},
+                {state: "ready", environment: "changed"},
+                {state: "ready"},
+            ].map(executionEvidenceNotice));
+            assert.match(notices[0], /evidence is missing/);
+            assert.match(notices[1], /could not be verified.*Scores are withheld/);
+            assert.match(notices[2], /inputs differ.*Scores are withheld/);
+            assert.match(notices[3], /different runtime.*scores remain available/);
+            assert.equal(notices[4], null);
+            const notice = benchmark.locator("#benchmark-qualification-coverage").getByText(notices[3], {exact: true});
+            const dashboardNotice = benchmark.locator('[data-source="pilot"]').getByText(notices[3], {exact: true});
+            assert.equal(await notice.count(), pilot.environment === "changed" ? 1 : 0);
+            assert.equal(await dashboardNotice.count(), pilot.environment === "changed" ? 1 : 0);
             assert.equal(Object.values(pilot.by_evaluation).flat().length, 15);
             assert.doesNotMatch(JSON.stringify(pilot), /REF-|BIND-|precision_requirement|harvest_qp|value_source|partitions|oracle_artifact/);
             const openPilot = async id => {

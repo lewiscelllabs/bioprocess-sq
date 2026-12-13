@@ -886,7 +886,9 @@ execution:
   title: M3 execution pilot
   introduction: Synthetic pilots are tracked separately from catalog plans. Context qualification is pending. Fixture assessments apply only to their stated scope.
   missing: Execution evidence is missing.
-  stale: Execution evidence has changed or is unverified. Scores are withheld.
+  stale: Execution evidence could not be verified against the reviewed artifact. Scores are withheld.
+  inputs-changed: Execution inputs differ from the reviewed revision. Scores are withheld.
+  environment-changed: The Explorer build used a different runtime from the recorded run. The reviewed scores remain available.
   pass: Computational pass
   failed: Computational failure
   declined: Method abstained

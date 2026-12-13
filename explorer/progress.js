@@ -198,7 +198,9 @@ function mountProgress(catalog, {element, link}) {
         if (source === "fixtures") summary = formatMessage("progress.counts", {
             ...totals, data: new Set(runs.map(r => r.dataset)).size,
         });
-        else if (view?.state === "stale" || (view?.pin && view.pin.commit !== pin.commit)) {
+        else if (source === "pilot" && view?.state === "stale") {
+            summary = executionEvidenceNotice(view);
+        } else if (view?.state === "stale" || (view?.pin && view.pin.commit !== pin.commit)) {
             summary = message("progress.changed");
         } else if (view?.state !== "ready" || view.version !== 1) summary = message("progress.no-preview");
         else if (source === "shared") summary = formatMessage("progress.shared-counts", {
@@ -206,6 +208,10 @@ function mountProgress(catalog, {element, link}) {
         });
         else summary = formatMessage("progress.pilot-counts", totals);
         element("span", card, summary);
+        if (source === "pilot" && view?.state === "ready") {
+            const notice = executionEvidenceNotice(view);
+            if (notice) element("span", card, notice);
+        }
         if (!runs.length) card.disabled = true;
     }
     element("p", root, message("progress.qualification-help"));
