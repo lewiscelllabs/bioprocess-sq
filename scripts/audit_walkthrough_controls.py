@@ -12,6 +12,7 @@ from itertools import combinations
 from math import sqrt
 from statistics import mean, pstdev, variance
 import json
+import re
 from pathlib import Path
 import sys
 from unittest.mock import patch
@@ -204,6 +205,27 @@ def trial_checks(full, reduced, templates, a, b, method):
     }
 
 
+def check_forecast_publication(datasets):
+    """Require the protected control's aggregate entry without inspecting any rows."""
+    entry = datasets.get("fixture-censored-forecast")
+    if not entry or not entry.get("available") or entry.get("distribution") != "aggregate-only":
+        raise ValueError("Expected aggregate-only forecast evidence")
+    # Reject even empty previews and any new, unreviewed publication fields.
+    metadata = {"id", "source_type", "distribution", "available", "sha256", "title",
+                "description", "families", "dataset_type", "columns", "unit_count"}
+    if set(entry) - metadata or entry.get("columns", {}) != {} or entry.get("unit_count") is not None:
+        raise ValueError("Unexpected data in protected forecast publication")
+
+
+def scale_in_prose(reference):
+    """Check for the previously exposed ratio even when its key is absent."""
+    if "magnitude" not in reference.get("numerical_uncertainty", {}):
+        return False
+    prose = json.dumps(reference.get("properties", {}))
+    return bool(re.search(r"\d\s*(?:%|percent)\s+of\s+(?:the\s+)?(?:effect|estimand)\b",
+                          prose, re.IGNORECASE))
+
+
 def disclosure(t, r):
     view = public_projection(t, r)
     summary = public_summary()
@@ -212,6 +234,7 @@ def disclosure(t, r):
         text = json.dumps(data)
         result[name] = {
             "old_answer_cue": "The rubric should identify" in text or "drives a titer excursion" in text,
+            "paired_scale_prose": any(scale_in_prose(ref) for ref in data["references"]),
             "paired_scale_fields": "share_of_estimand" in text and "magnitude" in text,
         }
     if not (ROOT / "scripts/explorer_prototype.py").is_file():
@@ -223,13 +246,8 @@ def disclosure(t, r):
 
     index = build_index()
     index["benchmark"] = build_benchmark_index(ROOT, index["questions"])
-    dataset = index["benchmark"]["datasets"].get("fixture-censored-forecast")
-    if dataset:
-        preview = [dict(zip(dataset["headers"], row)) for row in dataset["preview"]]
-        for name in ("day3_lactate", "day5_lactate"):
-            result["preview_test_values_" + name] = sum(
-                row.get("split") == "test" and row.get(name) not in (None, "")
-                for row in preview)
+    check_forecast_publication(index["benchmark"]["datasets"])
+    result["forecast_publication"] = "aggregate-only"
     actual = adapter.build_prototype(ROOT, index)
     result["adapter_state"] = actual["state"]
     if actual["state"] != "ready":
