@@ -206,6 +206,7 @@ function mountBenchmarks(catalog) {
         element("p", section, message("execution.introduction"));
         for (const row of contexts) {
             const panel = element("details", section);
+            panel.id = "benchmark-run-" + id + "-" + row.id;
             const passed = row.status === "verified-pass";
             const labels = [row.template + " v" + row.version];
             if (row.source === "method_abstained") labels.push(message("execution.declined"));
@@ -780,6 +781,7 @@ function mountBenchmarks(catalog) {
         more.addEventListener("click", () => { rowLimit += 12; refresh(); });
         refresh();
     }
+    mountProgress(catalog, {element, link});
     if (index.shared_study_plan) drawSharedStudyPlan(index.shared_study_plan);
 
     const completeness = byId("benchmark-completeness");
@@ -893,6 +895,14 @@ function mountBenchmarks(catalog) {
     }
     function refresh() { limit = 12; update(); }
     function reveal(fragment) {
+        const run = fragment.match(/^benchmark-run-(EVAL-\d+)-[a-f0-9]{16}$/);
+        if (run) {
+            const evaluation = reveal("benchmark-" + run[1]);
+            const panel = byId(fragment);
+            if (!panel) return evaluation;
+            panel.open = true;
+            return panel;
+        }
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
         const context = revealPrototype(fragment) ?? revealCorpus(fragment);

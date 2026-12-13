@@ -4,7 +4,7 @@
 
 A machine-readable catalog of scientific questions for mammalian cell bioprocessing, independent of the MIAYBE reporting specification. Target repository: https://github.com/lewiscelllabs/bioprocess-sq.
 
-**[Open the catalog explorer](https://lewiscelllabs.github.io/bioprocess-sq/)**
+**[Open the catalog explorer](https://lewiscelllabs.github.io/bioprocess-sq/)** · **[Benchmark progress](https://lewiscelllabs.github.io/bioprocess-sq/#benchmark)**
 
 ## Status
 
