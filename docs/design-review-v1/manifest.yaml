@@ -1,0 +1,322 @@
+# Review snapshot only. Git object IDs refer to lewiscelllabs/bioprocess-sq.
+version: 0.5.0
+kind: integrated-design-review
+date: "2026-12-12"
+reviewer: OpenAI Codex (GPT-6), AI-assisted integration critique
+issue: 228
+gate:
+  issue: 55
+  status: blocked
+  maintainer_decision: pending
+  accepted_revision: null
+  human_adjudication: deferred-to-196
+  production_authorized: false
+  m4_evidence_authorized: false
+  corpus_freeze_owner: 210
+  reconciled:
+    226: Independent critique complete. Core RCA and conditional forecast examples accepted within scope on the cited candidate.
+    227: Explorer disclosure resolved. No inherited qualification.
+    232: Two-vessel arm-aware conformance only.
+    236: Merged dashboard verified against the fixed portfolio.
+  outstanding:
+    203: Verify the three localized findings at the final #241 revision and reconcile its reviewed merge.
+    55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
+    30: Record that same accepted version and commit in both tickets before generation.
+deferred:
+  229: Broader physiology, feed regimes and mechanistic discrimination
+  222: Calibration and empirical mechanism validation
+  31: Authorized experimental data acquisition
+  196: Formal human review
+
+# Current merged evidence. This review cannot authorize production or freeze the corpus.
+integrated:
+  commit: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  dashboard_pr: 243
+  dashboard_merge: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  dashboard_head: 961407f41539fae88a050d6f6c7e69c31f6e507a
+  publication_pr: 240
+  publication_merge: e7f25239dfaddb6b55214fdda94dbfafa35e4e4e
+  publication_head: 1853ac6ea5f11ac5f29e8b4f9ee57c01b3bba1a1
+  audit_pr: 242
+  audit_merge: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa
+  audit_head: aae0a4979a146124322125cd5290f75c52f1981c
+  audit_output_sha256: 84d023278b88a49e86e996b2eb006f6c22e2403c3546192deaa0df24a5e2ed16
+  publication:
+    forecast: aggregate-only
+    forecast_qualification: pending
+    runner_contexts: 15
+    distinct_evaluations: 12
+    verified_pass: 13
+    verified_fail: 2
+    exact_data_links: 7
+    # Baseline before #241. See repair_203 for the reviewed candidate.
+    upstream_scale_fields: true
+    upstream_scale_prose: true
+    obsolete_media_summary: true
+  critique_pr: 233
+  critique_merge: 8931fe050d390140ef8f857915267d92df2c5d41
+  critique_head: 2c955444493a7d67f23121c71a526a345207549c
+  correction_pr: 230
+  correction_merge: 491a01c171bdf00689bd2088fc4e6aa82b85779e
+  architecture_pr: 239
+  architecture_merge: aba64820b54e6ae3199002fa98867666247618c0
+  architecture_head: be47c03ce254094581a57969c24861bb5b929eec
+  tree: f3a3916ed21927b0cd3d0d1bfa5ffaa5cf7cfe6c
+  policy_pr: 235
+  policy_merge: 31332975923d59e813b3d321aaa5be33e4445610
+  explorer_pr: 237
+  explorer_head: ca1a5886e46c5f2829b8d377ad39e56ef3daef36
+  explorer_merge: 7963867c76169f8416ab9b60a7601b64ed39f470
+  pages_run: 49050157065
+  pages_and_review_source: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  pages_html_sha256: ea8601363bd5d042c81a82fb8874af6a8ffbb652942fc61f3f4c844e063b258c
+  pages_review_index_sha256: 2dc14e5ef03f7bab2936af1ecedf862695913e8f42cad08a9c466fb88a64bc4d
+  deployed_probes:
+    - {run: 49018624756, revision: 491a01c171bdf00689bd2088fc4e6aa82b85779e, test_rows: 20, adapter_fraction: true}
+    - {run: 49019296046, revision: aba64820b54e6ae3199002fa98867666247618c0, test_rows: 20, adapter_fraction: false}
+    - {run: 49020223534, revision: 8931fe050d390140ef8f857915267d92df2c5d41, test_rows: 20, adapter_fraction: false, summary_population: 120}
+    - {run: 49020800028, revision: e7f25239dfaddb6b55214fdda94dbfafa35e4e4e, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
+    - {run: 49049299997, revision: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
+    - {run: 49050157065, revision: 5bff82c1001c94f7b13c328925585ab1ea16ff73, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
+  original_explorer_input_digest: 6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585
+  explorer_input_digest: da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033
+  explorer_inputs:
+    - benchmarks/synthetic/prototype-v1/manifest.yaml
+    - benchmarks/synthetic/prototype-v1/protocol.yaml
+    - benchmarks/evaluation/templates.yaml
+    - benchmarks/evaluation/references.yaml
+    - benchmarks/template_pilot_results.json
+    - scripts/evaluation_contract.py
+    - scripts/evaluation_templates.py
+    - scripts/evaluation_fixtures.py
+    - scripts/run_template_pilot.py
+    - scripts/generate_prototype.py
+    - scripts/check_corpus_mechanisms.py
+    - benchmarks/synthetic/mechanism-design-v1/parameters.yaml
+  local_replay_sha256: 9e38c49fe73b4230c49dee8da8f89fec9377640a86ce08ddaa3e8abe77320065
+  sha256:
+    AGENTS.md: 793f1e9f6d6f7b3cbb427d2bdf5d9e1925f3b7b8c0c8614226ae26898e850a45
+    benchmarks/evaluation/v1-portfolio-pin.json: b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3
+    benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv: a7fc2a68b364085028334ff56ab221fba16b2bc32026cce5f2ace3c6c9c9ef91
+    benchmarks/synthetic/entity-design-v1/design-manifest.yaml: 3b102a974e83870f6ed7adfef2556b07403f0a4f176848fb0bd38d0c6a8a92f0
+    benchmarks/synthetic/mechanism-design-v1/dependencies.yaml: d2591b34468dd5ec7ebea76731af68423e24c308596ac77ae6d784a70397af62
+    benchmarks/synthetic/mechanism-design-v1/parameters.yaml: e2e0f652b5c5618ee3a5dd12fda942a58243fe6325735c6160a6f57ba3b7b95f
+    benchmarks/synthetic/prototype-v1/manifest.yaml: a11c39e8bf1230269f980324a9af674d2545cd775024961303db4a095af6c01b
+    benchmarks/evaluation/templates.yaml: 2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953
+    benchmarks/evaluation/references.yaml: 1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb
+    benchmarks/qualifications.yaml: dbd8a0a24622176cd191451e632f944435079e38d109eb3cb78cd1dd181891a7
+    benchmarks/template_pilot_results.json: 7228c6487217fb6fbb499272d5365c7fd749e2c56fba7cc7a7bd5bca5379802d
+    benchmarks/execution/inputs.json: abb4bde3774c6721f0f7eea690dd8fb794034efa0fdeb2d48a4c64ecd1802b90
+    benchmarks/execution/execution.json: a154bbb2158ec243e7f2524ba50a71b9cdf9b2a927c88c8833f08efaaf020672
+    scripts/explorer_prototype.py: 87128731975799ba7eedbe33c18bac40867295097194dce35c7dff99903a87de
+    docs/explorer-prototype.md: a31c47bf39f86bd9d83b827df83f994cff0ed2c47a6eaa2fb02fdbd87eaa8306
+    docs/images/prototype-explorer.png: c8249f219db73fb6fc5b90dfee3ea47f5bde2e869367fcca54d440a3ba80af05
+    benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml: 66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a
+    benchmarks/evaluation/fixtures/rca-investigation/manifest.yaml: 5aff8b3bd1ada5b794c76f8a50ba4fff798209e2e84e240ab132d7ff8d5c226a
+    scripts/evaluation_templates.py: c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3
+    benchmarks/synthetic/prototype-v1/protocol.yaml: d9d60e6886c18681726b1b1f3ab3d8e9427a35bb126d5e6301195b5103d361b5
+    scripts/evaluation_contract.py: dd3cf6e32ea98ae1c5e8a833b5cc2ee84bd1887aa531b57094215dae51ab0817
+    scripts/evaluation_fixtures.py: 35167872ac21dfeb83968892facd51edc90dd013e3a9d25591a600d6aa141b08
+    scripts/run_template_pilot.py: 1a30e1ccec446c201441d59dcd4a5412793a85739357750a656df274a4b22e06
+    scripts/generate_prototype.py: b5d92ce55a32a2345a8144eb0b3789ab2dfdd0edd2c3a8510ab7522d32a7084b
+    scripts/check_corpus_mechanisms.py: f52b2437955c350231699b7e90bd8f8eee089e0e43e4c59f73cb49dd853b8861
+    benchmarks/synthetic/entity-design-v1/dictionary.yaml: 3cca4cf9dbd7f9adaea25d0c481081d750aa6aead02785ad35e008efcecde433
+    benchmarks/synthetic/prototype-v1/analyst/derivation-register.yaml: fbf3438d0a45b630220d66ff0f5f656d2067b4afd6f0ca4b56da99a1004b805b
+    benchmarks/synthetic/prototype-v1/analyst/entities.yaml: 4f22e2992aafee43957468b7cdbd0a469acd5328b0651debcfa7fd8b46760692
+    benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv: 3b0288a941153c7b03ba25641b41a65c4454e8bc7beb3b6a767576c42e41ffb3
+    benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv: 082b62c7cd6fcf429cc795276a07a2c7e41ec4d90074d405fcaffdec1ac757f9
+    benchmarks/synthetic/prototype-v1/analyst/measurements.csv: 0fcc5a0212891049906a42c294799997a8a5706d88c39bc58211c19bdf9a2dcf
+    scripts/explorer_execution.py: b3d459a2cc7951540860a7d8321e09f9f32c83d2c9dd8b8adbd68e7f91bffec5
+    benchmarks/synthetic/entity-design-v1/derivation-register.yaml: e34e6d644ce9ef6ff14994082b8b6da1e6bbed84a19aeb364e237ad463fae8f5
+    benchmarks/evaluation/fixtures/censored-forecast/runs.csv: 3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0
+    benchmarks/evaluation/fixtures/rca-investigation/clear.csv: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
+    benchmarks/evaluation/fixtures/rca-investigation/ambiguous.csv: 9ae4aaa02e3fcab22079691a26d93b5ce4ad59532e513fe69f66c8b8ca6fa93f
+    scripts/prototype_contract.py: 6394f1c31a4fdca261bd703e0d32a76132207f43de2f5290174ec72354a0e335
+    scripts/validate_prototype.py: a69ffa3b100422ea8229241f28a3d26d576f826ecb35c4f54a6c122e54b4bb75
+    docs/prototype-contract.md: 777eead1c95e8a301c497f207dc97e5aa92b4811ce59ded0a1819c60bb302d7c
+    tests/test_prototype_contract.py: c2fb9ee886117f24804aab54f7f2e358d65829ad56443d9f27b1d12d3f44fc61
+    docs/walkthrough-scientific-review.md: 8eb7838e025b3039e35a297ef039a67b979a25699591baa5c7fd1abe0354f57d
+    scripts/audit_walkthrough_controls.py: c969457171e840feeb574777cfca1e296d078b968c5ac34345d09255e09d1a1c
+    tests/test_walkthrough_audit.py: ad0832e52cb535ceb1d7770b9de0f1cf9f3f4303f38b519f9e4a3433ff6486af
+    scripts/generate_benchmark_index.py: 04967ac1fc39261144ecbe33e24b994fb2e552cbb70ae17c5737f96fa16bdb80
+    scripts/generate_catalog_explorer.py: 1387f458e5541b8a13fd3bb5dfee5a2efe4d125feb7a0a311bb3cbb2b623b722
+    explorer/benchmark.js: ee629eacbcf3b90de37f6856b0db8dc0e88e65bf061f4f28945e593a3710ef4d
+    explorer/messages.yaml: 9632166ec3ecec64ccdef4d67aa2991c4737091ac784adb169a8fd01b09f3808
+    tests/corpus_browser.cjs: 8e20c6208d724c0d0785f399f3b1a98cde242e521c3f4b6e77c5e44a07985a87
+    tests/test_explorer_publication.py: f27fe4673ab4d9efc3350c1b1432b594e77770a567c5fd96fbde3d8a29d114a7
+    tests/test_explorer_prototype.py: c827a79660e6e2684b6a9a5ff6df0fafb1ad85081f637f730c5f96d9605c2350
+    explorer/progress.js: 74df93800797daafe2ef24952f09f8699e5a9577ad0b8a31b1c352c37b49e897
+    explorer/style.css: 6d5c96867b6dc92bca144fbb63da0914b563cf63942473fe6cc5b584de372f9d
+    explorer/template.html: b50823801262830ff93f6cec24b316f2383745cd503c2d57803bd3dc286b3a63
+    docs/benchmark-progress.md: fdea8237005a11f288137e425672c6662dd70cc575e2612c07c799d39cd42801
+    tests/test_explorer_progress.py: 37468d0f57aff42b4fce597ba0d1ad208b4579dc504037fa88b21c82b066a9e9
+    tests/progress_browser.cjs: ed5cbcf2d879e8e2d2da477d47ff5a4b8c6fc96b3788bb6b7903a5e286680abd
+
+# Original scientific audit. The immutable findings below apply only to this snapshot.
+baseline:
+  commit: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d
+  tree: 3a7c0df947c83a852857afde2e4b5fc75405c6e6
+  portfolio_pin: benchmarks/evaluation/v1-portfolio-pin.json
+  catalog_commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+  catalog_tree: 06cfb254579f33296e9c1f3e2191796784b680cd
+  catalog_version: 0.4.0-review
+  counts: {questions: 221, instances: 286, evaluations: 286, patterns: 52}
+  mapping: {planned: 250, partial: 33, unsupported: 3}
+  parents_with_any_planned: 204
+  parents_with_all_planned: 192
+  unsupported_instances: [SQI-0206, SQI-0207, SQI-0208]
+  priority_input: review/priorities/v0.2/handoff-v0.2.1/weights.json
+  qualification_records: {qualified-for-stated-scope: 5, qualified-with-limitations: 20, unsuitable: 3, pending: 1}
+  pilot_bindings: {template: 13, runner: 15, shared: 9, distinct: 19, distinct_instances: 14}
+  runner_failures: [BIND-0005-sampling, BIND-0122-resolution]
+
+# Provenance of contributions, not independent heads to combine. Read paths at baseline.commit.
+components:
+  - {pr: 212, issues: [55], merge: f5904867e01588643bd6660cebfb30066b66522d, path: benchmarks/synthetic/interface-v0}
+  - {pr: 214, issues: [200], merge: 268fb74628ab1bc310c0149d829cde3fa2a359e7, path: benchmarks/synthetic/coverage-v1}
+  - {pr: 216, issues: [201], merge: cca2e436a69b7dc754af707b003b380fdc93d20b, path: benchmarks/synthetic/entity-design-v1}
+  - {pr: 215, issues: [202], merge: 06ca5dac6c1539af5e1e9ae22677ac985b246ce1, path: benchmarks/synthetic/mechanism-design-v1}
+  - {pr: 223, issues: [202], merge: f223829a8ed5f0c0aa92ee566a0c86e5175fefea, path: scripts/check_corpus_mechanisms.py}
+  - {pr: 221, issues: [49, 203], merge: 722cd85a43c190a1d5ab54ef81e25770edbcbac7, path: benchmarks/evaluation}
+  - {pr: 217, issues: [32], merge: c66e26ef94a682b329220943f6a9feb41296d298, path: benchmarks/qualifications.yaml}
+  - {pr: 225, issues: [204, 203], merge: 177459319cc8e4880a9b8306167d7114a8fc971f, path: benchmarks/synthetic/prototype-v1}
+  - {pr: 219, issues: [213], merge: fe3fd496dfd3ec29fa4cb1fa752d61920bc7add7, path: scripts/explorer_corpus.py}
+  - {pr: 224, issues: [33], merge: 2adf155305ac3bb58ea142edd65a2c0f1694b3c4, path: benchmarks/execution}
+
+# Compared separately. No adoption or transitive approval of a PR head.
+candidate:
+  pr: 230
+  commit: 9fb87d52cddf4d6daa447af3f8a7104561116acc
+  tree: 1c9102d000dcfcc7d74db99f72c069d409f074dc
+  status: reviewed-separately
+  reference_source: benchmarks/evaluation/references.yaml
+  reference_blob: e96f093e030d3315437d1e98a5c22fcea233a265
+  reference_sha256: 732df3d22784e06de5295bce5fb287be37ebe30c18534684380a68445a4366c7
+  independent_review: proposed-in-233
+  explorer_reconciliation: historical-superseded
+
+# Merged unchanged as integrated.correction_merge. Keep the earlier head above for the initial #226 findings.
+correction:
+  pr: 230
+  commit: bd34a0dbbe4afd4a432b9142a991b0d663f6758e
+  tree: 6d4c18e755339612d3562c167b07bf37812a111b
+  status: historical-merged-superseded
+  explorer_input_digest: 2d412a6906fb00dd97d7c8eddd93b1a75593121aead29a29b5cbb3e5e42af432
+  forecast: conditional-ambiguity-demonstrated
+  rca: trial-rows-retained
+  disclosure: held-out-rows-and-scale-exposed
+  sha256:
+    benchmarks/evaluation/templates.yaml: 2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953
+    benchmarks/evaluation/references.yaml: 1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb
+    benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml: 66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a
+    benchmarks/evaluation/fixtures/rca-investigation/manifest.yaml: 5aff8b3bd1ada5b794c76f8a50ba4fff798209e2e84e240ab132d7ff8d5c226a
+    scripts/evaluation_templates.py: c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3
+    scripts/explorer_prototype.py: aaabf6f27b8723971707c03e7f1181b0e359f988b82a30f850c38003f092e047
+
+parallel_evidence:
+  repair_203:
+    pr: 241
+    status: core-accepted-final-revision-pending
+    assessment: https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411
+    disposition: https://github.com/lewiscelllabs/bioprocess-sq/issues/203#issuecomment-7663013991
+    final_revision: null
+    rca: accepted-rubric-insufficiency-only
+    withheld_cell_challenges_226: 112
+    forecast: conditional-individual-point-recovery
+    changed_targets: 40
+    minimax_rmse_lower_bound_mM: 0.41947
+    partial_correctness: {feed: 2, rca: 2}
+    remaining: [upstream-prose, forecast-witness, scope-and-summaries]
+    commit: c04e3b9f6ef19a5412665a6c94035b7491262b08
+    tree: 28585044d3a62e2d60aab0fce3a97512e398c106
+    retained_rows: 4
+    unchanged_cells: 36
+    trial_timing_invariant: true
+    day3_positive_control_rejected_by_witness: false
+    upstream_scale_prose: true
+    explorer_input_digest: a875cb9c1000f3a2cd62dfd1f0d89295bc5340b8204b64a400ebad3dba2580e0
+    sha256:
+      scripts/certify_non_identifiability.py: 32c8da24dafe9d0b6c89f9e5d0fc55ebd1524243c93bf70d25c945216ff70d5b
+      scripts/run_template_pilot.py: 52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41
+      scripts/audit_walkthrough_controls.py: 997d10b8f18363f92feecc2d225ca0f2f9f3705a42d5cd5f4cd0ef255ad424f5
+      benchmarks/evaluation/references.yaml: 87db32b5d491cacfa1d8c2257d5da6ea05c743c5fcd7653388a5338f0c7ee73e
+      benchmarks/evaluation/templates.yaml: 2fbaeb086360fd6f1b8f5768879b14ad0da3d68b0ed61937446a39590334c0b4
+      benchmarks/evaluation/fixtures/rca-investigation/investigation.csv: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
+      scripts/explorer_prototype.py: e8d597126f584d7e3e2af340436cb9cf36027a7df332db3aee7f4a212e10149b
+      scripts/explorer_execution.py: 32c3c562c5a3b6d90f09f8e7fe1b2b2c5078a2b9907738b12ed9cbc7088875c0
+      scripts/evaluation_contract.py: 3304025f629afe7b1276a21fc1e5737153e0ffd0eb8d86b9666b1a8261147d5e
+      benchmarks/execution/inputs.json: 25083e49f7137df58236647a9af40e6f20a1425bc2123b1721329090cf2f9ca8
+      benchmarks/execution/execution.json: d21dddb5a0557a3e2b8bfff5438fe78754d9b31a5466e343c44d285e2f970960
+  walkthroughs_226:
+    commit: e46c174ad26a0e2d1d530c511e74b4df27ad02cb
+    path: scripts/review_walkthroughs_226.py
+    status: checks-replayed
+    assessment_pr: 233
+    assessment_commit: 156cba7c17772090c1b89413c35d1412c7ff02d4
+    assessment_path: docs/scientific-review-226-v1.md
+    assessment_sha256: 743bdb10e8f5b2cabde858be619ac69cd71cc148bfd2075770452e1a3f02dad8
+    reassessment_commit: 5367ef45340a34b37df5128892d12207c295a798
+    reassessment_version: '1.2'
+    reassessment_target: bd34a0dbbe4afd4a432b9142a991b0d663f6758e
+    reassessment_status: merged-critique-reproduced
+    replay_commit: 8931fe050d390140ef8f857915267d92df2c5d41
+    replay_sha256: 52c0efebf290b3d3a3c6c520a02c91159025f68aaaded3f82afa43e349695880
+    trial_timing_probe:
+      script_sha256: 0de0cd8a178df9d0f6ca18af26f317842f7c6afe19a2b52921d031f06094471d
+      run: T01
+      source_files: 2
+      rule_contexts: 2
+      reduced_decision_changes: 4
+      strict_decision_changes: 0
+    # The aggregate disclosure covers more cases than the visible preview.
+    forecast_exposure: {training: 80, held_out: 40, preview_held_out: 20, summary_population: 120}
+    sha256:
+      scripts/check_walkthrough_references.py: 513ffb0a18a1322d993243324350e2976232d9fe7d9943141794fffbedc49833
+      docs/walkthrough-scientific-review.md: bd187b02f7bc32e659cce65a58a0cf5b726c028895e15aa8dd02dd272da424c5
+      scripts/audit_walkthrough_controls.py: 437e245231489bf109042f48a71d37f640491a1f5849238636a66e5512b2d9ba
+  explorer_227:
+    commit: da8161e40a8740da5559b5fbfe1768294392d565
+    status: historical-preview-replaced-by-237
+    corrected_projection_digest: c88fabe4effb14fd4c5ccdc6daf4eafddbf69cac320e96d5d4a409adfb9edb33
+    baseline_inspected: fc88f6f676bf9fd407c50fa4d8ac2e12d07a537d
+  architecture_232:
+    merged_revision: aba64820b54e6ae3199002fa98867666247618c0
+    status: verified-arm-aware-two-vessel-only
+    resolved: ['PW-vcd-unit-alias', 'PW-titer-assay-pair']
+    unavailable: ['PW-harvest-titer', 'PW-rna-as-secretion-proxy']
+    # Original isolated assessment. Final inputs and adapter hashes are under integrated.
+    pr: 239
+    commit: 9e115564627e62708b98ba025f251341f943f654
+    tree: 682ac38c64ddb655491decb79d5e82e0b6483d82
+    version: 0.1.0
+    slice_sha256: ce74c80218cfa392c8ca8e9da376c7a42a88496f3726d101834eae3ac21ad5a6
+    sha256:
+      scripts/prototype_contract.py: 6394f1c31a4fdca261bd703e0d32a76132207f43de2f5290174ec72354a0e335
+      scripts/explorer_prototype.py: bcd9025dd7c313968775f2c6e9362d64a831ec23c617ca5b896edecb776ec889
+  dashboard_236:
+    merged_revision: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+    status: verified-scoped-dashboard
+    public_data_sha256: f1fda88a0e97b7f3c7f0a1f86e64df033b754744a1205b05312a80f808ef9630
+    distinct_recorded: {sq: 27, sqi: 27}
+    fixture_sqi: 25
+    execution_sqi: 12
+    fixture_execution_overlap_sqi: 11
+    prototype_additional_sqi: 1
+    both_pass_and_fail_sqi: [SQI-0005, SQI-0122]
+    linked_production_studies: 0
+    prototype_m4_qualified: 0
+    focused_tests: 65
+    browser_files: 511
+  local_compatibility:
+    # Temporary tree only. Merge #241 into #243, retaining #243 CHANGELOG.md.
+    tree: b65d7898a87d8b1796bd6deb30c592fa58e83fc9
+    dashboard: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+    repair: c04e3b9f6ef19a5412665a6c94035b7491262b08
+    public_data_sha256: ca9ac02bf4624521e6ec5aacb3a3308242af0da9da6c959278c012458c2357cc
+    audit_output_sha256: fa4d5b1bd6387e444a42b65270e71cf06d7e0e41d91246517e37c044f0a22433
+    combined_audit_script_sha256: d5a7ad90eb11b68197a5214a225de95c69d038715f88f031dd9ef763a83701e9
+    trial_rows_retained: 0
+    forecast_publication: aggregate-only
+    cross_dataset_links: 0
+    focused_tests: 81
+    browser_files: 511
