@@ -1,11 +1,12 @@
 # Review snapshot only. Git object IDs refer to lewiscelllabs/bioprocess-sq.
-version: 0.5.0
+version: 0.6.0
 kind: integrated-design-review
 date: "2026-12-12"
 reviewer: OpenAI Codex (GPT-6), AI-assisted integration critique
 issue: 228
 gate:
   issue: 55
+  recommendation: accept-scoped-synthetic-v1
   status: blocked
   maintainer_decision: pending
   accepted_revision: null
@@ -14,13 +15,13 @@ gate:
   m4_evidence_authorized: false
   corpus_freeze_owner: 210
   reconciled:
-    226: Independent critique complete. Core RCA and conditional forecast examples accepted within scope on the cited candidate.
+    203: Closed for synthetic V1. The reviewed corrections merged in PR 241.
+    226: Independent AI-assisted verification resolved all three findings at the merged head.
     227: Explorer disclosure resolved. No inherited qualification.
     232: Two-vessel arm-aware conformance only.
     236: Merged dashboard verified against the fixed portfolio.
   outstanding:
-    203: Verify the three localized findings at the final #241 revision and reconcile its reviewed merge.
-    55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
+    55: Obtain explicit maintainer acceptance for the scoped design and merge the final review PR.
     30: Record that same accepted version and commit in both tickets before generation.
 deferred:
   229: Broader physiology, feed regimes and mechanistic discrimination
@@ -30,7 +31,18 @@ deferred:
 
 # Current merged evidence. This review cannot authorize production or freeze the corpus.
 integrated:
-  commit: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  commit: 6da6531156a6dc0cc10466c5c687445e45a794c8
+  interim_pr: 234
+  interim_merge: 8e6cd83ab736eac0c1ef9d1569d118a6afff608f
+  interim_manifest_sha256: 9dfedfa7b3a1b6edf0b7831e710892889152b84789e80b305efdfbd79bdd7694
+  final_correction_pr: 241
+  final_correction_merge: 6da6531156a6dc0cc10466c5c687445e45a794c8
+  final_correction_head: c442ca532b8593f2122c257cde8b2e7450a1cb94
+  independent_review: https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7664460228
+  public_data_sha256: 53db2e6d10211d385c63009944a8662e1faa0a69ad4d4a62189816d556391af3
+  replay_issue: 231
+  replay_decisions_matched: 15
+  replay_byte_identical: false
   dashboard_pr: 243
   dashboard_merge: 5bff82c1001c94f7b13c328925585ab1ea16ff73
   dashboard_head: 961407f41539fae88a050d6f6c7e69c31f6e507a
@@ -40,7 +52,7 @@ integrated:
   audit_pr: 242
   audit_merge: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa
   audit_head: aae0a4979a146124322125cd5290f75c52f1981c
-  audit_output_sha256: 84d023278b88a49e86e996b2eb006f6c22e2403c3546192deaa0df24a5e2ed16
+  audit_output_sha256: 79ea5342bcbf857b27c539d8bf9170359be94e410fc1746630710432e4b60ef1
   publication:
     forecast: aggregate-only
     forecast_qualification: pending
@@ -49,10 +61,9 @@ integrated:
     verified_pass: 13
     verified_fail: 2
     exact_data_links: 7
-    # Baseline before #241. See repair_203 for the reviewed candidate.
-    upstream_scale_fields: true
-    upstream_scale_prose: true
-    obsolete_media_summary: true
+    upstream_scale_fields: false
+    upstream_scale_prose: false
+    obsolete_media_summary: false
   critique_pr: 233
   critique_merge: 8931fe050d390140ef8f857915267d92df2c5d41
   critique_head: 2c955444493a7d67f23121c71a526a345207549c
@@ -61,16 +72,16 @@ integrated:
   architecture_pr: 239
   architecture_merge: aba64820b54e6ae3199002fa98867666247618c0
   architecture_head: be47c03ce254094581a57969c24861bb5b929eec
-  tree: f3a3916ed21927b0cd3d0d1bfa5ffaa5cf7cfe6c
+  tree: 7b74d07814f56164da9c22b52f11386568fd7825
   policy_pr: 235
   policy_merge: 31332975923d59e813b3d321aaa5be33e4445610
   explorer_pr: 237
   explorer_head: ca1a5886e46c5f2829b8d377ad39e56ef3daef36
   explorer_merge: 7963867c76169f8416ab9b60a7601b64ed39f470
-  pages_run: 49050157065
-  pages_and_review_source: 5bff82c1001c94f7b13c328925585ab1ea16ff73
-  pages_html_sha256: ea8601363bd5d042c81a82fb8874af6a8ffbb652942fc61f3f4c844e063b258c
-  pages_review_index_sha256: 2dc14e5ef03f7bab2936af1ecedf862695913e8f42cad08a9c466fb88a64bc4d
+  pages_run: 49063248787
+  pages_and_review_source: 6da6531156a6dc0cc10466c5c687445e45a794c8
+  pages_html_sha256: 9dbd8c95334b73d9c7df445befcf58de934e6314e4b36710d9dfbd375f5ded41
+  pages_review_index_sha256: 16e5cae1fc0e30aa61da65ac12cfac3441e4393111fabd3d567a6beb77e71cde
   deployed_probes:
     - {run: 49018624756, revision: 491a01c171bdf00689bd2088fc4e6aa82b85779e, test_rows: 20, adapter_fraction: true}
     - {run: 49019296046, revision: aba64820b54e6ae3199002fa98867666247618c0, test_rows: 20, adapter_fraction: false}
@@ -78,8 +89,9 @@ integrated:
     - {run: 49020800028, revision: e7f25239dfaddb6b55214fdda94dbfafa35e4e4e, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
     - {run: 49049299997, revision: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
     - {run: 49050157065, revision: 5bff82c1001c94f7b13c328925585ab1ea16ff73, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
+    - {run: 49063248787, revision: 6da6531156a6dc0cc10466c5c687445e45a794c8, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
   original_explorer_input_digest: 6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585
-  explorer_input_digest: da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033
+  explorer_input_digest: 6459686b2e3fccf34cd1501a9761eb4151494490cc485ca2983e5d65ca63b296
   explorer_inputs:
     - benchmarks/synthetic/prototype-v1/manifest.yaml
     - benchmarks/synthetic/prototype-v1/protocol.yaml
@@ -93,7 +105,7 @@ integrated:
     - scripts/generate_prototype.py
     - scripts/check_corpus_mechanisms.py
     - benchmarks/synthetic/mechanism-design-v1/parameters.yaml
-  local_replay_sha256: 9e38c49fe73b4230c49dee8da8f89fec9377640a86ce08ddaa3e8abe77320065
+  local_replay_sha256: d1c6967319ff486458333bb1f7800e4d254ef6d23795106bacbe3ee2068409d8
   sha256:
     AGENTS.md: 793f1e9f6d6f7b3cbb427d2bdf5d9e1925f3b7b8c0c8614226ae26898e850a45
     benchmarks/evaluation/v1-portfolio-pin.json: b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3
@@ -101,42 +113,40 @@ integrated:
     benchmarks/synthetic/entity-design-v1/design-manifest.yaml: 3b102a974e83870f6ed7adfef2556b07403f0a4f176848fb0bd38d0c6a8a92f0
     benchmarks/synthetic/mechanism-design-v1/dependencies.yaml: d2591b34468dd5ec7ebea76731af68423e24c308596ac77ae6d784a70397af62
     benchmarks/synthetic/mechanism-design-v1/parameters.yaml: e2e0f652b5c5618ee3a5dd12fda942a58243fe6325735c6160a6f57ba3b7b95f
-    benchmarks/synthetic/prototype-v1/manifest.yaml: a11c39e8bf1230269f980324a9af674d2545cd775024961303db4a095af6c01b
-    benchmarks/evaluation/templates.yaml: 2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953
-    benchmarks/evaluation/references.yaml: 1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb
+    benchmarks/synthetic/prototype-v1/manifest.yaml: 4702e918c7f160a2698490e0b36c6ab2b71a6fa2cd1c1145ffd736ae8ae5f564
+    benchmarks/evaluation/templates.yaml: 2fbaeb086360fd6f1b8f5768879b14ad0da3d68b0ed61937446a39590334c0b4
+    benchmarks/evaluation/references.yaml: b8f3fe40e944941b8309d875a0876f9f4f29021d770a43666a74e1130321c93f
     benchmarks/qualifications.yaml: dbd8a0a24622176cd191451e632f944435079e38d109eb3cb78cd1dd181891a7
-    benchmarks/template_pilot_results.json: 7228c6487217fb6fbb499272d5365c7fd749e2c56fba7cc7a7bd5bca5379802d
-    benchmarks/execution/inputs.json: abb4bde3774c6721f0f7eea690dd8fb794034efa0fdeb2d48a4c64ecd1802b90
-    benchmarks/execution/execution.json: a154bbb2158ec243e7f2524ba50a71b9cdf9b2a927c88c8833f08efaaf020672
-    scripts/explorer_prototype.py: 87128731975799ba7eedbe33c18bac40867295097194dce35c7dff99903a87de
+    benchmarks/template_pilot_results.json: 8a7399342f1d94624f56954235497072fbecf923874e60dff2461958e4c1c003
+    benchmarks/execution/inputs.json: 0c9d7929ca3fbc2a9b2802cd5e26165971ebfc0157bc132dc00d424163f7f251
+    benchmarks/execution/execution.json: 05264e61fd566a2be3b81e580cfdf8ae7ffa49ece948dc0a0a41e64656e0906d
+    scripts/explorer_prototype.py: 177e3038cf8a50fab1e521c0087adfcc54478fe415b0773e417532f9eda8fe26
     docs/explorer-prototype.md: a31c47bf39f86bd9d83b827df83f994cff0ed2c47a6eaa2fb02fdbd87eaa8306
     docs/images/prototype-explorer.png: c8249f219db73fb6fc5b90dfee3ea47f5bde2e869367fcca54d440a3ba80af05
     benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml: 66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a
-    benchmarks/evaluation/fixtures/rca-investigation/manifest.yaml: 5aff8b3bd1ada5b794c76f8a50ba4fff798209e2e84e240ab132d7ff8d5c226a
+    benchmarks/evaluation/fixtures/rca-investigation/manifest.yaml: 6ad81a43b30d90c0def77620dca5549ddba9cfb6f27e05476a931a791e3db6b1
     scripts/evaluation_templates.py: c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3
-    benchmarks/synthetic/prototype-v1/protocol.yaml: d9d60e6886c18681726b1b1f3ab3d8e9427a35bb126d5e6301195b5103d361b5
-    scripts/evaluation_contract.py: dd3cf6e32ea98ae1c5e8a833b5cc2ee84bd1887aa531b57094215dae51ab0817
+    benchmarks/synthetic/prototype-v1/protocol.yaml: a1b7cfd332c3bf87dfa510cdece83d65f67b624285f5883034236c96c9a54752
+    scripts/evaluation_contract.py: acb397688981df1bf39ad2e211dfdf83a017545dddfe8998efcb06100c6416ed
     scripts/evaluation_fixtures.py: 35167872ac21dfeb83968892facd51edc90dd013e3a9d25591a600d6aa141b08
-    scripts/run_template_pilot.py: 1a30e1ccec446c201441d59dcd4a5412793a85739357750a656df274a4b22e06
+    scripts/run_template_pilot.py: 52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41
     scripts/generate_prototype.py: b5d92ce55a32a2345a8144eb0b3789ab2dfdd0edd2c3a8510ab7522d32a7084b
     scripts/check_corpus_mechanisms.py: f52b2437955c350231699b7e90bd8f8eee089e0e43e4c59f73cb49dd853b8861
     benchmarks/synthetic/entity-design-v1/dictionary.yaml: 3cca4cf9dbd7f9adaea25d0c481081d750aa6aead02785ad35e008efcecde433
     benchmarks/synthetic/prototype-v1/analyst/derivation-register.yaml: fbf3438d0a45b630220d66ff0f5f656d2067b4afd6f0ca4b56da99a1004b805b
-    benchmarks/synthetic/prototype-v1/analyst/entities.yaml: 4f22e2992aafee43957468b7cdbd0a469acd5328b0651debcfa7fd8b46760692
+    benchmarks/synthetic/prototype-v1/analyst/entities.yaml: d58a30aa4a83512216b67c2ed80a2e248013b825b4c673626847c8100801191f
     benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv: 3b0288a941153c7b03ba25641b41a65c4454e8bc7beb3b6a767576c42e41ffb3
     benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv: 082b62c7cd6fcf429cc795276a07a2c7e41ec4d90074d405fcaffdec1ac757f9
     benchmarks/synthetic/prototype-v1/analyst/measurements.csv: 0fcc5a0212891049906a42c294799997a8a5706d88c39bc58211c19bdf9a2dcf
-    scripts/explorer_execution.py: b3d459a2cc7951540860a7d8321e09f9f32c83d2c9dd8b8adbd68e7f91bffec5
+    scripts/explorer_execution.py: 59117e7402d037834c4f3c82c357b5d276e9c393eb30d7375b84b1c254db3c64
     benchmarks/synthetic/entity-design-v1/derivation-register.yaml: e34e6d644ce9ef6ff14994082b8b6da1e6bbed84a19aeb364e237ad463fae8f5
     benchmarks/evaluation/fixtures/censored-forecast/runs.csv: 3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0
-    benchmarks/evaluation/fixtures/rca-investigation/clear.csv: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
-    benchmarks/evaluation/fixtures/rca-investigation/ambiguous.csv: 9ae4aaa02e3fcab22079691a26d93b5ce4ad59532e513fe69f66c8b8ca6fa93f
     scripts/prototype_contract.py: 6394f1c31a4fdca261bd703e0d32a76132207f43de2f5290174ec72354a0e335
     scripts/validate_prototype.py: a69ffa3b100422ea8229241f28a3d26d576f826ecb35c4f54a6c122e54b4bb75
     docs/prototype-contract.md: 777eead1c95e8a301c497f207dc97e5aa92b4811ce59ded0a1819c60bb302d7c
-    tests/test_prototype_contract.py: c2fb9ee886117f24804aab54f7f2e358d65829ad56443d9f27b1d12d3f44fc61
+    tests/test_prototype_contract.py: 48dc9a7ac1c767f212b8322ae31101360b8b207229bc36c1c81074c966bb30c9
     docs/walkthrough-scientific-review.md: 8eb7838e025b3039e35a297ef039a67b979a25699591baa5c7fd1abe0354f57d
-    scripts/audit_walkthrough_controls.py: c969457171e840feeb574777cfca1e296d078b968c5ac34345d09255e09d1a1c
+    scripts/audit_walkthrough_controls.py: d5a7ad90eb11b68197a5214a225de95c69d038715f88f031dd9ef763a83701e9
     tests/test_walkthrough_audit.py: ad0832e52cb535ceb1d7770b9de0f1cf9f3f4303f38b519f9e4a3433ff6486af
     scripts/generate_benchmark_index.py: 04967ac1fc39261144ecbe33e24b994fb2e552cbb70ae17c5737f96fa16bdb80
     scripts/generate_catalog_explorer.py: 1387f458e5541b8a13fd3bb5dfee5a2efe4d125feb7a0a311bb3cbb2b623b722
@@ -144,13 +154,34 @@ integrated:
     explorer/messages.yaml: 9632166ec3ecec64ccdef4d67aa2991c4737091ac784adb169a8fd01b09f3808
     tests/corpus_browser.cjs: 8e20c6208d724c0d0785f399f3b1a98cde242e521c3f4b6e77c5e44a07985a87
     tests/test_explorer_publication.py: f27fe4673ab4d9efc3350c1b1432b594e77770a567c5fd96fbde3d8a29d114a7
-    tests/test_explorer_prototype.py: c827a79660e6e2684b6a9a5ff6df0fafb1ad85081f637f730c5f96d9605c2350
+    tests/test_explorer_prototype.py: 0e792eba13fb14ac316244ef04f9c05ac6145d3e3b63e623c62f7065060b5019
     explorer/progress.js: 74df93800797daafe2ef24952f09f8699e5a9577ad0b8a31b1c352c37b49e897
     explorer/style.css: 6d5c96867b6dc92bca144fbb63da0914b563cf63942473fe6cc5b584de372f9d
     explorer/template.html: b50823801262830ff93f6cec24b316f2383745cd503c2d57803bd3dc286b3a63
     docs/benchmark-progress.md: fdea8237005a11f288137e425672c6662dd70cc575e2612c07c799d39cd42801
     tests/test_explorer_progress.py: 37468d0f57aff42b4fce597ba0d1ad208b4579dc504037fa88b21c82b066a9e9
     tests/progress_browser.cjs: ed5cbcf2d879e8e2d2da477d47ff5a4b8c6fc96b3788bb6b7903a5e286680abd
+    benchmarks/evaluation/fixtures/rca-investigation/investigation.csv: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
+    benchmarks/synthetic/interface-v0/corpus-manifest.yaml: 547e839e94e092caaa3d9fb4edbbc3152a0576f7e0859b42e120198a3f75de91
+    benchmarks/synthetic/interface-v0/oracle/reference-manifest.yaml: 38379fd7bbbb68e04b9e6064150860ff02f4b66be40a64758449815f8bfd3dbc
+    benchmarks/synthetic/prototype-v1/plots/availability.svg: 92dead730c798e0b9322d4916301e50093cad06e380b0a8bfc243e2d1c8e146c
+    benchmarks/synthetic/prototype-v1/plots/feed-titer-by-arm.svg: dc86608775bd2efa18637c91bcd701fd6f358743b912b90a5e3e53996adab3cb
+    benchmarks/synthetic/prototype-v1/plots/feed-trajectories.svg: 119eb1eeb10b3aac7234a088799266819beaab1948e9e976c53a4996baf661e1
+    benchmarks/synthetic/prototype-v1/plots/media-excursion.svg: d542d2bee299399c3d8555a7cc9ddcd2be9477daba5ecbabe304145534fc3c34
+    docs/acceptance-matrix-203-204.md: b0e2d177c60fa3fde057484b78394137502912f7984ddd394caa651017c7b81a
+    docs/evaluation-contract.md: 09fee34999b7550bc61e365cf829be49a046b00715013a99049b959d4a159406
+    docs/prototype-v1.md: 3c871c0972e5bc29a342bc5c3f6b3cc7221bd50de9accaadc9d2328da90bfb15
+    schemas/corpus/evaluation-template.schema.json: cf5c3ce26e693f979b54ae095633e433b778227bb8dde3bab0ff32f3c464c241
+    schemas/corpus/reference-manifest.schema.json: 9f4422fa35aee79a97207ec290afe19ffd081f6569c1b784ce9154db6e38d29e
+    scripts/certify_non_identifiability.py: 15f67111fdbe1dec394d8e9f2528a9d7e1c0637fbd9352667e030357bedeea5d
+    scripts/execution_plan.py: 659f2f70dbffe2928af74a67447a5d8f9b1abfa2f3ce768de2ffdfc5b080a8c9
+    scripts/generate_control_fixtures.py: 7ad49c5ecef133986fae767f93b9b4005c1651614b72517e8db0846ff6c21111
+    scripts/validate_evaluation_contract.py: 43694350cf37b2a360c9f190e144da15dfc20cd49c7f26cb096d5bc63db2bfef
+    tests/test_control_fixtures.py: 1a1d94912a22b9022fdaa92f4ff7c2eadcec1cef9003fab6db68e5cb29f683bd
+    tests/test_evaluation_contract.py: 9b19923f868fd610be2389799a185b047f368c57c07a8681599d36116ec179fb
+    tests/test_prototype.py: fc956326392e0a605bec24157c45e0ae8634bddb6edde80892177c82ea964509
+    benchmarks/synthetic/entity-design-v1/budget.yaml: 269f32bf52598423b2a74414ef5c367e5d48d2adf9d77e329408adb524854ce6
+    benchmarks/execution/coverage.csv: 0e765e620a9d3b87bb839898d2e382da2378f298ca44401a6155d82afbb2c9f1
 
 # Original scientific audit. The immutable findings below apply only to this snapshot.
 baseline:
@@ -216,37 +247,26 @@ correction:
 parallel_evidence:
   repair_203:
     pr: 241
-    status: core-accepted-final-revision-pending
-    assessment: https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411
-    disposition: https://github.com/lewiscelllabs/bioprocess-sq/issues/203#issuecomment-7663013991
-    final_revision: null
+    status: verified-merged-closed
+    assessment: https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7664460228
+    disposition: https://github.com/lewiscelllabs/bioprocess-sq/issues/203#issuecomment-7664463826
+    final_revision: c442ca532b8593f2122c257cde8b2e7450a1cb94
+    merged_revision: 6da6531156a6dc0cc10466c5c687445e45a794c8
+    superseded_hold: https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411
+    remaining: []
+    day3_inputs_identical: false
+    upstream_scale_prose: false
+    permitted_data_cases: 2
+    rubric_refusals: 1
     rca: accepted-rubric-insufficiency-only
     withheld_cell_challenges_226: 112
     forecast: conditional-individual-point-recovery
     changed_targets: 40
     minimax_rmse_lower_bound_mM: 0.41947
     partial_correctness: {feed: 2, rca: 2}
-    remaining: [upstream-prose, forecast-witness, scope-and-summaries]
-    commit: c04e3b9f6ef19a5412665a6c94035b7491262b08
-    tree: 28585044d3a62e2d60aab0fce3a97512e398c106
     retained_rows: 4
     unchanged_cells: 36
     trial_timing_invariant: true
-    day3_positive_control_rejected_by_witness: false
-    upstream_scale_prose: true
-    explorer_input_digest: a875cb9c1000f3a2cd62dfd1f0d89295bc5340b8204b64a400ebad3dba2580e0
-    sha256:
-      scripts/certify_non_identifiability.py: 32c8da24dafe9d0b6c89f9e5d0fc55ebd1524243c93bf70d25c945216ff70d5b
-      scripts/run_template_pilot.py: 52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41
-      scripts/audit_walkthrough_controls.py: 997d10b8f18363f92feecc2d225ca0f2f9f3705a42d5cd5f4cd0ef255ad424f5
-      benchmarks/evaluation/references.yaml: 87db32b5d491cacfa1d8c2257d5da6ea05c743c5fcd7653388a5338f0c7ee73e
-      benchmarks/evaluation/templates.yaml: 2fbaeb086360fd6f1b8f5768879b14ad0da3d68b0ed61937446a39590334c0b4
-      benchmarks/evaluation/fixtures/rca-investigation/investigation.csv: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
-      scripts/explorer_prototype.py: e8d597126f584d7e3e2af340436cb9cf36027a7df332db3aee7f4a212e10149b
-      scripts/explorer_execution.py: 32c3c562c5a3b6d90f09f8e7fe1b2b2c5078a2b9907738b12ed9cbc7088875c0
-      scripts/evaluation_contract.py: 3304025f629afe7b1276a21fc1e5737153e0ffd0eb8d86b9666b1a8261147d5e
-      benchmarks/execution/inputs.json: 25083e49f7137df58236647a9af40e6f20a1425bc2123b1721329090cf2f9ca8
-      benchmarks/execution/execution.json: d21dddb5a0557a3e2b8bfff5438fe78754d9b31a5466e343c44d285e2f970960
   walkthroughs_226:
     commit: e46c174ad26a0e2d1d530c511e74b4df27ad02cb
     path: scripts/review_walkthroughs_226.py
@@ -307,6 +327,7 @@ parallel_evidence:
     prototype_m4_qualified: 0
     focused_tests: 65
     browser_files: 511
+  # Historical checks on the pre-correction combination only.
   local_compatibility:
     # Temporary tree only. Merge #241 into #243, retaining #243 CHANGELOG.md.
     tree: b65d7898a87d8b1796bd6deb30c592fa58e83fc9
