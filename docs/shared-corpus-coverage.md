@@ -2,8 +2,8 @@
 
 Design version **0.2.0** covers the complete V1 portfolio pinned in the
 [shared corpus interfaces](corpus-interfaces.md) at [`95b6d11`](https://github.com/lewiscelllabs/bioprocess-sq/tree/95b6d11cb7ebdc3f0b9634b53038e535495b6dfe/catalog).
-The [SQI study matrix](../benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv)
-and [study, control and reference definitions](../benchmarks/synthetic/coverage-v1/studies.yaml)
+The [SQI study matrix](../benchmarks/synthetic/coverage/sqi-study-coverage.csv)
+and [study, control and reference definitions](../benchmarks/synthetic/coverage/studies.yaml)
 are the versioned design inputs for #55 and #204. Later V2M2 admissions do not enter V1.
 
 ## Recovery and accounting

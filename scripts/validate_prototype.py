@@ -33,7 +33,7 @@ except ImportError:  # Direct script invocation
     from prototype_contract import audit
     from validate_corpus_interfaces import ROOT, build_registry, load_yaml, validator_for
 
-PROTOTYPE = ROOT / "benchmarks/synthetic/prototype-v1"
+PROTOTYPE = ROOT / "benchmarks/synthetic/prototype"
 REQUIRED_PATHWAY_KINDS = {
     "equivalent_representation",
     "independent_measurement",
@@ -257,7 +257,7 @@ def public_summary() -> dict:
 
     prototype_instances = sorted({
         binding["instance"] for binding in documents["templates.yaml"]["bindings"]
-        if str(binding.get("dataset_ref", "")).startswith("benchmarks/synthetic/prototype-v1")
+        if Path(binding.get("dataset_ref", "")).parent == PROTOTYPE.relative_to(ROOT) / "analyst"
     })
     return {
         "projection_version": "0.1.0",

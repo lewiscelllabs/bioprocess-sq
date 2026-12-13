@@ -3,7 +3,8 @@ import json
 
 from benchmark_evidence import checksum
 from execution_evidence import (
-    REPORT_SHA, SCIENCE_SHA, environment_changed, results_match, science_checksum, science_content,
+    REPORT_SHA, SCIENCE_SHA, current_inputs, environment_changed, inputs_match,
+    results_match, science_checksum, science_content,
 )
 from execution_plan import REPORT, ROOT
 from run_evaluations import run
@@ -12,6 +13,7 @@ from run_evaluations import run
 def compare(saved, fresh):
     expected = science_content(saved)
     actual = science_content(fresh)
+    expected["files"] = current_inputs(expected["files"])
     expected_records = expected.pop("records")
     actual_records = actual.pop("records")
     if expected != actual or len(expected_records) != len(actual_records):
@@ -31,7 +33,7 @@ def main():
     saved = json.loads(REPORT.read_bytes())
     if science_checksum(saved) != SCIENCE_SHA:
         raise SystemExit("Reviewed execution report has an unexpected scientific checksum")
-    if any(not (ROOT / p).is_file() or checksum(ROOT / p) != h for p, h in saved["files"].items()):
+    if not inputs_match(ROOT, saved["files"]):
         raise SystemExit("Execution inputs changed since the reviewed report")
     fresh = run()
     try:

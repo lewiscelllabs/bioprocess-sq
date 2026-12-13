@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW = ROOT / "docs/design-review-v1"
+REVIEW = ROOT / "docs/design-review"
 REPORT = yaml.safe_load((REVIEW / "manifest.yaml").read_text(encoding="utf-8"))
 BASE = REPORT["baseline"]
 PILOT = "benchmarks/synthetic/prototype-v1/analyst/"

@@ -128,7 +128,7 @@ for the pilot.
 
 ## Integrated design prototype
 
-`synthetic/prototype-v1/` holds the small integrated multimodal prototype for
+`synthetic/prototype/` holds the small integrated multimodal prototype for
 [#204](https://github.com/lewiscelllabs/bioprocess-sq/issues/204), which also completes
 the manual-checkpoint criterion of
 [#203](https://github.com/lewiscelllabs/bioprocess-sq/issues/203). It carries a
@@ -136,7 +136,7 @@ randomized intervention cohort, an observational cohort used as a negative contr
 a MEDIA excursion for root-cause analysis, with analyst, oracle and plot views kept
 separate. Regenerate it with `python scripts/generate_prototype.py` and check it with
 `python scripts/validate_prototype.py`. See
-[the prototype design note](../docs/prototype-v1.md) for the walkthroughs, assumptions
+[the prototype design note](../docs/prototype.md) for the walkthroughs, assumptions
 and limitations, and [the acceptance matrix](../docs/acceptance-matrix-203-204.md) for
 criterion-by-criterion status. Nothing in the prototype has been scientifically
 accepted; maintainer design acceptance is outstanding.

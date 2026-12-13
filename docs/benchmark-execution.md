@@ -4,7 +4,7 @@ This is the small-fixture runner for [#33](https://github.com/lewiscelllabs/biop
 It consumes the [0.3.0 contract](evaluation-contract.md) at #221 plus
 [additional bindings](../benchmarks/execution/templates.yaml) and
 [references](../benchmarks/execution/references.yaml) in the same format.
-The shared registry also supports the [#204 prototype](prototype-v1.md).
+The shared registry also supports the [#204 prototype](prototype.md).
 After #225, `run_template_pilot.py` runs the original nine shared contexts
 plus four intervention and RCA walkthroughs. This runner explicitly selects
 the original nine and six #33 contexts. The coverage table below is scoped
@@ -14,7 +14,7 @@ prototype walkthroughs.
 The [execution record](../benchmarks/execution/execution.json) has its own
 [schema](../schemas/execution.schema.json), version 1.0.0. All records are synthetic.
 V1 uses AI-assisted scientific critique and maintainer design acceptance.
-Acceptance of this design is pending. Formal human SME adjudication is deferred to V2.
+The maintainer accepted the scoped design in #55. Formal human SME adjudication is deferred to V2.
 
 ## Reproduce
 
@@ -39,7 +39,12 @@ node tests/catalog_explorer_browser.cjs /tmp/m3/index.html
 ```
 
 The optional exact replay command, `python scripts/run_evaluations.py --check`,
-also requires the recorded runtime and identical numerical output bytes.
+is for an isolated checkout of the review revision at
+`6da6531156a6dc0cc10466c5c687445e45a794c8`. It also requires the recorded
+runtime and identical numerical output bytes. The current checkout uses the
+[stable paths](stable-artifact-paths.md) for new local replay candidates.
+The portable comparison requires the exact migrated input file checksums
+before it compares the manifests and results with the original report.
 The reviewed #241 run records Linux x86-64, CPython 3.12.3, NumPy 2.5.5,
 PyYAML 6.0.3, jsonschema 4.26.0 and referencing 0.37.0. See the report's
 `environment` field for the recorded worker settings. BLAS builds and CPU

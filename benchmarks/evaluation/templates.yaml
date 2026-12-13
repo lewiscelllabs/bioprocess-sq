@@ -566,7 +566,7 @@ bindings:
   template: randomized-interval-contrast
   template_version: 1.0.0
   reference: REF-feed-ate-randomized
-  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv
+  dataset_ref: benchmarks/synthetic/prototype/analyst/feed-runs.csv
   parameters:
     unit_key: run
     arm_column: arm
@@ -587,7 +587,7 @@ bindings:
   template: randomized-interval-contrast
   template_version: 1.0.0
   reference: REF-feed-ate-observational
-  dataset_ref: benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv
+  dataset_ref: benchmarks/synthetic/prototype/analyst/feed-obs-runs.csv
   parameters:
     unit_key: run
     arm_column: arm

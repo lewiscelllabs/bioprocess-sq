@@ -12,7 +12,7 @@ from evaluation_contract import public_projection
 from explorer_corpus import MAX_BYTES, compare_portfolio
 from frozen_portfolio import frozen_records
 
-BASE = Path("benchmarks/synthetic/prototype-v1")
+BASE = Path("benchmarks/synthetic/prototype")
 TEMPLATES = "benchmarks/evaluation/templates.yaml"
 REFERENCES = "benchmarks/evaluation/references.yaml"
 RESULTS = "benchmarks/template_pilot_results.json"
@@ -39,11 +39,15 @@ REVISIONS = {
     # report hashes. #227 owns this allowlist and the Explorer-side disclosure work.
     "6459686b2e3fccf34cd1501a9761eb4151494490cc485ca2983e5d65ca63b296": "corrected",
 }
+# Exact #238 path-only successor of the #241 input set. Keep the reviewed
+# revision in the projection so existing evidence links retain their identity.
+MIGRATED_REVISION = "9062cbafd6ef37ec306311ce4c50035884164d0703cefa7657d11a3a80a08d5f"
+REVIEWED_REVISION = "6459686b2e3fccf34cd1501a9761eb4151494490cc485ca2983e5d65ca63b296"
 FILES = (BASE / "manifest.yaml", BASE / "protocol.yaml", TEMPLATES, REFERENCES, RESULTS,
          "scripts/evaluation_contract.py", "scripts/evaluation_templates.py",
          "scripts/evaluation_fixtures.py", "scripts/run_template_pilot.py",
          "scripts/generate_prototype.py", "scripts/check_corpus_mechanisms.py",
-         "benchmarks/synthetic/mechanism-design-v1/parameters.yaml")
+         "benchmarks/synthetic/mechanism-design/parameters.yaml")
 COHORTS = {"feed-runs.csv": "FEED", "feed-obs-runs.csv": "FEED_OBS", "media-runs.csv": "MEDIA"}
 
 
@@ -88,6 +92,8 @@ def build_prototype(root, catalog):
     stale = {"version": 1, "state": "stale"}
     try:
         digest = revision(root)
+        if digest == MIGRATED_REVISION:
+            digest = REVIEWED_REVISION
         if digest not in REVISIONS:
             return stale
         manifest = safe_load((root / BASE / "manifest.yaml").read_bytes())

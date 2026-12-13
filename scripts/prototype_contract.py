@@ -14,8 +14,8 @@ if __package__:
 from validate_corpus_interfaces import ROOT, load_yaml
 from validate_multimodal_entities import EXAMPLE, validate_entities, validate_register
 
-PILOT = ROOT / "benchmarks/synthetic/prototype-v1"
-PARAMETERS = ROOT / "benchmarks/synthetic/mechanism-design-v1/parameters.yaml"
+PILOT = ROOT / "benchmarks/synthetic/prototype"
+PARAMETERS = ROOT / "benchmarks/synthetic/mechanism-design/parameters.yaml"
 RUNS = ("FC1-R01", "FC2-R06")
 # Common to both arms. Do not project the arm-revealing h24 snapshot.
 READS = {

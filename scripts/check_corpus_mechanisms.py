@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-DESIGN = Path(__file__).resolve().parents[1] / "benchmarks/synthetic/mechanism-design-v1"
+DESIGN = Path(__file__).resolve().parents[1] / "benchmarks/synthetic/mechanism-design"
 
 
 def read_design(filename):
