@@ -100,7 +100,10 @@ outcome-based shortcuts have been excluded.
 
 After #240, the current audit requires an available aggregate-only forecast
 entry. It rejects preview keys (even empty ones), row metadata and derived
-column statistics. Run it from the current repository root with
+column statistics. It also reports `paired_scale_prose` when a reference
+pairs an uncertainty magnitude with a percentage of the effect in its
+property prose. This targeted check cannot certify all free text.
+Run it from the current repository root with
 `python scripts/audit_walkthrough_controls.py`. To reproduce the historical
 preview finding below, use the [original audit at review 1.2](https://github.com/lewiscelllabs/bioprocess-sq/blob/5367ef45340a34b37df5128892d12207c295a798/scripts/audit_walkthrough_controls.py)
 with the pinned historical evidence.
