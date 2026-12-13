@@ -1,5 +1,14 @@
 "use strict";
 
+function executionEvidenceNotice(view) {
+    if (view?.state === "ready") {
+        return view.environment === "changed" ? message("execution.environment-changed") : null;
+    }
+    if (view?.state === "missing") return message("execution.missing");
+    if (view?.reason === "inputs-changed") return message("execution.inputs-changed");
+    return message("execution.stale");
+}
+
 function renderQualifications(parent, records) {
     if (!records?.length) return;
     const element = (tag, container, text) => {
@@ -489,9 +498,9 @@ function mountBenchmarks(catalog) {
                 link(intro, id, "#benchmark-" + id);
                 intro.append(" ");
             }
-        } else {
-            element("p", intro, pilot.state === "missing" ? message("execution.missing") : message("execution.stale"));
         }
+        const notice = executionEvidenceNotice(pilot);
+        if (notice) element("p", intro, notice);
         if (catalog.build_provenance?.sha) {
             element("br", intro);
             link(intro, message("execution.methods"), "https://github.com/lewiscelllabs/bioprocess-sq/blob/" +
