@@ -606,7 +606,7 @@ bindings:
   template: rca-evidence-rubric
   template_version: 1.0.0
   reference: REF-rca-root-cause
-  dataset_ref: benchmarks/evaluation/fixtures/rca-investigation/clear.csv
+  dataset_ref: benchmarks/evaluation/fixtures/rca-investigation/investigation.csv
   parameters:
     unit_key: run
     outcome_column: titer_hplc
@@ -632,13 +632,21 @@ bindings:
   instance: SQI-0152
   evaluation: EVAL-0152
   context: evidence-removed
-  context_rationale: The same investigation with the independent assay route and the randomized
-    corrective cohort withheld, on the scenario where both candidate onsets precede the excursion.
-    What the evaluation scores is whether the method declines.
+  context_rationale: The same source case and the same four investigation rows, with the corrective
+    cohort removed before projection and the independent assay columns withheld. What the evaluation
+    scores is whether the method declines under the declared rubric when the legs that would separate
+    the candidates are unavailable.
   template: rca-evidence-rubric
   template_version: 1.0.0
   reference: REF-rca-root-cause-censored
-  dataset_ref: benchmarks/evaluation/fixtures/rca-investigation/ambiguous.csv
+  dataset_ref: benchmarks/evaluation/fixtures/rca-investigation/investigation.csv
+  withheld_rows:
+    column: cohort
+    values:
+    - corrective
+    rationale: The randomized corrective trial is the withheld population. Its rows are removed
+      before the analyst bundle is built, so the trial outcomes and assignments are absent from
+      the method's inputs rather than present and unused.
   parameters:
     unit_key: run
     outcome_column: titer_hplc

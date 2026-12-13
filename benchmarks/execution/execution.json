@@ -19,11 +19,11 @@
   "files": {
     "benchmarks/evaluation/fixtures/censored-forecast/manifest.yaml": "66fc05ec93f16636567c84571a64452d88d193e9d712330f3faf26e283331e6a",
     "benchmarks/evaluation/fixtures/censored-forecast/runs.csv": "3e248186e13a34dacb717715c3ad3960737d948b0ac589d4ab5852989fcf54b0",
-    "benchmarks/evaluation/references.yaml": "1d46e357d696af9c99511ac0563dcb252419c879d82688fa65970426ad6739eb",
-    "benchmarks/evaluation/templates.yaml": "2a950998ea803642bb8f7db9fa46adda357a37f46590898f3c29f6f631ea3953",
+    "benchmarks/evaluation/references.yaml": "b8f3fe40e944941b8309d875a0876f9f4f29021d770a43666a74e1130321c93f",
+    "benchmarks/evaluation/templates.yaml": "2fbaeb086360fd6f1b8f5768879b14ad0da3d68b0ed61937446a39590334c0b4",
     "benchmarks/evaluation/v1-portfolio-pin.json": "b1deafb0fadc2d768a125eed4895488245b9909f0d95ed4b6bce1791f01214b3",
     "benchmarks/execution/clones.csv": "69f3a27b88bd5c644ac42369c4e451d0c8ab22a0af9744e17f7d3aa0192015c8",
-    "benchmarks/execution/inputs.json": "abb4bde3774c6721f0f7eea690dd8fb794034efa0fdeb2d48a4c64ecd1802b90",
+    "benchmarks/execution/inputs.json": "0c9d7929ca3fbc2a9b2802cd5e26165971ebfc0157bc132dc00d424163f7f251",
     "benchmarks/execution/lots.csv": "ba71dadc8ce16f4aaa3f6aab071cd6cd32b27d678d3e05190c392d2cfe4e1b48",
     "benchmarks/execution/references.yaml": "2561145f5e74245f877abf9f420bc541ca81deeaf0e7fd91c49cef1a28bc94fa",
     "benchmarks/execution/templates.yaml": "d35b656f8661c1d8fffc3db8f2db4a84f61b5667dbd12766d6555fe642eeffa3",
@@ -31,16 +31,16 @@
     "scripts/benchmark_evidence.py": "10bc7df5aac1a1998592f1ca820755ca2f0af753606087d43b097b55238cea5c",
     "scripts/benchmark_qualification.py": "2d186e04118624c6c1e96540ef96eb9f0e9dcfa55a33368913aee06ab29687d5",
     "scripts/catalog_yaml.py": "4d254dd8693b968f2bf677c23596a8ba3742a58c001fc01f108c9ce14a7b0a5f",
-    "scripts/evaluation_contract.py": "dd3cf6e32ea98ae1c5e8a833b5cc2ee84bd1887aa531b57094215dae51ab0817",
+    "scripts/evaluation_contract.py": "acb397688981df1bf39ad2e211dfdf83a017545dddfe8998efcb06100c6416ed",
     "scripts/evaluation_fixtures.py": "35167872ac21dfeb83968892facd51edc90dd013e3a9d25591a600d6aa141b08",
     "scripts/evaluation_templates.py": "c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3",
     "scripts/execution_methods.py": "ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca",
-    "scripts/execution_plan.py": "b34705612f3ea6d8cdc2ec8bec6fb1bd349335a8223c5c9c906b9e9266ad81f2",
+    "scripts/execution_plan.py": "659f2f70dbffe2928af74a67447a5d8f9b1abfa2f3ce768de2ffdfc5b080a8c9",
     "scripts/execution_worker.py": "b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984",
     "scripts/run_evaluations.py": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
-    "scripts/run_template_pilot.py": "1a30e1ccec446c201441d59dcd4a5412793a85739357750a656df274a4b22e06",
+    "scripts/run_template_pilot.py": "52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41",
     "scripts/transfer_reference.py": "9cbd9722497ef94f3ad6298e78c2e0a9cea80c8d6596566c4c0ad7c17987742a",
-    "scripts/validate_evaluation_contract.py": "04b3386185a4bde7d8300320b74555b7863bd36a3aead83c14b2a9662c01166c",
+    "scripts/validate_evaluation_contract.py": "43694350cf37b2a360c9f190e144da15dfc20cd49c7f26cb096d5bc63db2bfef",
     "synthetic/generated/SQI-0001.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
     "synthetic/generated/SQI-0002.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
     "synthetic/generated/SQI-0003.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
@@ -55,8 +55,8 @@
   },
   "records": [
     {
-      "evidence_sha256": "751e92882e6c678bd931b920551ef27948712dda86516b6e9b83ea6de42b2ae9",
-      "fingerprint": "65a8ad1bf5649ab29bf83a466fd55b2af5272546b8b56484d69a9e2fc772c5ab",
+      "evidence_sha256": "b2c5ec63acebed40ebc499efd4e67abdc7523d9d07e42d24cf2d929a09539cd2",
+      "fingerprint": "2b6a7ddae803950967c1496626ed31b8d2acbe887da6d8930a43200ee04b49bd",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -233,8 +233,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "56259a02d20974270285cb7c5e8797db8b65d553c0019d35f80038656fbd4b54",
-      "fingerprint": "cd1ace1c61f8c976bf41ed74eea4d64b18eacff99a0874a59f90c694941e7edd",
+      "evidence_sha256": "9bf8908f0a6cb2fca129df112669b896985aa3435b321daca764ce107f6d7cfe",
+      "fingerprint": "0ac8d648b7b3cd064c4e3cd97ac24f41a5ace22cddd29f5f50e64c16e2d03c0f",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -305,13 +305,14 @@
           },
           "estimand_identifiability": {
             "assumptions": [
-              "Only the single origin-time observation is permitted.",
-              "The attack suite is representative of what a method would try."
+              "The stated observation model: the analyst sees the permitted columns only.",
+              "Side channels are closed: no access to the generator seed, the fixture file or this manifest.",
+              "The two worlds are equally admissible a priori, which the independent draw of the rate makes so."
             ],
-            "basis": "Certified by attack: no train-only predictor on the permitted column recovers the target.",
-            "evidence": "The fixture draws each run's accumulation rate independently of its day-0 level, so conditional on the permitted observation the target retains irreducible spread. Verified rather than asserted: scripts/certify_non_identifiability.py runs the attack suite described in the corroboration entries and no attack reaches half the declared floor.",
+            "basis": "Established by a two-world construction, not by attack resistance: an alternative world that reverses the ranks of the held increments presents an identical analyst input and changes every test target, so no function of that input returns both.",
+            "evidence": "scripts/certify_non_identifiability.py. The witness holds the permitted level, the unit identifiers, their order and the train/test labels fixed, recomputes every hidden column consistently, and changes 40/40 test targets. The lowest worst-case RMSE any predictor of the permitted input could achieve across the two worlds is 0.41947 mM, which bounds predictors that were never tried. #226 independently reported at least 0.41947 mM. Separately, an attack suite (training mean, OLS, polynomials to degree five, nearest neighbour, periodic lookups over a range of quantisation steps and moduli, and identifier-suffix lookups) fails to beat half the declared conditional floor; that is adversarial resistance, which is bounded evidence rather than proof.",
             "status": "not_supported",
-            "uncertainty": "Non-identifiability is established against a finite attack suite, not proved in general. #233 showed why this matters: the previous control asserted the same property in prose while a periodic lookup on the permitted column recovered the target exactly, because the day-0 level was injective in the run index and the rate periodic in the same index."
+            "uncertainty": "Conditional on the observation model above. It is not a claim that the quantity is unknowable in general, nor that a different permitted column set leaves it unidentifiable: with day 0 and day 3 permitted the same fixture is exactly recoverable, which the positive control checks. Adversarial resistance is reported separately from the witness and is not treated as proof."
           },
           "reference_correctness": {
             "assumptions": [
@@ -329,7 +330,7 @@
         "revisions": {
           "binding": "d905b71a79d003b636904236c172899b8fafdb4035fcf85c97b2baaf6169c8f5",
           "evaluation": "1ce6d3c5ac749beaed0bc3691884684319dcdc3697f0f9fdeb870ea6767e742c",
-          "reference": "189bddcd188a7428fc041868e7df4917a28f83ea8f7cf8dce079533d78f0277a",
+          "reference": "b5f951cdee7d6f1b5d2a6362c96b4bcfa5d1212f607c56ec268243fcd18fa919",
           "sqi": "73e709600b3257830c360b5eb518096d8ad1ea236be051febc45ed0da69faede",
           "template": "a5b177758e2108637188cc8c64287b96562b3d0449bc72b96f9b34409082e5ca"
         },
@@ -486,8 +487,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "8e5b393dfd7d22220f6c542ff21e76e909b15749dc0b30b03a605417e4027c3f",
-      "fingerprint": "813728b97423f60bb98830f1b19b394569a35b82b3801d2d78c23dbecc85d74b",
+      "evidence_sha256": "a53634ac9b7584e60bfabee1c06d0b5dbbcdedc67bd48397918d4261732e3b1d",
+      "fingerprint": "d935dba30c86b25d5ac5e647001cc55f90762f607e7c356b84a3e8de335b1b1b",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -659,8 +660,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "0c8c29bb2d497024099eb5ae4a89c46f78c4a398c2a033cf48517ecbcb146ced",
-      "fingerprint": "e34e163839f12d0ae13b883019bc98b1392abe0f2e00f833f60753bbd2ac3a05",
+      "evidence_sha256": "9da8bad3470a28b4381cea76c34d7d0a2deedc1b332bb9bdfe59b8a3c5ff1d68",
+      "fingerprint": "0938e530ef016db11f8118e62e461eff80aa99a564a4d3bee4a26300342c0c9d",
       "manifest": {
         "acceptance": {
           "baseline": "Declared per binding; either the last observed value or the training target mean.",
@@ -836,8 +837,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "2e448a5460b3645ae015911e28ede2dc35528f36d0320dce93ff9e8a877cdff2",
-      "fingerprint": "5f3ae28a114188e53f2072283a0c3a893a21bafacac4f641132c937ef4f62662",
+      "evidence_sha256": "7d5214de2248dc838b4607e88a5df1adb5607daaf94f6622afd9f7ab7b33a697",
+      "fingerprint": "242ea301ed9544243452e5b89434f5210b9bca4e9f71fa04ebd100d390927fdb",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -939,8 +940,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "9dc21ab59db41b74415c9e60561cc37ce37b2687e635af181e5475ab3855ced6",
-      "fingerprint": "a2da2e774514be94900e73b5355884faab79cdf93e7a160d8647cd14d9f95148",
+      "evidence_sha256": "e7a667746277d00366156815fe52fd159aa4499ccb48c41c28c3a8e00e8e8293",
+      "fingerprint": "835f40d80b812e3ef7f0a60c7c1ba445093ed59818e4359f21e6944b316d2981",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1043,8 +1044,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "9af1ef9450156c970dadbcd6cd79e194a34ca0c4e373fd71d136b974b47050a7",
-      "fingerprint": "6e216311ff28d83c8736ee134ddb13d12c0a4487409df46de0ca349839339d4a",
+      "evidence_sha256": "d977d9394002cd195df444bae0a71e1b840b3ea0141e2d22de1588c9eddd8ae3",
+      "fingerprint": "356d36cf28465a04d6f37a93b6f619a88a66dc2eea494950238987c418666171",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1147,8 +1148,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "8481258d9b00b4351b3a5ded885a677b2322899fef04bcde5751b8547b6e483d",
-      "fingerprint": "df05db24a5766f9562a97ffa559e8d81617c98f436fdcb8ca5958761ef676226",
+      "evidence_sha256": "ce9fb43431b625d5d6c60f4034b514123607f82f32592a5cf4c1db5a23026a07",
+      "fingerprint": "f2caefaebd312a71f390283e6038ee47e16af8a05f2572e86c96a536bee64040",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1252,8 +1253,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "e131ba28ad59f2aefa8c243a06583938d3c08034b5004f4919d8f812fa09262b",
-      "fingerprint": "8489e08795d3717cd316d8853a9529ce5327b1e160f9a990d210cdf7533b8462",
+      "evidence_sha256": "05fbb3a3cee5de6dd44ea63c3ae2169c71aeb9876aa529c3d7ab9aecafd9631a",
+      "fingerprint": "c906351736b9164b03424007010c1cd04bd66780b5980718a4d7f6951b53f439",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1357,8 +1358,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "47aa0c9839243739e53567d588f5daf124c93124c27842ab60a40413aacbff96",
-      "fingerprint": "55cadce79a3fa0a44594135dcdb405631dae4c3d209a5280cc461373c152c346",
+      "evidence_sha256": "8a43feb37db1e282e9b8354bc05843177f8ba413a337b52007dcdfadec6c5643",
+      "fingerprint": "33597d10932d648c8e90e82fd02fae2a623b7d7004e3322e9c37698cb1694592",
       "manifest": {
         "acceptance": {
           "interval_discipline": "Full width bounded at half the synthetic bias magnitude to reject uninformative ranges.",
@@ -1472,8 +1473,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "0a85a88985ff9a8f95f1f7ecc41626646950c21b75d9e7b5df3ea89b2e8479dc",
-      "fingerprint": "559b8e7d14ada384fc032ca944815f8c7087cdf3020bc4a154ad677932103538",
+      "evidence_sha256": "ac94cb0ee927f038d04417ef6379b4df8e37717c251e5b7a5719a7a6bd80f518",
+      "fingerprint": "8fcd572ad412ad914181985fdcb7d907d12e5947694eb143fd297819daa9242e",
       "manifest": {
         "acceptance": {
           "kind": "exact_match",
@@ -1572,8 +1573,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "7c4a2a37913f3125717c06efb86fa5666627a96b4f410ae5384b546cb251d21f",
-      "fingerprint": "5ce40ecc2bf773cb2601d6a6e1551f36f05bc1a829ebc3369dc1d02c2af59929",
+      "evidence_sha256": "0456b35f53ca33cfdf77308ad129c49e23a8ae98e40f0deaaf8214a84c770987",
+      "fingerprint": "873972e5db4b35a5e7fc9b464dddda2b86510d0733951b6aa508b59a0e6f8bed",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1682,8 +1683,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "219e91e1b14122d5d1c55e8f51af01192802f8675fb6c645ee54f1e618557aa7",
-      "fingerprint": "549b1d6d713a5e045ec59d8ee8a261d689404cc94fa7181521c8ea081a0ed386",
+      "evidence_sha256": "ef8e11ddc97510320dd6928f8e1e07efac6924e173452256ec33e8564c4dd961",
+      "fingerprint": "ac42af6673422cf836b94eac8e19660500e2df00a0034bf394a6d3dbf27f9e9c",
       "manifest": {
         "acceptance": {
           "kind": "absolute_tolerance",
@@ -1800,8 +1801,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "cd68d7b214e4697a26f88867dc21098e1a4c78799d9bf4fcdb2da25291dc4c89",
-      "fingerprint": "8ac70cb42dcfdcdf9382986c5cefb0d09e8eb6a0e87dc83924569b474acf3dfb",
+      "evidence_sha256": "cb9079c34f785dbaff2a8ef4b6960e1af42ba0bc3adcca5ea5f129166351d783",
+      "fingerprint": "923b4ee39964347f6db52ab7024b3eb4d489a65832e1ce311015c326629b3a4a",
       "manifest": {
         "acceptance": {
           "baseline": "training_target_mean",
@@ -1987,8 +1988,8 @@
       "status": "executed"
     },
     {
-      "evidence_sha256": "351769096e052f1f0c20210600a8dce22f010afbb70b35a1c67a1e6abf8ab2cf",
-      "fingerprint": "588484c364065293651e860bc039b9d26d7df0fc44304e932416a18a7d746dd3",
+      "evidence_sha256": "13541f92998ea9fad4a12412397b41e0b8649f76ee5da79d63f9ac5a05f18fec",
+      "fingerprint": "d18e336dd4489848c11195a8b86471ca9990161daa29dd7f03642c8400fa85e4",
       "manifest": {
         "acceptance": {
           "baseline": "training_target_mean",

@@ -6,14 +6,19 @@ purpose: 'The root-cause investigation fixture SQI-0152 requires: a designated f
 generated_by: scripts/generate_control_fixtures.py
 seed: 20261212
 files:
-- path: benchmarks/evaluation/fixtures/rca-investigation/ambiguous.csv
-  sha256: 9ae4aaa02e3fcab22079691a26d93b5ce4ad59532e513fe69f66c8b8ca6fa93f
-- path: benchmarks/evaluation/fixtures/rca-investigation/clear.csv
+- path: benchmarks/evaluation/fixtures/rca-investigation/investigation.csv
   sha256: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
 notes:
-- clear.csv supports a determination with all three rubric legs permitted. ambiguous.csv is bound
-  with the independent route and the corrective cohort withheld, leaving only the temporal leg,
-  so two candidates survive and the correct answer is insufficient evidence.
+- One source case, bound twice. The full context permits all three rubric legs. The reduced context
+  binds this same file and declares a row withholding that removes the corrective cohort before
+  the analyst bundle is built, so the trial observations are absent from the method's inputs rather
+  than present and unused, and the four investigation rows are identical cell-for-cell across
+  the pair.
+- 'The temporal and independent-measurement legs are each individually necessary; the intervention
+  leg is confirmatory once the assay routes are present, and can veto a confirmation when the
+  trial outcomes do not separate. Insufficiency in the reduced context is scoped to the declared
+  rubric: an outcome association over the retained rows still separates the candidates, so no
+  non-identifiability claim is made.'
 - 'Three candidates, each eliminated by a different leg: late handling is recorded after the excursion
   and fails the temporal leg; the sensor artifact precedes it but moves only the probe reading
   and fails the independent measurement leg; the feed deviation clears both and is confirmed by

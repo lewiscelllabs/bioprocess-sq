@@ -276,11 +276,12 @@
           ]
         },
         "withholding": {
-          "description": "How the truth is kept from the analyst. unit_partition: some units are held out, so a leakage-safe split is required. field_omission: every unit is visible but a column is absent from the analyst view, which is view separation rather than partitioning. latent_parameter: the withheld quantity is a generator parameter that was never a column at all.",
+          "description": "How the truth is kept from the analyst. unit_partition: some units are held out, so a leakage-safe split is required. field_omission: every unit is visible but a column is absent from the analyst view, which is view separation rather than partitioning. latent_parameter: the withheld quantity is a generator parameter that was never a column at all. population_omission: a declared subset of rows is removed before the analyst bundle is built, so those observations are absent from the method's inputs rather than present and unused; distinct from unit_partition, which holds units back as a scored test set.",
           "enum": [
             "unit_partition",
             "field_omission",
-            "latent_parameter"
+            "latent_parameter",
+            "population_omission"
           ]
         },
         "oracle_artifact": {
@@ -307,11 +308,27 @@
           "type": "string",
           "minLength": 1,
           "description": "Identifier of the #32 qualification record that consumes this reference's three properties, when one exists. references.yaml is authoritative for the properties themselves; the qualification record is authoritative for the qualification decision and cites them."
+        },
+        "insufficiency_kind": {
+          "type": "string",
+          "enum": [
+            "non_identifiable",
+            "rubric_insufficient"
+          ],
+          "description": "Why insufficient_evidence is the expected outcome. non_identifiable: the estimand is not a function of the permitted data. rubric_insufficient: the evaluation's declared decision rule cannot reach a determination from the permitted evidence, while another analysis of the same inputs might. The two are not interchangeable and the weaker claim must not be reported as the stronger one."
+        },
+        "insufficiency_scope": {
+          "type": "string",
+          "enum": [
+            "permitted_data",
+            "declared_rubric"
+          ],
+          "description": "What the insufficiency is scoped to; must agree with insufficiency_kind."
         }
       },
       "allOf": [
         {
-          "comment": "A deliberately non-identifiable case must expect insufficient evidence and must not claim identifiability.",
+          "comment": "A case that expects insufficient evidence must say why. A non-identifiable case must not claim identifiability; a rubric-insufficient case must not claim non-identifiability either, since the limitation is in the decision rule.",
           "if": {
             "properties": {
               "deliberately_non_identifiable": {
@@ -326,6 +343,29 @@
             "properties": {
               "expected_result": {
                 "const": "insufficient_evidence"
+              }
+            },
+            "required": [
+              "insufficiency_kind"
+            ]
+          }
+        },
+        {
+          "comment": "A non-identifiable case asserts the estimand is not recoverable from permitted data.",
+          "if": {
+            "properties": {
+              "insufficiency_kind": {
+                "const": "non_identifiable"
+              }
+            },
+            "required": [
+              "insufficiency_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "insufficiency_scope": {
+                "const": "permitted_data"
               },
               "properties": {
                 "properties": {
@@ -336,6 +376,37 @@
                           "not_supported",
                           "partially_supported"
                         ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "comment": "A rubric-insufficient case makes no claim about identifiability from the permitted data, so it must not record a supported or refuted identifiability status.",
+          "if": {
+            "properties": {
+              "insufficiency_kind": {
+                "const": "rubric_insufficient"
+              }
+            },
+            "required": [
+              "insufficiency_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "insufficiency_scope": {
+                "const": "declared_rubric"
+              },
+              "properties": {
+                "properties": {
+                  "estimand_identifiability": {
+                    "properties": {
+                      "status": {
+                        "const": "not_applicable"
                       }
                     }
                   }

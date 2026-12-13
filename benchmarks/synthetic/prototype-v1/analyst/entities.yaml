@@ -54,8 +54,10 @@ tables:
       assignment_mechanism: observational
     MEDIA:
       experimental_unit: run
-      protocol: Blocked formulation comparison on same-product clones, carrying a preparation
-        deviation that drives a titer excursion in one block. Supplies the RCA case.
+      protocol: Blocked formulation comparison on same-product clones, with a titer excursion
+        confined to one preparation block and two recorded candidate explanations. No scored evaluation
+        binds these runs, because SQI-0152 requires temporal evidence and a randomized corrective
+        trial that this study does not carry.
       time_origin: inoculation
       assignment_mechanism: unspecified
   arms:

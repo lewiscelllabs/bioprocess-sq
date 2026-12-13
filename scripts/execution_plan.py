@@ -8,7 +8,7 @@ from benchmark_evidence import checksum
 from catalog_yaml import safe_load
 from evaluation_contract import ROOT, PIN_PATH, load_contracts, schema_errors, index_by_id
 from evaluation_fixtures import fixtures
-from run_template_pilot import build_analyst_bundle
+from run_template_pilot import build_analyst_bundle, withhold_rows
 from transfer_reference import scale_interaction
 import validate_evaluation_contract as contract
 
@@ -154,7 +154,9 @@ def prepare(binding, template, reference):
         if reference["id"] != "REF-transfer" or not math.isclose(
                 scale_interaction(rows), reference["value"], abs_tol=1e-12, rel_tol=0):
             raise ValueError("Independent reference mismatch")
-    bundle, withheld = build_analyst_bundle(binding, template, rows)
+    # Withheld populations are removed before projection, never filtered after it.
+    retained, _ = withhold_rows(binding, rows)
+    bundle, withheld = build_analyst_bundle(binding, template, retained)
     if template["scoring"] == "per_unit_rmse" and (
             not withheld or set(bundle.test_columns) != {key, *params["predictor_columns"]}
             or any(set(row) != set(bundle.test_columns) for row in bundle.test)):

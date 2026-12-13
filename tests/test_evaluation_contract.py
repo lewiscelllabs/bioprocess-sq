@@ -540,7 +540,9 @@ class AdversarialIsolationTest(unittest.TestCase):
         for binding in self.bindings:
             template = self.templates[binding["template"]]
             rows = run_template_pilot.read_rows(binding["dataset_ref"])
-            bundle, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+            retained, _ = run_template_pilot.withhold_rows(binding, rows)
+            bundle, withheld = run_template_pilot.build_analyst_bundle(
+                binding, template, retained)
             yield binding, template, rows, bundle, withheld
 
     def test_every_mapping_in_the_bundle_stays_within_the_permitted_columns(self):
@@ -633,7 +635,9 @@ class AdversarialIsolationTest(unittest.TestCase):
         binding = next(b for b in self.bindings if b["id"] == "BIND-0008-censored-origin")
         template = self.templates[binding["template"]]
         rows = run_template_pilot.read_rows(binding["dataset_ref"])
-        bundle, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+        retained, _ = run_template_pilot.withhold_rows(binding, rows)
+        bundle, withheld = run_template_pilot.build_analyst_bundle(
+            binding, template, retained)
 
         self.assertIn("day3_lactate", rows[0], "fixture should carry the column being excluded")
         self.assertNotIn("day3_lactate", binding["parameters"]["predictor_columns"])
@@ -730,7 +734,9 @@ class OutcomeSourceTest(unittest.TestCase):
         template = self.templates[binding["template"]]
         reference = self.references[binding["reference"]]
         rows = run_template_pilot.read_rows(binding["dataset_ref"])
-        _, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+        retained, _ = run_template_pilot.withhold_rows(binding, rows)
+        _, withheld = run_template_pilot.build_analyst_bundle(
+            binding, template, retained)
         return run_template_pilot.score(binding, template, reference, rows, withheld, result)
 
     def test_censored_origin_is_a_method_abstention(self):
@@ -746,7 +752,9 @@ class OutcomeSourceTest(unittest.TestCase):
         binding = self.bindings["BIND-0008-primary"]
         template = self.templates[binding["template"]]
         rows = run_template_pilot.read_rows(binding["dataset_ref"])
-        _, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+        retained, _ = run_template_pilot.withhold_rows(binding, rows)
+        _, withheld = run_template_pilot.build_analyst_bundle(
+            binding, template, retained)
         result = MethodResult(
             predictions={unit: value for unit, value in withheld.items()},
             training_residual_rmse=1.0,

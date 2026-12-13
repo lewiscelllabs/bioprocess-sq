@@ -19,10 +19,10 @@ property can be demonstrated and checked.
 ``rca-investigation``
     The fixture SQI-0152 actually requires: a designated failure preceded in time by a
     feed deviation, a rival sensor artifact, an independent assay route, and a
-    randomized corrective trial. Two scenarios are written. ``clear`` supports a
-    determination; ``ambiguous`` withholds the corrective trial and the independent
-    route and makes both candidate onsets precede the excursion, so the correct answer
-    is that the evidence is insufficient.
+    randomized corrective trial. A single source case is written. Both evaluation
+    contexts bind it; the reduced context declares a row withholding that removes the
+    corrective cohort, and withholds the independent assay columns, so that under the
+    declared rubric the remaining evidence does not isolate one candidate.
 
 Paths are stable and purpose-based per the convention in #235; versions and content
 checksums live in each fixture's manifest rather than in the directory name.
@@ -108,7 +108,7 @@ def build_censored_forecast() -> list[dict]:
     return rows
 
 
-def build_rca(scenario: str) -> list[dict]:
+def build_rca() -> list[dict]:
     """A transparent arithmetic RCA fixture with the four elements SQI-0152 names.
 
     Mechanism, in full:
@@ -124,15 +124,17 @@ def build_rca(scenario: str) -> list[dict]:
     * a third candidate, late handling, is recorded only at 36 h, after the excursion
       began, so the temporal leg is what rejects it.
 
-    Each leg therefore eliminates a different candidate, which is what makes all three
-    load-bearing rather than merely computed. The ``ambiguous`` scenario is the same
-    construction bound with the independent route and the corrective cohort withheld,
-    so only the temporal leg remains and two candidates survive.
+    One source case is written, not two. #228 and #226 found that shipping a second
+    independently drawn file made the pair differ in every titer and in half the trial
+    assignments, so the reduced context was not the same investigation. Both contexts
+    now bind this file, and the reduced one declares a row withholding that removes the
+    corrective cohort before the analyst bundle is built, leaving the four investigation
+    rows cell-for-cell identical across the pair.
 
     The corrective cohort is randomized: half the deviated runs receive the corrective
     action, and the outcome recovers only in those, which is the intervention contrast.
     """
-    rng = np.random.default_rng(SEED + (1 if scenario == "clear" else 2))
+    rng = np.random.default_rng(SEED + 1)
     rows: list[dict] = []
 
     def emit(run, cohort, deviation, artifact, corrected, *, failure=False, late=False):
@@ -141,7 +143,11 @@ def build_rca(scenario: str) -> list[dict]:
         # The artifact precedes the excursion in both scenarios, so the temporal leg
         # never rejects it and the independent-measurement leg has to. A third
         # candidate, recorded only after the excursion began, is what the temporal leg
-        # rejects. Each leg therefore eliminates a different candidate.
+        # rejects. Each leg therefore eliminates a different candidate, though only the
+        # temporal and independent-measurement legs are individually necessary: with the
+        # assay routes present those two already isolate one candidate, so the
+        # intervention leg confirms rather than decides. #226 corrected the stronger
+        # claim; tests pin all three statements.
         artifact_hour = 20.0 if artifact else ""
         late_hour = 36.0 if late else ""
         titer = 3.0 - (0.60 if deviation and not corrected else 0.0)
@@ -256,18 +262,25 @@ def generate() -> dict:
         yaml.safe_dump(censored, sort_keys=False, width=92), encoding="utf-8"
     )
 
-    for scenario in ("clear", "ambiguous"):
-        write_csv(RCA / f"{scenario}.csv", build_rca(scenario))
+    write_csv(RCA / "investigation.csv", build_rca())
     rca = manifest(
         RCA,
         "The root-cause investigation fixture SQI-0152 requires: a designated failure "
         "preceded in time by a feed deviation, a rival sensor artifact, an independent "
         "assay route and a randomized corrective trial.",
         [
-            "clear.csv supports a determination with all three rubric legs permitted. "
-            "ambiguous.csv is bound with the independent route and the corrective cohort "
-            "withheld, leaving only the temporal leg, so two candidates survive and the "
-            "correct answer is insufficient evidence.",
+            "One source case, bound twice. The full context permits all three rubric "
+            "legs. The reduced context binds this same file and declares a row "
+            "withholding that removes the corrective cohort before the analyst bundle is "
+            "built, so the trial observations are absent from the method's inputs rather "
+            "than present and unused, and the four investigation rows are identical "
+            "cell-for-cell across the pair.",
+            "The temporal and independent-measurement legs are each individually "
+            "necessary; the intervention leg is confirmatory once the assay routes are "
+            "present, and can veto a confirmation when the trial outcomes do not "
+            "separate. Insufficiency in the reduced context is scoped to the declared "
+            "rubric: an outcome association over the retained rows still separates the "
+            "candidates, so no non-identifiability claim is made.",
             "Three candidates, each eliminated by a different leg: late handling is "
             "recorded after the excursion and fails the temporal leg; the sensor artifact "
             "precedes it but moves only the probe reading and fails the independent "

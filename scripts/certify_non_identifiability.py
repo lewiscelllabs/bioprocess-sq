@@ -28,12 +28,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
+
+from evaluation_contract import load_contracts
+from run_template_pilot import build_analyst_bundle, read_rows, withhold_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -114,6 +119,132 @@ def attacks(train: list[dict], test: list[dict], permitted: list[str], target: s
     return results
 
 
+def alternative_world(rows: list[dict], permutation: str = "reversed",
+                      origin: str = "day0_lactate",
+                      latent: tuple[tuple[str, float], ...] = (("day3_lactate", 3.0),
+                                                               ("day5_lactate", 5.0)),
+                      split_column: str = "split", places: int = 6) -> list[dict]:
+    """Build a second complete world from the same permitted observations.
+
+    Every hidden column is recomputed from the permuted increment, at the same rounding
+    the fixture generator uses, so the result is a dataset that could have been committed
+    in place of the original. The permitted origin column, the unit identifiers, their
+    order and the train/test labels are carried through untouched.
+
+    Only the test units are permuted: the training rows are part of the analyst's input,
+    so changing them would change what the analyst sees and defeat the construction.
+    """
+    rates = {}
+    for row in rows:
+        mid, horizon = latent[0]
+        rates[row["run"]] = (float(row[mid]) - float(row[origin])) / horizon
+
+    test = [row["run"] for row in rows if row[split_column] == "test"]
+    values = [rates[unit] for unit in test]
+    if permutation == "reversed":
+        order = np.argsort(np.argsort(values))
+        permuted = list(np.sort(values)[len(values) - 1 - order])
+    elif permutation == "cyclic":
+        permuted = values[1:] + values[:1]
+    else:
+        raise ValueError(f"unknown permutation {permutation!r}")
+    replacement = dict(zip(test, permuted))
+
+    world = []
+    for row in rows:
+        new = dict(row)
+        if row[split_column] == "test":
+            rate = replacement[row["run"]]
+            level = float(row[origin])
+            for column, horizon in latent:
+                new[column] = f"{round(level + horizon * rate, places):.{places}f}"
+        world.append(new)
+    return world
+
+
+def ambiguity_witness(binding_id: str = "BIND-0008-censored-origin",
+                      permitted: list[str] | None = None,
+                      permutation: str = "reversed") -> dict:
+    """Exhibit two worlds that project to the same analyst input but differ in target.
+
+    Attack resistance is bounded evidence: it says a suite failed, never that no
+    predictor exists. This is the stronger argument, and it is constructive.
+
+    Both worlds are built and projected **independently**. An earlier version of this
+    helper copied the first projection into the second and compared it with itself, which
+    made the equality tautological; #226 caught it. The projection used here is the
+    production one, `build_analyst_bundle`, driven by the context's own binding, so the
+    comparison is of what the evaluated method would actually receive.
+
+    The original world is first checked against its stored targets, so a construction
+    error in the fixture cannot pass as a witness. The alternative world is then built by
+    permuting the held increments and recomputing every hidden column. If the two
+    projections are byte-identical while the targets differ, no function of the analyst
+    input can return both, which is non-identifiability conditional on this observation
+    model with side channels closed.
+
+    `permitted` overrides the context's predictor columns. Restoring a column that
+    determines the target must break the equality: that is the negative control, and the
+    helper reports the comparison rather than asserting the conclusion.
+    """
+    documents = load_contracts()
+    bindings = {b["id"]: b for b in documents["templates.yaml"]["bindings"]}
+    templates = {t["id"]: t for t in documents["templates.yaml"]["templates"]}
+    binding = copy.deepcopy(bindings[binding_id])
+    template = templates[binding["template"]]
+    if permitted is not None:
+        binding["parameters"]["predictor_columns"] = list(permitted)
+
+    origin = binding["parameters"]["predictor_columns"][0]
+    target = binding["parameters"]["target_column"]
+    split_column = binding["parameters"].get("split_column", "split")
+
+    world_a = read_rows(binding["dataset_ref"])
+    # The original must be internally consistent, or it is not a world to reason about.
+    stored_consistent = True
+    for row in world_a:
+        rate = (float(row["day3_lactate"]) - float(row["day0_lactate"])) / 3.0
+        implied = round(float(row["day0_lactate"]) + 5.0 * rate, 6)
+        if abs(implied - float(row[target])) > 1e-9:
+            stored_consistent = False
+    world_b = alternative_world(world_a, permutation=permutation, origin="day0_lactate",
+                                split_column=split_column)
+
+    def project(rows):
+        retained, _ = withhold_rows(binding, rows)
+        bundle, _ = build_analyst_bundle(binding, template, retained)
+        return json.dumps(asdict(bundle), sort_keys=True)
+
+    projection_a, projection_b = project(world_a), project(world_b)
+
+    test_a = [row for row in world_a if row[split_column] == "test"]
+    test_b = {row["run"]: row for row in world_b}
+    targets_a = np.array([float(row[target]) for row in test_a])
+    targets_b = np.array([float(test_b[row["run"]][target]) for row in test_a])
+    changed = int(np.sum(np.abs(targets_a - targets_b) > 1e-9))
+    bound = float(np.sqrt(np.mean(((targets_a - targets_b) / 2) ** 2)))
+
+    return {
+        "binding": binding_id,
+        "permitted_columns": binding["parameters"]["predictor_columns"],
+        "permutation": permutation,
+        "test_units": len(test_a),
+        "stored_targets_consistent": stored_consistent,
+        "targets_changed": changed,
+        "analyst_input_identical": projection_a == projection_b,
+        "worst_case_rmse_bound": bound,
+        "claim": ("No function of the permitted analyst input can return both worlds' "
+                  "targets, so the target is not identifiable from that input under this "
+                  "observation model." if projection_a == projection_b else
+                  "The two worlds are distinguishable from the permitted input, so this "
+                  "scope carries no non-identifiability claim."),
+    }
+
+
+def split_value(rows, split_column: str) -> str:
+    return "test" if any(r[split_column] == "test" for r in rows) else "development"
+
+
 def certify(path: str, permitted: list[str], target: str, unit_key: str = "run",
             split_column: str = "split", irreducible: float | None = None) -> dict:
     """Certify, or refuse to certify, a non-identifiability claim.
@@ -143,7 +274,12 @@ def certify(path: str, permitted: list[str], target: str, unit_key: str = "run",
         "threshold": threshold,
         "best_attack": best_name,
         "best_attack_rmse": best,
-        "certified_non_identifiable": best >= threshold,
+        # Deliberately named for what it is. The attack suite establishes *resistance*
+        # to the predictors tried, which is bounded evidence and not a proof. The
+        # non-identifiability claim itself rests on ambiguity_witness(), which exhibits
+        # two worlds with identical analyst input and different targets.
+        "resisted_all_attacks": best >= threshold,
+        "evidence_class": "adversarial_resistance",
         "attacks": results,
     }
 
@@ -172,19 +308,42 @@ def main() -> int:
         certify(path, permitted, target, irreducible=floor)
         for path, permitted, target, floor in cases
     ]
+    witness = ambiguity_witness()
+    # The negative control: restoring the column that determines the target must make the
+    # two worlds distinguishable, or the equality above proves nothing.
+    control = ambiguity_witness(permitted=["day0_lactate", "day3_lactate"])
+    cyclic = ambiguity_witness(permutation="cyclic")
     if args.json:
-        print(json.dumps(reports, indent=2))
+        print(json.dumps({"attack_reports": reports, "ambiguity_witness": witness,
+                          "cyclic_permutation": cyclic,
+                          "negative_control": control}, indent=2))
         return 0
 
     for report in reports:
-        verdict = "NOT IDENTIFIABLE" if report["certified_non_identifiable"] else "identifiable"
+        verdict = "resisted every attack" if report["resisted_all_attacks"] else "BROKEN"
         print(f"{report['dataset']}")
         print(f"  permitted: {report['permitted_columns']} -> {report['target']}")
         print(f"  irreducible spread {report['irreducible_spread']:.4f}; "
               f"threshold {report['threshold']:.4f}")
         print(f"  best attack: {report['best_attack']} at RMSE "
               f"{report['best_attack_rmse']:.3e}")
-        print(f"  verdict: {verdict}\n")
+        print(f"  adversarial resistance: {verdict}\n")
+
+    print("Conditional ambiguity witness (the non-identifiability argument proper):")
+    print(f"  analyst input identical across both worlds: "
+          f"{witness['analyst_input_identical']}")
+    print(f"  targets changed: {witness['targets_changed']}/{witness['test_units']}")
+    print(f"  no predictor of the permitted input can beat a worst-case RMSE of "
+          f"{witness['worst_case_rmse_bound']:.5f}")
+    print(f"  stored targets internally consistent: "
+          f"{witness['stored_targets_consistent']}")
+    print(f"  cyclic permutation: {cyclic['targets_changed']}/{cyclic['test_units']} "
+          f"changed, inputs identical: {cyclic['analyst_input_identical']}")
+    print(f"  negative control {control['permitted_columns']}: inputs identical: "
+          f"{control['analyst_input_identical']} (must be False)")
+    if not witness["analyst_input_identical"] or control["analyst_input_identical"]:
+        print("  FAILED: the witness or its negative control did not behave as required")
+        return 1
     return 0
 
 

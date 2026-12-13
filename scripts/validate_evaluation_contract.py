@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -516,7 +517,9 @@ def check_isolation(documents, errors: list[str]) -> None:
             continue
         try:
             rows = run_template_pilot.read_rows(binding["dataset_ref"])
-            bundle, withheld = run_template_pilot.build_analyst_bundle(binding, template, rows)
+            retained, _ = run_template_pilot.withhold_rows(binding, rows)
+            bundle, withheld = run_template_pilot.build_analyst_bundle(
+                binding, template, retained)
         except ValueError as error:
             errors.append(f"{binding['id']}: {error}")
             continue
@@ -631,6 +634,126 @@ ANSWER_BEARING = (
     "the cause is ",
     "points to the",
 )
+
+
+def check_recoverable_ratios(documents, errors: list[str]) -> None:
+    """Reject public prose that pairs a magnitude with its share of a reference value.
+
+    Removing the structured `share_of_estimand` key was not sufficient. #226 found the
+    same ratio in the uncertainty prose: a magnitude of 1.86e-05 g/L described as 0.5
+    percent of the effect recovers the hidden effect to within 1.85 percent, because the
+    magnitude divided by the share *is* the estimand.
+
+    Every percentage in a public string is therefore divided into every magnitude the
+    same projection publishes, and the quotient is compared against the reference values.
+    This catches the pairing wherever it appears, rather than relying on a key whitelist
+    or on spotting the phrase.
+    """
+    references = documents["references.yaml"]["references"]
+    values = {r["id"]: float(r["value"]) for r in references if "value" in r}
+    if not values:
+        return
+
+    percentages = re.compile(r"([0-9]+(?:\.[0-9]+)?)\s*(?:percent|per cent|%)")
+
+    def strings(node, path):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                yield from strings(value, f"{path}.{key}")
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                yield from strings(value, f"{path}[{index}]")
+        elif isinstance(node, str):
+            yield path, node
+
+    def magnitudes_in(node):
+        """Every published magnitude, wherever it sits in the object."""
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "magnitude" and isinstance(value, (int, float)):
+                    yield float(value)
+                else:
+                    yield from magnitudes_in(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from magnitudes_in(value)
+
+    def audit(projection, label):
+        magnitudes = sorted(set(magnitudes_in(projection)))
+        if not magnitudes:
+            return
+        for path, text in strings(projection, label):
+            for share in percentages.findall(text):
+                fraction = float(share) / 100.0
+                if not fraction:
+                    continue
+                for magnitude in magnitudes:
+                    implied = magnitude / fraction
+                    for name, value in values.items():
+                        if value and abs(implied - value) <= 0.05 * abs(value):
+                            errors.append(
+                                f"{label}: {path} states {share} percent, which with a "
+                                f"published magnitude of {magnitude:g} recovers "
+                                f"{name}'s value to within "
+                                f"{abs(implied - value) / abs(value):.1%}; keep a share "
+                                "of the estimand in restricted evidence only"
+                            )
+
+    audit(public_projection(documents["templates.yaml"], documents["references.yaml"]),
+          "public projection")
+    # #226 asked for the complete serialized objects, so the prototype's public summary
+    # is audited on the same terms rather than only the contract projection.
+    try:
+        import validate_prototype
+
+        audit(validate_prototype.public_summary(), "prototype public summary")
+    except Exception:  # pragma: no cover - the prototype validator reports its own faults
+        pass
+
+
+def check_withheld_rows(documents, errors: list[str]) -> None:
+    """Each declared row withholding must describe the dataset it is bound to.
+
+    `withhold_rows` is deliberately tolerant at runtime, because a caller may pass rows
+    from which the population has already been removed. The declaration is therefore
+    checked here, once, against the bound dataset: a mistyped column or value would
+    otherwise withhold nothing and the context would silently carry the population it
+    claims to withhold, which is the defect #228 found.
+    """
+    for binding in documents["templates.yaml"]["bindings"]:
+        declaration = binding.get("withheld_rows")
+        if not declaration:
+            continue
+        if binding["design_status"] == "protocol-only":
+            continue
+        import run_template_pilot as pilot
+
+        rows = pilot.read_rows(binding["dataset_ref"])
+        column, values = declaration["column"], set(declaration["values"])
+        if any(column not in row for row in rows):
+            errors.append(
+                f"{binding['id']}: withheld_rows names column {column!r}, which the "
+                "bound dataset does not have"
+            )
+            continue
+        withheld = [row for row in rows if row[column] in values]
+        if not withheld:
+            errors.append(
+                f"{binding['id']}: withheld_rows on {column!r} matches no row of the "
+                f"bound dataset, so nothing is withheld; values are {sorted(values)}"
+            )
+        if len(withheld) == len(rows):
+            errors.append(
+                f"{binding['id']}: withheld_rows on {column!r} matches every row"
+            )
+        # The rationale is projected, so it must not give the answer away.
+        reference = index_by_id(documents["references.yaml"]["references"]).get(
+            binding["reference"], {})
+        label = reference.get("label")
+        if label and label in declaration["rationale"]:
+            errors.append(
+                f"{binding['id']}: withheld_rows rationale names the reference answer"
+            )
 
 
 def check_projection_prose(documents, errors: list[str]) -> None:
@@ -837,6 +960,8 @@ def main() -> int:
         check_coverage(documents, errors)
         check_public_projection(documents, errors)
         check_projection_prose(documents, errors)
+        check_withheld_rows(documents, errors)
+        check_recoverable_ratios(documents, errors)
 
     if errors:
         print(f"{len(errors)} problem(s) in the joint evaluation contract:")
@@ -848,8 +973,15 @@ def main() -> int:
     references_doc = documents["references.yaml"]
     summary = coverage_summary(templates_doc)
     executable = sum(1 for t in templates_doc["templates"] if "implementation" in t)
+    # Counted by kind. Folding a rubric refusal into the non-identifiable total reports
+    # the stronger claim for a case that does not make it (#226).
     non_identifiable = sum(
-        1 for r in references_doc["references"] if r.get("deliberately_non_identifiable")
+        1 for r in references_doc["references"]
+        if r.get("insufficiency_kind") == "non_identifiable"
+    )
+    rubric_insufficient = sum(
+        1 for r in references_doc["references"]
+        if r.get("insufficiency_kind") == "rubric_insufficient"
     )
     print("joint evaluation contract OK")
     print(
@@ -862,8 +994,10 @@ def main() -> int:
     )
     print(
         f"  references: {len(references_doc['references'])} in "
-        f"{len(references_doc['families'])} families; non-identifiable cases: "
-        f"{non_identifiable}; unsupported combinations: {len(references_doc.get('unsupported', []))}"
+        f"{len(references_doc['families'])} families; not identifiable from "
+        f"permitted data: "
+        f"{non_identifiable}; refused by the declared rubric: {rubric_insufficient}; "
+        f"unsupported combinations: {len(references_doc.get('unsupported', []))}"
     )
     return 0
 

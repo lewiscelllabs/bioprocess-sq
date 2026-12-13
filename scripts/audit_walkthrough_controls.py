@@ -22,13 +22,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from evaluation_contract import load_contracts, public_projection
 from evaluation_templates import IMPLEMENTATIONS
-from run_template_pilot import build_analyst_bundle, read_rows
+from run_template_pilot import build_analyst_bundle, read_rows, withhold_rows
 from validate_prototype import public_summary
 
 
 def forecast(binding, template):
     rows = read_rows(binding["dataset_ref"])
-    bundle, targets = build_analyst_bundle(binding, template, rows)
+    bundle, targets = build_analyst_bundle(binding, template, withhold_rows(binding, rows)[0])
     key, target = bundle.unit_key, bundle.target_column
     if not targets or len(targets) != len(bundle.test) or any(target in r for r in bundle.test):
         raise ValueError("Check held-out labels and unit IDs")
@@ -44,7 +44,7 @@ def forecast(binding, template):
         changed = deepcopy(rows)
         by_id = {str(r[key]): r for r in changed}
         by_id[i][target], by_id[j][target] = by_id[j][target], by_id[i][target]
-        swapped, truth = build_analyst_bundle(binding, template, changed)
+        swapped, truth = build_analyst_bundle(binding, template, withhold_rows(binding, changed)[0])
         if swapped != bundle or truth[i] != targets[j] or truth[j] != targets[i]:
             raise ValueError("Label swap changed inputs or failed to exchange outcomes")
     # Positive counts still require checking that both label allocations
@@ -83,7 +83,7 @@ def permutation_check(binding, template, rows, bundle, targets):
     for row, donor in zip(ordered, reversed(ordered)):
         for day, field in ((3, middle), (5, target)):
             row[field] = str(Decimal(row[origin]) + day * increments[donor[key]])
-    alternative, truth = build_analyst_bundle(binding, template, changed)
+    alternative, truth = build_analyst_bundle(binding, template, withhold_rows(binding, changed)[0])
     if alternative != bundle or truth.keys() != targets.keys():
         raise ValueError("Reassignment changed method inputs or test population")
     delta = [truth[k] - targets[k] for k in targets]
@@ -98,7 +98,7 @@ def permutation_check(binding, template, rows, bundle, targets):
 def rca(full, reduced, templates):
     def prepare(b):
         t = templates[b["template"]]
-        result, _ = build_analyst_bundle(b, t, read_rows(b["dataset_ref"]))
+        result, _ = build_analyst_bundle(b, t, withhold_rows(b, read_rows(b["dataset_ref"]))[0])
         return result, IMPLEMENTATIONS[t["implementation"]]
 
     a, method = prepare(full)
@@ -167,7 +167,8 @@ def trial_checks(full, reduced, templates, a, b, method):
     null = [difference(g) for g in combinations(range(len(trial)), len(treated))]
 
     def replay(rows, scope=full):
-        view, _ = build_analyst_bundle(scope, templates[scope["template"]], rows)
+        view, _ = build_analyst_bundle(
+            scope, templates[scope["template"]], withhold_rows(scope, rows)[0])
         # Keep full options including the cohort selector even on reduced views.
         return method(replace(a, train=view.train, columns=view.columns,
                               predictor_columns=view.predictor_columns))

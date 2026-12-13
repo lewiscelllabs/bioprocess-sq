@@ -22,7 +22,7 @@ views:
   - path: benchmarks/synthetic/prototype-v1/analyst/derivation-register.yaml
     sha256: fbf3438d0a45b630220d66ff0f5f656d2067b4afd6f0ca4b56da99a1004b805b
   - path: benchmarks/synthetic/prototype-v1/analyst/entities.yaml
-    sha256: 4f22e2992aafee43957468b7cdbd0a469acd5328b0651debcfa7fd8b46760692
+    sha256: d58a30aa4a83512216b67c2ed80a2e248013b825b4c673626847c8100801191f
   - path: benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv
     sha256: 3b0288a941153c7b03ba25641b41a65c4454e8bc7beb3b6a767576c42e41ffb3
   - path: benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv

@@ -140,12 +140,11 @@ uses a small transparent fixture, and the prototype's MEDIA rows keep the role t
 actually support: the dual measurement route, asserted directly in
 `tests/test_prototype.py`.
 
-### The fixture
+### One source case, bound twice
 
-12 runs per scenario. Titer is `3.0 − 0.60·(deviation and not corrected) + N(0, 0.02)`;
-the artifact adds a constant 1.5 to the probe route only. No physiological claim is made
-or implied — it is simple arithmetic, chosen so every number in the table below can be
-checked by hand.
+12 runs. Titer is `3.0 − 0.60·(deviation and not corrected) + N(0, 0.02)`; the artifact
+adds a constant 1.5 to the probe route only. No physiological claim is made or implied —
+it is simple arithmetic, chosen so every number below can be checked by hand.
 
 | Element SQI-0152 requires | How the fixture carries it |
 | --- | --- |
@@ -155,10 +154,27 @@ checked by hand.
 | Independent assay | `lactate_probe` against `lactate_ref` |
 | Randomized corrective trial | Cohort T01–T08, `corrective_action` balanced four and four |
 
-### Each leg eliminates a different candidate
+An earlier version shipped two independently drawn files, one per context. #226 and #228
+both caught that this made 12 of 12 titers and 4 of 8 trial assignments differ, so the
+reduced context was not the same investigation. Both contexts now bind this one file, and
+the reduced one declares a withheld population:
 
-A third candidate, `late_handling`, was added after a first attempt in which the timing
-leg alone settled the answer and the other two legs were decorative.
+```yaml
+withheld_rows:
+  column: cohort
+  values: [corrective]
+```
+
+The runner removes those eight rows **before** the analyst bundle is built, so the trial
+outcomes and assignments are absent from the method's inputs rather than present and
+unused. #228 had found the reduced bundle still holding all 12 rows, which made the
+temporal leg count ten comparable feed timings where the investigation has two. Tests
+assert the four investigation rows are identical cell-for-cell across the pair, that no
+withheld run identifier or value appears anywhere in the reduced bundle, and that
+mutating any withheld trial value leaves the reduced inputs, evidence and result
+unchanged.
+
+### What each leg does, stated precisely
 
 | Candidate | Timing | Independent route | Corrective trial | Verdict |
 | --- | --- | --- | --- | --- |
@@ -168,17 +184,30 @@ leg alone settled the answer and the other two legs were decorative.
 
 `BIND-0152-full-evidence` → identifies `feed_deviation`, matching the reference.
 
-Necessity is asserted, not assumed. Withholding the independent route makes the method
-abstain, so leg 2 is load-bearing; so is leg 1, since timing alone leaves two candidates
-standing. The intervention leg is confirmatory in this scenario rather than decisive,
-which `tests/test_control_fixtures.py` records as it is.
+The temporal and independent-measurement legs are each **necessary**: withholding the
+independent route makes the method abstain, and timing alone leaves two of the three
+candidates standing. The intervention leg is **confirmatory** once the assay routes are present —
+#226 pointed out that omitting the trial alone still yields an answer, so the earlier
+"all three legs are load-bearing" wording was wrong. It is not decorative either: a test
+equalises the trial outcomes and the leg vetoes the confirmation. All three statements are
+pinned by tests so the documentation cannot drift back.
 
-`BIND-0152-evidence-removed` → `insufficient_evidence`, on the ambiguous scenario with
-the corroboration columns and the corrective cohort withheld. Two candidates survive the
-timing leg, and the method says which legs it did not have. This is EVAL-0152's own
-stated acceptance criterion: *return inconclusive if evidence removed*. A further test
-restores the withheld legs and recovers a determinate answer, which shows the abstention
-is caused by the missing evidence rather than by the data.
+`BIND-0152-evidence-removed` → `insufficient_evidence`, with the corrective cohort
+removed and the assay columns withheld. Three candidates enter; the timing leg rejects
+one and two survive it, and the
+method reports which legs it did not have. This is EVAL-0152's own criterion: *return
+inconclusive if evidence removed*. A further test restores the withheld legs and recovers
+a determinate answer, which shows the abstention is caused by the missing evidence rather
+than by the data.
+
+The witness for the forecast control is checked the same way: both worlds are built and
+projected independently, and a negative control that restores day 3 must break the
+equality. See `docs/evaluation-contract.md`.
+
+**The conclusion is limited to insufficient evidence under the declared rubric.** #228
+observed that an outcome association over the four retained rows still separates the
+candidates, so this is not a non-identifiability claim, and the reference records it as
+`insufficiency_kind: rubric_insufficient` with identifiability `not_applicable`.
 
 ## Corroboration of the FEED reference, and what it is worth
 

@@ -122,6 +122,22 @@ Unsupported combinations are recorded at the estimand-and-design level, with a
 `reconsider_if` note, so a gap does not harden into a permanent exclusion of a whole
 scientific objective.
 
+### Three layers, kept apart
+
+Synthetic-only V1 does not preclude reference validation; it bounds which layer is
+available. Conflating them was the original error, so they are recorded separately:
+
+| Layer | Status in V1 | What establishes it |
+| --- | --- | --- |
+| Mathematical correctness | Supported | Balances close below 1e-12, discretisation uncertainty recorded, estimands recovered as claimed |
+| Computational independence | Supported | References fixed before execution and unreachable from an analyst bundle, enforced by `check_isolation` and adversarial tests |
+| Biological validation | Absent | Requires representative real data; V2M3 (#229, #222). Nothing here is calibrated against a real process |
+
+A model-dependent reference is accepted on these terms, with `partially_supported`
+correctness and the limitation written into the reference rather than left implicit. What
+it is not is a second noiseless oracle: a check that shares the generating equations
+cannot detect a conceptual error in the mechanism.
+
 ### Reconciliation with #200's coverage matrix
 
 Both this manifest and #200's SQI study matrix record something called "unsupported",
@@ -199,7 +215,37 @@ The replacement, `benchmarks/evaluation/fixtures/censored-forecast/runs.csv`, dr
 rate independently and shuffles it against the level, so neither the level nor the run
 identifier carries information about it.
 
-### Non-identifiability is certified by attack, not asserted
+### Adversarial resistance is not proof
+
+The attack suite establishes that the predictors tried all failed. That is bounded
+evidence: it says nothing about a predictor nobody thought of. It is reported as
+`resisted_all_attacks` with `evidence_class: adversarial_resistance`, and it is not the
+non-identifiability claim.
+
+The claim rests on `ambiguity_witness()`, which is constructive. It builds a second world
+by reversing the ranks of the held increments and recomputing every hidden column
+consistently, holding the permitted columns, the unit identifiers, their order and the
+train/test labels exactly fixed. The analyst input is then byte-identical between the two
+worlds while 40/40 test targets differ, so no function of that input can return both.
+The reported bound, 0.41947 mM, is the lowest worst-case RMSE **any** predictor of the
+permitted input could achieve across the worlds — the pointwise midpoint of the two
+targets is the best possible predictor, so the bound holds for predictors that were never
+tried. #226 independently reported at least 0.41947 mM.
+
+Both worlds are constructed and projected **independently**, through the production
+`build_analyst_bundle`. An earlier version of the helper used only the first permitted
+column and copied the first projection into the second, so the equality compared an
+object with itself and held even when day 3 was permitted; #226 caught it. The original
+world is now checked against its own stored targets first, and a negative control
+restores day 3 and requires the equality to fail. A cyclic permutation of the held
+increments is exercised as a second witness, which also changes 40/40 targets.
+
+The witness is conditional on the stated observation model with side channels closed: no
+generator seed, no fixture file, no access to this manifest. It is not a claim that the
+quantity is unknowable in general, and the same fixture is exactly recoverable when day 3
+is permitted.
+
+### The attack suite, and why it is still run
 
 `scripts/certify_non_identifiability.py` tries to break the claim: the training mean,
 OLS, polynomials to degree 5, nearest neighbour, periodic lookups over a range of
@@ -309,6 +355,52 @@ in practice when the replacement control was added: the Explorer withheld the re
 context until the fixture was registered, which is the redaction behaving as designed
 rather than a defect. Keeping
 that property is a constraint on #213, not an accident.
+
+## Withholding a population, not just a column
+
+Column withholding was not enough. #228 found the reduced SQI-0152 context still carrying
+the eight corrective-trial rows with their outcomes: dropping the cohort selector from the
+parameters stopped the intervention leg from running, but left those rows to be counted as
+investigation evidence — ten comparable feed timings where the investigation has two.
+
+A binding may therefore declare a withheld population:
+
+```yaml
+withheld_rows:
+  column: cohort
+  values: [corrective]
+  rationale: ...
+```
+
+`withhold_rows()` removes those rows and the runner calls it **before**
+`build_analyst_bundle`, so the observations are absent from the method's inputs rather
+than present and unused. `build_analyst_bundle` refuses rows that a declared withholding
+should already have removed, so a caller that forgets the step fails loudly instead of
+projecting the withheld population. The reference records this as
+`withholding: population_omission`, which is distinct from `unit_partition`: a partition
+holds units back as a scored test set, whereas this removes them from the evaluation
+entirely.
+
+Both SQI-0152 contexts bind **one** source case. Shipping two independently drawn files
+had made 12 of 12 titers and 4 of 8 trial assignments differ between them, so the reduced
+context was not the same investigation; a test now asserts every retained cell is
+identical across the pair.
+
+### Rubric-insufficiency is not non-identifiability
+
+A context that expects `insufficient_evidence` must declare `insufficiency_kind`:
+
+| Kind | Scope | Claim |
+| --- | --- | --- |
+| `non_identifiable` | `permitted_data` | The estimand is not a function of the permitted data |
+| `rubric_insufficient` | `declared_rubric` | The declared decision rule cannot reach a determination, while another analysis of the same inputs might |
+
+The schema enforces the distinction: a non-identifiable case must record a refuted or
+partially supported identifiability status, and a rubric-insufficient case must record
+`not_applicable`, since it makes no claim either way. The reduced SQI-0152 context is
+`rubric_insufficient`, because #228 observed that an outcome association over the retained
+rows still separates the candidates. The weaker claim must not be reported as the stronger
+one.
 
 ## Purpose-built control fixtures
 

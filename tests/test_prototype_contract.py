@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import prototype_contract as bridge
 import validate_prototype
-from run_template_pilot import build_analyst_bundle, read_rows
+from run_template_pilot import build_analyst_bundle, read_rows, withhold_rows
 from validate_corpus_interfaces import ROOT, load_yaml
 from validate_multimodal_entities import assay_sample, available_assays, validate_entities, validate_register
 
