@@ -2,7 +2,7 @@
 
 [Decision and acceptance matrix](README.md) · [Exact revisions](manifest.yaml) · [Checks and plots](verification.md)
 
-The original audit covers main at `fc88f6f` and #230 through `9fb87d5`. The benchmark and catalog trees remained unchanged through #237. For the live Explorer and the later #230 changes to control data, references and qualification links, use the [revision-specific evidence](verification.md#integrated-recheck) and [current decisions](README.md#what-remains-for-v1). The [#226 disposition on #241](https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411) supersedes the original forecast and RCA findings. The [dashboard comparison](verification.md#integrated-recheck) supersedes early Explorer counts.
+The original audit covers main at `fc88f6f` and #230 through `9fb87d5`. The benchmark and catalog trees remained unchanged through #237. For the live Explorer and the later #230 changes to control data, references and qualification links, use the [revision-specific evidence](verification.md#final-merged-evidence) and [current decisions](README.md#scope-of-the-decision). The [#226 disposition on #241](https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7664460228) supersedes the original forecast and RCA findings. The [dashboard comparison](verification.md#final-merged-evidence) supersedes early Explorer counts.
 
 ## What the design covers
 
@@ -70,9 +70,9 @@ For V1, require internally coherent units, cause before effect, adequate indepen
 
 ## Reference, qualification and execution
 
-Use [the evaluation contract](../evaluation-contract.md) with the [#241 reference revision](https://github.com/lewiscelllabs/bioprocess-sq/blob/c04e3b9f6ef19a5412665a6c94035b7491262b08/benchmarks/evaluation/references.yaml) and [#226 review](https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411). The earlier case totals applied to different inputs.
+Use [the evaluation contract](../evaluation-contract.md) with the [#241 reference revision](https://github.com/lewiscelllabs/bioprocess-sq/blob/6da6531156a6dc0cc10466c5c687445e45a794c8/benchmarks/evaluation/references.yaml) and [#226 review](https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7664460228). The earlier case totals applied to different inputs.
 
-**Correctness** asks whether the answer matches the specified estimand, scale and uncertainty. **Computational independence** asks whether it can be derived without the evaluated method’s output or internals. **Identifiability** asks whether permitted observations distinguish competing answers under stated assumptions. Known simulator truth alone cannot answer the third question. Replaying the same equations checks internal consistency. The #230 step-halving change of 1.86 × 10⁻⁵ g/L dwarfs the earlier rounding discrepancy. Its lineage-stratified estimate is a statistical comparison of noisy observations. Neither independently corroborates the generating equations. Preserve the four downgraded model-only references and the uncertainty in any corrected version.
+**Correctness** asks whether the answer matches the specified estimand, scale and uncertainty. **Computational independence** asks whether it can be derived without the evaluated method’s output or internals. **Identifiability** asks whether permitted observations distinguish competing answers under stated assumptions. Known simulator truth alone cannot answer the third question. Replaying the same equations checks internal consistency. The #230 step-halving change of 1.86 × 10⁻⁵ g/L dwarfs the earlier rounding discrepancy. Its lineage-stratified estimate is a statistical comparison of noisy observations. Neither independently corroborates the generating equations. Preserve the four downgraded model-only references and the uncertainty in downstream use.
 
 | Evidence | Maximum defensible use now |
 | --- | --- |
