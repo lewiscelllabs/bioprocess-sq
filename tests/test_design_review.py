@@ -53,7 +53,7 @@ class IntegratedReview(unittest.TestCase):
         integrated = REPORT["integrated"]
         revision = integrated["commit"]
         self.assertEqual(git("rev-parse", revision + "^{tree}"), integrated["tree"])
-        for role in ("policy", "explorer", "correction", "architecture", "critique"):
+        for role in ("policy", "explorer", "correction", "architecture", "critique", "publication", "audit"):
             merge = integrated[role + "_merge"]
             git("merge-base", "--is-ancestor", merge, revision)
             self.assertIn(f"pull request #{integrated[role + '_pr']} ", git("show", "-s", "--format=%s", merge))
@@ -68,6 +68,52 @@ class IntegratedReview(unittest.TestCase):
                     ["git", "--no-replace-objects", "show", revision + ":" + path], cwd=ROOT
                 )
                 self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
+
+    def test_publication_and_audit_revisions(self):
+        pin = REPORT["integrated"]
+        for role in ("publication", "audit"):
+            merge, head = pin[role + "_merge"], pin[role + "_head"]
+            self.assertEqual(git("rev-parse", merge + "^2"), head)
+            self.assertEqual(git("rev-parse", merge + "^{tree}"), git("rev-parse", head + "^{tree}"))
+            self.assertEqual(git("rev-parse", merge + ":benchmarks"),
+                             git("rev-parse", pin["critique_merge"] + ":benchmarks"))
+        deployed = pin["deployed_probes"][-1]
+        self.assertEqual((deployed["run"], deployed["revision"]), (pin["pages_run"], pin["pages_and_review_source"]))
+        self.assertEqual((deployed["test_rows"], deployed["forecast_statistics"], deployed["adapter_fraction"]),
+                         (0, "absent", False))
+        self.assertEqual(pin["publication"]["forecast"], "aggregate-only")
+        self.assertIn("scripts/audit_walkthrough_controls.py", pin["sha256"])
+
+    def test_execution_denominators_and_citations_after_redaction(self):
+        pin = REPORT["integrated"]
+        expected = pin["publication"]
+
+        def read(path):
+            return git("show", pin["audit_merge"] + ":benchmarks/" + path)
+
+        records = json.loads(read("execution/execution.json"))["records"]
+        refs = {r["id"]: r for r in yaml.safe_load(read("evaluation/references.yaml"))["references"]}
+        quals = yaml.safe_load(read("qualifications.yaml"))["records"]
+        self.assertEqual(len(records), expected["runner_contexts"])
+        self.assertEqual(len({r["manifest"]["evaluation"] for r in records}), expected["distinct_evaluations"])
+        self.assertEqual(Counter(r["result"]["computational_pass"] for r in records),
+                         {True: expected["verified_pass"], False: expected["verified_fail"]})
+        linked = []
+        for record in records:
+            m = record["manifest"]
+            citation = refs.get(m["reference"], {}).get("qualification_ref")
+            matches = [q for q in quals if q["id"] == citation and q["sqi"]["id"] == m["sqi"]
+                       and q["evaluation"]["id"] == m["evaluation"]
+                       and q["dataset"]["sha256"] == m["dataset"]["sha256"]]
+            self.assertLessEqual(len(matches), 1)
+            if matches:
+                linked.append(m["binding"])
+        self.assertEqual(len(linked), expected["exact_data_links"])
+        origin, = [r["manifest"] for r in records if r["manifest"]["binding"] == "BIND-0008-censored-origin"]
+        self.assertNotIn(origin["binding"], linked)
+        self.assertEqual(origin["qualification"], expected["forecast_qualification"])
+        self.assertEqual(origin["dataset"]["sha256"],
+                         pin["sha256"]["benchmarks/evaluation/fixtures/censored-forecast/runs.csv"])
 
     def test_critique_merge_and_replay_scope(self):
         pin = REPORT["integrated"]

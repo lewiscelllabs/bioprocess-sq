@@ -4,13 +4,134 @@
 
 ## Integrated recheck
 
+### Publication and audit
+
+**Explorer protection verified for the reviewed inputs.** [#240](https://github.com/lewiscelllabs/bioprocess-sq/commit/e7f25239dfaddb6b55214fdda94dbfafa35e4e4e) suppresses the preview, derived statistics and CSV path. The warning now depends on the dataset digest. [#242](https://github.com/lewiscelllabs/bioprocess-sq/commit/5ab3f3af1e9f1a1639eacb8844eac3436ee877fa) requires a protected card and checks relative uncertainty in prose. Each merge matches its final head tree. Neither changes the #233 benchmark tree. The [earlier exposure](#independent-review-merged) remains part of the history.
+
+**Upstream disclosure remains open.** The revised audit detects a magnitude paired with relative scale in both fields and prose in the contract projection and prototype summary. The latter still has an obsolete MEDIA cue. These observations apply to the upstream objects. I found neither the relative field nor the tested percentage phrase in the serialized Explorer. Remove both channels before reusing the upstream objects. A targeted text check cannot certify arbitrary new prose. Public repository access also remains outside the closed forecast model.
+
+**Deployment.** On December 12, 2026 the [live page](https://lewiscelllabs.github.io/bioprocess-sq/) catalog links and [review index](https://lewiscelllabs.github.io/bioprocess-sq/review/index.json) agreed on [#240](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49020800028). I repeated the checks after [#242 deployment](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49049299997). Both sources advanced to `5ab3f3af1e9f1a1639eacb8844eac3436ee877fa`. Neither live entry page contained any of the 80 held-out day-3 or day-5 tokens or the tested scale phrase. The live #242 HTML and review index matched the local hosted files byte for byte. The [manifest](manifest.yaml) separates deployment pins from the reviewed source. The probe below passed on the live HTML and both local builds. The local browser regression also scanned the hosted review files. Live checks were limited to the entry page and review index.
+
+**Denominators and limits.** The 15 execution records span 12 evaluations, with 13 passes and two failures. Seven citations agree on reference linkage, SQI, EVAL and dataset. The replacement forecast passed by abstaining and has no qualification link. The 25 historical fixtures, the 26 browsable dataset cards (one metadata-only), the execution records and the two FEED contexts count different things. Keep the mapped 221 SQ and 286 SQI denominators. The prototype panel I inspected still shows one SQ, one SQI, zero M4 qualifications, arm-dependent timing and the 72/96 h harvest/release distinction. The typed digest, alternatives and execution coverage were unchanged. Three ambiguous joins and the permissive confounded assessment persist. No #236 dashboard is included.
+
+**Merged controls.** The #242 audit reproduced all 40 changed targets at fixed inputs and the 0.41947 mM two-assignment bound. The [trial timing challenge](#trial-timing-challenge) still flips the reduced decision on both source files. The eight trial rows, 12 changed outcomes and four changed allocations remain disqualifying for a paired claim. Keep the earlier execution replay discrepancy open.
+
+At the #242 merge the 63 focused tests below passed. The 13 review tests passed on the draft. I repeated the [build and browser commands](#what-the-browser-showed) with suffix 242. Both passed across 511 files and the 320, 390 and 1280 px offline widths.
+
+```sh
+python scripts/audit_walkthrough_controls.py > /tmp/diag242.json
+sha256sum /tmp/diag242.json
+python scripts/prototype_contract.py
+python scripts/validate_evaluation_contract.py
+python scripts/execution_coverage.py | diff -q benchmarks/execution/coverage.csv -
+python -m unittest tests.test_walkthrough_audit tests.test_explorer_publication tests.test_explorer_prototype tests.test_explorer_corpus tests.test_control_fixtures tests.test_prototype_contract tests.test_execution tests.test_benchmark_index
+# From the draft
+python -m unittest tests.test_design_review
+```
+
+<details>
+<summary>Serialized evidence probe for the reviewed revision</summary>
+
+Run from the #242 checkout with the offline, hosted and downloaded live HTML paths as arguments to Python. The checks concern the pinned controls and counts. Reconcile new inputs before relying on them for a later design.
+
+```python
+from collections import Counter
+import csv, json, re, sys
+from pathlib import Path
+with open("benchmarks/evaluation/fixtures/censored-forecast/runs.csv") as stream:
+    hidden = {r[k] for r in csv.DictReader(stream) if r["split"] == "test"
+              for k in ("day3_lactate", "day5_lactate")}
+for path in sys.argv[1:]:
+    html = Path(path).read_text()
+    assert not any(token in html for token in hidden)
+    assert not re.search(r"share_of_estimand|\d\s*(?:%|percent)\s+of\s+(?:the\s+)?(?:effect|estimand)\b", html, re.I)
+    match = re.search(r'<script id="catalog-data" type="application/json">(.*?)</script>', html, re.S)
+    data = json.loads(match[1])["benchmark"]
+    card = data["datasets"]["fixture-censored-forecast"]
+    assert card["distribution"] == "aggregate-only" and card["available"]
+    assert card["columns"] == {} and card["unit_count"] is None
+    assert not {"preview", "path", "headers", "groups", "chart_rows", "row_count"} & card.keys()
+    groups = data["execution_pilot"]["by_evaluation"]
+    runs = [x for g in groups.values() for x in g]
+    origin, = [x for x in runs if x["dataset"] == card["sha256"]]
+    assert origin["provisional"] and not origin["disputed"] and not origin["related"]
+    assert origin["source"] == "method_abstained" and origin["qualification"] == "pending"
+    assert len(groups) == 12 and Counter(x["status"] for x in runs) == {"verified-pass": 13, "verified-fail": 2}
+    links = [x["related"] for x in runs if x["related"]]
+    assert len(links) == 7 and all(link["same_data"] for link in links)
+    pilot = data["prototype"]["contexts"]
+    assert len(pilot) == 2 and not any(x["related"] for x in pilot)
+    rows = data["shared_study_plan"]["mappings"]
+    assert len({x["sq_id"] for x in rows}) == 221 and len({x["sqi_id"] for x in rows}) == 286
+    assert Counter(x["mapping_status"] for x in rows) == {"planned": 250, "partial": 33, "unsupported": 3}
+    print(path, "protected", len(hidden), "tokens checked")
+```
+
+</details>
+
+### Separate repair check
+
+[Candidate #241](https://github.com/lewiscelllabs/bioprocess-sq/tree/c04e3b9f6ef19a5412665a6c94035b7491262b08) is outside the merged decision. I reproduced the [independent hold recommendation](https://github.com/lewiscelllabs/bioprocess-sq/issues/228#issuecomment-7663017710) without changing either branch.
+
+- **RCA passes in isolation.** The same file feeds both bindings. The method, endpoint and decision options agree. All 36 retained cells across four investigation rows match, and no trial rows enter the reduced projection. Changing T01 as above left the reduced bundle and abstention unchanged. Only the rubric-specific insufficiency claim is supported.
+- **Forecast helper fails its positive control.** The independent reconstruction changes all 40 targets at fixed restricted inputs. In contrast, the candidate helper copies the first comparison input and ignores the second permitted column. It also reports identical inputs when day 3 is available, although the linear predictor then has RMSE below 2 × 10⁻¹⁵ mM. Rebuild both complete inputs and require the helper to detect the exposed predictor or reject the inconsistent request.
+- **Audit integration and prose remain open.** The candidate's own audit reads the removed preview and raises `KeyError`. The unmodified #242 audit run against the candidate omits its required withholding step and raises `ValueError`. I ran the candidate's row-aware checks and called #242's disclosure function separately. The structured share and obsolete cue are gone, but the prose still supplies the relative scale in both objects. Preserve both audit fixes, reconcile reference flags and case descriptions, and rerun against the actual merge.
+
+<details>
+<summary>Isolated candidate check</summary>
+
+Run the following Python from the pinned candidate checkout with the #242 checkout alongside it as `../review242`. Also run `python scripts/certify_non_identifiability.py` to compare the day-3 positive control. These diagnostics print findings without refreshing any data.
+
+```python
+import json,sys,importlib.util
+from copy import deepcopy
+from pathlib import Path
+from dataclasses import replace
+sys.path.insert(0, str(Path.cwd()/'scripts'))
+import audit_walkthrough_controls as candidate
+import certify_non_identifiability as cert
+from run_template_pilot import read_rows, withhold_rows, build_analyst_bundle
+from evaluation_templates import rca_evidence_rubric as rule
+spec=importlib.util.spec_from_file_location("updated", "../review242/scripts/audit_walkthrough_controls.py")
+updated=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(updated)
+docs=candidate.load_contracts()
+t,r=docs["templates.yaml"],docs["references.yaml"]
+print(updated.disclosure(t,r))
+bindings={x['id']:x for x in t['bindings']}
+templates={x['id']:x for x in t['templates']}
+forecast=bindings["BIND-0008-censored-origin"]
+print(candidate.forecast(forecast,templates[forecast["template"]]))
+for cols in [['day0_lactate'],['day0_lactate','day3_lactate']]:
+    w=cert.ambiguity_witness('benchmarks/evaluation/fixtures/censored-forecast/runs.csv',cols,'day5_lactate',('day3_lactate',))
+    print(cols,w['analyst_input_identical'],w['targets_changed'])
+a,b=[bindings["BIND-0152-"+s] for s in ("full-evidence","evidence-removed")]
+assert a["dataset_ref"]==b["dataset_ref"]
+print(candidate.rca(a,b,templates))
+def project(binding,rows):
+    return build_analyst_bundle(binding,templates[binding["template"]],withhold_rows(binding,rows)[0])[0]
+rows=read_rows(a['dataset_ref'])
+x,y=project(a,rows),project(b,rows)
+source={row[x.unit_key]:row for row in x.train}
+assert all(row.items()<=source[row[x.unit_key]].items() for row in y.train)
+print(len(x.train),len(y.train),sum(len(row) for row in y.train))
+mutated=deepcopy(rows)
+trial=next(row for row in mutated if row['run']=='T01')
+trial['feed_deviation_hour']=trial['excursion_onset_hour']
+z=project(b,mutated)
+assert y==z and rule(y)==rule(z) and rule(y).abstained
+print("unchanged")
+```
+
+</details>
+
 ### Independent review merged
 
 [Merge #233](https://github.com/lewiscelllabs/bioprocess-sq/commit/8931fe050d390140ef8f857915267d92df2c5d41) adds exactly the review and two diagnostic scripts to the #239 tree. All three files match [review 1.2](https://github.com/lewiscelllabs/bioprocess-sq/tree/5367ef45340a34b37df5128892d12207c295a798). The merged diagnostic produced byte-identical JSON to the #239 replay. The [manifest](manifest.yaml) pins its digest. This completes the critique for these inputs. The recommendation to hold #203 still applies.
 
 The two compatible forecast assignments imply at least 0.41947 mM RMSE in **one or both** for any common prediction. This bound applies only to the restricted inputs. In RCA, the trial contrast tests the constructed intervention. Shared assay noise, pooled incidents and the retained trial rows prevent attribution of an individual cause or a clean comparison of evidence sets. The pre-specified decision options agree even though the observation options differ. No broader simulation is required to fix this pairing.
 
-**Disclosure extends beyond the preview.** The local hosted and offline builds at #233 and both live revisions (#239 and #233) each embedded 20 complete held-out rows. Both day 3 and day 5 means match the full 120 runs and differ from the 80 training runs alone. Each histogram counts 120 observations. Hiding preview rows alone would still disclose held-out aggregate information. This does not establish recovery of every individual target. Repeat after [#240](https://github.com/lewiscelllabs/bioprocess-sq/pull/240) and verify the deployed revision separately. The underlying numerical pair and MEDIA summary need their own checks.
+**Disclosure extends beyond the preview.** The local hosted and offline builds at #233 and both live revisions (#239 and #233) each embedded 20 complete held-out rows. Both day 3 and day 5 means match the full 120 runs and differ from the 80 training runs alone. Each histogram counts 120 observations. Hiding preview rows alone would still disclose held-out aggregate information. This does not establish recovery of every individual target. The [publication recheck](#publication-and-audit) supersedes this finding for corrected builds. The underlying numerical pair and MEDIA summary need their own checks.
 
 At #233 the 43 focused tests below passed. The execution coverage file matched, the typed digest and alternatives were unchanged and the qualification warnings persisted. I ran the seven historical arithmetic checks only from the #237 checkout, using the merged script. All passed. The eleven draft regression tests passed, including merge identity, checksum and population checks.
 
