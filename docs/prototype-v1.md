@@ -185,19 +185,24 @@ unchanged.
 `BIND-0152-full-evidence` → identifies `feed_deviation`, matching the reference.
 
 The temporal and independent-measurement legs are each **necessary**: withholding the
-independent route makes the method abstain, and timing alone leaves two candidates
-standing. The intervention leg is **confirmatory** once the assay routes are present —
+independent route makes the method abstain, and timing alone leaves two of the three
+candidates standing. The intervention leg is **confirmatory** once the assay routes are present —
 #226 pointed out that omitting the trial alone still yields an answer, so the earlier
 "all three legs are load-bearing" wording was wrong. It is not decorative either: a test
 equalises the trial outcomes and the leg vetoes the confirmation. All three statements are
 pinned by tests so the documentation cannot drift back.
 
 `BIND-0152-evidence-removed` → `insufficient_evidence`, with the corrective cohort
-removed and the assay columns withheld. Two candidates survive the timing leg and the
+removed and the assay columns withheld. Three candidates enter; the timing leg rejects
+one and two survive it, and the
 method reports which legs it did not have. This is EVAL-0152's own criterion: *return
 inconclusive if evidence removed*. A further test restores the withheld legs and recovers
 a determinate answer, which shows the abstention is caused by the missing evidence rather
 than by the data.
+
+The witness for the forecast control is checked the same way: both worlds are built and
+projected independently, and a negative control that restores day 3 must break the
+equality. See `docs/evaluation-contract.md`.
 
 **The conclusion is limited to insufficient evidence under the declared rubric.** #228
 observed that an outcome association over the four retained rows still separates the

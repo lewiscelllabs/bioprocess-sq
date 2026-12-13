@@ -54,7 +54,11 @@ PUBLIC_REFERENCE_FIELDS = (
     "kind",
     "estimand",
     "design",
-    "deliberately_non_identifiable",
+    # The scope fields, not the legacy boolean. #226 found the projection exporting
+    # `deliberately_non_identifiable` without either scope field, which reports a
+    # rubric refusal as a non-identifiability claim — the stronger classification.
+    "insufficiency_kind",
+    "insufficiency_scope",
     "candidates",
     "limitations",
 )

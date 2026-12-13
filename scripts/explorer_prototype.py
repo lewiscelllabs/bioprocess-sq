@@ -37,7 +37,7 @@ REVISIONS = {
     # share_of_estimand is withheld from the public uncertainty. Superseded branch-only
     # digests are not left allowlisted. Reported to #226/#228/#232 with the lock and
     # report hashes. #227 owns this allowlist and the Explorer-side disclosure work.
-    "a875cb9c1000f3a2cd62dfd1f0d89295bc5340b8204b64a400ebad3dba2580e0": "corrected",
+    "6459686b2e3fccf34cd1501a9761eb4151494490cc485ca2983e5d65ca63b296": "corrected",
 }
 FILES = (BASE / "manifest.yaml", BASE / "protocol.yaml", TEMPLATES, REFERENCES, RESULTS,
          "scripts/evaluation_contract.py", "scripts/evaluation_templates.py",

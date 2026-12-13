@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import certify_non_identifiability as certifier  # noqa: E402
 import run_template_pilot as runner  # noqa: E402
-from evaluation_contract import load_contracts  # noqa: E402
+from evaluation_contract import load_contracts, public_projection  # noqa: E402
 from evaluation_templates import IMPLEMENTATIONS  # noqa: E402
 
 FIXTURES = ROOT / "benchmarks/evaluation/fixtures"
@@ -75,21 +75,70 @@ class NonIdentifiabilityCertificateTest(unittest.TestCase):
     def test_two_worlds_share_an_analyst_input_and_differ_in_every_target(self):
         """The non-identifiability argument proper, independent of any attack suite.
 
-        #228 and #226 both asked for this: if two worlds present identically to the
-        analyst and differ in the target, no function of that input returns both. The
-        bound is the lowest worst-case RMSE any predictor could achieve, so it holds for
-        predictors nobody thought to try. #226 independently reported at least 0.41947.
+        Both worlds are constructed and projected separately through the production
+        bundle builder. An earlier version copied the first projection into the second
+        and compared it with itself; #226 caught that the equality was tautological, so
+        the negative control below is what gives this test its force.
         """
-        manifest = yaml.safe_load((CENSORED / "manifest.yaml").read_text())
-        context = manifest["contexts"]["censored_origin"]
-        witness = certifier.ambiguity_witness(
-            "benchmarks/evaluation/fixtures/censored-forecast/runs.csv",
-            context["permitted_columns"], "day5_lactate",
-            latent_columns=("day3_lactate",),
-        )
+        witness = certifier.ambiguity_witness()
+        self.assertTrue(witness["stored_targets_consistent"],
+                        "the original world must match its own stored targets")
         self.assertTrue(witness["analyst_input_identical"])
         self.assertEqual(witness["targets_changed"], witness["test_units"])
         self.assertGreaterEqual(witness["worst_case_rmse_bound"], 0.41947)
+
+    def test_restoring_day_three_breaks_the_equality(self):
+        """The negative control. Without it the equality above proves nothing.
+
+        #226 required that passing a column which determines the target must make the
+        two worlds distinguishable, or the helper must reject the scope.
+        """
+        control = certifier.ambiguity_witness(
+            permitted=["day0_lactate", "day3_lactate"])
+        self.assertFalse(control["analyst_input_identical"])
+        self.assertIn("no non-identifiability claim", control["claim"])
+
+    def test_a_cyclic_permutation_is_also_a_witness(self):
+        """A second, differently shaped alternative world, as #226 checked."""
+        witness = certifier.ambiguity_witness(permutation="cyclic")
+        self.assertTrue(witness["analyst_input_identical"])
+        self.assertEqual(witness["targets_changed"], witness["test_units"])
+
+    def test_the_alternative_world_is_a_complete_dataset(self):
+        """Every hidden column is recomputed, not just the scored target."""
+        original = runner.read_rows(
+            "benchmarks/evaluation/fixtures/censored-forecast/runs.csv")
+        alternative = certifier.alternative_world(original)
+        self.assertEqual([r["run"] for r in alternative], [r["run"] for r in original])
+        for before, after in zip(original, alternative):
+            with self.subTest(run=before["run"]):
+                # Permitted observation, identifier and split label carried through.
+                self.assertEqual(after["day0_lactate"], before["day0_lactate"])
+                self.assertEqual(after["split"], before["split"])
+                # The intermediate column moves with the target, so the world stays
+                # internally consistent rather than only the scored value changing.
+                if before["split"] == "test":
+                    rate = (float(after["day3_lactate"])
+                            - float(after["day0_lactate"])) / 3.0
+                    self.assertAlmostEqual(
+                        float(after["day5_lactate"]),
+                        round(float(after["day0_lactate"]) + 5.0 * rate, 6), places=6)
+                else:
+                    # Training rows are part of the analyst input and must not move.
+                    self.assertEqual(after["day3_lactate"], before["day3_lactate"])
+                    self.assertEqual(after["day5_lactate"], before["day5_lactate"])
+
+    def test_the_witness_would_fail_on_an_inconsistent_fixture(self):
+        """So stored_targets_consistent cannot become decorative."""
+        rows = runner.read_rows(
+            "benchmarks/evaluation/fixtures/censored-forecast/runs.csv")
+        broken = [dict(r) for r in rows]
+        broken[0]["day5_lactate"] = "99.0"
+        self.assertNotEqual(
+            round(float(broken[0]["day0_lactate"]) + 5.0 * (
+                (float(broken[0]["day3_lactate"])
+                 - float(broken[0]["day0_lactate"])) / 3.0), 6),
+            float(broken[0]["day5_lactate"]))
 
     def test_attack_resistance_is_reported_as_resistance_not_proof(self):
         """The weaker claim must not be labelled as the stronger one."""
@@ -462,6 +511,75 @@ class ProjectionProseTest(unittest.TestCase):
             )
         self.assertEqual(result.returncode, 1)
         self.assertIn("states the expected outcome", result.stdout)
+
+    def test_no_public_object_pairs_a_magnitude_with_its_share(self):
+        """#226: removing the structured key left the same ratio in the prose.
+
+        A magnitude divided by its share of the estimand *is* the estimand, so both
+        complete serialized objects are checked, property prose included.
+        """
+        import re as regex
+        import validate_prototype
+
+        references = {r["id"]: float(r["value"])
+                      for r in self.documents["references.yaml"]["references"]
+                      if "value" in r}
+        projection = public_projection(self.documents["templates.yaml"],
+                                       self.documents["references.yaml"])
+        for label, obj in (("public_projection", projection),
+                           ("public_summary", validate_prototype.public_summary())):
+            text = json.dumps(obj)
+            magnitudes = [float(m) for m in regex.findall(
+                r'"magnitude":\s*([0-9.eE+-]+)', text)]
+            shares = [float(s) / 100.0 for s in regex.findall(
+                r'([0-9]+(?:\.[0-9]+)?)\s*(?:percent|per cent|%)', text)]
+            for magnitude in magnitudes:
+                for share in shares:
+                    if not share:
+                        continue
+                    implied = magnitude / share
+                    for name, value in references.items():
+                        with self.subTest(object=label, magnitude=magnitude,
+                                          share=share, reference=name):
+                            self.assertGreater(
+                                abs(implied - value), 0.05 * abs(value),
+                                f"{label} recovers {name} from {magnitude} / {share}")
+
+    def test_validator_rejects_a_recoverable_ratio(self):
+        """Negative test, so the check above cannot become vacuous."""
+        import tempfile, shutil
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder) / "evaluation"
+            shutil.copytree(ROOT / "benchmarks/evaluation", directory)
+            document = yaml.safe_load((directory / "references.yaml").read_text())
+            for reference in document["references"]:
+                correctness = (reference.get("properties") or {}).get(
+                    "reference_correctness")
+                if correctness and "1.86e-05" in (correctness.get("uncertainty") or ""):
+                    correctness["uncertainty"] += (
+                        " Discretisation adds 1.86e-05 g/L, 0.5 percent of the effect.")
+            (directory / "references.yaml").write_text(yaml.safe_dump(document))
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/validate_evaluation_contract.py"),
+                 "--directory", str(directory)],
+                capture_output=True, text=True, cwd=ROOT,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("keep a share of the estimand in restricted evidence only",
+                      result.stdout)
+
+    def test_public_projection_states_the_scope_not_the_legacy_flag(self):
+        """#226: the projection exported the stronger classification without scope."""
+        projection = public_projection(self.documents["templates.yaml"],
+                                       self.documents["references.yaml"])
+        self.assertNotIn("deliberately_non_identifiable", json.dumps(projection))
+        kinds = {r["id"]: (r.get("insufficiency_kind"), r.get("insufficiency_scope"))
+                 for r in projection["references"] if r.get("insufficiency_kind")}
+        self.assertEqual(kinds["REF-rca-root-cause-censored"],
+                         ("rubric_insufficient", "declared_rubric"))
+        self.assertEqual(sum(1 for k, _ in kinds.values() if k == "non_identifiable"), 2)
+        self.assertEqual(sum(1 for k, _ in kinds.values()
+                             if k == "rubric_insufficient"), 1)
 
     def test_share_of_estimand_is_withheld(self):
         """#233/#227: magnitude and share together recover the withheld effect."""

@@ -232,6 +232,14 @@ permitted input could achieve across the worlds — the pointwise midpoint of th
 targets is the best possible predictor, so the bound holds for predictors that were never
 tried. #226 independently reported at least 0.41947 mM.
 
+Both worlds are constructed and projected **independently**, through the production
+`build_analyst_bundle`. An earlier version of the helper used only the first permitted
+column and copied the first projection into the second, so the equality compared an
+object with itself and held even when day 3 was permitted; #226 caught it. The original
+world is now checked against its own stored targets first, and a negative control
+restores day 3 and requires the equality to fail. A cyclic permutation of the held
+increments is exercised as a second witness, which also changes 40/40 targets.
+
 The witness is conditional on the stated observation model with side channels closed: no
 generator seed, no fixture file, no access to this manifest. It is not a claim that the
 quantity is unknowable in general, and the same fixture is exactly recoverable when day 3

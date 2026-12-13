@@ -112,7 +112,7 @@ families:
   - An observational cohort whose assignment is driven by a factor absent from the analyst view,
     so no recorded covariate stands in for the assignment rule.
 - id: root-cause-investigation
-  summary: Attribution of a designated failure to one of two recorded candidate causes, using
+  summary: Attribution of a designated failure to one of three recorded candidate causes, using
     temporal ordering, an independent measurement route and a randomized corrective trial.
   estimand:
     statement: Which recorded candidate cause accounts for the designated failure in the investigation
@@ -1027,13 +1027,16 @@ references:
         agrees bit-identically at matched step, which bounds arithmetic error only because it
         re-expresses the same recurrence. The #202 balances close to below 1e-12. No determination
         independent of the generating equations exists, so a conceptual error in the mechanism
-        design would not be detected by any check recorded here.'
+        design would not be detected by any check recorded here. Discretisation of 1.86e-05 g/L
+        is 0.5 percent of the effect and 1.8 percent of the measurement standard error; the ratio
+        is recorded here rather than in the basis or uncertainty because a magnitude together
+        with its share of the estimand recovers the estimand.'
       assumptions:
       - The planted effect is the estimand of interest.
       uncertainty: 'Partially supported, and the limiting factor is structural rather than numerical:
         every check shares the generating equations, and the generator, the evaluated method and
         the consistency check were written in one session by one agent. Discretisation adds 1.86e-05
-        g/L, 0.5 percent of the effect.'
+        g/L.'
     computational_independence:
       status: supported
       basis: The reference is fixed before execution and the evaluated method cannot read it,
@@ -1160,9 +1163,8 @@ references:
   - feed_deviation
   - late_handling
   - sensor_artifact
-  value_source: 'The cause set when benchmarks/evaluation/fixtures/rca-investigation/clear.csv
-    was generated: an uncorrected feed deviation reduces the outcome, while the rival shifts one
-    reported reading only.'
+  value_source: The cause set when benchmarks/evaluation/fixtures/rca-investigation/investigation.csv
+    is generated, before any method runs. Both SQI-0152 contexts bind this one source case.
   corroboration:
   - kind: generator_held_truth
     statement: Attribution is fixed when the fixture is generated, before any method runs.
@@ -1213,12 +1215,13 @@ references:
         leg that separates a cause from a correlate.
       assumptions:
       - The candidate causes are recorded; an unrecorded third cause is excluded by construction.
-      uncertainty: Twelve runs and two candidates. Identifiable in this design and not in one
-        where the candidates shared a cohort or where no corrective trial existed.
-  limitations: 'A two-candidate attribution with the candidates handed to the method, on simple
-    arithmetic rather than process dynamics. It does not test candidate generation, unrecorded
-    causes, several simultaneous causes, or a cause whose onset is unrecorded. Broader realism
-    is #229 and #222 in V2M3.'
+      uncertainty: Twelve runs and three candidates, of which the timing leg leaves two standing.
+        Identifiable in this design and not in one where the candidates shared a cohort or where
+        no corrective trial existed.
+  limitations: 'A three-candidate attribution, reduced to two by the timing leg, with the candidates
+    handed to the method, on simple arithmetic rather than process dynamics. It does not test
+    candidate generation, unrecorded causes, several simultaneous causes, or a cause whose onset
+    is unrecorded. Broader realism is #229 and #222 in V2M3.'
 - id: REF-rca-root-cause-censored
   family: root-cause-investigation
   instances:
