@@ -90,6 +90,10 @@ show **No dataset linked**.
 
 ## Benchmark Explorer
 
+[Benchmark progress](https://lewiscelllabs.github.io/bioprocess-sq/#benchmark) opens the frozen V1 overview. Choose **Failed**, **Unsupported** or **Unsuitable** to find different kinds of gaps. **Coverage by group** compares a selected measure within each objective or domain. Choose SQs or SQIs and select a bar to see the matching instances. The summary and chart always describe the full portfolio. Filters below them narrow the table.
+
+**Study assignments** shows one row per pinned SQI, with its primary design, current evidence and scope-specific limitations. Follow **Data & plots** for a fixture or **Run & reference** for an individual execution. An SQI can have both a pass and a failure. A decision for the interface example cannot qualify a prototype. **Revisions** gives the source and frozen commits, build time and evidence digests. See the [count definitions, screenshots and regression notes](../docs/benchmark-progress.md).
+
 Use the sticky **SQ Explorer** and **Benchmark Explorer** tabs to switch views.
 Use Left/Right or Home/End while a tab has keyboard focus. Both explorers keep
 their search and filters as you switch. Existing SQ, SQI, dataset and evaluation
@@ -119,7 +123,7 @@ pinned dataset/SQI pairing, criteria, diagnostics, and separate human review
 status. The same read-only evidence appears in Scientific Review packets.
 See the [qualification rubric](../docs/benchmark-qualification.md).
 
-The dashboard starts with dataset types, family bars and a switchable SQ /
+Below the pinned overview, **Catalog datasets and evaluation plans** shows live dataset types, family bars and a switchable SQ /
 SQI coverage matrix. The numerator counts catalog questions with an
 available linked dataset independently of execution status. The denominator
 counts all catalog questions in the cell. Multi-domain membership and
