@@ -6,11 +6,10 @@ import json
 from benchmark_evidence import checksum
 from catalog_yaml import safe_load
 from benchmark_qualification import scientific_hash
+from execution_evidence import (
+    REPORT, REPORT_SHA, SCIENCE_SHA, environment_changed, runtime_stamp, science_checksum,
+)
 from explorer_prototype import REFERENCES, related_qualification
-
-# Authorize only this reviewed synthetic report, not arbitrary future scores.
-REPORT_SHA = "05264e61fd566a2be3b81e580cfdf8ae7ffa49ece948dc0a0a41e64656e0906d"
-REPORT = "benchmarks/execution/execution.json"
 
 # The binding ID survived replacement of the data. Only this revision
 # supports the historical #226 counterexample.
@@ -21,14 +20,16 @@ def projection(root, questions, datasets, qualification=None):
     path = root / REPORT
     if not path.is_file():
         return {"version": 1, "state": "missing"}
-    stale = {"version": 1, "state": "stale"}
+    stale_inputs = {"version": 1, "state": "stale", "reason": "inputs-changed"}
     data = path.read_bytes()
     if sha256(data).hexdigest() != REPORT_SHA:
-        return stale
+        return {"version": 1, "state": "stale", "reason": "artifact-unverified"}
     report = json.loads(data)
+    if science_checksum(report) != SCIENCE_SHA:
+        return {"version": 1, "state": "stale", "reason": "artifact-unverified"}
     # Verify the report and all its inputs before reading any public citation.
     if any(not (root / p).is_file() or checksum(root / p) != h for p, h in report["files"].items()):
-        return stale
+        return stale_inputs
     live = {i["id"]: (q, i) for q in questions for i in q["instances"]}
     public = {d.get("path") for d in datasets.values() if d["distribution"] == "public" and d["available"]}
     # These two aggregate-only fixtures have no browsable dataset entry.
@@ -48,12 +49,13 @@ def projection(root, questions, datasets, qualification=None):
         manifest, result = record["manifest"], record["result"]
         key = manifest["sqi"]
         if key not in live:
-            continue
+            return stale_inputs
         sq, instance = live[key]
         plan = instance.get("evaluation") or {}
-        if (sq["id"] != manifest["sq"] or scientific_hash(instance) != manifest["revisions"]["sqi"]
+        if (sq["id"] != manifest["sq"] or sq["objective_id"] != manifest["catalog_objective"]
+                or scientific_hash(instance) != manifest["revisions"]["sqi"]
                 or scientific_hash(plan) != manifest["revisions"]["evaluation"]):
-            return stale
+            return stale_inputs
         if manifest["dataset"]["id"] not in public or (
                 plan.get("dataset_ref") and plan["dataset_ref"] not in public):
             continue
@@ -64,7 +66,7 @@ def projection(root, questions, datasets, qualification=None):
         # Never pair a scalar with its distance to hidden truth or emit labels.
         reference = references.get(manifest["reference"], {})
         if reference and reference["properties"] != manifest["properties"]:
-            return stale
+            return stale_inputs
         related = related_qualification(qualification, reference,
                                         {"instance": key, "evaluation": plan["id"]},
                                         manifest["dataset"]["sha256"])
@@ -88,6 +90,8 @@ def projection(root, questions, datasets, qualification=None):
             "qualification": manifest["qualification"],
         })
     view = {"version": 1, "state": "ready", "by_evaluation": dict(contexts)}
+    if environment_changed(report["environment"], runtime_stamp()):
+        view["environment"] = "changed"
     if len(json.dumps(view).encode()) > 32768 or sum(map(len, contexts.values())) > 25:
         raise ValueError("Execution preview exceeds the M3 display budget")
     return view
