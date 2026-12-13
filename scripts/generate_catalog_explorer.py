@@ -1,6 +1,8 @@
 """Build a standalone read-only HTML view of the authoritative catalog."""
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -14,12 +16,13 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
-from explorer_corpus import build_corpus
+from explorer_corpus import build_corpus, compare_portfolio
+from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
 from explorer_disclosure import public_plan
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
-from shared_study_coverage import public_projection
+from shared_study_coverage import load_design, public_projection
 from generate_catalog_summary import CATALOG, group_instances, load_catalog
 
 ROOT = CATALOG.parent
@@ -103,6 +106,33 @@ def build_provenance(root=ROOT):
     return {"sha": sha, "release_tag": tag, "at_release": distance == "0"}
 
 
+def bind_progress(index):
+    """Join only unchanged frozen questions, instances and reciprocal evaluations."""
+    benchmark = index["benchmark"]
+    plan = benchmark["shared_study_plan"]
+    pin = benchmark["corpus"].get("pin") or (load_design(ROOT)[1] if plan else None)
+    try:
+        frozen = frozen_records(pin, ROOT) if pin and plan and pin["commit"] == plan["catalog_pin"]["commit"] else None
+    except subprocess.CalledProcessError:
+        frozen = None  # Export or shallow checkout without the frozen catalog.
+    if frozen:
+        _, changed, live = compare_portfolio(index, frozen)
+        for row in plan["mappings"]:
+            key, evaluation = row["sqi_id"], row["eval_id"]
+            original = frozen["instances"].get(key)
+            row["current"] = bool(
+                original and key not in changed and original["question_id"] == row["sq_id"]
+                and original["evaluation_id"] == evaluation
+                and live[key].get("evaluation") == frozen["evaluations"][evaluation])
+    elif plan:
+        for row in plan["mappings"]:
+            row["current"] = False
+    # Hash only the existing public projection, including optional adapters.
+    payload = json.dumps(benchmark, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    index["benchmark_revision"] = sha256(payload.encode()).hexdigest()
+    index["built_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def render(index, *, source_base=None, rights_notice="", messages=None):
     if messages is None:
         messages = load_messages(SOURCES / "messages.yaml")
@@ -114,6 +144,7 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
         "NAVIGATION_SCRIPT": "navigation.js",
         "BENCHMARK_SCRIPT": "benchmark.js",
         "SCRIPT": "explorer.js",
+        "PROGRESS_SCRIPT": "progress.js",
     }
     scripts = {name: (SOURCES / name).read_text(encoding="utf-8") for name in script_files.values()}
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
@@ -197,6 +228,7 @@ def main():
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.
+        bind_progress(index)
         for sq in index["questions"]:
             for instance in sq["instances"]:
                 if instance["evaluation"]:

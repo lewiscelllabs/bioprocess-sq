@@ -77,8 +77,10 @@
 </div>
 <div id="benchmark" role="tabpanel" aria-labelledby="benchmark-tab" tabindex="0" hidden>
 <section aria-labelledby="benchmark-heading">
-<h2 id="benchmark-heading">@@MSG:shared.benchmark-explorer@@</h2>
-<p><a href="#browser">@@MSG:benchmark.back-to-the-sq-explorer@@</a></p>
+<div class="progress-heading"><h2 id="benchmark-heading">@@MSG:shared.benchmark-explorer@@</h2>
+<a href="#browser">@@MSG:benchmark.back-to-the-sq-explorer@@</a></div>
+<div id="benchmark-progress"></div>
+<h3 id="benchmark-library">@@MSG:progress.library@@</h3>
 <p>@@MSG:benchmark.intro@@</p>
 <dl class="cards" id="benchmark-cards"></dl>
 <dl class="benchmark-evidence-strip" id="benchmark-evidence-strip" aria-label="@@MSG:benchmark.evaluation-evidence@@"></dl>
@@ -204,6 +206,7 @@
 </main>
 <script id="catalog-data" type="application/json">@@DATA@@</script>
 <script id="explorer-messages" type="application/json">@@MESSAGES@@</script>
+<script>@@PROGRESS_SCRIPT@@</script>
 <script>@@MESSAGE_SCRIPT@@</script>
 <script>@@SCRIPT@@</script>
 <script>@@CORPUS_SCRIPT@@</script>

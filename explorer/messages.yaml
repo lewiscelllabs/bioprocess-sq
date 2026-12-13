@@ -230,9 +230,7 @@ benchmark:
   reference-truth: Reference truth
   suitability-description: Review eligibility, controls, replication and split policy
     before using this dataset for an SQI.
-  intro: Review which scientific questions have data, what the datasets measure,
-    and how the evaluations performed. The current synthetic fixtures are computational tests. Scientific qualification
-    requires human review.
+  intro: These counts cover the live catalog. Fixture results exclude separate pilot and prototype runs.
   role: Role
   rows-beyond-3-sd: Rows beyond 3 SD
   unit-count-help: Rows with the same run, lot or other unit ID count once per file. A unit can count
@@ -493,6 +491,91 @@ evaluation:
   unverified: Stale or unverified result
   verified-fail: Synthetic test failed
   verified-pass: Synthetic test passed
+progress:
+  title: V1 benchmark progress
+  library: Catalog datasets and evaluation plans
+  library-link: Browse datasets and plots
+  table-link: Inspect SQIs
+  scope: M3 – M4
+  sq: SQs
+  population:
+    text: "{sq} canonical SQs · {sqi} SQIs · {studies} study designs"
+    parameters: {sq: number, sqi: number, studies: number}
+  provenance:
+    text: "Built {date} UTC · Revisions"
+    parameters: {date: text}
+  build: Source commit
+  pin: Frozen catalog
+  design: Study design
+  digest: Public benchmark data · SHA-256
+  definition: Each row counts distinct questions and instances. An SQ counts if any instance matches. Categories and domains overlap. A run may pass by abstaining or fail by rejection.
+  boundary: Synthetic checks alone cannot establish M4 suitability. Human scientific review is deferred to V2.
+  qualification-help: Suitability applies only to the assessed dataset and scope. A pending run assessment can coexist with a qualified fixture.
+  unavailable: The frozen study plan is incomplete or unavailable. Portfolio counts are withheld.
+  incompatible: Catalog revision unavailable or changed. Use the frozen sources.
+  missing: No current run
+  stale: Stale or unverified
+  changed: Stale or unverified evidence excluded.
+  no-preview: No reviewed public preview in this build.
+  interface: Interface example
+  observations: Study observations
+  no-data: No shared data linked
+  no-run: No verified execution for this instance.
+  no-assessment: No current assessment
+  design-group: Shared study design
+  tests: Computational evidence
+  suitability: Scientific suitability
+  generated: Shared data linked
+  fixtures: Historical fixtures
+  pilot: Execution pilot
+  prototype: Prototype smoke tests
+  shared: Shared studies
+  executable: Executable
+  recorded: Recorded
+  passed: Passed
+  failed: Failed
+  abstained: Abstained
+  rejected: Rejected
+  scoped: Qualified in scope
+  pending: Pending
+  coverage: Coverage by group
+  ratio:
+    text: "{sq}/{totalSq} SQs · {sqi}/{totalSqi} SQIs"
+    parameters: {sq: number, totalSq: number, sqi: number, totalSqi: number}
+  counts:
+    text: "{data} datasets · {contexts} executable contexts · {runs} recorded"
+    parameters: {data: number, contexts: number, runs: number}
+  shared-counts:
+    text: "{studies} studies linked · {contexts} executable contexts · {runs} recorded"
+    parameters: {studies: number, contexts: number, runs: number}
+  pilot-counts:
+    text: "{contexts} executable contexts · {runs} recorded"
+    parameters: {contexts: number, runs: number}
+  measures: Evidence
+  axis: Group by
+  group: Selected group
+  level: Count
+  all: All assignments
+  filter: Filter assignments
+  find: Find an ID or question
+  study: Planned study
+  reset: Reset progress
+  assignments: Study & instance
+  evidence: Data, runs & references
+  limits: Suitability & gaps
+  details: Study assignments
+  more: Next assignments
+  earlier: Previous assignments
+  page:
+    text: "{first}–{last} of {count} SQIs"
+    parameters: {first: number, last: number, count: number}
+  dataset: Data & plots
+  frozen: Pinned plan
+  reference: Run & reference
+  plots: Prototype plots
+  no-match: No assignments match. Change the filters or reset progress.
+  clear-group: All groups
+  breakdown: Compare counts within each group. Select a bar to inspect matching instances.
 navigation:
   javascript-required: Enable JavaScript to browse this local catalog.
   bioprocess-sq-catalog-explorer: Bioprocess SQ catalog explorer

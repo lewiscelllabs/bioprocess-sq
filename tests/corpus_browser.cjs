@@ -17,6 +17,7 @@ const read = file => readFileSync(file, "utf8");
 const sensitive = /share_of_estimand|0\.5 percent of the effect|censored-forecast\/runs\.csv|preparation_deviation|sensor_artifact|planted-truth|method_evidence|contrast_threshold|max_interval_halfwidth_sd|0\.00379|3\.79[0-9]*[eE]-0?3|preparation deviation shows|identify the deviation|context_rationale|value_source|REF-media-|BIND-0152-|oracle_artifact|precision_requirement|REF-feed-|REF-phosphate-|BIND-0099-|BIND-0217-|interface-v0\/oracle|planted-effects\.yaml|deliberately_non_identifiable|withheld_pathways|pass_criterion/;
 
 async function inspect(page, url, hosted) {
+    await require("./progress_browser.cjs")(page, url, hosted, screenshots);
     await page.goto(url + "#benchmark-corpus");
     const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
     const corpus = index.benchmark.corpus;
