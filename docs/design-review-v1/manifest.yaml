@@ -1,5 +1,5 @@
 # Review snapshot only. Git object IDs refer to lewiscelllabs/bioprocess-sq.
-version: 0.4.0
+version: 0.5.0
 kind: integrated-design-review
 date: "2026-12-12"
 reviewer: OpenAI Codex (GPT-6), AI-assisted integration critique
@@ -13,10 +13,13 @@ gate:
   production_authorized: false
   m4_evidence_authorized: false
   corpus_freeze_owner: 210
+  reconciled:
+    226: Independent critique complete. Core RCA and conditional forecast examples accepted within scope on the cited candidate.
+    227: Explorer disclosure resolved. No inherited qualification.
+    232: Two-vessel arm-aware conformance only.
+    236: Merged dashboard verified against the fixed portfolio.
   outstanding:
-    203: Keep forecast use conditional. Repair paired RCA, upstream disclosure and the forecast helper. Repeat the merged audit.
-    227: Explorer verified for current inputs. Recheck after source changes and preserve provisional qualification.
-    236: Check reporting and exclusions when integrated. Styling is outside the scientific gate.
+    203: Verify the three localized findings at the final #241 revision and reconcile its reviewed merge.
     55: Reinspect the integrated revision, obtain explicit maintainer acceptance and merge.
     30: Record that same accepted version and commit in both tickets before generation.
 deferred:
@@ -27,7 +30,10 @@ deferred:
 
 # Current merged evidence. This review cannot authorize production or freeze the corpus.
 integrated:
-  commit: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa
+  commit: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  dashboard_pr: 243
+  dashboard_merge: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  dashboard_head: 961407f41539fae88a050d6f6c7e69c31f6e507a
   publication_pr: 240
   publication_merge: e7f25239dfaddb6b55214fdda94dbfafa35e4e4e
   publication_head: 1853ac6ea5f11ac5f29e8b4f9ee57c01b3bba1a1
@@ -43,6 +49,7 @@ integrated:
     verified_pass: 13
     verified_fail: 2
     exact_data_links: 7
+    # Baseline before #241. See repair_203 for the reviewed candidate.
     upstream_scale_fields: true
     upstream_scale_prose: true
     obsolete_media_summary: true
@@ -54,22 +61,23 @@ integrated:
   architecture_pr: 239
   architecture_merge: aba64820b54e6ae3199002fa98867666247618c0
   architecture_head: be47c03ce254094581a57969c24861bb5b929eec
-  tree: 429be59c64c3870e28c45a6d45c05d93c6891b5c
+  tree: f3a3916ed21927b0cd3d0d1bfa5ffaa5cf7cfe6c
   policy_pr: 235
   policy_merge: 31332975923d59e813b3d321aaa5be33e4445610
   explorer_pr: 237
   explorer_head: ca1a5886e46c5f2829b8d377ad39e56ef3daef36
   explorer_merge: 7963867c76169f8416ab9b60a7601b64ed39f470
-  pages_run: 49049299997
-  pages_and_review_source: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa
-  pages_html_sha256: 5e56322da0f05d5e8f442b91558c66450051f45bc4abe16d2463b75c3646b8fe
-  pages_review_index_sha256: 9e7da14612ec860b1726879d31937173d324077f0b161876815de70e2c3737af
+  pages_run: 49050157065
+  pages_and_review_source: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+  pages_html_sha256: ea8601363bd5d042c81a82fb8874af6a8ffbb652942fc61f3f4c844e063b258c
+  pages_review_index_sha256: 2dc14e5ef03f7bab2936af1ecedf862695913e8f42cad08a9c466fb88a64bc4d
   deployed_probes:
     - {run: 49018624756, revision: 491a01c171bdf00689bd2088fc4e6aa82b85779e, test_rows: 20, adapter_fraction: true}
     - {run: 49019296046, revision: aba64820b54e6ae3199002fa98867666247618c0, test_rows: 20, adapter_fraction: false}
     - {run: 49020223534, revision: 8931fe050d390140ef8f857915267d92df2c5d41, test_rows: 20, adapter_fraction: false, summary_population: 120}
     - {run: 49020800028, revision: e7f25239dfaddb6b55214fdda94dbfafa35e4e4e, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
     - {run: 49049299997, revision: 5ab3f3af1e9f1a1639eacb8844eac3436ee877fa, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
+    - {run: 49050157065, revision: 5bff82c1001c94f7b13c328925585ab1ea16ff73, test_rows: 0, adapter_fraction: false, forecast_statistics: absent}
   original_explorer_input_digest: 6ad4fd6426d00f6ce174ca5a6d36f9fe8b0389835b9d14753c2f303e2a751585
   explorer_input_digest: da31c15333b0fa70a2e9439cbeaf1f0e8dae9c1eff93a0bf42d623ec50519033
   explorer_inputs:
@@ -131,12 +139,18 @@ integrated:
     scripts/audit_walkthrough_controls.py: c969457171e840feeb574777cfca1e296d078b968c5ac34345d09255e09d1a1c
     tests/test_walkthrough_audit.py: ad0832e52cb535ceb1d7770b9de0f1cf9f3f4303f38b519f9e4a3433ff6486af
     scripts/generate_benchmark_index.py: 04967ac1fc39261144ecbe33e24b994fb2e552cbb70ae17c5737f96fa16bdb80
-    scripts/generate_catalog_explorer.py: f5d986ad5afda6cc98086031b0cbf1bbfdb74ce93090ac00c532e7e4a4dac1aa
-    explorer/benchmark.js: 206b5ec60ea1973cb4d380e9e63b1db2e481960f831111195d84727a2cb9210a
-    explorer/messages.yaml: c6180e1bd168b4f65fb141d4b4497e9d7e66c39684d5b7c1c793e2aa9cb74a55
-    tests/corpus_browser.cjs: f3548cde3adf6e8f2e1ef21ccc02e704bcb3db23f26a6f54f1860ea1268db44e
+    scripts/generate_catalog_explorer.py: 1387f458e5541b8a13fd3bb5dfee5a2efe4d125feb7a0a311bb3cbb2b623b722
+    explorer/benchmark.js: ee629eacbcf3b90de37f6856b0db8dc0e88e65bf061f4f28945e593a3710ef4d
+    explorer/messages.yaml: 9632166ec3ecec64ccdef4d67aa2991c4737091ac784adb169a8fd01b09f3808
+    tests/corpus_browser.cjs: 8e20c6208d724c0d0785f399f3b1a98cde242e521c3f4b6e77c5e44a07985a87
     tests/test_explorer_publication.py: f27fe4673ab4d9efc3350c1b1432b594e77770a567c5fd96fbde3d8a29d114a7
     tests/test_explorer_prototype.py: c827a79660e6e2684b6a9a5ff6df0fafb1ad85081f637f730c5f96d9605c2350
+    explorer/progress.js: 74df93800797daafe2ef24952f09f8699e5a9577ad0b8a31b1c352c37b49e897
+    explorer/style.css: 6d5c96867b6dc92bca144fbb63da0914b563cf63942473fe6cc5b584de372f9d
+    explorer/template.html: b50823801262830ff93f6cec24b316f2383745cd503c2d57803bd3dc286b3a63
+    docs/benchmark-progress.md: fdea8237005a11f288137e425672c6662dd70cc575e2612c07c799d39cd42801
+    tests/test_explorer_progress.py: 37468d0f57aff42b4fce597ba0d1ad208b4579dc504037fa88b21c82b066a9e9
+    tests/progress_browser.cjs: ed5cbcf2d879e8e2d2da477d47ff5a4b8c6fc96b3788bb6b7903a5e286680abd
 
 # Original scientific audit. The immutable findings below apply only to this snapshot.
 baseline:
@@ -179,14 +193,14 @@ candidate:
   reference_blob: e96f093e030d3315437d1e98a5c22fcea233a265
   reference_sha256: 732df3d22784e06de5295bce5fb287be37ebe30c18534684380a68445a4366c7
   independent_review: proposed-in-233
-  explorer_reconciliation: pending
+  explorer_reconciliation: historical-superseded
 
 # Merged unchanged as integrated.correction_merge. Keep the earlier head above for the initial #226 findings.
 correction:
   pr: 230
   commit: bd34a0dbbe4afd4a432b9142a991b0d663f6758e
   tree: 6d4c18e755339612d3562c167b07bf37812a111b
-  status: merged-blocked
+  status: historical-merged-superseded
   explorer_input_digest: 2d412a6906fb00dd97d7c8eddd93b1a75593121aead29a29b5cbb3e5e42af432
   forecast: conditional-ambiguity-demonstrated
   rca: trial-rows-retained
@@ -202,7 +216,17 @@ correction:
 parallel_evidence:
   repair_203:
     pr: 241
-    status: unmerged-hold
+    status: core-accepted-final-revision-pending
+    assessment: https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411
+    disposition: https://github.com/lewiscelllabs/bioprocess-sq/issues/203#issuecomment-7663013991
+    final_revision: null
+    rca: accepted-rubric-insufficiency-only
+    withheld_cell_challenges_226: 112
+    forecast: conditional-individual-point-recovery
+    changed_targets: 40
+    minimax_rmse_lower_bound_mM: 0.41947
+    partial_correctness: {feed: 2, rca: 2}
+    remaining: [upstream-prose, forecast-witness, scope-and-summaries]
     commit: c04e3b9f6ef19a5412665a6c94035b7491262b08
     tree: 28585044d3a62e2d60aab0fce3a97512e398c106
     retained_rows: 4
@@ -210,12 +234,19 @@ parallel_evidence:
     trial_timing_invariant: true
     day3_positive_control_rejected_by_witness: false
     upstream_scale_prose: true
+    explorer_input_digest: a875cb9c1000f3a2cd62dfd1f0d89295bc5340b8204b64a400ebad3dba2580e0
     sha256:
       scripts/certify_non_identifiability.py: 32c8da24dafe9d0b6c89f9e5d0fc55ebd1524243c93bf70d25c945216ff70d5b
       scripts/run_template_pilot.py: 52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41
       scripts/audit_walkthrough_controls.py: 997d10b8f18363f92feecc2d225ca0f2f9f3705a42d5cd5f4cd0ef255ad424f5
       benchmarks/evaluation/references.yaml: 87db32b5d491cacfa1d8c2257d5da6ea05c743c5fcd7653388a5338f0c7ee73e
       benchmarks/evaluation/templates.yaml: 2fbaeb086360fd6f1b8f5768879b14ad0da3d68b0ed61937446a39590334c0b4
+      benchmarks/evaluation/fixtures/rca-investigation/investigation.csv: 83190a7c5856be17c734c891ab4e6c2e3c0af07ec7a4cdd980b18c4e8d76d429
+      scripts/explorer_prototype.py: e8d597126f584d7e3e2af340436cb9cf36027a7df332db3aee7f4a212e10149b
+      scripts/explorer_execution.py: 32c3c562c5a3b6d90f09f8e7fe1b2b2c5078a2b9907738b12ed9cbc7088875c0
+      scripts/evaluation_contract.py: 3304025f629afe7b1276a21fc1e5737153e0ffd0eb8d86b9666b1a8261147d5e
+      benchmarks/execution/inputs.json: 25083e49f7137df58236647a9af40e6f20a1425bc2123b1721329090cf2f9ca8
+      benchmarks/execution/execution.json: d21dddb5a0557a3e2b8bfff5438fe78754d9b31a5466e343c44d285e2f970960
   walkthroughs_226:
     commit: e46c174ad26a0e2d1d530c511e74b4df27ad02cb
     path: scripts/review_walkthroughs_226.py
@@ -263,5 +294,29 @@ parallel_evidence:
       scripts/prototype_contract.py: 6394f1c31a4fdca261bd703e0d32a76132207f43de2f5290174ec72354a0e335
       scripts/explorer_prototype.py: bcd9025dd7c313968775f2c6e9362d64a831ec23c617ca5b896edecb776ec889
   dashboard_236:
-    merged_revision: null
-    status: awaiting-dashboard-evidence
+    merged_revision: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+    status: verified-scoped-dashboard
+    public_data_sha256: f1fda88a0e97b7f3c7f0a1f86e64df033b754744a1205b05312a80f808ef9630
+    distinct_recorded: {sq: 27, sqi: 27}
+    fixture_sqi: 25
+    execution_sqi: 12
+    fixture_execution_overlap_sqi: 11
+    prototype_additional_sqi: 1
+    both_pass_and_fail_sqi: [SQI-0005, SQI-0122]
+    linked_production_studies: 0
+    prototype_m4_qualified: 0
+    focused_tests: 65
+    browser_files: 511
+  local_compatibility:
+    # Temporary tree only. Merge #241 into #243, retaining #243 CHANGELOG.md.
+    tree: b65d7898a87d8b1796bd6deb30c592fa58e83fc9
+    dashboard: 5bff82c1001c94f7b13c328925585ab1ea16ff73
+    repair: c04e3b9f6ef19a5412665a6c94035b7491262b08
+    public_data_sha256: ca9ac02bf4624521e6ec5aacb3a3308242af0da9da6c959278c012458c2357cc
+    audit_output_sha256: fa4d5b1bd6387e444a42b65270e71cf06d7e0e41d91246517e37c044f0a22433
+    combined_audit_script_sha256: d5a7ad90eb11b68197a5214a225de95c69d038715f88f031dd9ef763a83701e9
+    trial_rows_retained: 0
+    forecast_publication: aggregate-only
+    cross_dataset_links: 0
+    focused_tests: 81
+    browser_files: 511

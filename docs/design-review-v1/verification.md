@@ -4,17 +4,73 @@
 
 ## Integrated recheck
 
+### Dashboard and scientific disposition
+
+**Verified on December 12, 2026.** [#243](https://github.com/lewiscelllabs/bioprocess-sq/commit/5bff82c1001c94f7b13c328925585ab1ea16ff73) merged with the #242 audit. [Pages deployment](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49050157065) succeeded. The [live dashboard](https://lewiscelllabs.github.io/bioprocess-sq/#benchmark) and [review index](https://lewiscelllabs.github.io/bioprocess-sq/review/index.json) identified the merge. The index matched the local hosted build exactly. The only HTML difference was `built_at`. Recomputing SHA-256 from the sorted compact benchmark JSON reproduced the [manifest](manifest.yaml) digest in the live, hosted and offline builds.
+
+| Population | Distinct SQs | Distinct SQIs | Interpretation |
+| --- | ---: | ---: | --- |
+| Frozen | 221 | 286 | 52 patterns. The 250 planned, 33 partial and three unsupported assignments partition instances. |
+| Historical fixture results | 25 | 25 | An outcome on a fixture belongs to that fixture. |
+| Execution pilot | 12 | 12 | 15 contexts, 13 successes including one abstention, two failures, seven exact-data citations. Eleven SQIs also have fixture results. |
+| FEED walkthroughs | 1 | 1 | Two additional contexts on one additional instance, zero M4 qualifications. |
+| Recorded union | 27 | 27 | 25 + 12 − 11 + 1. No linked production studies. A pass and a failure can coexist. |
+
+I inspected the overview and failure detail. SQI-0005 has a failed interval and a limited assessment on a different dataset. SQI-0122 has a pass and a scorer rejection. The forecast refusal is provisional. The 29 qualification records include five scoped records on four unique SQIs. Neither stub FEED assessment transfers to the prototype. The checks covered keyboard navigation, pinned links, failed and unsupported details, unavailable previews, revision drift and simulated stale evidence. #227 and #232 are closed within their stated boundaries.
+
+**#241 compatibility.** I combined [c04e3b9](https://github.com/lewiscelllabs/bioprocess-sq/tree/c04e3b9f6ef19a5412665a6c94035b7491262b08) with the dashboard in a disposable checkout. Only the changelog conflicted. The two audit changes combined automatically. This local tree has no release or deployment status. The public digest changed with the inputs, while the counts, protection and eligibility above held. The [#226 scientific disposition](https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7663010411) applies to that specific candidate.
+
+- The combined audit reports zero retained trial rows, zero changed assignments or endpoints, fixed-rule refusal and no cross-dataset qualification links. The [separate check](#separate-repair-check) reproduced 36 unchanged cells. #226 independently reports 112 invariant withheld-cell perturbations.
+- The two-world test again changed 40/40 targets with a lower bound of 0.41947 mM. The candidate helper still reports equality with day 3 exposed. The helper needs the independent projections already used in the scientific check.
+- Both public contract objects still contain relative scale in prose. The Explorer omits it and protects the forecast card. The reduced RCA projection retains the legacy flag and omits the narrower scope. See the [three localized corrections](README.md#what-remains-for-v1). The candidate has no final revision recorded here.
+
+**Reproduction.** Run in a clean checkout of the #243 merge. For the local comparison only, run the optional block in a separate disposable checkout at that same commit. The tree ID and candidate hashes are in the manifest.
+
+```sh
+# Optional compatibility tree only
+git merge --no-commit c04e3b9f6ef19a5412665a6c94035b7491262b08
+# Only CHANGELOG.md conflicted in this comparison
+git restore --source=HEAD --staged --worktree CHANGELOG.md
+git write-tree
+```
+
+```sh
+python scripts/audit_walkthrough_controls.py > /tmp/diagnostic.json
+sha256sum /tmp/diagnostic.json
+python scripts/prototype_contract.py
+python scripts/validate_evaluation_contract.py
+python scripts/execution_coverage.py | diff -q benchmarks/execution/coverage.csv -
+PYTHONPATH=tests python -m unittest tests.test_walkthrough_audit tests.test_explorer_publication tests.test_explorer_prototype tests.test_explorer_corpus tests.test_control_fixtures tests.test_prototype_contract tests.test_execution tests.test_benchmark_index tests.test_explorer_progress
+python scripts/validate_catalog.py
+```
+
+The focused runs passed 65 tests on #243 and 81 on the combination. The progress test imports a sibling module and needed the tests directory on the import path. Both coverage files matched. Retain the three ambiguous joins, permissive confounded qualification warning and [#231](https://github.com/lewiscelllabs/bioprocess-sq/issues/231) replay limitation. Neither alters the scoped #226 decision.
+
+I repeated the [browser commands](#what-the-browser-showed) with separate output paths for both trees, including the 511-file check and 320, 390 and 1280 px layouts. The [serialized evidence probe](#publication-and-audit) passed on all four local HTML files and the deployed entry page. I also reran the browser check with the downloaded live HTML and review index over locally built chunks. I did not download all live chunks. Scientific Review passed against the historical demonstration packet in both builds. No submission was sent.
+
+```sh
+python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight --compare-to 8707f3da1c16b40dd6fcb59828c3884ec3ce2dbf > /tmp/review.json
+node tests/scientific_review_browser.cjs /tmp/off228.html /tmp/review.json /tmp/reviewcaptures
+# In the #234 checkout
+python -m unittest tests.test_design_review
+git diff --check
+```
+
+## Historical checks by revision
+
+These results explain the changes that led to the present decision. The #241 pairing supersedes the earlier timing failure. #240 resolved the Explorer disclosure. The combined audit above supersedes failures from running either earlier audit alone.
+
 ### Publication and audit
 
 **Explorer protection verified for the reviewed inputs.** [#240](https://github.com/lewiscelllabs/bioprocess-sq/commit/e7f25239dfaddb6b55214fdda94dbfafa35e4e4e) suppresses the preview, derived statistics and CSV path. The warning now depends on the dataset digest. [#242](https://github.com/lewiscelllabs/bioprocess-sq/commit/5ab3f3af1e9f1a1639eacb8844eac3436ee877fa) requires a protected card and checks relative uncertainty in prose. Each merge matches its final head tree. Neither changes the #233 benchmark tree. The [earlier exposure](#independent-review-merged) remains part of the history.
 
-**Upstream disclosure remains open.** The revised audit detects a magnitude paired with relative scale in both fields and prose in the contract projection and prototype summary. The latter still has an obsolete MEDIA cue. These observations apply to the upstream objects. I found neither the relative field nor the tested percentage phrase in the serialized Explorer. Remove both channels before reusing the upstream objects. A targeted text check cannot certify arbitrary new prose. Public repository access also remains outside the closed forecast model.
+**Upstream state at #242, before #241.** The revised audit detects a magnitude paired with relative scale in both fields and prose in the contract projection and prototype summary. The latter still has an obsolete MEDIA cue. These observations apply to the upstream objects. I found neither the relative field nor the tested percentage phrase in the serialized Explorer. Remove both channels before reusing the upstream objects. A targeted text check cannot certify arbitrary new prose. Public repository access also remains outside the closed forecast model.
 
 **Deployment.** On December 12, 2026 the [live page](https://lewiscelllabs.github.io/bioprocess-sq/) catalog links and [review index](https://lewiscelllabs.github.io/bioprocess-sq/review/index.json) agreed on [#240](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49020800028). I repeated the checks after [#242 deployment](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49049299997). Both sources advanced to `5ab3f3af1e9f1a1639eacb8844eac3436ee877fa`. Neither live entry page contained any of the 80 held-out day-3 or day-5 tokens or the tested scale phrase. The live #242 HTML and review index matched the local hosted files byte for byte. The [manifest](manifest.yaml) separates deployment pins from the reviewed source. The probe below passed on the live HTML and both local builds. The local browser regression also scanned the hosted review files. Live checks were limited to the entry page and review index.
 
-**Denominators and limits.** The 15 execution records span 12 evaluations, with 13 passes and two failures. Seven citations agree on reference linkage, SQI, EVAL and dataset. The replacement forecast passed by abstaining and has no qualification link. The 25 historical fixtures, the 26 browsable dataset cards (one metadata-only), the execution records and the two FEED contexts count different things. Keep the mapped 221 SQ and 286 SQI denominators. The prototype panel I inspected still shows one SQ, one SQI, zero M4 qualifications, arm-dependent timing and the 72/96 h harvest/release distinction. The typed digest, alternatives and execution coverage were unchanged. Three ambiguous joins and the permissive confounded assessment persist. No #236 dashboard is included.
+**Denominators and limits.** The 15 execution records span 12 evaluations, with 13 passes and two failures. Seven citations agree on reference linkage, SQI, EVAL and dataset. The replacement forecast passed by abstaining and has no qualification link. The 25 historical fixtures, the 26 browsable dataset cards (one metadata-only), the execution records and the two FEED contexts count different things. Keep the mapped 221 SQ and 286 SQI denominators. The prototype panel I inspected still shows one SQ, one SQI, zero M4 qualifications, arm-dependent timing and the 72/96 h harvest/release distinction. The typed digest, alternatives and execution coverage were unchanged. Three ambiguous joins and the permissive confounded assessment persist. This check predates #243.
 
-**Merged controls.** The #242 audit reproduced all 40 changed targets at fixed inputs and the 0.41947 mM two-assignment bound. The [trial timing challenge](#trial-timing-challenge) still flips the reduced decision on both source files. The eight trial rows, 12 changed outcomes and four changed allocations remain disqualifying for a paired claim. Keep the earlier execution replay discrepancy open.
+**Historical controls at #242.** The #242 audit reproduced all 40 changed targets at fixed inputs and the 0.41947 mM two-assignment bound. The [trial timing challenge](#trial-timing-challenge) still flips the reduced decision on both source files. The eight trial rows, 12 changed outcomes and four changed allocations disqualified that earlier pair. Keep the earlier execution replay discrepancy open.
 
 At the #242 merge the 63 focused tests below passed. The 13 review tests passed on the draft. I repeated the [build and browser commands](#what-the-browser-showed) with suffix 242. Both passed across 511 files and the 320, 390 and 1280 px offline widths.
 
@@ -75,7 +131,7 @@ for path in sys.argv[1:]:
 
 - **RCA passes in isolation.** The same file feeds both bindings. The method, endpoint and decision options agree. All 36 retained cells across four investigation rows match, and no trial rows enter the reduced projection. Changing T01 as above left the reduced bundle and abstention unchanged. Only the rubric-specific insufficiency claim is supported.
 - **Forecast helper fails its positive control.** The independent reconstruction changes all 40 targets at fixed restricted inputs. In contrast, the candidate helper copies the first comparison input and ignores the second permitted column. It also reports identical inputs when day 3 is available, although the linear predictor then has RMSE below 2 × 10⁻¹⁵ mM. Rebuild both complete inputs and require the helper to detect the exposed predictor or reject the inconsistent request.
-- **Audit integration and prose remain open.** The candidate's own audit reads the removed preview and raises `KeyError`. The unmodified #242 audit run against the candidate omits its required withholding step and raises `ValueError`. I ran the candidate's row-aware checks and called #242's disclosure function separately. The structured share and obsolete cue are gone, but the prose still supplies the relative scale in both objects. Preserve both audit fixes, reconcile reference flags and case descriptions, and rerun against the actual merge.
+- **Separate audit versions before the combined check.** The candidate's own audit reads the removed preview and raises `KeyError`. The unmodified #242 audit run against the candidate omits its required withholding step and raises `ValueError`. I ran the candidate's row-aware checks and called #242's disclosure function separately. The structured share and obsolete cue are gone, but the prose still supplies the relative scale in both objects. Preserve both audit fixes, reconcile reference flags and case descriptions, and rerun against the actual merge.
 
 <details>
 <summary>Isolated candidate check</summary>
@@ -127,7 +183,7 @@ print("unchanged")
 
 ### Independent review merged
 
-[Merge #233](https://github.com/lewiscelllabs/bioprocess-sq/commit/8931fe050d390140ef8f857915267d92df2c5d41) adds exactly the review and two diagnostic scripts to the #239 tree. All three files match [review 1.2](https://github.com/lewiscelllabs/bioprocess-sq/tree/5367ef45340a34b37df5128892d12207c295a798). The merged diagnostic produced byte-identical JSON to the #239 replay. The [manifest](manifest.yaml) pins its digest. This completes the critique for these inputs. The recommendation to hold #203 still applies.
+[Merge #233](https://github.com/lewiscelllabs/bioprocess-sq/commit/8931fe050d390140ef8f857915267d92df2c5d41) adds exactly the review and two diagnostic scripts to the #239 tree. All three files match [review 1.2](https://github.com/lewiscelllabs/bioprocess-sq/tree/5367ef45340a34b37df5128892d12207c295a798). The merged diagnostic produced byte-identical JSON to the #239 replay. The [manifest](manifest.yaml) pins its digest. This completes the critique for these inputs. The later #226 disposition supersedes that recommendation for the paired example.
 
 The two compatible forecast assignments imply at least 0.41947 mM RMSE in **one or both** for any common prediction. This bound applies only to the restricted inputs. In RCA, the trial contrast tests the constructed intervention. Shared assay noise, pooled incidents and the retained trial rows prevent attribution of an individual cause or a clean comparison of evidence sets. The pre-specified decision options agree even though the observation options differ. No broader simulation is required to fix this pairing.
 
@@ -170,7 +226,7 @@ I repeated the [browser commands](#what-the-browser-showed) with output suffix 2
 
 **Changing one corrective-trial timestamp switched the reduced decision from abstention to an answer.** I moved T01’s feed deviation to the excursion time in memory. The four investigation rows and the rule stayed fixed. This happened on both source files under both the full and reduced decision contexts. Those four checks are sensitivity tests on the same construction, not four independent experiments. The masked rows lose their cohort selector and enter the precedence check. One trial observation can therefore disqualify a candidate even though the intervention is supposed to be withheld.
 
-Filtering trial rows before projection produced identical four-row inputs, evidence and abstentions under the same perturbation. Require that invariance for the repaired pair. It does not prove that withholding trial evidence alone forces abstention when the second assay remains available. The following assertions reproduce the **historical** defect at the #233 merge only. They should not constrain a corrected implementation to keep it.
+Filtering trial rows before projection produced identical four-row inputs, evidence and abstentions under the same perturbation. The #241 pair shows that invariance. It does not prove that withholding trial evidence alone forces abstention when the second assay remains available. The following assertions reproduce the **historical** defect at the #233 merge only. They should not constrain a corrected implementation to keep it.
 
 ```sh
 PYTHONPATH=scripts python - <<'PY'
@@ -222,7 +278,7 @@ PY
 
 - All 40 forecast targets can change while the method input stays fixed. The unchanged RCA decision rule abstains under masking on either source but retains all eight trial rows. Strict removal on a single source also abstains. Removing the trial alone does not. The two committed files differ in 12 outcomes and four assignments. Freeze investigation rows and thresholds before attributing the contrast to evidence loss.
 - I repeated [both builds and browser checks](#what-the-browser-showed) with output suffixes 230 and 239. Both passed the 511-file check and offline widths. The separate preview probe returned **20 and True** on each #230 build and **20 and False** on each #239 build. #239 removes the percentage from the numerical pair in the adapter. Neither serialized HTML included the percentage key or its original phrase on #239. The underlying public projection and summary still pair magnitude and percentage. The summary retains the MEDIA cue. Restrict downstream reuse. The browser checks miss the generic preview.
-- I inspected the #239 plot panel. It shows two FEED contexts (1/221 SQs, 1/286 SQIs, zero M4), the 72/96 h distinction and the missing late-arm 24 h point. MEDIA remains illustrative. Stub comparisons transfer no qualification. Retain three ambiguous qualification joins and the permissive 0099 assessment below. #236 dashboard evidence remains outstanding.
+- I inspected the #239 plot panel. It shows two FEED contexts (1/221 SQs, 1/286 SQIs, zero M4), the 72/96 h distinction and the missing late-arm 24 h point. MEDIA remains illustrative. Stub comparisons transfer no qualification. Retain three ambiguous qualification joins and the permissive 0099 assessment below. This observation predates the #236 dashboard.
 - The [typed example](#architecture-candidate) reproduces the original slice hash on merged #239. Ten assays support four linked outcomes in two vessels. Premature release and damaged joins are rejected. The h24 counts are 8/8 versus 0/8 randomized and 4/4 versus 0/4 observational. Both methods see assignment and use all cohort runs. Two clones span both campaigns. The two supported routes and two exclusions remain unchanged.
 - All 15 execution pass flags matched the committed report, including two expected failures. The local replay hash differs from the committed file and matches the earlier local #230 replay. The environment discrepancy remains under #231. Nine overlapping bindings leave 19 distinct bindings across 14 SQIs. The two prototype contexts are already counted.
 

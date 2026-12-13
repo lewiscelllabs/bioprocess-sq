@@ -36,7 +36,8 @@ class IntegratedReview(unittest.TestCase):
         self.assertIs(gate["production_authorized"], False)
         self.assertIs(gate["m4_evidence_authorized"], False)
         self.assertEqual(gate["corpus_freeze_owner"], 210)
-        self.assertTrue({203, 227, 236} <= gate["outstanding"].keys())
+        self.assertEqual(set(gate["outstanding"]), {203, 55, 30})
+        self.assertEqual(set(gate["reconciled"]), {226, 227, 232, 236})
         self.assertEqual(git("rev-parse", BASE["commit"] + "^{tree}"), BASE["tree"])
         self.assertEqual({item["pr"] for item in REPORT["components"]},
                          {212, 214, 215, 216, 217, 219, 221, 223, 224, 225})
@@ -53,7 +54,7 @@ class IntegratedReview(unittest.TestCase):
         integrated = REPORT["integrated"]
         revision = integrated["commit"]
         self.assertEqual(git("rev-parse", revision + "^{tree}"), integrated["tree"])
-        for role in ("policy", "explorer", "correction", "architecture", "critique", "publication", "audit"):
+        for role in ("policy", "explorer", "correction", "architecture", "critique", "publication", "audit", "dashboard"):
             merge = integrated[role + "_merge"]
             git("merge-base", "--is-ancestor", merge, revision)
             self.assertIn(f"pull request #{integrated[role + '_pr']} ", git("show", "-s", "--format=%s", merge))
@@ -71,7 +72,7 @@ class IntegratedReview(unittest.TestCase):
 
     def test_publication_and_audit_revisions(self):
         pin = REPORT["integrated"]
-        for role in ("publication", "audit"):
+        for role in ("publication", "audit", "dashboard"):
             merge, head = pin[role + "_merge"], pin[role + "_head"]
             self.assertEqual(git("rev-parse", merge + "^2"), head)
             self.assertEqual(git("rev-parse", merge + "^{tree}"), git("rev-parse", head + "^{tree}"))
