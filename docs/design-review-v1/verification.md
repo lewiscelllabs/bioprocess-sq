@@ -2,6 +2,42 @@
 
 [Review matrix](README.md) · [Findings](findings.md) · [Manifest](manifest.yaml)
 
+## Final merged evidence
+
+On December 12, 2026 (US Eastern), I compared the [#241 merge](https://github.com/lewiscelllabs/bioprocess-sq/commit/6da6531156a6dc0cc10466c5c687445e45a794c8) with [the head reviewed by #226](https://github.com/lewiscelllabs/bioprocess-sq/pull/241#issuecomment-7664460228). Both resolve to tree `7b74d07814f56164da9c22b52f11386568fd7825`. The first parent of the #241 merge is the interim #234 merge. The [manifest](manifest.yaml) pins the interim manifest checksum, the independent review, both revisions, 75 artifact checksums and separate deployment evidence. The results below supersede the historical candidate checks.
+
+| Finding | Evidence at the merged revision | Decision boundary |
+| --- | --- | --- |
+| Disclosure | The audit passed the free-text and citation challenges. Neither serialized public object paired a magnitude with a relative share in fields or prose. The old MEDIA cue was absent. | Preserve the restricted evidence and aggregate-only forecast view. |
+| Forecast | The original targets matched. Reverse and cyclic permutations each changed 40/40 targets at equal day-0 inputs. Adding day 3 broke equality. The reverse pair gives a 0.41947 mM worst-case RMSE bound. | Individual point recovery under the stated observation model with side channels closed. The legacy control still fails the shortcut challenge as intended. |
+| RCA | The matched investigation retained four rows, zero trial rows and unchanged assignments and endpoints. The fixed rule abstained after removal. Removing the trial alone still yielded an answer. The independent review confirmed the correction to the public classification. | Three candidates precede timing, two remain afterward. The trial confirms or vetoes. Count one rubric refusal separately from two permitted-data ambiguities. |
+| Suitability | The replacement forecast remains pending. Seven of 15 execution contexts have exact data citations. The audit reported no cross-dataset links. Three ambiguous joins and the permissive confounded FEED rating remain visible. | Use the reference record for partial correctness. Do not transfer assessment by SQI. |
+
+**Reproduction.** Use the merged evidence commit for the following commands and the [browser checks](#what-the-browser-showed). Run the updated review tests in the final review PR with full Git history.
+
+```sh
+python scripts/validate_catalog.py
+python scripts/generate_portfolio_pin.py --check
+python scripts/validate_corpus_interfaces.py
+python scripts/validate_evaluation_contract.py
+python scripts/validate_prototype.py
+python scripts/prototype_contract.py
+python scripts/audit_walkthrough_controls.py > /tmp/diagnostic.json
+python scripts/certify_non_identifiability.py
+python scripts/execution_coverage.py | diff -q benchmarks/execution/coverage.csv -
+python scripts/run_evaluations.py --output /tmp/replay.json
+PYTHONPATH=tests python -m unittest discover -s tests
+```
+
+All validators, coverage comparison and 384 tests on the merged evidence passed. The reference reader emitted its existing unclosed-file warning. The prototype test rendered local SVGs, which were discarded. The review PR passed 15 tests with `python -m unittest tests.test_design_review`, including checks of the reviewed tree, 22 input lock entries, 35 report input hashes and all 15 execution and result fingerprints. The report and prototype digests match #226.
+
+**Replay limitation.** Python 3.12.16 and NumPy 2.3.5 reproduced all 15 manifests and decisions from Python 3.12.3 and NumPy 2.5.5. The maximum absolute numeric difference was below 2.51 × 10⁻¹⁵. The interval miss and scorer rejection remained visible. The replay file differs bytewise. [#231](https://github.com/lewiscelllabs/bioprocess-sq/issues/231) tracks that operational limitation.
+
+**Explorer.** Chromium passed the local offline and hosted checks across 511 files and the offline widths of 320, 390 and 1280 px. I inspected the overview and failure details. The dashboard still displays 27/221 SQs and 27/286 SQIs with results, two mixed outcomes and zero linked production studies. After [deployment](https://github.com/lewiscelllabs/bioprocess-sq/actions/runs/49063248787), the live entry page and review index both identified the #241 merge. The index matched the local hosted index byte for byte. The public benchmark object matched across all three builds, hashed as SHA-256 of UTF-8 Python JSON with sorted keys, default ASCII escaping and compact separators. The live comparison covered the entry page and index only.
+
+## Interim review history
+
+
 ## Integrated recheck
 
 ### Dashboard and scientific disposition
@@ -22,7 +58,7 @@ I inspected the overview and failure detail. SQI-0005 has a failed interval and 
 
 - The combined audit reports zero retained trial rows, zero changed assignments or endpoints, fixed-rule refusal and no cross-dataset qualification links. The [separate check](#separate-repair-check) reproduced 36 unchanged cells. #226 independently reports 112 invariant withheld-cell perturbations.
 - The two-world test again changed 40/40 targets with a lower bound of 0.41947 mM. The candidate helper still reports equality with day 3 exposed. The helper needs the independent projections already used in the scientific check.
-- Both public contract objects still contain relative scale in prose. The Explorer omits it and protects the forecast card. The reduced RCA projection retains the legacy flag and omits the narrower scope. See the [three localized corrections](README.md#what-remains-for-v1). The candidate has no final revision recorded here.
+- Both public contract objects still contain relative scale in prose. The Explorer omits it and protects the forecast card. The reduced RCA projection retains the legacy flag and omits the narrower scope. These findings at the interim head were [resolved in the merged revision](#final-merged-evidence).
 
 **Reproduction.** Run in a clean checkout of the #243 merge. For the local comparison only, run the optional block in a separate disposable checkout at that same commit. The tree ID and candidate hashes are in the manifest.
 
