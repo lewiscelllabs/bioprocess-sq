@@ -985,3 +985,15 @@ core-culture:
   volume: Culture volume
   glucose: Glucose
   lactate: Lactate
+
+media-feeding:
+  title: Media formulation and feeding studies
+  scope: Development block means from the synthetic V1 fixture. Confirmation outcomes and reference answers are withheld here. Physiological calibration remains deferred to V2M3.
+  factorial: Basal × feed factorial
+  factorial-axis: Assigned basal × feed formulations versus mean harvest titer (g/L).
+  dose: Basal amino-acid dose response
+  dose-axis: Assigned dose (mmol/L) versus mean harvest titer (g/L).
+  mixture: Fixed-total amino-acid mixtures
+  mixture-axis: Synthetic formulation cost index versus mean harvest titer (g/L). Each point is a tested mixture.
+  schedule: Feed timing at equal total delivery
+  schedule-axis: Elapsed hours versus mean glucose (mmol/L). Early feed is solid and late feed is dashed.
