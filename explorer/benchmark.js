@@ -257,10 +257,13 @@ function mountBenchmarks(catalog) {
     const qualityPanel = quality && disclosure(document.getElementById("benchmark-prototype").parentElement,
         "benchmark-quality-review", message("quality-review.title"));
     if (qualityPanel) {
-        for (const name of ["deviation", "handling"]) {
+        for (const [name, label] of [
+            ["deviation", message("quality-review.deviation")],
+            ["handling", message("quality-review.handling")],
+        ]) {
             const figure = element("figure", qualityPanel);
             const plot = element("img", figure);
-            plot.alt = message("quality-review." + name);
+            plot.alt = label;
             plot.src = "data:image/svg+xml;base64," + quality[name];
             plot.style.maxWidth = "100%";
             element("figcaption", figure, plot.alt);
