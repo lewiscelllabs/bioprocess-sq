@@ -985,3 +985,8 @@ core-culture:
   volume: Culture volume
   glucose: Glucose
   lactate: Lactate
+
+quality-review:
+  title: Product quality and deviation study
+  deviation: Glucose and viability over time by executed feed schedule
+  handling: Sibling aliquot aggregation and harvest glycan fraction by feed schedule

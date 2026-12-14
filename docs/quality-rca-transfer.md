@@ -12,11 +12,16 @@ From the repository root:
 ```sh
 python -m pip install -r requirements.txt
 python -m scripts.generate_quality_studies --output /tmp/quality-rca-transfer
+python scripts/generate_catalog_explorer.py --lexical-only \
+  --quality-review /tmp/quality-rca-transfer/plots --output /tmp/quality-review.html
 python -m unittest tests.test_quality_studies tests.test_control_fixtures tests.test_walkthrough_audit
 ```
 
 The [configuration](../benchmarks/synthetic/quality-rca-transfer/config.yaml)
-sets the seed, clocks, cell sizes, read error bounds and synthetic shifts.
+sets the seed, clocks, cell sizes, read error bounds and synthetic shifts. Open the generated Explorer at `#benchmark-quality-review` for the
+deviation and handling plots from the actual replay. The offline panel uses only
+development-cohort plots. Controlled transfer summaries stay in the separate
+maintainer inspection artifacts.
 The generated manifest includes exact configuration values, input and output
 SHA-256 digests, and table counts. Record the PR commit and Python,
 matplotlib and font versions for byte-level SVG reproduction. The committed
@@ -43,7 +48,9 @@ mediation or reconstruction of a product attribute from protein abundance.
 
 `StudyInputs` provides culture history and harvest inventory, lineage identity
 and productivity factors, and sample-linked molecular readouts. The default
-provider exercises these seams using a small fixture. The `core` provider
+provider uses merged #205 for process histories and retains small lineage and
+molecular inputs. The explicit `--backend fixture` option exercises all three
+interfaces in isolation. The `core` provider
 consumes the published #205 trajectory and event contract
 ([interface pin](https://github.com/lewiscelllabs/bioprocess-sq/blob/638d07eb79ab64e0a397e04b2a6b49c030e4c94e/docs/core-culture.md))
 and requires a compatible #205 implementation in the checkout. A replay
@@ -75,6 +82,29 @@ Keep the orchestration files, generating seed and per-run reference artifacts
 in controlled storage for the eventual freeze. This public fixture is
 reproducible from its source and serves as a review example.
 
+## Scientific applicability
+
+The default replay against merged #205 has 124 scheduled h72 harvests and
+20 competing aborts. At h72 the scheduled harvests have measured viability of
+66.6–71.1%, orthogonal glucose of 0.006–2.572 mmol/L, and titer of
+0.024–0.051 g/L. Claude's #205 review found a fully starved h120 endpoint
+in the separate five-day core profile. The h72 quality tranche uses its own
+schedules and remains a nutrient-limited diagnostic fixture. Use its contrasts
+to inspect measurement timing, source attribution, handling and leakage.
+Quantitative transfer, normal production viability, and CQA effect sizes
+require calibration beyond this fixture. Physiological calibration belongs to #229.
+
+The corrective contrast averages two campaign contrasts and serves as a
+directional control. The fixture supplies no minimum detectable effect or
+power claim for a production experiment. Transfer run-level summaries are
+descriptive and share campaign context.
+
+Separate scorer and analyst read-error draws provide computational separation.
+They share the synthetic endpoint model, so reference correctness is
+partially supported and the manifest records generator-held support. Public
+basis text summarizes each claim while the controlled evidence describes the
+specific readout or design.
+
 ## Maintainer inspection
 
 1. Inspect the [deviation trajectories](../benchmarks/synthetic/quality-rca-transfer/plots/deviation.svg).
@@ -101,4 +131,4 @@ replay. Inspect sample handling provenance and release clocks before assembly.
 The frozen site/clone transfer contrast, exact recurrence and adjudicated
 contamination panels, and plant-scale spatial mechanisms require additional
 design evidence. This tranche does not change evaluation or qualification
-status or register new public Explorer data.
+status. The Explorer review option is offline only.

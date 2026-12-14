@@ -253,6 +253,19 @@ function mountBenchmarks(catalog) {
                 arms.flatMap(([arm, name]) => core.series[arm][feature].map(point => [name, ...point])));
         }
     }
+    const quality = index.quality_review;
+    const qualityPanel = quality && disclosure(document.getElementById("benchmark-prototype").parentElement,
+        "benchmark-quality-review", message("quality-review.title"));
+    if (qualityPanel) {
+        for (const name of ["deviation", "handling"]) {
+            const figure = element("figure", qualityPanel);
+            const plot = element("img", figure);
+            plot.alt = message("quality-review." + name);
+            plot.src = "data:image/svg+xml;base64," + quality[name];
+            plot.style.maxWidth = "100%";
+            element("figcaption", figure, plot.alt);
+        }
+    }
     const statusLabel = entry => evidenceLabels[status(entry)];
     function pilotPlot(parent, metrics) {
         const figure = element("figure", parent);
@@ -988,9 +1001,10 @@ function mountBenchmarks(catalog) {
         }
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
-        if (corePanel && fragment === corePanel.id) {
-            corePanel.open = true;
-            return corePanel;
+        const studyPanel = [corePanel, qualityPanel].find(panel => panel?.id === fragment);
+        if (studyPanel) {
+            studyPanel.open = true;
+            return studyPanel;
         }
         const context = revealPrototype(fragment) ?? revealCorpus(fragment);
         if (context) return context;

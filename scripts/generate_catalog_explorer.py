@@ -1,5 +1,6 @@
 """Build a standalone read-only HTML view of the authoritative catalog."""
 import argparse
+from base64 import b64encode
 from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -177,6 +178,8 @@ def main():
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
     parser.add_argument("--core-culture-review", type=Path, metavar="ANALYST_ENTITIES",
                         help="Add the core culture summaries to an offline review build")
+    parser.add_argument("--quality-review", type=Path, metavar="PLOTS_DIRECTORY",
+                        help="Show generated deviation and handling plots in an offline review build")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
     parser.add_argument("--review-intake-repo", metavar="OWNER/REPO",
@@ -189,6 +192,8 @@ def main():
     try:
         if args.core_culture_review and (args.hosted_review or args.catalog_source_base):
             raise ValueError("Core culture review requires an offline build")
+        if args.quality_review and (args.hosted_review or args.catalog_source_base):
+            raise ValueError("Quality study review requires an offline build")
         if args.review_intake_repo and (
                 not args.hosted_review or not re.fullmatch(
                     r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.review_intake_repo)
@@ -232,6 +237,11 @@ def main():
         index["benchmark"]["prototype"] = build_prototype(ROOT, index)
         if args.core_culture_review:
             index["benchmark"]["core_culture"] = build_core_culture_review(args.core_culture_review)
+        if args.quality_review:
+            index["benchmark"]["quality_review"] = {
+                plot: b64encode((args.quality_review / f"{plot}.svg").read_bytes()).decode("ascii")
+                for plot in ("deviation", "handling")
+            }
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.

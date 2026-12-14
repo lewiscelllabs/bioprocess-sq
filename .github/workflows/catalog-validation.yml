@@ -86,6 +86,12 @@ jobs:
             --core-culture-review "$RUNNER_TEMP/core-culture/analyst/entities.json" \
             --output "$RUNNER_TEMP/core-review.html"
           node tests/core_culture_browser.cjs "$RUNNER_TEMP/core-review.html" /tmp/catalog-explorer/index.html
+      - name: Test offline quality study review
+        run: |
+          python -m scripts.generate_quality_studies --output "$RUNNER_TEMP/quality-study"
+          python scripts/generate_catalog_explorer.py --lexical-only \
+            --quality-review "$RUNNER_TEMP/quality-study/plots" --output "$RUNNER_TEMP/quality-review.html"
+          node tests/quality_study_browser.cjs "$RUNNER_TEMP/quality-review.html" /tmp/catalog-explorer/index.html
       - name: Test scientific review workspace
         run: |
           python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/catalog-explorer/review.json

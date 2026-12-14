@@ -199,11 +199,13 @@ def reference_manifest(doc, config):
     clock = config["clock_hours"]
     common_properties = {
         "reference_correctness": dict(
-            status="supported", evidence="The held-out reads target the same harvest and compartment.",
+            status="partially_supported", basis="Synthetic readout with a matched endpoint.",
+            evidence="The held-out reads target the same harvest and compartment.",
             assumptions=["Aliquot IDs share the declared harvest sample."],
             uncertainty="Finite independent synthetic assay error. No experimental calibration."),
         "computational_independence": dict(
-            status="supported", evidence="The reference draws use a separate namespace from analyst assays.",
+            status="supported", basis="Scorer and analyst read errors are drawn separately.",
+            evidence="The reference draws use a separate namespace from analyst assays.",
             assumptions=["The simulated methods share the underlying synthetic sample value."],
             uncertainty="Independent read errors are imposed. Common model misspecification is untested."),
     }
@@ -231,12 +233,17 @@ def reference_manifest(doc, config):
                                          eligible_designs=[design], acceptance_strategy=acceptance))
         properties = {**common_properties, "estimand_identifiability": dict(
             status="supported" if split["kind"] == "none" else "partially_supported",
+            basis=("Sibling aliquots support origin contrasts." if split["kind"] == "none"
+                   else "The target domain is held out."),
             evidence=ident, assumptions=["Available measurements follow the declared clock."],
             uncertainty="Limited to the fixture and permitted cohort. No real-world transport inference.")}
         manifest["references"].append(dict(
             id="REF-209-" + family, family=family, instances=[sqi], design=design, kind=kind,
             estimand=estimand, split=split, value_source=source, properties=properties,
             oracle_artifact="oracle/references.json", expected_result="matches_reference",
+            corroboration=[dict(kind="generator_held_truth", shares_generating_equations=True,
+                                statement="The scorer and analyst readouts condition on the same synthetic endpoint.",
+                                limits="Separate read-error streams do not validate the shared endpoint model.")],
             withholding="unit_partition" if split["kind"] == "grouped_holdout" else "field_omission",
             limitations="Synthetic tranche scope. Final frozen cohort and evaluation binding belong to #210.",
         ))

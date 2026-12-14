@@ -105,11 +105,22 @@ class QualityStudiesTest(unittest.TestCase):
             build(self.config, EarlyMolecular())
 
     def test_output_validation_and_reviewed_controls(self):
-        self.assertEqual(reference_manifest(self.doc, self.config)["zone"], "oracle")
+        from validate_evaluation_contract import check_authoritative_properties
+
+        reference = reference_manifest(self.doc, self.config)
+        self.assertEqual(reference["zone"], "oracle")
+        errors = []
+        check_authoritative_properties({"references.yaml": reference}, errors)
+        self.assertEqual(errors, [])
+        for entry in reference["references"]:
+            self.assertEqual(entry["properties"]["reference_correctness"]["status"], "partially_supported")
+            self.assertTrue(all(prop["basis"] != prop["evidence"] for prop in entry["properties"].values()))
+            self.assertEqual({item["kind"] for item in entry["corroboration"]}, {"generator_held_truth"})
+
         self.assertIn("SQI-0243", {r["sqi_id"] for r in coverage()})
         with TemporaryDirectory() as directory:
             path = Path(directory)
-            generate(path, SOURCE / "config.yaml", "fixture")
+            generate(path, SOURCE / "config.yaml", "core")
             manifest = json.loads((path / "manifest.json").read_text())
             for name, sha in manifest["artifact_sha256"].items():
                 self.assertEqual(hashlib.sha256((path / name).read_bytes()).hexdigest(), sha)
