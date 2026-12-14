@@ -35,6 +35,55 @@ def integrated_assembly_review(path, pin):
     return summary
 
 
+V1_EXECUTION = Path("benchmarks/synthetic/execution/summary.json")
+MAX_EXECUTION_SOURCE_BYTES = 64 * 1024
+
+
+def v1_execution_review(root, corpus):
+    """Read the committed aggregate only, never a runner report or an oracle."""
+    path = root / V1_EXECUTION
+    if not path.is_file():
+        return None
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_EXECUTION_SOURCE_BYTES + 1)
+    if len(raw) > MAX_EXECUTION_SOURCE_BYTES:
+        raise ValueError("V1 execution aggregate exceeds the source budget")
+    document = json.loads(raw)
+    receipt = json.loads((root / ASSEMBLY_SUMMARY.parent / "freeze-receipt.json").read_bytes())
+    inputs = document["inputs"]
+    records = document["records"]
+    if (document["version"] != "1.0.0"
+            or document["state"] != "advisory-review-pending"
+            or inputs["freeze_sha256"] != receipt["manifest"]["sha256"]
+            or inputs["catalog"] != corpus["pin"]
+            or len(records) != receipt["coverage"]["generated_contexts"] * len(corpus["assembly"]["views"])):
+        raise ValueError("Unrecognized V1 execution aggregate")
+    columns = {"compared", "matched", "max_absolute_error", "mean_observed", "last_required_result_hour",
+               "clone_passages", "founders", "mean_absolute_error_to_verification",
+               "intervals_containing_model_fraction", "observed_readback_error", "model_step_halving_change",
+               "interval_contains_model_reference", "unresolved", "discordant"}
+    rows = []
+    for record in records:
+        metrics = {key: value for key, value in record["metrics"].items() if key in columns}
+        if (not all(type(value) in {bool, float, int, type(None)} for value in metrics.values())
+                or record["status"] not in {"matched", "diagnostic", "failed", "abstained", "inapplicable", "error"}):
+            raise ValueError("Invalid V1 execution aggregate row")
+        block = record["metrics"].get("all_blocks")
+        if block:
+            metrics.update(estimate=block["estimate"], lower_95=block["interval_95"][0],
+                           upper_95=block["interval_95"][1], blocks=block["blocks"])
+        row = {key: record[key] for key in ("sq", "sqi", "context", "evaluation", "view",
+                                           "runs", "status", "limitation", "qualification", "view_effect")}
+        control = record.get("negative_control")
+        if control:
+            row["negative_control"] = {key: control[key] for key in ("condition", "outcome", "qualification")}
+        rows.append({**row, "metrics": metrics})
+    projection = {"state": document["state"], "records": rows, "aggregate_sha256": sha256(raw).hexdigest(),
+                  "qualification_commit": inputs["qualification"]["commit"]}
+    if len(json.dumps(projection, allow_nan=False).encode()) > MAX_BYTES:
+        raise ValueError("V1 execution projection exceeds the display budget")
+    return projection
+
 def assembly_summary(root, pin):
     path = root / ASSEMBLY_SUMMARY
     if not path.is_file() or path.stat().st_size > MAX_BYTES:
