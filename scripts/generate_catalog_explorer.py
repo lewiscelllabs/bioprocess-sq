@@ -175,6 +175,8 @@ def main():
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
     parser.add_argument("--catalog-source-base",
                         help="Base URL for links to the hosted catalog YAML files")
+    parser.add_argument("--linked-omics-preview", choices=("fixture", "core", "joint"), nargs="?", const="fixture",
+                        help="Show the bounded synthetic omics development review")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
     parser.add_argument("--core-culture-review", type=Path, metavar="ANALYST_ENTITIES",
                         help="Add the core culture summaries to an offline review build")
@@ -238,6 +240,19 @@ def main():
                                                         encoding="utf-8")
         index["benchmark"]["corpus"] = build_corpus(ROOT, index)
         index["benchmark"]["prototype"] = build_prototype(ROOT, index)
+        if args.linked_omics_preview:
+            if args.hosted_review or args.catalog_source_base:
+                raise ValueError("Linked omics preview is for offline development review")
+            name = {
+                "fixture": "explorer-summary.json",
+                "core": "core-explorer-summary.json",
+                "joint": "joint-explorer-summary.json",
+            }[args.linked_omics_preview]
+            path = ROOT / "benchmarks/synthetic/linked-omics" / name
+            attrs = path.read_bytes()
+            if len(attrs) > 32768:
+                raise ValueError("Linked omics summary exceeds the design projection budget")
+            index["benchmark"]["linked_omics"] = json.loads(attrs)
         if args.core_culture_review:
             index["benchmark"]["core_culture"] = build_core_culture_review(args.core_culture_review)
         index["benchmark"]["media_feeding"] = build_media_feeding(ROOT)
