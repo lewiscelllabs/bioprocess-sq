@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import gzip
 import json
 import sys
 import unittest
@@ -11,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from assemble_corpus import (DIRECTORY, DICTIONARY, EXAMPLE, build, checksum, enforce_budgets,
                              grouped_partitions, merge_entities, read_records, verify_candidate)
-from corpus_tranches import namespace
+from corpus_tranches import namespace, seal_scalar_outcomes
 from corpus_views import observations, validate_views
 from explorer_corpus import ASSEMBLY_SUMMARY, assembly_summary
 from validate_corpus_interfaces import load_yaml
@@ -62,6 +63,35 @@ class AssemblyTests(unittest.TestCase):
             (first / artifacts[0]["path"]).write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "artifact mismatch"):
                 verify_candidate(first, checksum(manifest_path))
+
+    def test_recompressed_shard_verifies_only_in_portable_mode(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "candidate"
+            build(self.config_path, output)
+            manifest_path = output / "candidate-manifest.json"
+            digest = checksum(manifest_path)
+            manifest = verify_candidate(output, digest)
+            shard = next(a for a in manifest["artifacts"] if a["format"] == "jsonl+gzip")
+            path = output / shard["path"]
+            body = gzip.decompress(path.read_bytes())
+            path.write_bytes(gzip.compress(body, compresslevel=1, mtime=42))
+            with self.assertRaisesRegex(ValueError, "artifact mismatch"):
+                verify_candidate(output, digest)
+            verify_candidate(output, digest, portable=True)
+            path.write_bytes(gzip.compress(b"X" + body[1:], mtime=42))
+            with self.assertRaisesRegex(ValueError, "Uncompressed shard identity differs"):
+                verify_candidate(output, digest, portable=True)
+
+    def test_sealing_withholds_endpoint_aliases_and_future_metadata(self):
+        tables = deepcopy(self.fixture["tables"])
+        tables["matrices"] = {}
+        sealed = seal_scalar_outcomes(tables, {"R1"}, cutoff=36)
+        self.assertNotIn("S2", tables["samples"])
+        self.assertNotIn("PROD1", tables["assays"])
+        self.assertTrue({"ME6", "ME7", "ME8"} <= sealed["measurements"].keys())
+        self.assertIn("ME1", tables["measurements"])
+        self.assertEqual(tables["outcomes"], {})
+        self.assertEqual(validate_entities(dict(self.fixture, tables=tables), load_yaml(DICTIONARY)), [])
 
     def test_views_keep_truth_and_identifiers_and_enforce_cutoff(self):
         tables = deepcopy(self.fixture["tables"])

@@ -108,7 +108,7 @@ Run it from the current repository root with
 preview finding below, use the [original audit at review 1.2](https://github.com/lewiscelllabs/bioprocess-sq/blob/5367ef45340a34b37df5128892d12207c295a798/scripts/audit_walkthrough_controls.py)
 with the pinned historical evidence.
 
-[Protocol shared with Claude](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7656582441) ·
+[Review protocol exchange](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7656582441) ·
 [R findings](https://github.com/lewiscelllabs/bioprocess-sq/pull/230#issuecomment-7658554275) ·
 [Explorer handoff](https://github.com/lewiscelllabs/bioprocess-sq/issues/227#issuecomment-7658542740)
 
@@ -199,8 +199,8 @@ cases. The 25 legacy executions and 261 planned evaluations remain unchanged.
 
 ## Evidence and independence
 
-OpenAI Codex (GPT-6), separate AI critique of the original work and Claude's
-correction. I read the claims and implementation, so this was unblinded.
+OpenAI Codex (GPT-6), separate AI critique of the original work and the
+[recorded correction](https://github.com/lewiscelllabs/bioprocess-sq/pull/230). I read the claims and implementation, so this was unblinded.
 I recomputed answers from records without calling the evaluated methods,
 copying the generator recurrence or fitting biological parameters. I separately inspected
 the scorer, its projection and the existing numerical diagnostic. Shared

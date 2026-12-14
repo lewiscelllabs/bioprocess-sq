@@ -87,7 +87,7 @@ reproducible from its source and serves as a review example.
 The default replay against merged #205 has 124 scheduled h72 harvests and
 20 competing aborts. At h72 the scheduled harvests have measured viability of
 66.6–71.1%, orthogonal glucose of 0.006–2.572 mmol/L, and titer of
-0.024–0.051 g/L. Claude's #205 review found a fully starved h120 endpoint
+0.024–0.051 g/L. The [#205 replay evidence](https://github.com/lewiscelllabs/bioprocess-sq/pull/250#issuecomment-7689219515) records a fully starved h120 endpoint
 in the separate five-day core profile. The h72 quality tranche uses its own
 schedules and remains a nutrient-limited diagnostic fixture. Use its contrasts
 to inspect measurement timing, source attribution, handling and leakage.

@@ -487,7 +487,10 @@ corpus:
   revised: The current evaluation has changed. This context retains its historical plan.
   unknown-context: This context is unavailable in this revision.
   assembly-title: Corpus assembly smoke test
-  assembly-integrated: Integrated #205 and #206 candidate
+  assembly-integrated: Frozen V1 corpus
+  assembly-generated:
+    text: '{count} generated contexts await qualification and execution review.'
+    parameters: {count: number}
   assembly-scope:
     text: 'This assembly contains {studies} studies and {runs} runs. Among {pairs} pinned SQI/EVAL pairs, {pending} await generated contexts and {unsupported} are unsupported by design.'
     parameters: {studies: number, runs: number, pairs: number, pending: number, unsupported: number}

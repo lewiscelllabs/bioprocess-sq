@@ -86,8 +86,8 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
     }
 
     const assembly = corpus.assembly;
-    if (assembly && ["assembly-smoke", "integrated-candidate"].includes(assembly.status)) {
-        const integrated = assembly.status === "integrated-candidate";
+    if (assembly && ["assembly-smoke", "frozen-v1"].includes(assembly.status)) {
+        const integrated = assembly.status === "frozen-v1";
         const summary = element("section", panel);
         element("h3", summary, integrated ? message("corpus.assembly-integrated") :
             message("corpus.assembly-title"));
@@ -95,6 +95,9 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
             studies: assembly.counts.studies, runs: assembly.counts.runs,
             pairs: assembly.catalog_pin.evaluations, pending: assembly.coverage.generation.pending,
             unsupported: assembly.coverage.generation.unsupported,
+        }));
+        if (integrated) element("p", summary, formatMessage("corpus.assembly-generated", {
+            count: assembly.coverage.generated_contexts,
         }));
         const columns = [message("corpus.assembly-view"), message("corpus.assembly-reported"),
             message("corpus.assembly-censored"), message("corpus.assembly-released")];
