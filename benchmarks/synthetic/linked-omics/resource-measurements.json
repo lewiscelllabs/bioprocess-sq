@@ -1,0 +1,250 @@
+{
+  "numpy": "2.3.5",
+  "platform": "Linux",
+  "profiles": {
+    "core": {
+      "applicability": {
+        "excluded": [
+          "healthy fed-batch extrapolation",
+          "schedule efficacy",
+          "causal mediation"
+        ],
+        "regime": "glucose-limited-bolus-fed-mock-cho",
+        "scope": "Recorded molecular associations and assay availability under substrate limitation",
+        "terminal_viability_count": 96,
+        "terminal_viability_fraction_range": [
+          0.3425728762499525,
+          0.3777001151415757
+        ]
+      },
+      "caps": {
+        "max_analyst_compressed_bytes": 4294967296,
+        "max_cpu_threads": 8,
+        "max_inflated_analyst_bytes": 8589934592,
+        "max_local_disk_bytes": 34359738368,
+        "max_oracle_compressed_bytes": 2147483648,
+        "max_peak_rss_bytes": 8589934592,
+        "max_public_projection_bytes": 32768,
+        "max_shard_bytes": 268435456,
+        "max_wall_seconds": 7200
+      },
+      "linkage_bytes": 867998,
+      "measured": {
+        "max_analyst_compressed_bytes": 977601,
+        "max_cpu_threads": 1,
+        "max_inflated_analyst_bytes": 1282718,
+        "max_local_disk_bytes": 1006861,
+        "max_oracle_compressed_bytes": 21993,
+        "max_peak_rss_bytes": 167710720,
+        "max_public_projection_bytes": 4109,
+        "max_shard_bytes": 22831,
+        "max_wall_seconds": 8.6436
+      },
+      "runs": 96,
+      "shapes": {
+        "metabolite": [
+          288,
+          16
+        ],
+        "protein": [
+          288,
+          48
+        ],
+        "rna": [
+          288,
+          96
+        ]
+      },
+      "source": {
+        "config_sha256": "f174817d463953ee1fa5b2e6b3e6200c088f999ad81edc18234b5594401c796f",
+        "generator_sha256": "0ce94ef9bc44040e4bc49963757b9d4ed5647f759c404d9885630574336f1e31",
+        "lineage": "fixture",
+        "model_sha256": "6838d5ca328b4696925bf68be3c83962f22efa5621cb2078002c59067a4aa70e",
+        "process": "#205",
+        "process_regime": "glucose-limited-bolus-fed-mock-cho",
+        "profile": "fixture",
+        "source_revision": "6299c7774c1c3e9e72347ea16ae7940bcf26b9a8",
+        "source_sha256": {
+          "analyst/entities.json": "49da3873b71d2d5b8e4d9ee86e9fb251b7c00c506f14572134b9107cd0921f0e",
+          "oracle/trajectories.json": "d1b4a18db0f1d0c9887d98477ea9ece36809b88698be86c63c25f1a128c63405"
+        }
+      }
+    },
+    "fixture": {
+      "caps": {
+        "max_analyst_compressed_bytes": 4294967296,
+        "max_cpu_threads": 8,
+        "max_inflated_analyst_bytes": 8589934592,
+        "max_local_disk_bytes": 34359738368,
+        "max_oracle_compressed_bytes": 2147483648,
+        "max_peak_rss_bytes": 8589934592,
+        "max_public_projection_bytes": 32768,
+        "max_shard_bytes": 268435456,
+        "max_wall_seconds": 7200
+      },
+      "linkage_bytes": 293609,
+      "measured": {
+        "max_analyst_compressed_bytes": 334759,
+        "max_cpu_threads": 1,
+        "max_inflated_analyst_bytes": 449129,
+        "max_local_disk_bytes": 346176,
+        "max_oracle_compressed_bytes": 6516,
+        "max_peak_rss_bytes": 37191680,
+        "max_public_projection_bytes": 3125,
+        "max_shard_bytes": 19092,
+        "max_wall_seconds": 3.2155
+      },
+      "runs": 36,
+      "shapes": {
+        "metabolite": [
+          108,
+          16
+        ],
+        "protein": [
+          108,
+          48
+        ],
+        "rna": [
+          108,
+          96
+        ]
+      },
+      "source": {
+        "config_sha256": "f174817d463953ee1fa5b2e6b3e6200c088f999ad81edc18234b5594401c796f",
+        "generator_sha256": "0ce94ef9bc44040e4bc49963757b9d4ed5647f759c404d9885630574336f1e31",
+        "lineage": "fixture",
+        "model_sha256": "6838d5ca328b4696925bf68be3c83962f22efa5621cb2078002c59067a4aa70e",
+        "process": "fixture",
+        "profile": "fixture"
+      }
+    },
+    "joint": {
+      "applicability": {
+        "excluded": [
+          "healthy fed-batch extrapolation",
+          "schedule efficacy",
+          "causal mediation"
+        ],
+        "regime": "glucose-limited-bolus-fed-mock-cho",
+        "scope": "Recorded molecular associations and assay availability under substrate limitation",
+        "terminal_viability_count": 432,
+        "terminal_viability_fraction_range": [
+          0.3420511012936925,
+          0.37979391556880293
+        ]
+      },
+      "caps": {
+        "max_analyst_compressed_bytes": 4294967296,
+        "max_cpu_threads": 8,
+        "max_inflated_analyst_bytes": 8589934592,
+        "max_local_disk_bytes": 34359738368,
+        "max_oracle_compressed_bytes": 2147483648,
+        "max_peak_rss_bytes": 8589934592,
+        "max_public_projection_bytes": 32768,
+        "max_shard_bytes": 268435456,
+        "max_wall_seconds": 7200
+      },
+      "linkage_bytes": 3651946,
+      "measured": {
+        "max_analyst_compressed_bytes": 4137584,
+        "max_cpu_threads": 1,
+        "max_inflated_analyst_bytes": 5518186,
+        "max_local_disk_bytes": 4240919,
+        "max_oracle_compressed_bytes": 93462,
+        "max_peak_rss_bytes": 67620864,
+        "max_public_projection_bytes": 3322,
+        "max_shard_bytes": 22894,
+        "max_wall_seconds": 28.2222
+      },
+      "runs": 432,
+      "shapes": {
+        "metabolite": [
+          1296,
+          16
+        ],
+        "protein": [
+          1296,
+          48
+        ],
+        "rna": [
+          1296,
+          96
+        ]
+      },
+      "source": {
+        "bridge_sha256": "3b763d91271c351de08512b59e7de1fd724b6afa6811336eeb368f90ed05fcd6",
+        "config_sha256": "f174817d463953ee1fa5b2e6b3e6200c088f999ad81edc18234b5594401c796f",
+        "generator_sha256": "0ce94ef9bc44040e4bc49963757b9d4ed5647f759c404d9885630574336f1e31",
+        "lineage": "#207",
+        "lineage_revision": "3cce37dbc317d32512baafb31a7c8c558c25ffbb",
+        "lineage_seed": 207,
+        "lineage_sha256": {
+          "benchmarks/synthetic/lineage/config.yaml": "38364b65220d4559d79ae6a284ed5ac07ebef772c094622baedefb3d79ece208",
+          "scripts/generate_lineage.py": "147985b8faea41e9504d9bcf8af3d5dc59a239bbdcdaf62042f84beb81e71cfa",
+          "scripts/lineage_genetics.py": "587a0e7749997e85e85047cfc88e079b7c747acf68445d7db1dc25439e137556",
+          "scripts/lineage_reference.py": "6c8fc4a925ce5a59c151808da5436642d7cd1aa543467ec7d0dda8a7492bd309"
+        },
+        "model_sha256": "6838d5ca328b4696925bf68be3c83962f22efa5621cb2078002c59067a4aa70e",
+        "process": "#205",
+        "process_regime": "glucose-limited-bolus-fed-mock-cho",
+        "source_revision": "6299c7774c1c3e9e72347ea16ae7940bcf26b9a8",
+        "source_sha256": {
+          "benchmarks/synthetic/core-culture/config.yaml": "231a25277e9f65e2892fbaa70c323b460a855af21b13a3c6ff599354dd54c7bf",
+          "benchmarks/synthetic/mechanism-design/parameters.yaml": "e2e0f652b5c5618ee3a5dd12fda942a58243fe6325735c6160a6f57ba3b7b95f",
+          "scripts/check_corpus_mechanisms.py": "76fecb79a370637eb77a39961596d2a5df32b42b59b28f7f099ea0dfce246055",
+          "scripts/core_culture.py": "54444add87266d98f421a1821db83d1016b0a22f833b7bf6a6d7d9a4f09e9658",
+          "scripts/generate_core_culture.py": "4549af449c643b64ae66f1c4747bb78b61673fcaa649cd69dd35d747916308e6"
+        }
+      }
+    },
+    "scale": {
+      "caps": {
+        "max_analyst_compressed_bytes": 4294967296,
+        "max_cpu_threads": 8,
+        "max_inflated_analyst_bytes": 8589934592,
+        "max_local_disk_bytes": 34359738368,
+        "max_oracle_compressed_bytes": 2147483648,
+        "max_peak_rss_bytes": 8589934592,
+        "max_public_projection_bytes": 32768,
+        "max_shard_bytes": 268435456,
+        "max_wall_seconds": 7200
+      },
+      "linkage_bytes": 2211265,
+      "measured": {
+        "max_analyst_compressed_bytes": 6130246,
+        "max_cpu_threads": 1,
+        "max_inflated_analyst_bytes": 19629505,
+        "max_local_disk_bytes": 6178054,
+        "max_oracle_compressed_bytes": 41367,
+        "max_peak_rss_bytes": 70635520,
+        "max_public_projection_bytes": 3167,
+        "max_shard_bytes": 452165,
+        "max_wall_seconds": 21.9678
+      },
+      "runs": 240,
+      "shapes": {
+        "metabolite": [
+          720,
+          128
+        ],
+        "protein": [
+          720,
+          512
+        ],
+        "rna": [
+          720,
+          2048
+        ]
+      },
+      "source": {
+        "config_sha256": "f174817d463953ee1fa5b2e6b3e6200c088f999ad81edc18234b5594401c796f",
+        "generator_sha256": "0ce94ef9bc44040e4bc49963757b9d4ed5647f759c404d9885630574336f1e31",
+        "lineage": "fixture",
+        "model_sha256": "6838d5ca328b4696925bf68be3c83962f22efa5621cb2078002c59067a4aa70e",
+        "process": "fixture",
+        "profile": "scale"
+      }
+    }
+  },
+  "python": "3.12.16"
+}

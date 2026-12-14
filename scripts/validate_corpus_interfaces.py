@@ -26,7 +26,10 @@ import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from frozen_portfolio import frozen_records
+if __package__:
+    from .frozen_portfolio import frozen_records
+else:
+    from frozen_portfolio import frozen_records
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schemas/corpus"
