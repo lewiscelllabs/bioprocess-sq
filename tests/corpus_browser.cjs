@@ -231,7 +231,7 @@ async function variants(page) {
     });
     assert.match(await panel.innerText(), /Outside V1/);
     for (const [i, warning, label] of [[0, /superseded/, /Unsupported/], [1, /has changed/, /Provisional/]]) {
-        const detail = panel.locator("details").nth(i);
+        const detail = panel.locator(':scope > details[id^="benchmark-context-"]').nth(i);
         await detail.locator("summary").click();
         assert.equal(await detail.locator('a[href^="#benchmark-EVAL-"]').count(), 0);
         assert.match(await detail.innerText(), warning);
