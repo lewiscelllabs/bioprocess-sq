@@ -16,7 +16,7 @@ import yaml
 from catalog_yaml import safe_load
 from explorer_disclosure import public_plan
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
-from benchmark_qualification import QUALIFICATION_FILES, load_qualification
+from benchmark_qualification import QUALIFICATION_FILES, load_frozen_qualification, load_qualification
 import review_preflight
 from sqi_comparison import instance_groups
 
@@ -182,6 +182,8 @@ def assemble(root, manifest, catalog, datasets, refs):
     ]
     qualification = load_qualification(root, datasets, qualification_questions)
     qualifications = qualification["by_instance"] if qualification else {}
+    frozen = load_frozen_qualification(root, qualification_questions)
+    frozen_by_instance = {row["sqi"]: row for row in frozen["contexts"]} if frozen else {}
 
     runner_inputs = defaultdict(list)
     for instance_id in sorted(selected - withheld):
@@ -230,6 +232,8 @@ def assemble(root, manifest, catalog, datasets, refs):
             "execution": execution, "sources": sources,
             "dataset_id": refs.get(evaluation.get("dataset_ref")),
         }
+        if instance_id in frozen_by_instance:
+            instance_packets[instance_id]["frozen_qualification"] = frozen_by_instance[instance_id]
         if instance_id in qualifications:
             instance_packets[instance_id]["qualification"] = qualifications[instance_id]
 

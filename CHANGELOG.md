@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Assess the seven frozen V1 contexts, preserve the complete coverage ledger, and show advisory qualification evidence in Benchmark Explorer and Scientific Review (#199).
 - Freeze the V1 corpus from merged #205–#209 with portable shard verification, controlled references, and a measured offline Explorer projection (#210).
 - Generate linked product-quality, deviation, corrective and transfer study fixtures with release-safe views and independent synthetic readouts (#209).
 - Add a [linked bulk omics development fixture](docs/linked-omics.md), sharded measurements, resource measurements and an offline Benchmark Explorer preview (#208).

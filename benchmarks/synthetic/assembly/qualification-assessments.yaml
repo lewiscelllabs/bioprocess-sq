@@ -1,0 +1,138 @@
+version: 1.0.0
+reviewer:
+  identity: OpenAI Codex
+  method: AI-assisted advisory review with replayed diagnostics
+  human_status: pending
+  date: '2026-12-14'
+contexts:
+  SQI-0001:
+    decision: eligible
+    estimand: Maximum recorded viable-cell density per vessel over the six daily samples through day 5.
+    design: Twelve assigned vessels in three arms and two blocks. Each vessel contributes one finite observed maximum. Neither treatment inference nor a peak between sampled times is part of the estimand.
+    applicability: Synthetic observed-trajectory characterization in the glucose-starved core profile.
+    leakage: Use the linked viable-cell measurements after release. The frozen readback is scorer-only. No fitting, forecast origin, or held-out population applies.
+    diagnostic_features: [core-vcd]
+    reference_kind: separate_implementation
+    properties: &core_properties
+      reference_correctness:
+        status: partially_supported
+        evidence: An independent reduction of the frozen assay rows agrees for all 12 vessels.
+        assumptions: [Shared recorded measurements and declared sample clock.]
+        uncertainty: The calculation corroborates arithmetic on the same data. It does not validate assay accuracy or latent biology.
+      computational_independence:
+        status: supported
+        evidence: The staged readback is computed separately from evaluated methods and stored in the controlled role.
+        assumptions: [Operator projects allowable observations and keeps controlled files out of the method workspace.]
+        uncertainty: The two calculations share recorded observations.
+      estimand_identifiability:
+        status: supported
+        evidence: Required observations and their run joins are complete once the final assay has released.
+        assumptions: [Target is defined on the recorded sample schedule and units.]
+        uncertainty: Between-sample or true physiological quantities remain outside the observed estimand.
+  SQI-0002:
+    decision: eligible
+    estimand: Recorded terminal harvest titer in g/L per vessel.
+    design: One linked h120 harvest observation per vessel. Its assay read is released after harvest. Each vessel contributes one terminal value.
+    applicability: Synthetic endpoint characterization under starvation, with no normal-production yield inference.
+    leakage: Use the terminal assay only after release. It is the observed endpoint for this retrospective task and would be future information in a forecast.
+    diagnostic_features: [core-titer]
+    reference_kind: separate_implementation
+    properties: *core_properties
+  SQI-0003:
+    decision: eligible
+    estimand: Recorded viability in percent at the declared harvest per vessel.
+    design: One linked h120 viability reading per vessel, with the terminal value joined to the harvest record.
+    applicability: Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.
+    leakage: Use harvest-linked observations after release. The readback stays in the scorer role and no fit or partition applies.
+    diagnostic_features: [core-viability]
+    reference_kind: separate_implementation
+    properties: *core_properties
+  SQI-0017:
+    decision: eligible
+    estimand: Trapezoidal integrated observed VCD in million cell-days/mL over day 0 through day 5.
+    design: Six complete daily VCD measurements per vessel. Use elapsed hours divided by 24 in trapezoids. Repeat observations are nested within vessels.
+    applicability: Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.
+    leakage: Use the full time window after assay release. Scorer readbacks are isolated and no fit or partition applies.
+    diagnostic_features: [core-vcd]
+    reference_kind: separate_implementation
+    properties: *core_properties
+  SQI-0285:
+    decision: limited
+    estimand: Equal-preparation-block additive intact basal-by-feed interaction in h72 harvest titer.
+    design: Four assigned vessels per complete block, one per crossed cell, with a common executed feed schedule. Blocks are the units for uncertainty. The frozen context includes all eight blocks.
+    applicability: Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.
+    leakage: Partition membership is operator-only. Four source confirmation and four development blocks have all factorial endpoints available within the frozen population. Keep late-dose and mixture confirmation data outside this comparator and avoid tuning on confirmation.
+    diagnostic_features: [media-titer]
+    reference_kind: held_back_truth
+    properties:
+      reference_correctness:
+        status: partially_supported
+        evidence: Recomputed signed block contrast agrees with the observed reference. The noise-free reference uses step refinement under the same simulator.
+        assumptions: [Additive g/L scale, equal block weighting, intact formulations.]
+        uncertainty: Assay and block variation and numerical integration affect the comparison. No independently calibrated endpoint model.
+      computational_independence:
+        status: supported
+        evidence: Noise-free refined endpoint contrast is derived and staged separately from evaluated methods.
+        assumptions: [Do not send oracle files or development and confirmation membership to evaluated methods.]
+        uncertainty: Both routes share the simulated process and the realized assignments.
+      estimand_identifiability:
+        status: supported
+        evidence: Complete randomized within-block 2×2 contrasts identify the stated synthetic interaction.
+        assumptions: [Comparable execution, no interference, consistent assignment, and endpoint release.]
+        uncertainty: Eight blocks limit interval precision; no component-level, transport, or practical-margin claim follows from design alone.
+  SQI-0270:
+    decision: limited
+    estimand: Within-lineage changes in genotype composition over passage with linked bulk dosage comparison.
+    design: Six passages in 36 sibling clones nested in nine founders, with duplicate vessels per clone-passage. Use founders for independent population support, not vessels or individual genotyped cells.
+    applicability: Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.
+    leakage: The frozen task uses the complete observed population. Use lineage and passage keys for linkage only. Existing whole-founder partitions are disjoint but are not task bindings. Scorer trajectories and verification counts stay controlled.
+    diagnostic_features: [lineage-genotype-ancestral, lineage-genotype-low-dosage, lineage-genotype-high-dosage, lineage-genotype-cells, lineage-bulk-copy-number]
+    reference_kind: analytic
+    negative_control:
+      condition: Bulk dosage alone
+      decision: unsuitable
+      reason: The stable and changing mixture trajectories have equal clean bulk dosage at all six passages while genotype composition differs.
+    properties:
+      reference_correctness:
+        status: partially_supported
+        evidence: A separate direct passage calculation and separate genotype verification draws cover every bound clone and passage.
+        assumptions: [Shared passage model and error-free genotype classification in the simulator.]
+        uncertainty: Verification count intervals are conditional on that model. No external genotype assay corroborates them.
+      computational_independence:
+        status: supported
+        evidence: The direct trajectory and separately seeded count draw are independent of evaluated methods.
+        assumptions: [Administrative keys and protected scorer outputs are excluded from fitted inputs.]
+        uncertainty: Both paths condition on the synthetic passage model.
+      estimand_identifiability:
+        status: supported
+        evidence: Linked genotype counts distinguish changes that bulk dosage alone cannot identify.
+        assumptions: [Common passage protocol, correct linkage, known genotype categories, and properly grouped counts.]
+        uncertainty: Report count uncertainty and founder variation. Composition change alone does not establish a selective mechanism.
+  SQI-0243:
+    decision: limited
+    estimand: Distinguish a source-associated aggregate excess from handling-induced change in sibling harvest aliquots.
+    design: The investigation cohort has matched prompt, delayed and protected aliquots on each of 32 harvests in two campaigns. Compare within harvest and use appropriate prompt comparators for the source contrast.
+    applicability: Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.
+    leakage: Use assay and handling evidence at their actual release clocks. Condition contrasts on eligible sister aliquots and keep independent readouts and raw reference files in the scorer role.
+    diagnostic_features: [quality-aggregate_sec, quality-stress_protein]
+    reference_kind: external_reference_assay
+    negative_control:
+      condition: Delayed aggregate alone
+      decision: unsuitable
+      reason: The same delayed excess is compatible with a source-only mechanism and a handling-only mechanism.
+    properties:
+      reference_correctness:
+        status: partially_supported
+        evidence: Held-out synthetic readouts target the same matched aggregate endpoints and agree within the combined error bounds.
+        assumptions: [Separate bounded read errors and the shared simulated endpoint model.]
+        uncertainty: Synthetic assay bias, empirical blinded adjudication and diagnosis beyond the modeled rival causes remain unverified.
+      computational_independence:
+        status: supported
+        evidence: Reference and analyst read errors come from separate simulated read routes.
+        assumptions: [Orthogonal readouts stay isolated and harvest linkage preserves sibling identity.]
+        uncertainty: Both routes condition on the same simulated harvest.
+      estimand_identifiability:
+        status: partially_supported
+        evidence: Matched prompt, delayed and protected fractions give two discriminating comparisons; a delayed-only comparison admits two origins.
+        assumptions: [Comparable prompt baselines, correct handling clocks, bounded error, and stated rival-cause model.]
+        uncertainty: Near-threshold or incompletely controlled cases should remain unresolved. Host-protein association cannot establish a cause.
