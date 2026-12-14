@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Generate linked product-quality, deviation, corrective and transfer study fixtures with release-safe views and independent synthetic readouts (#209).
+- Add a [linked bulk omics development fixture](docs/linked-omics.md), sharded measurements, resource measurements and an offline Benchmark Explorer preview (#208).
 - Add the [seeded core culture simulator](docs/core-culture.md), shared coupling interfaces, controlled references and offline Benchmark Explorer summaries for #205.
 - Add blocked, linked synthetic MEDIA and FEED studies, sealed confirmation outcomes, reference calculations and Benchmark Explorer plots ([#206](docs/media-feeding.md)).
 - Move maintained benchmark and review artifacts to [stable paths](docs/stable-artifact-paths.md), preserving the accepted design revision and reviewed pilot evidence (#238).

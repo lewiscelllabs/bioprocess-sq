@@ -1,0 +1,215 @@
+{
+  "complete_triplets": 398,
+  "correlations": {
+    "protein/metabolite": {
+      "n": 398,
+      "pearson_r": -0.1732
+    },
+    "rna-null/metabolite": {
+      "n": 432,
+      "pearson_r": 0.0103
+    },
+    "rna/metabolite": {
+      "n": 432,
+      "pearson_r": 0.0572
+    },
+    "rna/protein": {
+      "n": 398,
+      "pearson_r": 0.5363
+    }
+  },
+  "lineage_revision": "3cce37dbc317d32512baafb31a7c8c558c25ffbb",
+  "matrices": {
+    "metabolite": {
+      "quantiles": {
+        "mmol/L": [
+          1.8021,
+          5.1345,
+          8.3682
+        ],
+        "relative_abundance": [
+          0.5228,
+          1.559,
+          5.7772
+        ]
+      },
+      "shape": [
+        432,
+        16
+      ],
+      "states": {
+        "below_limit": 1270,
+        "not_measured": 0,
+        "observed": 5642
+      }
+    },
+    "protein": {
+      "quantiles": {
+        "relative_abundance": [
+          0.7006,
+          1.2164,
+          3.9809
+        ]
+      },
+      "shape": [
+        432,
+        48
+      ],
+      "states": {
+        "below_limit": 5947,
+        "not_measured": 1632,
+        "observed": 13157
+      }
+    },
+    "rna": {
+      "quantiles": {
+        "count": [
+          34.0,
+          174.0,
+          904.0
+        ]
+      },
+      "shape": [
+        432,
+        96
+      ],
+      "states": {
+        "below_limit": 0,
+        "not_measured": 0,
+        "observed": 41472
+      }
+    }
+  },
+  "process_revision": "6299c7774c1c3e9e72347ea16ae7940bcf26b9a8",
+  "runs": 144,
+  "scope": "core-lineage-linked-fixture",
+  "trajectories": [
+    {
+      "arm": "early",
+      "modality": "metabolite",
+      "points": [
+        [
+          24,
+          6.0024,
+          72
+        ],
+        [
+          48,
+          8.002,
+          72
+        ],
+        [
+          72,
+          5.7921,
+          72
+        ]
+      ]
+    },
+    {
+      "arm": "late",
+      "modality": "metabolite",
+      "points": [
+        [
+          24,
+          6.9456,
+          72
+        ],
+        [
+          48,
+          3.6373,
+          72
+        ],
+        [
+          72,
+          3.3375,
+          72
+        ]
+      ]
+    },
+    {
+      "arm": "early",
+      "modality": "protein",
+      "points": [
+        [
+          24,
+          1.5933,
+          68
+        ],
+        [
+          48,
+          1.9068,
+          69
+        ],
+        [
+          72,
+          3.9834,
+          65
+        ]
+      ]
+    },
+    {
+      "arm": "late",
+      "modality": "protein",
+      "points": [
+        [
+          24,
+          1.6691,
+          63
+        ],
+        [
+          48,
+          2.347,
+          65
+        ],
+        [
+          72,
+          2.2926,
+          68
+        ]
+      ]
+    },
+    {
+      "arm": "early",
+      "modality": "rna",
+      "points": [
+        [
+          24,
+          324.1404,
+          72
+        ],
+        [
+          48,
+          915.9972,
+          72
+        ],
+        [
+          72,
+          1160.3581,
+          72
+        ]
+      ]
+    },
+    {
+      "arm": "late",
+      "modality": "rna",
+      "points": [
+        [
+          24,
+          416.0881,
+          72
+        ],
+        [
+          48,
+          319.6503,
+          72
+        ],
+        [
+          72,
+          956.4921,
+          72
+        ]
+      ]
+    }
+  ],
+  "version": "0.1.0"
+}
