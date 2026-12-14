@@ -1,0 +1,41 @@
+sqi_id	check_slots	discrepancy_or_uncertainty
+SQI-0007	factor-observation endpoint-observation sample-time measurement-unit	Generic factor role does not identify the feed-rate basis; restriction to fixed background belongs to the design.
+SQI-0184	adjustment-set covariate-values clone-id method-id	Clone and assay method need separate identity across measurements; harmonization is unresolved.
+SQI-0090	adjustment-set covariate-values transform-lineage	Lactate AUC needs an explicit derivation route; pH deviation also needs its baseline.
+SQI-0089	factor-observation endpoint-observation clone-id support-range	Overlap is a prerequisite; the catalog does not demonstrate that it holds.
+SQI-0001	unit-id endpoint-observation sample-time time-origin measurement-unit	The maximum is over observed daily rows only.
+SQI-0264	lactate-series working-volume material-transfer endpoint-rule uncertainty-basis	Raw concentration cannot stand in for signed biological exchange across the feed.
+SQI-0151	group-link material-lot-id endpoint-observation protocol-model	The model and denominator define the specific variance fraction.
+SQI-0037	population-frame criterion measurement-unit	Disposition is an alternative only if the qualification limits and censoring policy agree; it is not a second mandatory route.
+SQI-0005	pair-link method-id measurement-unit contrast	The assay pairing is intrinsic; method bias and global interchangeability differ.
+SQI-0043	product-mass-change cell-exposure transform-lineage	These are one eligible route; the supplied qP option has distinct source-provenance requirements.
+SQI-0051	feature-lineage reference-artifact comparison-group	Fixed pathway scoring must be comparable across modes; multiplicity needs its analysis rule.
+SQI-0223	design-assignment group-link equivalence-margin endpoint-observation uncertainty-basis	An arm effect without blocking or a locked interval criterion does not answer equivalence.
+SQI-0010	material-lot-id population-frame endpoint-rule	Threshold-derived failure and authoritative matched disposition are candidate alternatives.
+SQI-0234	event-log hypothesis-set orthogonal-assay confirmation-link ascertainment-context	The protocol asks for independent counts and an adjudicated correction or repeat; chronology alone cannot rank the causes.
+SQI-0143	event-log time-origin analysis-window endpoint-rule	Coverage of the alarm log within the 48 h window remains a design check.
+SQI-0157	pair-link clone-id site-id adjustment-set covariate-values	Adjustment needs pre-exposure context and match-set provenance.
+SQI-0004	design-assignment delivered-exposure endpoint-observation measurement-unit	Assignment supports intent-to-treat; an as-delivered dose-response also needs realized concentration.
+SQI-0230	orthogonal-assay independent-reference sample-time hypothesis-set uncertainty-basis	Tracer data may constrain but do not prove flux identifiability under every model.
+SQI-0095	design-assignment contrast sample-time endpoint-observation	Molar equivalence and recipe context constrain a specific contrast.
+SQI-0105	design-assignment criterion support-range uncertainty-basis	Threshold is among tested levels with a locked interval criterion.
+SQI-0008	decision-origin release-time evaluation-split baseline sample-time	Test persistence on the same outcomes; origin availability is a design condition.
+SQI-0136	decision-origin event-status follow-up-time evaluation-split endpoint-rule	An absent viability failure by last contact is not necessarily event-free at horizon.
+SQI-0140	policy-plan release-time endpoint-observation evaluation-split	The plan and realized feed series must be distinguished.
+SQI-0260	release-time event-status population-frame group-link baseline	Campaign grouping and matched alert burden are needed for this risk evaluation.
+SQI-0011	candidates constraints support-range endpoint-observation	Maximum within tested support only.
+SQI-0224	endpoint-observation group-link confirmation-link uncertainty-basis criterion	Require joint same-run outcomes and candidate lock before confirmation.
+SQI-0161	decision-cost candidates constraints criterion endpoint-observation	Numerator and cost basis must match; tested fixed-clone comparison only.
+SQI-0181	hypothesis-set conditional-distribution candidates objective-rule	Stipulated distributions support design utility without measuring the perturbation outcomes.
+SQI-0128	clone-id release-time evaluation-split feature-lineage	Feature selection and any normalization must be fit inside training.
+SQI-0129	material-lot-id observation-link decision-origin evaluation-split	The target is a lot aggregation, not an independent result per linked run.
+SQI-0130	condition-id pair-link scale evaluation-split	Preserve paired condition, scale direction and group holdout.
+SQI-0202	material-lot-id sample-time endpoint-observation evaluation-split	The target change needs both endpoints and the storage condition.
+SQI-0119	pair-link measurement-unit sample-time transform-lineage	Algebraic retention needs compartment identities and a positive denominator, with no model or holdout implied.
+SQI-0269	independent-reference ascertainment-context release-time evaluation-split	Keep mixed and ambiguous states explicit and measure analyst availability at the landmark.
+SQI-0117	independent-reference method-id group-link evaluation-split	The independent contemporaneous assay is more than a paired prediction value.
+SQI-0118	independent-reference sample-time method-id evaluation-split	The day-7 assay establishes the evaluation target, separate from spectra.
+SQI-0012	design-assignment comparison-group scale contrast	The scale-by-treatment interaction requires within-scale arms.
+SQI-0185	confirmation-link design-assignment equivalence-margin uncertainty-basis	Margin and contrast uncertainty are separate from reproducing the point estimate.
+SQI-0279	orthogonal-assay independent-reference analysis-window criterion	Measure excursions independently of the growth phenotype, with frozen alignment.
+SQI-0190	pair-link factor-observation endpoint-observation scale	Require metrics on both sides of each pair and defined relative-change denominators.

@@ -1,0 +1,44 @@
+# Only explicitly justified alternatives. Each route is an AND set, and an
+# alternative group is OR. No route carries a sufficiency assertion.
+SQI-0037:
+  replaces: endpoint-observation
+  rationale: The requested result counts unique eligible lots outside frozen inclusive limits.
+  routes:
+    - id: direct-zinc
+      requires: [endpoint-observation, measurement-unit]
+      when: Values and units can be compared with both limits.
+    - id: certified-disposition
+      requires: [external-record, method-id, ascertainment-context]
+      when: A lot-linked record applies both identical limits with matching units and missing-result policy.
+SQI-0043:
+  replaces: endpoint-observation
+  rationale: Compare per-run qP over the same window on a common cell and mass basis.
+  routes:
+    - id: calculate-qp
+      requires: [product-mass-change, cell-exposure, transform-lineage]
+      when: Product balance and viable-cell exposure use the same declared run interval.
+      dependencies:
+        cell-exposure: [vcd-series, sample-time, working-volume]
+    - id: qualified-qp
+      requires: [derived-endpoint, transform-lineage]
+      when: An admissible supplied qP retains its interval, mass basis, cell exposure convention and reproducible source lineage.
+SQI-0051:
+  replaces: endpoint-observation
+  rationale: Pathway-level comparison uses scores on a common gene-set and normalization basis.
+  routes:
+    - id: compute-scores
+      requires: [endpoint-observation, reference-artifact, feature-lineage]
+      when: Comparable gene-level observations and prespecified scoring parameters are available.
+    - id: supplied-scores
+      requires: [derived-endpoint, reference-artifact, transform-lineage]
+      when: Supplied scores were computed from matched observations using the same fixed gene sets and normalization.
+SQI-0010:
+  replaces: endpoint-observation
+  rationale: Lot enrichment counts failures against matched independent-run denominators.
+  routes:
+    - id: compute-failure
+      requires: [endpoint-observation, measurement-unit]
+      when: Harvest high-mannose is available on the frozen threshold scale.
+    - id: supplied-failure
+      requires: [event-status, ascertainment-context]
+      when: A frozen label uses the same threshold, eligibility and observation window.
