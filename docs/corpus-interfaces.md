@@ -42,7 +42,8 @@ explains how the build compares live scientific records and later evidence.
 | Alternative-derivation register | `schemas/corpus/derivation-register.schema.json` | #201 representation, #202 scientific rationale | #36, #35, #210, #204 |
 | Reference and split contract | `schemas/corpus/reference-manifest.schema.json` | #203, co-designed with #49 | #32, #33, #199, #211 |
 | Evaluation templates and bindings | `schemas/corpus/evaluation-template.schema.json` | #49, co-designed with #203 | #33, #211 |
-| Corpus freeze manifest | `schemas/corpus/corpus-manifest.schema.json` | #210 produces, #201 owns representation | #199, #211 |
+| Provisional corpus manifest example | `schemas/corpus/corpus-manifest.schema.json` | #201 | Interface smoke fixture |
+| Authoritative V1 freeze inventory | `schemas/corpus/freeze-manifest.schema.json` | #210 | #199, #211 |
 | Shared definitions | `schemas/corpus/common.schema.json` | #201 | all of the above |
 
 Freezing the #49 and #203 interface does not serialise the rest: #200, #201,

@@ -1,0 +1,80 @@
+{
+  "catalog_pin": {
+    "catalog_tree": "06cfb254579f33296e9c1f3e2191796784b680cd",
+    "catalog_version": "0.4.0-review",
+    "commit": "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe",
+    "evaluations": 286,
+    "instances": 286,
+    "patterns": 52,
+    "questions": 221
+  },
+  "coverage": {
+    "design": {
+      "partial": 33,
+      "planned": 250,
+      "unsupported": 3
+    },
+    "generated_contexts": 7,
+    "generated_sq": 7,
+    "generation": {
+      "generated": 7,
+      "pending": 276,
+      "unsupported": 3
+    },
+    "sha256": "ba3ebc90948503c59e615d00f985968294fbbf86ad241cc76ab675504378203f"
+  },
+  "design_commit": "e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40",
+  "generator_commit": "91e70c24071ef6e3a910bb7de5a650929426c605",
+  "gzip_shards": 20,
+  "handoff": {
+    "execution": 211,
+    "qualification": 199
+  },
+  "id": "v1-corpus-freeze",
+  "manifest": {
+    "path": "freeze-manifest.json",
+    "sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+  },
+  "measurements": {
+    "actuals": {
+      "max_analyst_compressed_bytes": 2101163,
+      "max_cpu_threads": 1,
+      "max_inflated_analyst_bytes": 21767227,
+      "max_local_disk_bytes": 31475453,
+      "max_oracle_compressed_bytes": 5404501,
+      "max_peak_rss_bytes": 406069248,
+      "max_public_projection_bytes": 1709,
+      "max_wall_seconds": 269.9733011070002
+    },
+    "cpu_seconds": 239.37877671500001,
+    "measurement": "frozen-v1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "offline_explorer_summary_sha256": "13825ca91123decb8045a19abeac7e198f50ed24fef0b51c9c76d04b263f4702",
+  "payloads": 72,
+  "replay": {
+    "cross_encoding_verified_gzip_shards": 20,
+    "identical_payloads": 69,
+    "source_manifests_differing_only_by_checkout": [
+      "runner/core/source-manifest.json",
+      "runner/lineage/source-manifest.json",
+      "runner/omics/source-manifest.json"
+    ]
+  },
+  "toolchain": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "pyyaml": "6.0.3",
+    "threadpoolctl": "3.6.0",
+    "writer": "canonical-jsonl+gzip/0.1.0",
+    "zlib": "1.4"
+  },
+  "tranche_merges": {
+    "205": "6299c7774c1c3e9e72347ea16ae7940bcf26b9a8",
+    "206": "45e12c043f9dc0413e01ab74fd3722c8c6107d65",
+    "207": "6b9ce68062c125a78634e612a24370f1719a9f54",
+    "208": "fa70a8342f69a8d601113ca90f6318f5d3ee9d69",
+    "209": "ac0d33df685a49d64dcffc2d287931739ad1e76c"
+  }
+}

@@ -21,7 +21,7 @@ ASSEMBLY_SUMMARY = Path("benchmarks/synthetic/assembly/explorer-summary.json")
 ASSEMBLY_SUMMARY_SHA = "0fa4e25a45340b0158a1b998df0fd955ee814e8ab2778b385a8e18e48cfe6e62"
 
 
-INTEGRATED_REVIEW_SHA = "68f9333e441256c7b84ed41c28d32f8652d5615f6a309d901fec76d9cb0ea411"
+INTEGRATED_REVIEW_SHA = "13825ca91123decb8045a19abeac7e198f50ed24fef0b51c9c76d04b263f4702"
 
 
 def integrated_assembly_review(path, pin):

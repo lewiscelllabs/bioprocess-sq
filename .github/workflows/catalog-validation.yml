@@ -79,6 +79,12 @@ jobs:
       - run: |
           "$RUNNER_TEMP/explorer-deps/node_modules/.bin/playwright" install --with-deps chromium
       - run: node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
+      - name: Test offline frozen corpus review
+        run: |
+          summary="benchmarks/synthetic/assembly/freeze-explorer-summary.json"
+          python scripts/generate_catalog_explorer.py --lexical-only --assembly-review "$summary" \
+            --output /tmp/catalog-explorer/freeze.html
+          node tests/corpus_freeze_browser.cjs /tmp/catalog-explorer/freeze.html /tmp/catalog-explorer/index.html "$summary"
       - name: Test offline linked omics preview
         run: |
           python scripts/generate_catalog_explorer.py --lexical-only --linked-omics-preview --output /tmp/catalog-explorer/omics.html
