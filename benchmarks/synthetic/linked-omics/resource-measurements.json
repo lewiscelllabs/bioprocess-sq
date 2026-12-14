@@ -1,0 +1,103 @@
+{
+  "numpy": "2.3.5",
+  "platform": "Linux",
+  "profiles": {
+    "fixture": {
+      "caps": {
+        "max_analyst_compressed_bytes": 4294967296,
+        "max_cpu_threads": 8,
+        "max_inflated_analyst_bytes": 8589934592,
+        "max_local_disk_bytes": 34359738368,
+        "max_oracle_compressed_bytes": 2147483648,
+        "max_peak_rss_bytes": 8589934592,
+        "max_public_projection_bytes": 32768,
+        "max_shard_bytes": 268435456,
+        "max_wall_seconds": 7200
+      },
+      "linkage_bytes": 293609,
+      "measured": {
+        "max_analyst_compressed_bytes": 334759,
+        "max_cpu_threads": 1,
+        "max_inflated_analyst_bytes": 449129,
+        "max_local_disk_bytes": 346089,
+        "max_oracle_compressed_bytes": 6429,
+        "max_peak_rss_bytes": 36855808,
+        "max_public_projection_bytes": 3125,
+        "max_shard_bytes": 19092,
+        "max_wall_seconds": 2.3366
+      },
+      "runs": 36,
+      "shapes": {
+        "metabolite": [
+          108,
+          16
+        ],
+        "protein": [
+          108,
+          48
+        ],
+        "rna": [
+          108,
+          96
+        ]
+      },
+      "source": {
+        "config_sha256": "f174817d463953ee1fa5b2e6b3e6200c088f999ad81edc18234b5594401c796f",
+        "generator_sha256": "cc346c648c7ea184be5c0a5ed5c71e0e72a6adeb8c41d5be670d0fe382f2671e",
+        "lineage": "fixture",
+        "model_sha256": "90266e92710da429901f60c09cbb5412bb133f98fbd1b3323eec8d9f2f871b12",
+        "process": "fixture",
+        "profile": "fixture"
+      }
+    },
+    "scale": {
+      "caps": {
+        "max_analyst_compressed_bytes": 4294967296,
+        "max_cpu_threads": 8,
+        "max_inflated_analyst_bytes": 8589934592,
+        "max_local_disk_bytes": 34359738368,
+        "max_oracle_compressed_bytes": 2147483648,
+        "max_peak_rss_bytes": 8589934592,
+        "max_public_projection_bytes": 32768,
+        "max_shard_bytes": 268435456,
+        "max_wall_seconds": 7200
+      },
+      "linkage_bytes": 2211265,
+      "measured": {
+        "max_analyst_compressed_bytes": 6130246,
+        "max_cpu_threads": 1,
+        "max_inflated_analyst_bytes": 19629505,
+        "max_local_disk_bytes": 6177967,
+        "max_oracle_compressed_bytes": 41280,
+        "max_peak_rss_bytes": 70164480,
+        "max_public_projection_bytes": 3167,
+        "max_shard_bytes": 452165,
+        "max_wall_seconds": 21.7321
+      },
+      "runs": 240,
+      "shapes": {
+        "metabolite": [
+          720,
+          128
+        ],
+        "protein": [
+          720,
+          512
+        ],
+        "rna": [
+          720,
+          2048
+        ]
+      },
+      "source": {
+        "config_sha256": "f174817d463953ee1fa5b2e6b3e6200c088f999ad81edc18234b5594401c796f",
+        "generator_sha256": "cc346c648c7ea184be5c0a5ed5c71e0e72a6adeb8c41d5be670d0fe382f2671e",
+        "lineage": "fixture",
+        "model_sha256": "90266e92710da429901f60c09cbb5412bb133f98fbd1b3323eec8d9f2f871b12",
+        "process": "fixture",
+        "profile": "scale"
+      }
+    }
+  },
+  "python": "3.12.16"
+}

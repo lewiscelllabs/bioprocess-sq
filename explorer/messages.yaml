@@ -1,4 +1,22 @@
 benchmark:
+  omics-title: Linked omics development fixture
+  omics-scope: Training campaigns only. A vessel is the independent unit. Correlations use paired assay observations and include repeated samples.
+  omics-runs: Independent vessels
+  omics-triplets: Samples with observations in all three modalities
+  omics-matrices: Training matrix distributions
+  omics-modality: Modality
+  omics-shape: Assays × features
+  omics-observed: Observed cells
+  omics-below-limit: Below detection
+  omics-missing: Not measured
+  omics-quantiles: Observed 5th, 50th and 95th percentiles by unit
+  omics-correlations: Paired sentinel-feature correlations
+  omics-pair: Feature pair
+  omics-samples: Paired samples
+  omics-rna: RNA stress sentinel (count divided by depth offset)
+  omics-protein: Protein stress sentinel (relative abundance)
+  omics-lactate: Lactate (mmol/L)
+  omics-clock: Median among observed assays by arm and elapsed hour from inoculation.
   plan-title: Shared-study coverage plan
   plan-intro: Proposed synthetic study assignments. The historical evidence field describes historical standalone fixtures or design smoke checks. See the separate prototype for small synthetic smoke checks. Production generation and qualification remain pending.
   plan-pin:

@@ -179,6 +179,70 @@ function mountBenchmarks(catalog) {
     };
     const revealPrototype = mountPrototype(catalog, {element, link, fields, disclosure});
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
+    if (index.linked_omics) {
+        const data = index.linked_omics;
+        const panel = disclosure(byId("benchmark-prototype").parentNode, "benchmark-linked-omics",
+            message("benchmark.omics-title"));
+        byId("benchmark-prototype").after(panel);
+        element("p", panel, message("benchmark.omics-scope"));
+        fields(panel, [
+            [message("benchmark.omics-runs"), data.runs],
+            [message("benchmark.omics-triplets"), data.complete_triplets],
+        ]);
+        table(panel, message("benchmark.omics-matrices"), [
+            message("benchmark.omics-modality"), message("benchmark.omics-shape"),
+            message("benchmark.omics-observed"), message("benchmark.omics-below-limit"),
+            message("benchmark.omics-missing"), message("benchmark.omics-quantiles"),
+        ], Object.entries(data.matrices).map(([name, row]) => [
+            name, row.shape.join(" × "), row.states.observed, row.states.below_limit,
+            row.states.not_measured, Object.entries(row.quantiles).map(([unit, values]) =>
+                unit + " (" + (values?.join(", ") ?? message("shared.unknown")) + ")").join(" · "),
+        ]));
+        table(panel, message("benchmark.omics-correlations"), [
+            message("benchmark.omics-pair"), message("benchmark.omics-samples"), "r",
+        ], Object.entries(data.correlations).map(([label, row]) => [label, row.n, row.pearson_r]));
+        const grid = element("div", panel);
+        grid.className = "prototype-plots";
+        for (const [modality, label] of [
+            ["rna", message("benchmark.omics-rna")], ["protein", message("benchmark.omics-protein")],
+            ["metabolite", message("benchmark.omics-lactate")],
+        ]) {
+            const series = data.trajectories.filter(row => row.modality === modality);
+            const figure = element("figure", grid);
+            element("strong", figure, label);
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("viewBox", "0 0 380 175");
+            svg.setAttribute("role", "img");
+            svg.setAttribute("aria-label", label);
+            figure.append(svg);
+            function mark(tag, attrs, label) {
+                const node = document.createElementNS(svg.namespaceURI, tag);
+                Object.entries(attrs).forEach(([name, value]) => node.setAttribute(name, value));
+                if (label !== undefined) node.textContent = label;
+                svg.append(node);
+            }
+            const hours = [...new Set(series.flatMap(row => row.points.map(point => point[0])))].sort((a, b) => a - b);
+            const max = Math.max(1, ...series.flatMap(row => row.points.map(point => point[1])));
+            const x = hour => 57 + (hour - hours[0]) * 258 / Math.max(1, hours.at(-1) - hours[0]);
+            const y = value => 135 - 111 * value / max;
+            for (const value of [0, max / 2, max]) {
+                mark("line", {x1: 52, x2: 318, y1: y(value), y2: y(value), stroke: "#ccd9db"});
+                mark("text", {x: 47, y: y(value) + 4, "text-anchor": "end", "font-size": 12}, +value.toPrecision(3));
+            }
+            for (const hour of hours) {
+                mark("text", {x: x(hour), y: 154, "text-anchor": "middle", "font-size": 12}, hour);
+            }
+            series.forEach(({arm, points}, position) => {
+                const color = position % 2 ? "#a44819" : "#006d64";
+                mark("polyline", {points: points.map(([hour, value]) => x(hour) + "," + y(value)).join(" "),
+                    fill: "none", stroke: color, "stroke-width": 2, "stroke-dasharray": position % 2 ? "5 3" : "none"});
+                points.forEach(([hour, value]) => mark("circle", {cx: x(hour), cy: y(value), r: 3, fill: color}));
+                const [hour, value] = points.at(-1);
+                mark("text", {x: x(hour) + 8, y: y(value) + (position % 2 ? -4 : 10), fill: color}, arm);
+            });
+            element("figcaption", figure, message("benchmark.omics-clock"));
+        }
+    }
     const statusLabel = entry => evidenceLabels[status(entry)];
     function pilotPlot(parent, metrics) {
         const figure = element("figure", parent);

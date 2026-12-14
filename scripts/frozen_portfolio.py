@@ -2,7 +2,10 @@
 from pathlib import Path
 import subprocess
 
-from catalog_yaml import safe_load
+if __package__:
+    from .catalog_yaml import safe_load
+else:
+    from catalog_yaml import safe_load
 
 ROOT = Path(__file__).resolve().parents[1]
 V1 = "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe"

@@ -1,0 +1,15 @@
+schema_version: 0.1.0
+design_revision: e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40
+seed: 208
+sample_hours: [24, 48, 72]
+release_delay_hours: {rna: 30, protein: 34, metabolite: 2}
+harvest_hour: 120
+profiles:
+  fixture:
+    campaigns: 6
+    founders_per_campaign: 3
+    features: {rna: 96, protein: 48, metabolite: 16}
+  scale:
+    campaigns: 12
+    founders_per_campaign: 10
+    features: {rna: 2048, protein: 512, metabolite: 128}
