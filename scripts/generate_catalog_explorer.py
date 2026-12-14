@@ -1,5 +1,6 @@
 """Build a standalone read-only HTML view of the authoritative catalog."""
 import argparse
+from base64 import b64encode
 from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -182,6 +183,8 @@ def main():
                         help="Add the verified integrated assembly summary to an offline review build")
     parser.add_argument("--core-culture-review", type=Path, metavar="ANALYST_ENTITIES",
                         help="Add the core culture summaries to an offline review build")
+    parser.add_argument("--quality-review", type=Path, metavar="PLOTS_DIRECTORY",
+                        help="Show generated deviation and handling plots in an offline review build")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
     parser.add_argument("--review-intake-repo", metavar="OWNER/REPO",
@@ -197,6 +200,8 @@ def main():
         if (args.core_culture_review or args.assembly_review) and (args.hosted_review or args.catalog_source_base):
             label = "Core culture" if args.core_culture_review else "Integrated assembly"
             raise ValueError(f"{label} review requires an offline build")
+        if args.quality_review and (args.hosted_review or args.catalog_source_base):
+            raise ValueError("Quality study review requires an offline build")
         if args.review_intake_repo and (
                 not args.hosted_review or not re.fullmatch(
                     r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.review_intake_repo)
@@ -261,6 +266,11 @@ def main():
             index["benchmark"]["linked_omics"] = json.loads(attrs)
         if args.core_culture_review:
             index["benchmark"]["core_culture"] = build_core_culture_review(args.core_culture_review)
+        if args.quality_review:
+            index["benchmark"]["quality_review"] = {
+                plot: b64encode((args.quality_review / f"{plot}.svg").read_bytes()).decode("ascii")
+                for plot in ("deviation", "handling")
+            }
         index["benchmark"]["media_feeding"] = build_media_feeding(ROOT)
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the

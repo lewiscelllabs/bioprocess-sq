@@ -1041,6 +1041,10 @@ core-culture:
   glucose: Glucose
   lactate: Lactate
 
+quality-review:
+  title: Product quality and deviation study
+  deviation: Glucose and viability over time by executed feed schedule
+  handling: Sibling aliquot aggregation and harvest glycan fraction by feed schedule
 media-feeding:
   title: Media formulation and feeding studies
   scope: Development block means from the synthetic V1 fixture. Confirmation outcomes and reference answers are withheld here. Physiological calibration remains deferred to V2M3.

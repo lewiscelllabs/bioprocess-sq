@@ -1,0 +1,169 @@
+{
+  "assay_states": {
+    "not_measured": 13,
+    "observed": 2975
+  },
+  "deviation": {
+    "corrective_minus_usual_titer_by_campaign": {
+      "mean": 0.005666983981034629,
+      "n": 2,
+      "standard_error": 0.0016722719770294464
+    },
+    "orthogonal_glucose_early_delayed": {
+      "mean": 0.18027207558510336,
+      "n": 16,
+      "standard_error": 0.015369344791971171
+    },
+    "orthogonal_glucose_early_on_time": {
+      "mean": 4.265328698437941,
+      "n": 16,
+      "standard_error": 0.04899723522996978
+    },
+    "walkthrough": {
+      "executed_feed": 48,
+      "handling_log": 84,
+      "observed_excursion": 36,
+      "planned_feed": 24
+    }
+  },
+  "handling": {
+    "delayed_source_case": {
+      "case_campaign": "campaign-87874403b012a3fa8f77",
+      "handling_excess": 0.03647350079730517,
+      "result": "mixed",
+      "source_excess": 0.04506961277945579
+    },
+    "handling_only_case": {
+      "case_campaign": "campaign-87874403b012a3fa8f77",
+      "handling_excess": 0.033098349477617056,
+      "result": "handling",
+      "source_excess": 0.0011210885246377977
+    },
+    "missing_route": {
+      "both_worlds_agree": true,
+      "result": "insufficient_evidence"
+    },
+    "null_case": {
+      "case_campaign": "campaign-87874403b012a3fa8f77",
+      "handling_excess": 2.6353734742565194e-05,
+      "result": "null",
+      "source_excess": 0.0011210885246377977
+    },
+    "paired_delayed_minus_protected": {
+      "mean": 0.034888500085913,
+      "n": 32,
+      "standard_error": 0.00023038211598576386
+    },
+    "source_only_case": {
+      "case_campaign": "campaign-87874403b012a3fa8f77",
+      "handling_excess": 0.00047491264553700674,
+      "result": "source",
+      "source_excess": 0.04506961277945579
+    }
+  },
+  "references": {
+    "computational_independence": "Independently seeded readout streams, no fitted predictions or analyst reads.",
+    "correctness": "Same harvest or sibling aliquot and endpoint, separate read error. Competing aborts have no scheduled titer.",
+    "estimand_identifiability": "Blocked treatment assignment and split aliquots identify synthetic contrasts given overlap and stated assay bounds. Target outcomes are sealed, and delayed-only aggregate cannot disambiguate source from handling."
+  },
+  "reviewed_203_controls": {
+    "censored_forecast": {
+      "ambiguous_pairs_with_invariant_bundle": 0,
+      "distinct_histories": 40,
+      "empirical_increment_sd": 0.420618071454062,
+      "invariant_bundle_changed_targets": 40,
+      "legacy_periodic_rmse": 0.4225338884391658,
+      "test_units": 40,
+      "two_world_rmse_lower_bound": 0.41947226763778733
+    },
+    "rca": {
+      "changed_assignment_count": 0,
+      "changed_endpoint_count": 0,
+      "decision_options_equal": true,
+      "exact_two_sided_p": 0.02857142857142857,
+      "fixed_rule_abstained": true,
+      "fixed_rule_repeats_full_answer": false,
+      "full_answered": true,
+      "full_reduced_abstentions": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "perturbation_abstentions": {
+        "agree": true,
+        "late": true,
+        "null": true,
+        "reverse": true
+      },
+      "recorded_reduced_abstained": true,
+      "reduced_rows_are_subsets": true,
+      "removed_route_fields": 2,
+      "same_endpoint": true,
+      "same_implementation": true,
+      "same_options": false,
+      "same_units": false,
+      "strict_removal_abstained": true,
+      "trial_effect": 0.5789767500000003,
+      "trial_only_removed_abstained": false,
+      "trial_rows_retained": 0,
+      "trial_se": 0.011888126891111446
+    }
+  },
+  "transfer": {
+    "campaign_counts": {
+      "development": 4,
+      "source": 4,
+      "target": 2
+    },
+    "cutoff": 48,
+    "eligible_measurements": 256,
+    "public_aggregate_only": true,
+    "sites": {
+      "source": {
+        "2": {
+          "competing_aborts": 7,
+          "runs": 32,
+          "titer_completers": {
+            "mean": 0.019941920317439882,
+            "n": 25,
+            "standard_error": 0.0007373818722118321
+          }
+        },
+        "200": {
+          "competing_aborts": 10,
+          "runs": 32,
+          "titer_completers": {
+            "mean": 0.018800595192999914,
+            "n": 22,
+            "standard_error": 0.0007472206222566588
+          }
+        }
+      },
+      "target": {
+        "2": {
+          "competing_aborts": 0,
+          "runs": 16,
+          "titer_completers": {
+            "mean": 0.023329167000504403,
+            "n": 16,
+            "standard_error": 0.0011166666589248232
+          }
+        },
+        "200": {
+          "competing_aborts": 3,
+          "runs": 16,
+          "titer_completers": {
+            "mean": 0.020405988884238037,
+            "n": 13,
+            "standard_error": 0.0011548842381854671
+          }
+        }
+      }
+    }
+  }
+}
