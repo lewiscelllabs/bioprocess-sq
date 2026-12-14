@@ -54,6 +54,8 @@ Generation code runs from the repository root via the commands above. Other gene
 
 The founder is the root `lineages` row at passage 0. Each clone points to its earliest passage node, and each later node points to the prior observed node. Both vessels drawn from an expansion use the same node. The study grain and run `unit` carry clone identity, and `block` and `bank` identify the founder. The passage clock counts serial progression. Sample and availability times use elapsed hours from each vessel's inoculation.
 
+A combined checkout with [#205's simulator implementation](https://github.com/lewiscelllabs/bioprocess-sq/commit/a6c993e6eec081a085e90b4a708c3ff61b72b676) reproduced all 36 paired passage-30/passage-1 reference qP ratios as harvest product-mass ratios to relative tolerance `1e-12`. This smoke check holds process settings and growth scaling fixed within each clone. The matched setting checks that lineage state reaches the core simulator through the intended callback.
+
 | Assay | Sample (h) | Available (h) | Quantity |
 | --- | ---: | ---: | --- |
 | Bulk dosage | 0 | 4 | Copies per cell, multiplicative assay noise |

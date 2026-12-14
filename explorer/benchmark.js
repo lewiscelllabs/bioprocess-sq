@@ -164,6 +164,7 @@ function mountBenchmarks(catalog) {
         element("summary", item, title).tabIndex = 0;
         return item;
     }
+    const lineagePreview = index.lineage_preview && renderLineagePreview(index.lineage_preview);
     function status(entry) {
         if (entry.result) return entry.result.status;
         if (entry.evaluation.execution_status === "planned") return "planned";
@@ -179,7 +180,6 @@ function mountBenchmarks(catalog) {
     };
     const revealPrototype = mountPrototype(catalog, {element, link, fields, disclosure});
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
-    const lineagePreview = index.lineage_preview && renderLineagePreview(index.lineage_preview);
     const statusLabel = entry => evidenceLabels[status(entry)];
     function pilotPlot(parent, metrics) {
         const figure = element("figure", parent);
@@ -926,6 +926,10 @@ function mountBenchmarks(catalog) {
     }
     function refresh() { limit = 12; update(); }
     function reveal(fragment) {
+        if (lineagePreview?.id === fragment) {
+            lineagePreview.open = true;
+            return lineagePreview;
+        }
         const run = fragment.match(/^benchmark-run-(EVAL-\d+)-[a-f0-9]{16}$/);
         if (run) {
             const evaluation = reveal("benchmark-" + run[1]);
@@ -936,10 +940,6 @@ function mountBenchmarks(catalog) {
         }
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
-        if (lineagePreview?.id === fragment) {
-            lineagePreview.open = true;
-            return lineagePreview;
-        }
         const context = revealPrototype(fragment) ?? revealCorpus(fragment);
         if (context) return context;
         const qualification = fragment.match(/^(benchmark-EVAL-\d+)-QUAL-[A-Z0-9-]+-r\d+$/);

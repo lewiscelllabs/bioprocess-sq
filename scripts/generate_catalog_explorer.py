@@ -173,26 +173,26 @@ def main():
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
     parser.add_argument("--catalog-source-base",
                         help="Base URL for links to the hosted catalog YAML files")
-    parser.add_argument("--lineage-preview", action="store_true",
-                        help="Include the measured #207 showcase in an offline inspection build")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
     parser.add_argument("--review-intake-repo", metavar="OWNER/REPO",
                         help="Use the private moderator issue form in this GitHub repository")
+    parser.add_argument("--lineage-preview", action="store_true",
+                        help="Include the measured #207 showcase in an offline inspection build")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
     parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
-        if args.lineage_preview and (args.hosted_review or args.catalog_source_base):
-            raise ValueError("The lineage preview requires an offline inspection build")
         if args.review_intake_repo and (
                 not args.hosted_review or not re.fullmatch(
                     r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.review_intake_repo)
                 or args.review_intake_repo.split("/")[1] in {".", ".."}):
             raise ValueError("Private review intake requires --hosted-review and a GitHub OWNER/REPO")
+        if args.lineage_preview and (args.hosted_review or args.catalog_source_base):
+            raise ValueError("The lineage preview requires an offline inspection build")
         provenance = build_provenance()
         if args.candidate_patch_sha256:
             if (not provenance or args.catalog_source_base
@@ -209,6 +209,9 @@ def main():
                 index["review_intake_repo"] = args.review_intake_repo
         messages = load_messages(SOURCES / "messages.yaml")
         index["benchmark"] = build_benchmark_index(ROOT, index["questions"], messages=messages)
+        if args.lineage_preview:
+            from explorer_lineage import build_lineage_preview
+            index["benchmark"]["lineage_preview"] = build_lineage_preview()
         index["benchmark"]["shared_study_plan"] = public_projection(ROOT)
         if not args.lexical_only:
             try:
@@ -229,9 +232,6 @@ def main():
                                                         encoding="utf-8")
         index["benchmark"]["corpus"] = build_corpus(ROOT, index)
         index["benchmark"]["prototype"] = build_prototype(ROOT, index)
-        if args.lineage_preview:
-            from explorer_lineage import build_lineage_preview
-            index["benchmark"]["lineage_preview"] = build_lineage_preview()
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.
