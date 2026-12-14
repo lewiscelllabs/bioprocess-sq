@@ -179,6 +179,7 @@ function mountBenchmarks(catalog) {
         "missing-result": message("evaluation.missing-result"),
     };
     const revealPrototype = mountPrototype(catalog, {element, link, fields, disclosure});
+    mountMediaFeeding(catalog.benchmark.media_feeding, element);
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
     const core = index.core_culture;
     const corePanel = core && disclosure(document.getElementById("benchmark-prototype").parentElement,
@@ -1018,6 +1019,11 @@ function mountBenchmarks(catalog) {
         if (corePanel && fragment === corePanel.id) {
             corePanel.open = true;
             return corePanel;
+        }
+        if (fragment === "benchmark-media-feeding" && catalog.benchmark.media_feeding) {
+            const panel = byId(fragment);
+            panel.open = true;
+            return panel;
         }
         const context = revealPrototype(fragment) ?? revealCorpus(fragment);
         if (context) return context;

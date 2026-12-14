@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Add the [seeded core culture simulator](docs/core-culture.md), shared coupling interfaces, controlled references and offline Benchmark Explorer summaries for #205.
+- Add blocked, linked synthetic MEDIA and FEED studies, sealed confirmation outcomes, reference calculations and Benchmark Explorer plots ([#206](docs/media-feeding.md)).
 - Move maintained benchmark and review artifacts to [stable paths](docs/stable-artifact-paths.md), preserving the accepted design revision and reviewed pilot evidence (#238).
 - Support portable replay of the frozen M3 execution pilot and distinguish build-runtime differences, stale inputs and unverified artifacts in Benchmark Explorer (#231).
 - Reconcile the [V1 design acceptance package](https://github.com/lewiscelllabs/bioprocess-sq/blob/e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40/docs/design-review-v1/README.md) with the independently verified #241 merge for #228. The maintainer accepted design v0.6.0 under #55.
