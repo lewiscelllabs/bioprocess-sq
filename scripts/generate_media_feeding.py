@@ -20,7 +20,10 @@ from validate_multimodal_entities import EXAMPLE, load_yaml, validate_entities
 ROOT = Path(__file__).resolve().parents[1]
 MECHANISMS = ROOT / "benchmarks/synthetic/mechanism-design/parameters.yaml"
 STEP_HOURS = 0.25
-ASSAY_LOG_SD = 0.008
+CORE_CONFIG = ROOT / "benchmarks/synthetic/core-culture/config.yaml"
+VARIATION = load_yaml(CORE_CONFIG)
+ASSAY_LOG_SD = VARIATION["log_assay_sd"]
+RUN_LOG_SD = VARIATION["log_run_sd"]
 WEIGHTS = {
     "factorial": {"by": 1, "bx": -1, "ay": -1, "ax": 1},
     "schedule": {"early": 1, "late": -1},
@@ -38,7 +41,7 @@ COVERAGE = {
     "SQI-0285": ["factorial", "compatible design candidate"],
     "SQI-0252": ["dose", "partial: blocked shape estimates; no locked monotone comparator"],
     "SQI-0255": ["mixture", "compatible design candidate"],
-    "SQI-0099": ["schedule", "compatible design candidate at eight blocks"],
+    "SQI-0099": ["schedule", "underpowered at eight blocks, descriptive only"],
     "SQI-0264": ["dilution", "negative control only"],
     "SQI-0221": ["mixture", "partial: demonstrates Pareto calculation using titer and cost; no charge endpoint"],
 }
@@ -158,11 +161,38 @@ def record_observations(tables, run, arm_id, block, trace, seed):
 
 
 def resolved_endpoint(trace, reads):
-    """Independent reference from core amount increments and exact step exposure."""
+    """Held-back reference from core amount increments and exact step exposure."""
     production_steps = [step for step in trace.steps if step.start_h >= 24]
     exposure = fsum(step.viable_billion_h for step in production_steps)
     produced = fsum(step.product_secreted_g for step in production_steps)
     return {**reads[HARVEST], "qp": produced * 24_000 / exposure}
+
+
+def kinetic_parameters():
+    config = load_yaml(MECHANISMS)["diagnostic_parameters"]
+    return {field: config[field]["value"] for field in (
+        "growth_max", "glucose_half_saturation", "death_base", "death_stress", "glucose_use",
+        "lactate_yield", "lactate_use", "flux_switch", "qp_ceiling")}
+
+
+def simulated_block(seed, cohort, block, arms, recipes, kinetics):
+    """Replay the same independent vessel draws in generation and power checks."""
+    block_scale = exp(seeded(seed, cohort, block).gauss(0, 0.04))
+    order = list(arms)
+    seeded(seed, block, "assignment").shuffle(order)
+    for position, arm in enumerate(order):
+        run = key(seed, "MF", block, position)
+        basal, stock = recipes[arm.basal], recipes[arm.feed]
+        runs_kinetics = core.Kinetics(**(kinetics | (
+            {"lactate_use": 0.0, "lactate_yield": 0.0} if cohort == "dilution" else {})))
+        inoculum = 0.8 * exp(seeded(seed, run, "inoculum").gauss(0, 0.025))
+        initial = core.Inventory(1.0, inoculum, 0.02, basal.glucose, basal.lactate)
+        hours = tuple(sorted((*SAMPLE_HOURS, 29.75, 30))) if cohort == "dilution" else SAMPLE_HOURS
+        events = event_stream(run, arm, stock, hours)
+        treatment = recipe_coupling(core, cohort, arm, block_scale)
+        args = dict(harvest_hour=HARVEST, run_id=run, seed=seed, coupling=treatment, log_sd=RUN_LOG_SD)
+        trace = core.simulate(initial, runs_kinetics, events, step_hours=STEP_HOURS, **args)
+        yield arm, run, initial, runs_kinetics, events, args, trace
 
 
 def assemble(seed, blocks):
@@ -171,10 +201,7 @@ def assemble(seed, blocks):
     if not callable(getattr(core, "simulate", None)):
         raise ValueError("The implemented #205 core is required on this checkout")
     recipes, design = make_design()
-    config = load_yaml(MECHANISMS)["diagnostic_parameters"]
-    kinetics = {field: config[field]["value"] for field in (
-        "growth_max", "glucose_half_saturation", "death_base", "death_stress", "glucose_use",
-        "lactate_yield", "lactate_use", "flux_switch", "qp_ceiling")}
+    kinetics = kinetic_parameters()
     entities = entity_document()
     tables = entities["tables"]
     preparations, interventions, assignments, partitions = {}, {}, {}, {}
@@ -189,22 +216,9 @@ def assemble(seed, blocks):
             block = key(seed, "PB", cohort, i)
             split = "confirmation" if i >= blocks - confirmation_count else "development"
             partitions[block] = split
-            block_scale = exp(seeded(seed, cohort, block).gauss(0, 0.04))
-            order = list(arms)
-            seeded(seed, block, "assignment").shuffle(order)
-            for position, arm in enumerate(order):
-                run = key(seed, "MF", block, position)
+            for arm, run, initial, runs_kinetics, events, args, trace in simulated_block(
+                    seed, cohort, block, arms, recipes, kinetics):
                 arm_id = f"{cohort}-{arm.name}"
-                basal, stock = recipes[arm.basal], recipes[arm.feed]
-                runs_kinetics = core.Kinetics(**(kinetics | (
-                    {"lactate_use": 0.0, "lactate_yield": 0.0} if cohort == "dilution" else {})))
-                inoculum = 0.8 * exp(seeded(seed, run, "inoculum").gauss(0, 0.025))
-                initial = core.Inventory(1.0, inoculum, 0.02, basal.glucose, basal.lactate)
-                hours = tuple(sorted((*SAMPLE_HOURS, 29.75, 30))) if cohort == "dilution" else SAMPLE_HOURS
-                events = event_stream(run, arm, stock, hours)
-                treatment = recipe_coupling(core, cohort, arm, block_scale)
-                args = dict(harvest_hour=HARVEST, run_id=run, seed=seed, coupling=treatment)
-                trace = core.simulate(initial, runs_kinetics, events, step_hours=STEP_HOURS, **args)
                 reads, true, withdrawals, feeds, audit = record_observations(
                     tables, run, arm_id, block, trace, seed)
                 basal_prep = key(seed, "PREP", block, "basal", arm.basal)
@@ -260,7 +274,7 @@ def references(observed, clean, refined, budgets, design, seed):
             "simulated": fine, "observed": contrast(observed, cohort, weights, seed),
             "step_halving_abs_change": abs(fine["estimate"] - nominal["estimate"]),
             "identifiability": "Randomized complete blocks with one independently inoculated run per arm.",
-            "independence": "Held-back noise-free simulation; contrast computed independently of any scorer.",
+            "independence": "Shared simulator without assay noise. Separate from scoring, no independent biological validation.",
         }
     contrasts["sham"]["structural_effect_g_l"] = 0.0
     schedule = [r for r in observed if r["cohort"] == "schedule"]
@@ -377,14 +391,17 @@ def generate(directory, seed, blocks):
         "explorer-summary.json": public_summary(observed, design),
     }
     source_paths = [Path(__file__), Path(core.__file__), Path(__file__).with_name("media_feeding_design.py"),
-                    Path(__file__).with_name("media_feeding_reference.py"), MECHANISMS,
+                    Path(__file__).with_name("media_feeding_reference.py"), MECHANISMS, CORE_CONFIG,
                     EXAMPLE / "dictionary.yaml"]
+    coverage = dict(COVERAGE)
+    if blocks != 8:
+        coverage["SQI-0099"] = ["schedule", "outside frozen eight-run design"]
     manifest = {
         "schema_version": "0.1.0", "status": "candidate-fixture",
         "design_version": "0.6.0", "design_commit": DESIGN_SHA, "configuration": "media-feeding",
         "catalog_pin": entities["catalog_pin"], "seed": seed, "blocks_per_cohort": blocks,
         "run_count": len(observed), "step_hours": STEP_HOURS,
-        "assay_log_sd": ASSAY_LOG_SD, "coverage": COVERAGE, "limitations": LIMITATIONS,
+        "log_run_sd": RUN_LOG_SD, "assay_log_sd": ASSAY_LOG_SD, "coverage": coverage, "limitations": LIMITATIONS,
         "generation": f"python scripts/generate_media_feeding.py --seed {seed} --blocks {blocks}",
         "sources": {str(p.resolve().relative_to(ROOT)): sha256(p.read_bytes()).hexdigest()
                     for p in source_paths},

@@ -2,6 +2,9 @@
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+from statistics import mean
+from unittest.mock import patch
+
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,6 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import generate_media_feeding as generator
 from explorer_media_feeding import PATH, build_media_feeding
 from generate_media_feeding import assemble, public_summary, references, seal_confirmation
 from media_feeding_design import make_design, feasible_mixture
@@ -18,9 +22,43 @@ from media_feeding_reference import finite_grid
 class MediaFeeding(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        (cls.entities, cls.provenance, cls.splits, cls.observed, clean, refined,
-         cls.budgets, cls.design) = assemble(206, 4)
+        with patch.object(generator.core, "simulate", wraps=generator.core.simulate) as simulator:
+            (cls.entities, cls.provenance, cls.splits, cls.observed, clean, refined,
+             cls.budgets, cls.design) = assemble(206, 4)
+            cls.scales = [call.kwargs.get("log_sd") for call in simulator.call_args_list]
+        cls.refined = refined
         cls.refs = references(cls.observed, clean, refined, cls.budgets, cls.design, 206)
+
+    def test_core_variability_and_independent_readback(self):
+        self.assertEqual(self.scales, [0.06] * (2 * len(self.observed)))
+        self.assertEqual(generator.ASSAY_LOG_SD, 0.02)
+        tables = self.entities["tables"]
+        observed, refined = defaultdict(list), defaultdict(list)
+        for run, outcome in tables["outcomes"].items():
+            measurement = tables["measurements"][outcome["measurement"]]
+            self.assertEqual(measurement["feature"], "titer")
+            observed[tables["runs"][run]["arm"]].append(measurement["value"])
+        for row in self.refined:
+            refined[f"{row['cohort']}-{row['arm']}"].append(row["titer"])
+        for groups, route in [(observed, "observed"), (refined, "simulated")]:
+            means = {arm: mean(values) for arm, values in groups.items()}
+            effects = {
+                "schedule": means["schedule-early"] - means["schedule-late"],
+                "sham": means["sham-sham-a"] - means["sham-sham-b"],
+                "factorial": (means["factorial-by"] - means["factorial-bx"]
+                              - means["factorial-ay"] + means["factorial-ax"]),
+            }
+            for name, effect in effects.items():
+                self.assertAlmostEqual(effect, self.refs["contrasts"][name][route]["estimate"])
+        grid = self.refs["mixture"]["simulated_confirmation_grid"]
+        feasible = {}
+        for name in grid["candidates"]:
+            rows = [r for r in self.refined if r["arm"] == name and r["split"] == "confirmation"]
+            if mean(r["viability"] for r in rows) >= 0.60:
+                feasible[name] = mean(r["qp"] for r in rows)
+        self.assertEqual(set(grid["feasible"]), set(feasible))
+        self.assertEqual(set(grid["best_qp"]), {k for k, v in feasible.items()
+                                                 if max(feasible.values()) - v <= 1e-9})
 
     def test_complete_independent_blocks_and_coherent_preparation_joins(self):
         tables = self.entities["tables"]
@@ -99,6 +137,11 @@ class MediaFeeding(unittest.TestCase):
         visible = analyst["tables"]
         self.assertTrue(sealed["outcomes"])
         self.assertTrue(set(visible["measurements"]).isdisjoint(sealed["measurements"]))
+        for key, measurement in self.entities["tables"]["measurements"].items():
+            assay = visible["assays"][measurement["assay"]]
+            sample = visible["samples"][visible["aliquots"][assay["aliquot"]]["sample"]]
+            self.assertEqual(key in sealed["measurements"],
+                             sample["run"] in sealed["outcomes"] and sample["sampled_at"] > 0)
         for row in self.observed:
             is_held_out = row["split"] == "confirmation" and row["cohort"] in ("dose", "mixture")
             self.assertEqual(row["run"] in sealed["outcomes"], is_held_out)
