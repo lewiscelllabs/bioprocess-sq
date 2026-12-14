@@ -16,6 +16,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
+from explorer_core_culture import build_core_culture_review
 from explorer_corpus import build_corpus, compare_portfolio
 from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
@@ -176,6 +177,8 @@ def main():
     parser.add_argument("--linked-omics-preview", choices=("fixture", "core", "joint"), nargs="?", const="fixture",
                         help="Show the bounded synthetic omics development review")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
+    parser.add_argument("--core-culture-review", type=Path, metavar="ANALYST_ENTITIES",
+                        help="Add the core culture summaries to an offline review build")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
     parser.add_argument("--review-intake-repo", metavar="OWNER/REPO",
@@ -186,6 +189,8 @@ def main():
     parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
+        if args.core_culture_review and (args.hosted_review or args.catalog_source_base):
+            raise ValueError("Core culture review requires an offline build")
         if args.review_intake_repo and (
                 not args.hosted_review or not re.fullmatch(
                     r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.review_intake_repo)
@@ -240,6 +245,8 @@ def main():
             if len(attrs) > 32768:
                 raise ValueError("Linked omics summary exceeds the design projection budget")
             index["benchmark"]["linked_omics"] = json.loads(attrs)
+        if args.core_culture_review:
+            index["benchmark"]["core_culture"] = build_core_culture_review(args.core_culture_review)
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.

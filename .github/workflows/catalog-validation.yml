@@ -85,6 +85,13 @@ jobs:
           python scripts/generate_catalog_explorer.py --lexical-only --linked-omics-preview core --output /tmp/catalog-explorer/omics-core.html
           python scripts/generate_catalog_explorer.py --lexical-only --linked-omics-preview joint --output /tmp/catalog-explorer/omics-joint.html
           node tests/linked_omics_browser.cjs /tmp/catalog-explorer/omics.html /tmp/catalog-explorer/index.html /tmp/catalog-explorer/omics-core.html /tmp/catalog-explorer/omics-joint.html
+      - name: Test offline core culture review
+        run: |
+          python scripts/generate_core_culture.py --output "$RUNNER_TEMP/core-culture"
+          python scripts/generate_catalog_explorer.py --lexical-only \
+            --core-culture-review "$RUNNER_TEMP/core-culture/analyst/entities.json" \
+            --output "$RUNNER_TEMP/core-review.html"
+          node tests/core_culture_browser.cjs "$RUNNER_TEMP/core-review.html" /tmp/catalog-explorer/index.html
       - name: Test scientific review workspace
         run: |
           python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/catalog-explorer/review.json
