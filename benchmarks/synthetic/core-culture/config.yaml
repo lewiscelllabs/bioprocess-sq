@@ -1,0 +1,13 @@
+version: 0.1.0
+dataset: core-culture-smoke
+regime: glucose-limited-bolus-fed-mock-cho
+harvest_hour: 120
+sample_hours: [0, 24, 48, 72, 96]
+withdrawal_l: 0.02
+feed_hours: {early: 24, late: 48, sham: 24}
+log_run_sd: 0.06
+log_assay_sd: 0.02
+baseline_qp_scale: 0.58
+profiles:
+  ci: {seeds: [167, 508], runs_per_arm_per_seed: 2, step_hours: 0.25}
+  expanded: {seeds: [167, 508, 943, 1373], runs_per_arm_per_seed: 8, step_hours: 0.25}
