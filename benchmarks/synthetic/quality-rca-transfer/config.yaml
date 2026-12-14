@@ -27,3 +27,9 @@ transfer:
   target_site_shift: 0.09
   pilot_shift: 0.10
   abort_fraction: 0.25
+molecular:
+  core_omics_protein_lag_hours: 34
+lineage:
+  passages: [1, 5, 10, 15, 20, 30]
+  retention_per_passage: [0.76, 0.92]
+  copy_half_saturation: 1.2

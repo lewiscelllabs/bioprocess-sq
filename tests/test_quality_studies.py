@@ -97,8 +97,9 @@ class QualityStudiesTest(unittest.TestCase):
 
     def test_rejects_broken_shared_clock(self):
         class EarlyMolecular(FixtureInputs):
-            def molecular(self, run, read, lineage, seed):
-                return MolecularRead(read.hour, read.hour - 1, 1)
+            def molecular(self, plan, history, lineage, config):
+                hour = config["clock_hours"]["early_read"]
+                return MolecularRead(hour, hour - 1, 1)
 
         with self.assertRaisesRegex(ValueError, "invalid molecular release"):
             build(self.config, EarlyMolecular())

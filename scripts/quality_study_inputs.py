@@ -5,7 +5,10 @@ import hashlib
 import math
 import random
 from dataclasses import dataclass, fields
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
+
+if TYPE_CHECKING:
+    from scripts.core_culture import Trajectory
 
 
 def random_stream(seed, key, purpose):
@@ -41,6 +44,7 @@ class ProcessHistory:
     reads: tuple[CultureRead, ...]
     recovered_l: float
     product_g: float
+    trajectory: Trajectory | None = None
 
 
 @dataclass(frozen=True)
@@ -50,6 +54,12 @@ class LineageState:
     founder: str
     passage: int
     productivity_scale: float
+    host: str = "cho"
+    construct: str = "igg"
+    growth_scale: float = 1.0
+    mean_copies: float = 2.0
+    expression_efficiency: float = 1.0
+    earlier_passages: tuple[tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -57,6 +67,8 @@ class MolecularRead:
     sampled_at: float
     available_at: float
     relative_abundance: float | None
+    limit: float | None = None
+    method: str = "protein-panel"
 
 
 class StudyInputs(Protocol):
@@ -64,8 +76,8 @@ class StudyInputs(Protocol):
 
     def process(self, plan: RunPlan, lineage: LineageState, config: dict) -> ProcessHistory: ...
 
-    def molecular(self, run: str, read: CultureRead, lineage: LineageState,
-                  seed: int) -> MolecularRead: ...
+    def molecular(self, plan: RunPlan, history: ProcessHistory, lineage: LineageState,
+                  config: dict) -> MolecularRead: ...
 
 
 def transfer_productivity(plan, config):
@@ -79,8 +91,9 @@ class FixtureInputs:
     """Compact deterministic CHO-like fixture. Replace each method independently."""
 
     def lineage(self, founder, seed):
+        capacity = random_stream(seed, founder, "lineage").uniform(0.91, 1.09)
         return LineageState(stable_key("clone", founder), stable_key("passage", founder),
-                            founder, 4, random_stream(seed, founder, "lineage").uniform(0.91, 1.09))
+                            founder, 4, capacity, expression_efficiency=capacity)
 
     def process(self, plan, lineage, config):
         rng = random_stream(config["seed"], plan.key, "culture")
@@ -116,8 +129,9 @@ class FixtureInputs:
                 dead += death
         return ProcessHistory(tuple(reads), volume, product)
 
-    def molecular(self, run, read, lineage, seed):
-        rng = random_stream(seed, run, "protein-assay")
+    def molecular(self, plan, history, lineage, config):
+        read = next(r for r in history.reads if r.hour == config["clock_hours"]["early_read"])
+        rng = random_stream(config["seed"], plan.key, "protein-assay")
         # A measured correlate of stress, with its own assay clock and noise.
         value = max(0.0, 0.6 + 0.75 * read.stress + 0.22 * lineage.productivity_scale
                     + rng.gauss(0, 0.06))
@@ -150,12 +164,13 @@ class CoreInputs(FixtureInputs):
                         volume * settings["bolus_fraction"], settings["bolus_glucose_mmol_l"]),
             StreamEvent(stable_key("harvest", plan.key), plan.harvest_hour, "harvest"),
         ]
-        events.extend(StreamEvent(stable_key("sample", plan.key, h), h, "sample")
+        events.extend(StreamEvent(stable_key("sampling-event", plan.key, h), h, "sample")
                       for h in sorted(sample_hours) if h < plan.harvest_hour)
         qp_scale = lineage.productivity_scale * transfer_productivity(plan, config)
         trajectory = simulate(initial, self.kinetics, events, harvest_hour=plan.harvest_hour,
                               run_id=plan.key, seed=config["seed"],
-                              coupling=lambda _hour, _stock: Coupling(qp_scale=qp_scale))
+                              coupling=lambda _hour, _stock: Coupling(growth_scale=lineage.growth_scale,
+                                                                     qp_scale=qp_scale))
         reads = []
         for point in trajectory.points:
             if point.hour in (sample_hours | {plan.harvest_hour}) and point.hour <= plan.harvest_hour:
@@ -165,7 +180,59 @@ class CoreInputs(FixtureInputs):
                                          x.viable_billion / (x.viable_billion + x.dead_billion),
                                          point.stress))
         harvest = trajectory.harvest.transfer
-        return ProcessHistory(tuple(reads), harvest.volume_l, harvest.product_g)
+        return ProcessHistory(tuple(reads), harvest.volume_l, harvest.product_g, trajectory)
+
+
+class LinkedInputs(CoreInputs):
+    """Use #207 passage state and #208 protein assays on #205 sampling events."""
+
+    def __init__(self, config):
+        from scripts.linked_omics import MODALITIES, ObservationModel, feature_axes
+
+        super().__init__()
+        axes = feature_axes(dict.fromkeys(MODALITIES, 3))
+        self.model = ObservationModel(config["seed"], axes)
+        self.protein_column = axes["protein"].index("protein-stress")
+        self.lineage_config = config["lineage"]
+
+    def lineage(self, founder, seed):
+        from scripts.lineage_genetics import passage_states, plan_founder
+
+        index = int(founder.rsplit("-", 1)[1], 16)
+        options = self.lineage_config
+        plan = plan_founder(seed, index, options["retention_per_passage"])[0]
+        chain = passage_states(plan, options["passages"], options["copy_half_saturation"])
+        state = chain[-1]
+        return LineageState(
+            state.clone_id, state.lineage_id, state.founder_id, state.passage,
+            state.expression_capacity, host=state.host_id, construct=state.construct_id,
+            growth_scale=state.growth_scale, mean_copies=state.mean_copies,
+            expression_efficiency=state.expression_efficiency,
+            earlier_passages=tuple((n.lineage_id, n.passage) for n in chain[:-1]),
+        )
+
+    def molecular(self, plan, history, lineage, config):
+        from scripts.linked_omics import BELOW_LIMIT, METHODS, LineageInput, core_samples, rng_for
+
+        if history.trajectory is None:
+            raise ValueError("The #208 adapter requires #205 sampling events")
+        model_input = LineageInput(lineage.founder, lineage.clone, lineage.lineage,
+                                   lineage.mean_copies, lineage.expression_efficiency)
+        batches = "B-" + plan.campaign
+        results = self.model.observe(plan.key, model_input, core_samples(history.trajectory), batches)
+        read, observations = next((r, obs) for r, obs in results
+                                  if r.hour == config["clock_hours"]["early_read"])
+        values, states, limits, _ = observations["protein"]
+        lag = config["molecular"]["core_omics_protein_lag_hours"]
+        end = read.hour + lag
+        method = METHODS["protein"]
+        assay_id = f"protein-S-{read.event_id}"
+        if rng_for(config["seed"], "assay availability", assay_id).random() < 0.08:
+            return MolecularRead(read.hour, end, None, method=method)
+        i = self.protein_column
+        if states[i] == BELOW_LIMIT:
+            return MolecularRead(read.hour, end, None, float(limits[i]), method)
+        return MolecularRead(read.hour, end, float(values[i]), method=method)
 
 
 def validate_inputs(plan, lineage, history, molecular, clock):
@@ -187,6 +254,9 @@ def validate_inputs(plan, lineage, history, molecular, clock):
     if (molecular.sampled_at != clock["early_read"]
             or not math.isfinite(molecular.available_at)
             or molecular.available_at < molecular.sampled_at
+            or molecular.limit is not None
+            and (molecular.relative_abundance is not None or not math.isfinite(molecular.limit)
+                 or molecular.limit <= 0)
             or molecular.relative_abundance is not None
             and (not math.isfinite(molecular.relative_abundance) or molecular.relative_abundance < 0)):
         raise ValueError(f"{plan.key}: invalid molecular release")
@@ -207,7 +277,7 @@ def project(t, run_ids, origin, *, preparations=None):
         series.append(dict(run=sample["run"], sampled_at=sample["sampled_at"],
                            available_at=assay["available_at"], preparation=aliquot["preparation"],
                            method=assay["method"], feature=obs["feature"], value=obs["value"],
-                           state=obs["state"]))
+                           state=obs["state"], limit=obs["limit"]))
     events = [row for row in t["events"].values() if row["run"] in selected
               and row["available_at"] <= origin and (row["phase"] == "planned" or row["at"] <= origin)]
     return dict(runs={r: t["runs"][r] for r in sorted(selected)}, measurements=series, events=events)

@@ -51,8 +51,22 @@ against [#205 implementation `a6c993e`](https://github.com/lewiscelllabs/bioproc
 completed for all 144 runs. The [core-backed summary](../benchmarks/synthetic/quality-rca-transfer/core-summary.json)
 records h36 orthogonal glucose means of 4.26 and 0.18 mmol/L for on-time and
 delayed feed and a 0.0103 g/L corrective titer increase across two campaigns.
-Supply #207/#208 providers via the same interface when those implementations
-are available. Current clone and molecular values come from the local fixtures.
+The `linked` backend combines that simulator with [#207 passage states](https://github.com/lewiscelllabs/bioprocess-sq/commit/97ee2def144b6e3c20aa7835d5a402ef34ada57b)
+and the [#208 observation model](https://github.com/lewiscelllabs/bioprocess-sq/commit/b623881ced87bd36e6d5ac76ce81ba1e26beb9ab).
+With those modules available in the checkout, run:
+
+```sh
+python -m scripts.generate_quality_studies --backend linked --output /tmp/quality-rca-transfer-linked
+```
+
+The linked run creates 10 founder families and preserves their full passage
+chains through passage 30. Dosage and expression efficiency enter the #208
+model. Lineage capacity and growth scale enter the #205 simulator. The
+linked [summary](../benchmarks/synthetic/quality-rca-transfer/linked-summary.json)
+and plots come from that replay of 144 vessels. The h36 protein samples
+release at h70, so the h48 forecast projection contains none of those results.
+This tranche consumes one protein feature from #208's minimal axes. The bulk
+matrix exports remain with #208.
 
 The full entity export supports assembly. A forecast method receives the
 projected runner bundle only. Source outcomes enter as separate training
@@ -75,7 +89,7 @@ reproducible from its source and serves as a review example.
    reduced-evidence control tests the narrower RCA rubric refusal.
 2. Inspect the [transfer plots](../benchmarks/synthetic/quality-rca-transfer/plots/transfer.svg).
    Confirm that source and target sites have disjoint campaigns and clone/founder
-   families. Compare h48 eligible inputs with the separate h60 abort events and h72
+   families. Reserve administrative identifiers for joins and blocking. Compare h48 eligible inputs with the separate h60 abort events and h72
    terminal measurements. Plotted target values are pooled over completers.
    Site and lineage are co-held out and site is coupled to campaign in this
    fixture. The contrast characterizes distribution shift. It cannot identify

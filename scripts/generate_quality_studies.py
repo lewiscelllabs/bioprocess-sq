@@ -17,7 +17,7 @@ if not __package__:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from scripts.quality_study_inputs import (
-    CoreInputs, FixtureInputs, RunPlan, project, random_stream, stable_key, validate_inputs,
+    CoreInputs, FixtureInputs, LinkedInputs, RunPlan, project, random_stream, stable_key, validate_inputs,
 )
 from scripts.validate_multimodal_entities import validate_entities
 
@@ -91,14 +91,14 @@ def designs(config):
                 yield panel, campaign, site, founder, key, scale, late, artifact, abort
 
 
-def observe(t, sample, method, feature, value, hour, batch, preparation, nonce=""):
-    key = stable_key("read", sample, method, preparation, nonce)
-    aliquot = stable_key("aliquot", sample, preparation, nonce, method)
+def observe(t, sample, method, feature, value, hour, batch, preparation, *, limit=None):
+    key = stable_key("read", sample, method, preparation)
+    aliquot = stable_key("aliquot", sample, preparation, method)
     t["aliquots"][aliquot] = dict(sample=sample, preparation=preparation)
     t["assays"][key] = dict(aliquot=aliquot, modality=FEATURES[feature][0], method=method,
                             batch=batch, available_at=hour)
-    t["measurements"][key] = dict(assay=key, feature=feature, value=value,
-                                  state="not_measured" if value is None else "observed", limit=None)
+    state = "below_limit" if limit is not None else "not_measured" if value is None else "observed"
+    t["measurements"][key] = dict(assay=key, feature=feature, value=value, state=state, limit=limit)
     return key
 
 
@@ -109,21 +109,28 @@ def event(t, run, kind, at, release, phase="executed", volume=None):
     return key
 
 
+def add_lineage(t, lineage):
+    t["hosts"][lineage.host] = dict(background=f"synthetic-{lineage.host}")
+    t["constructs"][lineage.construct] = dict(product="surrogate-product", revision=lineage.construct)
+    parent = None
+    chain = ((lineage.founder, 0), *lineage.earlier_passages, (lineage.lineage, lineage.passage))
+    for node, passage in chain:
+        t["lineages"][node] = dict(host=lineage.host, parent=parent, passage=passage, bank=lineage.founder)
+        parent = node
+    t["clones"][lineage.clone] = dict(host=lineage.host, construct=lineage.construct, lineage=chain[1][0])
+
+
 def add_run(doc, reference, assignment, config, inputs):
     t = doc["tables"]
     panel, campaign, site, founder, run, scale, late, artifact, abort = assignment
     seed, c = config["seed"], config["clock_hours"]
     lineage = inputs.lineage(founder, seed)
-    t["lineages"][lineage.clone] = dict(host="cho", parent=None, passage=0, bank="founder-bank")
-    t["lineages"][lineage.lineage] = dict(host="cho", parent=lineage.clone,
-                                          passage=lineage.passage, bank="passage-bank")
-    t["clones"][lineage.clone] = dict(host="cho", construct="igg", lineage=lineage.clone)
+    add_lineage(t, lineage)
     feed = c["late_feed"] if late else c["planned_feed"]
     end = c["late_read"] if abort else c["harvest"]
     plan = RunPlan(run, site, scale, campaign, lineage.lineage, feed, end)
     history = inputs.process(plan, lineage, config)
-    first_post_feed = next(r for r in history.reads if r.hour == c["early_read"])
-    molecular = inputs.molecular(run, first_post_feed, lineage, seed)
+    molecular = inputs.molecular(plan, history, lineage, config)
     validate_inputs(plan, lineage, history, molecular, c)
     study = "SCALE" if panel == "transfer" else "RCA"
     t["studies"][study] = dict(protocol="quality-study-fixture", time_origin="inoculation", experimental_unit="run")
@@ -145,8 +152,13 @@ def add_run(doc, reference, assignment, config, inputs):
     for read in history.reads:
         sample = stable_key("sample", run, read.hour)
         at_harvest = not abort and read.hour == end
-        t["samples"][sample] = dict(run=run, event=harvest if at_harvest else None,
-                                     compartment="broth", sampled_at=read.hour)
+        if at_harvest:
+            anchor = harvest
+        else:
+            anchor = stable_key("sampling-event", run, int(read.hour))
+            t["events"][anchor] = dict(run=run, kind="sample", phase="executed", at=read.hour,
+                                        available_at=read.hour, volume_l=None)
+        t["samples"][sample] = dict(run=run, event=anchor, compartment="broth", sampled_at=read.hour)
         error = random_stream(seed, sample, "probe").uniform(-0.04, 0.04)
         independent = random_stream(seed, sample, "bench").uniform(-0.04, 0.04)
         bias = -2.0 if artifact and read.hour == c["early_read"] else 0
@@ -161,8 +173,8 @@ def add_run(doc, reference, assignment, config, inputs):
                 min(1, max(0, read.viability + cell_error / 3)),
                 read.hour + 1, campaign, "prompt")
         if read.hour == molecular.sampled_at:
-            observe(t, sample, "protein-panel", "stress_protein", molecular.relative_abundance,
-                    molecular.available_at, campaign, "prompt")
+            observe(t, sample, molecular.method, "stress_protein", molecular.relative_abundance,
+                    molecular.available_at, campaign, "cell-pellet", limit=molecular.limit)
     reference[run] = dict(followup_at=end, status="competing_abort" if abort else "scheduled_harvest")
     if not abort:
         add_product(t, reference[run], run, campaign, sample, history, config)
@@ -199,15 +211,14 @@ def build(config, inputs):
     doc = {k: v for k, v in load_yaml(PIN).items() if k in ("schema_version", "status", "catalog_pin")}
     doc.update(corpus_id="quality-rca-transfer", configuration="quality-study-fixture")
     t = doc["tables"] = {name: {} for name in load_yaml(DICTIONARY)["tables"]}
-    t["hosts"]["cho"] = dict(background="synthetic CHO background")
-    t["constructs"]["igg"] = dict(product="synthetic-igg", revision="abstract")
     t["features"].update({f: dict(modality=m, unit=u, datatype="number", representation="direct")
                           for f, (m, u) in FEATURES.items()})
     reference = {}
     founder_by_run = {}
     for assignment in designs(config):
         add_run(doc, reference, assignment, config, inputs)
-        founder_by_run[assignment[4]] = assignment[3]
+        run = assignment[4]
+        founder_by_run[run] = t["lineages"][t["runs"][run]["lineage"]]["bank"]
     errors = validate_entities(doc, load_yaml(DICTIONARY))
     if errors:
         raise ValueError("\n".join(errors))
@@ -248,7 +259,11 @@ def generate(output, config_file, backend):
     from scripts.quality_study_evidence import reference_manifest, report
 
     config = load_yaml(config_file)
-    doc, references, split = build(config, CoreInputs() if backend == "core" else FixtureInputs())
+    if backend == "linked":
+        inputs = LinkedInputs(config)
+    else:
+        inputs = CoreInputs() if backend == "core" else FixtureInputs()
+    doc, references, split = build(config, inputs)
     t = doc["tables"]
     clock = config["clock_hours"]
     write_json(output / "analyst" / "entities.json", doc)
@@ -281,7 +296,8 @@ def generate(output, config_file, backend):
             "benchmarks/evaluation/fixtures/rca-investigation/investigation.csv",
             "benchmarks/evaluation/fixtures/censored-forecast/runs.csv",
             *(["scripts/core_culture.py", "scripts/check_corpus_mechanisms.py",
-               "benchmarks/synthetic/mechanism-design/parameters.yaml"] if backend == "core" else []),
+               "benchmarks/synthetic/mechanism-design/parameters.yaml"] if backend != "fixture" else []),
+            *(["scripts/linked_omics.py", "scripts/lineage_genetics.py"] if backend == "linked" else []),
         )},
         "artifact_sha256": {name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in files},
         "scope": "tranche fixture, pending integrated qualification",
@@ -292,6 +308,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=SOURCE / "config.yaml")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--backend", choices=("fixture", "core"), default="fixture")
+    parser.add_argument("--backend", choices=("fixture", "core", "linked"), default="fixture")
     args = parser.parse_args()
     generate(args.output, args.config, args.backend)
