@@ -13,7 +13,8 @@ from explorer_disclosure import cleared_result, public_plan
 from explorer_messages import load_messages
 
 from benchmark_evidence import checksum, evidence
-from benchmark_qualification import load_frozen_qualification, load_qualification
+from benchmark_qualification import load_qualification
+from frozen_qualification import load_frozen_qualification
 from explorer_execution import projection as execution_projection
 
 PREVIEW_LIMIT = 100

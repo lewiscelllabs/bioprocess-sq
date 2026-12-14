@@ -16,7 +16,8 @@ import yaml
 from catalog_yaml import safe_load
 from explorer_disclosure import public_plan
 from generate_benchmark_index import RUNNERS, load_datasets, read_results
-from benchmark_qualification import QUALIFICATION_FILES, load_frozen_qualification, load_qualification
+from benchmark_qualification import QUALIFICATION_FILES, load_qualification
+from frozen_qualification import FROZEN_SUMMARY, load_frozen_qualification
 import review_preflight
 from sqi_comparison import instance_groups
 
@@ -29,7 +30,7 @@ COLLECTIONS = ("objectives", "domains", "patterns", "questions", "instances", "e
 REVIEW_STATUSES = ("pending", "reviewed", "deferred", "approved", "rejected")
 PAIRS = "review/pair_assessments.yaml"
 DATASETS = "benchmarks/datasets.yaml"
-BENCHMARK_FILES = {"scripts/benchmark_evidence.py", DATASETS} | QUALIFICATION_FILES
+BENCHMARK_FILES = {"scripts/benchmark_evidence.py", "scripts/frozen_qualification.py", FROZEN_SUMMARY, DATASETS} | QUALIFICATION_FILES
 for script, results in RUNNERS.values():
     BENCHMARK_FILES.update((script, results, str(Path(results).with_suffix(".evidence.json"))))
 

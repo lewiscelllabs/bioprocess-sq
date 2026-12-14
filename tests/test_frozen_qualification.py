@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from benchmark_qualification import FROZEN_SUMMARY, load_frozen_qualification
+from frozen_qualification import FROZEN_SUMMARY, load_frozen_qualification
 from frozen_portfolio import frozen_records
 
 

@@ -17,9 +17,7 @@ RECORDS = "benchmarks/qualifications.yaml"
 SCHEMA = "schemas/qualification.schema.json"
 ENTITIES = "benchmarks/synthetic/interface-v0/analyst/entities.yaml"
 FEED_ID = "stub-FEED"
-FROZEN_SUMMARY = "benchmarks/synthetic/assembly/qualification-summary.json"
-FROZEN_SUMMARY_SHA = "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862"
-QUALIFICATION_FILES = {FROZEN_SUMMARY, RECORDS, SCHEMA, ENTITIES, "scripts/benchmark_qualification.py",
+QUALIFICATION_FILES = {RECORDS, SCHEMA, ENTITIES, "scripts/benchmark_qualification.py",
                        "scripts/qualification_diagnostics.py"}
 
 
@@ -32,30 +30,6 @@ def scientific_hash(record):
     payload = {key: value for key, value in record.items() if key not in {"review_status", "evaluation"}}
     return sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
-
-
-def load_frozen_qualification(root, questions):
-    """Read only the reviewed aggregate. Keep historic checkouts optional."""
-    path = root / FROZEN_SUMMARY
-    if not path.is_file():
-        return None
-    with path.open("rb") as stream:
-        raw = stream.read(32 * 1024 + 1)
-    if sha256(raw).hexdigest() != FROZEN_SUMMARY_SHA:
-        raise ValueError("Unrecognized frozen qualification projection")
-    summary = json.loads(raw)
-    instances = {instance["id"]: instance for sq in questions for instance in sq["instances"]}
-    contexts = []
-    for row in summary["contexts"]:
-        instance = instances.get(row["sqi"], {})
-        evaluation = instance.get("evaluation") or {}
-        current = (scientific_hash(instance) == row["sqi_sha256"]
-                   and scientific_hash(evaluation) == row["evaluation_sha256"])
-        contexts.append({**row, "evidence_status": "current"} if current else {
-            "sqi": row["sqi"], "evaluation": row["evaluation"], "context": row["context"],
-            "evidence_status": "stale",
-        })
-    return {**summary, "contexts": contexts}
 
 def feed_observations(document):
     """Explicit adapter for the provisional #212 analyst stub."""
