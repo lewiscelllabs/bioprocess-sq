@@ -243,3 +243,5 @@ Pages project path and revision-pinned links.
 ### Hosted scientific review
 
 On GitHub Pages, open **Scientific Review** and click **Load catalog** to open the public SQ and SQI queue across all dispositions for the deployed commit. Select your decisions with **Submit for review**, then create the prefilled GitHub issue. An Action validates the decisions and posts the pull request link or validation feedback. See the [review workflow and repository setup](../docs/catalog-review.md#review-the-current-catalog-on-github-pages).
+
+Open **Media formulation and feeding studies** or use `#benchmark-media-feeding` to view development-block plots for factorial, dose, fixed-total mixture and matched-feed timing cohorts. The [study guide](../docs/media-feeding.md) describes the controls, fixture and confirmation boundary.

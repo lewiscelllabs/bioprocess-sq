@@ -182,3 +182,64 @@ function mountPrototype(catalog, {element, link, fields, disclosure}) {
     prototypePlots(panel, plots, element);
     return reveal;
 }
+
+// Development aggregates for a standalone tranche preview.
+function mountMediaFeeding(view, element) {
+    if (!view) return;
+    const panel = document.getElementById("benchmark-media-feeding");
+    panel.hidden = false;
+    element("p", panel, message("media-feeding.scope"));
+    const grid = element("div", panel);
+    grid.className = "prototype-plots";
+    const colors = ["#006d64", "#a44819"];
+    const plots = [
+        ["factorial", message("media-feeding.factorial"), message("media-feeding.factorial-axis")],
+        ["dose", message("media-feeding.dose"), message("media-feeding.dose-axis")],
+        ["mixture", message("media-feeding.mixture"), message("media-feeding.mixture-axis")],
+        ["schedule", message("media-feeding.schedule"), message("media-feeding.schedule-axis")],
+    ];
+    for (const [key, title, caption] of plots) {
+        const figure = element("figure", grid);
+        element("strong", figure, title);
+        const series = key === "schedule" ? view[key] : [view[key]];
+        const points = series.flat();
+        const xMax = Math.max(...points.map(([x]) => x));
+        const yMax = Math.max(...points.map(([, y]) => y)) * 1.08 || 1;
+        const xPos = x => 56 + x * 252 / (xMax || 1);
+        const yPos = y => 134 - y * 117 / yMax;
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 340 164");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", title + ". " + caption);
+        figure.append(svg);
+        function draw(tag, attributes, value) {
+            const node = document.createElementNS(svg.namespaceURI, tag);
+            for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
+            if (value !== undefined) node.textContent = value;
+            svg.append(node);
+        }
+        for (let i = 0; i < 5; i++) {
+            const y = i * yMax / 4;
+            draw("line", {x1: 54, x2: 316, y1: yPos(y), y2: yPos(y), stroke: "#d2dfdc"});
+            draw("text", {x: 48, y: yPos(y) + 4, "text-anchor": "end", "font-size": 10},
+                 Number(y.toPrecision(3)));
+        }
+        const labels = key === "factorial" ? ["A×X", "A×Y", "B×X", "B×Y"] : [];
+        const ticks = key === "schedule" ? [0, 24, 48, 72] :
+            [...new Set(points.map(([x]) => x))].sort((a, b) => a - b);
+        for (const x of ticks.filter((_, index) => key !== "mixture" || index % 2 === 0)) {
+            draw("text", {x: xPos(x), y: 151, "text-anchor": "middle", "font-size": 10}, labels[x] ?? x);
+        }
+        series.forEach((group, index) => {
+            if (key === "dose" || key === "schedule") {
+                draw("polyline", {
+                    points: group.map(([x, y]) => xPos(x) + "," + yPos(y)).join(" "),
+                    fill: "none", stroke: colors[index], "stroke-width": 2,
+                    "stroke-dasharray": index ? "5 3" : "none",
+                });
+            }
+            group.forEach(([x, y]) => draw("circle", {cx: xPos(x), cy: yPos(y), r: 3, fill: colors[index]}));
+        });
+        element("figcaption", figure, caption);
+    }
+}
