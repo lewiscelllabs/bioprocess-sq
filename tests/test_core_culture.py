@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from core_culture import Coupling, Inventory, Kinetics, StreamEvent, seeded_rng, simulate
 from core_culture_reference import observations
+from corpus_tranches import validate_core_references
 from explorer_core_culture import build_core_culture_review
 from generate_core_culture import CONFIG, generate, read_yaml, write_fixture
 from validate_multimodal_entities import available_assays
@@ -107,6 +108,22 @@ class CoreFixtureTests(unittest.TestCase):
             self.assertTrue(all(x >= 0 for point in run["points"] for x in point["inventory"].values()))
             self.assertTrue(any(step["lactate_change_mmol"] < 0 for step in run["steps"]))
             self.assertTrue(any(step["lactate_change_mmol"] > 0 for step in run["steps"]))
+
+    def test_reference_claims_are_bounded_and_basis_is_separate(self):
+        refs = self.data["oracle/references.json"]
+        validate_core_references(refs)
+        reference = refs["references"][0]
+        self.assertEqual(reference["properties"]["reference_correctness"]["status"], "partially_supported")
+        self.assertEqual(reference["properties"]["computational_independence"]["status"], "supported")
+        altered = json.loads(json.dumps(refs))
+        prop = altered["references"][0]["properties"]["reference_correctness"]
+        prop["basis"] = prop["evidence"]
+        with self.assertRaisesRegex(ValueError, "basis repeats"):
+            validate_core_references(altered)
+        altered = json.loads(json.dumps(refs))
+        altered["references"][0]["corroboration"][0]["kind"] = "independent_corroboration"
+        with self.assertRaisesRegex(ValueError, "single primary readback"):
+            validate_core_references(altered)
 
     def test_observed_estimands_use_recorded_values(self):
         estimands = self.data["oracle/observed-estimands.json"]

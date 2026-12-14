@@ -85,6 +85,39 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
         });
     }
 
+    const assembly = corpus.assembly;
+    if (assembly && ["assembly-smoke", "frozen-v1"].includes(assembly.status)) {
+        const integrated = assembly.status === "frozen-v1";
+        const summary = element("section", panel);
+        element("h3", summary, integrated ? message("corpus.assembly-integrated") :
+            message("corpus.assembly-title"));
+        element("p", summary, formatMessage("corpus.assembly-scope", {
+            studies: assembly.counts.studies, runs: assembly.counts.runs,
+            pairs: assembly.catalog_pin.evaluations, pending: assembly.coverage.generation.pending,
+            unsupported: assembly.coverage.generation.unsupported,
+        }));
+        if (integrated) element("p", summary, formatMessage("corpus.assembly-generated", {
+            count: assembly.coverage.generated_contexts,
+        }));
+        const columns = [message("corpus.assembly-view"), message("corpus.assembly-reported"),
+            message("corpus.assembly-censored"), message("corpus.assembly-released")];
+        const grid = table(summary, formatMessage("corpus.assembly-cutoff", {hours: assembly.cutoff_hours}),
+            columns, assembly.views.map(view => [view.id, view.observations.observed || 0,
+                view.observations.below_limit || 0, view.released_by_cutoff]));
+        assembly.views.forEach((view, i) => {
+            const total = Object.values(view.observations).reduce((a, b) => a + b, 0);
+            const meter = element("meter", grid.rows[i + 1].lastElementChild);
+            meter.max = Math.max(total, 1);
+            meter.value = view.released_by_cutoff;
+            meter.setAttribute("aria-label", formatMessage("corpus.assembly-meter", {
+                view: view.id, released: view.released_by_cutoff, total,
+            }));
+        });
+        if (assembly.matrix_shapes.length) table(summary, message("corpus.assembly-matrices"),
+            [message("corpus.assembly-modality"), message("corpus.assembly-assays"), message("corpus.assembly-features")],
+            assembly.matrix_shapes.map(matrix => [matrix.modality, matrix.assays, matrix.features]));
+    }
+
     const qualification = {
         pending: message("corpus.pending"), provisional: message("corpus.provisional"),
         qualified: message("corpus.qualified"), limited: message("corpus.limited"),

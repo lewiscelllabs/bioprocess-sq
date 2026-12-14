@@ -15,6 +15,35 @@ PILOT = "722cd85a43c190a1d5ab54ef81e25770edbcbac7"
 DIRECTORY = Path("benchmarks/synthetic/interface-v0")
 MAX_BYTES = 32 * 1024
 MAX_ROWS = 25
+ASSEMBLY_SUMMARY = Path("benchmarks/synthetic/assembly/explorer-summary.json")
+# This allowlist covers aggregate smoke output. It grants no access to the
+# local assembly manifest, which contains controlled paths and provenance.
+ASSEMBLY_SUMMARY_SHA = "0fa4e25a45340b0158a1b998df0fd955ee814e8ab2778b385a8e18e48cfe6e62"
+
+
+INTEGRATED_REVIEW_SHA = "13825ca91123decb8045a19abeac7e198f50ed24fef0b51c9c76d04b263f4702"
+
+
+def integrated_assembly_review(path, pin):
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES or sha256(raw).hexdigest() != INTEGRATED_REVIEW_SHA:
+        raise ValueError("Unrecognized integrated assembly review projection")
+    summary = json.loads(raw)
+    if summary["catalog_pin"] != pin:
+        raise ValueError("Integrated assembly review uses a different V1 catalog pin")
+    return summary
+
+
+def assembly_summary(root, pin):
+    path = root / ASSEMBLY_SUMMARY
+    if not path.is_file() or path.stat().st_size > MAX_BYTES:
+        return None
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != ASSEMBLY_SUMMARY_SHA:
+        return None
+    summary = json.loads(raw)
+    return summary if summary["catalog_pin"] == pin else None
 
 
 def scientific(record):
@@ -137,7 +166,8 @@ def build_corpus(root, catalog):
         sources[name] = safe_load(source)
     entities = sources["entities"]["entities"]
     rows = contexts(sources["evaluation_templates"], entities, frozen, live, mismatches)
-    result.update(preview=study_preview(entities), contexts=rows, coverage=coverage(rows))
+    result.update(preview=study_preview(entities), contexts=rows, coverage=coverage(rows),
+                  assembly=assembly_summary(root, pin))
     if len(json.dumps(result, allow_nan=False).encode()) > MAX_BYTES:
         raise ValueError("Public study projection exceeds 32 KiB")
     return result

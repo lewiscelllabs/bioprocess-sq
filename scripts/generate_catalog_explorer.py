@@ -18,7 +18,7 @@ from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
 from explorer_core_culture import build_core_culture_review
-from explorer_corpus import build_corpus, compare_portfolio
+from explorer_corpus import build_corpus, compare_portfolio, integrated_assembly_review
 from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
 from explorer_media_feeding import build_media_feeding
@@ -179,6 +179,8 @@ def main():
     parser.add_argument("--linked-omics-preview", choices=("fixture", "core", "joint"), nargs="?", const="fixture",
                         help="Show the bounded synthetic omics development review")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
+    parser.add_argument("--assembly-review", type=Path, metavar="ASSEMBLY_SUMMARY",
+                        help="Add the verified integrated assembly summary to an offline review build")
     parser.add_argument("--core-culture-review", type=Path, metavar="ANALYST_ENTITIES",
                         help="Add the core culture summaries to an offline review build")
     parser.add_argument("--quality-review", type=Path, metavar="PLOTS_DIRECTORY",
@@ -195,8 +197,9 @@ def main():
     parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
-        if args.core_culture_review and (args.hosted_review or args.catalog_source_base):
-            raise ValueError("Core culture review requires an offline build")
+        if (args.core_culture_review or args.assembly_review) and (args.hosted_review or args.catalog_source_base):
+            label = "Core culture" if args.core_culture_review else "Integrated assembly"
+            raise ValueError(f"{label} review requires an offline build")
         if args.quality_review and (args.hosted_review or args.catalog_source_base):
             raise ValueError("Quality study review requires an offline build")
         if args.review_intake_repo and (
@@ -243,7 +246,10 @@ def main():
                 if args.write_semantic_index:
                     args.write_semantic_index.write_text(json.dumps(semantic, separators=(",", ":")) + "\n",
                                                         encoding="utf-8")
-        index["benchmark"]["corpus"] = build_corpus(ROOT, index)
+        corpus = build_corpus(ROOT, index)
+        if args.assembly_review:
+            corpus["assembly"] = integrated_assembly_review(args.assembly_review, corpus["pin"])
+        index["benchmark"]["corpus"] = corpus
         index["benchmark"]["prototype"] = build_prototype(ROOT, index)
         if args.linked_omics_preview:
             if args.hosted_review or args.catalog_source_base:

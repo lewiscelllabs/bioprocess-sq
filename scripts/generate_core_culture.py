@@ -156,15 +156,30 @@ def reference_manifest(doc, values):
     references = []
     for sqi, (_, field, unit, statement) in MAPPINGS.items():
         scenarios = {
-            "reference_correctness": "Joined assay, sample clock and linked harvest, with complete daily readback.",
-            "computational_independence": "Decimal readback uses final observations and no simulator or method output.",
-            "estimand_identifiability": "The complete daily grid and unique harvest determine the observed estimand.",
+            "reference_correctness": (
+                "Observed-profile calculation checked within this synthetic fixture.",
+                "The Decimal readback joins each assay through its sample and checks the complete daily clock "
+                "and a unique linked harvest. This is the primary reference calculation.",
+                "partially_supported",
+            ),
+            "computational_independence": (
+                "The reference is computed separately from the evaluated method.",
+                "The Decimal readback uses the serialized observations without simulator internals "
+                "or method predictions.",
+                "supported",
+            ),
+            "estimand_identifiability": (
+                "The sampling design determines this observed summary.",
+                "The complete six-point daily grid and unique linked harvest determine the recorded-data "
+                "estimand, with no extrapolation to latent trajectories.",
+                "supported",
+            ),
         }
         properties = {
-            name: dict(status="supported", basis=evidence, evidence=evidence,
+            name: dict(status=status, basis=basis, evidence=evidence,
                        assumptions=["Observed-data estimand under the documented complete sampling design."],
                        uncertainty="No sampling uncertainty for the recorded profile; assay error remains.")
-            for name, evidence in scenarios.items()
+            for name, (basis, evidence, status) in scenarios.items()
         }
         references.append(dict(
             id=f"REF-core-{sqi.lower()}", family=family["id"], instances=[sqi],
@@ -176,9 +191,9 @@ def reference_manifest(doc, values):
                                          shares_generating_equations=False,
                                          note="Readback joins serialized observations and performs arithmetic "
                                               "on the observed profile without using dynamic equations."),
-            corroboration=[dict(kind="independent_corroboration", shares_generating_equations=False,
-                                statement="Decimal calculation directly on the sampled observations.",
-                                limits="Corroborates the observed estimand within this profile only.")],
+            corroboration=[dict(kind="mathematical_consistency_check", shares_generating_equations=False,
+                                statement="Observed-profile arithmetic and join checks accompany primary readback.",
+                                limits="Same serialized observations and primary readback route. No independent determination.")],
             numerical_uncertainty=dict(magnitude=max(ulp(row[field]) for row in values.values()),
                                        units=unit, method="One binary64 ULP after decimal readback."),
             split=dict(kind="none", group_by=None, leakage_controls=["none_required"]),

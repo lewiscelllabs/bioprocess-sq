@@ -1,0 +1,28 @@
+version: 0.1.0
+id: v1-corpus-freeze
+design_commit: e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40
+seed: 206
+views:
+  reference-complete:
+    version: 0.1.0
+    rules: []
+    pathway_cuts: {}
+  delayed-core-metabolites:
+    version: 0.1.0
+    rules:
+      - {id: delayed-core-results, select: {study: core-FEED, modality: metabolite}, operation: release_delay, amount: 12}
+    pathway_cuts: {}
+  reduced-omics:
+    version: 0.1.0
+    rules:
+      - {id: withhold-protein-panel, select: {study: omics-OMICS, modality: protein}, operation: omit_assay}
+      - {id: delay-rna, select: {study: omics-OMICS, modality: rna}, operation: release_delay, amount: 12}
+      - {id: thin-metabolites, select: {study: omics-OMICS, modality: metabolite}, operation: thin_sampling, amount: 0.1}
+    pathway_cuts: {}
+  stressed-core-measurements:
+    version: 0.1.0
+    rules:
+      - {id: core-read-noise, select: {feature: core-glucose}, operation: relative_noise, amount: 0.03}
+      - {id: core-batch-drift, select: {feature: core-glucose}, operation: drift_per_hour, amount: 0.0005}
+      - {id: core-low-limit, select: {feature: core-glucose}, operation: below_limit, amount: 0.1}
+    pathway_cuts: {}
