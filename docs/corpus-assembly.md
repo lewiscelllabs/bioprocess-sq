@@ -2,15 +2,29 @@
 
 [#210](https://github.com/lewiscelllabs/bioprocess-sq/issues/210) produces the single corpus freeze for [#199 qualification](https://github.com/lewiscelllabs/bioprocess-sq/issues/199) and [#211 execution](https://github.com/lewiscelllabs/bioprocess-sq/issues/211), under the [accepted v0.6.0 design](https://github.com/lewiscelllabs/bioprocess-sq/blob/e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40/docs/design-review-v1/manifest.yaml). The [freeze receipt](../benchmarks/synthetic/assembly/freeze-receipt.json) pins the generator commit, exact manifest and coverage digests, toolchain, and measured resource costs. Its source commit is where downstream consumers regenerate the local bundle.
 
-## Reproduce and verify
+## Independent handoff for #199 and #211
 
-Check out the generator revision in the receipt and install the recorded Python and numeric dependencies. Generate into an empty destination, then verify against the full manifest digest in the receipt.
+Both tickets regenerate the same bundle from the immutable generator commit and verify it against the checked-in receipt. Each operator can do this from a separate checkout and output directory. Repository access and the matching runtime are sufficient.
+
+The exact manifest indexes controlled oracle and runner files and records their individual sizes and checksums. Keep it beside those files in operator-controlled storage. The checked-in receipt carries the manifest digest, source revisions, toolchain, and aggregate evidence needed to identify the freeze. Pass an allowed analyst view to evaluated methods. Keep the manifest, runner, oracle and raw replay workspace on the operator side. The synthetic source is reproducible by design, so this boundary applies to the evaluation workflow.
+
+### Reproduce and verify
+
+Use Linux x86-64 with Python 3.12.16 and zlib runtime 1.4 for exact regeneration. The freeze used NumPy 2.3.5, Matplotlib 3.10.8 with FreeType 2.6.1, PyYAML 6.0.3 and threadpoolctl 3.6.0. The verification environment also used jsonschema 4.26.0 and referencing 0.37.0. Start in a private scratch directory. Use fresh paths if either example path already exists.
 
 ```sh
-python scripts/assemble_corpus.py --freeze /tmp/v1-corpus
-python scripts/assemble_corpus.py /tmp/v1-corpus --verify <manifest-sha256>
-python -m unittest tests.test_corpus_assembly
+umask 077
+git clone --no-local https://github.com/lewiscelllabs/bioprocess-sq.git /tmp/bioprocess-210-consumer-clean
+cd /tmp/bioprocess-210-consumer-clean
+git -c advice.detachedHead=false checkout --detach 91e70c24071ef6e3a910bb7de5a650929426c605
+test -z "$(git status --porcelain)"
+python scripts/assemble_corpus.py --freeze /tmp/bioprocess-210-consumer-clean-bundle
+python scripts/assemble_corpus.py /tmp/bioprocess-210-consumer-clean-bundle \
+  --verify 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee
+test -z "$(git status --porcelain)"
 ```
+
+The verifier prints `Verified V1 freeze` after validating the exact manifest digest and all 72 payloads. Use `runner/coverage.json` and `runner/tasks.json` from that verified bundle for downstream review and execution setup. In both tickets, cite the manifest SHA-256 from the receipt and use it to reject a different generated bundle. If exact regeneration fails on another runtime, compare the environment with the receipt or use an operator-supplied verified bundle through private access.
 
 `freeze-manifest.json` and its detached checksum identify the corpus. Each gzip shard has a compressed SHA-256 and a separate SHA-256, byte count and row count over its ordered, uncompressed canonical JSONL. Verification checks both by default. The `--portable` option accepts recompressed shards when their uncompressed bytes exactly match the pinned manifest, and still requires the same manifest and exact checksums for all uncompressed files. It does not claim that different numerical runtimes regenerate identical values. Resource telemetry in `resources.json` is observational and outside identity. The contract-only command with no `--freeze` flag exercises the small #201 and #232 fixtures and emits a candidate.
 
