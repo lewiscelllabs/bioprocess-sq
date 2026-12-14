@@ -25,7 +25,12 @@ async function inspect(page, url, hosted) {
     assert.equal(corpus.pin.commit, pin);
     const panel = page.locator("#benchmark-corpus");
     assert(await panel.evaluate(node => node.open));
-    assert.equal(await panel.locator("tbody tr").count(), corpus.preview.rows.length);
+    assert.equal(await panel.locator("table").first().locator("tbody tr").count(), corpus.preview.rows.length);
+    const assembly = panel.locator("section").filter({hasText: "Corpus assembly smoke test"});
+    assert(await assembly.isVisible());
+    assert.deepEqual(await assembly.locator("meter").evaluateAll(meters => meters.map(m => m.value)), [7, 5, 7]);
+    assert.match(await assembly.innerText(), /283 await generated contexts and 3 are unsupported/);
+    assert.equal(await assembly.locator("table").last().locator("tbody tr").count(), 3);
     assert.equal(await panel.locator(".corpus-time").count(), corpus.preview.rows.length);
     assert(await panel.getByText("Delayed result").isVisible());
     assert.equal(await panel.locator('a[href*="/' + pin + '/catalog/questions.yaml"]').count(), 1);

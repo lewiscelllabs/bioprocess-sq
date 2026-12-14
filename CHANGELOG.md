@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add a deterministic V1 corpus assembly smoke candidate, observation views and aggregate Explorer summary while the production tranche reviews are pending (#210).
 - Move maintained benchmark and review artifacts to [stable paths](docs/stable-artifact-paths.md), preserving the accepted design revision and reviewed pilot evidence (#238).
 - Support portable replay of the frozen M3 execution pilot and distinguish build-runtime differences, stale inputs and unverified artifacts in Benchmark Explorer (#231).
 - Reconcile the [V1 design acceptance package](https://github.com/lewiscelllabs/bioprocess-sq/blob/e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40/docs/design-review-v1/README.md) with the independently verified #241 merge for #228. The maintainer accepted design v0.6.0 under #55.

@@ -1,0 +1,26 @@
+version: 0.1.0
+id: corpus-assembly-smoke
+design_commit: e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40
+seed: 210
+views:
+  reference-complete:
+    version: 0.1.0
+    rules: []
+    pathway_cuts: {}
+  reduced:
+    version: 0.1.0
+    rules:
+      - {id: no-protein, select: {modality: protein}, operation: omit_assay}
+      - {id: thinning, select: {study: FEED, modality: metabolite}, operation: thin_sampling, amount: 0.25}
+      - {id: later-cell-counts, select: {method: counting}, operation: release_delay, amount: 12}
+    pathway_cuts:
+      PW-harvest-titer: product-mass
+  measurement-stress:
+    version: 0.1.0
+    rules:
+      - {id: met-noise, select: {feature: lactate}, operation: relative_noise, amount: 0.03}
+      - {id: met-batch, select: {feature: lactate}, operation: batch_bias, amount: 0.05}
+      - {id: met-site, select: {feature: lactate}, operation: site_bias, amount: 0.02}
+      - {id: met-drift, select: {feature: lactate}, operation: drift_per_hour, amount: 0.001}
+      - {id: met-limit, select: {feature: lactate}, operation: below_limit, amount: 2.5}
+    pathway_cuts: {}

@@ -465,6 +465,24 @@ corpus:
   mismatch: This record is missing, superseded or different in the current catalog. Live links are disabled.
   revised: The current evaluation has changed. This context retains its historical plan.
   unknown-context: This context is unavailable in this revision.
+  assembly-title: Corpus assembly smoke test
+  assembly-scope:
+    text: 'The fixtures contain {studies} studies and {runs} runs. Among {pairs} pinned SQI/EVAL pairs, {pending} await generated contexts and {unsupported} are unsupported by design.'
+    parameters: {studies: number, runs: number, pairs: number, pending: number, unsupported: number}
+  assembly-cutoff:
+    text: 'Observation availability at hour {hours}'
+    parameters: {hours: number}
+  assembly-meter:
+    text: '{view}: {released} of {total} retained observations released by cutoff'
+    parameters: {view: text, released: number, total: number}
+  assembly-view: View
+  assembly-reported: Observed
+  assembly-censored: Below detection limit
+  assembly-released: Available at cutoff
+  assembly-matrices: Matrix dimensions
+  assembly-modality: Modality
+  assembly-assays: Assays
+  assembly-features: Features
 evaluation:
   evaluation-plan: Evaluation plan
   evaluation-plans: Evaluation plans
