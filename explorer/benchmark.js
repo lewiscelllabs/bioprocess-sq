@@ -927,6 +927,7 @@ function mountBenchmarks(catalog) {
     function refresh() { limit = 12; update(); }
     function reveal(fragment) {
         if (lineagePreview?.id === fragment) {
+            clearLinkedRecord();
             lineagePreview.open = true;
             return lineagePreview;
         }
