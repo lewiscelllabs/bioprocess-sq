@@ -173,7 +173,7 @@ def main():
     parser.add_argument("--output", type=Path, default=SOURCES / "index.html")
     parser.add_argument("--catalog-source-base",
                         help="Base URL for links to the hosted catalog YAML files")
-    parser.add_argument("--linked-omics-preview", choices=("fixture", "core"), nargs="?", const="fixture",
+    parser.add_argument("--linked-omics-preview", choices=("fixture", "core", "joint"), nargs="?", const="fixture",
                         help="Show the bounded synthetic omics development review")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
     parser.add_argument("--hosted-review", action="store_true",
@@ -230,7 +230,11 @@ def main():
         if args.linked_omics_preview:
             if args.hosted_review or args.catalog_source_base:
                 raise ValueError("Linked omics preview is for offline development review")
-            name = "core-explorer-summary.json" if args.linked_omics_preview == "core" else "explorer-summary.json"
+            name = {
+                "fixture": "explorer-summary.json",
+                "core": "core-explorer-summary.json",
+                "joint": "joint-explorer-summary.json",
+            }[args.linked_omics_preview]
             path = ROOT / "benchmarks/synthetic/linked-omics" / name
             attrs = path.read_bytes()
             if len(attrs) > 32768:

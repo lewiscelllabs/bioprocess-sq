@@ -2,6 +2,7 @@ benchmark:
   omics-title: Linked omics development fixture
   omics-scope: Training campaigns only. A vessel is the independent unit. Correlations use paired assay observations and include repeated samples.
   omics-core: "#205 process revision"
+  omics-lineage: "#207 lineage revision"
   omics-runs: Independent vessels
   omics-triplets: Samples with observations in all three modalities
   omics-matrices: Training matrix distributions

@@ -13,7 +13,7 @@ import yaml
 from scripts.generate_linked_omics import (
     CONFIG, DESIGN, ROOT, RunInput, fixture, generate, partitions, registered_titer,
 )
-from scripts.linked_omics import OBSERVED, ObservationModel, feature_axes
+from scripts.linked_omics import LineageInput, OBSERVED, ObservationModel, feature_axes
 from scripts.validate_multimodal_entities import assay_sample, available_assays, validate_entities
 
 
@@ -119,6 +119,19 @@ class LinkedOmicsTest(unittest.TestCase):
         new_lineage = replace(run.lineage, copy_number=run.lineage.copy_number * 100)
         more_dosage = list(model.observe(run.id, new_lineage, run.samples, "batch"))
         self.assertNotEqual(base[0][1]["rna"][0][0], more_dosage[0][1]["rna"][0][0])
+
+    def test_actual_lineage_interface_uses_mixture_capacity(self):
+        run = self.runs[0]
+        model = ObservationModel(self.config["seed"], feature_axes(self.profile["features"]))
+        state = Record(founder_id="F", clone_id="CL", lineage_id="L", mean_copies=2,
+                       expression_efficiency=0.9, expression_capacity=0.62)
+        first = LineageInput.from_state(state)
+        state.expression_capacity = 0.12
+        second = LineageInput.from_state(state)
+        self.assertEqual(first.copy_number, second.copy_number)
+        rna = [next(model.observe(run.id, lineage, run.samples, "batch"))[1]["rna"][0][0]
+               for lineage in (first, second)]
+        self.assertGreater(rna[0], rna[1])
 
     def test_core_adapter_uses_pre_withdrawal_amounts(self):
         run = self.runs[0]

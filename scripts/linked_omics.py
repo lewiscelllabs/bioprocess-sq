@@ -27,6 +27,12 @@ class LineageInput:
     lineage: str
     copy_number: float
     expression_efficiency: float
+    expression_capacity: float | None = None
+
+    @classmethod
+    def from_state(cls, state):
+        return cls(state.founder_id, state.clone_id, state.lineage_id, state.mean_copies,
+                   state.expression_efficiency, state.expression_capacity)
 
 
 @dataclass(frozen=True)
@@ -82,7 +88,12 @@ class ObservationModel:
             raise ValueError("Invalid lineage dosage or expression efficiency")
         clone_shift = rng_for(self.seed, "clone", lineage.clone).normal(0, 0.18)
         dosage = lineage.copy_number / (2 + lineage.copy_number)
-        expression = math.log1p(2 * dosage * lineage.expression_efficiency) + clone_shift
+        capacity = lineage.expression_capacity
+        if capacity is None:
+            capacity = dosage * lineage.expression_efficiency
+        if not math.isfinite(capacity) or capacity < 0:
+            raise ValueError("Invalid population expression capacity")
+        expression = math.log1p(2 * capacity) + clone_shift
         previous_rna = np.array([expression, 0.0, 0.0])
         protein = previous_rna.copy()
         previous_hour = 0

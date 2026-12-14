@@ -83,7 +83,8 @@ jobs:
         run: |
           python scripts/generate_catalog_explorer.py --lexical-only --linked-omics-preview --output /tmp/catalog-explorer/omics.html
           python scripts/generate_catalog_explorer.py --lexical-only --linked-omics-preview core --output /tmp/catalog-explorer/omics-core.html
-          node tests/linked_omics_browser.cjs /tmp/catalog-explorer/omics.html /tmp/catalog-explorer/index.html /tmp/catalog-explorer/omics-core.html
+          python scripts/generate_catalog_explorer.py --lexical-only --linked-omics-preview joint --output /tmp/catalog-explorer/omics-joint.html
+          node tests/linked_omics_browser.cjs /tmp/catalog-explorer/omics.html /tmp/catalog-explorer/index.html /tmp/catalog-explorer/omics-core.html /tmp/catalog-explorer/omics-joint.html
       - name: Test scientific review workspace
         run: |
           python scripts/generate_review_packets.py review/example-review-manifest.yaml --preflight > /tmp/catalog-explorer/review.json

@@ -168,7 +168,7 @@ def output_json(path, doc):
     path.write_text(json.dumps(doc, sort_keys=True, allow_nan=False, indent=2) + "\n")
 
 
-def linkage(runs, axes, config, dictionary, register):
+def linkage(runs, axes, config, dictionary, register, lineage_tables):
     tables = {name: {} for name in dictionary["tables"]}
     doc = {key: register[key] for key in ("schema_version", "catalog_pin")}
     doc.update(status="provisional-design", corpus_id="linked-omics", configuration="linked-omics",
@@ -176,8 +176,12 @@ def linkage(runs, axes, config, dictionary, register):
     tables["studies"]["OMICS"] = dict(protocol="linked-omics", time_origin="inoculation",
                                      experimental_unit="vessel")
     tables["cohorts"]["CO-OMICS"] = dict(study="OMICS", label="Linked bulk omics time course")
-    tables["hosts"]["HOST"] = dict(background="abstract-mammalian")
-    tables["constructs"]["CONSTRUCT"] = dict(product="mock-product", revision="abstract")
+    if lineage_tables is None:
+        tables["hosts"]["HOST"] = dict(background="abstract-mammalian")
+        tables["constructs"]["CONSTRUCT"] = dict(product="mock-product", revision="abstract")
+    else:
+        for name in ("hosts", "constructs", "clones", "lineages"):
+            tables[name] = lineage_tables[name]
     for arm in sorted({run.arm for run in runs}):
         tables["arms"][arm] = dict(cohort="CO-OMICS", assignment=f"schedule-{arm}")
     for name, axis in axes.items():
@@ -194,10 +198,11 @@ def linkage(runs, axes, config, dictionary, register):
                                        representation=representation)
     for run in runs:
         state = run.lineage
-        tables["lineages"][state.founder] = dict(host="HOST", parent=None, passage=0, bank="founder")
-        tables["lineages"][state.lineage] = dict(host="HOST", parent=state.founder,
-                                                 passage=run.passage, bank="working")
-        tables["clones"][state.clone] = dict(host="HOST", construct="CONSTRUCT", lineage=state.founder)
+        if lineage_tables is None:
+            tables["lineages"][state.founder] = dict(host="HOST", parent=None, passage=0, bank="founder")
+            tables["lineages"][state.lineage] = dict(host="HOST", parent=state.founder,
+                                                     passage=run.passage, bank="working")
+            tables["clones"][state.clone] = dict(host="HOST", construct="CONSTRUCT", lineage=state.founder)
         tables["runs"][run.id] = dict(arm=run.arm, clone=state.clone, lineage=state.lineage,
                                      site="site-one", campaign=run.campaign, block=state.founder,
                                      unit=run.id, scale_l=run.initial_volume_l or run.volume_l)
@@ -335,8 +340,9 @@ def summary(doc, matrices, depths, split):
                               for (name, arm), points in series.items()])
 
 
-def generate(config, profile, runs, destination, *, provenance):
-    started = time.perf_counter()
+def generate(config, profile, runs, destination, *, provenance, lineage_tables=None, started=None):
+    if started is None:
+        started = time.perf_counter()
     budget = yaml.safe_load((DESIGN / "budget.yaml").read_bytes())
     limits, caps = budget["workload"], budget["caps"]
     sizes = profile["features"]
@@ -368,7 +374,7 @@ def generate(config, profile, runs, destination, *, provenance):
     register["pathways"] = [row for row in register["pathways"] if row["id"] in {
         "PW-harvest-titer", "PW-rna-as-secretion-proxy"}]
     axes = feature_axes(sizes)
-    doc = linkage(runs, axes, config, dictionary, register)
+    doc = linkage(runs, axes, config, dictionary, register, lineage_tables)
     matrices, depths = populate(doc, runs, ObservationModel(config["seed"], axes), config)
     for errors in (validate_entities(doc, dictionary), validate_register(register, doc, dictionary)):
         if errors:
@@ -384,8 +390,10 @@ def generate(config, profile, runs, destination, *, provenance):
     output_json(controlled / "partitions.json", split)
     reported_titer = {run.id: doc["tables"]["measurements"][f"AH-{run.id}-titer"]["value"] for run in runs}
     readback = registered_titer(doc["tables"], math.inf)
-    if readback.keys() != reported_titer.keys():
-        raise ValueError("Titer reconstruction coverage differs from the report")
+    if readback.keys() != reported_titer.keys() or any(
+            not math.isclose(readback[run], value, rel_tol=1e-12, abs_tol=1e-14)
+            for run, value in reported_titer.items()):
+        raise ValueError("Titer reconstruction differs from the matched report")
     output_json(controlled / "pathway-audit.json", {
         "PW-harvest-titer": {
             "matched_fractions": len(readback),
@@ -416,6 +424,8 @@ def generate(config, profile, runs, destination, *, provenance):
     projection = summary(doc, matrices, depths, split)
     if provenance.get("process") == "#205":
         projection.update(scope="core-linked-fixture", process_revision=provenance["source_revision"])
+    if provenance.get("lineage") == "#207":
+        projection.update(scope="core-lineage-linked-fixture", lineage_revision=provenance["lineage_revision"])
     output_json(summary_path, projection)
     fingerprints = {str(path.relative_to(destination)): sha256(path.read_bytes()).hexdigest()
                     for path in sorted(destination.glob("*/*"))}
@@ -445,6 +455,7 @@ def generate(config, profile, runs, destination, *, provenance):
 
 
 def main():
+    started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--profile", choices=["fixture", "scale"], default="fixture")
@@ -462,7 +473,8 @@ def main():
                           provenance=dict(**upstream, profile=args.profile,
                                           config_sha256=sha256(source).hexdigest(),
                                           generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                                          model_sha256=sha256(Path(__file__).with_name("linked_omics.py").read_bytes()).hexdigest()))
+                                          model_sha256=sha256(Path(__file__).with_name("linked_omics.py").read_bytes()).hexdigest()),
+                          started=started)
     print(json.dumps(report, indent=2))
 
 

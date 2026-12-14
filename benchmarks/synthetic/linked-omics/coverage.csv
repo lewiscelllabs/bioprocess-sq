@@ -12,7 +12,7 @@ SQI-0114,EVAL-0114,partial,unsupported,No off-gas or isotope-labeled pathway sta
 SQI-0120,EVAL-0120,partial,unsupported,No single cells or orthogonal apoptosis labels
 SQI-0128,EVAL-0128,planned,component,Whole-clone partitions; no independent preproduction RNA to qP benchmark
 SQI-0141,EVAL-0141,planned,component,Hour-72 RNA carries a release delay; no matched process-only forecast reference
-SQI-0155,EVAL-0155,planned,component,Clone and working passage keys; no late passage qP trajectories
+SQI-0155,EVAL-0155,planned,component,Linked serial passages and harvest titer; no independent late-passage qP trajectories
 SQI-0228,EVAL-0228,planned,component,Available early bulk proteomics; no harvest aggregation assay
 SQI-0229,EVAL-0229,partial,unsupported,No single-cell capture or capture-efficiency reference
 SQI-0230,EVAL-0230,partial,unsupported,Extracellular concentrations only; no tracer or reversal-window flux reference
@@ -21,5 +21,5 @@ SQI-0269,EVAL-0269,partial,unsupported,No tracer-informed reference capable of a
 SQI-0271,EVAL-0271,planned,unsupported,No cell-level expression or orthogonal cell-state truth
 SQI-0273,EVAL-0273,planned,component,Early protein and later product mass; no independent viable-cell exposure or qP
 SQI-0277,EVAL-0277,partial,unsupported,No independent mediator intervention or temporal qP endpoint
-SQI-0280,EVAL-0280,planned,component,Matched aliquots for RNA and proteins; one abstract host
+SQI-0280,EVAL-0280,planned,component,Matched RNA and protein aliquots across two abstract hosts; host and construct effects remain unseparated
 SQI-0283,EVAL-0283,partial,unsupported,"No tracked cells, division events or observation loss"

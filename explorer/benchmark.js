@@ -186,6 +186,7 @@ function mountBenchmarks(catalog) {
         byId("benchmark-prototype").after(panel);
         element("p", panel, message("benchmark.omics-scope"));
         if (data.process_revision) fields(panel, [[message("benchmark.omics-core"), data.process_revision]]);
+        if (data.lineage_revision) fields(panel, [[message("benchmark.omics-lineage"), data.lineage_revision]]);
         fields(panel, [
             [message("benchmark.omics-runs"), data.runs],
             [message("benchmark.omics-triplets"), data.complete_triplets],
