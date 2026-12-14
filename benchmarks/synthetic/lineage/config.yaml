@@ -1,0 +1,15 @@
+schema_version: "0.1.0"
+seed: 207
+# The preview uses a separate simulation seed and only its train partition.
+preview_seed: 20701
+profiles:
+  fixture: {founders: 9, runs_per_passage: 2}
+  expanded: {founders: 30, runs_per_passage: 3}
+passages: [1, 5, 10, 15, 20, 30]
+retention_per_passage: [0.76, 0.92]
+copy_half_saturation: 1.2
+qp_ceiling_pg_cell_h: 0.5
+genotype_sample_cells: 128
+reference_sample_cells: 2048
+qp_loss_fraction: 0.20
+assay_log_sd: 0.04

@@ -934,6 +934,21 @@ execution:
     parameters:
       catalog: text
       reference: text
+lineage:
+  title: Clone and passage showcase
+  scope:
+    text: One illustrative founder and four sibling clones. Each point averages {runs} nested vessel assays at the same passage.
+    parameters: {runs: number}
+  scope-short: Observed vessel means
+  clone:
+    text: Clone {number}
+    parameters: {number: number}
+  passage: Passage
+  dosage: Bulk copy number (copies/cell)
+  composition: Low-dosage genotype fraction
+  expression: Expression capacity (relative)
+  productivity: Specific productivity (pg/cell/h)
+
 prototype:
   title: Prototype v1 · FEED and MEDIA smoke tests
   smoke: Prototype smoke test
