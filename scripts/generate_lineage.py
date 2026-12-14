@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from dataclasses import fields
+import platform
 from hashlib import sha256
 import json
 import math
@@ -10,8 +12,9 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+import generate_core_culture as core
 from catalog_yaml import safe_load
-from lineage_genetics import GENOTYPE_FEATURES, passage_states, plan_founder, rng_for
+from lineage_genetics import GENOTYPE_FEATURES, core_callback, passage_states, plan_founder, rng_for
 from lineage_reference import analytical_reference
 from validate_multimodal_entities import validate_entities
 
@@ -72,13 +75,41 @@ def add_read(tables, run, modality, hour, release, batch, values):
         )
 
 
-def add_run(tables, state, replicate, stage, seed, config):
+def culture_inputs():
+    """Use #205's early bolus and kinetic variation, stopping at the design's 72 h endpoint."""
+    protocol = core.read_yaml(core.CONFIG)
+    parameters = core.design.parameters()
+    volume = parameters["initial_volume"]
+    initial = core.Inventory(volume, *(volume * parameters[name] for name in (
+        "initial_vcd", "initial_dead_density", "initial_glucose", "initial_lactate",
+    )))
+    kinetics = core.Kinetics(**{field.name: parameters[field.name] for field in fields(core.Kinetics)})
+    protocol.update(harvest_hour=parameters["final_hour"], sample_hours=[])
+    return protocol, parameters, initial, kinetics
+
+
+def simulate_vessel(inputs, state, run, seed):
+    protocol, parameters, initial, kinetics = inputs
+    return core.simulate(
+        initial, kinetics, core.make_events(protocol, parameters, run, "early"),
+        harvest_hour=protocol["harvest_hour"], run_id=run, seed=seed,
+        step_hours=parameters["step_hours"], log_sd=protocol["log_run_sd"],
+        coupling=core_callback(state),
+    )
+
+
+def add_run(tables, state, replicate, stage, seed, config, inputs):
     run = f"v-{state.lineage_id}-{replicate}"
+    trajectory = simulate_vessel(inputs, state, run, seed)
+    feed = trajectory.events[0].event
+    tables["events"][feed.event_id] = dict(
+        run=run, kind="feed", phase="executed", at=feed.hour, available_at=feed.hour, volume_l=feed.volume_l,
+    )
     campaign = f"campaign-{stage}-{replicate}"
     tables["runs"][run] = {
         "arm": f"arm-{stage}", "clone": state.clone_id, "lineage": state.lineage_id,
         "site": "site-synthetic", "campaign": campaign, "block": state.founder_id,
-        "unit": state.clone_id, "scale_l": 2.0,
+        "unit": state.clone_id, "scale_l": inputs[2].volume_l,
     }
     noise = config["assay_log_sd"]
 
@@ -96,15 +127,20 @@ def add_run(tables, state, replicate, stage, seed, config):
              {"bulk-copy-number": measured("bulk-copy-number", state.mean_copies)})
     add_read(tables, run, "expression", 24, 36, replicate,
              {"expression-capacity": measured("expression-capacity", state.expression_capacity)})
-    add_read(tables, run, "productivity", 72, 96, replicate,
-             {"specific-productivity": measured(
-                 "specific-productivity", config["qp_ceiling_pg_cell_h"] * state.expression_capacity,
-             )})
+    terminal = trajectory.points[-1]
+    add_read(tables, run, "productivity", terminal.hour, terminal.hour + 24, replicate,
+             {"specific-productivity": measured("specific-productivity", terminal.qp_pg_cell_h)})
+    inventory = terminal.inventory
+    add_read(tables, run, "process", terminal.hour, terminal.hour, replicate, {
+        "vcd": measured("vcd", 1e9 * inventory.viable_billion / inventory.volume_l),
+        "viability": inventory.viable_billion / (inventory.viable_billion + inventory.dead_billion),
+    })
     return run
 
 
 def build(config, profile, *, seed=None, include_reference=True):
     """Return typed analyst tables, generation state, two distinct splits and scoring reference."""
+    inputs = culture_inputs()
     settings = config["profiles"][profile]
     seed = config["seed"] if seed is None else seed
     passages = config["passages"]
@@ -118,6 +154,8 @@ def build(config, profile, *, seed=None, include_reference=True):
         tables["cohorts"][stage] = dict(study="LINEAGE", label=stage)
         tables["arms"][f"arm-{stage}"] = dict(cohort=stage, assignment="standard-expansion")
     for feature, modality, unit, datatype in (
+        ("vcd", "process", "cell/L", "number"),
+        ("viability", "process", "fraction", "number"),
         ("genotype-cells", "genotype", "cell", "integer"),
         ("bulk-copy-number", "dosage", "copy/cell", "number"),
         ("expression-capacity", "expression", "relative", "number"),
@@ -151,7 +189,7 @@ def build(config, profile, *, seed=None, include_reference=True):
                 )
                 stage = "screen" if state.passage == passages[0] else "followup"
                 for replicate in range(1, settings["runs_per_passage"] + 1):
-                    run = add_run(tables, state, replicate, stage, seed, config)
+                    run = add_run(tables, state, replicate, stage, seed, config, inputs)
                     partitions[run] = dict(
                         founder=founder, clone=clone, lineage=state.lineage_id, passage=state.passage,
                         founder_split=founder_partition,
@@ -165,14 +203,21 @@ def build(config, profile, *, seed=None, include_reference=True):
 def screen_measurements(analyst, clone_ids, origin_hour):
     """Project early released assay data for eligible clones; exclude all follow-up vessels."""
     tables = analyst["tables"]
+    allowed = {"genotype", "dosage", "expression", "productivity"}
     assay_ids = set()
     for assay_id, assay in tables["assays"].items():
         sample = tables["samples"][tables["aliquots"][assay["aliquot"]]["sample"]]
         run = tables["runs"][sample["run"]]
-        if (run["arm"] == "arm-screen" and run["clone"] in clone_ids
+        if (assay["modality"] in allowed and run["arm"] == "arm-screen" and run["clone"] in clone_ids
                 and max(sample["sampled_at"], assay["available_at"]) <= origin_hour):
             assay_ids.add(assay_id)
-    return {key: value for key, value in tables["measurements"].items() if value["assay"] in assay_ids}
+    features = {*GENOTYPE_FEATURES, "genotype-cells", "bulk-copy-number",
+                "expression-capacity", "specific-productivity"}
+    return {
+        key: {field: row[field] for field in ("assay", "feature", "value", "state", "limit")}
+        for key, row in tables["measurements"].items()
+        if row["assay"] in assay_ids and row["feature"] in features
+    }
 
 
 def artifact_payloads(config, profile):
@@ -204,11 +249,18 @@ def write_dataset(config_path, profile, output):
     artifact_bytes = {name: dump(value) for name, value in artifacts.items()}
     sources = [
         Path(__file__), ROOT / "scripts/lineage_genetics.py", ROOT / "scripts/lineage_reference.py",
-        DICTIONARY, PORTFOLIO,
+        DICTIONARY, PORTFOLIO, core.CONFIG, core.design.DESIGN / "parameters.yaml",
+        ROOT / "scripts/core_culture.py", ROOT / "scripts/generate_core_culture.py",
+        ROOT / "scripts/check_corpus_mechanisms.py", DATA / "lineage/sqi-coverage.csv",
     ]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     manifest = dict(
         schema_version="0.1.0", design_commit=DESIGN_COMMIT, design_version="0.6.0",
+        core_merge="6299c7774c1c3e9e72347ea16ae7940bcf26b9a8",
+        python=platform.python_version(), regime="glucose-limited-72h-early-bolus",
+        applicability="Synthetic passage comparisons only. Physiological calibration deferred to #229.",
+        reference_scope="Standardized capacity-derived qP. Vessel qP includes stress and run variation.",
+        verification="mathematical_consistency_check", qualification="pending",
         generator_revision=revision, profile=profile, seed=config["seed"],
         configuration_sha256=digest(config_bytes),
         source_sha256={str(path.relative_to(ROOT)): digest(path.read_bytes()) for path in sources},

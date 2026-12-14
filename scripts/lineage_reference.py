@@ -1,4 +1,4 @@
-"""Reference route for #207. Consumes plans, never the simulated trajectories or analyst assays."""
+"""Model-conditional analytical consistency route for #207. Consumes plans, never the simulated trajectories or analyst assays."""
 from __future__ import annotations
 
 from collections import Counter
@@ -37,14 +37,14 @@ def analytical_reference(plan: ClonePlan, passages: list[int], config: dict, see
             expression += replacement_weight * sum(responses[g.feature_id] for g in descendants) / len(descendants)
             weights.update({g.feature_id: replacement_weight / len(descendants) for g in descendants})
         sample_size = config["reference_sample_cells"]
-        counts = Counter(rng_for(seed, plan.clone_id, str(passage), "orthogonal-count").choices(
+        counts = Counter(rng_for(seed, plan.clone_id, str(passage), "verification-count").choices(
             list(weights), weights=list(weights.values()), k=sample_size,
         ))
         capacity = plan.efficiency * expression
         result[passage] = {
             "fractions": weights, "bulk_copies_per_cell": dosage, "expression_capacity": capacity,
             "qp_pg_cell_h": config["qp_ceiling_pg_cell_h"] * capacity,
-            "orthogonal_sample": {
+            "verification_sample": {
                 "cells": sample_size, "counts": {key: counts[key] for key in weights},
                 "fraction_intervals": {key: wilson(counts[key], sample_size) for key in weights},
             },
@@ -52,6 +52,7 @@ def analytical_reference(plan: ClonePlan, passages: list[int], config: dict, see
     early, late = result[passages[0]], result[passages[-1]]
     relative_loss = 1 - late["qp_pg_cell_h"] / early["qp_pg_cell_h"]
     return {
+        "target": "standardized capacity-derived qP loss",
         "qp_loss_fraction": relative_loss,
         "decline_label": relative_loss >= config["qp_loss_fraction"],
         "regime": plan.regime, "transition": "bank-serial-expansion",

@@ -1,6 +1,6 @@
 """Exercise #207's actual shared tables, cohort splits, references and display projection."""
 import csv
-from dataclasses import dataclass
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -15,8 +15,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from catalog_yaml import safe_load
 from explorer_lineage import build_lineage_preview
-from generate_lineage import CONFIG, DATA, DICTIONARY, build, load_config, screen_measurements, write_dataset
-from lineage_genetics import GENOTYPE_FEATURES, core_callback
+from generate_lineage import (
+    CONFIG, DATA, DICTIONARY, build, culture_inputs, load_config, screen_measurements, simulate_vessel, write_dataset,
+)
+from core_culture import Coupling, simulate
+from lineage_genetics import GENOTYPE_FEATURES, core_callback, rng_for
 from validate_multimodal_entities import validate_entities
 
 
@@ -88,7 +91,7 @@ class LineageStudyTest(unittest.TestCase):
                 self.assertAlmostEqual(component.fraction, passage["fractions"][component.genotype.feature_id])
             self.assertAlmostEqual(state.mean_copies, passage["bulk_copies_per_cell"])
             self.assertAlmostEqual(state.expression_capacity, passage["expression_capacity"])
-            verify = passage["orthogonal_sample"]
+            verify = passage["verification_sample"]
             self.assertEqual(sum(verify["counts"].values()), verify["cells"])
             for genotype, count in verify["counts"].items():
                 lo, hi = verify["fraction_intervals"][genotype]
@@ -117,17 +120,58 @@ class LineageStudyTest(unittest.TestCase):
         self.assertTrue(any(ref["decline_label"] for ref in self.reference.values()))
 
     def test_core_coupling_is_constant_within_run(self):
-        @dataclass(frozen=True)
-        class Coupling:
-            growth_scale: float
-            qp_scale: float
-
         for state in self.states.values():
-            callback = core_callback(state, Coupling)
-            self.assertEqual(callback(0, object()), callback(12, object()))
-            self.assertEqual(callback(0, None).growth_scale, state.growth_scale)
-            self.assertAlmostEqual(callback(0, None).qp_scale * self.config["qp_ceiling_pg_cell_h"],
-                                   self.reference[state.clone_id]["by_passage"][state.passage]["qp_pg_cell_h"])
+            callback = core_callback(state)
+            self.assertEqual(callback(0, None), Coupling(state.growth_scale, state.expression_capacity))
+            self.assertEqual(callback(0, None), callback(72, None))
+
+    def test_merged_core_and_reference_scope(self):
+        inputs = culture_inputs()
+        protocol, parameters, initial, kinetics = inputs
+        self.assertEqual(protocol["log_run_sd"], 0.06)
+        self.assertEqual(protocol["harvest_hour"], 72)
+        run, vessel = next(iter(self.tables["runs"].items()))
+        state = self.states[vessel["lineage"]]
+        trajectory = simulate_vessel(inputs, state, run, self.config["seed"])
+        self.assertEqual(trajectory.points[0].inventory.volume_l, vessel["scale_l"])
+        self.assertEqual(self.tables["events"][trajectory.events[0].event.event_id]["at"], 24)
+        terminal = trajectory.points[-1]
+        self.assertGreater(terminal.stress, 0.99)
+        noise = self.config["assay_log_sd"]
+        factor = rng_for(self.config["seed"], run, "specific-productivity").lognormvariate(-noise**2 / 2, noise)
+        self.assertAlmostEqual(self.tables["measurements"][run + "-productivity-0"]["value"],
+                               terminal.qp_pg_cell_h * factor)
+        self.assertEqual(self.tables["measurements"][run + "-process-1"]["value"],
+                         terminal.inventory.viable_billion /
+                         (terminal.inventory.viable_billion + terminal.inventory.dead_billion))
+        # Within a clone, use common random numbers to isolate the capacity effect.
+        # The study itself keeps independent vessel draws.
+        masses = {}
+        for state in self.states.values():
+            if state.passage not in (1, 30):
+                continue
+            result = simulate(initial, kinetics, [event.event for event in trajectory.events],
+                              harvest_hour=protocol["harvest_hour"], run_id=state.clone_id,
+                              seed=self.config["seed"], step_hours=parameters["step_hours"],
+                              log_sd=protocol["log_run_sd"], coupling=core_callback(state))
+            masses.setdefault(state.clone_id, {})[state.passage] = result.harvest.transfer.product_g
+        for clone, pair in masses.items():
+            self.assertAlmostEqual(1 - pair[30] / pair[1], self.reference[clone]["qp_loss_fraction"], places=12)
+
+    def test_withheld_changes_cannot_enter_screen(self):
+        changed = deepcopy(self.analyst)
+        tables = changed["tables"]
+        clones = {row["clone"] for row in self.splits.values() if row["founder_split"] == "test"}
+        before = screen_measurements(self.analyst, clones, 96)
+        for key, row in tables["measurements"].items():
+            row["decline_label"] = "forbidden"
+            if key not in before:
+                row["value"] = -999
+        self.assertEqual(screen_measurements(changed, clones, 96), before)
+        self.assertFalse({"vcd", "viability"} & {row["feature"] for row in before.values()})
+        self.assertNotIn("specific-productivity", {
+            row["feature"] for row in screen_measurements(changed, clones, 95).values()
+        })
 
     def test_regeneration_and_provenance(self):
         with TemporaryDirectory() as folder:
@@ -136,6 +180,10 @@ class LineageStudyTest(unittest.TestCase):
             write_dataset(CONFIG, "fixture", second)
             manifest = json.loads((first / "manifest.json").read_text())
             self.assertEqual(len(manifest["generator_revision"]), 40)
+            self.assertEqual(manifest["verification"], "mathematical_consistency_check")
+            self.assertIn("scripts/core_culture.py", manifest["source_sha256"])
+            for name, digest in manifest["source_sha256"].items():
+                self.assertEqual(sha256((ROOT / name).read_bytes()).hexdigest(), digest)
             self.assertEqual(manifest["configuration_sha256"], sha256(CONFIG.read_bytes()).hexdigest())
             self.assertEqual((first / "manifest.json").read_bytes(), (second / "manifest.json").read_bytes())
             for name, digest in manifest["files"].items():
@@ -143,7 +191,7 @@ class LineageStudyTest(unittest.TestCase):
                 self.assertEqual(data, (second / name).read_bytes())
                 self.assertEqual(sha256(data).hexdigest(), digest)
             analyst = (first / "analyst/entities.json").read_text()
-            for forbidden in ("decline_label", "founder_split", "clone_split", "stable-mixture", "orthogonal_sample"):
+            for forbidden in ("decline_label", "founder_split", "clone_split", "stable-mixture", "verification_sample"):
                 self.assertNotIn(forbidden, analyst)
             with self.assertRaises(FileExistsError):
                 write_dataset(CONFIG, "fixture", first)
