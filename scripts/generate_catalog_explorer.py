@@ -16,9 +16,11 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
-from explorer_corpus import build_corpus, compare_portfolio
+from explorer_core_culture import build_core_culture_review
+from explorer_corpus import build_corpus, compare_portfolio, integrated_assembly_review
 from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
+from explorer_media_feeding import build_media_feeding
 from explorer_disclosure import public_plan
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
@@ -174,6 +176,10 @@ def main():
     parser.add_argument("--catalog-source-base",
                         help="Base URL for links to the hosted catalog YAML files")
     parser.add_argument("--candidate-patch-sha256", help="Identify an offline scoped release preview")
+    parser.add_argument("--assembly-review", type=Path, metavar="ASSEMBLY_SUMMARY",
+                        help="Add the verified integrated assembly summary to an offline review build")
+    parser.add_argument("--core-culture-review", type=Path, metavar="ANALYST_ENTITIES",
+                        help="Add the core culture summaries to an offline review build")
     parser.add_argument("--hosted-review", action="store_true",
                         help="Enable loading a cleared review bundle served in the review/ subdirectory")
     parser.add_argument("--review-intake-repo", metavar="OWNER/REPO",
@@ -184,6 +190,9 @@ def main():
     parser.add_argument("--write-semantic-index", type=Path, help="save the built semantic index as JSON")
     args = parser.parse_args()
     try:
+        if (args.core_culture_review or args.assembly_review) and (args.hosted_review or args.catalog_source_base):
+            label = "Core culture" if args.core_culture_review else "Integrated assembly"
+            raise ValueError(f"{label} review requires an offline build")
         if args.review_intake_repo and (
                 not args.hosted_review or not re.fullmatch(
                     r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.review_intake_repo)
@@ -223,8 +232,14 @@ def main():
                 if args.write_semantic_index:
                     args.write_semantic_index.write_text(json.dumps(semantic, separators=(",", ":")) + "\n",
                                                         encoding="utf-8")
-        index["benchmark"]["corpus"] = build_corpus(ROOT, index)
+        corpus = build_corpus(ROOT, index)
+        if args.assembly_review:
+            corpus["assembly"] = integrated_assembly_review(args.assembly_review, corpus["pin"])
+        index["benchmark"]["corpus"] = corpus
         index["benchmark"]["prototype"] = build_prototype(ROOT, index)
+        if args.core_culture_review:
+            index["benchmark"]["core_culture"] = build_core_culture_review(args.core_culture_review)
+        index["benchmark"]["media_feeding"] = build_media_feeding(ROOT)
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.

@@ -11,9 +11,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from assemble_corpus import (DIRECTORY, DICTIONARY, EXAMPLE, build, checksum, enforce_budgets,
                              grouped_partitions, merge_entities, read_records, verify_candidate)
+from corpus_tranches import namespace
 from corpus_views import observations, validate_views
 from explorer_corpus import ASSEMBLY_SUMMARY, assembly_summary
 from validate_corpus_interfaces import load_yaml
+from validate_multimodal_entities import validate_entities
 
 
 class AssemblyTests(unittest.TestCase):
@@ -87,6 +89,18 @@ class AssemblyTests(unittest.TestCase):
         tables["matrices"]["MX2"]["cells"][0][0]["value"] += 100
         self.assertEqual(released(), visible)
         self.assertEqual(list(observations(tables, views["reference-complete"], seed, runs={"missing"})), [])
+
+    def test_source_namespaces_preserve_all_typed_joins(self):
+        dictionary = load_yaml(DICTIONARY)
+        core, core_ids = namespace(self.fixture, "core", dictionary)
+        media, media_ids = namespace(self.fixture, "media", dictionary)
+        merged = merge_entities([core, media], "check", dictionary)
+        self.assertEqual(validate_entities(merged, dictionary), [])
+        self.assertEqual(len(merged["tables"]["studies"]), 2)
+        core_matrix = merged["tables"]["matrices"][core_ids["matrices"]["MX1"]]
+        self.assertEqual(core_matrix["assay_ids"], [core_ids["assays"]["RNA1"]])
+        self.assertEqual(core_matrix["feature_ids"], [core_ids["features"]["rna-hc"]])
+        self.assertNotEqual(core_ids["runs"]["R1"], media_ids["runs"]["R1"])
 
     def test_conflicting_identity_and_group_leakage_rejected(self):
         other = deepcopy(self.fixture)

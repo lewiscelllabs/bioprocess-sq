@@ -86,9 +86,11 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
     }
 
     const assembly = corpus.assembly;
-    if (assembly?.status === "assembly-smoke") {
+    if (assembly && ["assembly-smoke", "integrated-candidate"].includes(assembly.status)) {
+        const integrated = assembly.status === "integrated-candidate";
         const summary = element("section", panel);
-        element("h3", summary, message("corpus.assembly-title"));
+        element("h3", summary, integrated ? message("corpus.assembly-integrated") :
+            message("corpus.assembly-title"));
         element("p", summary, formatMessage("corpus.assembly-scope", {
             studies: assembly.counts.studies, runs: assembly.counts.runs,
             pairs: assembly.catalog_pin.evaluations, pending: assembly.coverage.generation.pending,
@@ -108,7 +110,7 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
                 view: view.id, released: view.released_by_cutoff, total,
             }));
         });
-        table(summary, message("corpus.assembly-matrices"),
+        if (assembly.matrix_shapes.length) table(summary, message("corpus.assembly-matrices"),
             [message("corpus.assembly-modality"), message("corpus.assembly-assays"), message("corpus.assembly-features")],
             assembly.matrix_shapes.map(matrix => [matrix.modality, matrix.assays, matrix.features]));
     }

@@ -21,6 +21,20 @@ ASSEMBLY_SUMMARY = Path("benchmarks/synthetic/assembly/explorer-summary.json")
 ASSEMBLY_SUMMARY_SHA = "0fa4e25a45340b0158a1b998df0fd955ee814e8ab2778b385a8e18e48cfe6e62"
 
 
+INTEGRATED_REVIEW_SHA = "68f9333e441256c7b84ed41c28d32f8652d5615f6a309d901fec76d9cb0ea411"
+
+
+def integrated_assembly_review(path, pin):
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES or sha256(raw).hexdigest() != INTEGRATED_REVIEW_SHA:
+        raise ValueError("Unrecognized integrated assembly review projection")
+    summary = json.loads(raw)
+    if summary["catalog_pin"] != pin:
+        raise ValueError("Integrated assembly review uses a different V1 catalog pin")
+    return summary
+
+
 def assembly_summary(root, pin):
     path = root / ASSEMBLY_SUMMARY
     if not path.is_file() or path.stat().st_size > MAX_BYTES:

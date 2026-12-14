@@ -98,6 +98,25 @@ async function inspect(page, url, hosted) {
     assert(await page.locator("#review-submit").isHidden());
 }
 
+async function inspectMediaFeeding(page, url, hosted) {
+    await page.goto(url + "#benchmark-media-feeding");
+    const panel = page.locator("#benchmark-media-feeding");
+    assert(await panel.evaluate(node => node.open && !node.hidden));
+    const charts = panel.locator("figure svg");
+    assert.equal(await charts.count(), 4);
+    for (const [i, count] of [4, 5, 18, 14].entries()) {
+        assert.equal(await charts.nth(i).locator("circle").count(), count);
+    }
+    for (const width of [320, 1280]) {
+        await page.setViewportSize({width, height: 1200});
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    const projection = await page.locator("#catalog-data").evaluate(
+        node => JSON.parse(node.textContent).benchmark.media_feeding);
+    assert.deepEqual(Object.keys(projection).sort(), ["dose", "factorial", "mixture", "schedule", "version"]);
+    if (screenshots && hosted) await panel.screenshot({path: join(screenshots, "media-feeding.png")});
+}
+
 async function inspectPrototype(page, url, hosted) {
     await page.goto(url + "#benchmark-prototype");
     const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
@@ -265,6 +284,7 @@ async function main() {
             const url = hosted ? "http://127.0.0.1:" + server.address().port + prefix : pathToFileURL(offline).href;
             await inspect(page, url, hosted);
             await inspectPrototype(page, url, hosted);
+            await inspectMediaFeeding(page, url, hosted);
             if (!hosted) await variants(page);
             await page.close();
         }

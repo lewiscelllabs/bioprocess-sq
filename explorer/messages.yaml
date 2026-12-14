@@ -466,8 +466,9 @@ corpus:
   revised: The current evaluation has changed. This context retains its historical plan.
   unknown-context: This context is unavailable in this revision.
   assembly-title: Corpus assembly smoke test
+  assembly-integrated: Integrated #205 and #206 candidate
   assembly-scope:
-    text: 'The fixtures contain {studies} studies and {runs} runs. Among {pairs} pinned SQI/EVAL pairs, {pending} await generated contexts and {unsupported} are unsupported by design.'
+    text: 'This assembly contains {studies} studies and {runs} runs. Among {pairs} pinned SQI/EVAL pairs, {pending} await generated contexts and {unsupported} are unsupported by design.'
     parameters: {studies: number, runs: number, pairs: number, pending: number, unsupported: number}
   assembly-cutoff:
     text: 'Observation availability at hour {hours}'
@@ -979,3 +980,39 @@ prototype:
   lactate: FEED · Probe lactate (mmol/L)
   noise: Near-zero negative assay readings reflect synthetic noise.
   lines: Hours since inoculation. Solid teal lines show early feeding and dashed rust lines show late feeding. Only the early arm was sampled at 24 h. Lines connect observations.
+
+core-culture:
+  title: Core culture simulator review
+  scope: Observed synthetic cultures in a glucose-limited bolus-fed regime. Summary statistics describe independent vessels at each sampled hour. Qualification is pending.
+  source:
+    text: Analyst input SHA-256 {sha}
+    parameters: {sha: text}
+  sham: Same-schedule control
+  arm: Assigned arm
+  vessels: Independent vessels
+  median-chart: "Vessel medians by hour. Solid line: early. Dashed line: late. Dotted line: same schedule."
+  values: View trajectory values and ranges
+  hour: Hours since inoculation
+  harvest: Harvest titer distribution (g/L)
+  minimum: Minimum
+  q1: First quartile
+  median: Median
+  q3: Third quartile
+  maximum: Maximum
+  vcd: Viable-cell density
+  viability: Viability
+  volume: Culture volume
+  glucose: Glucose
+  lactate: Lactate
+
+media-feeding:
+  title: Media formulation and feeding studies
+  scope: Development block means from the synthetic V1 fixture. Confirmation outcomes and reference answers are withheld here. Physiological calibration remains deferred to V2M3.
+  factorial: Basal × feed factorial
+  factorial-axis: Assigned basal × feed formulations versus mean harvest titer (g/L).
+  dose: Basal amino-acid dose response
+  dose-axis: Assigned dose (mmol/L) versus mean harvest titer (g/L).
+  mixture: Fixed-total amino-acid mixtures
+  mixture-axis: Synthetic formulation cost index versus mean harvest titer (g/L). Each point is a tested mixture.
+  schedule: Feed timing at equal total delivery
+  schedule-axis: Elapsed hours versus mean glucose (mmol/L). Early feed is solid and late feed is dashed.

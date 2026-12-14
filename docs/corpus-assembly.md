@@ -47,3 +47,24 @@ The [accepted export preparation](hugging-face-benchmark-export.md) gives #245 t
 - **Tasks and evidence.** Document the frozen SQI/EVAL denominator, approved task contexts, exact input views and partitions, unsupported contexts, reference properties, qualification and execution evidence. Include one verified study-to-observation join and one matrix read at an immutable release revision.
 - **Disclosure and limitations.** Review retained source history and reproducible generator access before describing any held-out task. Record measurement assumptions and simulator limitations. Human scientific adjudication and real-experiment validation have separate evidence requirements.
 - **Version and rights.** Record immutable corpus and Hub revisions, SHA-256 inventory and approved citation and notices when cleared.
+
+## Integrated candidate from merged tranches
+
+Generate the candidate on the #210 branch, which contains the accepted #205 and #206 merge revisions and the core reference-claim correction.
+
+```sh
+python scripts/assemble_corpus.py --integrated /tmp/bioprocess-integrated
+python scripts/generate_catalog_explorer.py --lexical-only \
+  --assembly-review /tmp/bioprocess-integrated/runner/explorer-summary.json \
+  --output /tmp/bioprocess-integrated-explorer.html
+```
+
+This profile runs the #205 CI generator and the #206 eight-block generator at seed 206. It preserves each source's exact manifest and a controlled lookup from source IDs to corpus IDs. Study, modality feature, vessel and sample IDs from separately generated sources cannot imply an experimental join. The adapter namespaces IDs and rewrites dictionary-declared foreign keys, including matrix axes. The joined entity validator checks the resulting foreign keys, assays, units, sample and availability clocks, and outcome attribution. There is no integrated omics consistency result until #208 is merged.
+
+In the #206 selection data, post-inoculation dose and mixture confirmation measurements and outcomes stay sealed. The original recipe provenance and preparation split stay under runner control. The assembler verifies the split at whole-block and independent-unit grain and records the remapped split alongside the source partition map. The baseline view retains all **permitted** observed measurements, with the complete controlled evidence kept separately. The alternate view advances only core metabolite release timestamps, leaving sample clocks and all source truth fixed.
+
+The offline Explorer projection shows 268 vessels, 7,908 retained scalar observations and no matrices. At hour 36 the baseline has 3,704 available observations and the delayed view has 3,680. The aggregate is digest-bound and the review flag is rejected for hosted configurations. The core and media plots remain in their respective Explorer panels.
+
+The frozen denominator is unchanged. The ledger annotates the source-declared candidate, partial or descriptive contexts at their pinned SQIs. The candidate carries no production evaluation bindings. #205 day-five characterization uses the starved 120-hour profile. #206 schedule comparisons use a separate short, glucose-limited 72-hour profile. The eight-run SQI-0099 endpoint remains descriptive and underpowered. See the [core regime note](core-culture.md) and [media power check](media-feeding.md). Reference correctness, method independence and biological corroboration are separate claims. The #205 manifest now reports the observation readback as a mathematical consistency check with partially supported correctness.
+
+#207–#209 and the maintainer inspection of the assembled studies remain prerequisites for the authoritative freeze. The local candidate and the underlying references have no publication approval.

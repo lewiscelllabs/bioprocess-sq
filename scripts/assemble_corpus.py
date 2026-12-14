@@ -19,6 +19,7 @@ import zlib
 if __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import corpus_tranches
 from corpus_views import observations, validate_views
 from frozen_portfolio import frozen_records, git_text
 from prototype_contract import PARAMETERS, PILOT, audit, evidence
@@ -271,7 +272,7 @@ def enforce_budgets(inventory, report, budget):
         raise ValueError("#201 physical shard limit exceeded")
 
 
-def build(config_path, output):
+def build(config_path, output, *, integrated=False):
     start = time.perf_counter()
     cpu_start = time.process_time()
     output = output.resolve()
@@ -289,60 +290,119 @@ def build(config_path, output):
         raise ValueError("expected unchanged reference-complete view and stable view IDs")
     budget = load_yaml(POLICY)
     dictionary = load_yaml(DICTIONARY)
-    register, entities = load_yaml(REGISTER), load_yaml(EXAMPLE / "analyst/entities.yaml")
-    pilot, pilot_register, _ = audit()
-    document = merge_entities([entities, pilot], config["id"], dictionary)
-    errors = validate_entities(document, dictionary) + validate_register(register, document, dictionary)
-    errors += validate_register(pilot_register, pilot, dictionary)
-    if errors:
-        raise ValueError("\n".join(errors))
+    # Keep the contract smoke profile for CI and generate merged tranches
+    # independently for inspection. Neither profile can emit a freeze.
+    with TemporaryDirectory(prefix="tranche-inputs-") as source_dir:
+        sources = ()
+        if integrated:
+            for revision in corpus_tranches.ACCEPTED.values():
+                git_text(ROOT, "merge-base", "--is-ancestor", revision, "HEAD")
+            documents, sources = corpus_tranches.generate(Path(source_dir), dictionary, config["seed"])
+            register, pilot_register = {"pathways": []}, None
+        else:
+            register, entities = load_yaml(REGISTER), load_yaml(EXAMPLE / "analyst/entities.yaml")
+            pilot, pilot_register, _ = audit()
+            documents = [entities, pilot]
+        document = merge_entities(documents, config["id"], dictionary)
+        errors = validate_entities(document, dictionary)
+        if not integrated:
+            errors += validate_register(register, document, dictionary)
+            errors += validate_register(pilot_register, pilot, dictionary)
+        if errors:
+            raise ValueError("\n".join(errors))
+        return package(config_path, output, config, document, dictionary, register, pilot_register,
+                       sources, budget, start, cpu_start)
+
+
+def stage_tranches(writer, tables, sources):
+    for name, source, manifest, ids in sources:
+        writer.copy(f"runner/{name}/source-manifest.json", source / "manifest.json", "runner")
+        writer.document(f"runner/{name}/identity-map.json", ids, "runner")
+        for path, expected in manifest["artifacts"].items():
+            item = source / path
+            if checksum(item) != (expected["sha256"] if isinstance(expected, dict) else expected):
+                raise ValueError(f"{name} payload differs from generator manifest: {path}")
+            if path == "analyst/entities.json":
+                continue
+            # Original-ID metadata and aggregate inputs are controlled until
+            # task-specific release review. No references enter analyst shards.
+            role = "oracle" if path.startswith("oracle/") else "runner"
+            writer.copy(f"{role}/{name}/{item.name}", item, role)
+        if name == "media":
+            assignments = corpus_tranches.read(source, "runner/preparation-partitions.json")
+            partitions = {"development": [], "confirmation": []}
+            for rid in sorted(ids["runs"].values()):
+                block = tables["runs"][rid]["block"].removeprefix("media-")
+                partitions[assignments[block]].append(rid)
+            grain = ["block", "unit"]
+            grouped_partitions(tables, grain, partitions, set(ids["runs"].values()))
+            writer.document("runner/media/assembled-partitions.json",
+                            {"group_keys": grain, "partitions": partitions}, "runner")
+
+
+def package(config_path, output, config, document, dictionary, register, pilot_register, tranche_sources,
+            budget, start, cpu_start):
+    integrated = bool(tranche_sources)
+    views = config["views"]
     tables, pin = document["tables"], document["catalog_pin"]
     cuts = validate_views(views, tables, register)
     _, design_pin, assignments = load_design(ROOT)
     if pin != design_pin:
         raise ValueError("coverage pin differs from the linked source pin")
     coverage = coverage_accounting(assignments, frozen_records(pin, ROOT), ())
+    if integrated:
+        linked = {row["sqi"]: row for row in coverage["pairs"]}
+        for tranche, _, manifest, _ in tranche_sources:
+            for sqi, finding in manifest.get("bindings", manifest.get("coverage", {})).items():
+                linked[sqi].setdefault("tranche_candidates", {})[tranche] = finding
     summary = summarize(tables, views, cuts, coverage, pin, config["seed"])
+    if integrated:
+        summary["status"] = "integrated-candidate"
+        summary["tranches"] = [205, 206]
 
     with TemporaryDirectory(dir=output.parent, prefix=".corpus-assembly-") as stage:
         root = Path(stage)
         writer = Inventory(root, budget["caps"]["max_shard_bytes"])
         write_tables(writer, tables, dictionary)
-        for name, path in {
-            "dictionary.yaml": DICTIONARY, "budget.yaml": POLICY, "derivation-register.yaml": REGISTER,
-        }.items():
-            writer.copy(f"runner/{name}", path, "runner")
-        writer.copy("oracle/prototype-truth.yaml", ORACLE_INPUT, "oracle")
+        writer.copy("runner/dictionary.yaml", DICTIONARY, "runner")
+        writer.copy("runner/budget.yaml", POLICY, "runner")
+        if integrated:
+            stage_tranches(writer, tables, tranche_sources)
+        else:
+            writer.copy("runner/derivation-register.yaml", REGISTER, "runner")
+            writer.copy("oracle/prototype-truth.yaml", ORACLE_INPUT, "oracle")
+            writer.document("runner/feed-control-register.json", pilot_register, "runner")
+            smoke_ids = set(tables["runs"])
+            smoke_groups = {"train": ["FC1-R01", "FC2-R06"], "test": ["R1"]}
+            group_keys = ["unit", "clone", "founder", "campaign", "site"]
+            grouped_partitions(tables, group_keys, smoke_groups, smoke_ids)
+            writer.document("runner/smoke-split.json", {"group_keys": group_keys, "partitions": smoke_groups,
+                                                        "status": "structural-example"}, "runner")
         writer.document("runner/config.json", config, "runner")
-        writer.document("runner/feed-control-register.json", pilot_register, "runner")
         writer.document("runner/coverage.json", coverage, "runner")
         writer.document("runner/explorer-summary.json", summary, "projection-review")
         writer.document("runner/tasks.json", [], "runner")
-        smoke_ids = set(tables["runs"])
-        smoke_groups = {"train": ["FC1-R01", "FC2-R06"], "test": ["R1"]}
-        group_keys = ["unit", "clone", "founder", "campaign", "site"]
-        grouped_partitions(tables, group_keys, smoke_groups, smoke_ids)
-        writer.document("runner/smoke-split.json", {"group_keys": group_keys, "partitions": smoke_groups,
-                                                    "status": "structural-example"}, "runner")
         inventory = writer.files
         head = git_text(ROOT, "rev-parse", "HEAD").strip()
         tracked_inputs = (EXAMPLE / "analyst/entities.yaml", DICTIONARY, POLICY, REGISTER, PARAMETERS,
                           ROOT / DESIGN / MAPPING, ROOT / DESIGN / "studies.yaml",
                           *[ROOT / "scripts" / name for name in (
-                              "assemble_corpus.py", "corpus_views.py", "prototype_contract.py",
+                              "assemble_corpus.py", "corpus_tranches.py", "corpus_views.py", "prototype_contract.py",
                               "validate_multimodal_entities.py", "frozen_portfolio.py", "shared_study_coverage.py")])
-        sources = {**evidence()["source_sha256"],
+        sources = {**({} if integrated else evidence()["source_sha256"]),
                    **{str(path.relative_to(ROOT)): checksum(path) for path in tracked_inputs}}
         manifest = {
-            "schema_version": VERSION, "status": "assembly-smoke", "id": config["id"],
+            "schema_version": VERSION, "status": summary["status"], "id": config["id"],
             "design_commit": DESIGN_REVISION, "catalog_pin": pin,
             "entity_schema": document["schema_version"], "generator_checkout": head,
             "sources": sources, "config_sha256": checksum(config_path), "seed": config["seed"],
             "toolchain": {"python": platform.python_version(), "zlib": zlib.ZLIB_RUNTIME_VERSION,
                           "writer": "canonical-jsonl+gzip/0.1.0"},
             "shared_base_studies": sorted(tables["studies"]), "views": views,
-            "reference_status": "prototype truth retained; no production references or task bindings",
-            "missing_acceptance": [205, 206, 207, 208, 209], "artifacts": inventory,
+            "reference_status": ("tranche candidate references; no production task bindings" if integrated else
+                                 "prototype truth retained; no production references or task bindings"),
+            "integrated_tranches": corpus_tranches.ACCEPTED if integrated else {},
+            "missing_acceptance": [207, 208, 209] if integrated else [205, 206, 207, 208, 209], "artifacts": inventory,
         }
         (root / "candidate-manifest.json").write_bytes(canonical(manifest))
         digest = checksum(root / "candidate-manifest.json")
@@ -363,7 +423,9 @@ def build(config_path, output):
             "max_analyst_compressed_bytes": sum(a["bytes"] for a in inventory if a["role"] == "analyst"),
             "max_oracle_compressed_bytes": sum(a["bytes"] for a in inventory if a["role"] == "oracle"),
             "max_inflated_analyst_bytes": inflated,
-            "max_local_disk_bytes": sum(p.stat().st_size for p in root.rglob("*") if p.is_file()),
+            "max_local_disk_bytes": sum(p.stat().st_size for folder in (
+                root, *(source for _, source, _, _ in tranche_sources)
+            ) for p in folder.rglob("*") if p.is_file()),
             "max_wall_seconds": time.perf_counter() - start,
             "max_cpu_threads": 1,
             "max_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (
@@ -371,7 +433,7 @@ def build(config_path, output):
             "max_public_projection_bytes": len(canonical(summary)),
         }
         enforce_budgets(inventory, accounting, budget)
-        (root / "resources.json").write_bytes(canonical({"measurement": "single process smoke assembly",
+        (root / "resources.json").write_bytes(canonical({"measurement": summary["status"],
             "platform": platform.platform(), "cpu_seconds": time.process_time() - cpu_start, "actuals": accounting}))
         verify_candidate(root, digest)
         root.rename(output)
@@ -381,9 +443,11 @@ def build(config_path, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--config", default=DIRECTORY / "smoke.yaml", type=Path)
+    parser.add_argument("--integrated", action="store_true", help="assemble accepted upstream tranches")
+    parser.add_argument("--config", type=Path)
     args = parser.parse_args()
     try:
-        build(args.config, args.output)
+        profile = "integrated" if args.integrated else "smoke"
+        build(args.config or DIRECTORY / f"{profile}.yaml", args.output, integrated=args.integrated)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")

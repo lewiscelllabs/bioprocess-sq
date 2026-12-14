@@ -1,0 +1,14 @@
+version: 0.1.0
+id: corpus-integrated-candidate
+design_commit: e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40
+seed: 206
+views:
+  reference-complete:
+    version: 0.1.0
+    rules: []
+    pathway_cuts: {}
+  delayed-core-metabolites:
+    version: 0.1.0
+    rules:
+      - {id: delayed-core-results, select: {study: core-FEED, modality: metabolite}, operation: release_delay, amount: 12}
+    pathway_cuts: {}
