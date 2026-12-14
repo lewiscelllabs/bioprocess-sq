@@ -126,7 +126,7 @@ class LinkedOmicsTest(unittest.TestCase):
         sample = Record(event_id="sampleX", hour=24, kind="sample", volume_l=0.5)
         harvest_event = Record(event_id="harvestX", hour=120, kind="harvest")
         harvest = Record(event=harvest_event, transfer=inventory)
-        trajectory = Record(points=[Record(hour=24, stress=0.3)], harvest=harvest, events=[
+        trajectory = Record(points=[Record(hour=24, stress=0.3, inventory=inventory)], harvest=harvest, events=[
             Record(event=sample, before=inventory, after=Record(volume_l=1.5, glucose_mmol=0, lactate_mmol=0)),
             harvest,
         ])

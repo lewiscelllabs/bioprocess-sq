@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import resource
 import time
+from types import SimpleNamespace
 
 import numpy as np
 import yaml
@@ -55,16 +56,22 @@ class RunInput:
     passage: int = 3
     harvest_event: str | None = None
     events: tuple[ExecutedEvent, ...] = ()
+    initial_volume_l: float | None = None
 
     @classmethod
-    def from_core(cls, run_id, campaign, arm, lineage, trajectory, *, passage):
+    def from_core(cls, run_id, campaign, arm, lineage, trajectory, *, passage, sample_hours=None):
         harvest = trajectory.harvest
         events = tuple(ExecutedEvent(row.event.event_id, row.event.hour, row.event.kind,
                                      row.event.volume_l or None)
                        for row in trajectory.events if row.event.kind != "harvest")
-        return cls(run_id, campaign, arm, lineage, core_samples(trajectory),
+        samples = core_samples(trajectory)
+        if sample_hours is not None:
+            samples = tuple(row for row in samples if row.hour in sample_hours)
+            if tuple(row.hour for row in samples) != tuple(sample_hours):
+                raise ValueError(f"#205 run missing the configured omics sample hours: {run_id}")
+        return cls(run_id, campaign, arm, lineage, samples,
                    harvest.event.hour, harvest.transfer.volume_l, harvest.transfer.product_g,
-                   passage, harvest.event.event_id, events)
+                   passage, harvest.event.event_id, events, trajectory.points[0].inventory.volume_l)
 
 
 def fixture(config, profile):
@@ -93,6 +100,52 @@ def fixture(config, profile):
                 yield RunInput(run_id, campaign_id, arm, lineage, tuple(samples),
                                config["harvest_hour"], volume, titer * volume,
                                events=(ExecutedEvent(f"EX-{run_id}", 36, "context-shift" if arm == "B" else "sham"),))
+
+
+
+def read_core_bundle(directory, config):
+    """Adapt controlled #205 trajectory artifacts without exposing the source bundle."""
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    if (manifest["kind"] != "core-tranche-review" or manifest["version"] != "0.1.0"
+            or manifest["design_revision"] != config["design_revision"]):
+        raise ValueError("Incompatible #205 fixture manifest")
+    artifacts = {}
+    digests = {}
+    for name in ("analyst/entities.json", "oracle/trajectories.json"):
+        body = (directory / name).read_bytes()
+        digests[name] = sha256(body).hexdigest()
+        if digests[name] != manifest["artifacts"][name]["sha256"]:
+            raise ValueError(f"#205 artifact digest mismatch: {name}")
+        artifacts[name] = json.loads(body)
+    upstream = artifacts["analyst/entities.json"]["tables"]
+    generated = artifacts["oracle/trajectories.json"]
+    if set(upstream["runs"]) != set(generated):
+        raise ValueError("#205 controlled and analyst run axes disagree")
+
+    def records(value):
+        if isinstance(value, dict):
+            return SimpleNamespace(**{key: records(child) for key, child in value.items()})
+        if isinstance(value, list):
+            return [records(child) for child in value]
+        return value
+
+    runs = []
+    for run_id, source in upstream["runs"].items():
+        trajectory = records({key: generated[run_id][key] for key in ("events", "points")})
+        trajectory.harvest = trajectory.events[-1]
+        # Core review vessels share a placeholder clone. Use campaign-local mock
+        # lineages here until #207 supplies the simulated state at inoculation.
+        campaign = source["campaign"]
+        key = sha256(campaign.encode()).hexdigest()[:12]
+        rand = rng_for(config["seed"], "core bridge lineage fixture", campaign)
+        lineage = LineageInput(f"F-{key}", f"CL-{key}", f"L-{key}",
+                               float(rand.uniform(0.5, 6)), float(rand.lognormal(0, 0.35)))
+        runs.append(RunInput.from_core(run_id, campaign, source["arm"], lineage, trajectory, passage=3,
+                                       sample_hours=config["sample_hours"]))
+    return runs, {
+        "process": "#205", "source_revision": manifest["source_revision"],
+        "source_sha256": digests, "process_regime": manifest["regime"], "lineage": "fixture",
+    }
 
 
 def partitions(runs):
@@ -147,7 +200,7 @@ def linkage(runs, axes, config, dictionary, register):
         tables["clones"][state.clone] = dict(host="HOST", construct="CONSTRUCT", lineage=state.founder)
         tables["runs"][run.id] = dict(arm=run.arm, clone=state.clone, lineage=state.lineage,
                                      site="site-one", campaign=run.campaign, block=state.founder,
-                                     unit=run.id, scale_l=run.volume_l)
+                                     unit=run.id, scale_l=run.initial_volume_l or run.volume_l)
         for sample in run.samples:
             tables["events"][sample.event_id] = dict(run=run.id, kind="sample", phase="executed",
                                                      at=sample.hour, available_at=sample.hour, volume_l=None)
@@ -360,7 +413,10 @@ def generate(config, profile, runs, destination, *, provenance):
     output_json(analyst / "matrix-index.json", dict(schema_version="0.1.0", states=STATE_NAMES,
                                                    blocks=index))
     summary_path = destination / "explorer-summary.json"
-    output_json(summary_path, summary(doc, matrices, depths, split))
+    projection = summary(doc, matrices, depths, split)
+    if provenance.get("process") == "#205":
+        projection.update(scope="core-linked-fixture", process_revision=provenance["source_revision"])
+    output_json(summary_path, projection)
     fingerprints = {str(path.relative_to(destination)): sha256(path.read_bytes()).hexdigest()
                     for path in sorted(destination.glob("*/*"))}
     manifest = dict(schema_version="0.1.0", design_revision=config["design_revision"],
@@ -393,14 +449,17 @@ def main():
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--profile", choices=["fixture", "scale"], default="fixture")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--core-bundle", type=Path, help="Generated #205 expanded fixture directory")
     args = parser.parse_args()
     source = args.config.read_bytes()
     config = yaml.safe_load(source)
     profile = config["profiles"][args.profile]
+    runs, upstream = (read_core_bundle(args.core_bundle, config) if args.core_bundle else
+                      (fixture(config, profile), dict(process="fixture", lineage="fixture")))
     from threadpoolctl import threadpool_limits
     with threadpool_limits(limits=1):
-        report = generate(config, profile, fixture(config, profile), args.output,
-                          provenance=dict(process="fixture", lineage="fixture", profile=args.profile,
+        report = generate(config, profile, runs, args.output,
+                          provenance=dict(**upstream, profile=args.profile,
                                           config_sha256=sha256(source).hexdigest(),
                                           generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                                           model_sha256=sha256(Path(__file__).with_name("linked_omics.py").read_bytes()).hexdigest()))
