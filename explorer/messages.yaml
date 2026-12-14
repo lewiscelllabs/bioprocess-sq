@@ -961,3 +961,18 @@ prototype:
   lactate: FEED · Probe lactate (mmol/L)
   noise: Near-zero negative assay readings reflect synthetic noise.
   lines: Hours since inoculation. Solid teal lines show early feeding and dashed rust lines show late feeding. Only the early arm was sampled at 24 h. Lines connect observations.
+
+lineage:
+  title: Clone and passage showcase
+  scope:
+    text: One illustrative founder and four sibling clones. Each point averages {runs} nested vessel assays at the same passage.
+    parameters: {runs: number}
+  scope-short: Observed vessel means
+  clone:
+    text: Clone {number}
+    parameters: {number: number}
+  passage: Passage
+  dosage: Bulk copy number (copies/cell)
+  composition: Low-dosage genotype fraction
+  expression: Expression capacity (relative)
+  productivity: Specific productivity (pg/cell/h)

@@ -179,6 +179,7 @@ function mountBenchmarks(catalog) {
     };
     const revealPrototype = mountPrototype(catalog, {element, link, fields, disclosure});
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
+    const lineagePreview = index.lineage_preview && renderLineagePreview(index.lineage_preview);
     const statusLabel = entry => evidenceLabels[status(entry)];
     function pilotPlot(parent, metrics) {
         const figure = element("figure", parent);
@@ -386,6 +387,27 @@ function mountBenchmarks(catalog) {
             coordinates.forEach(([cx, cy]) => svgNode("circle", svg, {cx, cy, r: 2.5, fill: color}));
             element("li", legend, run).style.borderInlineStartColor = color;
         });
+    }
+    function renderLineagePreview(preview) {
+        const prototype = byId("benchmark-prototype");
+        const panel = disclosure(prototype.parentElement, "benchmark-lineage", message("lineage.title"));
+        prototype.after(panel);
+        element("p", panel, formatMessage("lineage.scope", {runs: preview.nested_runs}));
+        const grid = element("div", panel);
+        grid.className = "prototype-plots";
+        const labels = {
+            dosage: message("lineage.dosage"),
+            composition: message("lineage.composition"),
+            expression: message("lineage.expression"),
+            productivity: message("lineage.productivity"),
+        };
+        for (const [variable, clones] of Object.entries(preview.plots)) {
+            const series = new Map(clones.map((points, index) =>
+                [formatMessage("lineage.clone", {number: index + 1}), points]));
+            trajectories(grid, labels[variable], message("lineage.passage"), series,
+                message("lineage.scope-short"));
+        }
+        return panel;
     }
     function datasetDetail(parent, dataset, linked) {
         const item = disclosure(parent, "benchmark-" + dataset.id,
@@ -914,6 +936,10 @@ function mountBenchmarks(catalog) {
         }
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
+        if (lineagePreview?.id === fragment) {
+            lineagePreview.open = true;
+            return lineagePreview;
+        }
         const context = revealPrototype(fragment) ?? revealCorpus(fragment);
         if (context) return context;
         const qualification = fragment.match(/^(benchmark-EVAL-\d+)-QUAL-[A-Z0-9-]+-r\d+$/);

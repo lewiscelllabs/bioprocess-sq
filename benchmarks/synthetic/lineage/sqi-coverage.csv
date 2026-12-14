@@ -1,0 +1,21 @@
+sqi_id,eval_id,scope,evidence_or_gap
+SQI-0035,EVAL-0035,partial,Repeated dosage and a verified reference change. The design lacks multiple independently propagated sibling branches for each clone.
+SQI-0056,EVAL-0056,deferred,No matched edited and unedited comparison.
+SQI-0057,EVAL-0057,partial,Linked dosage and expression-capacity proxy. Actual transcript measurements depend on #208.
+SQI-0059,EVAL-0059,partial,Repeated standardized qP proxy with campaigns. The passage effect on observed production needs #205 and #210.
+SQI-0060,EVAL-0060,deferred,Inoculum viability and controlled density comparison require the seed and core process panel.
+SQI-0061,EVAL-0061,deferred,Time-to-VCD crossing and censoring need core trajectory observations.
+SQI-0062,EVAL-0062,deferred,Thaw-to-inoculation comparison is absent.
+SQI-0063,EVAL-0063,deferred,Seed-context designs and titer are absent.
+SQI-0091,EVAL-0091,deferred,No abstract isogenic edit and sham assignment.
+SQI-0092,EVAL-0092,deferred,Construct contexts exist but construction is not randomized and product mass is not measured.
+SQI-0098,EVAL-0098,deferred,No independent randomized seed-train arms.
+SQI-0122,EVAL-0122,partial,Whole-clone split and early assays are available. Later independent vessel productivity requires #205 integration.
+SQI-0124,EVAL-0124,partial,Passage-30 qP reference label and early linked assays. The expanded profile has the needed scale but no qualified prediction evaluation.
+SQI-0126,EVAL-0126,deferred,Seed-train holdout and harvest titer require the integrated seed study.
+SQI-0158,EVAL-0158,deferred,No qualified longitudinal feasibility and optimization context.
+SQI-0213,EVAL-0213,deferred,No within-clone inoculation-density contrast or titer.
+SQI-0245,EVAL-0245,partial,Early synthetic mixture and sealed late qP-loss labels. Matched diagnostic comparisons require qualification.
+SQI-0262,EVAL-0262,partial,Whole-founder splits and independent late labels. Locked model and comparator runs belong to M3.2.
+SQI-0270,EVAL-0270,demonstrated,Repeated genotype count and bulk dosage. Independent fraction trajectories and finite-sample intervals in the synthetic scope.
+SQI-0272,EVAL-0272,deferred,No locus-resolved design or validated expression assay.
