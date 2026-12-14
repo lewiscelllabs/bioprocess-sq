@@ -1,0 +1,65 @@
+[
+  {
+    "design_status": "planned",
+    "eval_id": "EVAL-0054",
+    "fixture_status": "partial",
+    "panel": "core",
+    "scope": "Independent bench/pilot cultures on a shared clock. Integrated VCD difference binding pending.",
+    "sqi_id": "SQI-0054",
+    "study": "SCALE"
+  },
+  {
+    "design_status": "planned",
+    "eval_id": "EVAL-0130",
+    "fixture_status": "partial",
+    "panel": "clone-bridge",
+    "scope": "Group-disjoint site and scale transfer fixture. Dedicated clone/recipe pairs pending.",
+    "sqi_id": "SQI-0130",
+    "study": "SCALE"
+  },
+  {
+    "design_status": "planned",
+    "eval_id": "EVAL-0143",
+    "fixture_status": "partial",
+    "panel": "matched-runs",
+    "scope": "Eligible recorded feed and handling events. Failure window needs a #210 binding.",
+    "sqi_id": "SQI-0143",
+    "study": "RCA"
+  },
+  {
+    "design_status": "partial",
+    "eval_id": "EVAL-0152",
+    "fixture_status": "partial",
+    "panel": "correction-trial",
+    "scope": "Reviewed #203 control replay and linked correction cohorts. Expanded rubric binding pending.",
+    "sqi_id": "SQI-0152",
+    "study": "RCA"
+  },
+  {
+    "design_status": "planned",
+    "eval_id": "EVAL-0188",
+    "fixture_status": "partial",
+    "panel": "site-bridge",
+    "scope": "Site shift with harmonized assays. Same-clone site comparison pending.",
+    "sqi_id": "SQI-0188",
+    "study": "SCALE"
+  },
+  {
+    "design_status": "planned",
+    "eval_id": "EVAL-0201",
+    "fixture_status": "partial",
+    "panel": "core",
+    "scope": "Matched delayed/protected handling and baseline. Exact storage design pending.",
+    "sqi_id": "SQI-0201",
+    "study": "STABILITY"
+  },
+  {
+    "design_status": "planned",
+    "eval_id": "EVAL-0243",
+    "fixture_status": "implemented-fixture",
+    "panel": "handling-bridge",
+    "scope": "Prompt, delayed and protected sibling aliquots with separate blinded readout.",
+    "sqi_id": "SQI-0243",
+    "study": "RCA"
+  }
+]

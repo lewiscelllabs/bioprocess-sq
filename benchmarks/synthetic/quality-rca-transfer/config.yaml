@@ -1,0 +1,29 @@
+version: 0.1.0
+design_commit: e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40
+seed: 20920261214
+clock_hours:
+  baseline: 12
+  planned_feed: 24
+  late_feed: 48
+  early_read: 36
+  forecast: 48
+  late_read: 60
+  harvest: 72
+  late_handling: 84
+  investigation: 96
+replicates_per_cell: 4
+scales_l: [2, 200]
+process:
+  initial_glucose_mmol_l: 3.4
+  bolus_glucose_mmol_l: 60
+  bolus_fraction: 0.10
+quality:
+  aggregate_fraction: 0.025
+  handling_increment: 0.035
+  glycan_fraction: 0.64
+  max_read_error: 0.0015
+  departure_limit: 0.012
+transfer:
+  target_site_shift: 0.09
+  pilot_shift: 0.10
+  abort_fraction: 0.25
