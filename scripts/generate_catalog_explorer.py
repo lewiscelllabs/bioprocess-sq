@@ -21,6 +21,7 @@ from explorer_core_culture import build_core_culture_review
 from explorer_corpus import build_corpus, compare_portfolio
 from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
+from explorer_media_feeding import build_media_feeding
 from explorer_disclosure import public_plan
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
@@ -242,6 +243,7 @@ def main():
                 plot: b64encode((args.quality_review / f"{plot}.svg").read_bytes()).decode("ascii")
                 for plot in ("deviation", "handling")
             }
+        index["benchmark"]["media_feeding"] = build_media_feeding(ROOT)
         # Fingerprints above use the intact records. Apply the same disclosure
         # policy to the companion browser. Semantic search uses only the
         # already-redacted question text, never evaluation fields.
