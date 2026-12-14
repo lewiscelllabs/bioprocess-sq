@@ -28,6 +28,20 @@ The verifier prints `Verified V1 freeze` after validating the exact manifest dig
 
 `freeze-manifest.json` and its detached checksum identify the corpus. Each gzip shard has a compressed SHA-256 and a separate SHA-256, byte count and row count over its ordered, uncompressed canonical JSONL. Verification checks both by default. The `--portable` option accepts recompressed shards when their uncompressed bytes exactly match the pinned manifest, and still requires the same manifest and exact checksums for all uncompressed files. It does not claim that different numerical runtimes regenerate identical values. Resource telemetry in `resources.json` is observational and outside identity. The contract-only command with no `--freeze` flag exercises the small #201 and #232 fixtures and emits a candidate.
 
+### Verify distributable content across runtimes
+
+The [portable content manifest](../benchmarks/synthetic/assembly/portable-content-manifest.json) comes from the exact freeze verified against the receipt. It indexes the 24 analyst artifacts and the one checked-in Explorer aggregate. The aggregate is indexed under its repository path and verified against its staging copy at `runner/explorer-summary.json`. The verifier reads only these listed payloads and checks for unexpected analyst files. Keep the full inventory, other runner records, and oracle files on the controlled verification path.
+
+From the PR checkout, point the standard-library verifier at an existing bundle or a regenerated bundle from the pinned generator. The bundle needs only the analyst files and the staged copy of the published aggregate for this check.
+
+```sh
+python scripts/verify_portable_corpus.py /path/to/bundle
+```
+
+Each payload reports PASS or FAIL. A missing, unexpected, or changed analyst payload gives a nonzero exit status. The verifier hashes exact ordered uncompressed bytes and checks size and row count without consulting the bundle's private manifest. For JSON, row counts mean assay-axis entries, RNA offsets, or the single Explorer summary object. Continue to use the receipt's strict verification path for controlled payloads and whole-bundle identity.
+
+The [final review](https://github.com/lewiscelllabs/bioprocess-sq/pull/256#issuecomment-7706135667) replayed generation on zlib 1.3 with NumPy 2.5.5 and threadpoolctl 3.8.0. The freeze used Python 3.12.16, zlib 1.4, NumPy 2.3.5 and threadpoolctl 3.6.0. The follow-up independently checked the frozen bundle without rerunning generation, using Python 3.13 and zlib 1.3.1 to recompress all 20 shards. All 25 distributable payloads verified, with a separate check rejecting altered JSONL at the same size and row count.
+
 | Local path | Contents |
 | --- | --- |
 | `analyst/tables/` | Linked, typed tables with stable IDs, sorted and sharded by table and key. |

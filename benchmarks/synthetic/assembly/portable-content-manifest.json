@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "freeze_id": "v1-corpus-freeze",
+  "freeze_manifest_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+  "payloads": [
+    {
+      "path": "analyst/metadata/rna-offsets.json",
+      "role": "analyst",
+      "content_sha256": "126d2cd7e839a51259267db6c0086553c65bf2c67b17b9dc4ed4325ee28ee02a",
+      "inflated_bytes": 77513,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/modalities/metabolite/omics-metabolite/axes.json",
+      "role": "analyst",
+      "content_sha256": "7853d1ed3669e4b3261d10be8846b8b29585985b6f24a60b0099b2a772130801",
+      "inflated_bytes": 64292,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/modalities/metabolite/omics-metabolite/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "551be1d3059fc13adf9bfe5604c434410b60e1a237e881b86c3d2b59fc5371c0",
+      "inflated_bytes": 1361326,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/modalities/protein/omics-protein/axes.json",
+      "role": "analyst",
+      "content_sha256": "b5e0889e9be236b0347ae0f079ff644c4c5f0af2e2fecb2bf6f1d75a44f2e60c",
+      "inflated_bytes": 64316,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/modalities/protein/omics-protein/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "1477d1c471d57c1d4c52834e9701960c5c4f1c615144b2c7e1582b45f8d67bc3",
+      "inflated_bytes": 3868509,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/modalities/rna/omics-rna/axes.json",
+      "role": "analyst",
+      "content_sha256": "6b3726b73f638a7e61f14a68e4d4dd44eb7af1f8b0a24a0f250053e3723d4300",
+      "inflated_bytes": 63164,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/modalities/rna/omics-rna/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "4385dc2731351e708980662c9e994d93be024e1fdc197c4b859b6169bc3c8f76",
+      "inflated_bytes": 5769266,
+      "rows": 1296
+    },
+    {
+      "path": "analyst/tables/aliquots/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "bcef9ffb25aa981f0e039404da792ede25ce63ff49d42e5da0fea5d3e54f6632",
+      "inflated_bytes": 1613909,
+      "rows": 12767
+    },
+    {
+      "path": "analyst/tables/arms/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "32db3601c57792f551808fbbcff488db3b7e9fd049942d6ac5724a38cea0edb7",
+      "inflated_bytes": 3893,
+      "rows": 43
+    },
+    {
+      "path": "analyst/tables/assays/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "8fec72da57b779b5178e1128bc81d6fabf16a8dbed1650bddee354b808870d34",
+      "inflated_bytes": 2699443,
+      "rows": 13251
+    },
+    {
+      "path": "analyst/tables/clones/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "66add0010b007896f55de6f8650927833ccaa8bb9c28e39a34b435ae301b59a4",
+      "inflated_bytes": 6625,
+      "rows": 48
+    },
+    {
+      "path": "analyst/tables/cohorts/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "8d699c7063155710c031a47356b30150bd523cdc75d2af6d9c7d803c471e40f3",
+      "inflated_bytes": 913,
+      "rows": 13
+    },
+    {
+      "path": "analyst/tables/constructs/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "a8f621ee78479504452ea8ed11260beb7bbac3a4c02f9a9b1a2ea72c00c7679b",
+      "inflated_bytes": 484,
+      "rows": 6
+    },
+    {
+      "path": "analyst/tables/events/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "4ee68dcf369e9b6ad35b8801da8829b173762cac4325ee6528570164c3fcdd7f",
+      "inflated_bytes": 1321767,
+      "rows": 7964
+    },
+    {
+      "path": "analyst/tables/features/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "5e5363d0283cf642b27e8c5ae8d1633ea4b291b06c1fc4f26e5e54c578b85b76",
+      "inflated_bytes": 21457,
+      "rows": 191
+    },
+    {
+      "path": "analyst/tables/harvests/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "7bc422f453a71f06854c41d581135a4964bb25be09d949d7459203604a23bd29",
+      "inflated_bytes": 117316,
+      "rows": 795
+    },
+    {
+      "path": "analyst/tables/hosts/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "5c2d5b8984f185de2f31b6cf7bb7e88a9c21a6f9dcd10a7079f1334e57b5cfd0",
+      "inflated_bytes": 318,
+      "rows": 6
+    },
+    {
+      "path": "analyst/tables/lineages/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "f0674172e93a48ee02d7bb8246f0b4e6082b9103fc025fbc24feadc79b53c788",
+      "inflated_bytes": 44691,
+      "rows": 297
+    },
+    {
+      "path": "analyst/tables/measurements/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "19955d24802cf257398d569a0f18b1636e931e9801daaf3392d7059e4d07fff0",
+      "inflated_bytes": 2840252,
+      "rows": 15035
+    },
+    {
+      "path": "analyst/tables/outcomes/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "e2c208ff4d9569116a761ef890bbd1210e73bb14ceb40b63ebbd1332e127ae5c",
+      "inflated_bytes": 208302,
+      "rows": 1323
+    },
+    {
+      "path": "analyst/tables/reporting/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "53d5c09a1feb9aef535871b159dbe7d94de1cfc27bac74e9a7f7e555dca157b9",
+      "inflated_bytes": 125680,
+      "rows": 700
+    },
+    {
+      "path": "analyst/tables/runs/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "d744af2d3d3eb01eef7058653604f921728fc334005f52a1f7b412ea5967c1ca",
+      "inflated_bytes": 377028,
+      "rows": 1276
+    },
+    {
+      "path": "analyst/tables/samples/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "47029de4f0a733fa1a454bba8df569a94681f65af13e48125c32bcaa1895c34f",
+      "inflated_bytes": 1116007,
+      "rows": 6263
+    },
+    {
+      "path": "analyst/tables/studies/part-00000.jsonl.gz",
+      "role": "analyst",
+      "content_sha256": "40600c2840d853a10668838663d38e5f18ad8c8690a95ae5d94189559ed84354",
+      "inflated_bytes": 756,
+      "rows": 7
+    },
+    {
+      "path": "benchmarks/synthetic/assembly/freeze-explorer-summary.json",
+      "role": "published-aggregate",
+      "content_sha256": "13825ca91123decb8045a19abeac7e198f50ed24fef0b51c9c76d04b263f4702",
+      "inflated_bytes": 1709,
+      "rows": 1
+    }
+  ]
+}
