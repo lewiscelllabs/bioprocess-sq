@@ -886,7 +886,9 @@ execution:
   title: M3 execution pilot
   introduction: Synthetic pilots are tracked separately from catalog plans. Context qualification is pending. Fixture assessments apply only to their stated scope.
   missing: Execution evidence is missing.
-  stale: Execution evidence has changed or is unverified. Scores are withheld.
+  stale: Execution evidence could not be verified against the reviewed artifact. Scores are withheld.
+  inputs-changed: Execution inputs differ from the reviewed revision. Scores are withheld.
+  environment-changed: The Explorer build used a different runtime from the recorded run. The reviewed scores remain available.
   pass: Computational pass
   failed: Computational failure
   declined: Method abstained
@@ -959,3 +961,27 @@ prototype:
   lactate: FEED · Probe lactate (mmol/L)
   noise: Near-zero negative assay readings reflect synthetic noise.
   lines: Hours since inoculation. Solid teal lines show early feeding and dashed rust lines show late feeding. Only the early arm was sampled at 24 h. Lines connect observations.
+
+core-culture:
+  title: Core culture simulator review
+  scope: Observed synthetic cultures in a glucose-limited bolus-fed regime. Summary statistics describe independent vessels at each sampled hour. Qualification is pending.
+  source:
+    text: Analyst input SHA-256 {sha}
+    parameters: {sha: text}
+  sham: Same-schedule control
+  arm: Assigned arm
+  vessels: Independent vessels
+  median-chart: "Vessel medians by hour. Solid line: early. Dashed line: late. Dotted line: same schedule."
+  values: View trajectory values and ranges
+  hour: Hours since inoculation
+  harvest: Harvest titer distribution (g/L)
+  minimum: Minimum
+  q1: First quartile
+  median: Median
+  q3: Third quartile
+  maximum: Maximum
+  vcd: Viable-cell density
+  viability: Viability
+  volume: Culture volume
+  glucose: Glucose
+  lactate: Lactate

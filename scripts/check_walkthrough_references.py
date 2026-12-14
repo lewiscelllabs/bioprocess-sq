@@ -14,7 +14,7 @@ from statistics import mean, variance
 
 import yaml
 
-PROTOTYPE = Path("benchmarks/synthetic/prototype-v1")
+PROTOTYPE = Path("benchmarks/synthetic/prototype")
 ANALYST = PROTOTYPE / "analyst"
 
 

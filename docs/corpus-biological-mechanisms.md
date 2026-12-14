@@ -2,7 +2,7 @@
 
 Version 0.1.0-design · Provisional for [#55](https://github.com/lewiscelllabs/bioprocess-sq/issues/55) · Owner [#202](https://github.com/lewiscelllabs/bioprocess-sq/issues/202)
 
-This design covers synthetic suspension CHO studies producing an abstract antibody. The catalog pin is 95b6d11 with 221 SQs and 286 SQI/EVAL pairs. V1 scenarios share biological states and study designs. Each modality observes different aspects of the same trajectory, with assay-specific timing, error and eligibility. The [parameter registry](../benchmarks/synthetic/mechanism-design-v1/parameters.yaml) separates experimental summary anchors from diagnostic assumptions. All diagnostic values are illustrative. The fitted-parameter list is empty.
+This design covers synthetic suspension CHO studies producing an abstract antibody. The catalog pin is 95b6d11 with 221 SQs and 286 SQI/EVAL pairs. V1 scenarios share biological states and study designs. Each modality observes different aspects of the same trajectory, with assay-specific timing, error and eligibility. The [parameter registry](../benchmarks/synthetic/mechanism-design/parameters.yaml) separates experimental summary anchors from diagnostic assumptions. All diagnostic values are illustrative. The fitted-parameter list is empty.
 
 ## Dependencies
 
@@ -40,7 +40,7 @@ flowchart TD
   E --> H
 ```
 
-The [machine-readable graph](../benchmarks/synthetic/mechanism-design-v1/dependencies.yaml) records all update inputs, including the previous value of each integrated state. At time t, executed feed and withdrawals change the opening inventories. Withdrawal records carry the material removed using the concentration at the withdrawal. Compute rates using the resulting amounts and viable-cell inventory at t. The continuous increments advance the inventories, transcripts, proteins and product to the next time step. The desktop diagnostic uses the concentrations and viable cells at t for rate calculation and uses RNA at t for the protein update. Protein-dependent metabolic capacity is a proposed coupling for the richer linked design.
+The [machine-readable graph](../benchmarks/synthetic/mechanism-design/dependencies.yaml) records all update inputs, including the previous value of each integrated state. At time t, executed feed and withdrawals change the opening inventories. Withdrawal records carry the material removed using the concentration at the withdrawal. Compute rates using the resulting amounts and viable-cell inventory at t. The continuous increments advance the inventories, transcripts, proteins and product to the next time step. The desktop diagnostic uses the concentrations and viable cells at t for rate calculation and uses RNA at t for the protein update. Protein-dependent metabolic capacity is a proposed coupling for the richer linked design.
 
 Lag 0 in the graph means a dependency within time t. Lag 1 means an input used in the update to the next time step. A lagged self-edge carries state forward through the balance or relaxation equation. Assays follow their own sampling and result-availability clocks. Restricted reference readback is a separate sink. Preserve the distinction between planned and executed events, account for the position of each sample relative to tied events, and assess causal identifiability from the study design.
 

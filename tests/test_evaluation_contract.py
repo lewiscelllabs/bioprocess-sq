@@ -94,7 +94,7 @@ class SchemaTest(unittest.TestCase):
         self.assertEqual(schema_errors(load_contracts()), [])
 
     def test_pin_document_conforms(self):
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         errors = sorted(validator_for("portfolio-pin.schema.json").iter_errors(pin), key=str)
         self.assertEqual([e.message for e in errors], [])
 
@@ -243,7 +243,7 @@ class PinTest(unittest.TestCase):
         self.assertIn("verified by content", result.stdout)
 
     def test_edited_question_text_is_detected_and_named(self):
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         current = copy.deepcopy(portfolio_digests())
         target = sorted(current["records"]["questions"])[0]
         current["records"]["questions"][target] = "0" * 64
@@ -252,7 +252,7 @@ class PinTest(unittest.TestCase):
 
     def test_counts_alone_would_not_have_caught_it(self):
         """A count-preserving edit leaves every count equal, which is the #212 gap."""
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         current = copy.deepcopy(portfolio_digests())
         target = sorted(current["records"]["instances"])[0]
         current["records"]["instances"][target] = "f" * 64
@@ -262,7 +262,7 @@ class PinTest(unittest.TestCase):
 
     def test_post_pin_admission_is_allowed_and_not_an_error(self):
         """V2 admission must be able to continue while V1 stays frozen."""
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         current = copy.deepcopy(portfolio_digests())
         current["records"]["questions"]["SQ-9999"] = "a" * 64
         problems, admissions = compare_to_pin(pin, current)
@@ -270,7 +270,7 @@ class PinTest(unittest.TestCase):
         self.assertIn("question SQ-9999", admissions)
 
     def test_admission_does_not_move_the_frozen_denominator(self):
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         before = v1_denominator(pin)
         current = copy.deepcopy(portfolio_digests())
         for index in range(5):
@@ -284,7 +284,7 @@ class PinTest(unittest.TestCase):
         self.assertEqual(before["instances"], 286)
 
     def test_removing_a_pinned_record_is_still_an_error(self):
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         current = copy.deepcopy(portfolio_digests())
         target = sorted(current["records"]["questions"])[0]
         del current["records"]["questions"][target]
@@ -292,7 +292,7 @@ class PinTest(unittest.TestCase):
         self.assertTrue(any(target in p for p in problems), problems)
 
     def test_review_status_is_excluded_from_the_digest(self):
-        pin = json.loads((CONTRACT_DIR / "v1-portfolio-pin.json").read_text())
+        pin = json.loads((CONTRACT_DIR / "portfolio-pin.json").read_text())
         self.assertIn("review_status", pin["digested_fields"]["excluded"])
         self.assertNotIn("review_status", pin["digested_fields"]["questions"])
         self.assertNotIn("review_status", pin["digested_fields"]["instances"])

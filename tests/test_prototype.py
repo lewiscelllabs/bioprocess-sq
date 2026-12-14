@@ -25,7 +25,7 @@ import reference_corroboration  # noqa: E402
 import run_template_pilot  # noqa: E402
 from evaluation_contract import load_contracts  # noqa: E402
 
-PROTOTYPE = ROOT / "benchmarks/synthetic/prototype-v1"
+PROTOTYPE = ROOT / "benchmarks/synthetic/prototype"
 
 
 def read_csv(name: str) -> list[dict]:

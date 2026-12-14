@@ -4,7 +4,7 @@ This is the small-fixture runner for [#33](https://github.com/lewiscelllabs/biop
 It consumes the [0.3.0 contract](evaluation-contract.md) at #221 plus
 [additional bindings](../benchmarks/execution/templates.yaml) and
 [references](../benchmarks/execution/references.yaml) in the same format.
-The shared registry also supports the [#204 prototype](prototype-v1.md).
+The shared registry also supports the [#204 prototype](prototype.md).
 After #225, `run_template_pilot.py` runs the original nine shared contexts
 plus four intervention and RCA walkthroughs. This runner explicitly selects
 the original nine and six #33 contexts. The coverage table below is scoped
@@ -14,41 +14,89 @@ prototype walkthroughs.
 The [execution record](../benchmarks/execution/execution.json) has its own
 [schema](../schemas/execution.schema.json), version 1.0.0. All records are synthetic.
 V1 uses AI-assisted scientific critique and maintainer design acceptance.
-Acceptance of this design is pending. Formal human SME adjudication is deferred to V2.
+The maintainer accepted the scoped design in #55. Formal human SME adjudication is deferred to V2.
 
 ## Reproduce
 
-Use a clean checkout with the recorded Linux x86-64 environment for exact replay.
-The stored report specifies CPython 3.12.16, NumPy 2.3.5, PyYAML 6.0.3,
-jsonschema 4.26.0 and referencing 0.37.0. BLAS implementations and CPU instructions
-can affect the last digits. The numerical regression suite allows floating-point
-variation across installations.
+Use a clean checkout with Python 3.12 and the repository requirements for
+portable replay. This checks the same frozen inputs, manifests, result fields
+and decisions, with the existing numerical regression tolerance
+(`atol=1e-12`, `rtol=1e-7`). This tolerance applies only to replay comparison
+of floating-point results. The scorer still applies the declared scientific
+criteria on every run.
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/generate_portfolio_pin.py --check
 python scripts/validate_evaluation_contract.py
-python scripts/run_evaluations.py --check
+python scripts/check_execution_replay.py
 python scripts/run_evaluations.py --output /tmp/m3-replay.json
 python scripts/execution_coverage.py > /tmp/m3-coverage.csv
 diff -u benchmarks/execution/coverage.csv /tmp/m3-coverage.csv
-python -m unittest tests.test_execution
+python -m unittest discover -s tests -p test_execution.py
 python scripts/generate_catalog_explorer.py --output /tmp/m3/index.html
 node tests/catalog_explorer_browser.cjs /tmp/m3/index.html
 ```
 
+The optional exact replay command, `python scripts/run_evaluations.py --check`,
+is for an isolated checkout of the review revision at
+`6da6531156a6dc0cc10466c5c687445e45a794c8`. It also requires the recorded
+runtime and identical numerical output bytes. The current checkout uses the
+[stable paths](stable-artifact-paths.md) for new local replay candidates.
+The portable comparison requires the exact migrated input file checksums
+before it compares the manifests and results with the original report.
+The reviewed #241 run records Linux x86-64, CPython 3.12.3, NumPy 2.5.5,
+PyYAML 6.0.3, jsonschema 4.26.0 and referencing 0.37.0. See the report's
+`environment` field for the recorded worker settings. BLAS builds and CPU
+instructions can affect the last digits even when these versions match.
+Each candidate report records the runtime that actually executed it.
+
 For Chromium setup see the [Explorer instructions](../explorer/README.md).
 Open **Benchmark Explorer → M3 execution pilot**. Inspect EVAL-0122, EVAL-0005,
-EVAL-0008 and EVAL-0012. Existing evaluation fragments and the Scientific Review
-workflow remain unchanged. The catalog badge describes the legacy plan. The
-separate pilot section describes execution of versioned contexts.
+EVAL-0008 and EVAL-0012. A different build runtime shows a notice and retains
+the reviewed scores. Changed inputs or an unverified artifact withhold scores
+with distinct messages. Coverage includes reviewed evidence on a different
+build runtime.
 
-The default CLI reports outcomes without overwriting the evidence. A successful
-replay means the computation completed. Individual criteria can fail. The
-`--check` command additionally requires identical report bytes including the
-environment and recorded failures. An invalid plan, broken independent reference,
-unexpected worker failure or malformed answer aborts the run. No partial batch
-is published.
+### Regenerate a candidate after a reviewed input change
+
+Use the portable replay environment above. If the execution selection lock
+has changed, first calculate and review a candidate lock in isolation.
+
+```sh
+PYTHONPATH=scripts python - <<'PYLOCK' > /tmp/m3-inputs.json
+import json
+from execution_plan import selection, source_files
+print(json.dumps(source_files(selection()), indent=2, sort_keys=True))
+PYLOCK
+diff -u benchmarks/execution/inputs.json /tmp/m3-inputs.json
+```
+
+After reviewing the changed inputs and assumptions, copy the candidate lock
+to `benchmarks/execution/inputs.json` in the review branch if needed. Generate a
+candidate report and print both checksums for review.
+
+```sh
+python scripts/run_evaluations.py --output /tmp/m3-replay.json
+PYTHONPATH=scripts python - <<'PYREPORT'
+from hashlib import sha256
+import json
+from pathlib import Path
+from execution_evidence import science_checksum
+data = Path("/tmp/m3-replay.json").read_bytes()
+print("REPORT_SHA", sha256(data).hexdigest())
+print("SCIENCE_SHA", science_checksum(json.loads(data)))
+PYREPORT
+```
+
+Review manifest and result changes, expected failures, and the public
+projection before proposing a new publication pin. The
+[pin module](../scripts/execution_evidence.py) records both checksums. The
+reviewed #241 artifact is pinned at
+[`6da6531156a6dc0cc10466c5c687445e45a794c8`](https://github.com/lewiscelllabs/bioprocess-sq/blob/6da6531156a6dc0cc10466c5c687445e45a794c8/benchmarks/execution/execution.json).
+A runtime-only replay requires no lock or publication change. The runner
+aborts on an invalid plan, broken independent reference, unexpected worker
+failure or malformed answer before writing a candidate.
 
 ## What ran
 
@@ -69,12 +117,9 @@ answered prediction was rejected. All 15 contexts await separate qualification.
 
 ![Explorer showing the clone prediction, bootstrap interval and separate rejection](images/execution-screening.png)
 
-**Unit discrepancy.** The frozen SQI-0005 specifies uM, while the original
-paired-bias reference says mg/L. The report preserves both declarations, flags
-the conflict and makes no conversion. The legacy pass applies only to arithmetic.
-Resolve against source provenance in [#203](https://github.com/lewiscelllabs/bioprocess-sq/issues/203#issuecomment-7646408470)
-before pooling or qualifying results. The additive sampling context follows
-the frozen instance.
+**Paired-bias units.** The #203 correction aligned both reference entries with
+the frozen SQI-0005 unit, uM. The historical unit mismatch remains in the
+earlier evidence revision.
 
 ## Scientific critique and limitations
 
@@ -172,17 +217,15 @@ stable fragments and a review of historical packet resolution.
    A subprocess alone provides no adversarial isolation.
 3. Each manifest fingerprints its SQI, evaluation, binding, template, dataset,
    reference, source code and runtime. The evidence digest also binds the
-   result. Review status is excluded from SQI identity. Retain historic
-   outputs separately when inputs change. Rebuild the input lock only after
-   comparing proposed changed files and rechecking assumptions. Replay,
-   inspect failures, verify disclosure and explicitly update the report
-   digest in [the adapter](../scripts/explorer_execution.py) for a new release.
-4. The Explorer verifies the exact report and source hashes before projecting
-   selected aggregates. Stale or missing batches withhold scores. Raw runner
-   records, predictions, labels, split membership, thresholds and private
-   evidence stay out of the new projection. The legacy public fixtures retain
-   their pre-existing answers. All smoke inputs here are synthetic and in
-   public source control. Keep restricted data outside the repository.
+   result. Review status is excluded from SQI identity. The scientific
+   checksum covers the full-precision inputs, manifests and results, excluding
+   the runtime stamp and its derived fingerprints. The exact artifact
+   checksum protects the archived bytes, including all provenance.
+4. The Explorer verifies both report checksums and current input hashes before
+   projecting selected aggregates. The publication pin authorizes only the
+   reviewed report. Raw runner records, predictions, labels, split
+   membership, thresholds and private evidence stay out of the projection.
+   The legacy public fixtures retain their pre-existing answers.
 5. For V2, prespecify an authorized orthogonal assay, controlled outcome,
    held-out observation or blinded adjudication with uncertainty and ambiguity
    handling. Extend the reference vocabulary before adding unsupported kinds.

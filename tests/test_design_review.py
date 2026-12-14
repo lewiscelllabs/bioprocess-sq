@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW = ROOT / "docs/design-review-v1"
+REVIEW = ROOT / "docs/design-review"
 REPORT = yaml.safe_load((REVIEW / "manifest.yaml").read_text(encoding="utf-8"))
 BASE = REPORT["baseline"]
 PILOT = "benchmarks/synthetic/prototype-v1/analyst/"
@@ -36,8 +36,8 @@ class IntegratedReview(unittest.TestCase):
         self.assertIs(gate["production_authorized"], False)
         self.assertIs(gate["m4_evidence_authorized"], False)
         self.assertEqual(gate["corpus_freeze_owner"], 210)
-        self.assertEqual(set(gate["outstanding"]), {203, 55, 30})
-        self.assertEqual(set(gate["reconciled"]), {226, 227, 232, 236})
+        self.assertEqual(set(gate["outstanding"]), {55, 30})
+        self.assertEqual(set(gate["reconciled"]), {203, 226, 227, 232, 236})
         self.assertEqual(git("rev-parse", BASE["commit"] + "^{tree}"), BASE["tree"])
         self.assertEqual({item["pr"] for item in REPORT["components"]},
                          {212, 214, 215, 216, 217, 219, 221, 223, 224, 225})
@@ -54,7 +54,7 @@ class IntegratedReview(unittest.TestCase):
         integrated = REPORT["integrated"]
         revision = integrated["commit"]
         self.assertEqual(git("rev-parse", revision + "^{tree}"), integrated["tree"])
-        for role in ("policy", "explorer", "correction", "architecture", "critique", "publication", "audit", "dashboard"):
+        for role in ("policy", "explorer", "correction", "architecture", "critique", "publication", "audit", "dashboard", "interim", "final_correction"):
             merge = integrated[role + "_merge"]
             git("merge-base", "--is-ancestor", merge, revision)
             self.assertIn(f"pull request #{integrated[role + '_pr']} ", git("show", "-s", "--format=%s", merge))
@@ -90,7 +90,7 @@ class IntegratedReview(unittest.TestCase):
         expected = pin["publication"]
 
         def read(path):
-            return git("show", pin["audit_merge"] + ":benchmarks/" + path)
+            return git("show", pin["commit"] + ":benchmarks/" + path)
 
         records = json.loads(read("execution/execution.json"))["records"]
         refs = {r["id"]: r for r in yaml.safe_load(read("evaluation/references.yaml"))["references"]}
@@ -191,12 +191,74 @@ class IntegratedReview(unittest.TestCase):
         self.assertEqual(hashlib.sha256(fingerprints.encode("ascii")).hexdigest(), pin["explorer_input_digest"])
         self.assertIn(pin["explorer_input_digest"], git("show", pin["commit"] + ":scripts/explorer_prototype.py"))
         for path in ("catalog", "benchmarks/synthetic/coverage-v1", "benchmarks/synthetic/entity-design-v1",
-                     PILOT.rstrip("/"), "benchmarks/qualifications.yaml"):
+                     PILOT + "measurements.csv", "benchmarks/qualifications.yaml"):
             self.assertEqual(git("rev-parse", pin["commit"] + ":" + path), git("rev-parse", BASE["commit"] + ":" + path))
 
-    def test_merged_execution_and_control_populations(self):
+        # The protocol and MEDIA summary changed. Preserve the original tree comparison.
+        self.assertEqual(git("rev-parse", pin["dashboard_merge"] + ":" + PILOT.rstrip("/")),
+                         git("rev-parse", BASE["commit"] + ":" + PILOT.rstrip("/")))
+
+    def test_final_review_tracks_the_independently_reviewed_tree(self):
+        pin = REPORT["integrated"]
+        repair = REPORT["parallel_evidence"]["repair_203"]
+        revision = pin["commit"]
+        self.assertEqual(revision, pin["final_correction_merge"])
+        self.assertEqual(revision, repair["merged_revision"])
+        self.assertEqual(revision, pin["pages_and_review_source"])
+        self.assertEqual(git("rev-parse", revision + "^1"), pin["interim_merge"])
+        self.assertEqual(git("rev-parse", revision + "^2"), repair["final_revision"])
+        self.assertEqual(repair["final_revision"], pin["final_correction_head"])
+        self.assertEqual(git("rev-parse", repair["final_revision"] + "^{tree}"), pin["tree"])
+        prior = subprocess.check_output(["git", "show", pin["interim_merge"] +
+                                         ":docs/design-review-v1/manifest.yaml"], cwd=ROOT)
+        self.assertEqual(hashlib.sha256(prior).hexdigest(), pin["interim_manifest_sha256"])
+        self.assertEqual(repair["assessment"], pin["independent_review"])
+        self.assertNotEqual(repair["assessment"], repair["superseded_hold"])
+        self.assertEqual(repair["remaining"], [])
+        self.assertFalse(repair["day3_inputs_identical"])
+        self.assertFalse(repair["upstream_scale_prose"])
+        self.assertEqual(REPORT["gate"]["recommendation"], "accept-scoped-synthetic-v1")
+        self.assertIn("v" + REPORT["version"], (REVIEW / "README.md").read_text(encoding="utf-8"))
+
         def read(path):
-            return git("show", REPORT["integrated"]["commit"] + ":" + path)
+            return git("show", revision + ":" + path)
+
+        self.check_pilots(read)
+        refs = yaml.safe_load(read("benchmarks/evaluation/references.yaml"))["references"]
+        scopes = Counter((r["insufficiency_kind"], r["insufficiency_scope"])
+                         for r in refs if "insufficiency_kind" in r)
+        self.assertEqual(scopes, {("non_identifiable", "permitted_data"): repair["permitted_data_cases"],
+                                  ("rubric_insufficient", "declared_rubric"): repair["rubric_refusals"]})
+        source = "benchmarks/evaluation/fixtures/rca-investigation/investigation.csv"
+        rows = list(csv.DictReader(read(source).splitlines()))
+        self.assertEqual(Counter(r["cohort"] for r in rows),
+                         {"investigation": repair["retained_rows"], "corrective": 8})
+        self.assertIn(source, pin["sha256"])
+
+    def test_final_execution_evidence(self):
+        pin = REPORT["integrated"]
+
+        def digest(value):
+            return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+        def blob(path):
+            return subprocess.check_output(["git", "--no-replace-objects", "show", pin["commit"] + ":" + path],
+                                           cwd=ROOT)
+
+        report = json.loads(blob("benchmarks/execution/execution.json"))
+        lock = json.loads(blob("benchmarks/execution/inputs.json"))
+        self.assertEqual((len(lock), len(report["files"])), (22, 35))
+        for group in (lock, report["files"]):
+            for path, expected in group.items():
+                self.assertEqual(hashlib.sha256(blob(path)).hexdigest(), expected, path)
+        for record in report["records"]:
+            fingerprint = digest([report["files"], report["environment"], record["manifest"]])
+            self.assertEqual(record["fingerprint"], fingerprint)
+            self.assertEqual(record["evidence_sha256"], digest([fingerprint, record["result"]]))
+
+    def test_historical_execution_and_control_populations(self):
+        def read(path):
+            return git("show", REPORT["integrated"]["dashboard_merge"] + ":" + path)
 
         fixtures = "benchmarks/evaluation/fixtures/"
         rows = list(csv.DictReader(read(fixtures + "censored-forecast/runs.csv").splitlines()))

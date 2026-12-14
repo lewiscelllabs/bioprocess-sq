@@ -85,7 +85,7 @@ def registered_fixtures():
 
 
 def source_files(docs):
-    paths = ["benchmarks/evaluation/v1-portfolio-pin.json", "scripts/evaluation_fixtures.py",
+    paths = [PIN_PATH.relative_to(ROOT).as_posix(), "scripts/evaluation_fixtures.py",
              "scripts/transfer_reference.py"]
     paths += [f"benchmarks/{folder}/{name}" for folder in ("evaluation", "execution") for name in docs]
     declared_by = registered_fixtures()

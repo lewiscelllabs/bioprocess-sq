@@ -10,18 +10,19 @@ import unittest
 from unittest.mock import patch
 
 from jsonschema import Draft202012Validator
-import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from check_execution_replay import compare
 from evaluation_templates import MethodResult
 from execution_coverage import coverage
+from execution_evidence import current_inputs, runtime_stamp, science_checksum
 from execution_plan import CLOCKS, DIRECTORY, REPORT, digest, plan, prepare, validate_partition
 from explorer_execution import projection
 from generate_benchmark_index import load_datasets
 from generate_catalog_explorer import build_index
-from run_evaluations import execute, invoke, predictive_metrics, score
+from run_evaluations import WORKER_ENV, execute, invoke, predictive_metrics, score
 from transfer_reference import scale_interaction
 
 
@@ -45,24 +46,19 @@ class ExecutionTests(unittest.TestCase):
         validator.validate(self.report)
         self.assertEqual(len(self.report["records"]), 15)
         self.assertEqual(self.cases.keys(), self.rows.keys())
-        self.assertEqual(self.report["files"], self.files)
+        self.assertEqual(current_inputs(self.report["files"]), self.files)
+        environment = {**runtime_stamp(), "worker": WORKER_ENV}
+        replay = {**self.report, "environment": environment, "files": self.files, "records": []}
         for name, case in self.cases.items():
             with self.subTest(binding=name):
                 saved = self.rows[name]
-                # Reproduce semantics across BLAS/Python builds. The CLI checks
-                # exact bytes including the actual runtime for a strict replay.
-                fresh = execute(case, self.files, self.report["environment"])
-                self.assertEqual(fresh["fingerprint"], saved["fingerprint"])
-                self.assertEqual(digest([saved["fingerprint"], saved["result"]]), saved["evidence_sha256"])
-                self.assertEqual(saved["result"].keys(), fresh["result"].keys())
-                for k, actual in fresh["result"].items():
-                    expected = saved["result"][k]
-                    if k == "uncertainty":
-                        np.testing.assert_allclose(actual["bounds"], expected["bounds"], atol=1e-12)
-                    elif isinstance(actual, (float, list)):
-                        np.testing.assert_allclose(actual, expected, atol=1e-12)
-                    else:
-                        self.assertEqual(actual, expected)
+                fresh = execute(case, self.files, environment)
+                for record, stamp, files in ((saved, self.report["environment"], self.report["files"]),
+                                             (fresh, environment, self.files)):
+                    self.assertEqual(digest([files, stamp, record["manifest"]]), record["fingerprint"])
+                    self.assertEqual(digest([record["fingerprint"], record["result"]]), record["evidence_sha256"])
+                replay["records"].append(fresh)
+        compare(self.report, json.loads(json.dumps(replay, allow_nan=False)))
         self.assertEqual(sum(r["result"]["computational_pass"] for r in self.rows.values()), 13)
         # #33 recorded a unit_conflict marker here because SQI-0005 specifies uM while
         # the reference manifest specified mg/L. The #203 correction resolved that at the
@@ -168,6 +164,21 @@ class ExecutionTests(unittest.TestCase):
     def test_public_disclosure_and_staleness(self):
         view = projection(ROOT, self.questions, self.datasets)
         self.assertEqual(view["state"], "ready")
+        with patch("explorer_execution.runtime_stamp", return_value=self.report["environment"]):
+            original = projection(ROOT, self.questions, self.datasets)
+        self.assertNotIn("environment", original)
+        for environment in (
+            {**self.report["environment"], "python": "3.12.100"},
+            {**self.report["environment"], "packages": {**self.report["environment"]["packages"], "numpy": "9.9.9"}},
+        ):
+            with patch("explorer_execution.runtime_stamp", return_value=environment):
+                changed = projection(ROOT, self.questions, self.datasets)
+            self.assertEqual(changed, {**original, "environment": "changed"})
+        questions = deepcopy(self.questions)
+        instance = next(i for q in questions for i in q["instances"] if i["id"] == "SQI-0122")
+        instance["evaluation"]["metric"] = "revised metric"
+        self.assertEqual(projection(ROOT, questions, self.datasets),
+                         {"version": 1, "state": "stale", "reason": "inputs-changed"})
         text = json.dumps(view)
         for token in ("REF-", "BIND-", "parameters", "threshold", "precision_requirement",
                       "partitions", "value_source", "harvest_qp", "oracle_artifact", "C38"):
@@ -182,17 +193,48 @@ class ExecutionTests(unittest.TestCase):
                 shutil.copyfile(ROOT / source, root / source)
             for name in ("scripts/run_evaluations.py", "benchmarks/execution/references.yaml",
                          "benchmarks/execution/templates.yaml", "benchmarks/execution/clones.csv",
+                         "benchmarks/evaluation/templates.yaml", "benchmarks/evaluation/portfolio-pin.json",
                          "benchmarks/execution/execution.json"):
                 path = root / name
                 original = path.read_bytes()
                 path.write_bytes(original + b"PRIVATE_SENTINEL")
-                self.assertEqual(projection(root, self.questions, self.datasets), {"version": 1, "state": "stale"})
+                reason = "artifact-unverified" if path.name == "execution.json" else "inputs-changed"
+                self.assertEqual(projection(root, self.questions, self.datasets),
+                                 {"version": 1, "state": "stale", "reason": reason})
                 path.write_bytes(original)
+            report_path = root / REPORT.relative_to(ROOT)
+            tampered = deepcopy(self.report)
+            tampered["environment"]["python"] = "3.12.100"
+            self.assertEqual(science_checksum(tampered), science_checksum(self.report))
+            report_path.write_text(json.dumps(tampered))
+            self.assertEqual(projection(root, self.questions, self.datasets),
+                             {"version": 1, "state": "stale", "reason": "artifact-unverified"})
+            shutil.copyfile(REPORT, report_path)
             with (root / "benchmarks/datasets.yaml").open("a") as stream:
                 stream.write("\n- {id: locked, distribution: restricted, path: benchmarks/execution/clones.csv}\n")
             self.assertNotIn("EVAL-0122", projection(root, self.questions, self.datasets)["by_evaluation"])
             (root / REPORT.relative_to(ROOT)).unlink()
             self.assertEqual(projection(root, self.questions, self.datasets)["state"], "missing")
+
+    def test_portable_replay_rejects_changed_inputs_and_results(self):
+        candidate = deepcopy(self.report)
+        candidate["environment"]["python"] = "3.12.100"
+        for record in candidate["records"]:
+            fingerprint = digest([candidate["files"], candidate["environment"], record["manifest"]])
+            record["fingerprint"] = fingerprint
+            record["evidence_sha256"] = digest([fingerprint, record["result"]])
+        self.assertEqual(science_checksum(candidate), science_checksum(self.report))
+        candidate["files"] = self.files
+        compare(self.report, candidate)
+        candidate["records"][0]["result"]["test_rmse"] += 1e-13
+        self.assertNotEqual(science_checksum(candidate), science_checksum(self.report))
+        compare(self.report, candidate)
+        candidate["records"][0]["result"]["test_rmse"] += 1e-5
+        with self.assertRaisesRegex(ValueError, "Replay result differs"):
+            compare(self.report, candidate)
+        candidate["files"] = {}
+        with self.assertRaisesRegex(ValueError, "Replay inputs"):
+            compare(self.report, candidate)
 
     def test_distinct_coverage(self):
         rows = list(coverage())

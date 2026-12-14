@@ -10,7 +10,7 @@
 # #204's amendment with one lineage link and one molecular link.
 #
 # Dynamics come from the #202 mechanism design: scripts/check_corpus_mechanisms.py
-# supplies the balance equations and benchmarks/synthetic/mechanism-design-v1 the
+# supplies the balance equations and benchmarks/synthetic/mechanism-design the
 # parameters. Those parameters are literature-anchored for plausibility and context
 # only; none is fitted to experimental data, so no number here is a process
 # recommendation.
@@ -40,7 +40,7 @@ generation:
     the reads carry noise. This is what makes an interval-valued output meaningful
     while keeping the planted effect exact.
   grid_hours: [0, 24, 48, 72]
-  mechanism_source: benchmarks/synthetic/mechanism-design-v1/parameters.yaml
+  mechanism_source: benchmarks/synthetic/mechanism-design/parameters.yaml
 
 studies:
   FEED:

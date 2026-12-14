@@ -14,7 +14,7 @@ def coverage():
     index = build_benchmark_index(ROOT, questions)
     pilot = index["execution_pilot"]
     if pilot["state"] != "ready":
-        raise ValueError("Missing or stale execution evidence")
+        raise ValueError("Execution evidence unavailable: " + pilot.get("reason", pilot["state"]))
     assessments = index["qualification"]["by_instance"]
     rows = []
     for row in index["evaluations"]:

@@ -1,7 +1,7 @@
 # FEED contract check
 
 This is the acceptance record for [#232](https://github.com/lewiscelllabs/bioprocess-sq/issues/232).
-It checks the integrated prototype against the [#201 dictionary](../benchmarks/synthetic/entity-design-v1/dictionary.yaml).
+It checks the integrated prototype against the [#201 dictionary](../benchmarks/synthetic/entity-design/dictionary.yaml).
 The short, glucose-limited synthetic study illustrates representation and timing. It cannot
 establish process realism, scientific qualification or sufficiency for MIAYBE or TERROIR.
 
@@ -18,13 +18,13 @@ establish process realism, scientific qualification or sufficiency for MIAYBE or
 
 ## Trace one vessel
 
-From [FEED](../benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv), FC1-R01 is the
+From [FEED](../benchmarks/synthetic/prototype/analyst/feed-runs.csv), FC1-R01 is the
 assignment unit and run in campaign block FC1, late arm, clone CL-A, lineage LN-P12.
 The compact unit string `run` names the grain. The adapter uses the actual run ID as
 `runs.unit`. FC2-R06 supplies the other arm, campaign and clone. These two deliberately
 selected rows test joins only. They cannot estimate an effect.
 
-The [long file](../benchmarks/synthetic/prototype-v1/analyst/measurements.csv) key is
+The [long file](../benchmarks/synthetic/prototype/analyst/measurements.csv) key is
 (run, sampled hour since inoculation, method). Each method at a time gets one digital
 aliquot and one assay with the same local key in separate tables. Sample keys group
 simultaneous reads from the same run. The adapter retains the recorded batch and units.
@@ -40,7 +40,7 @@ design. No independent execution log or physical specimen tracking exists.
 | Same sample → FC1-R01-h72-titer_hplc → outcome on harvest FC1-R01 | 0.033787 g/L | h96 |
 
 The whole-broth fraction assumes full recovery of the remaining nominal volume.
-The [design parameters](../benchmarks/synthetic/mechanism-design-v1/parameters.yaml)
+The [design parameters](../benchmarks/synthetic/mechanism-design/parameters.yaml)
 give 1.00 L initial + 0.15 L feed − 0.02 L withdrawal = 1.13 L. This satisfies the
 positive `harvests.recovered_l` constraint under the explicit `assumed-full-recovery`
 reporting model. It is bookkeeping only. Neither independent recovered volume nor
@@ -48,7 +48,7 @@ product mass is present. No mass is back-calculated from the titer.
 
 ## Routes and cutoffs
 
-The compact [register](../benchmarks/synthetic/prototype-v1/analyst/derivation-register.yaml)
+The compact [register](../benchmarks/synthetic/prototype/analyst/derivation-register.yaml)
 uses `elements`. Only the following pairs translate to typed selectors. Each reporting
 closure contains the target alone. Each semantic closure contains both selectors.
 

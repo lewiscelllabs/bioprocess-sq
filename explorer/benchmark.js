@@ -1,5 +1,14 @@
 "use strict";
 
+function executionEvidenceNotice(view) {
+    if (view?.state === "ready") {
+        return view.environment === "changed" ? message("execution.environment-changed") : null;
+    }
+    if (view?.state === "missing") return message("execution.missing");
+    if (view?.reason === "inputs-changed") return message("execution.inputs-changed");
+    return message("execution.stale");
+}
+
 function renderQualifications(parent, records) {
     if (!records?.length) return;
     const element = (tag, container, text) => {
@@ -170,6 +179,80 @@ function mountBenchmarks(catalog) {
     };
     const revealPrototype = mountPrototype(catalog, {element, link, fields, disclosure});
     const revealCorpus = mountCorpus(catalog, {element, link, fields, disclosure, table, evidenceLabels});
+    const core = index.core_culture;
+    const corePanel = core && disclosure(document.getElementById("benchmark-prototype").parentElement,
+        "benchmark-core-culture", message("core-culture.title"));
+    if (corePanel) {
+        element("p", corePanel, message("core-culture.scope"));
+        element("p", corePanel, formatMessage("core-culture.source", {sha: core.sha256}));
+        const arms = [
+            ["early", message("prototype.early")],
+            ["late", message("prototype.late")],
+            ["sham", message("core-culture.sham")],
+        ];
+        const armLabel = message("core-culture.arm");
+        const titles = [
+            ["vcd", message("core-culture.vcd")],
+            ["viability", message("core-culture.viability")],
+            ["volume", message("core-culture.volume")],
+            ["glucose", message("core-culture.glucose")],
+            ["lactate", message("core-culture.lactate")],
+        ];
+        table(corePanel, message("core-culture.harvest"), [armLabel, message("core-culture.vessels"),
+            message("core-culture.minimum"), message("core-culture.q1"), message("core-culture.median"),
+            message("core-culture.q3"), message("core-culture.maximum")],
+        arms.map(([arm, name]) => [name, core.counts[arm], ...core.distribution[arm]]));
+        const chartGrid = element("div", corePanel);
+        chartGrid.className = "prototype-plots";
+        const colors = ["#006d64", "#a44819", "#414a82"];
+        const dashes = ["none", "5 3", "2 3"];
+        for (const [feature, title] of titles) {
+            const label = `${title} (${core.units[feature]})`;
+            const figure = element("figure", chartGrid);
+            element("strong", figure, label);
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("viewBox", "0 0 340 160");
+            svg.setAttribute("role", "img");
+            svg.setAttribute("aria-label", label + ". " + message("core-culture.median-chart"));
+            figure.append(svg);
+            function draw(tag, attrs, text) {
+                const node = document.createElementNS(svg.namespaceURI, tag);
+                for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+                if (text != null) node.textContent = text;
+                svg.append(node);
+                return node;
+            }
+            const points = arms.flatMap(([arm]) => core.series[arm][feature]);
+            const maximum = Math.max(...points.map(point => point[3]), 0.000001);
+            const x = hour => 47 + hour * 2.2;
+            const y = value => 126 - 103 * value / maximum;
+            for (const tick of [0, maximum / 2, maximum]) {
+                draw("line", {x1: 47, x2: 313, y1: y(tick), y2: y(tick), stroke: "#d2dfdc"});
+                draw("text", {x: 43, y: y(tick) + 4, "text-anchor": "end", "font-size": 12},
+                    Number(tick.toPrecision(3)));
+            }
+            for (const hour of [0, 24, 48, 72, 96, 120]) {
+                draw("text", {x: x(hour), y: 145, "text-anchor": "middle", "font-size": 12}, hour);
+            }
+            arms.forEach(([arm, name], i) => {
+                const line = core.series[arm][feature].map(([hour, value]) => [x(hour), y(value)].join(","));
+                const curve = draw("polyline", {points: line.join(" "), fill: "none", stroke: colors[i],
+                    "stroke-width": 2, "stroke-dasharray": dashes[i]});
+                const hover = document.createElementNS(svg.namespaceURI, "title");
+                hover.textContent = name;
+                curve.append(hover);
+            });
+            element("figcaption", figure, message("core-culture.median-chart"));
+        }
+        const values = element("details", corePanel);
+        element("summary", values, message("core-culture.values"));
+        for (const [feature, title] of titles) {
+            table(values, `${title} (${core.units[feature]})`,
+                [armLabel, message("core-culture.hour"), message("core-culture.median"),
+                    message("core-culture.minimum"), message("core-culture.maximum")],
+                arms.flatMap(([arm, name]) => core.series[arm][feature].map(point => [name, ...point])));
+        }
+    }
     const statusLabel = entry => evidenceLabels[status(entry)];
     function pilotPlot(parent, metrics) {
         const figure = element("figure", parent);
@@ -489,9 +572,9 @@ function mountBenchmarks(catalog) {
                 link(intro, id, "#benchmark-" + id);
                 intro.append(" ");
             }
-        } else {
-            element("p", intro, pilot.state === "missing" ? message("execution.missing") : message("execution.stale"));
         }
+        const notice = executionEvidenceNotice(pilot);
+        if (notice) element("p", intro, notice);
         if (catalog.build_provenance?.sha) {
             element("br", intro);
             link(intro, message("execution.methods"), "https://github.com/lewiscelllabs/bioprocess-sq/blob/" +
@@ -905,6 +988,10 @@ function mountBenchmarks(catalog) {
         }
         clearLinkedRecord();
         if (!fragment.startsWith("benchmark-")) return;
+        if (corePanel && fragment === corePanel.id) {
+            corePanel.open = true;
+            return corePanel;
+        }
         const context = revealPrototype(fragment) ?? revealCorpus(fragment);
         if (context) return context;
         const qualification = fragment.match(/^(benchmark-EVAL-\d+)-QUAL-[A-Z0-9-]+-r\d+$/);
