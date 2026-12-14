@@ -62,7 +62,7 @@ from check_corpus_mechanisms import diagnostic as _diagnostic  # noqa: E402
 from check_corpus_mechanisms import parameters, read_design  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOTYPE = ROOT / "benchmarks/synthetic/prototype-v1"
+PROTOTYPE = ROOT / "benchmarks/synthetic/prototype"
 
 
 def load_protocol() -> dict:

@@ -41,7 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_corpus_mechanisms import diagnostic, parameters  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOTYPE = ROOT / "benchmarks/synthetic/prototype-v1"
+PROTOTYPE = ROOT / "benchmarks/synthetic/prototype"
 PROTOCOL = PROTOTYPE / "protocol.yaml"
 
 MEASUREMENT_COLUMNS = [

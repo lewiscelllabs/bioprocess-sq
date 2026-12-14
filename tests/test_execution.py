@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from check_execution_replay import compare
 from evaluation_templates import MethodResult
 from execution_coverage import coverage
-from execution_evidence import runtime_stamp, science_checksum
+from execution_evidence import current_inputs, runtime_stamp, science_checksum
 from execution_plan import CLOCKS, DIRECTORY, REPORT, digest, plan, prepare, validate_partition
 from explorer_execution import projection
 from generate_benchmark_index import load_datasets
@@ -46,15 +46,16 @@ class ExecutionTests(unittest.TestCase):
         validator.validate(self.report)
         self.assertEqual(len(self.report["records"]), 15)
         self.assertEqual(self.cases.keys(), self.rows.keys())
-        self.assertEqual(self.report["files"], self.files)
+        self.assertEqual(current_inputs(self.report["files"]), self.files)
         environment = {**runtime_stamp(), "worker": WORKER_ENV}
-        replay = {**self.report, "environment": environment, "records": []}
+        replay = {**self.report, "environment": environment, "files": self.files, "records": []}
         for name, case in self.cases.items():
             with self.subTest(binding=name):
                 saved = self.rows[name]
                 fresh = execute(case, self.files, environment)
-                for record, stamp in ((saved, self.report["environment"]), (fresh, environment)):
-                    self.assertEqual(digest([self.files, stamp, record["manifest"]]), record["fingerprint"])
+                for record, stamp, files in ((saved, self.report["environment"], self.report["files"]),
+                                             (fresh, environment, self.files)):
+                    self.assertEqual(digest([files, stamp, record["manifest"]]), record["fingerprint"])
                     self.assertEqual(digest([record["fingerprint"], record["result"]]), record["evidence_sha256"])
                 replay["records"].append(fresh)
         compare(self.report, json.loads(json.dumps(replay, allow_nan=False)))
@@ -192,6 +193,7 @@ class ExecutionTests(unittest.TestCase):
                 shutil.copyfile(ROOT / source, root / source)
             for name in ("scripts/run_evaluations.py", "benchmarks/execution/references.yaml",
                          "benchmarks/execution/templates.yaml", "benchmarks/execution/clones.csv",
+                         "benchmarks/evaluation/templates.yaml", "benchmarks/evaluation/portfolio-pin.json",
                          "benchmarks/execution/execution.json"):
                 path = root / name
                 original = path.read_bytes()
@@ -222,6 +224,7 @@ class ExecutionTests(unittest.TestCase):
             record["fingerprint"] = fingerprint
             record["evidence_sha256"] = digest([fingerprint, record["result"]])
         self.assertEqual(science_checksum(candidate), science_checksum(self.report))
+        candidate["files"] = self.files
         compare(self.report, candidate)
         candidate["records"][0]["result"]["test_rmse"] += 1e-13
         self.assertNotEqual(science_checksum(candidate), science_checksum(self.report))

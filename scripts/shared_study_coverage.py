@@ -11,7 +11,7 @@ import subprocess
 from catalog_yaml import safe_load
 
 ROOT = Path(__file__).resolve().parents[1]
-DESIGN = Path("benchmarks/synthetic/coverage-v1")
+DESIGN = Path("benchmarks/synthetic/coverage")
 HANDOFF = Path("review/priorities/v0.2/handoff-v0.2.1")
 MAPPING = "sqi-study-coverage.csv"
 STATUSES = ("planned", "partial", "unsupported")

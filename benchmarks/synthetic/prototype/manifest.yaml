@@ -19,28 +19,28 @@ counts:
   media_runs: 8
 views:
   analyst:
-  - path: benchmarks/synthetic/prototype-v1/analyst/derivation-register.yaml
+  - path: benchmarks/synthetic/prototype/analyst/derivation-register.yaml
     sha256: fbf3438d0a45b630220d66ff0f5f656d2067b4afd6f0ca4b56da99a1004b805b
-  - path: benchmarks/synthetic/prototype-v1/analyst/entities.yaml
+  - path: benchmarks/synthetic/prototype/analyst/entities.yaml
     sha256: d58a30aa4a83512216b67c2ed80a2e248013b825b4c673626847c8100801191f
-  - path: benchmarks/synthetic/prototype-v1/analyst/feed-obs-runs.csv
+  - path: benchmarks/synthetic/prototype/analyst/feed-obs-runs.csv
     sha256: 3b0288a941153c7b03ba25641b41a65c4454e8bc7beb3b6a767576c42e41ffb3
-  - path: benchmarks/synthetic/prototype-v1/analyst/feed-runs.csv
+  - path: benchmarks/synthetic/prototype/analyst/feed-runs.csv
     sha256: 082b62c7cd6fcf429cc795276a07a2c7e41ec4d90074d405fcaffdec1ac757f9
-  - path: benchmarks/synthetic/prototype-v1/analyst/measurements.csv
+  - path: benchmarks/synthetic/prototype/analyst/measurements.csv
     sha256: 0fcc5a0212891049906a42c294799997a8a5706d88c39bc58211c19bdf9a2dcf
-  - path: benchmarks/synthetic/prototype-v1/analyst/media-runs.csv
+  - path: benchmarks/synthetic/prototype/analyst/media-runs.csv
     sha256: 510c0c4d84012d149de6faf2ab004a91cd27ff36a3201f0f2aa478753446d45d
-  - path: benchmarks/synthetic/prototype-v1/analyst/runs.csv
+  - path: benchmarks/synthetic/prototype/analyst/runs.csv
     sha256: 9578816001f6ff1635b888ac64557c74847a76b82d8819e0f9e7fd407f4a4979
   oracle:
-  - path: benchmarks/synthetic/prototype-v1/oracle/planted-truth.yaml
+  - path: benchmarks/synthetic/prototype/oracle/planted-truth.yaml
     sha256: 7003c64ff51af442178d7e3a8e008db20782431bcb0eda3e774636b173d3d3e4
 plots:
-- benchmarks/synthetic/prototype-v1/plots/availability.svg
-- benchmarks/synthetic/prototype-v1/plots/feed-titer-by-arm.svg
-- benchmarks/synthetic/prototype-v1/plots/feed-trajectories.svg
-- benchmarks/synthetic/prototype-v1/plots/media-excursion.svg
+- benchmarks/synthetic/prototype/plots/availability.svg
+- benchmarks/synthetic/prototype/plots/feed-titer-by-arm.svg
+- benchmarks/synthetic/prototype/plots/feed-trajectories.svg
+- benchmarks/synthetic/prototype/plots/media-excursion.svg
 conservation_checks:
   max_abs_volume_residual_l: 0.0
   max_abs_carbon_residual_mmol: 0.0

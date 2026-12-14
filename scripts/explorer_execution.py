@@ -3,11 +3,10 @@ from collections import defaultdict
 from hashlib import sha256
 import json
 
-from benchmark_evidence import checksum
 from catalog_yaml import safe_load
 from benchmark_qualification import scientific_hash
 from execution_evidence import (
-    REPORT, REPORT_SHA, SCIENCE_SHA, environment_changed, runtime_stamp, science_checksum,
+    REPORT, REPORT_SHA, SCIENCE_SHA, environment_changed, inputs_match, runtime_stamp, science_checksum,
 )
 from explorer_prototype import REFERENCES, related_qualification
 
@@ -28,7 +27,7 @@ def projection(root, questions, datasets, qualification=None):
     if science_checksum(report) != SCIENCE_SHA:
         return {"version": 1, "state": "stale", "reason": "artifact-unverified"}
     # Verify the report and all its inputs before reading any public citation.
-    if any(not (root / p).is_file() or checksum(root / p) != h for p, h in report["files"].items()):
+    if not inputs_match(root, report["files"]):
         return stale_inputs
     live = {i["id"]: (q, i) for q in questions for i in q["instances"]}
     public = {d.get("path") for d in datasets.values() if d["distribution"] == "public" and d["available"]}

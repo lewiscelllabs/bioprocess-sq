@@ -35,7 +35,7 @@ EVALUATION_DIR = ROOT / "benchmarks/evaluation"
 
 TEMPLATES_PATH = EVALUATION_DIR / "templates.yaml"
 REFERENCES_PATH = EVALUATION_DIR / "references.yaml"
-PIN_PATH = EVALUATION_DIR / "v1-portfolio-pin.json"
+PIN_PATH = EVALUATION_DIR / "portfolio-pin.json"
 
 CONTRACTS = {
     "templates.yaml": "evaluation-template.schema.json",

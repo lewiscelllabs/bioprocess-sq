@@ -1091,7 +1091,7 @@ references:
   deliberately_non_identifiable: true
   expected_result: insufficient_evidence
   withholding: latent_parameter
-  oracle_artifact: benchmarks/synthetic/prototype-v1/oracle/planted-truth.yaml
+  oracle_artifact: benchmarks/synthetic/prototype/oracle/planted-truth.yaml
   properties:
     reference_correctness:
       status: partially_supported
@@ -1313,7 +1313,7 @@ unsupported_authority:
     exists for a given estimand-and-design pairing, and on what evidence.'
   coverage_matrix: 'Authoritative for per-SQI portfolio disposition across all 286 instances,
     which #200 records as planned, partial or unsupported.'
-  coverage_matrix_path: benchmarks/synthetic/coverage-v1/sqi-study-coverage.csv
+  coverage_matrix_path: benchmarks/synthetic/coverage/sqi-study-coverage.csv
 unsupported:
 - estimand: Real-world forecast accuracy for any of the above targets.
   design: longitudinal_forecast

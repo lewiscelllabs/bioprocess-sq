@@ -12,7 +12,7 @@ try:
 except ImportError:  # Direct script invocation
     from validate_corpus_interfaces import ROOT, build_registry, load_yaml, validator_for
 
-EXAMPLE = ROOT / "benchmarks/synthetic/entity-design-v1"
+EXAMPLE = ROOT / "benchmarks/synthetic/entity-design"
 LOCAL_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}")
 RESTRICTED = re.compile(r"(?i)oracle[/\\]|\b(?:ref|bind)-[a-z0-9]")
 BROWSE_TABLES = ("studies", "cohorts", "arms", "runs", "samples", "aliquots", "assays", "matrices")

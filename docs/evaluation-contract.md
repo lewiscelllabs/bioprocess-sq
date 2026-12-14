@@ -21,7 +21,7 @@ scientifically fit.
 | `schemas/corpus/portfolio-pin.schema.json` | — | #49/#203 | V1 portfolio content digest |
 | `benchmarks/evaluation/templates.yaml` | runner | #49 | Templates and bindings, cross-checked against the catalog |
 | `benchmarks/evaluation/references.yaml` | oracle | #203 | Families, references and their evidence |
-| `benchmarks/evaluation/v1-portfolio-pin.json` | — | #49/#203 | Generated digests of the frozen portfolio |
+| `benchmarks/evaluation/portfolio-pin.json` | — | #49/#203 | Generated digests of the frozen portfolio |
 | `scripts/evaluation_contract.py` | — | #49/#203 | Loading, zones, public projection, pin digests |
 | `scripts/evaluation_templates.py` | analyst | #49 | The methods under evaluation |
 | `scripts/run_template_pilot.py` | runner | #49 | Pilot runner and scorer |
@@ -283,7 +283,7 @@ validator fails if the coverage summary ever counts bindings as instances.
 in each contract. That detects a dropped or added record but not an edit that preserves
 the counts, so it did not protect the scientific content.
 
-`v1-portfolio-pin.json` digests, per record, only the fields that carry scientific
+`portfolio-pin.json` digests, per record, only the fields that carry scientific
 meaning: a question's text, objective, domains and signature; an instance's parent
 question, text and typed bindings; a pattern's template and slots. Review status,
 design status, execution status and evaluation linkage are excluded, so evaluation
