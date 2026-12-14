@@ -57,6 +57,7 @@ class RunInput:
     harvest_event: str | None = None
     events: tuple[ExecutedEvent, ...] = ()
     initial_volume_l: float | None = None
+    terminal_viability: float | None = None
 
     @classmethod
     def from_core(cls, run_id, campaign, arm, lineage, trajectory, *, passage, sample_hours=None):
@@ -69,9 +70,12 @@ class RunInput:
             samples = tuple(row for row in samples if row.hour in sample_hours)
             if tuple(row.hour for row in samples) != tuple(sample_hours):
                 raise ValueError(f"#205 run missing the configured omics sample hours: {run_id}")
+        terminal = harvest.transfer
+        total = terminal.viable_billion + terminal.dead_billion
         return cls(run_id, campaign, arm, lineage, samples,
                    harvest.event.hour, harvest.transfer.volume_l, harvest.transfer.product_g,
-                   passage, harvest.event.event_id, events, trajectory.points[0].inventory.volume_l)
+                   passage, harvest.event.event_id, events, trajectory.points[0].inventory.volume_l,
+                   terminal.viable_billion / total if total else None)
 
 
 def fixture(config, profile):
@@ -148,20 +152,28 @@ def read_core_bundle(directory, config):
     }
 
 
-def partitions(runs):
+def partitions(runs, founder_splits=None):
     """Split whole campaigns and reject any cross-partition founder or clone."""
     campaigns = sorted({run.campaign for run in runs})
     if len(campaigns) < 3:
         raise ValueError("Three or more campaigns are required")
     campaign_split = {key: ("train", "validation", "test")[index % 3]
                       for index, key in enumerate(campaigns)}
+    if founder_splits is not None:
+        if (set(founder_splits) != {run.lineage.founder for run in runs}
+                or set(founder_splits.values()) != {"train", "validation", "test"}):
+            raise ValueError("Incomplete upstream founder splits")
     membership = {}
+    result = {}
     for run in runs:
-        split = campaign_split[run.campaign]
-        for group in (run.lineage.founder, run.lineage.clone, run.lineage.lineage):
+        split = (founder_splits[run.lineage.founder] if founder_splits is not None
+                 else campaign_split[run.campaign])
+        result[run.id] = split
+        for group in (("campaign", run.campaign), ("founder", run.lineage.founder),
+                      ("clone", run.lineage.clone), ("lineage", run.lineage.lineage)):
             if membership.setdefault(group, split) != split:
                 raise ValueError(f"Related lineage crosses split: {group}")
-    return {run.id: campaign_split[run.campaign] for run in runs}
+    return result
 
 
 def output_json(path, doc):
@@ -241,7 +253,7 @@ def harvest_records(tables, run, config):
 
 
 def registered_titer(tables, cutoff):
-    """Independent readback from typed outcomes, assay clock and recovered volume."""
+    """Check the matched-fraction identity using released mass, clock and volume."""
     estimates = {}
     for row in tables["outcomes"].values():
         measurement = tables["measurements"][row["measurement"]]
@@ -258,6 +270,11 @@ def registered_titer(tables, cutoff):
             if len(conventions) != 1 or (conventions[0]["stream_model"], conventions[0]["loss_model"]) != (
                     "homogeneous-fraction", "matched-recovery"):
                 continue
+            event = tables["events"][sample["event"]]
+            if max(event["available_at"], event["at"], sample["sampled_at"]) > cutoff:
+                continue
+            if sample["run"] in estimates or not fraction["recovered_l"] > 0:
+                raise ValueError("Expected a unique positive-volume harvest per run")
             estimates[sample["run"]] = measurement["value"] / fraction["recovered_l"]
     return estimates
 
@@ -340,7 +357,8 @@ def summary(doc, matrices, depths, split):
                               for (name, arm), points in series.items()])
 
 
-def generate(config, profile, runs, destination, *, provenance, lineage_tables=None, started=None):
+def generate(config, profile, runs, destination, *, provenance, lineage_tables=None,
+             founder_splits=None, started=None):
     if started is None:
         started = time.perf_counter()
     budget = yaml.safe_load((DESIGN / "budget.yaml").read_bytes())
@@ -367,7 +385,9 @@ def generate(config, profile, runs, destination, *, provenance, lineage_tables=N
         event_ids.append(run.harvest_event or f"EH-{run.id}")
     if len(event_ids) != len(set(event_ids)):
         raise ValueError("Event identifiers must be globally unique")
-    split = partitions(runs)
+    if lineage_tables is not None and founder_splits is None:
+        raise ValueError("Linked lineage tables require their founder splits")
+    split = partitions(runs, founder_splits)
     dictionary = yaml.safe_load((DESIGN / "dictionary.yaml").read_bytes())
     register = yaml.safe_load((DESIGN / "derivation-register.yaml").read_bytes())
     register["corpus_id"] = "linked-omics"
@@ -396,6 +416,8 @@ def generate(config, profile, runs, destination, *, provenance, lineage_tables=N
         raise ValueError("Titer reconstruction differs from the matched report")
     output_json(controlled / "pathway-audit.json", {
         "PW-harvest-titer": {
+            "kind": "mathematical_consistency_check",
+            "shares_generating_equations": True,
             "matched_fractions": len(readback),
             "max_absolute_error_g_l": max(abs(readback[key] - value) for key, value in reported_titer.items()),
             "reconstruction_basis": "matched reported fraction with common calibration",
@@ -433,6 +455,15 @@ def generate(config, profile, runs, destination, *, provenance, lineage_tables=N
                     seed=config["seed"], provenance=provenance, numpy=np.__version__,
                     runs=len(runs), splits=dict(Counter(split.values())), sha256=fingerprints,
                     shapes={name: panel["shape"] for name, panel in index.items()})
+    if provenance.get("process") == "#205":
+        viability = [run.terminal_viability for run in runs if run.terminal_viability is not None]
+        manifest["applicability"] = {
+            "regime": provenance["process_regime"],
+            "terminal_viability_fraction_range": [min(viability), max(viability)] if viability else None,
+            "terminal_viability_count": len(viability),
+            "scope": "Recorded molecular associations and assay availability under substrate limitation",
+            "excluded": ["healthy fed-batch extrapolation", "schedule efficacy", "causal mediation"],
+        }
     output_json(destination / "manifest.json", manifest)
     sizes = {name: sum(p.stat().st_size for p in folder.iterdir()) for name, folder in (
         ("analyst", analyst), ("controlled", controlled))}

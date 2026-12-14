@@ -1,6 +1,7 @@
 benchmark:
   omics-title: Linked omics development fixture
-  omics-scope: Training campaigns only. A vessel is the independent unit. Correlations use paired assay observations and include repeated samples.
+  omics-scope: Training campaigns only. Vessels share founders. Descriptive correlations include repeated samples from each vessel.
+  omics-limits: Glucose-limited simulation with a 120-hour harvest. These observations cannot establish feed efficacy or predict healthy fed-batch performance.
   omics-core: "#205 process revision"
   omics-lineage: "#207 lineage revision"
   omics-runs: Independent vessels

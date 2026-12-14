@@ -185,6 +185,7 @@ function mountBenchmarks(catalog) {
             message("benchmark.omics-title"));
         byId("benchmark-prototype").after(panel);
         element("p", panel, message("benchmark.omics-scope"));
+        if (data.process_revision) element("p", panel, message("benchmark.omics-limits"));
         if (data.process_revision) fields(panel, [[message("benchmark.omics-core"), data.process_revision]]);
         if (data.lineage_revision) fields(panel, [[message("benchmark.omics-lineage"), data.lineage_revision]]);
         fields(panel, [
@@ -213,7 +214,7 @@ function mountBenchmarks(catalog) {
             const figure = element("figure", grid);
             element("strong", figure, label);
             const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-            svg.setAttribute("viewBox", "0 0 380 175");
+            svg.setAttribute("viewBox", "0 0 380 190");
             svg.setAttribute("role", "img");
             svg.setAttribute("aria-label", label);
             figure.append(svg);
@@ -235,12 +236,15 @@ function mountBenchmarks(catalog) {
                 mark("text", {x: x(hour), y: 154, "text-anchor": "middle", "font-size": 12}, hour);
             }
             series.forEach(({arm, points}, position) => {
-                const color = position % 2 ? "#a44819" : "#006d64";
+                const color = ["#006d64", "#a44819", "#5d4392"][position];
+                const dash = ["none", "5 3", "2 2"][position];
                 mark("polyline", {points: points.map(([hour, value]) => x(hour) + "," + y(value)).join(" "),
-                    fill: "none", stroke: color, "stroke-width": 2, "stroke-dasharray": position % 2 ? "5 3" : "none"});
+                    fill: "none", stroke: color, "stroke-width": 2, "stroke-dasharray": dash});
                 points.forEach(([hour, value]) => mark("circle", {cx: x(hour), cy: y(value), r: 3, fill: color}));
-                const [hour, value] = points.at(-1);
-                mark("text", {x: x(hour) + 8, y: y(value) + (position % 2 ? -4 : 10), fill: color}, arm);
+                const start = 25 + position * 115;
+                mark("line", {x1: start, x2: start + 21, y1: 175, y2: 175, stroke: color,
+                    "stroke-width": 2, "stroke-dasharray": dash});
+                mark("text", {x: start + 26, y: 179, fill: color, "font-size": 13}, arm);
             });
             element("figcaption", figure, message("benchmark.omics-clock"));
         }

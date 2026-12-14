@@ -1,4 +1,5 @@
 import csv
+from copy import deepcopy
 from dataclasses import replace
 from itertools import combinations
 import json
@@ -11,7 +12,7 @@ import numpy as np
 import yaml
 
 from scripts.generate_linked_omics import (
-    CONFIG, DESIGN, ROOT, RunInput, fixture, generate, partitions, registered_titer,
+    CONFIG, DESIGN, ROOT, RunInput, fixture, generate, partitions, registered_titer, summary,
 )
 from scripts.linked_omics import LineageInput, OBSERVED, ObservationModel, feature_axes
 from scripts.validate_multimodal_entities import assay_sample, available_assays, validate_entities
@@ -87,7 +88,56 @@ class LinkedOmicsTest(unittest.TestCase):
         self.assertNotIn("product_g", json.dumps(self.entities))
         self.assertNotIn("copy_number", json.dumps(self.entities))
 
-    def test_independent_titer_reconstruction_and_availability(self):
+    def test_inherit_upstream_founder_membership(self):
+        # Deliberately use an order different from sorted campaign assignment.
+        labels = {"train": "validation", "validation": "test", "test": "train"}
+        local = partitions(self.runs)
+        upstream = {run.lineage.founder: labels[local[run.id]] for run in self.runs}
+        self.assertEqual(partitions(self.runs, upstream), {k: labels[v] for k, v in local.items()})
+        bad = dict(upstream)
+        bad[self.runs[0].lineage.founder] = "test"
+        with self.assertRaisesRegex(ValueError, "crosses split"):
+            partitions(self.runs, bad)
+        del bad[self.runs[0].lineage.founder]
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            partitions(self.runs, bad)
+
+    def test_held_out_measurements_cannot_change_explorer(self):
+        membership = partitions(self.runs)
+        tables = self.entities["tables"]
+        depths = json.loads((self.analyst / "rna-offsets.json").read_text())
+        matrices = {}
+        for name, block in self.index["blocks"].items():
+            matrices[name] = []
+            for shard in block["shards"]:
+                with np.load(self.analyst / shard["file"], allow_pickle=False) as data:
+                    matrices[name].extend(zip(shard["assay_ids"], data["values"], data["states"], data["limits"]))
+        before = summary(self.entities, matrices, depths, membership)
+        for rows in matrices.values():
+            for assay, values, states, limits in rows:
+                sample = tables["samples"][assay_sample(tables, assay)]
+                if membership[sample["run"]] != "train":
+                    values.fill(12345)
+                    states.fill(OBSERVED)
+                    limits.fill(0)
+                    depths.pop(assay, None)
+        self.assertEqual(before, summary(self.entities, matrices, depths, membership))
+
+    def test_mass_route_requires_fraction_clock_and_unique_matching_sample(self):
+        tables = deepcopy(self.entities["tables"])
+        run = self.runs[0]
+        event = tables["events"][f"EH-{run.id}"]
+        event["available_at"] = run.harvest_hour + 24
+        self.assertNotIn(run.id, registered_titer(tables, run.harvest_hour + 12))
+        key = f"AH-{run.id}-product-mass"
+        tables["outcomes"]["duplicate"] = tables["outcomes"][key]
+        with self.assertRaisesRegex(ValueError, "unique"):
+            registered_titer(tables, run.harvest_hour + 24)
+        tables["outcomes"][key]["harvest"] = f"H-{self.runs[1].id}"
+        with self.assertRaisesRegex(ValueError, "different samples"):
+            registered_titer(tables, run.harvest_hour + 24)
+
+    def test_matched_titer_reconstruction_and_availability(self):
         tables = self.entities["tables"]
         self.assertEqual(registered_titer(tables, self.config["harvest_hour"] + 11), {})
         estimates = registered_titer(tables, self.config["harvest_hour"] + 12)
@@ -135,7 +185,7 @@ class LinkedOmicsTest(unittest.TestCase):
 
     def test_core_adapter_uses_pre_withdrawal_amounts(self):
         run = self.runs[0]
-        inventory = Record(volume_l=2, glucose_mmol=8, lactate_mmol=6, product_g=1)
+        inventory = Record(viable_billion=3, dead_billion=5, volume_l=2, glucose_mmol=8, lactate_mmol=6, product_g=1)
         sample = Record(event_id="sampleX", hour=24, kind="sample", volume_l=0.5)
         harvest_event = Record(event_id="harvestX", hour=120, kind="harvest")
         harvest = Record(event=harvest_event, transfer=inventory)
@@ -149,6 +199,7 @@ class LinkedOmicsTest(unittest.TestCase):
         self.assertEqual(result.events[0].volume_l, 0.5)
         self.assertEqual(result.harvest_event, "harvestX")
         self.assertEqual(result.product_g, 1)
+        self.assertEqual(result.terminal_viability, 0.375)
 
     def test_projection_replays_and_reports_signal_and_null(self):
         path = self.root / "explorer-summary.json"

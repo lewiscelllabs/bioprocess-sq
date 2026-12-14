@@ -13,11 +13,11 @@ import time
 from threadpoolctl import threadpool_limits
 import yaml
 
-from generate_linked_omics import CONFIG, RunInput, generate
+from generate_linked_omics import CONFIG, ROOT, RunInput, generate
 from linked_omics import LineageInput, rng_for
 
 
-CORE_FILES = ("scripts/core_culture.py", "scripts/generate_core_culture.py",
+CORE_FILES = ("scripts/check_corpus_mechanisms.py", "scripts/core_culture.py", "scripts/generate_core_culture.py",
               "benchmarks/synthetic/core-culture/config.yaml",
               "benchmarks/synthetic/mechanism-design/parameters.yaml")
 LINEAGE_FILES = ("scripts/lineage_genetics.py", "scripts/generate_lineage.py",
@@ -70,8 +70,8 @@ def paired_runs(config, core, state_api, states, tables):
 def main():
     started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--core-checkout", required=True, type=Path)
-    parser.add_argument("--lineage-checkout", required=True, type=Path)
+    parser.add_argument("--core-checkout", default=ROOT, type=Path)
+    parser.add_argument("--lineage-checkout", default=ROOT, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     core_revision, core_hashes = source_metadata(args.core_checkout, CORE_FILES)
@@ -87,17 +87,29 @@ def main():
     if core.DESIGN_SHA != config["design_revision"] or lineage.DESIGN_COMMIT != config["design_revision"]:
         raise ValueError("Upstream modules must reference the accepted design revision")
     config_lineage = lineage.load_config()
-    analyst, states, _, _ = lineage.build(config_lineage, "fixture", include_reference=False)
+    analyst, states, upstream_splits, _ = lineage.build(config_lineage, "fixture", include_reference=False)
+    founder_splits = {}
+    for key, row in analyst["tables"]["runs"].items():
+        state = states[row["lineage"]]
+        assignment = upstream_splits[key]
+        if (assignment["founder"], assignment["clone"], assignment["lineage"]) != (
+                state.founder_id, state.clone_id, state.lineage_id):
+            raise ValueError("Inconsistent #207 vessel and split identity")
+        split = assignment["founder_split"]
+        if founder_splits.setdefault(state.founder_id, split) != split:
+            raise ValueError("Inconsistent #207 founder assignment")
     runs = paired_runs(config, core, state_api, states, analyst["tables"])
     provenance = dict(process="#205", source_revision=core_revision, source_sha256=core_hashes,
                       lineage="#207", lineage_revision=lineage_revision, lineage_sha256=lineage_hashes,
+                      process_regime=core.read_yaml(core.CONFIG)["regime"],
                       lineage_seed=config_lineage["seed"], config_sha256=sha256(source).hexdigest(),
                       generator_sha256=sha256(Path(__file__).with_name("generate_linked_omics.py").read_bytes()).hexdigest(),
                       model_sha256=sha256(Path(__file__).with_name("linked_omics.py").read_bytes()).hexdigest(),
                       bridge_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
     with threadpool_limits(limits=1):
         result = generate(config, config["profiles"]["fixture"], runs, args.output,
-                          provenance=provenance, lineage_tables=analyst["tables"], started=started)
+                          provenance=provenance, lineage_tables=analyst["tables"],
+                          founder_splits=founder_splits, started=started)
     print(json.dumps(result, indent=2))
 
 

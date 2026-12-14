@@ -1,36 +1,36 @@
 {
-  "complete_triplets": 393,
+  "complete_triplets": 398,
   "correlations": {
     "protein/metabolite": {
-      "n": 393,
-      "pearson_r": -0.1602
+      "n": 398,
+      "pearson_r": -0.1732
     },
     "rna-null/metabolite": {
       "n": 432,
-      "pearson_r": 0.0493
+      "pearson_r": 0.0103
     },
     "rna/metabolite": {
       "n": 432,
-      "pearson_r": 0.0672
+      "pearson_r": 0.0572
     },
     "rna/protein": {
-      "n": 393,
-      "pearson_r": 0.5556
+      "n": 398,
+      "pearson_r": 0.5363
     }
   },
-  "lineage_revision": "97ee2def144b6e3c20aa7835d5a402ef34ada57b",
+  "lineage_revision": "3cce37dbc317d32512baafb31a7c8c558c25ffbb",
   "matrices": {
     "metabolite": {
       "quantiles": {
         "mmol/L": [
-          1.8729,
-          5.1685,
-          8.3832
+          1.8021,
+          5.1345,
+          8.3682
         ],
         "relative_abundance": [
-          0.5217,
-          1.5222,
-          6.1136
+          0.5228,
+          1.559,
+          5.7772
         ]
       },
       "shape": [
@@ -38,17 +38,17 @@
         16
       ],
       "states": {
-        "below_limit": 1278,
+        "below_limit": 1270,
         "not_measured": 0,
-        "observed": 5634
+        "observed": 5642
       }
     },
     "protein": {
       "quantiles": {
         "relative_abundance": [
-          0.6995,
-          1.2213,
-          3.8215
+          0.7006,
+          1.2164,
+          3.9809
         ]
       },
       "shape": [
@@ -56,17 +56,17 @@
         48
       ],
       "states": {
-        "below_limit": 5847,
-        "not_measured": 1872,
-        "observed": 13017
+        "below_limit": 5947,
+        "not_measured": 1632,
+        "observed": 13157
       }
     },
     "rna": {
       "quantiles": {
         "count": [
-          36.0,
+          34.0,
           174.0,
-          880.0
+          904.0
         ]
       },
       "shape": [
@@ -80,7 +80,7 @@
       }
     }
   },
-  "process_revision": "a6c993e6eec081a085e90b4a708c3ff61b72b676",
+  "process_revision": "6299c7774c1c3e9e72347ea16ae7940bcf26b9a8",
   "runs": 144,
   "scope": "core-lineage-linked-fixture",
   "trajectories": [
@@ -90,17 +90,17 @@
       "points": [
         [
           24,
-          5.9641,
+          6.0024,
           72
         ],
         [
           48,
-          8.1532,
+          8.002,
           72
         ],
         [
           72,
-          5.818,
+          5.7921,
           72
         ]
       ]
@@ -111,17 +111,17 @@
       "points": [
         [
           24,
-          7.0214,
+          6.9456,
           72
         ],
         [
           48,
-          3.6585,
+          3.6373,
           72
         ],
         [
           72,
-          3.376,
+          3.3375,
           72
         ]
       ]
@@ -132,18 +132,18 @@
       "points": [
         [
           24,
-          1.5413,
-          66
+          1.5933,
+          68
         ],
         [
           48,
-          1.9104,
+          1.9068,
           69
         ],
         [
           72,
-          3.9893,
-          60
+          3.9834,
+          65
         ]
       ]
     },
@@ -153,18 +153,18 @@
       "points": [
         [
           24,
-          1.5901,
-          66
+          1.6691,
+          63
         ],
         [
           48,
-          2.267,
-          66
+          2.347,
+          65
         ],
         [
           72,
-          2.277,
-          66
+          2.2926,
+          68
         ]
       ]
     },
@@ -174,17 +174,17 @@
       "points": [
         [
           24,
-          309.806,
+          324.1404,
           72
         ],
         [
           48,
-          910.7553,
+          915.9972,
           72
         ],
         [
           72,
-          1136.954,
+          1160.3581,
           72
         ]
       ]
@@ -195,17 +195,17 @@
       "points": [
         [
           24,
-          416.6118,
+          416.0881,
           72
         ],
         [
           48,
-          325.7952,
+          319.6503,
           72
         ],
         [
           72,
-          938.3425,
+          956.4921,
           72
         ]
       ]
