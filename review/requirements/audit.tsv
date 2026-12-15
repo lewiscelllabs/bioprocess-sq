@@ -1,0 +1,41 @@
+sqi_id	independent_derivation
+SQI-0007	Pair each independent run's glucose addition rate with measured day-5 ammonia, with both units, endpoint clock, and fixed background documented. A dose perturbation is unnecessary for this slope.
+SQI-0184	Pair zinc exposure and harvest titer by run. Record clone and assay method as candidate adjustment variables, establish comparable titer units and inspect overlap. The adjusted slope alone does not identify a causal effect.
+SQI-0090	Require run-linked zinc, pH deviations against a specified setpoint, lactate AUC on a defined window, harvest high-mannose measurements and the adjustment set. AUC can be recomputed from timed measurements with an integration rule. Collinearity can prevent separately interpretable estimates.
+SQI-0089	Link zinc and day-10 titer within runs and label clone. Require zinc support inside both clone strata. Non-overlap makes the interaction model-dependent.
+SQI-0001	Require VCD measurements with run linkage, comparable density units and day-from-origin timestamps to restrict the window. No interpolation or unseen peak is required.
+SQI-0264	Require ordered lactate assays, culture volume, timed feed and withdrawal volumes and material concentrations. Derive net exchange with inventory correction. Require assay uncertainty, sustained-transition rule and a flag when crossing cannot be localized.
+SQI-0151	Require per-run harvest titer, run-to-medium-lot linkage, controlled clone and recipe, repeated runs inside lots and the population/model for variance partitioning.
+SQI-0037	Require unique eligible lot identities and zinc values with convertible units or verified criterion labels, inclusive limits, disposition of missing results and an explicit tested-lot denominator.
+SQI-0005	Require two zinc readings with a common basis and matched lot identity, assay source and direction of subtraction. Unpaired aggregates cannot recover within-lot difference uncertainty.
+SQI-0043	Require viable-cell integral and product mass change over the same interval by run, or admissible qP derived identically. Join clone and run. Concentration-to-mass conversion requires the volume basis and endpoint or inventory convention.
+SQI-0051	Require run mode, day-5 gene observations or precomputed method-matched pathway scores, locked gene-set definitions and normalization, independent runs and multiplicity control.
+SQI-0223	Require assigned formulation, inoculation block and run IDs, comparable day-10 VCD, fixed background, locked equivalence margin and interval rule. Nonsignificance at a zero-difference null cannot establish equivalence.
+SQI-0010	Link independent run, material lot and high-mannose result or threshold label. Need denominators by lot and comparable recipe/matching scope. Enrichment cannot establish causation.
+SQI-0234	Require failure chronology, two competing hypotheses, independent count evidence and controlled corrective or repeat evidence. Keep adjudication blinded to the ranker and preserve confirmation-run grouping.
+SQI-0143	Require run-linked time of failure, ordered alarm and intervention events with source, a shared clock and 48 h selection. No observed precursor establishes a root cause.
+SQI-0157	Require titer-based failure, feed deviations, pre-exposure clone/site and match-set/run linkage, reference selection and timing. Adjusted evidence supports association only.
+SQI-0004	Require independent run identities, assigned and realized zinc dose, dose units, harvest titer units and fixed clone/recipe. Attribution relies on the controlled assignment.
+SQI-0230	Require aligned net exchange and independent tracer observations, phase/transition timing, model and candidate flux assumptions, held-out runs and identifiability/uncertainty checks. Net exchange alone leaves alternative intracellular explanations.
+SQI-0095	Require randomized carbon-source assignment with comparison and molar basis, same-background recipe and run-linked day-5 VCD. Delivered treatment records matter if adherence is uncertain.
+SQI-0105	Require randomized dose, zero control and common growth endpoint by run, verified pH/osmolality context, effect threshold and interval rule. Localize only over the tested levels.
+SQI-0008	Require day-0/day-3 released lactate inputs and day-5 reference linked by run, declared origin, common units, disjoint runs and a common persistence comparator. Sample time alone is insufficient when result release can lag.
+SQI-0136	Require as-of viability observations, day-5 origin, failure threshold, event or last-known event-free times through day 10, censoring status and disjoint run split.
+SQI-0140	Require run-linked released observations, decision-time plan of the future feed schedule, day-5 origin, aligned future VCD outcomes and held-out run groups. Realized future feed is not an origin-visible input.
+SQI-0260	Require recurring eligible origins, result release time, alarm source/time and locked cluster/end rules, follow-up/censoring status and campaign-level grouping. Match the alert burden and assess calibration.
+SQI-0011	Require tested feed rates, matched criteria and run outcomes, constraint definitions and comparison of feasible rates on tested support. No data identify an extrapolated limit.
+SQI-0224	Require formulation, titer and paired same-run viability and aggregation, preparation blocks and joint thresholds, missing-outcome rule, candidate lock and independent confirmation outcomes. Marginal pass rates cannot substitute for the joint rate.
+SQI-0161	Require candidate formulations, recovered mass, medium cost with common basis, viability gate and within-run joins. Observed comparison is confined to sampled options and fixed clone.
+SQI-0181	Require defined candidate perturbation set and constraints, both models' predictive distributions per perturbation, priors and discrimination rule. Empirical model fidelity is distinct from evaluating a stated design utility.
+SQI-0128	Require clone-linked preproduction RNA, later qP targets, assay/method and availability timing, clone grouping and fold-local selection. A verified derived qP needs aligned product and cell-integral inputs.
+SQI-0129	Require lot-linked pre-inoculation zinc/copper and downstream run-to-lot linkage with later harvest outcome, run aggregation rule and nonoverlapping lots. A run split can leak lot identity.
+SQI-0130	Require paired condition and scale, 2 L predictor observations, 200 L harvest titer and group holdout by clone/recipe pair. Same-context performance does not establish paired scale transfer.
+SQI-0202	Require lot-linked initial aggregate and charge profiles, storage time/temperature and comparable day-30 aggregate result. Need baseline plus later result for an increase, and lot-level holdout.
+SQI-0119	Require paired same-time total-cell concentration in culture and permeate, linked run/time and compartment labels, positive culture denominator and compatible units.
+SQI-0269	Require aligned concurrent assays available at the landmark, blinded independent reference with ambiguous/mixed labels, release and sample timing and whole culture/campaign holdout.
+SQI-0117	Require contemporaneous spectra and independent paired titer assay with measurement units, as-of eligibility and disjoint runs. Spectral predictions cannot serve as their own truth.
+SQI-0118	Require day-7 spectra joined to paired independent high-mannose reference with assay and time basis, as-of inputs and disjoint run holdout.
+SQI-0012	Require both scale contexts, zinc assignment and matched comparators within scale, common harvest titer, fixed clone/recipe and independent runs. Pooling scale groups would change the estimand.
+SQI-0185	Require intervention/control assignment and run titer for each independent experiment, context lineage, locked equivalence margin and uncertainty in the between-effect contrast.
+SQI-0279	Require independently measured excursion histories, culture-phase alignment, common VCD assay conventions, frozen excursion criterion and independent runs in both scales. Similar growth curves alone do not establish excursion reproduction.
+SQI-0190	Require paired 2 L/200 L condition identifiers and comparable kLa and timed titer at each scale, both relative-change denominators and valid overlap. Preservation association is not causal.

@@ -1,0 +1,17 @@
+element_id	distinct_sq	sqi_count	core_sq	conditional_or_alternative_sq
+unit-id	204	265	188	16
+measurement-unit	174	216	3	171
+sample-time	122	149	8	114
+time-origin	121	148	9	113
+comparison-group	58	74	58	0
+method-id	52	64	7	45
+release-time	37	52	6	33
+clone-id	24	25	4	20
+recipe-id	18	18	0	18
+material-lot-id	14	16	2	12
+follow-up-time	10	13	9	1
+event-status	9	12	7	2
+scale	5	6	3	2
+culture-mode	3	4	0	3
+condition-id	1	1	1	0
+site-id	1	1	1	0
