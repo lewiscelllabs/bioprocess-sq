@@ -18,7 +18,7 @@ from jsonschema import Draft202012Validator
 
 from catalog_semantic_index import build_semantic_index
 from explorer_core_culture import build_core_culture_review
-from explorer_corpus import build_corpus, compare_portfolio, integrated_assembly_review
+from explorer_corpus import build_corpus, compare_portfolio, integrated_assembly_review, v1_execution_review
 from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
 from explorer_media_feeding import build_media_feeding
@@ -249,6 +249,7 @@ def main():
         corpus = build_corpus(ROOT, index)
         if args.assembly_review:
             corpus["assembly"] = integrated_assembly_review(args.assembly_review, corpus["pin"])
+            corpus["v1_execution"] = v1_execution_review(ROOT, corpus)
         index["benchmark"]["corpus"] = corpus
         index["benchmark"]["prototype"] = build_prototype(ROOT, index)
         if args.linked_omics_preview:
