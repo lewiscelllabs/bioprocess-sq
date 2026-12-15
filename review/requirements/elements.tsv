@@ -1,0 +1,67 @@
+id	kind	origin	value_type	grain	temporal_scope	unit_or_basis	definition
+unit-id	linkage	recorded	identifier	experimental unit	throughout study	study namespace	Identity of the physical or assigned unit at which the estimand or contrast is evaluated.
+observation-link	linkage	recorded	relation	observation to unit	at collection	record-key relationship	Relate an observation or source record to the unit, sample or compartment it describes.
+measurement-unit	context	recorded	code	observation	at collection	quantity-compatible unit	Unit, scale or conversion basis of a reported numerical observation.
+sample-time	context	recorded	time	observation	at sampling	declared clock and time unit	When the observation was collected or the event occurred.
+time-origin	context	recorded	time	unit or study	at origin	declared clock and time unit	Reference needed to place observations on elapsed, aligned or relative time.
+analysis-window	context	recorded	interval	unit or protocol	prespecified	declared clock and inclusivity	Eligible observation interval, endpoint or landmark used by the analysis.
+method-id	linkage	recorded	identifier	assay or observation	at generation	method and revision	Identity and revision of the procedure that generated the reported evidence.
+calibration-basis	context	recorded	specification	method or observation	at generation	quantity-compatible calibration	Calibration, normalization or comparability rules and any relevant detection limits.
+endpoint-observation	measurement	measured	value	observation	at endpoint or interval	target-specific	Readout or series needed to evaluate the declared target on the analysis population.
+factor-observation	measurement	measured	value	observation or unit	before or during declared exposure	factor-specific	Measured explanatory or exposure quantity on the relevant unit.
+predictor-observation	measurement	measured	value	observation or unit	available by decision cutoff	predictor-specific	Observed feature values admissible for estimation, prediction or forecasting.
+reference-observation	measurement	measured	value	reference observation	at reference endpoint	reference-specific	Reference measurement used for independent comparison or evaluation.
+orthogonal-assay	measurement	measured	value	sample or unit	aligned to phenomenon	assay-specific	Independent assay or modality that can distinguish explanations or test a proxy.
+population-frame	context	recorded	specification	study or risk set	at eligibility	eligibility and exclusions	Which units belong in the denominator, comparison, target or risk population.
+criterion	context	recorded	specification	protocol	prespecified	cutoff, rule and inclusivity	Decision, classification or match rule with thresholds, tie handling or direction where relevant.
+comparison-group	context	recorded	code	unit	at grouping	contrast-specific vocabulary	Observed or declared comparison-group membership of an independent unit.
+background-context	context	recorded	specification	unit or group	in eligible window	study-specific	Background factors matched, fixed or stratified in the stated comparison.
+clone-id	linkage	recorded	identifier	unit	at inoculation	clone namespace	Identity of the clone associated with a unit.
+material-lot-id	linkage	recorded	identifier	unit or material-at-use	at use	lot namespace	Identity of the supplied or prepared material lot, linked to all units using it.
+recipe-id	linkage	recorded	identifier	unit or medium	at preparation or use	formulation namespace	Versioned identity of the recipe used.
+site-id	linkage	recorded	identifier	unit or study	at execution	site namespace	Identity of the site that produced the observations.
+culture-mode	context	recorded	code	unit	in declared phase	study mode vocabulary	Declared process mode for the unit.
+scale	context	recorded	quantity	unit	at execution	scale definition and unit	Declared system scale and basis for comparison.
+group-link	linkage	recorded	relation	unit to group	at assignment or sampling	group-key relationship	Map units to shared dependence clusters, including blocks, families or campaigns.
+pair-link	linkage	recorded	relation	paired or matched units	at matching	pair-key relationship	Map repeated measurements or different contexts to the same prespecified entity or matching set.
+exclusion-status	context	recorded	code	observation or unit	through ascertainment	observed, missing, excluded and reason	Whether a required value or unit was available and eligible, with reason.
+design-assignment	linkage	recorded	relation	unit to arm	at allocation	assignment record and design	What unit was assigned to which comparator or intervention and under which allocation design.
+delivered-exposure	measurement	measured	value	unit or event	at delivery	intervention-specific	Realized action, treatment or exposure, separate from assignment.
+adjustment-set	context	recorded	specification	study	prespecified	covariate definitions and assumptions	Covariates and temporal/causal or inferential role declared for adjustment.
+covariate-values	context	recorded	value	unit	before relevant exposure	covariate-specific	Values of measured or recorded adjustment variables at the necessary granularity.
+contrast	context	recorded	specification	study	prespecified	estimand and direction	Comparison or mathematical contrast along with reference arm and aggregation.
+support-range	context	recorded	specification	study or group	within analysis	support and overlap	Observed or demonstrably feasible range with stratum overlap; define the scope of interpolation.
+endpoint-rule	context	recorded	specification	protocol	prespecified	ascertainment rule	How an event, state transition, failure, recovery or endpoint is ascertained.
+event-status	context	recorded	code	unit or origin	during follow-up	event, censored, competing, none	Event ascertainment including competing state or censoring as applicable.
+follow-up-time	context	recorded	time	unit or origin	through follow-up	end time or last known event-free	Observation span supporting risk, time-to-event or interval follow-up.
+event-log	context	recorded	record	unit and event	at occurrence	timestamp, event type and source	A time-indexed record of alarms, deviations or interventions.
+release-time	context	recorded	time	observation	at information release	declared clock and time unit	When a value first became available to the analyst or decision maker.
+decision-origin	context	recorded	time	unit or risk origin	at decision	declared clock and time unit	Prediction, estimation or policy decision time that restricts available inputs.
+evaluation-split	linkage	recorded	relation	unit or group to split	before fitting	partition identity	Allocation of independent units or groups to fit, tuning and held-out evaluation.
+independent-reference	linkage	recorded	relation	reference to observation	at ascertainment	reference origin and method lineage	Provenance and independence of the benchmark target relative to analyst inputs.
+baseline	context	recorded	specification	study	before evaluation	comparator procedure and inputs	Declared reference estimator, schedule, system or policy used for a fair comparison.
+candidates	context	recorded	specification	design or decision space	before evaluation	candidate domain and support	Candidate actions, designs or systems that can be evaluated.
+constraints	context	recorded	specification	design or decision space	prespecified	typed limits and applicability	Feasibility, resource or policy limits, including joint constraints.
+objective-rule	context	recorded	specification	decision or study	prespecified	scoring basis and direction	Utility, expected outcome or ranking criterion including any normalization and ties.
+uncertainty-basis	context	recorded	specification	observation or study	at generation or estimation	error and dependence conventions	Measurement error, sampling uncertainty or dependence information needed by the requested decision.
+equivalence-margin	context	recorded	quantity	protocol	prespecified	effect-scale unit	Positive margin fixed independently of confirmatory outcomes.
+policy-plan	context	recorded	specification	decision or origin	known at decision	declared rule or planned schedule	Policy, decision schedule or prospective plan available at the applicable origin.
+hypothesis-set	context	recorded	specification	study	before evidence ranking	model or cause space	Prespecified competing hypotheses and their distinguishing implications.
+protocol-model	context	recorded	specification	study	prespecified	model and assumptions	Model structure or analytical procedure and assumptions needed to interpret the derived quantity.
+derived-endpoint	derived	calculated	value	unit or interval	after required source observations	target-specific	Scientifically derived quantity with versioned method and source lineage.
+transform-lineage	linkage	recorded	relation	output to source	at derivation	source/version relationship	Map a derived quantity to inputs, transformation revision and assumptions.
+external-record	context	external	record	entity or method	as of applicable date	versioned source	External method-qualified certificate or reference record with entity and time reconciliation.
+working-volume	measurement	measured	quantity	unit and time	in calculation window	volume	Liquid inventory at each relevant time.
+material-transfer	measurement	measured	record	unit and transfer event	at transfer	direction, amount and composition	Material entering or leaving the declared control volume, with known contents and elapsed time.
+cell-exposure	derived	calculated	quantity	unit or interval	in calculation window	viable cell count × time	Integral of viable cell number over the declared interval; density alone requires volume basis.
+product-mass-change	derived	calculated	quantity	unit or interval	in calculation window	mass	Product mass change adjusted for applicable transfers over the same interval.
+lactate-series	measurement	measured	quantity	unit and sample	in calculation window	amount concentration	Time-aligned extracellular lactate concentration observations.
+vcd-series	measurement	measured	quantity	unit and sample	in calculation window	viable cells per volume	Time-aligned viable-cell density observations.
+reference-artifact	linkage	recorded	identifier	feature definition or reference	at derivation	versioned reference	Reference gene set, mapping, feature model or externally versioned definition used by an analysis.
+conditional-distribution	derived	model_inferred	distribution	candidate or state	as of declared evidence	domain-specific probabilities	Calibrated or stipulated joint, transition or predictive distribution, with its assumptions.
+feature-lineage	linkage	recorded	relation	feature to source	before fitting	source and pipeline version	Declare feature provenance, normalization, mapping and transformations to enforce fold and timing boundaries.
+ascertainment-context	context	recorded	specification	reference or event	at ascertainment	assay or adjudication basis	How the reference label was generated, including ambiguity, independent adjudication or blinding.
+confirmation-link	linkage	recorded	relation	unit to confirmation set	before confirmation	independent set and lock	Identity of independent confirmation units or study, with candidate and procedure locked.
+condition-id	linkage	recorded	identifier	unit or cross-context match	before comparison	condition namespace	Identifier for the shared clone/recipe or other condition under which paired systems are evaluated.
+inventory-boundary	context	recorded	specification	unit or model	prespecified	compartment and balance basis	Control volume and set of material pools and fluxes included in the balance.
+decision-cost	context	recorded	quantity	candidate or event	in applicable costing horizon	currency per declared basis	Cost of the candidate action, input or observation, with basis and cost boundary.

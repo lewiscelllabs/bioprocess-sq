@@ -1,0 +1,118 @@
+# Candidate scope rules. A textual cue instantiates a candidate, with its
+# source path retained. Silence leaves applicability unresolved.
+rules:
+  - id: timed-observation
+    when: The answer depends on sampling or event time relative to a declared clock.
+    cue: '(?i)\b(day[- ]?\d+|daily|timestamp\w*|time-aligned|time series|trajectory|elapsed|window_day|harvest_day|hours?|minutes?)\b'
+    slots: [sample-time, time-origin, analysis-window]
+  - id: quantity-basis
+    when: Quantitative observations or contrasts must be comparable by unit and scale.
+    cue: '(?i)(µM|\bmM\b|mmol|cells/mL|g/L|pg/cell|\bpercent\b|concentration|density|titer|\bVCD\b|viability|fraction|\bqP\b)'
+    slots: [measurement-unit]
+  - id: assay-comparability
+    when: Multiple procedures or a calibrated assay or sensor define the readout.
+    cue: '(?i)\b(assays?|spectr\w+|calibrat\w+|methods|supplier.repor\w*|sensor\w*|detection limit)\b'
+    slots: [method-id, calibration-basis]
+  - id: fixed-background
+    when: The design fixes, matches or conditions on stated biological or process background.
+    cue: '(?i)\b(fixed|same|matched|common)\s+(background|clone|host|recipe|product|feed|scale|mode|pH|temperature)\b|\bfixed recipe/clone\b'
+    slots: [background-context]
+  - id: clone-identity
+    when: The analysis groups, matches, adjusts, controls or splits by clone.
+    cue: '(?i)\b(two clones|clone[- ](?:comparison|identity|held|specific)|clone/recipe|by clone|same[- ]clone|fixed clone|across clones|paired clones)\b'
+    slots: [clone-id]
+  - id: material-lot
+    when: A defined material lot determines grouping, linkage or holdout.
+    cue: '(?i)\b(material lots?|medium lots?|media lots?|product lots?|lots? (?:represented|tested|with|identity|enriched)|by lot|per lot|matched lots|lot[- ]level)\b'
+    slots: [material-lot-id]
+  - id: recipe-identity
+    when: Formulations or versioned recipe conditions define a comparison or matching background.
+    cue: '(?i)\b(clone/recipe|fixed recipe|same recipe|intact basal media|incumbent recipe|candidate formulation)\b'
+    slots: [recipe-id]
+  - id: site-identity
+    when: Site is a comparison, contextual grouping or adjustment factor.
+    cue: '(?i)\b(by site|(?:clone|scale), site|across sites|between sites|site[- ]held|source and target sites)\b'
+    slots: [site-id]
+  - id: mode-context
+    when: Culture mode defines the contrast or intended applicability.
+    cue: '(?i)(across modes|mode contrast|batch, fed-batch, perfusion|batch and perfusion)'
+    slots: [culture-mode]
+  - id: scale-context
+    when: Scale defines the contrast, pairing or applicability.
+    cue: '(?i)\b(bench and pilot|at each scale|small.scale|large.scale|scale.down|scale.up|2 L/200 L)\b'
+    slots: [scale]
+  - id: dependence
+    when: Observations share blocks, matched groups, campaigns, lineages or a learned holdout.
+    cue: '(?i)\b(blocks?|blocked|campaigns?|lineages?|families|paired units|matched runs|grouped train/test|disjoint runs|by lot|by clone|repeated origins)\b'
+    slots: [group-link]
+  - id: explicit-pairing
+    when: The estimand or evaluation explicitly pairs or matches observations or experimental units.
+    cue: '(?i)\b(paired|matched runs|matched lots|match.set|same.run indicator)\b'
+    slots: [pair-link]
+  - id: missingness
+    when: Eligibility, uncertainty or denominator depends on exclusions, loss or missing results.
+    cue: '(?i)\b(missing(ness)?|exclusions|exclude records|censor(ed|ing)?|incomplete follow-up)\b'
+    slots: [exclusion-status]
+  - id: availability
+    when: Observations must be available at a prediction, estimation or decision cutoff, especially if release can lag.
+    patterns: [SQP-012, SQP-013, SQP-014, SQP-015, SQP-016, SQP-031, SQP-032, SQP-033, SQP-052]
+    cue: '(?i)\b(releas\w*|forecast origin|no future|available (?:before|through|at)|decision.time|pre-inoculation|preproduction|preharvest)\b'
+    slots: [release-time]
+  - id: independent-reference
+    when: A proxy, hypothesis or measurement is evaluated against an independent readout or adjudication.
+    cue: '(?i)\b(independent (?:assay|reference(?! calculation)|cell-count|tracer|readout)|blinded reference|orthogonal (?:assay|labels)|paired high-mannose assay|reference (?:mAb titer|VCD|lactate)|independently (?:labeled|annotated)|isotope-informed state labels|reserved assay)\b'
+    slots: [reference-observation, independent-reference, ascertainment-context]
+  - id: controlled-allocation
+    when: The specified experiment allocates control and treatment conditions.
+    cue: '(?i)\b(randomiz\w+|balanced controlled|controlled intervention|assigned arm)\b'
+    slots: [design-assignment]
+  - id: realized-exposure
+    when: Analysis needs actual rather than intended intervention or exposure.
+    cue: '(?i)\b(realized (?:action|carryover|exposure|dose)|delivered (?:feed|dose|exposure)|adherence|deviation from (?:setpoint|assignment))\b'
+    slots: [delivered-exposure]
+  - id: learned-evaluation
+    when: Data-fitted quantities are evaluated on disjoint groups and their preprocessing or feature selection is fitted within training data.
+    cue: '(?i)\b(grouped train/test|held.out|hold out|holdout|disjoint (?:train/test|runs|test groups)|training folds|separate runs|withheld irregular reference draws)\b'
+    slots: [evaluation-split, group-link]
+  - id: explicit-margins
+    when: A prespecified equivalence margin defines the acceptance region.
+    cue: '(?i)\b(equivalence margin|locked margin|symmetric margin|two one-sided)\b'
+    slots: [equivalence-margin, uncertainty-basis]
+  - id: uncertainty
+    when: The question asks for a probabilistic or confidence-based decision or an uncertainty estimate.
+    cue: '(?i)\b(uncertainty|confidence interval|credible interval|VIF and intervals|interval excluding zero|report interval|90% interval|calibration)\b'
+    slots: [uncertainty-basis]
+  - id: follow-up
+    when: Right censoring, competing events or longitudinal risk determine what is observable.
+    cue: '(?i)\b(censor\w*|competing event|event.free|loss to follow.up)\b'
+    slots: [event-status, follow-up-time]
+  - id: prospective-policy
+    when: Actual outcomes depend on a planned or documented policy or future schedule.
+    cue: '(?i)\b(harvest rule|follow-up policy|feed schedule|future policy|wait unless|rescue policy)\b'
+    slots: [policy-plan]
+  - id: confirmation
+    when: Independent confirmation or validation is required by the specified design.
+    cue: '(?i)\b(independent (?:blocks|runs|confirmation) for confirmation|independent confirmation|confirmatory outcomes|runs for confirmation|reserve whole)\b'
+    slots: [confirmation-link]
+  - id: inventory-accounting
+    when: The response is a production or consumption quantity requiring correction for changing inventories and transfers.
+    cue: '(?i)\b(mass.balance|material balance|extracellular (?:lactate )?inventory|cell.number balance|dead.cell balance|inlet/outlet|dissolved inorganic carbon inventory)\b'
+    slots: [inventory-boundary, working-volume, material-transfer, transform-lineage]
+  - id: feature-reference
+    when: A versioned external mapping or feature definition is used to derive or compare readouts.
+    cue: '(?i)\b(gene sets?|gene.protein pairs|pathway scores|feature selection|prespecified feature set)\b'
+    slots: [feature-lineage, reference-artifact]
+  - id: cost-basis
+    when: Cost is itself an objective, constraint or denominator.
+    cue: '(?i)\b(medium cost|per dollar|monetary cost|cost ceiling|budget limit)\b'
+    slots: [decision-cost]
+  - id: evaluated-decision-response
+    when: Candidate ranking or feasibility is estimated from observations on tested decisions.
+    patterns: [SQP-020]
+    cue: '(?i)\b(tested (?:clones|medium|media|formulations?|recipes|schedules?|policies|sequences|interventions|conditions|excipient|setpoints|growth.phase)|measured (?:recovered mass|constraints|carryover)|observed (?:loss|means?|conditions|schedules)|preparation blocks|context.specific means|composition simplex|estimate both objectives|estimate one objective)\b'
+    slots: [unit-id, observation-link, endpoint-observation]
+  - id: optimization-acceptance
+    when: A measured or predicted response must meet an explicit limit in addition to the ranking objective.
+    patterns: [SQP-020]
+    cue: '(?i)(≥|≤|viability (?:constraint|floor)|feasibility responses|meeting viability constraint|subject to|within specification|viability by formulation)'
+    slots: [criterion]

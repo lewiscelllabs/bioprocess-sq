@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bioprocess SQ provisional requirement registry",
+  "type": "object",
+  "required": ["version", "status", "input_pin", "source_sha256", "evidence_classes", "elements", "templates", "condition_rules", "canonical_index", "instances", "audit"],
+  "properties": {
+    "version": {"const": "0.1.0"},
+    "status": {"const": "provisional-candidate"},
+    "input_pin": {"type": "object", "required": ["catalog_commit", "sha256", "counts"]},
+    "source_sha256": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "elements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "kind", "origin", "value_type", "grain", "temporal_scope", "unit_or_basis", "definition", "figure_role", "burden_kind"],
+        "properties": {
+          "kind": {"enum": ["measurement", "context", "linkage", "derived"]},
+          "origin": {"enum": ["measured", "recorded", "calculated", "external", "model_inferred"]},
+          "figure_role": {"enum": ["reporting-field-candidate", "information-role"]},
+          "burden_kind": {"enum": ["data-generation", "reporting", "linkage", "computation", "external-acquisition"]}
+        }
+      }
+    },
+    "templates": {"type": "object"},
+    "condition_rules": {"type": "object"},
+    "canonical_index": {
+      "type": "object",
+      "propertyNames": {"pattern": "^SQ-[0-9]{4}$"},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {"type": "string", "pattern": "^SQI-[0-9]{4}$"}
+      }
+    },
+    "instances": {
+      "type": "object",
+      "propertyNames": {"pattern": "^SQI-[0-9]{4}$"},
+      "additionalProperties": {"$ref": "#/$defs/instance"}
+    },
+    "audit": {"type": "object"}
+  },
+  "$defs": {
+    "slots": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}
+    },
+    "instance": {
+      "type": "object",
+      "required": ["id", "sq_id", "eval_id", "pattern_ids", "evidence", "human_review", "status", "intent_refs", "unbound_canonical_signature", "core", "conditions", "gaps"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^SQI-[0-9]{4}$"},
+        "sq_id": {"type": "string", "pattern": "^SQ-[0-9]{4}$"},
+        "eval_id": {"type": "string", "pattern": "^EVAL-[0-9]{4}$"},
+        "pattern_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^SQP-[0-9]{3}$"}
+        },
+        "evidence": {"const": "analytically-derived"},
+        "human_review": {"const": "pending"},
+        "status": {"const": "provisional"},
+        "core": {"$ref": "#/$defs/slots"},
+        "conditions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status", "sources"],
+            "properties": {
+              "status": {"enum": ["indicated", "unknown"]},
+              "sources": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "alternatives": {
+          "type": "object",
+          "required": ["replaces", "rationale", "routes"],
+          "properties": {
+            "routes": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "requires", "when"],
+                "properties": {
+                  "requires": {"$ref": "#/$defs/slots"},
+                  "dependencies": {"type": "object", "additionalProperties": {"$ref": "#/$defs/slots"}}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
