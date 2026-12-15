@@ -118,6 +118,40 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
             assembly.matrix_shapes.map(matrix => [matrix.modality, matrix.assays, matrix.features]));
     }
 
+    const frozenQualification = catalog.benchmark.frozen_qualification;
+    if (frozenQualification?.catalog_pin.commit === pin.commit) {
+        const section = element("section", panel);
+        element("h3", section, message("qualification.frozen-title"));
+        element("p", section, message("qualification.frozen-advisory"));
+        const statuses = {eligible: message("qualification.scoped"), limited: message("qualification.limited"),
+            unsuitable: message("qualification.unsuitable"), pending: message("qualification.pending"),
+            unsupported: message("qualification.unsupported")};
+        table(section, message("qualification.frozen-denominator"), [
+            message("benchmark.qualification"), message("qualification.sq-column"), message("qualification.sqi-column"),
+        ], Object.entries(statuses).map(([status, label]) => [
+            label,
+            frozenQualification.coverage[status].sq + " / " + pin.questions,
+            frozenQualification.coverage[status].sqi + " / " + pin.instances,
+        ]));
+        const portable = link(element("p", section), message("qualification.frozen-manifest"),
+            base + "318c375e2c392f14fd09d053e6fa0b0d28670cc4/benchmarks/synthetic/assembly/portable-content-manifest.json");
+        portable.title = frozenQualification.portable_manifest_sha256;
+        const formatRange = range => range.map(value => (100 * value).toFixed(2) + "%").join("–");
+        const scenarioLabels = {balanced: message("qualification.scenario-balanced"),
+            commercial: message("qualification.scenario-commercial"), scientific: message("qualification.scenario-scientific")};
+        table(section, message("qualification.weighted"), [
+            message("qualification.scenario"), message("qualification.scoped"), message("qualification.including-limited"),
+        ], Object.entries(frozenQualification.weighted.sq_only).map(([scenario, values]) => [
+            scenarioLabels[scenario],
+            formatRange(values.eligible), formatRange(values.including_limited),
+        ]));
+        element("p", section, message("qualification.weighted-help"));
+        for (const record of frozenQualification.contexts) {
+            const item = element("div", section);
+            link(item, record.sqi + " · " + record.evaluation, "#benchmark-" + record.evaluation);
+            renderFrozenQualification(item, record);
+        }
+    }
     const qualification = {
         pending: message("corpus.pending"), provisional: message("corpus.provisional"),
         qualified: message("corpus.qualified"), limited: message("corpus.limited"),

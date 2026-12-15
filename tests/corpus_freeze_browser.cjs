@@ -28,6 +28,20 @@ async function main() {
         assert(!/oracle|runner|reference_field|identity_map|sqi_id/i.test(JSON.stringify(embedded)));
         await page.goto(pathToFileURL(standard).href + "#benchmark-corpus");
         assert.equal(await page.getByRole("heading", {name: "Frozen V1 corpus"}).count(), 0);
+        const qualification = page.locator("#benchmark-corpus section")
+            .filter({has: page.getByRole("heading", {name: "Frozen V1 qualification"})});
+        assert(await qualification.isVisible());
+        assert.equal(await qualification.locator(".frozen-qualification").count(), 7);
+        assert.match(await qualification.innerText(), /276 \/ 286/);
+        assert.match(await qualification.innerText(), /3 \/ 286/);
+        const lineage = qualification.locator(".frozen-qualification").filter({hasText: "Bulk dosage alone"});
+        await lineage.locator("summary").first().click();
+        assert(await lineage.getByText(/Unsuitable · Bulk dosage alone/).isVisible());
+        const titer = qualification.locator(".frozen-qualification").filter({hasText: "Recorded terminal harvest titer"});
+        await titer.locator("summary").first().click();
+        await titer.getByText("Availability views", {exact: true}).click();
+        assert(await titer.getByText("12 required readings unchanged and 144 auxiliary readings changed.").isVisible());
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.deepEqual(errors, []);
         console.log("Frozen corpus availability bars, matrices, counts and offline-only scope passed");
     } finally {

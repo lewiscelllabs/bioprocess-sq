@@ -644,6 +644,7 @@ function mountScientificReview(explorer) {
                 }
             }
             renderQualifications(panel, entry.qualification);
+            renderFrozenQualification(panel, entry.frozen_qualification);
             panel.append(sourceLinks({runner: entry.execution?.runner_source}));
             const links = sourceLinks(entry.sources);
             if (links.childElementCount) {
