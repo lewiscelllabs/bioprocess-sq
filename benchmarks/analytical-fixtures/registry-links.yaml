@@ -1,0 +1,113 @@
+version: 1
+fixture_evidence_scope: mechanism-only
+registry:
+  commit: d483738f65b170aa8ac30934ab1db5ab5fd8549c
+  path: review/requirements/registry.json
+  version: 0.1.0
+  sha256: 6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e
+fixtures:
+  A1:
+    anchors:
+      SQI-0001: {run: [unit-id, observation-link], day: [sample-time], vcd: [endpoint-observation]}
+      SQI-0054: {run: [unit-id, observation-link], day: [sample-time]}
+      SQI-0068: {run: [unit-id, observation-link], day: [sample-time]}
+    sets:
+      run-day-profile: {control: complete, status: tested-sufficient}
+      profile-without-run: {control: no-run, status: tested-insufficient}
+      profile-without-day: {control: no-day, status: tested-insufficient}
+  A2:
+    anchors:
+      SQI-0254: {unit: [unit-id], family: [group-link], group_split: [evaluation-split], feature: [predictor-observation], endpoint: [endpoint-observation]}
+      SQI-0187: {unit: [unit-id], family: [comparison-group]}
+    sets:
+      family-holdout: {control: grouped, status: tested-sufficient}
+      row-holdout: {control: by-row, status: tested-insufficient}
+  A3:
+    anchors:
+      SQI-0099: {arm: [comparison-group], assignment: [design-assignment], endpoint: [endpoint-observation]}
+      SQI-0214: {arm: [factor-observation], W: [covariate-values], Z: [covariate-values], endpoint: [endpoint-observation]}
+    sets:
+      randomized-contrast: {control: assigned, route: randomized, status: tested-sufficient}
+      adjust-for-W: {control: adjust-W, route: W, status: tested-sufficient}
+      adjust-for-Z: {control: adjust-Z, route: Z, status: tested-sufficient}
+      crude-observational: {control: crude, status: tested-insufficient}
+      matched-assignment-block: {proposal: matched-assignment-block, status: analytically-proposed}
+  A4:
+    anchors:
+      SQI-0008:
+        timely: [predictor-observation]
+        endpoint: [endpoint-observation]
+        split: [evaluation-split]
+        options.clocks: [sample-time, release-time]
+        options.origin: [decision-origin]
+    sets:
+      released-at-origin: {control: on-time, status: tested-sufficient}
+      sample-on-time-released-late: {control: late-release, status: tested-insufficient}
+      response-as-predictor: {control: hidden-target, status: tested-insufficient}
+  A5:
+    anchors:
+      SQI-0144:
+        source: [method-id]
+        sensor_source: [method-id]
+        calibration: [calibration-basis]
+        sensor_calibration: [calibration-basis]
+        options.threshold: [endpoint-rule]
+    sets:
+      independent-normal-assay: {control: independent-normal, status: tested-sufficient}
+      independent-low-assay: {control: independent-low, status: tested-sufficient}
+      copied-sensor-signal: {control: self-reference, status: tested-insufficient}
+      shared-calibration: {control: shared-calibration, status: tested-insufficient}
+  A6:
+    anchors:
+      SQI-0115: {unit: [unit-id, observation-link], direct: [reference-observation], signal: [predictor-observation], gain: [calibration-basis], offset: [calibration-basis]}
+    sets:
+      direct-count: {control: direct, route: direct, status: tested-sufficient}
+      calibrated-signal: {control: calibrated, route: signal, status: tested-sufficient}
+      uncalibrated-signal: {control: no-calibration, status: tested-insufficient}
+      imperfect-proxy: {control: imperfect-proxy, status: tested-insufficient}
+      alternate-calibrated-assay: {proposal: alternate-calibrated-assay, status: analytically-proposed}
+  A7:
+    anchors:
+      SQI-0011:
+        rate: [candidates, support-range]
+        ammonia: [endpoint-observation]
+        viable: [endpoint-observation]
+        nonviable: [endpoint-observation]
+        titer: [endpoint-observation]
+        options.limits: [constraints, criterion]
+    sets:
+      directly-measured-viability: {control: viable-only, route: direct, status: tested-sufficient}
+      complement-derived-viability: {control: complement-only, route: complement, status: tested-sufficient}
+      no-viability-representation: {control: no-viability, status: tested-insufficient}
+registry_alternatives:
+  SQI-0037:
+    direct-zinc: {status: analytically-proposed}
+    certified-disposition: {status: analytically-proposed}
+  SQI-0043:
+    calculate-qp: {status: analytically-proposed}
+    qualified-qp: {status: analytically-proposed}
+corpus:
+  commit: eeca865001101d9a2f61630dffe5a4b76d60eb59
+  path: benchmarks/synthetic/execution/summary.json
+  sha256: 6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff
+  qualification_commit: 9eeb5a8d094abd170de74890fe73d5c1f56541ad
+  freeze_sha256: 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee
+  review: advisory-review-pending
+  alternatives:
+    core-peak-vcd-substitute:
+      fixture: A1
+      sqi: SQI-0001
+      evaluation: EVAL-0001
+      context: core-peak_observed_vcd
+      baseline_view: reference-complete
+      baseline_qualification: eligible
+      baseline_matches: 12
+      baseline_population: 12
+      tolerance: 1.0e-9
+      scope: Maximum on the observed daily grid in the synthetic starvation profile.
+      other_views:
+        delayed-core-metabolites: same_required_evidence
+        stressed-core-measurements: same_required_evidence
+        reduced-omics: inapplicable
+      status: unresolved
+      reason: No eligible alternate peak-VCD measurement is bound. The applicable views retain the same required evidence and the shared masking harness is pending.
