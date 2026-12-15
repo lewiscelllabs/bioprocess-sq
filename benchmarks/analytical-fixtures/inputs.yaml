@@ -1,0 +1,136 @@
+version: 1
+catalog_commit: 95b6d11cb7ebdc3f0b9634b53038e535495b6dfe
+catalog_aggregate: 221759be45be91f08c0924ae6b43c2f9a444452ae1979af8d9a32375466c5db3
+fixtures:
+  A1:
+    anchors: [SQI-0001, SQI-0054, SQI-0068]
+    target: Peak observed value for R1 through day 2 inclusive
+    dependency_classes: [identity-linkage, time-availability, measurement-derivation]
+    assumptions:
+      - Each row is linked to a run and a unique observation day within that run.
+      - The target uses observed values without interpolation.
+    options: {run: R1, through_day: 2}
+    columns: [run, day, vcd]
+    rows:
+      - [R1, 0, 1]
+      - [R2, 1, 9]
+      - [R1, 2, 4]
+      - [R1, 3, 8]
+
+  A2:
+    anchors: [SQI-0254, SQI-0187]
+    target: Held-out family predictions from an affine rule with no family overlap
+    dependency_classes: [identity-linkage, grouping-independence]
+    assumptions:
+      - The family is the independent split unit and rows within each family are related.
+      - The same affine relationship holds across this fixture's families only.
+    columns: [unit, family, group_split, row_split, feature, endpoint]
+    rows:
+      - [a1, A, train, train, 1, 3]
+      - [a2, A, train, test, 2, 5]
+      - [b1, B, train, train, 3, 7]
+      - [b2, B, train, test, 4, 9]
+      - [c1, C, test, train, 5, 11]
+      - [c2, C, test, test, 6, 13]
+
+  A3:
+    anchors: [SQI-0099, SQI-0214]
+    target: Marginal mean treatment effect in an equally weighted two-stratum target population
+    dependency_classes: [assignment-design, grouping-independence]
+    assumptions:
+      - In the observational table the only backdoor path is treatment ← Z ← W → outcome.
+      - W and Z are pre-exposure, treatment and outcome are measured without error,
+        there is no interference, and both arms occur within each W and Z stratum.
+      - The separate randomized design balances W and uses the same structural outcomes and target population.
+    routes:
+      randomized: {requires: [arm, endpoint, randomized, assignment], condition: Recorded randomized assignment and balance}
+      W: {requires: [arm, endpoint, observational, W], condition: W closes the backdoor path with overlap}
+      Z: {requires: [arm, endpoint, observational, Z], condition: Z closes the backdoor path with overlap}
+    columns: [W, Z, arm, endpoint, observational, randomized, assignment]
+    rows:  # The count columns describe independent units in separate designs.
+      - [0, 0, control, 10, 9, 1, randomized]
+      - [0, 0, treated, 12, 3, 1, randomized]
+      - [0, 1, control, 10, 1, 1, randomized]
+      - [0, 1, treated, 12, 3, 1, randomized]
+      - [1, 0, control, 14, 3, 1, randomized]
+      - [1, 0, treated, 16, 1, 1, randomized]
+      - [1, 1, control, 14, 3, 1, randomized]
+      - [1, 1, treated, 16, 9, 1, randomized]
+
+  A4:
+    anchors: [SQI-0008]
+    target: Day-5 predictions at the end of day 3
+    dependency_classes: [time-availability]
+    assumptions:
+      - Sampling and release clocks are in days and both must be at or before day 3.
+      - The target is a day-5 measurement and only training targets may reach the method.
+    options:
+      origin: 3
+      horizon: 5
+      partitions: {train: [r1, r2], test: [r3, r4]}
+      clocks:
+        timely: [3, 3]
+        delayed: [3, 4]
+        future: [4, 4]
+        endpoint: [5, 5]
+    columns: [unit, split, timely, delayed, future, endpoint]
+    rows:
+      - [r1, train, 1, 5, 5, 5]
+      - [r2, train, 2, 7, 7, 7]
+      - [r3, test, 3, 9, 9, 9]
+      - [r4, test, 4, 11, 11, 11]
+
+  A5:
+    anchors: [SQI-0144]
+    target: Classify a flagged low sensor reading as a process deviation or sensor artifact
+    dependency_classes: [identity-linkage, measurement-derivation]
+    assumptions:
+      - Readouts target the same sample and time under a fixed threshold.
+      - Source identifies the generating signal and calibration identifies its calibration lineage.
+      - Distinct sources and calibrations are independent by fixture design.
+    options: {threshold: 7.0}
+    columns: [sensor, sensor_source, sensor_calibration, readout, source, calibration]
+    rows:
+      - [6.6, probe, calibration-P, 7.2, bench-assay, calibration-B]
+      - [6.6, probe, calibration-P, 6.6, probe, calibration-P]
+      - [6.6, probe, calibration-P, 6.6, bench-assay, calibration-B]
+      - [6.6, probe, calibration-P, 7.2, backup-probe, calibration-P]
+
+  A6:
+    anchors: [SQI-0115]
+    target: VCD at day 5 in two fixed runs
+    dependency_classes: [measurement-derivation]
+    assumptions:
+      - The external calibration is in range at day 5 and defines signal = gain × VCD + offset.
+      - Gain is nonzero. Signal alone has no admissible scale or offset.
+      - The imperfect proxy uses the stated calibration but has unmodeled error.
+    routes:
+      direct: {requires: [unit, direct], condition: Same run and day as target}
+      signal: {requires: [unit, signal, gain, offset], condition: External calibration is valid and gain is nonzero}
+    columns: [unit, direct, signal, gain, offset, imperfect_signal]
+    rows:
+      - [r1, 4, 11, 2, 3, 12]
+      - [r2, 6, 15, 2, 3, 14]
+
+  A7:
+    anchors: [SQI-0011]
+    target: Highest tested rate satisfying every constraint in every replicate
+    dependency_classes: [assignment-design, measurement-derivation]
+    assumptions:
+      - All candidate rates and replicate rows are fixed and retained.
+      - Viable and nonviable fractions are complementary on the same sample and denominator.
+      - Bounds are inclusive. The search is over the listed rates only.
+    options: {limits: [2, 90, 2]}
+    routes:
+      direct: {requires: [rate, ammonia, viable, titer], condition: All tested replicate rows available}
+      complement: {requires: [rate, ammonia, nonviable, titer], condition: Exact complement on the same denominator}
+    semantic_equivalents: [[viable, nonviable]]
+    columns: [rate, ammonia, viable, nonviable, titer]
+    rows:
+      - [1, 1, 99, 1, 3]
+      - [2, 2, 90, 10, 2]
+      - [2, 1.8, 92, 8, 2.2]
+      - [3, 2.5, 93, 7, 3]
+      - [4, 1.5, 89, 11, 2.5]
+      - [5, 1.6, 91, 9, 1.5]
+      - [5, 1.7, 91, 9, 3]

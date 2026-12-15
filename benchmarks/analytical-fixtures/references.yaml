@@ -1,0 +1,69 @@
+version: 1
+absolute_tolerance: 1.0e-9
+fixtures:
+  A1:
+    derivation: R1 has values 1 and 4 through day 2. Value 9 belongs to R2 and value 8 is out of window.
+    controls:
+      complete: {status: tested-sufficient, value: 4}
+      no-run: {drop: [run], status: tested-insufficient, reason: missing-linkage}
+      no-day: {drop: [day], status: tested-insufficient, reason: missing-linkage}
+  A2:
+    derivation: The first two training pairs give slope 2 and intercept 1, consistent with B. Family C has features 5 and 6, hence 11 and 13.
+    controls:
+      grouped: {route: group_split, status: tested-sufficient, value: {c1: 11, c2: 13}}
+      by-row: {route: row_split, status: tested-insufficient, reason: partition-overlap}
+      no-family: {route: group_split, drop: [family], status: tested-insufficient, reason: missing-split-group}
+  A3:
+    derivation: Y(1) minus Y(0) equals 2 at either W. In the observational table, 10 of 16 treated and 6 of 16 control units have W=1, so the crude contrast is 3. Standardizing within either W or Z gives 2 since both block the only backdoor path.
+    controls:
+      assigned: {route: randomized, status: tested-sufficient, value: 2}
+      no-assignment: {route: randomized, drop: [assignment], status: tested-insufficient, reason: missing-assignment}
+      adjust-W: {route: W, drop: [Z, randomized], status: tested-sufficient, value: 2}
+      adjust-Z: {route: Z, drop: [W, randomized], status: tested-sufficient, value: 2}
+      crude: {route: crude, drop: [W, Z, randomized], status: tested-insufficient, value: 3, compare_to: assigned, reason: outside-tolerance}
+      no-adjustment-variable: {route: W, drop: [W], status: tested-insufficient, reason: missing-adjustment}
+    proposed:
+      - route: matched-assignment-block
+        status: analytically-proposed
+        if: A recorded pre-exposure block closes the same path and preserves within-block overlap and target weights.
+  A4:
+    derivation: At origin day 3 only the timely feature is eligible. Training pairs (1,5) and (2,7) give 2x+3, hence 9 and 11. The delayed, future and target columns would all predict perfectly if allowed.
+    controls:
+      on-time: {route: timely, status: tested-sufficient, value: {r3: 9, r4: 11}}
+      late-release: {route: delayed, status: tested-insufficient, reason: inadmissible-at-origin}
+      future-sample: {route: future, status: tested-insufficient, reason: inadmissible-at-origin}
+      hidden-target: {route: endpoint, status: tested-insufficient, reason: inadmissible-at-origin}
+      unknown-release: {route: timely, omit_release: true, status: tested-insufficient, reason: inadmissible-at-origin}
+  A5:
+    derivation: Probe 6.6 is below 7.0. An independent 7.2 supports an artifact; independent 6.6 supports a process deviation. An echo or shared calibration cannot meet this fixture's evidence standard.
+    controls:
+      independent-normal: {row: 0, status: tested-sufficient, value: sensor-artifact}
+      self-reference: {row: 1, status: tested-insufficient, reason: shared-source-or-calibration}
+      independent-low: {row: 2, status: tested-sufficient, value: process-deviation}
+      shared-calibration: {row: 3, status: tested-insufficient, reason: shared-source-or-calibration}
+      no-provenance: {row: 0, drop: [source], status: tested-insufficient, reason: missing-reference-provenance}
+  A6:
+    derivation: Independent direct counts are 4 and 6. Solving the external calibration gives (11−3)/2 and (15−3)/2. The imperfect proxy gives 4.5 and 5.5, outside numerical tolerance.
+    controls:
+      direct: {route: direct, drop: [signal, gain, offset, imperfect_signal], status: tested-sufficient, value: {r1: 4, r2: 6}}
+      calibrated: {route: signal, drop: [direct, imperfect_signal], status: tested-sufficient, value: {r1: 4, r2: 6}}
+      no-calibration: {route: signal, drop: [direct, gain, offset], status: tested-insufficient, reason: missing-calibration}
+      imperfect-proxy: {route: imperfect_signal, drop: [direct, signal], status: tested-insufficient, value: {r1: 4.5, r2: 5.5}, compare_to: direct, reason: outside-tolerance}
+    proposed:
+      - route: alternate-calibrated-assay
+        status: analytically-proposed
+        if: Paired same-time independent references establish accuracy at the specified tolerance and operating range.
+  A7:
+    derivation: Rates 1 and 2 pass. Rate 3 fails ammonia, 4 fails viability, and 5 fails titer in one replicate. Viability is exactly 100 minus nonviability. With neither representation, rate 4 could pass; without ammonia rate 3 could pass; without titer rate 5 could pass; without rate labels even the ordering is unknown.
+    known_inclusion_minimal_sets:
+      - [rate, ammonia, viable, titer]
+      - [rate, ammonia, nonviable, titer]
+    minimum_cardinality: 4
+    controls:
+      complete: {status: tested-sufficient, value: 2}
+      viable-only: {drop: [nonviable], status: tested-sufficient, value: 2}
+      complement-only: {drop: [viable], status: tested-sufficient, value: 2}
+      no-viability: {drop: [viable, nonviable], status: tested-insufficient, reason: missing-constraint}
+      no-ammonia: {drop: [ammonia], status: tested-insufficient, reason: missing-constraint}
+      no-titer: {drop: [titer], status: tested-insufficient, reason: missing-constraint}
+      no-rate: {drop: [rate], status: tested-insufficient, reason: missing-constraint}
