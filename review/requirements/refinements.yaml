@@ -1,0 +1,141 @@
+# Pattern-wide changes from the direct sample and template critic pass.
+pattern_additions:
+  SQP-033: [release-time]
+  SQP-026: [measurement-unit]
+  SQP-043: [method-id]
+# Each refinement beyond the common batch roles has a source and an interpretive rationale.
+instances:
+  SQI-0004:
+    conditional: {delivered-exposure: As-delivered dose response requires actual dose when allocation does not determine exposure.}
+    source: analysis_plan
+  SQI-0008:
+    add: [baseline, release-time]
+    source: analysis_plan
+    gap: Whether day-0 and day-3 sample times can stand in for availability depends on assay turnaround.
+  SQI-0012:
+    add: [design-assignment, scale]
+    source: eligibility
+  SQI-0089:
+    add: [clone-id]
+    source: analysis_plan
+  SQI-0090:
+    add: [transform-lineage]
+    source: eligibility
+    gap: AUC window, source sampling and pH-deviation baseline must be documented.
+  SQI-0117:
+    add: [independent-reference, ascertainment-context]
+    source: eligibility
+  SQI-0118:
+    add: [independent-reference, ascertainment-context]
+    source: eligibility
+  SQI-0119:
+    add: [sample-time, time-origin, transform-lineage]
+    remove: [decision-origin]
+    source: analysis_plan
+    gap: Confirm paired compartments, common concentration basis and positive culture denominator.
+  SQI-0128:
+    add: [clone-id, release-time, feature-lineage]
+    source: split_policy
+  SQI-0129:
+    add: [material-lot-id, transform-lineage]
+    source: analysis_plan
+    gap: Explicitly identify the run-to-lot join and the rule for aggregating linked harvests.
+  SQI-0130:
+    add: [condition-id, scale]
+    source: split_policy
+  SQI-0157:
+    add: [pair-link, clone-id, site-id]
+    source: eligibility
+  SQI-0159:
+    add: [conditional-distribution, baseline, criterion, uncertainty-basis]
+    source: analysis_plan
+    gap: Calibrated predictions are stipulated for the ranking. Reusing the ranking elsewhere needs scoped calibration and independent outcomes.
+  SQI-0161:
+    add: [endpoint-observation, criterion]
+    source: analysis_plan
+  SQI-0171:
+    add: [conditional-distribution, decision-origin, criterion]
+    source: analysis_plan
+    gap: Predicted outcomes are conditional on the stated state and supported action set.
+  SQI-0180:
+    add: [protocol-model, uncertainty-basis]
+    remove: [hypothesis-set]
+    source: eligibility
+  SQI-0182:
+    add: [protocol-model, baseline]
+    remove: [hypothesis-set]
+    source: eligibility
+  SQI-0183:
+    add: [endpoint-observation, predictor-observation, evaluation-split, criterion]
+    remove: [hypothesis-set, conditional-distribution]
+    source: analysis_plan
+  SQI-0239:
+    add: [endpoint-observation, predictor-observation, decision-origin, release-time, evaluation-split, criterion]
+    remove: [hypothesis-set, conditional-distribution]
+    source: analysis_plan
+  SQI-0184:
+    add: [clone-id, method-id, calibration-basis]
+    source: eligibility
+  SQI-0190:
+    add: [scale]
+    source: eligibility
+  SQI-0202:
+    add: [material-lot-id, background-context]
+    source: eligibility
+  SQI-0230:
+    add: [orthogonal-assay, independent-reference, confirmation-link]
+    source: eligibility
+    gap: Whether tracer and exchange observations separate competing flux explanations is unresolved.
+  SQI-0234:
+    add: [orthogonal-assay, reference-observation, independent-reference, confirmation-link, ascertainment-context]
+    source: eligibility
+    gap: Independent counts and corrective or repeat evidence are required by the protocol; adequacy depends on discrimination and adjudication.
+  SQI-0258:
+    add: [policy-plan, follow-up-time, exclusion-status]
+    source: eligibility
+    gap: The observed follow-up population does not identify no-rescue viability for all eligible runs.
+  SQI-0259:
+    add: [policy-plan, endpoint-rule, follow-up-time]
+    source: eligibility
+    gap: A fixed-day endpoint cannot substitute for an actual-harvest endpoint under a dynamic harvest rule.
+  SQI-0260:
+    add: [baseline, endpoint-rule, population-frame]
+    source: analysis_plan
+  SQI-0264:
+    add: [lactate-series, inventory-boundary, working-volume, material-transfer, uncertainty-basis, transform-lineage]
+    remove: [endpoint-observation]
+    source: eligibility
+    gap: Report an unresolved crossing when measurement and sampling resolution cannot localize a sustained sign change.
+  SQI-0265:
+    add: [vcd-series, working-volume, material-transfer, transform-lineage, inventory-boundary]
+    remove: [endpoint-observation]
+    source: analysis_plan
+  SQI-0266:
+    add: [working-volume, material-transfer, transform-lineage, inventory-boundary]
+    source: analysis_plan
+    gap: Identify the independent lysis, dead-cell appearance and physical loss terms in the dead-cell balance.
+  SQI-0267:
+    add: [working-volume, material-transfer, transform-lineage, inventory-boundary, cell-exposure]
+    source: analysis_plan
+  SQI-0268:
+    add: [working-volume, material-transfer, transform-lineage, inventory-boundary]
+    source: analysis_plan
+    gap: Separate gas exchange from dissolved inventory and liquid transfers for the stated boundary.
+  SQI-0269:
+    add: [independent-reference, orthogonal-assay, ascertainment-context, release-time]
+    source: eligibility
+  SQI-0271:
+    add: [group-link, endpoint-rule, feature-lineage]
+    source: analysis_plan
+    gap: Keep within-state expression and differences in state proportions separate. Cells are nested in runs.
+  SQI-0274:
+    add: [analysis-window, time-origin]
+    source: eligibility
+    gap: Verify that phase landmarks are independently declared before aligning groups.
+  SQI-0278:
+    add: [conditional-distribution, decision-origin, criterion]
+    source: analysis_plan
+    gap: Integrate over a calibrated state distribution and leave unsupported actions unresolved.
+  SQI-0279:
+    add: [orthogonal-assay, independent-reference, analysis-window]
+    source: eligibility
