@@ -79,8 +79,50 @@ reporting-field versus semantic intervention results. The fixture runner applies
 only the explicit projections for its named controls. In A7 this means either
 viability field can be withheld on its own, while semantic removal withholds both.
 
-Final alternative-set evidence depends on the #34 candidate registry and accepted
-#199/#211 handoff. Join on SQI/EVAL with the frozen corpus context and availability
-view. Carry each qualification's declared purpose and limitations through that join.
-An availability view that preserves required inputs cannot establish the effect of
-removing them. Keep unmapped, inapplicable and unresolved cases visible to #257.
+[Registry links and named sets](registry-links.yaml) bind the eleven anchors to
+specific #34 elements. Each link identifies a mechanism represented by a fixture.
+Unmapped registry requirements remain outside the fixture scope. Multiple fixture
+inputs can map to the same registry slot while supplying different pieces of
+information. For example, W and Z each instantiate the covariate slot in A3.
+In A7 the three distinct endpoint quantities share a slot, and only viable and
+nonviable percentages are interchangeable under the stated common-denominator rule.
+Use the fixture-local inputs and equivalence declaration when applying masks.
+
+Fixture set IDs are scoped by archetype. Resolve a tested set through its named
+control in `references.yaml`, including any removed inputs and public options.
+A listed route also supplies its conjunctive requirements from `inputs.yaml`.
+`tested-sufficient` and `tested-insufficient` here refer to the named fixture control
+under its fixed assumptions and tolerance. A3's adjustment routes assume the stated
+graph and overlap, A6's signal route requires exact external calibration, and
+A7's complement route requires the same sample and denominator. Proposed routes
+carry no execution claim. The two additional #34 examples are case-scoped
+registry proposals. Follow their requirements and dependencies in the pinned registry.
+
+The #211 advisory execution provides an eligible reference-complete peak-VCD baseline
+for A1's SQI-0001 anchor. The baseline matched all 12 run-level answers on the observed
+daily grid, with a maximum absolute error of about 2.2 × 10⁻¹⁶ against a tolerance of
+10⁻⁹. The delayed-metabolite and stressed-measurement views preserved the endpoint
+evidence. The reduced-omics view was inapplicable. Across the seven merged #211 contexts, all eight applicable alternate
+view combinations preserve required evidence. Thirteen combinations are inapplicable.
+The other three eligible characterization baselines retain their endpoint observations.
+The media interaction, lineage and quality contexts supply limited diagnostics.
+The bulk-only lineage and delayed-only aggregation controls returned insufficient
+evidence within those diagnostics. The merged handoff therefore supplies zero
+eligible biological substitution tests for #35. The compact context inventory in
+the crosswalk records each disposition. The execution and qualification records
+retain their original advisory scientific scope.
+
+Shared masking-and-recovery replay of the fixture alternatives is tracked on
+[#36](https://github.com/lewiscelllabs/bioprocess-sq/issues/36). The named controls
+here use the fixture replay and their independently derived answers. The fixture
+and corpus evidence have separate dispositions in the crosswalk.
+
+Replay the crosswalk checks with:
+
+```sh
+python -m unittest discover -s tests -p test_analytical_registry_links.py
+```
+
+See the pinned [M3.2 execution
+summary](https://github.com/lewiscelllabs/bioprocess-sq/blob/eeca865001101d9a2f61630dffe5a4b76d60eb59/benchmarks/synthetic/execution/summary.json)
+for the corpus baseline and view dispositions.
