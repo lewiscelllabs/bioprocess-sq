@@ -1,0 +1,1097 @@
+{
+  "controlled_records_sha256": "7e59cd6046f4d0d0178c786ddec25d4b77d42de8fa8445e84f589594267db6f6",
+  "coverage": {
+    "execution": {
+      "advisory_eligible": {
+        "sq": 4,
+        "sqi": 4,
+        "weighted": {
+          "balanced": {
+            "sq": {
+              "covered_mass": 0.020557514470095135,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.020557514470095135,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "commercial": {
+            "sq": {
+              "covered_mass": 0.020734099187447466,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.020734099187447466,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "scientific": {
+            "sq": {
+              "covered_mass": 0.02020982171590397,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.02020982171590397,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "uniform_sq": {
+            "sq": {
+              "covered_mass": 0.01809954751131222,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.01809954751131222,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          }
+        }
+      },
+      "including_advisory_limited": {
+        "sq": 7,
+        "sqi": 7,
+        "weighted": {
+          "balanced": {
+            "sq": {
+              "covered_mass": 0.0346616991550795,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.02844122147561706,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "commercial": {
+            "sq": {
+              "covered_mass": 0.03488372093023256,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.028456850658447743,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "scientific": {
+            "sq": {
+              "covered_mass": 0.03443393190448606,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.028351676642852545,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "uniform_sq": {
+            "sq": {
+              "covered_mass": 0.031674208144796386,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.026018099547511313,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          }
+        }
+      },
+      "matched": {
+        "sq": 4,
+        "sqi": 4,
+        "weighted": {
+          "balanced": {
+            "sq": {
+              "covered_mass": 0.020557514470095135,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.020557514470095135,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "commercial": {
+            "sq": {
+              "covered_mass": 0.020734099187447466,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.020734099187447466,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "scientific": {
+            "sq": {
+              "covered_mass": 0.02020982171590397,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.02020982171590397,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "uniform_sq": {
+            "sq": {
+              "covered_mass": 0.01809954751131222,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.01809954751131222,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          }
+        }
+      },
+      "tested": {
+        "sq": 7,
+        "sqi": 7,
+        "weighted": {
+          "balanced": {
+            "sq": {
+              "covered_mass": 0.0346616991550795,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.02844122147561706,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "commercial": {
+            "sq": {
+              "covered_mass": 0.03488372093023256,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.028456850658447743,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "scientific": {
+            "sq": {
+              "covered_mass": 0.03443393190448606,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.028351676642852545,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          },
+          "uniform_sq": {
+            "sq": {
+              "covered_mass": 0.031674208144796386,
+              "pinned_mass": 1.0,
+              "unweighted_ids": []
+            },
+            "sqi": {
+              "covered_mass": 0.026018099547511313,
+              "pinned_mass": 1.0,
+              "unweighted_ids": [
+                "SQI-0286"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "generation": {
+      "generated": 7,
+      "pending": 276,
+      "unsupported": 3
+    },
+    "pairs": 286,
+    "priority_status": "provisional_pending_independent_audit",
+    "priority_weights_sha256": "678b9133ef169998ff8c8dffb5e514cee04ae4eed758b9a6be80884c1f7bb764",
+    "sq": 221
+  },
+  "inputs": {
+    "catalog": {
+      "catalog_tree": "06cfb254579f33296e9c1f3e2191796784b680cd",
+      "catalog_version": "0.4.0-review",
+      "commit": "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe",
+      "evaluations": 286,
+      "instances": 286,
+      "patterns": 52,
+      "questions": 221
+    },
+    "code_sha256": {
+      "corpus_views": "2913dc9729521659e7bdcc2bda0a3255fecfb666608fe7a9e1c6f12709c43969",
+      "evaluation_templates": "c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3",
+      "execution_methods": "ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca",
+      "execution_worker": "b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984",
+      "lineage_reference": "6c8fc4a925ce5a59c151808da5436642d7cd1aa543467ec7d0dda8a7492bd309",
+      "quality_study_evidence": "19a6fe009a027564aac1f2b09351dd21aeba4d54bc709880a776783cf3eea363",
+      "run_characterization_benchmarks": "ac82bf49acff7436c2025b0b032a316d3c088fc1f3f31d0856522730ad429ba8",
+      "run_evaluations": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
+      "run_v1_corpus": "cc0a386b002024b255c1d3629fb2982697b7b64411fc7b6c7c8c536dd7048e1f"
+    },
+    "controlled_inventory_verified": 72,
+    "coverage_sha256": "ba3ebc90948503c59e615d00f985968294fbbf86ad241cc76ab675504378203f",
+    "design_commit": "e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40",
+    "freeze_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+    "generator_commit": "91e70c24071ef6e3a910bb7de5a650929426c605",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "referencing": "0.37.0"
+    },
+    "portable_manifest_sha256": "03cbc9d62258bd45fc86b7602efef52acd6063a754e8ec3b0ce66b9bcf53713e",
+    "portable_verified": 25,
+    "python": "3.12.16",
+    "qualification": {
+      "commit": "9eeb5a8d094abd170de74890fe73d5c1f56541ad",
+      "path": "benchmarks/synthetic/assembly/qualification-summary.json",
+      "reviewer": {
+        "date": "2026-12-14",
+        "human_status": "pending",
+        "identity": "OpenAI Codex",
+        "method": "AI-assisted advisory review with replayed diagnostics"
+      },
+      "rubric_sha256": "28e01dbb9ef152e45118f791ef1300d6fd4acf19f0ad6ec4d4073caccc3e77b3",
+      "sha256": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862"
+    },
+    "zlib": "1.4"
+  },
+  "records": [
+    {
+      "context": "core-peak_observed_vcd",
+      "evaluation": "EVAL-0001",
+      "limitation": "Maximum on the observed daily grid in the synthetic starvation profile.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 2.220446049250313e-16,
+        "mean_observed": 1.2240996404710576,
+        "tolerance": 1e-09,
+        "unit": "10^6 cells/mL"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Synthetic observed-trajectory characterization in the glucose-starved core profile.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0001",
+      "sqi": "SQI-0001",
+      "status": "matched",
+      "view": "delayed-core-metabolites",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-peak_observed_vcd",
+      "evaluation": "EVAL-0001",
+      "limitation": "Maximum on the observed daily grid in the synthetic starvation profile.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic observed-trajectory characterization in the glucose-starved core profile.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0001",
+      "sqi": "SQI-0001",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "core-peak_observed_vcd",
+      "evaluation": "EVAL-0001",
+      "limitation": "Maximum on the observed daily grid in the synthetic starvation profile.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 2.220446049250313e-16,
+        "mean_observed": 1.2240996404710576,
+        "tolerance": 1e-09,
+        "unit": "10^6 cells/mL"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Synthetic observed-trajectory characterization in the glucose-starved core profile.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0001",
+      "sqi": "SQI-0001",
+      "status": "matched",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "core-peak_observed_vcd",
+      "evaluation": "EVAL-0001",
+      "limitation": "Maximum on the observed daily grid in the synthetic starvation profile.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 2.220446049250313e-16,
+        "mean_observed": 1.2240996404710576,
+        "tolerance": 1e-09,
+        "unit": "10^6 cells/mL"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Synthetic observed-trajectory characterization in the glucose-starved core profile.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0001",
+      "sqi": "SQI-0001",
+      "status": "matched",
+      "view": "stressed-core-measurements",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "evaluation": "EVAL-0002",
+      "limitation": "Recorded synthetic day-five harvest titer.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 126,
+        "matched": 12,
+        "max_absolute_error": 0.0,
+        "mean_observed": 0.04925733998966704,
+        "tolerance": 1e-09,
+        "unit": "g/L"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Synthetic endpoint characterization under starvation, with no normal-production yield inference.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0014",
+      "sqi": "SQI-0002",
+      "status": "matched",
+      "view": "delayed-core-metabolites",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "evaluation": "EVAL-0002",
+      "limitation": "Recorded synthetic day-five harvest titer.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic endpoint characterization under starvation, with no normal-production yield inference.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0014",
+      "sqi": "SQI-0002",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "evaluation": "EVAL-0002",
+      "limitation": "Recorded synthetic day-five harvest titer.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 126,
+        "matched": 12,
+        "max_absolute_error": 0.0,
+        "mean_observed": 0.04925733998966704,
+        "tolerance": 1e-09,
+        "unit": "g/L"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Synthetic endpoint characterization under starvation, with no normal-production yield inference.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0014",
+      "sqi": "SQI-0002",
+      "status": "matched",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "evaluation": "EVAL-0002",
+      "limitation": "Recorded synthetic day-five harvest titer.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 126,
+        "matched": 12,
+        "max_absolute_error": 0.0,
+        "mean_observed": 0.04925733998966704,
+        "tolerance": 1e-09,
+        "unit": "g/L"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Synthetic endpoint characterization under starvation, with no normal-production yield inference.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0014",
+      "sqi": "SQI-0002",
+      "status": "matched",
+      "view": "stressed-core-measurements",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "evaluation": "EVAL-0003",
+      "limitation": "Recorded synthetic day-five harvest viability under starvation.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 7.105427357601002e-15,
+        "mean_observed": 35.8736148988632,
+        "tolerance": 1e-09,
+        "unit": "percent"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0008",
+      "sqi": "SQI-0003",
+      "status": "matched",
+      "view": "delayed-core-metabolites",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "evaluation": "EVAL-0003",
+      "limitation": "Recorded synthetic day-five harvest viability under starvation.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0008",
+      "sqi": "SQI-0003",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "evaluation": "EVAL-0003",
+      "limitation": "Recorded synthetic day-five harvest viability under starvation.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 7.105427357601002e-15,
+        "mean_observed": 35.8736148988632,
+        "tolerance": 1e-09,
+        "unit": "percent"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0008",
+      "sqi": "SQI-0003",
+      "status": "matched",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "evaluation": "EVAL-0003",
+      "limitation": "Recorded synthetic day-five harvest viability under starvation.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 7.105427357601002e-15,
+        "mean_observed": 35.8736148988632,
+        "tolerance": 1e-09,
+        "unit": "percent"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0008",
+      "sqi": "SQI-0003",
+      "status": "matched",
+      "view": "stressed-core-measurements",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "evaluation": "EVAL-0017",
+      "limitation": "Area under the observed daily VCD profile with linear interpolation.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 8.881784197001252e-16,
+        "mean_observed": 4.517361280826054,
+        "tolerance": 1e-06,
+        "unit": "10^6 cell-days/mL"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0004",
+      "sqi": "SQI-0017",
+      "status": "matched",
+      "view": "delayed-core-metabolites",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "evaluation": "EVAL-0017",
+      "limitation": "Area under the observed daily VCD profile with linear interpolation.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0004",
+      "sqi": "SQI-0017",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "evaluation": "EVAL-0017",
+      "limitation": "Area under the observed daily VCD profile with linear interpolation.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 8.881784197001252e-16,
+        "mean_observed": 4.517361280826054,
+        "tolerance": 1e-06,
+        "unit": "10^6 cell-days/mL"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0004",
+      "sqi": "SQI-0017",
+      "status": "matched",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "evaluation": "EVAL-0017",
+      "limitation": "Area under the observed daily VCD profile with linear interpolation.",
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120,
+        "matched": 12,
+        "max_absolute_error": 8.881784197001252e-16,
+        "mean_observed": 4.517361280826054,
+        "tolerance": 1e-06,
+        "unit": "10^6 cell-days/mL"
+      },
+      "qualification": "eligible",
+      "qualification_scope": "Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.",
+      "reference_kind": "separate_implementation",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 12,
+      "sq": "SQ-0004",
+      "sqi": "SQI-0017",
+      "status": "matched",
+      "view": "stressed-core-measurements",
+      "view_effect": "same_required_evidence"
+    },
+    {
+      "context": "media-0285",
+      "evaluation": "EVAL-0285",
+      "limitation": "Synthetic blocked whole-formulation interaction. No frozen practical margin for confirmatory interpretation.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.",
+      "reference_kind": "held_back_truth",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0222",
+      "sqi": "SQI-0285",
+      "status": "inapplicable",
+      "view": "delayed-core-metabolites",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "media-0285",
+      "evaluation": "EVAL-0285",
+      "limitation": "Synthetic blocked whole-formulation interaction. No frozen practical margin for confirmatory interpretation.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.",
+      "reference_kind": "held_back_truth",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0222",
+      "sqi": "SQI-0285",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "media-0285",
+      "evaluation": "EVAL-0285",
+      "limitation": "Synthetic blocked whole-formulation interaction. No frozen practical margin for confirmatory interpretation.",
+      "metrics": {
+        "all_blocks": {
+          "arm_means": {
+            "ax": 0.06585279203497342,
+            "ay": 0.06883811651263066,
+            "bx": 0.07007961429352977,
+            "by": 0.08975887894457167
+          },
+          "blocks": 8,
+          "estimate": 0.016693940173384658,
+          "feed_contrasts": {
+            "candidate": 0.019679264651041903,
+            "comparator": 0.0029853244776572438
+          },
+          "interval_95": [
+            0.010840959738527452,
+            0.021654427975141076
+          ]
+        },
+        "interval_contains_model_reference": true,
+        "model_step_halving_change": 1.1418740188211957e-05,
+        "observed_readback_error": 3.469446951953614e-18,
+        "partitions": {
+          "confirmation": {
+            "arm_means": {
+              "ax": 0.06617587607865619,
+              "ay": 0.06826449592092378,
+              "bx": 0.07245125176587325,
+              "by": 0.08929952271901712
+            },
+            "blocks": 4,
+            "estimate": 0.014759651110876279,
+            "feed_contrasts": {
+              "candidate": 0.01684827095314387,
+              "comparator": 0.0020886198422675924
+            },
+            "interval_95": [
+              0.004735369548963503,
+              0.022998947406587464
+            ]
+          },
+          "development": {
+            "arm_means": {
+              "ax": 0.06552970799129065,
+              "ay": 0.06941173710433754,
+              "bx": 0.06770797682118629,
+              "by": 0.09021823517012623
+            },
+            "blocks": 4,
+            "estimate": 0.018628229235893044,
+            "feed_contrasts": {
+              "candidate": 0.022510258348939938,
+              "comparator": 0.003882029113046895
+            },
+            "interval_95": [
+              0.01327307026276622,
+              0.02318802165558053
+            ]
+          }
+        },
+        "unit": "g/L"
+      },
+      "qualification": "limited",
+      "qualification_scope": "Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.",
+      "reference_kind": "held_back_truth",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0222",
+      "sqi": "SQI-0285",
+      "status": "diagnostic",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "media-0285",
+      "evaluation": "EVAL-0285",
+      "limitation": "Synthetic blocked whole-formulation interaction. No frozen practical margin for confirmatory interpretation.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.",
+      "reference_kind": "held_back_truth",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0222",
+      "sqi": "SQI-0285",
+      "status": "inapplicable",
+      "view": "stressed-core-measurements",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "lineage-0270",
+      "evaluation": "EVAL-0270",
+      "limitation": "One predefined synthetic genotype. Separately drawn counts share planted probabilities. No selection claim.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.",
+      "reference_kind": "analytic",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 432,
+      "sq": "SQ-0024",
+      "sqi": "SQI-0270",
+      "status": "inapplicable",
+      "view": "delayed-core-metabolites",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "lineage-0270",
+      "evaluation": "EVAL-0270",
+      "limitation": "One predefined synthetic genotype. Separately drawn counts share planted probabilities. No selection claim.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.",
+      "reference_kind": "analytic",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 432,
+      "sq": "SQ-0024",
+      "sqi": "SQI-0270",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "lineage-0270",
+      "evaluation": "EVAL-0270",
+      "limitation": "One predefined synthetic genotype. Separately drawn counts share planted probabilities. No selection claim.",
+      "metrics": {
+        "bulk_only_control": "insufficient_evidence",
+        "by_partition": {
+          "test": 48,
+          "train": 72,
+          "validation": 96
+        },
+        "clone_passages": 216,
+        "founders": 9,
+        "intervals_containing_model_fraction": 208,
+        "mean_absolute_error_to_verification": 0.012794777199074073,
+        "trajectories": [
+          {
+            "mean_bulk_dosage": 2.7720088187656757,
+            "mean_fraction": 0.06282552083333333,
+            "passage": 1
+          },
+          {
+            "mean_bulk_dosage": 2.5379009743574175,
+            "mean_fraction": 0.2143012152777778,
+            "passage": 5
+          },
+          {
+            "mean_bulk_dosage": 2.420905487072047,
+            "mean_fraction": 0.3062065972222222,
+            "passage": 10
+          },
+          {
+            "mean_bulk_dosage": 2.3717889882100978,
+            "mean_fraction": 0.3471137152777778,
+            "passage": 15
+          },
+          {
+            "mean_bulk_dosage": 2.325845350800505,
+            "mean_fraction": 0.3678385416666667,
+            "passage": 20
+          },
+          {
+            "mean_bulk_dosage": 2.315516135225722,
+            "mean_fraction": 0.3825954861111111,
+            "passage": 30
+          }
+        ]
+      },
+      "negative_control": {
+        "condition": "Bulk dosage alone",
+        "outcome": "insufficient_evidence",
+        "qualification": "unsuitable"
+      },
+      "qualification": "limited",
+      "qualification_scope": "Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.",
+      "reference_kind": "analytic",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 432,
+      "sq": "SQ-0024",
+      "sqi": "SQI-0270",
+      "status": "diagnostic",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "lineage-0270",
+      "evaluation": "EVAL-0270",
+      "limitation": "One predefined synthetic genotype. Separately drawn counts share planted probabilities. No selection claim.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.",
+      "reference_kind": "analytic",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 432,
+      "sq": "SQ-0024",
+      "sqi": "SQI-0270",
+      "status": "inapplicable",
+      "view": "stressed-core-measurements",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "quality-0243",
+      "evaluation": "EVAL-0243",
+      "limitation": "Matched synthetic aliquots and independent read errors. No blinded human adjudication or validated assay.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.",
+      "reference_kind": "external_reference_assay",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "partially_supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0151",
+      "sqi": "SQI-0243",
+      "status": "inapplicable",
+      "view": "delayed-core-metabolites",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "quality-0243",
+      "evaluation": "EVAL-0243",
+      "limitation": "Matched synthetic aliquots and independent read errors. No blinded human adjudication or validated assay.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.",
+      "reference_kind": "external_reference_assay",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "partially_supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0151",
+      "sqi": "SQI-0243",
+      "status": "inapplicable",
+      "view": "reduced-omics",
+      "view_effect": "inapplicable"
+    },
+    {
+      "context": "quality-0243",
+      "evaluation": "EVAL-0243",
+      "limitation": "Matched synthetic aliquots and independent read errors. No blinded human adjudication or validated assay.",
+      "metrics": {
+        "compared": 32,
+        "discordant": 0,
+        "matched": 32,
+        "negative_control": "insufficient_evidence",
+        "observed_labels": {
+          "handling": 16,
+          "mixed": 16
+        },
+        "unresolved": 0
+      },
+      "negative_control": {
+        "condition": "Delayed aggregate alone",
+        "outcome": "insufficient_evidence",
+        "qualification": "unsuitable"
+      },
+      "qualification": "limited",
+      "qualification_scope": "Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.",
+      "reference_kind": "external_reference_assay",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "partially_supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0151",
+      "sqi": "SQI-0243",
+      "status": "diagnostic",
+      "view": "reference-complete",
+      "view_effect": "reference-complete"
+    },
+    {
+      "context": "quality-0243",
+      "evaluation": "EVAL-0243",
+      "limitation": "Matched synthetic aliquots and independent read errors. No blinded human adjudication or validated assay.",
+      "metrics": {},
+      "qualification": "inapplicable",
+      "qualification_scope": "Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.",
+      "reference_kind": "external_reference_assay",
+      "reference_properties": {
+        "computational_independence": "supported",
+        "estimand_identifiability": "partially_supported",
+        "reference_correctness": "partially_supported"
+      },
+      "runs": 32,
+      "sq": "SQ-0151",
+      "sqi": "SQI-0243",
+      "status": "inapplicable",
+      "view": "stressed-core-measurements",
+      "view_effect": "inapplicable"
+    }
+  ],
+  "state": "advisory-review-pending",
+  "version": "1.0.0"
+}

@@ -1,5 +1,6 @@
 """Check #35 mechanism links and named alternatives against their source records."""
 
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -72,12 +73,45 @@ class AnalyticalRegistryLinksTests(unittest.TestCase):
             self.assertEqual(records.keys(), {r["id"] for r in declared})
             self.assertTrue(all(r == {"status": "analytically-proposed"} for r in records.values()))
 
-    def test_corpus_baselines_do_not_credit_alternatives(self):
-        for record in self.links["corpus"]["alternatives"].values():
+    def test_corpus_dispositions_match_the_merged_handoff(self):
+        corpus = self.links["corpus"]
+        raw = (ROOT / corpus["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), corpus["sha256"])
+        handoff = json.loads(raw)
+        self.assertEqual(handoff["state"], corpus["review"])
+        self.assertEqual(handoff["inputs"]["freeze_sha256"], corpus["freeze_sha256"])
+        qualification = handoff["inputs"]["qualification"]
+        self.assertEqual(qualification["commit"], corpus["qualification_commit"])
+        self.assertEqual(hashlib.sha256((ROOT / qualification["path"]).read_bytes()).hexdigest(),
+                         qualification["sha256"])
+        rows = handoff["records"]
+        self.assertEqual(Counter(r["view_effect"] for r in rows), corpus["view_counts"])
+        baselines = {r["context"]: r for r in rows if r["view"] == "reference-complete"}
+        accounted = set(corpus["other_contexts"])
+        for context, record in corpus["other_contexts"].items():
+            with self.subTest(context=context):
+                row = baselines[context]
+                for key in ("sqi", "evaluation", "qualification"):
+                    self.assertEqual(record[key], row[key])
+        for record in corpus["alternatives"].values():
+            context = record["context"]
+            accounted.add(context)
             anchor = self.registry["instances"][record["sqi"]]
             self.assertEqual(anchor["eval_id"], record["evaluation"])
             self.assertIn(anchor["id"], self.links["fixtures"][record["fixture"]]["anchors"])
             self.assertEqual(record["status"], "unresolved")
-            self.assertEqual(record["baseline_view"], "reference-complete")
-            self.assertLessEqual(set(record["other_views"].values()), {"same_required_evidence", "inapplicable"})
+            row = baselines[context]
+            self.assertEqual(row["view"], record["baseline_view"])
+            self.assertEqual(row["sqi"], record["sqi"])
+            self.assertEqual(row["evaluation"], record["evaluation"])
+            self.assertEqual(row["qualification"], record["baseline_qualification"])
+            self.assertEqual(row["status"], "matched")
+            self.assertEqual(row["runs"], record["baseline_population"])
+            self.assertEqual(row["metrics"]["matched"], record["baseline_matches"])
+            self.assertEqual(row["metrics"]["tolerance"], record["tolerance"])
+            self.assertEqual(row["limitation"], record["scope"])
+            self.assertEqual({r["view"]: r["view_effect"] for r in rows
+                              if r["context"] == context and r["view"] != row["view"]},
+                             record["other_views"])
             self.assertTrue(record["reason"])
+        self.assertEqual(accounted, baselines.keys())

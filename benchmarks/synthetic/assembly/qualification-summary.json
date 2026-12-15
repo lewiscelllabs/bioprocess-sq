@@ -1,0 +1,634 @@
+{
+  "catalog_pin": {
+    "catalog_tree": "06cfb254579f33296e9c1f3e2191796784b680cd",
+    "catalog_version": "0.4.0-review",
+    "commit": "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe",
+    "evaluations": 286,
+    "instances": 286,
+    "patterns": 52,
+    "questions": 221
+  },
+  "contexts": [
+    {
+      "applicability": "Synthetic observed-trajectory characterization in the glucose-starved core profile.",
+      "context": "core-peak_observed_vcd",
+      "decision": "eligible",
+      "design": "Twelve assigned vessels in three arms and two blocks. Each vessel contributes one finite observed maximum. Neither treatment inference nor a peak between sampled times is part of the estimand.",
+      "diagnostics": {
+        "blocks": 2,
+        "declared_units": 12,
+        "last_release_hour": 120,
+        "last_sample_hour": 120,
+        "readings_unavailable_at_last_sample": 0,
+        "reference_checks": 12,
+        "required_readings": 72,
+        "vessels": 12
+      },
+      "estimand": "Maximum recorded viable-cell density per vessel over the six daily samples through day 5.",
+      "evaluation": "EVAL-0001",
+      "evaluation_sha256": "055278613c3bb5caa439810de4f46a1f9b88a1a262ef91ad1561d749485622dc",
+      "leakage": "Use the linked viable-cell measurements after release. The frozen readback is scorer-only. No fitting, forecast origin, or held-out population applies.",
+      "negative_control": null,
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Operator projects allowable observations and keeps controlled files out of the method workspace."
+          ],
+          "evidence": "The staged readback is computed separately from evaluated methods and stored in the controlled role.",
+          "status": "supported",
+          "uncertainty": "The two calculations share recorded observations."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Target is defined on the recorded sample schedule and units."
+          ],
+          "evidence": "Required observations and their run joins are complete once the final assay has released.",
+          "status": "supported",
+          "uncertainty": "Between-sample or true physiological quantities remain outside the observed estimand."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Shared recorded measurements and declared sample clock."
+          ],
+          "evidence": "An independent reduction of the frozen assay rows agrees for all 12 vessels.",
+          "status": "partially_supported",
+          "uncertainty": "The calculation corroborates arithmetic on the same data. It does not validate assay accuracy or latent biology."
+        }
+      },
+      "reference_kind": "separate_implementation",
+      "scope": "Observed synthetic profile under starvation; apply the declared assay clocks.",
+      "sq": "SQ-0001",
+      "sqi": "SQI-0001",
+      "sqi_sha256": "000f4e20e73b04735f8224f0667ea3ad612378db90b728bbb8f810e9a171b5c2",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "changed_auxiliary_readings": 144,
+          "same_required_readings": 72,
+          "status": "same_required_evidence"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "changed_auxiliary_readings": 72,
+          "same_required_readings": 72,
+          "status": "same_required_evidence"
+        }
+      }
+    },
+    {
+      "applicability": "Synthetic endpoint characterization under starvation, with no normal-production yield inference.",
+      "context": "core-observed_harvest_titer",
+      "decision": "eligible",
+      "design": "One linked h120 harvest observation per vessel. Its assay read is released after harvest. Each vessel contributes one terminal value.",
+      "diagnostics": {
+        "blocks": 2,
+        "declared_units": 12,
+        "last_release_hour": 126,
+        "last_sample_hour": 120,
+        "readings_unavailable_at_last_sample": 12,
+        "reference_checks": 12,
+        "required_readings": 12,
+        "vessels": 12
+      },
+      "estimand": "Recorded terminal harvest titer in g/L per vessel.",
+      "evaluation": "EVAL-0002",
+      "evaluation_sha256": "f93eec013ff04f19370342a74bea24ddb7c77650a69e244d2e288c2540a7c256",
+      "leakage": "Use the terminal assay only after release. It is the observed endpoint for this retrospective task and would be future information in a forecast.",
+      "negative_control": null,
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Operator projects allowable observations and keeps controlled files out of the method workspace."
+          ],
+          "evidence": "The staged readback is computed separately from evaluated methods and stored in the controlled role.",
+          "status": "supported",
+          "uncertainty": "The two calculations share recorded observations."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Target is defined on the recorded sample schedule and units."
+          ],
+          "evidence": "Required observations and their run joins are complete once the final assay has released.",
+          "status": "supported",
+          "uncertainty": "Between-sample or true physiological quantities remain outside the observed estimand."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Shared recorded measurements and declared sample clock."
+          ],
+          "evidence": "An independent reduction of the frozen assay rows agrees for all 12 vessels.",
+          "status": "partially_supported",
+          "uncertainty": "The calculation corroborates arithmetic on the same data. It does not validate assay accuracy or latent biology."
+        }
+      },
+      "reference_kind": "separate_implementation",
+      "scope": "Observed synthetic profile under starvation; apply the declared assay clocks.",
+      "sq": "SQ-0014",
+      "sqi": "SQI-0002",
+      "sqi_sha256": "76d12ce0c5cc3e45da12898097040c49549fee58e73c64db63565e8bd9c732f6",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "changed_auxiliary_readings": 144,
+          "same_required_readings": 12,
+          "status": "same_required_evidence"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "changed_auxiliary_readings": 72,
+          "same_required_readings": 12,
+          "status": "same_required_evidence"
+        }
+      }
+    },
+    {
+      "applicability": "Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.",
+      "context": "core-observed_harvest_viability",
+      "decision": "eligible",
+      "design": "One linked h120 viability reading per vessel, with the terminal value joined to the harvest record.",
+      "diagnostics": {
+        "blocks": 2,
+        "declared_units": 12,
+        "last_release_hour": 120,
+        "last_sample_hour": 120,
+        "readings_unavailable_at_last_sample": 0,
+        "reference_checks": 12,
+        "required_readings": 12,
+        "vessels": 12
+      },
+      "estimand": "Recorded viability in percent at the declared harvest per vessel.",
+      "evaluation": "EVAL-0003",
+      "evaluation_sha256": "933fdf9699bbee91cdda2c75887217a5174a261f5b525e81f5f2f481ba63d872",
+      "leakage": "Use harvest-linked observations after release. The readback stays in the scorer role and no fit or partition applies.",
+      "negative_control": null,
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Operator projects allowable observations and keeps controlled files out of the method workspace."
+          ],
+          "evidence": "The staged readback is computed separately from evaluated methods and stored in the controlled role.",
+          "status": "supported",
+          "uncertainty": "The two calculations share recorded observations."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Target is defined on the recorded sample schedule and units."
+          ],
+          "evidence": "Required observations and their run joins are complete once the final assay has released.",
+          "status": "supported",
+          "uncertainty": "Between-sample or true physiological quantities remain outside the observed estimand."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Shared recorded measurements and declared sample clock."
+          ],
+          "evidence": "An independent reduction of the frozen assay rows agrees for all 12 vessels.",
+          "status": "partially_supported",
+          "uncertainty": "The calculation corroborates arithmetic on the same data. It does not validate assay accuracy or latent biology."
+        }
+      },
+      "reference_kind": "separate_implementation",
+      "scope": "Observed synthetic profile under starvation; apply the declared assay clocks.",
+      "sq": "SQ-0008",
+      "sqi": "SQI-0003",
+      "sqi_sha256": "921d014ac55830b4d40d189a3550ad2827684174cbd7bf91439c56c84d8dc07f",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "changed_auxiliary_readings": 144,
+          "same_required_readings": 12,
+          "status": "same_required_evidence"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "changed_auxiliary_readings": 72,
+          "same_required_readings": 12,
+          "status": "same_required_evidence"
+        }
+      }
+    },
+    {
+      "applicability": "Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.",
+      "context": "core-observed_integrated_vcd",
+      "decision": "eligible",
+      "design": "Six complete daily VCD measurements per vessel. Use elapsed hours divided by 24 in trapezoids. Repeat observations are nested within vessels.",
+      "diagnostics": {
+        "blocks": 2,
+        "declared_units": 12,
+        "last_release_hour": 120,
+        "last_sample_hour": 120,
+        "readings_unavailable_at_last_sample": 0,
+        "reference_checks": 12,
+        "required_readings": 72,
+        "vessels": 12
+      },
+      "estimand": "Trapezoidal integrated observed VCD in million cell-days/mL over day 0 through day 5.",
+      "evaluation": "EVAL-0017",
+      "evaluation_sha256": "7c9e45be64ced89b737306a47f35c2c8635228fce855aaac5aeef2cbfa62bfaf",
+      "leakage": "Use the full time window after assay release. Scorer readbacks are isolated and no fit or partition applies.",
+      "negative_control": null,
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Operator projects allowable observations and keeps controlled files out of the method workspace."
+          ],
+          "evidence": "The staged readback is computed separately from evaluated methods and stored in the controlled role.",
+          "status": "supported",
+          "uncertainty": "The two calculations share recorded observations."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Target is defined on the recorded sample schedule and units."
+          ],
+          "evidence": "Required observations and their run joins are complete once the final assay has released.",
+          "status": "supported",
+          "uncertainty": "Between-sample or true physiological quantities remain outside the observed estimand."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Shared recorded measurements and declared sample clock."
+          ],
+          "evidence": "An independent reduction of the frozen assay rows agrees for all 12 vessels.",
+          "status": "partially_supported",
+          "uncertainty": "The calculation corroborates arithmetic on the same data. It does not validate assay accuracy or latent biology."
+        }
+      },
+      "reference_kind": "separate_implementation",
+      "scope": "Observed synthetic profile under starvation; apply the declared assay clocks.",
+      "sq": "SQ-0004",
+      "sqi": "SQI-0017",
+      "sqi_sha256": "8cb0055ac615bfcad8c70eb18d0ec0367e94cf0139859a4a1aebb39486c5db17",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "changed_auxiliary_readings": 144,
+          "same_required_readings": 72,
+          "status": "same_required_evidence"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "changed_auxiliary_readings": 72,
+          "same_required_readings": 72,
+          "status": "same_required_evidence"
+        }
+      }
+    },
+    {
+      "applicability": "Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.",
+      "context": "media-0285",
+      "decision": "limited",
+      "design": "Four assigned vessels per complete block, one per crossed cell, with a common executed feed schedule. Blocks are the units for uncertainty. The frozen context includes all eight blocks.",
+      "diagnostics": {
+        "blocks": 8,
+        "cells_per_block": 4,
+        "complete_blocks": 8,
+        "declared_units": 32,
+        "independent_blocks_by_source_partition": {
+          "confirmation": 4,
+          "development": 4
+        },
+        "reference_checks": 1,
+        "required_readings": 32,
+        "vessels": 32
+      },
+      "estimand": "Equal-preparation-block additive intact basal-by-feed interaction in h72 harvest titer.",
+      "evaluation": "EVAL-0285",
+      "evaluation_sha256": "90157e1e3d3e8bef30757185799dd2a0beea3b7585ef2d40b0eda7acc97fdeab",
+      "leakage": "Partition membership is operator-only. Four source confirmation and four development blocks have all factorial endpoints available within the frozen population. Keep late-dose and mixture confirmation data outside this comparator and avoid tuning on confirmation.",
+      "negative_control": null,
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Do not send oracle files or development and confirmation membership to evaluated methods."
+          ],
+          "evidence": "Noise-free refined endpoint contrast is derived and staged separately from evaluated methods.",
+          "status": "supported",
+          "uncertainty": "Both routes share the simulated process and the realized assignments."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Comparable execution",
+            "no interference",
+            "consistent assignment",
+            "and endpoint release."
+          ],
+          "evidence": "Complete randomized within-block 2\u00d72 contrasts identify the stated synthetic interaction.",
+          "status": "supported",
+          "uncertainty": "Eight blocks limit interval precision; no component-level, transport, or practical-margin claim follows from design alone."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Additive g/L scale",
+            "equal block weighting",
+            "intact formulations."
+          ],
+          "evidence": "Recomputed signed block contrast agrees with the observed reference. The noise-free reference uses step refinement under the same simulator.",
+          "status": "partially_supported",
+          "uncertainty": "Assay and block variation and numerical integration affect the comparison. No independently calibrated endpoint model."
+        }
+      },
+      "reference_kind": "held_back_truth",
+      "scope": "Intact formulations in the common 72-hour synthetic process.",
+      "sq": "SQ-0222",
+      "sqi": "SQI-0285",
+      "sqi_sha256": "0faee14eab80b0d9bec7f65db131048fc9118722939655cc14944eaaf782b254",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "status": "inapplicable"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "status": "inapplicable"
+        }
+      }
+    },
+    {
+      "applicability": "Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.",
+      "context": "lineage-0270",
+      "decision": "limited",
+      "design": "Six passages in 36 sibling clones nested in nine founders, with duplicate vessels per clone-passage. Use founders for independent population support, not vessels or individual genotyped cells.",
+      "diagnostics": {
+        "blocks": 9,
+        "bulk_only_ambiguity": true,
+        "clone_passages": 216,
+        "clones": 36,
+        "declared_units": 36,
+        "founders": 9,
+        "founders_by_source_partition": {
+          "test": 2,
+          "train": 3,
+          "validation": 4
+        },
+        "required_readings": 2160,
+        "vessels": 432,
+        "vessels_per_clone_passage": 2
+      },
+      "estimand": "Within-lineage changes in genotype composition over passage with linked bulk dosage comparison.",
+      "evaluation": "EVAL-0270",
+      "evaluation_sha256": "2e5889cc43793115cb9df6e25e9e19496bf580c99c1d9a7cfd6a61d2c49fd97c",
+      "leakage": "The frozen task uses the complete observed population. Use lineage and passage keys for linkage only. Existing whole-founder partitions are disjoint but are not task bindings. Scorer trajectories and verification counts stay controlled.",
+      "negative_control": {
+        "condition": "Bulk dosage alone",
+        "decision": "unsuitable",
+        "properties": {
+          "computational_independence": {
+            "assumptions": [
+              "Administrative and scorer data are excluded."
+            ],
+            "evidence": "The ambiguity comparison is established separately from the evaluated method.",
+            "status": "supported",
+            "uncertainty": "Exposure of additional measurements can change the result."
+          },
+          "estimand_identifiability": {
+            "assumptions": [
+              "Only the deliberately restricted observation is permitted."
+            ],
+            "evidence": "The stable and changing mixture trajectories have equal clean bulk dosage at all six passages while genotype composition differs.",
+            "status": "not_supported",
+            "uncertainty": "The full reference-complete view is assessed separately."
+          },
+          "reference_correctness": {
+            "assumptions": [
+              "The restricted observation exposes only the stated measurement route."
+            ],
+            "evidence": "The stable and changing mixture trajectories have equal clean bulk dosage at all six passages while genotype composition differs.",
+            "status": "supported",
+            "uncertainty": "The equality is conditional on the stated synthetic witness."
+          }
+        },
+        "reason": "The stable and changing mixture trajectories have equal clean bulk dosage at all six passages while genotype composition differs.",
+        "reference_kind": "analytic"
+      },
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Administrative keys and protected scorer outputs are excluded from fitted inputs."
+          ],
+          "evidence": "The direct trajectory and separately seeded count draw are independent of evaluated methods.",
+          "status": "supported",
+          "uncertainty": "Both paths condition on the synthetic passage model."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Common passage protocol",
+            "correct linkage",
+            "known genotype categories",
+            "and properly grouped counts."
+          ],
+          "evidence": "Linked genotype counts distinguish changes that bulk dosage alone cannot identify.",
+          "status": "supported",
+          "uncertainty": "Report count uncertainty and founder variation. Composition change alone does not establish a selective mechanism."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Shared passage model and error-free genotype classification in the simulator."
+          ],
+          "evidence": "A separate direct passage calculation and separate genotype verification draws cover every bound clone and passage.",
+          "status": "partially_supported",
+          "uncertainty": "Verification count intervals are conditional on that model. No external genotype assay corroborates them."
+        }
+      },
+      "reference_kind": "analytic",
+      "scope": "Repeated genotype counts and linked bulk dosage within founder lineages.",
+      "sq": "SQ-0024",
+      "sqi": "SQI-0270",
+      "sqi_sha256": "1715990fb297242318b9320916591bae0c3d1605446f45d8ad3db05e0acdf01d",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "status": "inapplicable"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "status": "inapplicable"
+        }
+      }
+    },
+    {
+      "applicability": "Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.",
+      "context": "quality-0243",
+      "decision": "limited",
+      "design": "The investigation cohort has matched prompt, delayed and protected aliquots on each of 32 harvests in two campaigns. Compare within harvest and use appropriate prompt comparators for the source contrast.",
+      "diagnostics": {
+        "blocks": 2,
+        "declared_units": 32,
+        "delayed_only_ambiguity": true,
+        "matched_harvests": 32,
+        "preparations_per_harvest": 3,
+        "required_readings": 96,
+        "vessels": 32
+      },
+      "estimand": "Distinguish a source-associated aggregate excess from handling-induced change in sibling harvest aliquots.",
+      "evaluation": "EVAL-0243",
+      "evaluation_sha256": "2708993d0363c1fad79bc0085b535ec5c955a212486cee301968eeae38150573",
+      "leakage": "Use assay and handling evidence at their actual release clocks. Condition contrasts on eligible sister aliquots and keep independent readouts and raw reference files in the scorer role.",
+      "negative_control": {
+        "condition": "Delayed aggregate alone",
+        "decision": "unsuitable",
+        "properties": {
+          "computational_independence": {
+            "assumptions": [
+              "Administrative and scorer data are excluded."
+            ],
+            "evidence": "The ambiguity comparison is established separately from the evaluated method.",
+            "status": "supported",
+            "uncertainty": "Exposure of additional measurements can change the result."
+          },
+          "estimand_identifiability": {
+            "assumptions": [
+              "Only the deliberately restricted observation is permitted."
+            ],
+            "evidence": "The same delayed excess is compatible with a source-only mechanism and a handling-only mechanism.",
+            "status": "not_supported",
+            "uncertainty": "The full reference-complete view is assessed separately."
+          },
+          "reference_correctness": {
+            "assumptions": [
+              "The restricted observation exposes only the stated measurement route."
+            ],
+            "evidence": "The same delayed excess is compatible with a source-only mechanism and a handling-only mechanism.",
+            "status": "supported",
+            "uncertainty": "The equality is conditional on the stated synthetic witness."
+          }
+        },
+        "reason": "The same delayed excess is compatible with a source-only mechanism and a handling-only mechanism.",
+        "reference_kind": "analytic"
+      },
+      "properties": {
+        "computational_independence": {
+          "assumptions": [
+            "Orthogonal readouts stay isolated and harvest linkage preserves sibling identity."
+          ],
+          "evidence": "Reference and analyst read errors come from separate simulated read routes.",
+          "status": "supported",
+          "uncertainty": "Both routes condition on the same simulated harvest."
+        },
+        "estimand_identifiability": {
+          "assumptions": [
+            "Comparable prompt baselines",
+            "correct handling clocks",
+            "bounded error",
+            "and stated rival-cause model."
+          ],
+          "evidence": "Matched prompt, delayed and protected fractions give two discriminating comparisons; a delayed-only comparison admits two origins.",
+          "status": "partially_supported",
+          "uncertainty": "Near-threshold or incompletely controlled cases should remain unresolved. Host-protein association cannot establish a cause."
+        },
+        "reference_correctness": {
+          "assumptions": [
+            "Separate bounded read errors and the shared simulated endpoint model."
+          ],
+          "evidence": "Held-out synthetic readouts target the same matched aggregate endpoints and agree within the combined error bounds.",
+          "status": "partially_supported",
+          "uncertainty": "Synthetic assay bias, empirical blinded adjudication and diagnosis beyond the modeled rival causes remain unverified."
+        }
+      },
+      "reference_kind": "external_reference_assay",
+      "scope": "Sibling promptly stabilized, delayed and protected aliquots; independent synthetic read errors.",
+      "sq": "SQ-0151",
+      "sqi": "SQI-0243",
+      "sqi_sha256": "94ae6c45f377af710db6b000625348dd50fcaade10f2c599a707a4349b83d232",
+      "view": "reference-complete",
+      "views": {
+        "delayed-core-metabolites": {
+          "status": "inapplicable"
+        },
+        "reduced-omics": {
+          "status": "inapplicable"
+        },
+        "stressed-core-measurements": {
+          "status": "inapplicable"
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "eligible": {
+      "context": 4,
+      "sq": 4,
+      "sqi": 4
+    },
+    "limited": {
+      "context": 3,
+      "sq": 3,
+      "sqi": 3
+    },
+    "pending": {
+      "sq": 213,
+      "sqi": 276
+    },
+    "unsuitable": {
+      "context": 0,
+      "sq": 0,
+      "sqi": 0
+    },
+    "unsupported": {
+      "sq": 3,
+      "sqi": 3
+    }
+  },
+  "coverage_sha256": "ba3ebc90948503c59e615d00f985968294fbbf86ad241cc76ab675504378203f",
+  "freeze_id": "v1-corpus-freeze",
+  "freeze_manifest_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+  "generator_commit": "91e70c24071ef6e3a910bb7de5a650929426c605",
+  "portable_manifest_sha256": "03cbc9d62258bd45fc86b7602efef52acd6063a754e8ec3b0ce66b9bcf53713e",
+  "portable_payloads": 25,
+  "reviewer": {
+    "date": "2026-12-14",
+    "human_status": "pending",
+    "identity": "OpenAI Codex",
+    "method": "AI-assisted advisory review with replayed diagnostics"
+  },
+  "rubric_sha256": "28e01dbb9ef152e45118f791ef1300d6fd4acf19f0ad6ec4d4073caccc3e77b3",
+  "version": "1.0.0",
+  "weighted": {
+    "source_catalog_commit": "95eceef96760ae1cebebacabc039ab449a6b1197",
+    "source_sha256": "678b9133ef169998ff8c8dffb5e514cee04ae4eed758b9a6be80884c1f7bb764",
+    "sq_only": {
+      "balanced": {
+        "eligible": [
+          0.017835845169684485,
+          0.02487947658402204
+        ],
+        "including_limited": [
+          0.03041309769055622,
+          0.04140840220385675
+        ]
+      },
+      "commercial": {
+        "eligible": [
+          0.017449106771915246,
+          0.027538726333907054
+        ],
+        "including_limited": [
+          0.030016618196925634,
+          0.04496557659208261
+        ]
+      },
+      "scientific": {
+        "eligible": [
+          0.017964746297234893,
+          0.02320342419463843
+        ],
+        "including_limited": [
+          0.03069212141690601,
+          0.03942329353457986
+        ]
+      }
+    },
+    "status": "provisional_pending_independent_audit"
+  }
+}

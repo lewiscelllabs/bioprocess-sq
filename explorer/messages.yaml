@@ -486,6 +486,46 @@ corpus:
   mismatch: This record is missing, superseded or different in the current catalog. Live links are disabled.
   revised: The current evaluation has changed. This context retains its historical plan.
   unknown-context: This context is unavailable in this revision.
+  v1-execution-title: Frozen V1 execution results
+  v1-execution-scope: Seven synthetic contexts with advisory qualification from #199. Maintainer acceptance is pending.
+  v1-view-effect: Effect on required evidence
+  v1-effect-reference-complete: Reference-complete inputs
+  v1-effect-same-required-evidence: Identical required evidence
+  v1-effect-inapplicable: Outside this evaluation
+  v1-qualification-eligible: Advisory eligible
+  v1-qualification-limited: Advisory limited
+  v1-qualification-unsuitable: Unsuitable
+  v1-negative:
+    text: '{condition} control returned insufficient evidence.'
+    parameters: {condition: text}
+  v1-views: Execution by frozen view
+  v1-digest:
+    text: 'Execution aggregate SHA-256 {sha}'
+    parameters: {sha: text}
+  v1-status-matched: Matched the recorded reference
+  v1-status-diagnostic: Diagnostic comparison completed
+  v1-status-failed: Reference comparison failed
+  v1-status-abstained: Insufficient observations
+  v1-status-inapplicable: No change to required evidence
+  v1-status-error: Execution error
+  v1-metrics-compared: Compared
+  v1-metrics-matched: Matched
+  v1-metrics-max-absolute-error: Maximum absolute error
+  v1-metrics-mean-observed: Observed mean
+  v1-metrics-last-required-result-hour: Latest required assay release (hours)
+  v1-metrics-clone-passages: Clone and passage pairs
+  v1-metrics-founders: Independent founders
+  v1-metrics-mean-absolute-error-to-verification: Mean absolute error against separate counts
+  v1-metrics-intervals-containing-model-fraction: Intervals containing the model fraction
+  v1-metrics-observed-readback-error: Observed interaction readback error
+  v1-metrics-model-step-halving-change: Model reference change after step halving
+  v1-metrics-interval-contains-model-reference: Observed interval contains model reference
+  v1-metrics-unresolved: Unresolved
+  v1-metrics-discordant: Discordant
+  v1-metrics-estimate: Estimated interaction (g/L)
+  v1-metrics-lower-95: Lower 95% bound (g/L)
+  v1-metrics-upper-95: Upper 95% bound (g/L)
+  v1-metrics-blocks: Independent preparation blocks
   assembly-title: Corpus assembly smoke test
   assembly-integrated: Frozen V1 corpus
   assembly-generated:
@@ -924,6 +964,47 @@ qualification:
       totalSq: number
       totalSqi: number
       pin: text
+  frozen-title: Frozen V1 qualification
+  frozen-advisory: AI-assisted advisory assessment for the stated synthetic scope. Human review is pending.
+  frozen-denominator: Coverage against the frozen catalog
+  frozen-manifest: Verified portable content manifest
+  sq-column: Canonical SQs
+  sqi-column: SQI/evaluation pairs
+  applicability: Scientific applicability and limitations
+  views: Availability views
+  baseline: Reference-complete assessment
+  reference-analytic: Analytic trajectory with separate synthetic verification counts
+  reference-separate-implementation: Separate readback calculation
+  reference-held-back-truth: Held-back synthetic truth
+  reference-external-reference-assay: Separate synthetic reference assay
+  view-counts:
+    text: "{required} required readings unchanged and {auxiliary} auxiliary readings changed."
+    parameters:
+      required: number
+      auxiliary: number
+  weighted: Provisional priority-weighted canonical SQ coverage
+  weighted-help: Ranges span the defined unknown-score fills. Some canonical SQs have instances with different dispositions. The SQ rows can overlap.
+  scenario: Priority scenario
+  scenario-balanced: Balanced
+  scenario-commercial: Commercial
+  scenario-scientific: Scientific
+  including-limited: Including limited scope
+  count-vessels: Vessels
+  count-declared-units: Declared units
+  count-blocks: Blocks
+  count-complete-blocks: Complete preparation blocks
+  count-cells-per-block: Factorial cells per block
+  count-required-readings: Required assay readings
+  count-last-sample-hour: Last required sample hour
+  count-last-release-hour: Last required release hour
+  count-readings-unavailable-at-last-sample: Required readings unavailable at the final sampling hour
+  count-reference-checks: Reference comparisons
+  count-founders: Founders
+  count-clones: Clones
+  count-clone-passages: Clone-passage combinations
+  count-vessels-per-clone-passage: Vessels per clone-passage
+  count-matched-harvests: Matched harvests
+  count-preparations-per-harvest: Preparations per harvest
 
 execution:
   title: M3 execution pilot

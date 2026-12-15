@@ -4,6 +4,13 @@
 function appendCorpusLinks(parent, catalog, id) {
     const corpus = catalog.benchmark?.corpus;
     if (corpus?.version !== 1 || corpus.state !== "ready") return;
+    for (const row of corpus.v1_execution?.records ?? []) {
+        if (row.sqi !== id || row.view !== "reference-complete") continue;
+        const anchor = document.createElement("a");
+        anchor.href = "#benchmark-context-v1-" + row.sqi;
+        anchor.textContent = message("corpus.v1-execution-title");
+        parent.append(document.createElement("br"), anchor);
+    }
     for (const row of corpus.contexts) {
         if (row.sqi !== id || row.link === "mismatch") continue;
         const anchor = document.createElement("a");
@@ -85,6 +92,74 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
         });
     }
 
+    const execution = corpus.v1_execution;
+    if (execution) {
+        const statuses = {
+            "matched": message("corpus.v1-status-matched"),
+            "diagnostic": message("corpus.v1-status-diagnostic"),
+            "failed": message("corpus.v1-status-failed"),
+            "abstained": message("corpus.v1-status-abstained"),
+            "inapplicable": message("corpus.v1-status-inapplicable"),
+            "error": message("corpus.v1-status-error"),
+        };
+        const effects = {
+            "reference-complete": message("corpus.v1-effect-reference-complete"),
+            "same_required_evidence": message("corpus.v1-effect-same-required-evidence"),
+            "inapplicable": message("corpus.v1-effect-inapplicable"),
+        };
+        const decisions = {
+            "eligible": message("corpus.v1-qualification-eligible"),
+            "limited": message("corpus.v1-qualification-limited"),
+            "unsuitable": message("corpus.v1-qualification-unsuitable"),
+        };
+        const metrics = {
+            "compared": message("corpus.v1-metrics-compared"),
+            "matched": message("corpus.v1-metrics-matched"),
+            "max_absolute_error": message("corpus.v1-metrics-max-absolute-error"),
+            "mean_observed": message("corpus.v1-metrics-mean-observed"),
+            "last_required_result_hour": message("corpus.v1-metrics-last-required-result-hour"),
+            "clone_passages": message("corpus.v1-metrics-clone-passages"),
+            "founders": message("corpus.v1-metrics-founders"),
+            "mean_absolute_error_to_verification": message("corpus.v1-metrics-mean-absolute-error-to-verification"),
+            "intervals_containing_model_fraction": message("corpus.v1-metrics-intervals-containing-model-fraction"),
+            "observed_readback_error": message("corpus.v1-metrics-observed-readback-error"),
+            "model_step_halving_change": message("corpus.v1-metrics-model-step-halving-change"),
+            "interval_contains_model_reference": message("corpus.v1-metrics-interval-contains-model-reference"),
+            "unresolved": message("corpus.v1-metrics-unresolved"),
+            "discordant": message("corpus.v1-metrics-discordant"),
+            "estimate": message("corpus.v1-metrics-estimate"),
+            "lower_95": message("corpus.v1-metrics-lower-95"),
+            "upper_95": message("corpus.v1-metrics-upper-95"),
+            "blocks": message("corpus.v1-metrics-blocks"),
+        };
+        const group = element("section", panel);
+        element("h3", group, message("corpus.v1-execution-title"));
+        element("p", group, message("corpus.v1-execution-scope"));
+        for (const row of execution.records.filter(item => item.view === "reference-complete")) {
+            const details = element("details", group);
+            details.id = "benchmark-context-v1-" + row.sqi;
+            routes.set(details.id, details);
+            element("summary", details, [row.sqi, row.evaluation,
+                statuses[row.status],
+                decisions[row.qualification]].join(" · "));
+            element("p", details, row.limitation);
+            const views = execution.records.filter(item => item.sqi === row.sqi);
+            table(details, message("corpus.v1-views"),
+                [message("corpus.assembly-view"), message("corpus.execution"),
+                    message("corpus.v1-view-effect"), message("corpus.run")],
+                views.map(item => [item.view, statuses[item.status],
+                    effects[item.view_effect], item.runs]));
+            if (row.negative_control) {
+                element("p", details, formatMessage("corpus.v1-negative", {condition: row.negative_control.condition}));
+            }
+            if (Object.keys(row.metrics).length) {
+                fields(details, Object.entries(row.metrics).map(([key, value]) =>
+                    [metrics[key], value]));
+            }
+        }
+        element("p", group, formatMessage("corpus.v1-digest", {sha: execution.aggregate_sha256}));
+    }
+
     const assembly = corpus.assembly;
     if (assembly && ["assembly-smoke", "frozen-v1"].includes(assembly.status)) {
         const integrated = assembly.status === "frozen-v1";
@@ -118,6 +193,40 @@ function mountCorpus(catalog, {element, link, fields, disclosure, table, evidenc
             assembly.matrix_shapes.map(matrix => [matrix.modality, matrix.assays, matrix.features]));
     }
 
+    const frozenQualification = catalog.benchmark.frozen_qualification;
+    if (frozenQualification?.catalog_pin.commit === pin.commit) {
+        const section = element("section", panel);
+        element("h3", section, message("qualification.frozen-title"));
+        element("p", section, message("qualification.frozen-advisory"));
+        const statuses = {eligible: message("qualification.scoped"), limited: message("qualification.limited"),
+            unsuitable: message("qualification.unsuitable"), pending: message("qualification.pending"),
+            unsupported: message("qualification.unsupported")};
+        table(section, message("qualification.frozen-denominator"), [
+            message("benchmark.qualification"), message("qualification.sq-column"), message("qualification.sqi-column"),
+        ], Object.entries(statuses).map(([status, label]) => [
+            label,
+            frozenQualification.coverage[status].sq + " / " + pin.questions,
+            frozenQualification.coverage[status].sqi + " / " + pin.instances,
+        ]));
+        const portable = link(element("p", section), message("qualification.frozen-manifest"),
+            base + "318c375e2c392f14fd09d053e6fa0b0d28670cc4/benchmarks/synthetic/assembly/portable-content-manifest.json");
+        portable.title = frozenQualification.portable_manifest_sha256;
+        const formatRange = range => range.map(value => (100 * value).toFixed(2) + "%").join("–");
+        const scenarioLabels = {balanced: message("qualification.scenario-balanced"),
+            commercial: message("qualification.scenario-commercial"), scientific: message("qualification.scenario-scientific")};
+        table(section, message("qualification.weighted"), [
+            message("qualification.scenario"), message("qualification.scoped"), message("qualification.including-limited"),
+        ], Object.entries(frozenQualification.weighted.sq_only).map(([scenario, values]) => [
+            scenarioLabels[scenario],
+            formatRange(values.eligible), formatRange(values.including_limited),
+        ]));
+        element("p", section, message("qualification.weighted-help"));
+        for (const record of frozenQualification.contexts) {
+            const item = element("div", section);
+            link(item, record.sqi + " · " + record.evaluation, "#benchmark-" + record.evaluation);
+            renderFrozenQualification(item, record);
+        }
+    }
     const qualification = {
         pending: message("corpus.pending"), provisional: message("corpus.provisional"),
         qualified: message("corpus.qualified"), limited: message("corpus.limited"),

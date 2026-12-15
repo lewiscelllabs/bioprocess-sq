@@ -102,10 +102,20 @@ The #211 advisory execution provides an eligible reference-complete peak-VCD bas
 for A1's SQI-0001 anchor. The baseline matched all 12 run-level answers on the observed
 daily grid, with a maximum absolute error of about 2.2 × 10⁻¹⁶ against a tolerance of
 10⁻⁹. The delayed-metabolite and stressed-measurement views preserved the endpoint
-evidence. The reduced-omics view was inapplicable. The six other #211 contexts have
-no exact fixture anchor. This handoff credits zero corpus alternatives. The peak-VCD
-substitution remains unresolved and the #36 shared harness is required for new
-masking-and-recovery results. Review of the M3.2 evidence remains advisory.
+evidence. The reduced-omics view was inapplicable. Across the seven merged #211 contexts, all eight applicable alternate
+view combinations preserve required evidence. Thirteen combinations are inapplicable.
+The other three eligible characterization baselines retain their endpoint observations.
+The media interaction, lineage and quality contexts supply limited diagnostics.
+The bulk-only lineage and delayed-only aggregation controls returned insufficient
+evidence within those diagnostics. The merged handoff therefore supplies zero
+eligible biological substitution tests for #35. The compact context inventory in
+the crosswalk records each disposition. The execution and qualification records
+retain their original advisory scientific scope.
+
+Shared masking-and-recovery replay of the fixture alternatives is tracked on
+[#36](https://github.com/lewiscelllabs/bioprocess-sq/issues/36). The named controls
+here use the fixture replay and their independently derived answers. The fixture
+and corpus evidence have separate dispositions in the crosswalk.
 
 Replay the crosswalk checks with:
 

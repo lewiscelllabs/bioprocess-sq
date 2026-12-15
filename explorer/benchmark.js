@@ -115,6 +115,96 @@ function renderQualifications(parent, records) {
     }
 }
 
+function renderFrozenQualification(parent, record) {
+    if (!record) return;
+    const element = (tag, container, text) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        container.append(node);
+        return node;
+    };
+    const detail = element("details", parent);
+    detail.className = "frozen-qualification";
+    const decisions = {eligible: message("qualification.scoped"), limited: message("qualification.limited"),
+        unsuitable: message("qualification.unsuitable")};
+    const status = record.evidence_status === "stale" ? message("qualification.stale") : decisions[record.decision];
+    element("summary", detail, message("qualification.frozen-title") + " · " + status);
+    if (record.evidence_status === "stale") {
+        element("p", detail, message("qualification.stale-help"));
+        return;
+    }
+    element("p", detail, message("qualification.frozen-advisory"));
+    const fields = (container, rows) => {
+        const list = element("dl", container);
+        for (const [label, value] of rows) {
+            element("dt", list, label);
+            element("dd", list, value);
+        }
+    };
+    const referenceLabels = {
+        separate_implementation: message("qualification.reference-separate-implementation"),
+        analytic: message("qualification.reference-analytic"),
+        held_back_truth: message("qualification.reference-held-back-truth"),
+        external_reference_assay: message("qualification.reference-external-reference-assay"),
+    };
+    fields(detail, [
+        [message("qualification.estimand"), record.estimand],
+        [message("qualification.scope"), record.scope],
+        [message("qualification.design"), record.design],
+        [message("qualification.applicability"), record.applicability],
+        [message("qualification.leakage"), record.leakage],
+        [message("execution.reference"), referenceLabels[record.reference_kind]],
+    ]);
+    for (const [property, label] of [
+        ["reference_correctness", message("qualification.correctness")], ["computational_independence", message("qualification.independence")],
+        ["estimand_identifiability", message("qualification.identifiability")],
+    ]) {
+        const item = element("details", detail);
+        const evidence = record.properties[property];
+        element("summary", item, label + " · " +
+            (evidence.status === "supported" ? message("qualification.supported") : message("qualification.partial")));
+        fields(item, [
+            [message("qualification.evidence"), evidence.evidence],
+            [message("benchmark.assumptions"), evidence.assumptions.join(" · ")],
+            [message("qualification.uncertainty"), evidence.uncertainty],
+        ]);
+    }
+    const views = element("details", detail);
+    element("summary", views, message("qualification.views"));
+    fields(views, [[record.view, message("qualification.baseline")], ...Object.entries(record.views).map(
+        ([id, view]) => [id, view.status === "inapplicable" ? message("qualification.inapplicable") :
+            formatMessage("qualification.view-counts", {
+                required: view.same_required_readings, auxiliary: view.changed_auxiliary_readings,
+            })],
+    )]);
+    if (record.negative_control) {
+        element("p", detail, message("qualification.unsuitable") + " · " +
+            record.negative_control.condition + ". " + record.negative_control.reason);
+    }
+    const diagnostics = element("details", detail);
+    element("summary", diagnostics, message("qualification.diagnostics"));
+    const countLabels = {
+        vessels: message("qualification.count-vessels"),
+        declared_units: message("qualification.count-declared-units"),
+        blocks: message("qualification.count-blocks"),
+        complete_blocks: message("qualification.count-complete-blocks"),
+        cells_per_block: message("qualification.count-cells-per-block"),
+        required_readings: message("qualification.count-required-readings"),
+        last_sample_hour: message("qualification.count-last-sample-hour"),
+        last_release_hour: message("qualification.count-last-release-hour"),
+        readings_unavailable_at_last_sample: message("qualification.count-readings-unavailable-at-last-sample"),
+        reference_checks: message("qualification.count-reference-checks"),
+        founders: message("qualification.count-founders"),
+        clones: message("qualification.count-clones"),
+        clone_passages: message("qualification.count-clone-passages"),
+        vessels_per_clone_passage: message("qualification.count-vessels-per-clone-passage"),
+        matched_harvests: message("qualification.count-matched-harvests"),
+        preparations_per_harvest: message("qualification.count-preparations-per-harvest"),
+    };
+    const counts = Object.entries(record.diagnostics).filter(([, value]) => Number.isInteger(value));
+    fields(diagnostics, counts.map(([key, value]) => [countLabels[key], value]));
+}
+
 function mountBenchmarks(catalog) {
     const index = catalog.benchmark;
     if (!index) return;
@@ -440,6 +530,7 @@ function mountBenchmarks(catalog) {
         ]);
         renderExecutions(item, id);
         renderQualifications(item, index.qualification?.by_instance[entry.instance_id]);
+        renderFrozenQualification(item, index.frozen_qualification?.contexts.find(row => row.sqi === entry.instance_id));
     }
     function numeric(value) {
         return value?.trim() ? Number(value) : NaN;

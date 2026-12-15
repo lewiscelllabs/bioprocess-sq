@@ -1,5 +1,6 @@
 version: 1
 fixture_evidence_scope: mechanism-only
+shared_harness: {issue: 36, status: unresolved}
 registry:
   commit: d483738f65b170aa8ac30934ab1db5ab5fd8549c
   path: review/requirements/registry.json
@@ -93,6 +94,14 @@ corpus:
   qualification_commit: 9eeb5a8d094abd170de74890fe73d5c1f56541ad
   freeze_sha256: 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee
   review: advisory-review-pending
+  view_counts: {reference-complete: 7, same_required_evidence: 8, inapplicable: 13}
+  other_contexts:
+    core-observed_harvest_titer: {sqi: SQI-0002, evaluation: EVAL-0002, qualification: eligible, reason: Applicable views retain the harvest titer.}
+    core-observed_harvest_viability: {sqi: SQI-0003, evaluation: EVAL-0003, qualification: eligible, reason: Applicable views retain harvest viability.}
+    core-observed_integrated_vcd: {sqi: SQI-0017, evaluation: EVAL-0017, qualification: eligible, reason: Applicable views retain the observed VCD series.}
+    media-0285: {sqi: SQI-0285, evaluation: EVAL-0285, qualification: limited, reason: The interaction diagnostic lacks a locked margin and reserved confirmation evaluation.}
+    lineage-0270: {sqi: SQI-0270, evaluation: EVAL-0270, qualification: limited, reason: Bulk dosage alone was an unsuitable control.}
+    quality-0243: {sqi: SQI-0243, evaluation: EVAL-0243, qualification: limited, reason: Delayed aggregate alone was an unsuitable control.}
   alternatives:
     core-peak-vcd-substitute:
       fixture: A1
@@ -110,4 +119,4 @@ corpus:
         stressed-core-measurements: same_required_evidence
         reduced-omics: inapplicable
       status: unresolved
-      reason: No eligible alternate peak-VCD measurement is bound. The applicable views retain the same required evidence and the shared masking harness is pending.
+      reason: No eligible alternate peak-VCD measurement is bound. The applicable views retain the same required evidence.
