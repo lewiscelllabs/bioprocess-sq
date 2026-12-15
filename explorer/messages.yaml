@@ -964,6 +964,47 @@ qualification:
       totalSq: number
       totalSqi: number
       pin: text
+  frozen-title: Frozen V1 qualification
+  frozen-advisory: AI-assisted advisory assessment for the stated synthetic scope. Human review is pending.
+  frozen-denominator: Coverage against the frozen catalog
+  frozen-manifest: Verified portable content manifest
+  sq-column: Canonical SQs
+  sqi-column: SQI/evaluation pairs
+  applicability: Scientific applicability and limitations
+  views: Availability views
+  baseline: Reference-complete assessment
+  reference-analytic: Analytic trajectory with separate synthetic verification counts
+  reference-separate-implementation: Separate readback calculation
+  reference-held-back-truth: Held-back synthetic truth
+  reference-external-reference-assay: Separate synthetic reference assay
+  view-counts:
+    text: "{required} required readings unchanged and {auxiliary} auxiliary readings changed."
+    parameters:
+      required: number
+      auxiliary: number
+  weighted: Provisional priority-weighted canonical SQ coverage
+  weighted-help: Ranges span the defined unknown-score fills. Some canonical SQs have instances with different dispositions. The SQ rows can overlap.
+  scenario: Priority scenario
+  scenario-balanced: Balanced
+  scenario-commercial: Commercial
+  scenario-scientific: Scientific
+  including-limited: Including limited scope
+  count-vessels: Vessels
+  count-declared-units: Declared units
+  count-blocks: Blocks
+  count-complete-blocks: Complete preparation blocks
+  count-cells-per-block: Factorial cells per block
+  count-required-readings: Required assay readings
+  count-last-sample-hour: Last required sample hour
+  count-last-release-hour: Last required release hour
+  count-readings-unavailable-at-last-sample: Required readings unavailable at the final sampling hour
+  count-reference-checks: Reference comparisons
+  count-founders: Founders
+  count-clones: Clones
+  count-clone-passages: Clone-passage combinations
+  count-vessels-per-clone-passage: Vessels per clone-passage
+  count-matched-harvests: Matched harvests
+  count-preparations-per-harvest: Preparations per harvest
 
 execution:
   title: M3 execution pilot

@@ -165,3 +165,65 @@ or pending. The remaining 194 SQs and 259 SQIs have no pilot record.
 - V2 experimental applications can use the same record and review structure.
   Real dataset acquisition, curation and experimental qualification belong
   to #31.
+
+## Frozen V1 assessment (#199)
+
+Use the existing [#210 handoff](corpus-assembly.md#reproduce-and-verify)
+and [reviewed aggregate](../benchmarks/synthetic/assembly/qualification-summary.json).
+The replay reads the controlled bundle locally. It verifies the public
+portable manifest, then validates the exact private manifest and its
+artifacts. It checks the coverage digest before reading the frozen context
+inventory. Use a private output directory for the unchanged ledger, which
+preserves every frozen SQ/SQI/EVAL key, design status, and gap reason.
+
+```sh
+umask 077
+python3.13 scripts/verify_portable_corpus.py /path/to/bundle
+python scripts/qualify_frozen_corpus.py /path/to/bundle --check \
+  --ledger-output /private/output/coverage.json
+```
+
+The existing #210 replay passed 25/25 distributable checks under Linux
+x86-64, Python 3.13.5 and zlib 1.3.1, and also under Python 3.12.16 with
+zlib 1.4. Strict verification on the receipt runtime passed all 72
+controlled-inventory payload checks. No new runs were produced for
+qualification. The checked-in summary pins the generator, complete freeze,
+portable inventory, original coverage ledger, catalog and advisory rubric.
+
+| Frozen context | Advisory decision | Diagnostic evidence and scope |
+| --- | --- | --- |
+| SQI-0001 observed peak, SQI-0002 harvest titer, SQI-0003 harvest viability, SQI-0017 integrated VCD | Eligible for stated scope | All 12 vessel-level reductions agree for each context. The estimands concern the observed starved culture, with concentration, viability and elapsed-time unit conversion. Harvest titer releases at h126, six hours after the h120 sample. |
+| SQI-0285 basal-by-feed interaction | Limited | Eight complete four-cell preparation blocks. The observed block contrast agrees with the staged observed reference. The noise-free reference shares the process model. The full bound cohort pools both design partitions. Practical-size or equivalence claims need a locked margin and reserved confirmation analysis. |
+| SQI-0270 lineage composition | Limited | 432 vessels nest in 216 clone-passage combinations, 36 clones and nine founders. Count reconciliation and coverage by the controlled verification sample pass. Whole-founder groups are disjoint in the source partitions. Bulk dosage alone is unsuitable for identifying changes in composition. |
+| SQI-0243 source versus handling | Limited | All 32 frozen investigation harvests contain matched prompt, delayed and protected readings. The independently simulated reads agree within their combined error bounds. Delayed aggregate alone is unsuitable for attributing origin. An earlier-campaign rubric and empirical adjudication remain outstanding. |
+
+Two frozen alternate views apply to the four core populations. The
+metabolite delay changes the release clock of 144 auxiliary readings, and
+the glucose stress changes 72 auxiliary readings. The required endpoints,
+sample and release clocks, and values are identical within each comparison.
+The reduced omics view applies to a separate study with no bound context.
+None of the three alternate views intersects the required evidence for the
+media, lineage or handling bindings. The bulk-only and delayed-only
+comparisons are existing negative controls. They exercise insufficiency and
+do not register additional corpus views or evaluation bindings. Reuse the
+existing #203 certificate tests for the other deliberate refusal cases.
+
+The frozen denominator is **221 SQs / 286 SQI/EVAL pairs**. The 7 generated
+contexts map to seven distinct SQs, with four eligible and three limited.
+The remaining 276 pending and three unsupported dispositions are imported
+unchanged from the verified ledger. Pending pairs span 213 distinct SQs and
+unsupported pairs span three. Canonical SQs can overlap across dispositions.
+No additional assessment of those pairs was performed. The three #97
+stakeholder sensitivities use all 221 SQ weights and report the range across
+defined unknown-score fills. The older weighted SQI allocation covers 285
+SQIs, so the report gives unweighted counts for all 286 pairs.
+
+Inspect **Benchmark Explorer → V1 shared studies → Frozen V1 qualification**
+and the corresponding SQI and EVAL panels. The Scientific Review packet uses
+the same read-only evidence for the matching revision. The public projection
+contains aggregate diagnostics and authorized advisory text. The exact
+controlled manifest, keys, measurements, oracle values and private
+partitions stay with the operator. Review the eligible harvest-titer case,
+limited factorial and lineage cases, and both unsuitable negative controls.
+Human scientific adjudication is pending. #211 owns execution and records
+any provisional use at the final V1 handoff. #257 owns maintainer acceptance.

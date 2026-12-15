@@ -461,6 +461,7 @@ function mount(index) {
                     if (index.benchmark) link(section, message("evaluation.inspect-benchmark-evidence"), "#benchmark-" + evaluation.id);
                     link(section, message("evaluation.evaluation-source-yaml"), catalogSourceBase + "evaluations.yaml");
                     appendCorpusLinks(section, index, sqi.id);
+                    renderFrozenQualification(section, index.benchmark?.frozen_qualification?.contexts.find(row => row.sqi === sqi.id));
                     appendPrototypeLinks(section, index, sqi.id);
                     const runs = index.benchmark?.execution_pilot?.by_evaluation?.[evaluation.id];
                     if (runs?.length) element("p", formatMessage("prototype.executions", {
