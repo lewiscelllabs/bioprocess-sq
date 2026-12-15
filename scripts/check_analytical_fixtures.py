@@ -10,6 +10,7 @@ from benchmark_evidence import checksum
 from evaluation_contract import ROOT, AnalystBundle, load_contracts, load_yaml
 from execution_evidence import runtime_stamp
 from execution_plan import validate_partition
+from information_mask import drop_closure, project_rows
 from qualification_diagnostics import diagnose
 from run_evaluations import invoke
 from run_template_pilot import build_analyst_bundle
@@ -144,14 +145,11 @@ CHECKS = {"A1": profile, "A2": grouped, "A3": assignment, "A4": temporal,
 def run_control(fixture_id, fixture, control):
     """Construct one explicit control projection. #36 owns general semantic masking."""
     columns = fixture["columns"]
-    dropped = set(control.get("drop", []))
-    if dropped - set(columns):
-        raise ValueError(f"{fixture_id}: unknown projected column")
+    dropped = drop_closure(control.get("drop", []), fields=columns, mode="reporting-field")
     source = fixture["rows"]
     if "row" in control:
         source = [source[control["row"]]]
-    rows = [{key: value for key, value in zip(columns, row, strict=True) if key not in dropped}
-            for row in source]
+    rows = project_rows((dict(zip(columns, row, strict=True)) for row in source), dropped)
     options = fixture.get("options", {})
     route = control.get("route")
     if control.get("omit_release"):
@@ -174,7 +172,7 @@ def replay():
     inputs = load_yaml(input_path)
     references = load_yaml(reference_path)
     method_files = ("check_analytical_fixtures", "evaluation_contract", "evaluation_templates",
-                    "execution_methods", "execution_plan", "execution_worker",
+                    "execution_methods", "execution_plan", "execution_worker", "information_mask",
                     "qualification_diagnostics", "run_evaluations", "run_template_pilot")
     results = []
     for fixture_id, fixture in inputs["fixtures"].items():
