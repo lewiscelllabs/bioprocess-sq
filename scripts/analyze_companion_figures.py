@@ -38,7 +38,7 @@ ABLATION = {
     "sha256": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8",
 }
 FIXTURE_CLOSEOUT = {
-    "commit": "ab6f8759e2f041c3e5e2b3dc07be588eb3662689",
+    "commit": "fa21263255215af5ec9f0ad767031b2dd5ee5897",
     "path": FIXTURES["path"],
     "sha256": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd",
 }
@@ -358,7 +358,7 @@ def main():
     weights = priority_scenarios(export, registry["canonical_index"])
     costs = json.loads(args.costs.read_bytes()) if args.costs else None
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    report = {"version": 1, "status": "provisional-pending-257", "analysis_commit": revision,
+    report = {"version": 1, "status": "scoped-methodology-accepted", "coverage_status": "conditional-projection", "analysis_commit": revision,
               "inputs": {"registry": REGISTRY, "priorities": PRIORITIES if export else None,
                          "fixture_crosswalk": FIXTURES, "fixture_closeout": FIXTURE_CLOSEOUT,
                          "ablation": ABLATION,
@@ -367,6 +367,17 @@ def main():
               "weights": weights, "fixture_evidence": closeout, "ablation_evidence": ablation,
               "ablation_links_by_sqi": ablation_links,
               **analyze(registry, weights, evidence["routes"], costs)}
+    field_curves = report["curves"]["candidate-projection"]["field-count"]
+    shortlist_points = {
+        scenario: methods["bundle-heuristic"][5] for scenario, methods in field_curves.items()
+    }
+    report["candidate_shortlist"] = {
+        "purpose": "specification review",
+        "budget": 5,
+        "status": "conditional-projection",
+        "fields": shortlist_points["uniform"]["fields"],
+        "by_scenario": shortlist_points,
+    }
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "figure-data.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     plot(report, args.output)

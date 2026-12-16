@@ -112,10 +112,20 @@ eligible biological substitution tests for #35. The compact context inventory in
 the crosswalk records each disposition. The execution and qualification records
 retain their original advisory scientific scope.
 
-Shared masking-and-recovery replay of the fixture alternatives is tracked on
-[#36](https://github.com/lewiscelllabs/bioprocess-sq/issues/36). The named controls
-here use the fixture replay and their independently derived answers. The fixture
-and corpus evidence have separate dispositions in the crosswalk.
+The merged #36 shared harness replayed all 33 fixture controls. Its
+`analytical.*.named_sets` confirms 12 tested-sufficient and 11 tested-insufficient
+named sets within the fixture assumptions. Two fixture proposals and four
+candidate registry pathways remain analytically proposed. The fixture results
+represent mechanisms for 11 anchors and verify zero catalog SQIs. Use the
+`modes` records for inclusion-minimal sets and minimum cardinalities in each
+enumerated fixture universe. [Pinned shared-harness evidence](https://github.com/lewiscelllabs/bioprocess-sq/blob/387c0e5b9e6ce055f72cd699ae778194caf18be5/benchmarks/ablation/results.json)
+
+In the four eligible corpus contexts, the fixed method abstained after removal
+of the required measurement. This measures the response of the frozen method
+under the intervention. Biological substitutions and recovery by recomputation
+remain unresolved because the frozen contexts lack qualified replacement
+measurements. The three limited contexts retain their diagnostic scope.
+[Shared-harness protocol](../../docs/information-ablation.md)
 
 Replay the crosswalk checks with:
 

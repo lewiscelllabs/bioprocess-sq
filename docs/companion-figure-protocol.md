@@ -1,18 +1,18 @@
 # Companion paper figure protocol
 
-Draft for [#98](https://github.com/lewiscelllabs/bioprocess-sq/issues/98) and [#257](https://github.com/lewiscelllabs/bioprocess-sq/issues/257). The runner prepares provisional figures and numeric records for review. Empirical interpretation, minimum-information claims, elbow interpretation and core selection await explicit #257 acceptance.
+The maintainer accepted the scoped lean V1 methodology, evidence and figure protocol, subject to the reporting corrections recorded in the scientific review. The five-role shortlist is accepted for specification review. [Scientific review](https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7775984101) · [Maintainer acceptance](https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178)
 
 ## Reproduce
 
 From the repository root with Python requirements installed and full Git history available:
 
 ```sh
-git fetch origin main refs/pull/265/head
+git fetch origin main
 python scripts/analyze_companion_figures.py --output /tmp/companion-figures
 python -m unittest discover -s tests -p test_companion_figures.py
 ```
 
-The runner verifies each immutable input's SHA-256. It uses the [#34 registry](candidate-information-requirements.md) and the provisional [#97 weights](../review/priorities/v0.2/handoff-v0.2.1/README.md). It validates the [#35 closeout crosswalk from PR #265](https://github.com/lewiscelllabs/bioprocess-sq/blob/ab6f8759e2f041c3e5e2b3dc07be588eb3662689/benchmarks/analytical-fixtures/registry-links.yaml) against the [original replay crosswalk from merged PR #262](https://github.com/lewiscelllabs/bioprocess-sq/blob/e4ea5b8b5b4a158535c3fd0c21368fbb9058f073/benchmarks/analytical-fixtures/registry-links.yaml) and confirms it points to [merged #36 evidence from PR #263](https://github.com/lewiscelllabs/bioprocess-sq/blob/387c0e5b9e6ce055f72cd699ae778194caf18be5/benchmarks/ablation/results.json).
+The runner verifies each immutable input's SHA-256. It uses the [#34 registry](candidate-information-requirements.md) and the provisional [#97 weights](../review/priorities/v0.2/handoff-v0.2.1/README.md). It validates the [#35 closeout crosswalk from merged PR #265](https://github.com/lewiscelllabs/bioprocess-sq/blob/fa21263255215af5ec9f0ad767031b2dd5ee5897/benchmarks/analytical-fixtures/registry-links.yaml) against the [original replay crosswalk from merged PR #262](https://github.com/lewiscelllabs/bioprocess-sq/blob/e4ea5b8b5b4a158535c3fd0c21368fbb9058f073/benchmarks/analytical-fixtures/registry-links.yaml) and confirms it points to [merged #36 evidence from PR #263](https://github.com/lewiscelllabs/bioprocess-sq/blob/387c0e5b9e6ce055f72cd699ae778194caf18be5/benchmarks/ablation/results.json).
 
 The replay records 12 sufficient and 11 insufficient fixture sets, two fixture proposals and four analytically proposed registry alternatives. The 11 fixture anchors represent mechanisms and provide zero verified catalog SQIs. The four eligible synthetic baselines matched 12/12 each, and the fixed method abstained after each endpoint withdrawal. Recomputed recovery and qualified reporting-field substitutions remain unresolved. Three additional contexts retain limited diagnostic scope. The JSON retains these dispositions and fixture-local reporting and semantic minima. The default verified-only panels have no qualifying complete routes. Use `--uniform-only` for the canonical control alone.
 
@@ -29,10 +29,20 @@ The primary scenario uses uniform canonical SQ weights. Academic, commercial and
 
 The JSON compares frequency prefixes, priority-weighted incidence prefixes and complete-route portfolio search whenever routes are available. Up to eight fields the search enumerates every subset. Above eight it considers full-route additions and seeds each budget with the previous result and the strongest affordable prefix. The heuristic has no global optimality bound. Ties favor lower burden and then stable field IDs. The plot uses the complete-route search results. The runner reports the budget curves without choosing a threshold or declaring a core.
 
+## Accepted interpretation
+
+The registry supplies 66 analytically derived roles across 52 pattern skeletons, 221 canonical scientific questions and 286 instances. All 286 instances lack a scoped tested requirement count. The plotted across-instance range describes variation among candidate counts. The separate 40-case, same-agent derivation audit measured selected-role presence in a purposefully stratified sample. It recorded 153/166 checkpoints before correction and 166/166 after in-sample correction. The audit provides descriptive reproducibility evidence. Population accuracy, false-positive rates, exact-set agreement, independent subject-matter adjudication and real-data validation remain unestablished.
+
+Unit ID, measurement unit, sample time and time origin occur in 204, 174, 122 and 121 of the 221 questions, respectively. These are incidences of field-scale role proxies. Concrete MIAYBE field mappings remain part of specification review.
+
+The five-role shortlist comprises **unit ID, measurement unit, sample time, time origin and comparison group**. The heuristic selects those roles at the same field-count budget across all stakeholder scenarios and missing-score fills. Under the candidate assumptions, the shortlist covers at least one instance for 138/221 questions and all catalog instances for 116/221. Eight roles cover at least one instance for 182/221. Five questions have routes using only the assumed non-plotted baseline. At the full budget, the chosen portfolio reaches all 221 questions by the any-instance definition and 220 by the all-catalog-instance definition. The objective maximizes weighted any-instance coverage and breaks ties in favor of lower burden. Illustrative burden changes some selections.
+
+The shortlist prioritizes roles for #37 to review alongside conditional applicability and extensions. Demonstrated portfolio answerability remains unavailable. The evidence establishes neither an empirically verified universal core nor a defensible evidence-based minimum threshold.
+
 ## Evidence handoff with #36
 
 Track the upstream artifact on [#36](https://github.com/lewiscelllabs/bioprocess-sq/issues/36). When a scoped portfolio route is available, prepare a reviewed JSON projection and supply it via `--evidence`. The projection is a figure-input adapter for already executed evidence. It does not rerun masking, infer benchmark bindings, or certify an upstream outcome. Use the exact source row and keep negative, mechanism-only, inapplicable and unresolved outcomes available for audit.
 
 The top level contains `registry_sha256`, `sources` (a list of `commit`, `path`, `sha256` records) and `routes`. Each row identifies `sqi`, `evaluation`, `context`, `view`, `route`, `source_index` (zero-based) and `source_record` (locator in that artifact). It records `evidence`, `outcome`, `applicability` and the test `conditions`. A row credited for coverage needs `computationally-verified` or `synthetic-ablation-supported` evidence, a `tested-sufficient` outcome and explicit `applicable` status. It also needs dependency-closed `fields` and `requires_baseline`, with every required baseline input present in that row's `available_baseline`. The reviewed bindings must distinguish reporting fields from genuinely available non-reporting inputs. Use stable concrete field IDs across views and name a field differently if it represents different information. A portfolio earns any-instance credit if a complete scoped route fits, with no borrowing of inputs between routes or views.
 
-An optional `semantic_count` records the count of semantic elements in the tested set. Set `exhaustive_minimum` only when the source proves a scoped global minimum. Keep the search scope and uncertainty or failure details in the source record and its conditions. Fixture mechanism results, retained-evidence views and unresolved applicability do not earn verified credit. Freeze the reviewed projection and the input revisions at #257 before producing final figure interpretations.
+An optional `semantic_count` records the count of semantic elements in the tested set. Set `exhaustive_minimum` only when the source proves a scoped global minimum. Keep the search scope and uncertainty or failure details in the source record and its conditions. Fixture mechanism results, retained-evidence views and unresolved applicability do not earn verified credit. Document the reviewed source revisions with any future projection.
