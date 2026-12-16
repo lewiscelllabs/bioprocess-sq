@@ -1,0 +1,637 @@
+{
+  "version": "0.1.0-proposal",
+  "status": "human-review-only",
+  "scope": "M4 lean V1, mammalian cell bioprocess datasets; not official MIAYBE",
+  "identifier_policy": "MIAYBE-P identifiers are proposal-local persistent IDs, not official identifiers. Preserve meanings; issue new IDs for material semantic changes.",
+  "requirement_policy": {
+    "applicable": "information expected for the applicable design only; existing representations or reliable derivations satisfy it; unknown/unavailable/withheld remain gaps, not automatic noncompliance with an official standard",
+    "not_applicable": "omit or explicitly mark not-applicable; never fabricate values",
+    "unknown_condition": "record unresolved applicability; no coverage credit in conservative sensitivity",
+    "manual": "request manual entry once at appropriate grain only after evaluating accessible data, automation and valid derivation",
+    "baseline": "existing observations, design, linkage, missingness and provenance as required by the scientific route; no new measurement obligation; governance/safety requirements independently retained"
+  },
+  "source_pins": {
+    "registry": {
+      "commit": "4fbd58941797e56223f29efae4e420098db9f7e1",
+      "path": "review/requirements/registry.json",
+      "sha256": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e"
+    },
+    "fixture_closeout": {
+      "commit": "fa21263255215af5ec9f0ad767031b2dd5ee5897",
+      "path": "benchmarks/analytical-fixtures/registry-links.yaml",
+      "sha256": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd"
+    },
+    "ablation": {
+      "commit": "387c0e5b9e6ce055f72cd699ae778194caf18be5",
+      "path": "benchmarks/ablation/results.json",
+      "sha256": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8"
+    },
+    "figure_analysis": {
+      "commit": "24d606ea02c34318ac7be28e4617db046eb61cae",
+      "path": "scripts/analyze_companion_figures.py",
+      "sha256": "e284d4fe9020876a2cc6b36dc2c2263ae81f0ba877c376978df9e4a7c229f731"
+    }
+  },
+  "gate_acceptance": "https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178",
+  "elements": [
+    {
+      "id": "MIAYBE-P001",
+      "role": "unit-id",
+      "label": "Experimental unit identifier",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "experimental-unit",
+      "required_when": {
+        "always": true
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Stable, study-scoped identifier of the independent physical or assigned unit of analysis, not a sample or repeated measurement ID.",
+      "scientific_rationale": "Join repeated observations and comparisons at the correct independence level; avoid pseudoreplication.",
+      "units_or_vocabulary": "Study namespace + opaque identifier",
+      "cardinality": "1 per experimental unit; observation linkage resolves to this unit",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import a persistent run/vessel/well key from ELN/LIMS if it denotes the actual experimental unit.",
+        "existing": "Reuse a documented dataset key with uniqueness and referential integrity.",
+        "derived": "Construct a deterministic surrogate from a validated one-to-one compound key; never infer independence from a row number.",
+        "manual": "Assign a stable study key and identify the unit of analysis when no persistent key exists."
+      },
+      "provenance_expectations": "Source system/key or derivation inputs, unit definition and namespace; maintain joins across observations.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P002",
+      "role": "measurement-unit",
+      "label": "Measurement unit and basis",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "numeric_observation"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Unit and quantity basis of an existing numerical result; use an explicit dimensionless unit and basis where appropriate.",
+      "scientific_rationale": "Arithmetic and contrasts require commensurate quantities; a unit label alone does not establish assay compatibility.",
+      "units_or_vocabulary": "Quantity-compatible UCUM where expressible, otherwise documented local code and basis; e.g. g/L, cells/mL, 1",
+      "cardinality": "1 effective value per numeric observation; can inherit from stable column/assay metadata",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "enum": [
+              "UCUM",
+              "local"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "system",
+          "code",
+          "quantity_kind",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Capture validated instrument export units with quantity identity.",
+        "existing": "Reuse dataset column dictionary, assay definition or file metadata if it unambiguously applies to each observation.",
+        "derived": "Convert units only from known original quantity/basis with documented conversion, preserving original; no mass/molar conversion without molecular basis.",
+        "manual": "Resolve a missing/ambiguous unit or normalization basis; do not guess from magnitude."
+      },
+      "provenance_expectations": "Original quantity, source code and revision; if converted, formula, original value/unit and validated applicability.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P003",
+      "role": "sample-time",
+      "label": "Sampling or event time",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "timed_observation"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Time at which the existing observation was collected or event occurred; distinguish acquisition from assay release.",
+      "scientific_rationale": "Temporal alignment and rates require actual observation time, not merely order or result-release time.",
+      "units_or_vocabulary": "ISO 8601 date-time with explicit UTC offset, or elapsed s/min/h/d relative to an identified clock",
+      "cardinality": "1 per timed observation/event; shared collection times may be referenced",
+      "value_schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "timestamp"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "elapsed": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "s",
+                  "min",
+                  "h",
+                  "d"
+                ]
+              },
+              "clock_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "elapsed",
+              "unit",
+              "clock_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "acquisition_paths": {
+        "automatic": "Read sample/event timestamp from a synchronized acquisition log.",
+        "existing": "Reuse an actual timestamp or actual elapsed sampling time from the data.",
+        "derived": "Calculate elapsed time from recorded acquisition time and known origin on a compatible clock, not from nominal schedule unless confirmed actual.",
+        "manual": "Record or resolve actual collection/event time if known; otherwise mark unavailable."
+      },
+      "provenance_expectations": "Source log or observation; clock origin and time zone, evidence distinguishing actual from scheduled time.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P004",
+      "role": "time-origin",
+      "label": "Time origin / reference clock",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "clock",
+      "required_when": {
+        "always": true
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Explicit biological or process event defining the zero/reference of a relative or aligned timeline. A clock record exists only for a timeline needing an origin.",
+      "scientific_rationale": "Elapsed time is not comparable unless the starting event and scope are known; distinct origins cannot be silently aligned.",
+      "units_or_vocabulary": "Clock ID, origin event, study or experimental-unit scope; optional absolute timestamp with offset",
+      "cardinality": "1 per applicable clock; observations reference shared or unit-specific origin; multiple clocks permitted",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "clock_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "study",
+              "experimental-unit"
+            ]
+          },
+          "unit_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "clock_id",
+          "event",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Capture actual inoculation/start event from the process controller when it is the declared origin.",
+        "existing": "Reuse a documented clock convention plus unit-level anchor if needed.",
+        "derived": "Use a verified event timestamp and explicit clock transform; a documented relative-only origin needs no invented absolute timestamp.",
+        "manual": "Define the event and scope once, resolving any unit-specific anchors that cannot be read."
+      },
+      "provenance_expectations": "Origin event identity, scope, clock reference and source; absolute anchor only when known; offset/synchronization for alignment.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P005",
+      "role": "comparison-group",
+      "label": "Comparison-group membership",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "experimental-unit",
+      "required_when": {
+        "flag": "comparison_design"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Membership of an independent unit in an explicitly identified contrast, with group label and actual/assigned basis.",
+      "scientific_rationale": "Condition-specific comparisons require correct group membership; assignment labels alone do not prove causality.",
+      "units_or_vocabulary": "Study-specific contrast and group vocabulary; assigned or observed basis",
+      "cardinality": "1..n membership records per unit participating in declared contrast(s); one group per contrast unless time-varying design is separately represented",
+      "value_schema": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "comparison_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "enum": [
+                "assigned",
+                "observed"
+              ]
+            }
+          },
+          "required": [
+            "comparison_id",
+            "group",
+            "basis"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "acquisition_paths": {
+        "automatic": "Import actual treatment/assignment records keyed to independent units.",
+        "existing": "Reuse design or cohort table with verified per-unit membership.",
+        "derived": "Derive group from a documented deterministic assignment rule and observed inputs; no proxy from endpoints.",
+        "manual": "Enter documented membership when no reliable assignment link exists; never infer from outcome."
+      },
+      "provenance_expectations": "Contrast definition and assignment/design record; distinguish intended from executed exposure and observational grouping.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P006",
+      "role": "method-id",
+      "label": "Measurement method identity and revision",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "method_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Resolvable procedure identifier and revision for generation of an existing result, at the applicable assay/observation grain.",
+      "scientific_rationale": "Assay comparability, calibration and method-specific biases can affect interpretation or alternate routes.",
+      "units_or_vocabulary": "Method namespace, identifier and revision",
+      "cardinality": "1 per relevant observation; reference a shared method definition",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import validated assay protocol version from LIMS/instrument metadata.",
+        "existing": "Reuse methods section or protocol accession with observation linkage.",
+        "derived": "Resolve from an unambiguous method/version mapping; generic assay category alone is not enough.",
+        "manual": "Reference or describe the actual procedure version if not captured."
+      },
+      "provenance_expectations": "Method document or immutable version reference, instrument/assay linkage; qualification remains separate.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P007",
+      "role": "release-time",
+      "label": "Information availability time",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "prospective_use"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "First time the exact observation version could be available to the analyst/decision maker.",
+      "scientific_rationale": "Prevents leakage in forecasting and other prospective analyses; sample collection is not the same as information release.",
+      "units_or_vocabulary": "ISO 8601 date-time with offset, or elapsed s/min/h/d on identified clock",
+      "cardinality": "1 per observation version used in a prospective decision; updates require distinct version/time",
+      "value_schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "timestamp"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "elapsed": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "s",
+                  "min",
+                  "h",
+                  "d"
+                ]
+              },
+              "clock_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "elapsed",
+              "unit",
+              "clock_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "acquisition_paths": {
+        "automatic": "Capture result publication or LIMS approval time for the exact version.",
+        "existing": "Reuse audited result availability log or archive snapshot.",
+        "derived": "Derive from collection time only if an independently documented turnaround/availability record establishes availability; nominal delay not sufficient.",
+        "manual": "Record known release time; if unknown do not treat observation as pre-origin."
+      },
+      "provenance_expectations": "Versioned availability log and decision-clock relationship; preserve later revisions separately.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P008",
+      "role": "clone-id",
+      "label": "Clone identity",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "experimental-unit",
+      "required_when": {
+        "flag": "clone_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Stable clone identifier linked to the biological material in the independent unit.",
+      "scientific_rationale": "Clone-specific variation or clone-controlled comparisons require stable biological identity, not just host species or nominal cell line.",
+      "units_or_vocabulary": "Clone namespace + identifier",
+      "cardinality": "1 per relevant unit for single-clone culture; mixtures need further composition information",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import cell-bank/LIMS clone accession at inoculation.",
+        "existing": "Reuse lineage/clone registry or validated study-to-clone key.",
+        "derived": "Resolve one-to-one accession alias from versioned cross-reference; do not infer clone from host lineage.",
+        "manual": "Enter known clone reference only if absent; unresolved identity remains unknown."
+      },
+      "provenance_expectations": "Cell bank or lineage record; relation to unit and inoculum/time; distinct from unit ID.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P009",
+      "role": "recipe-id",
+      "label": "Recipe and formulation revision",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "material-use",
+      "required_when": {
+        "flag": "formulation_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Identity and revision of the recipe actually prepared or used, linked to its use in a unit/phase.",
+      "scientific_rationale": "Formulation comparisons need the recipe version; recipe identity alone does not prove composition or actual delivery.",
+      "units_or_vocabulary": "Formulation namespace, identifier and revision",
+      "cardinality": "1 per relevant recipe-use event; separate uses or version changes are separate records",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import versioned recipe/preparation key from inventory/ELN.",
+        "existing": "Reuse a recipe accession plus version from formulation or preparation table.",
+        "derived": "Resolve an exact version from validated composition and preparation provenance; mere product label is insufficient.",
+        "manual": "Record the known recipe version and use linkage when no existing key resolves it."
+      },
+      "provenance_expectations": "Recipe revision and preparation/use record; composition may be separately needed and is not mandated here.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P010",
+      "role": "material-lot-id",
+      "label": "Material lot identity",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "material-use",
+      "required_when": {
+        "flag": "lot_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Identity of the actual supplied or prepared material lot used in a unit/phase.",
+      "scientific_rationale": "Lot effects and root-cause comparisons need a trace from material use to the actual lot, not just supplier/product.",
+      "units_or_vocabulary": "Material namespace + lot identifier",
+      "cardinality": "1 per relevant material-lot use; multiple lots have separate records",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import barcode/inventory dispensing trace keyed to material-use event.",
+        "existing": "Reuse certificate or batch record with actual use linkage.",
+        "derived": "Resolve uniquely from matched preparation/dispensing trace; do not infer lot from vendor or date alone.",
+        "manual": "Record existing lot code where trace is missing but known; otherwise flag unknown."
+      },
+      "provenance_expectations": "Inventory or preparation/dispensing record, actual use and unit context; retain material distinction.",
+      "new_experimental_measurement_required": false
+    },
+    {
+      "id": "MIAYBE-P011",
+      "role": "culture-mode",
+      "label": "Process culture mode",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "culture-phase",
+      "required_when": {
+        "flag": "mode_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
+      "definition": "Declared process mode at a specific experimental unit and phase, with documented local vocabulary for other modes.",
+      "scientific_rationale": "Operating mode can constrain comparisons and applicability; it cannot substitute for missing process observations.",
+      "units_or_vocabulary": "batch, fed-batch, perfusion, continuous, other (document local term)",
+      "cardinality": "1 per relevant phase; separate transitions or simultaneous systems",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "batch",
+              "fed-batch",
+              "perfusion",
+              "continuous",
+              "other"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_definition": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "mode",
+          "phase"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import mode from validated executed process configuration.",
+        "existing": "Reuse study protocol if confirmed to describe the actual phase.",
+        "derived": "Infer only from explicit feed/bleed and phase records under documented rule; not from isolated concentration or vessel type.",
+        "manual": "Enter a known mode/phase when no comparable existing representation exists."
+      },
+      "provenance_expectations": "Process protocol/configuration and executed phase; provenance and definition for other modes.",
+      "new_experimental_measurement_required": false
+    }
+  ],
+  "deferred_field_roles": [
+    "site-id",
+    "scale",
+    "event-status",
+    "follow-up-time",
+    "condition-id"
+  ],
+  "deferred_other_roles": "All remaining non-field roles are registry baseline/gaps, not validated or declared unnecessary. No new measurements, long-tail element definitions or official standard changes in V1."
+}

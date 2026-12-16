@@ -1,0 +1,104 @@
+{
+  "version": "0.1.0-proposal",
+  "source": {
+    "filename": "MIAYBE_Required_Fields_Template_v0.16-b.xlsx",
+    "sha256": "674fb0917de1ede8281150ae47ce525d58b9c9aa28a7f5a664256d313a48a683",
+    "observed_revision": "filename v0.16-b; internal Start Here and Field Guide say draft v0.1",
+    "authority": "project-provided comparison copy; version/authority and permission for redistribution not established; workbook not committed"
+  },
+  "method": "Downstream inspection of Field Guide, worksheet instructions, headers and unit rows after independent #34/#98 derivation. IDs are locators, not endorsement; reviewed core only, no authoritative semantics or verified coverage credited. No source workbook or private source data reproduced.",
+  "review_status": "authoritative mapping deferred pending MIAYBE maintainer confirmation; preliminary candidate comparisons only",
+  "mappings": [
+    {
+      "proposal_id": "MIAYBE-P001",
+      "status": "partial",
+      "legacy_ids": [
+        "V0018",
+        "V0038",
+        "V0037"
+      ],
+      "rationale": "Run/vessel and sample identifiers provide usable keys only if the actual independent experimental unit is the vessel; a sample identifier alone cannot establish independence. Verify namespace and run linkage."
+    },
+    {
+      "proposal_id": "MIAYBE-P002",
+      "status": "composite/partial",
+      "legacy_ids": [
+        "V0021",
+        "V0045",
+        "V0046",
+        "V0048",
+        "V0049",
+        "V0055"
+      ],
+      "rationale": "Quantity-specific column unit metadata and stated scales may supply basis via inheritance; confirm value-specific conversions, dimension compatibility and normalized bases. These are representative, not an exhaustive list."
+    },
+    {
+      "proposal_id": "MIAYBE-P003",
+      "status": "partial",
+      "legacy_ids": [
+        "V0040",
+        "V0041",
+        "V0006"
+      ],
+      "rationale": "Actual sampling timestamp/time zone or relative hours/days can supply sample time when confirmed actual and linked to its clock. Event time beyond sample rows is not established."
+    },
+    {
+      "proposal_id": "MIAYBE-P004",
+      "status": "partial",
+      "legacy_ids": [
+        "V0002",
+        "V0041"
+      ],
+      "rationale": "Study-level start convention plus elapsed time does not necessarily resolve unit-specific actual anchors or multiple clocks. Confirm event and scope; no invented absolute timestamps."
+    },
+    {
+      "proposal_id": "MIAYBE-P005",
+      "status": "ambiguous/missing",
+      "legacy_ids": [
+        "V0001",
+        "V0025",
+        "V0027",
+        "V0058"
+      ],
+      "rationale": "Purpose, process factors and notes may describe comparisons but do not establish contrast-specific actual/assigned membership per independent unit. Obtain explicit design links if available."
+    },
+    {
+      "proposal_id": "MIAYBE-P006",
+      "status": "deferred",
+      "legacy_ids": [],
+      "rationale": "Extension mapping and long-tail semantic adjudication deferred; not a claim of missing or unnecessary fields."
+    },
+    {
+      "proposal_id": "MIAYBE-P007",
+      "status": "deferred",
+      "legacy_ids": [],
+      "rationale": "Extension mapping and long-tail semantic adjudication deferred; not a claim of missing or unnecessary fields."
+    },
+    {
+      "proposal_id": "MIAYBE-P008",
+      "status": "deferred",
+      "legacy_ids": [],
+      "rationale": "Extension mapping and long-tail semantic adjudication deferred; not a claim of missing or unnecessary fields."
+    },
+    {
+      "proposal_id": "MIAYBE-P009",
+      "status": "deferred",
+      "legacy_ids": [],
+      "rationale": "Extension mapping and long-tail semantic adjudication deferred; not a claim of missing or unnecessary fields."
+    },
+    {
+      "proposal_id": "MIAYBE-P010",
+      "status": "deferred",
+      "legacy_ids": [],
+      "rationale": "Extension mapping and long-tail semantic adjudication deferred; not a claim of missing or unnecessary fields."
+    },
+    {
+      "proposal_id": "MIAYBE-P011",
+      "status": "deferred",
+      "legacy_ids": [],
+      "rationale": "Extension mapping and long-tail semantic adjudication deferred; not a claim of missing or unnecessary fields."
+    }
+  ],
+  "unreviewed_legacy_elements": "Do not delete or reduce any legacy element based on this narrow scope; governance, safety, reproducibility and unevaluated questions may support retention.",
+  "migration": "Read-only downstream comparison. Preserve all legacy information; add explicit metadata links or conditional gaps after approval. Do not overwrite source, change official requiredness, or equate role incidence to legacy coverage."
+}
