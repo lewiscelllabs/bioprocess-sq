@@ -18,7 +18,7 @@ SCENARIOS = {"uniform": ("Uniform", "#283848"),
 
 
 def save(fig, path, caption, caption_fraction):
-    fig.get_layout_engine().set(rect=(0, caption_fraction, 1, 1 - caption_fraction))
+    fig.get_layout_engine().set(rect=(.025, caption_fraction, .95, .98 - caption_fraction))
     fig.text(.045, .025, fill(caption, width=int(fig.get_figwidth() * 12)), fontsize=9,
              ha="left", va="bottom", linespacing=1.35)
     fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
