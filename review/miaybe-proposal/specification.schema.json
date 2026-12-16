@@ -2,7 +2,7 @@
   "type": "object",
   "properties": {
     "version": {
-      "const": "0.1.0-proposal"
+      "const": "0.2.0-proposal"
     },
     "status": {
       "const": "human-review-only"
@@ -263,6 +263,29 @@
           },
           "new_experimental_measurement_required": {
             "const": false
+          },
+          "semantic_binding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile",
+              "proposal_id",
+              "logical_entity"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "logical_entity": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         },
         "required": [
@@ -283,7 +306,8 @@
           "value_schema",
           "acquisition_paths",
           "provenance_expectations",
-          "new_experimental_measurement_required"
+          "new_experimental_measurement_required",
+          "semantic_binding"
         ],
         "additionalProperties": false
       }
@@ -299,6 +323,53 @@
     "deferred_other_roles": {
       "type": "string",
       "minLength": 1
+    },
+    "semantic_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "version",
+        "status",
+        "binding_policy",
+        "baseline_contract",
+        "controlled_terms",
+        "methodology_assessment"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controlled_terms": {
+          "type": "string",
+          "minLength": 1
+        },
+        "methodology_assessment": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "revision_note": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [
@@ -311,7 +382,9 @@
     "gate_acceptance",
     "elements",
     "deferred_field_roles",
-    "deferred_other_roles"
+    "deferred_other_roles",
+    "semantic_profile",
+    "revision_note"
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema"

@@ -1,16 +1,18 @@
 # Proposed scientific-question-driven MIAYBE reporting specification
 
-**Status:** v0.1.0-proposal, human review only. [#37](https://github.com/lewiscelllabs/bioprocess-sq/issues/37) implements the scoped lean V1 handoff, not an official MIAYBE release or publication mandate.
+**Status:** v0.2.0-proposal, human review and #38 feedback pending. [#37](https://github.com/lewiscelllabs/bioprocess-sq/issues/37) implements the scoped lean V1 handoff, not an official MIAYBE release or publication mandate.
 
 ## Recommendation
 
-Review five high-priority **information roles**, not five universally mandatory spreadsheet fields. Preserve reportable identity and linkage, obtain applicable metadata from the data and its source systems wherever possible, and use selective extensions for the study designs that need them. Only request manual annotation where an applicable necessary information role cannot be supplied by a valid existing representation or reliable derivation. Do not require a measurement merely to improve the coverage curve.
+The objective is to maximize scientifically valid, interoperable data reuse relative to incremental acquisition and curation burden. Review five high-priority **information roles**, not five universally mandatory spreadsheet fields. Preserve reportable identity and linkage, obtain applicable metadata from the data and its source systems wherever possible, and use selective extensions for the study designs that need them. Only request manual annotation where an applicable necessary information role cannot be supplied by a valid existing representation or reliable derivation. Do not require a measurement merely to improve the coverage curve.
 
 The independent [#34 registry](candidate-information-requirements.md), [#35/#36 mechanism and ablation evidence](information-ablation.md), and [#98 figure protocol](companion-figure-protocol.md) precede and constrain the scientific claims. The [#257 acceptance](https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178) accepts the methodology and shortlist for review, not a proven minimum. No legacy MIAYBE field was used in deriving or selecting the roles.
 
 ## Concrete review package
 
 - [Machine-readable proposed definitions](../review/miaybe-proposal/specification.json), with [definition schema](../review/miaybe-proposal/specification.schema.json). Each proposal-local ID has a registry role, value schema, entity, cardinality/grain, conditional rule, units/basis, scientific rationale, capture alternatives and provenance requirements.
+- [Shared conceptual semantic profile](../review/miaybe-proposal/semantic-profile.json) with explicit dispositions for all 66 registry roles and eleven concrete semantic bindings, plus [illustrative cross-source observations](../review/miaybe-proposal/harmonization-examples.json) and their [typed schema](../review/miaybe-proposal/harmonization-examples.schema.json).
+- [Methodology assessment](../review/miaybe-proposal/methodology-assessment.json) contains normalized example records, pinned score diagnostics, stakeholder cross-evaluation and descriptive knee/sensitivity results.
 - [Representative effective-information records](../review/miaybe-proposal/examples.json) with [record schema](../review/miaybe-proposal/examples.schema.json): a timed contrast, a categorical cross-section, an unresolved prospective example and manual fallback. These are invented metadata examples for structural review, not validated experiments or a proposed warehouse schema.
 - [Reproducible assessment](../review/miaybe-proposal/assessment.json) with immutable input revisions and SHA-256, coverage denominators, evidence dispositions, role incidence and mechanism anchors, explicit uncovered SQIs, availability sensitivity and example-specific burden.
 - [Limited downstream legacy review](../review/miaybe-proposal/legacy-review.json) with source checksum, five candidate core mappings and explicit extension deferrals.
@@ -32,6 +34,51 @@ IDs MIAYBE-P001–P011 are stable *within this proposal* and not official MIAYBE
 | P011 | culture-mode | Actual mode/phase when relevant | Executed process configuration |
 
 P006–P008 follow the six-to-eight role field-count portfolios in #98; P009 and P010 are the following two extensions. P011 appears in the illustrative burden-driven alternative at budget eight, making it a useful optional conditional definition. None is universally applicable. The five remaining field-scale candidates (site, scale, event status, follow-up time, condition ID) are explicitly deferred to long-tail review, not deemed unnecessary. The 50 other registry roles remain non-plotted baseline requirements or unresolved gaps; the proposal does not redefine them as annotation fields.
+
+## Shared conceptual information model and iterative design
+
+```mermaid
+flowchart TD
+    SQ[Scientific question universe] --> VAL[Independent scientific value]
+    SQ --> REQ[Independent information requirements and alternatives]
+    REQ --> MODEL[Implementation-neutral logical semantic model]
+    MODEL --> MIS[Proposed MIAYBE reporting profile]
+    MODEL --> CDM[TERROIR representational adequacy]
+    VAL --> OPT[Coverage and burden portfolio analysis]
+    MIS --> OPT
+    CDM --> OPT
+    CDM --> FEEDBACK[Preservation and harmonization gaps]
+    FEEDBACK --> MIS
+    OPT --> REVIEW[Review conditional core, extensions and data collection guidance]
+    REVIEW --> MIS
+```
+
+Conceptual design comes before finalizing MIAYBE, not before every provisional experiment or production CDM implementation. The model grows out of the independent #34 scientific roles, not the legacy workbook or TERROIR. It accounts for all 66 roles at a logical level (11 scoped concrete reporting bindings, five deferred field-scale roles, 50 baseline or unresolved information roles). This is a logical contract, **not** a completed production CDM, a new ontology release, a new benchmark schema or a requirement to populate all roles. The CDM should represent all relevant information when available; the MIS should require only justified information when applicable and minimize incremental work to obtain it.
+
+For the scoped worked profile, the baseline observation contract identifies study, independent unit and sample/observation target; quantity, analyte, value and basis; original and compatible canonical units/values; actual collection/event clock and release clock for prospective use; method, provenance, applicable design/factor/level context and route dependencies. More than sample metadata may be needed for a specific scientific question. A missing endpoint, uncertain contrast, inaccessible material composition or unverified alternative can prevent answerability even with a technically compliant report. Maintain status for unknown, unavailable, withheld, censored and not applicable; never substitute a guessed or numeric value for these states. A censored value requires its limit and qualifier to be preserved, not equated to the limit.
+
+### Semantic harmonization and controlled vocabularies
+
+The primary specification links each of the eleven elements to the versioned logical profile. It supplies a bounded **proposal-local** quantity dictionary (e.g. viable cell density versus total-cell density; glucose versus lactate mass concentration; viability with explicit viable/total count basis), documented exact unit scale factors, event origins, factor identity and process-mode vocabularies. Preferred production terminology should reuse established controlled vocabularies and unit systems where an approved versioned exact binding can be established (for example UCUM for units). No external ontology mappings are certified here; the local example terms are not claimed to be official UCUM codes. Maintainers must review vocabulary authority, release, aliases, assay meaning, and scientific compatibility. Unresolved or broader/narrower mappings remain gaps, not equivalent terms inferred from labels.
+
+The [demonstration example](../review/miaybe-proposal/harmonization-examples.json) uses two invented data-source structures, each with explicit mappings, unit and sample grain, a controlled production-inoculation clock, resolvable procedure and material-use references, and explicit contrast factor/level and membership basis. The typed transport is illustrative; a real dataset can provide the effective information through data dictionaries, logs, tables, external references or derived metadata.
+
+| Demonstration | Source A | Source B | Canonical (local scoped profile) |
+| --- | --- | --- | --- |
+| Viable cell density | 1,000,000 cells/mL | 1,000,000,000 cells/L | 1,000,000 cells/mL |
+| Viability | 90% | 0.9 fraction | 0.9 viable/total |
+| Glucose concentration | 2 g/L | 2,000 mg/L | 2 g/L |
+| Collection time | 24 h | 1 d | 24 h relative to actual production inoculation |
+| Release time | 25 h | 1.25 d | 25 h vs 30 h: preserve distinct availability |
+| Comparison membership | early | arm-42 | Same explicit assigned feed-start factor/level (4 h); not label equivalence |
+
+Checks demonstrate compatible conversion with original values, source/mapping version and provenance retained, distinct study namespaces and grain, explicit clocks, method revision and contrast factor semantics. Negative tests reject viable/total analyte mismatch even with the same unit, mass/molar mismatch without a qualified conversion, incorrect unit or clock links, release before acquisition, wrong-grain material references, different factor level, different method version and numeric substitution for missing status. Censored status preserves the original limit/qualifier without claiming a point value. This is **representative semantic normalization only**: shared quantity and even shared procedure ID do not guarantee comparable assays, valid independence, actual exposure, biological equivalence or answerability. The example does not add a verified SQI or real-data finding.
+
+Actual source values, measurement compatibility, external identifiers, recipe composition, multiple clocks, complex longitudinal/factor designs, true capture cost and unresolved baseline roles must be evaluated in context. This is why structural conformance and valid semantic normalization are necessary but insufficient for scientific adequacy. No blanket requirement for new data generation.
+
+### #38 feedback contract
+
+Use the logical model for scoped static TERROIR mapping and seven analytical/one eligible corpus round-trip checks where authorized. #38 should return a role/SQI-specific matrix with source binding, versioned CDM path, entity/link/grain parity, unit/basis transforms, time and provenance, mapping status (exact, transformable, partial/lossy, unsupported, ambiguous, untested) and gap class (source-reporting, semantic mapping, representational, ETL, access/query, scientific adequacy). Identify whether each gap may be resolved by existing/automatic/qualified-derived information, additional manual reporting, external linkage or new measurement; do not conflate a reporting gap with a CDM gap. Feed findings back to #37 before final recommendation; #99 synthesizes only reviewed evidence. The agreed V1 limits remain; external terminology binding, production warehouse design and expanded real-data testing require later review.
 
 ### Information, not data-entry obligations
 
@@ -75,6 +122,44 @@ Sensitivity: if unresolved modifiers or route-specific conditions are withheld, 
 
 The verified-only stratum is **unavailable**: 0 admitted complete tested reporting routes, 286/286 SQIs without a scoped tested requirement count. No verified coverage percentage is computed. Every figure and estimate is synthetic/advisory or candidate-level; real-data validation and independent scientific adjudication remain outstanding.
 
+### Priorities, coverage utility and the PI's elbow analysis
+
+Retain the PI-requested ranked field-support figure and unweighted cumulative complete-route coverage versus role count, as in the accepted [#98 figure protocol](companion-figure-protocol.md). Also retain stakeholder-weighted versus count and illustrative role-burden comparisons. The ideal objective is impact-weighted **harmonizable** scientific reuse versus incremental acquisition and curation burden; do not treat projected role coverage as that realized outcome. A normalized fractional objective splits a canonical SQ's weight across its representative SQIs, avoiding both full credit for a single instance and overweighting parents with more instances. Retain any-instance and all-catalog-instance interpretations. In V1, evaluate the existing #98 weighted-any-instance selections using the fractional metric; do not imply that fractional portfolios were newly optimized or that the original figures were replaced.
+
+[#97/#173 frozen priority handoff](https://github.com/lewiscelllabs/bioprocess-sq/tree/c09903c4cd7f3171d6dea326c2578216ef8f359b/review/priorities/v0.2/handoff-v0.2.1) supplies the five registered dimensions independently of current feasibility and cost. Uniform canonical weighting remains primary; the academic/scientific, balanced and commercial policies are provisional sensitivities with unknown scores filled at 0, 2.5 and 5. These are policy scenarios, not empirical cost or impact estimates. The handoff distributes weights across 285 eligible designs; #98 uses all 286 catalog SQIs when splitting each of the 221 parent weights for fractional coverage. We reuse that convention for comparability.
+
+| #97 dimension | Known | Known mean / 5 | Known scores 4–5 | Unknown / 221 |
+| --- | ---: | ---: | ---: | ---: |
+| Demand | 189 | 3.93 | 153 | 32 |
+| Actionability | 177 | 3.97 | 158 | 44 |
+| Generalizability | 180 | 3.34 | 76 | 41 |
+| Unmet need | 188 | 3.76 | 147 | 33 |
+| Economic/commercial value | 30 | 3.93 | 28 | 191 |
+
+Of 1,105 dimension entries, 764 are known and 341 unknown. Of known values, 562 (73.6%) are 4–5 and 503 (65.8%) exactly 4; only 29 canonical SQs have all dimensions scored. Economic value has 28/30 at 4, two at 3, none at 5, and 191 unknown. Midpoint-imputed academic/commercial composite scores have Pearson correlation 0.9100; their mean (SD) scores are 70.30 (12.10) and 64.60 (9.51) out of 100 respectively. This is score compression, not literal equality. Publication/sample selection, common model/evidence, missingness and imputation may produce apparent stability. It is not established whether the rubric was too generous or the independently selected questions genuinely concentrate value. No invented economic ROI, artificially inflated variance or new scoring run. Independent evidence and calibration review remain [#174](https://github.com/lewiscelllabs/bioprocess-sq/issues/174).
+
+Cross-evaluation of the fixed #37 portfolios (any-instance percent of total SQ weight, midpoint fill; *conditional* projection):
+
+| Roles | Uniform | Academic | Balanced | Commercial |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 62.4% | 63.7% | 63.8% | 63.7% |
+| 8 | 82.4% | 82.9% | 83.0% | 83.0% |
+| 11 | 94.1% | 94.1% | 94.2% | 94.2% |
+
+The machine artifact retains all three aggregation measures at each fill/scenario (e.g., the five-role midpoint weighted fractional projection is ~58.2% for each stakeholder policy versus 57.2% uniform). The close results should **not** establish robustness to genuinely distinct priorities: score compression and missingness matter.
+
+To directly address the PI's elbow request, apply a descriptive normalized maximum positive distance to the endpoint chord on the existing complete-route curves (report tied knees; no knee for a flat/linear gain; retain adjacent marginal gains). This is a shape diagnostic, not a new optimizer or an empirically justified target. The accepted heuristic maximizes weighted any-instance coverage. The illustrative primary and all three stakeholder/fill scenarios identify a candidate knee at **seven role proxies**, or **nine role-burden units**, selecting the original five plus method and release time at that point. Uniform projection at seven is 173/221 any-instance, 158/221 all-catalog, 214/286 SQIs. The five-role shortlist remains a separate agreed review-priority set, not the calculated knee.
+
+Sensitivity to unresolved applicability and actual baseline availability, using the same #98 algorithm with restricted candidate routes (uniform weighting, full role universe; not verified harmonization):
+
+| Scenario | Role-count knee | Role-burden knee | Any-instance at role knee / 221 | Full-budget any-instance / 221 |
+| --- | ---: | ---: | ---: | ---: |
+| Optimistic accepted projection | 7 | 9 | 173 | 221 |
+| Withhold unresolved/route conditions | 7 | 9 | 160 | 207 |
+| Endpoint-observation unavailable | 8 | 10 | 33 | 38 |
+
+The missing-endpoint case selects a different provisional portfolio including deferred event-status/follow-up roles. This is not an instruction to add those fields; it illustrates instability and the consequences of optimistic data availability. The full denominator remains 221/286 even where candidate routes are excluded. Costs are illustrative role proxies, not measured manual effort; actual cost curves and harmonizable portfolio projections require source-specific availability and semantics, #38 feedback, qualified alternatives and later empirical workflow data. Reporting an apparent knee with its sensitivity and limitations preserves the PI figure without asserting a universal mandatory minimum.
+
 ### Effective claims versus manual burden
 
 | Illustrative record set | Applicable occurrences | Existing / automatic / derived | Manual | Gaps in applicable information | Unknown applicability |
@@ -99,12 +184,14 @@ From a full checkout with the pinned Git history and requirements installed:
 ```sh
 python scripts/assess_miaybe_proposal.py --output /tmp/miaybe-assessment.json
 cmp /tmp/miaybe-assessment.json review/miaybe-proposal/assessment.json
-python -m unittest discover -s tests -p test_miaybe_proposal.py
+python scripts/assess_miaybe_methodology.py --output /tmp/miaybe-methodology.json
+cmp /tmp/miaybe-methodology.json review/miaybe-proposal/methodology-assessment.json
+python -m unittest discover -s tests -p 'test_miaybe*.py'
 python -m unittest discover -s tests -p test_companion_figures.py
 ```
 
-For a verified offline snapshot, pass `--evidence-root /path/to/snapshot` and set `MIAYBE_EVIDENCE_ROOT` for the proposal test; the runner checks every input digest, including the #98 implementation. Optionally use `--legacy-workbook /path/to/workbook.xlsx` (requires openpyxl) to verify the checksum and referenced guide IDs, without copying content or certifying semantic adequacy.
+For a verified offline snapshot, pass `--evidence-root /path/to/snapshot` and set `MIAYBE_EVIDENCE_ROOT` for the proposal and methodology tests; the runners check every input digest, including the #98 implementation. Optionally use `--legacy-workbook /path/to/workbook.xlsx` (requires openpyxl) to verify the checksum and referenced guide IDs, without copying content or certifying semantic adequacy.
 
 Human reviewers should adjudicate: (1) equivalence of each type/unit and semantic grain; (2) applicability and explicit unknowns; (3) actual system capture and derivation feasibility; (4) alternatives and baseline availability by study; (5) incremental burden including repeated observations, provenance and feasibility. Retain the original standard and existing data during any migration. A future approved release could assign official IDs, publish capture guidance and test migration/compatibility with the verified version, but those governance decisions belong to MIAYBE maintainers. The proposed profile may inform #38 and #99; it is not a TERROIR mapping or a scientific approval.
 
-Lean V1 is satisfied by scoped definitions, candidate coverage, explicit unresolved evidence, structural examples and the limited downstream comparison. Long-tail mapping, additional bindings/experiments, real-data validation, workflow instrumentation and official release are not part of this PR.
+The revised proposal supplies scoped conceptual and reporting definitions, candidate coverage, explicit unresolved evidence, structural and illustrative semantic examples, frozen priority and descriptive elbow diagnostics, and the limited downstream comparison. Final #37 recommendation awaits review and scoped #38 feedback; do not merge as a final standard. Long-tail mapping, external terminology qualification, production redesign, additional scientific bindings/experiments, real-data validation, workflow instrumentation and official release are not part of this PR.

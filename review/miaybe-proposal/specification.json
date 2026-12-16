@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-proposal",
+  "version": "0.2.0-proposal",
   "status": "human-review-only",
   "scope": "M4 lean V1, mammalian cell bioprocess datasets; not official MIAYBE",
   "identifier_policy": "MIAYBE-P identifiers are proposal-local persistent IDs, not official identifiers. Preserve meanings; issue new IDs for material semantic changes.",
@@ -76,7 +76,12 @@
         "manual": "Assign a stable study key and identify the unit of analysis when no persistent key exists."
       },
       "provenance_expectations": "Source system/key or derivation inputs, unit definition and namespace; maintain joins across observations.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P001",
+        "logical_entity": "experimental-unit"
+      }
     },
     {
       "id": "MIAYBE-P002",
@@ -132,7 +137,12 @@
         "manual": "Resolve a missing/ambiguous unit or normalization basis; do not guess from magnitude."
       },
       "provenance_expectations": "Original quantity, source code and revision; if converted, formula, original value/unit and validated applicability.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P002",
+        "logical_entity": "observation"
+      }
     },
     {
       "id": "MIAYBE-P003",
@@ -201,7 +211,12 @@
         "manual": "Record or resolve actual collection/event time if known; otherwise mark unavailable."
       },
       "provenance_expectations": "Source log or observation; clock origin and time zone, evidence distinguishing actual from scheduled time.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P003",
+        "logical_entity": "observation"
+      }
     },
     {
       "id": "MIAYBE-P004",
@@ -260,7 +275,12 @@
         "manual": "Define the event and scope once, resolving any unit-specific anchors that cannot be read."
       },
       "provenance_expectations": "Origin event identity, scope, clock reference and source; absolute anchor only when known; offset/synchronization for alignment.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P004",
+        "logical_entity": "clock"
+      }
     },
     {
       "id": "MIAYBE-P005",
@@ -315,7 +335,12 @@
         "manual": "Enter documented membership when no reliable assignment link exists; never infer from outcome."
       },
       "provenance_expectations": "Contrast definition and assignment/design record; distinguish intended from executed exposure and observational grouping.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P005",
+        "logical_entity": "comparison-design"
+      }
     },
     {
       "id": "MIAYBE-P006",
@@ -364,7 +389,12 @@
         "manual": "Reference or describe the actual procedure version if not captured."
       },
       "provenance_expectations": "Method document or immutable version reference, instrument/assay linkage; qualification remains separate.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P006",
+        "logical_entity": "method"
+      }
     },
     {
       "id": "MIAYBE-P007",
@@ -433,7 +463,12 @@
         "manual": "Record known release time; if unknown do not treat observation as pre-origin."
       },
       "provenance_expectations": "Versioned availability log and decision-clock relationship; preserve later revisions separately.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P007",
+        "logical_entity": "observation"
+      }
     },
     {
       "id": "MIAYBE-P008",
@@ -477,7 +512,12 @@
         "manual": "Enter known clone reference only if absent; unresolved identity remains unknown."
       },
       "provenance_expectations": "Cell bank or lineage record; relation to unit and inoculum/time; distinct from unit ID.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P008",
+        "logical_entity": "experimental-unit"
+      }
     },
     {
       "id": "MIAYBE-P009",
@@ -526,7 +566,12 @@
         "manual": "Record the known recipe version and use linkage when no existing key resolves it."
       },
       "provenance_expectations": "Recipe revision and preparation/use record; composition may be separately needed and is not mandated here.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P009",
+        "logical_entity": "material-use"
+      }
     },
     {
       "id": "MIAYBE-P010",
@@ -570,7 +615,12 @@
         "manual": "Record existing lot code where trace is missing but known; otherwise flag unknown."
       },
       "provenance_expectations": "Inventory or preparation/dispensing record, actual use and unit context; retain material distinction.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P010",
+        "logical_entity": "material-use"
+      }
     },
     {
       "id": "MIAYBE-P011",
@@ -623,7 +673,12 @@
         "manual": "Enter a known mode/phase when no comparable existing representation exists."
       },
       "provenance_expectations": "Process protocol/configuration and executed phase; provenance and definition for other modes.",
-      "new_experimental_measurement_required": false
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P011",
+        "logical_entity": "culture-phase"
+      }
     }
   ],
   "deferred_field_roles": [
@@ -633,5 +688,15 @@
     "follow-up-time",
     "condition-id"
   ],
-  "deferred_other_roles": "All remaining non-field roles are registry baseline/gaps, not validated or declared unnecessary. No new measurements, long-tail element definitions or official standard changes in V1."
+  "deferred_other_roles": "All remaining non-field roles are registry baseline/gaps, not validated or declared unnecessary. No new measurements, long-tail element definitions or official standard changes in V1.",
+  "semantic_profile": {
+    "file": "semantic-profile.json",
+    "version": "0.1.0-logical-review",
+    "status": "provisional-conceptual-profile-not-production-cdm",
+    "binding_policy": "Semantic profile is required for interpreting the proposal; effective structural claims alone are not harmonization or scientific sufficiency.",
+    "baseline_contract": "semantic-profile.json#/baseline_contract",
+    "controlled_terms": "semantic-profile.json#/controlled_values",
+    "methodology_assessment": "methodology-assessment.json"
+  },
+  "revision_note": "0.2 adds implementation-neutral semantic profile, typed baseline examples and stakeholder/elbow diagnostics without changing independent scientific requirements or asserting harmonized answerability."
 }

@@ -1,0 +1,803 @@
+{
+  "version": "0.1.0-logical-review",
+  "status": "provisional-conceptual-profile-not-production-cdm",
+  "purpose": "Shared implementation-neutral model for #37 and #38; not an interchange mandate, ontology release, or redesign of TERROIR. All #34 roles are accounted for conceptually; only 11 proposed reporting roles and example baseline semantics have concrete bindings.",
+  "registry_pin": {
+    "commit": "4fbd58941797e56223f29efae4e420098db9f7e1",
+    "path": "review/requirements/registry.json",
+    "sha256": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e"
+  },
+  "terminology_policy": {
+    "namespace": "miaybe-proposal",
+    "revision": "0.1.0-logical-review",
+    "preferred": "Use approved external controlled vocabularies/ontologies and unit systems (e.g. UCUM for units) where exact semantic mapping and release can be verified. Record scheme/ID/version, equivalence and mapping provenance; do not infer equivalence from labels.",
+    "local": "The following bounded local vocabularies and exact scale factors support illustrative checks. They are not claimed to be official ontology or UCUM codes. Maintain version, definition, unit dimension and mappings; unknown/other terms need explicit review; do not invent external IDs.",
+    "identity": "Local entities and groups require persistent namespace and ID, not shared vocabulary names; resolve versioned references and preserve grain.",
+    "no_silent_coercion": "Unknown, withheld, unavailable, censored or inapplicable retain states. No value, conversion or scientific comparability credit for unresolved source terms, incompatible bases or unverified transformations."
+  },
+  "entities": {
+    "study": "Namespaced study/dataset, protocol, site, population and access scope.",
+    "experimental-unit": "Independent physical or assigned unit; study membership and declared independence level. Distinguish vessel/run/well from sample, assay and repeated observation.",
+    "sample": "Collection from a unit, with parent sample/aliquot or compartment linkage where applicable; sample is not necessarily independent.",
+    "observation": "Quantity/feature identity, analyte, basis, original numerical or categorical value/status, unit, observation-to-entity link, actual acquisition and release clocks when relevant, procedure and source.",
+    "quantity-definition": "Versioned semantic meaning: measurand, analyte/target, numerator/denominator or normalization basis, value type, compatible units and conversion constraints.",
+    "method": "Resolvable identity/revision, procedure and assay context; comparability/qualification is separate.",
+    "clock": "Origin event, actual anchor if available, scope, time basis and synchronization; distinguish observation, release and decision time.",
+    "comparison-design": "Contrast, independent unit membership, factor identities/levels, assignment vs actual exposure, covariates, grouping, split and evidence assumptions.",
+    "material-use": "Actual material/recipe/lot/cell provenance and use event/phase, amount/unit where observed; not just a product name.",
+    "culture-phase": "Unit/phase/process mode; changes have explicit temporal scope.",
+    "process-event": "Actual event type, occurrence and affected unit, exposure and ascertainment/censoring context.",
+    "analysis-contract": "Objective, estimand/criterion, conditions, constraints, analysis window and evaluation intent. Not an instruction to collect all data for all objectives.",
+    "derived-result": "Computed value, named method/version, dependencies and scope; preserve original observations and do not replace independent reference truth.",
+    "provenance-reference": "Versioned source, source entity, transformation and explicit resolvability/access, reference separation and validation.",
+    "clone": "Namespaced cell-bank/lineage identity; not the culture unit or host taxon.",
+    "recipe": "Versioned formulation definition and source/composition if required; identity is not observed delivery.",
+    "material-lot": "Actual lot identity, material identity and source; distinct from recipe.",
+    "material": "Defined material identity; actual use links unit, phase/event and lot/recipe as applicable."
+  },
+  "relationships": [
+    {
+      "source": "experimental-unit",
+      "target": "study",
+      "relation": "belongs-to",
+      "cardinality": "many-to-one"
+    },
+    {
+      "source": "sample",
+      "target": "experimental-unit",
+      "relation": "sampled-from",
+      "cardinality": "many-to-one for representative single-unit sample; pooled sample unresolved"
+    },
+    {
+      "source": "observation",
+      "target": "sample",
+      "relation": "observes-sample",
+      "cardinality": "many-to-one if sampled; direct unit/event observations permitted with explicit target"
+    },
+    {
+      "source": "observation",
+      "target": "quantity-definition",
+      "relation": "has-measurand",
+      "cardinality": "many-to-one"
+    },
+    {
+      "source": "observation",
+      "target": "method",
+      "relation": "generated-by",
+      "cardinality": "many-to-one if relevant"
+    },
+    {
+      "source": "observation",
+      "target": "clock",
+      "relation": "has-sample/release-time-on",
+      "cardinality": "one per applicable time role; separate clocks possible"
+    },
+    {
+      "source": "experimental-unit",
+      "target": "comparison-design",
+      "relation": "member-of-contrast",
+      "cardinality": "many-to-many"
+    },
+    {
+      "source": "material-use",
+      "target": "experimental-unit",
+      "relation": "used-in",
+      "cardinality": "many-to-one"
+    },
+    {
+      "source": "culture-phase",
+      "target": "experimental-unit",
+      "relation": "phase-of",
+      "cardinality": "many-to-one"
+    },
+    {
+      "source": "process-event",
+      "target": "experimental-unit",
+      "relation": "occurred-in",
+      "cardinality": "many-to-one"
+    },
+    {
+      "source": "derived-result",
+      "target": "observation",
+      "relation": "derived-from",
+      "cardinality": "many-to-many; dependency closure and reference separation"
+    },
+    {
+      "source": "observation",
+      "target": "provenance-reference",
+      "relation": "has-source",
+      "cardinality": "one-to-many"
+    },
+    {
+      "source": "experimental-unit",
+      "target": "clone",
+      "relation": "inoculated-with",
+      "cardinality": "one per single clone unit in example; mixtures unresolved"
+    },
+    {
+      "source": "material-use",
+      "target": "material",
+      "relation": "uses-material",
+      "cardinality": "many-to-one"
+    },
+    {
+      "source": "material-use",
+      "target": "material-lot",
+      "relation": "uses-lot",
+      "cardinality": "many-to-one when known"
+    },
+    {
+      "source": "material-use",
+      "target": "recipe",
+      "relation": "uses-prepared-recipe",
+      "cardinality": "many-to-one when applicable"
+    }
+  ],
+  "role_bindings": {
+    "site-id": {
+      "logical_entity": "study",
+      "disposition": "deferred-field-scale-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "population-frame": {
+      "logical_entity": "study",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "background-context": {
+      "logical_entity": "study",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "baseline": {
+      "logical_entity": "study",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "inventory-boundary": {
+      "logical_entity": "study",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "unit-id": {
+      "logical_entity": "experimental-unit",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P001",
+      "burden_kind": "linkage"
+    },
+    "clone-id": {
+      "logical_entity": "experimental-unit",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P008",
+      "burden_kind": "linkage"
+    },
+    "scale": {
+      "logical_entity": "experimental-unit",
+      "disposition": "deferred-field-scale-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "group-link": {
+      "logical_entity": "experimental-unit",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "pair-link": {
+      "logical_entity": "experimental-unit",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "exclusion-status": {
+      "logical_entity": "experimental-unit",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "condition-id": {
+      "logical_entity": "experimental-unit",
+      "disposition": "deferred-field-scale-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "confirmation-link": {
+      "logical_entity": "experimental-unit",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "observation-link": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "measurement-unit": {
+      "logical_entity": "observation",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P002",
+      "burden_kind": "reporting"
+    },
+    "sample-time": {
+      "logical_entity": "observation",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P003",
+      "burden_kind": "reporting"
+    },
+    "endpoint-observation": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "factor-observation": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "predictor-observation": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "reference-observation": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "orthogonal-assay": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "release-time": {
+      "logical_entity": "observation",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P007",
+      "burden_kind": "reporting"
+    },
+    "working-volume": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "lactate-series": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "vcd-series": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "uncertainty-basis": {
+      "logical_entity": "observation",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "method-id": {
+      "logical_entity": "method",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P006",
+      "burden_kind": "linkage"
+    },
+    "calibration-basis": {
+      "logical_entity": "method",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "time-origin": {
+      "logical_entity": "clock",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P004",
+      "burden_kind": "reporting"
+    },
+    "analysis-window": {
+      "logical_entity": "clock",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "decision-origin": {
+      "logical_entity": "clock",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "follow-up-time": {
+      "logical_entity": "clock",
+      "disposition": "deferred-field-scale-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "comparison-group": {
+      "logical_entity": "comparison-design",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P005",
+      "burden_kind": "reporting"
+    },
+    "design-assignment": {
+      "logical_entity": "comparison-design",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "adjustment-set": {
+      "logical_entity": "comparison-design",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "covariate-values": {
+      "logical_entity": "comparison-design",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "contrast": {
+      "logical_entity": "comparison-design",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "support-range": {
+      "logical_entity": "comparison-design",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "evaluation-split": {
+      "logical_entity": "comparison-design",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "material-lot-id": {
+      "logical_entity": "material-use",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P010",
+      "burden_kind": "linkage"
+    },
+    "recipe-id": {
+      "logical_entity": "material-use",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P009",
+      "burden_kind": "linkage"
+    },
+    "material-transfer": {
+      "logical_entity": "material-use",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "culture-mode": {
+      "logical_entity": "culture-phase",
+      "disposition": "proposed-semantic-binding",
+      "proposal_id": "MIAYBE-P011",
+      "burden_kind": "reporting"
+    },
+    "event-status": {
+      "logical_entity": "process-event",
+      "disposition": "deferred-field-scale-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "event-log": {
+      "logical_entity": "process-event",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "delivered-exposure": {
+      "logical_entity": "process-event",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "data-generation"
+    },
+    "ascertainment-context": {
+      "logical_entity": "process-event",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "criterion": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "endpoint-rule": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "candidates": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "constraints": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "objective-rule": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "equivalence-margin": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "policy-plan": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "hypothesis-set": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "protocol-model": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "decision-cost": {
+      "logical_entity": "analysis-contract",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "reporting"
+    },
+    "derived-endpoint": {
+      "logical_entity": "derived-result",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "computation"
+    },
+    "cell-exposure": {
+      "logical_entity": "derived-result",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "computation"
+    },
+    "product-mass-change": {
+      "logical_entity": "derived-result",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "computation"
+    },
+    "conditional-distribution": {
+      "logical_entity": "derived-result",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "computation"
+    },
+    "independent-reference": {
+      "logical_entity": "provenance-reference",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "transform-lineage": {
+      "logical_entity": "provenance-reference",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "external-record": {
+      "logical_entity": "provenance-reference",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "external-acquisition"
+    },
+    "reference-artifact": {
+      "logical_entity": "provenance-reference",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    },
+    "feature-lineage": {
+      "logical_entity": "provenance-reference",
+      "disposition": "baseline-or-unresolved-logical-role",
+      "proposal_id": null,
+      "burden_kind": "linkage"
+    }
+  },
+  "reporting_semantic_bindings": [
+    {
+      "proposal_id": "MIAYBE-P001",
+      "registry_role": "unit-id",
+      "logical_entity": "experimental-unit",
+      "semantic_contract": "study namespace + ID, controlled unit type and explicit independence grain",
+      "validation_and_limits": "validate unique namespace+ID and sample/observation unit links; independence declaration needs human assessment"
+    },
+    {
+      "proposal_id": "MIAYBE-P002",
+      "registry_role": "measurement-unit",
+      "logical_entity": "observation",
+      "semantic_contract": "quantity-definition ID, analyte and basis, compatible unit code with original + canonical value/unit",
+      "validation_and_limits": "explicit source mapping; validate quantity/analyte/basis and allowed conversion; unknown unit is unresolved"
+    },
+    {
+      "proposal_id": "MIAYBE-P003",
+      "registry_role": "sample-time",
+      "logical_entity": "observation",
+      "semantic_contract": "actual collection elapsed time with clock ID (or offset-aware timestamp with documented alignment)",
+      "validation_and_limits": "validate clock linkage and time-unit transform; scheduled time is not collection time"
+    },
+    {
+      "proposal_id": "MIAYBE-P004",
+      "registry_role": "time-origin",
+      "logical_entity": "clock",
+      "semantic_contract": "controlled event identity + scope; optional absolute anchor; same declared event needed to align elapsed clocks",
+      "validation_and_limits": "validate event type/scope; verify actual anchor when needed; no fictitious timestamps"
+    },
+    {
+      "proposal_id": "MIAYBE-P005",
+      "registry_role": "comparison-group",
+      "logical_entity": "comparison-design",
+      "semantic_contract": "namespaced contrast/group plus factor definition, typed level/basis and assignment or observed membership",
+      "validation_and_limits": "group label is study-local; compare explicit factor/level context, not group labels; does not imply causal design"
+    },
+    {
+      "proposal_id": "MIAYBE-P006",
+      "registry_role": "method-id",
+      "logical_entity": "method",
+      "semantic_contract": "namespaced resolvable procedure ID/revision; retained on observation",
+      "validation_and_limits": "require reference/link; shared method label is not assay equivalence or calibration"
+    },
+    {
+      "proposal_id": "MIAYBE-P007",
+      "registry_role": "release-time",
+      "logical_entity": "observation",
+      "semantic_contract": "actual exact-version availability clock, separate from collection",
+      "validation_and_limits": "check order on compatible clock; unresolved time excluded from prospective use"
+    },
+    {
+      "proposal_id": "MIAYBE-P008",
+      "registry_role": "clone-id",
+      "logical_entity": "experimental-unit",
+      "semantic_contract": "namespaced clone accession and typed source/lineage link",
+      "validation_and_limits": "reference must resolve; host name/label not clone identity; mixture extensions unresolved"
+    },
+    {
+      "proposal_id": "MIAYBE-P009",
+      "registry_role": "recipe-id",
+      "logical_entity": "material-use",
+      "semantic_contract": "versioned recipe ID, actual use and linked formulation definition or accessible composition when required",
+      "validation_and_limits": "reference must resolve; identity alone does not establish composition or delivered exposure"
+    },
+    {
+      "proposal_id": "MIAYBE-P010",
+      "registry_role": "material-lot-id",
+      "logical_entity": "material-use",
+      "semantic_contract": "typed material lot reference tied to actual use and material",
+      "validation_and_limits": "reference must resolve; vendor/product/date alone not lot equivalence"
+    },
+    {
+      "proposal_id": "MIAYBE-P011",
+      "registry_role": "culture-mode",
+      "logical_entity": "culture-phase",
+      "semantic_contract": "controlled culture mode plus unit/phase identity; actual phase",
+      "validation_and_limits": "validate controlled code; other needs local defined meaning; transitions need separate phase records"
+    }
+  ],
+  "baseline_contract": {
+    "needed_when_applicable": [
+      "resolvable study/unit/sample or qualified observation target",
+      "quantity/analyte/basis and original value/status; explicit versioned mapping to quantity definition",
+      "original and canonical unit/value where compatible, transform provenance; no automatic mass\u2013molar or viable\u2013total conversion",
+      "actual collection/event time and clock when temporal; availability time for prospective analyses",
+      "method and context where needed to interpret comparability; applicable design/contrast, factor/level, actual/assigned exposure and population/constraints",
+      "source lineage and missingness/uncertainty, relevant observations and alternative-route dependencies"
+    ],
+    "not_required_universally": "The 50 non-plotted roles and five deferred field proxies are not newly mandated fields. A route may need additional observations, design, analysis or external records not specified in this lean profile; absence can make the route unsupported. Demonstration of an observation mapping does not establish complete SQI coverage."
+  },
+  "controlled_values": {
+    "experimental_unit_type": {
+      "vessel": "Physical culture vessel; independence must be declared",
+      "well": "Physical culture well; independence must be declared",
+      "run": "Explicit experimental run; independence must be declared"
+    },
+    "clock_origin_event": {
+      "production-inoculation": "Actual introduction into the production culture, not passaging, thawing or seed start",
+      "feed-start": "Actual start of feeding, distinct from inoculation"
+    },
+    "culture_mode": {
+      "batch": "Cultivation with no ongoing feed/withdrawal regimen",
+      "fed-batch": "Cultivation with planned additions without continuous replacement of culture liquid",
+      "perfusion": "Culture with liquid exchange and retained cells per defined process",
+      "continuous": "Continuous culture with addition and withdrawal under declared mode",
+      "other": "Requires explicit local definition and review"
+    },
+    "factor_definition": {
+      "feed-start-time": {
+        "definition": "Elapsed planned/actual feed start relative to declared origin; status of assignment or observation is required",
+        "unit": "h",
+        "allowed_time_origin": "production-inoculation"
+      }
+    },
+    "status": [
+      "provided",
+      "unknown",
+      "unavailable",
+      "withheld",
+      "not-applicable",
+      "censored"
+    ],
+    "acquisition_mode": [
+      "existing",
+      "automatic",
+      "derived",
+      "manual",
+      "external",
+      "new-measurement"
+    ],
+    "membership_basis": [
+      "assigned",
+      "observed"
+    ],
+    "time_unit_scale_to_hours": {
+      "s": "1/3600",
+      "min": "1/60",
+      "h": "1",
+      "d": "24"
+    }
+  },
+  "quantity_definitions": {
+    "vcd": {
+      "id": "vcd",
+      "definition": "Number of viable cells per culture liquid volume",
+      "analyte": "viable-cells",
+      "basis": "viable-count-per-culture-volume",
+      "canonical_unit": "cells/mL",
+      "unit_scale_to_canonical": {
+        "cells/mL": "1",
+        "cells/L": "1/1000"
+      },
+      "type": "number",
+      "authority": "proposal-local controlled term; external equivalence pending review"
+    },
+    "total-cell-density": {
+      "id": "total-cell-density",
+      "definition": "Total cells per culture liquid volume",
+      "analyte": "total-cells",
+      "basis": "total-count-per-culture-volume",
+      "canonical_unit": "cells/mL",
+      "unit_scale_to_canonical": {
+        "cells/mL": "1",
+        "cells/L": "1/1000"
+      },
+      "type": "number",
+      "authority": "proposal-local controlled term; external equivalence pending review"
+    },
+    "viability-fraction": {
+      "id": "viability-fraction",
+      "definition": "Viable cells divided by total cells in the declared counted population",
+      "analyte": "viable-cells",
+      "basis": "viable-over-total-count",
+      "canonical_unit": "1",
+      "unit_scale_to_canonical": {
+        "1": "1",
+        "%": "1/100"
+      },
+      "type": "number",
+      "authority": "proposal-local controlled term; external equivalence pending review"
+    },
+    "glucose-mass-concentration": {
+      "id": "glucose-mass-concentration",
+      "definition": "Glucose mass per culture liquid volume",
+      "analyte": "glucose",
+      "basis": "mass-per-culture-volume",
+      "canonical_unit": "g/L",
+      "unit_scale_to_canonical": {
+        "g/L": "1",
+        "mg/L": "1/1000"
+      },
+      "type": "number",
+      "authority": "proposal-local controlled term; external equivalence pending review"
+    },
+    "lactate-mass-concentration": {
+      "id": "lactate-mass-concentration",
+      "definition": "Lactate mass per culture liquid volume",
+      "analyte": "lactate",
+      "basis": "mass-per-culture-volume",
+      "canonical_unit": "g/L",
+      "unit_scale_to_canonical": {
+        "g/L": "1",
+        "mg/L": "1/1000"
+      },
+      "type": "number",
+      "authority": "proposal-local controlled term; external equivalence pending review"
+    },
+    "product-mass-concentration": {
+      "id": "product-mass-concentration",
+      "definition": "Declared product mass per culture liquid volume; target identity must additionally be explicit",
+      "analyte": "declared-product",
+      "basis": "mass-per-culture-volume",
+      "canonical_unit": "g/L",
+      "unit_scale_to_canonical": {
+        "g/L": "1",
+        "mg/L": "1/1000"
+      },
+      "type": "number",
+      "authority": "proposal-local controlled term; external equivalence pending review"
+    }
+  },
+  "harmonization_admission": {
+    "example_scope": "Representative authored cross-source observation transport for numerical observations, matched local aliases, elapsed clocks and declared factor levels; no biological tests or evidence of method equivalence.",
+    "requirements": [
+      "Explicit reviewed source quantity mapping to controlled identifier and exact basis/analyte.",
+      "Valid compatible unit scale with preserved raw representation and transform.",
+      "Valid study/unit/sample/clock/method references and known observed sample time if used temporally.",
+      "Explicit comparison factor/levels and meaning if group membership needed; group tokens alone not comparable.",
+      "Actual method/recipe/clone/lot and phase link if required; versioned source and provenance retained."
+    ],
+    "scope_limit": "Only demonstration-level semantic conformance for supplied example representation; scientific route must separately meet design, measurement compatibility, complete dependency and evidence qualification requirements. No portfolio receives verified coverage from this example."
+  },
+  "terroir_feedback_contract": {
+    "review_columns": [
+      "registry_role",
+      "proposal_id",
+      "logical_entity",
+      "source_binding",
+      "CDM_path",
+      "semantic_mapping_status",
+      "grain_and_links",
+      "unit_basis_conversion",
+      "time_scope",
+      "provenance_and_missingness",
+      "evidence_scope",
+      "gap_class",
+      "acquisition_path",
+      "affected_sqi",
+      "remediation"
+    ],
+    "mapping_status": [
+      "exact",
+      "transformable",
+      "partial/lossy",
+      "unsupported",
+      "ambiguous",
+      "untested"
+    ],
+    "gap_class": [
+      "source-reporting",
+      "semantic-mapping",
+      "representation",
+      "transformation",
+      "access-query",
+      "scientific-adequacy",
+      "unresolved"
+    ],
+    "boundary": "#38 can return design mapping and scoped round-trip outcomes; #37 revises proposal as needed. No verified claim from unexecuted mapping."
+  }
+}

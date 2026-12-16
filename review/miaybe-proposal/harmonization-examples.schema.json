@@ -1,0 +1,634 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "illustrative-not-experimental"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "independence_definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "independence_definition",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "clock": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin_event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "origin_event",
+              "scope",
+              "unit_ref",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "sample": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "collection_time": {
+                "type": "object",
+                "properties": {
+                  "clock_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "clock_ref",
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "unit_ref",
+              "collection_time",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "methods": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "namespace": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "namespace",
+                "revision",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "contrast": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "group": {
+                "type": "string",
+                "minLength": 1
+              },
+              "factor_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "level": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clock_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "unit_ref",
+              "group",
+              "factor_id",
+              "level",
+              "unit",
+              "basis",
+              "clock_ref",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entity_type": {
+                  "enum": [
+                    "clone",
+                    "recipe",
+                    "material-lot"
+                  ]
+                },
+                "namespace": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "external_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "entity_type",
+                "namespace",
+                "external_id",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "clone_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "material_use": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recipe_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lot_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "material": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "unit_ref",
+              "recipe_ref",
+              "lot_ref",
+              "material",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "culture_phase": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "local_definition": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "unit_ref",
+              "mode",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "mappings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "local_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quantity_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "analyte": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mapping_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mapping_provenance": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "local_name",
+                "quantity_id",
+                "analyte",
+                "basis",
+                "source_unit",
+                "mapping_revision",
+                "mapping_provenance"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sample_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "local_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quantity_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "analyte": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "method_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "provided",
+                    "unknown",
+                    "unavailable",
+                    "withheld",
+                    "not-applicable",
+                    "censored"
+                  ]
+                },
+                "value": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "censor_limit": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "qualifier": {
+                      "enum": [
+                        "<",
+                        "<=",
+                        ">",
+                        ">="
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "qualifier"
+                  ],
+                  "additionalProperties": false
+                },
+                "release_time": {
+                  "type": "object",
+                  "properties": {
+                    "clock_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "clock_ref",
+                    "value",
+                    "unit"
+                  ],
+                  "additionalProperties": false
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mode": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "mode"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "sample_ref",
+                "local_name",
+                "quantity_id",
+                "analyte",
+                "basis",
+                "unit",
+                "method_ref",
+                "status",
+                "release_time",
+                "provenance"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "provided"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "value"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "reason"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "censor_limit"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "else": {
+                    "required": [
+                      "reason"
+                    ],
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "censored"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "censor_limit"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "censor_limit"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "study_id",
+          "unit",
+          "clock",
+          "sample",
+          "methods",
+          "contrast",
+          "references",
+          "clone_ref",
+          "material_use",
+          "culture_phase",
+          "mappings",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expected_equivalent_quantities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_normalized_collection_hours": {
+      "type": "number"
+    },
+    "expected_normalized_release_hours": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "expected_group_factor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_group_level": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "description",
+    "sources",
+    "expected_equivalent_quantities",
+    "expected_normalized_collection_hours",
+    "expected_normalized_release_hours",
+    "expected_group_factor",
+    "expected_group_level"
+  ],
+  "additionalProperties": false
+}

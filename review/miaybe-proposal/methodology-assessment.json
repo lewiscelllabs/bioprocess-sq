@@ -1,0 +1,6729 @@
+{
+  "conceptual_roles": 66,
+  "concrete_bindings": 11,
+  "denominators": {
+    "admitted_verified_complete_routes": 0,
+    "catalog_sq": 221,
+    "catalog_sqi": 286,
+    "priority_eligible_sqi": 285,
+    "verified_coverage": null
+  },
+  "descriptive_knees_on_accepted_curves": {
+    "field-count": {
+      "balanced/0": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.049845041322
+            },
+            {
+              "budget": 2,
+              "gain": 0.169421487603
+            },
+            {
+              "budget": 3,
+              "gain": 0.11208677686
+            },
+            {
+              "budget": 4,
+              "gain": 0.121900826446
+            },
+            {
+              "budget": 5,
+              "gain": 0.191201790634
+            },
+            {
+              "budget": 6,
+              "gain": 0.058023415978
+            },
+            {
+              "budget": 7,
+              "gain": 0.092716942149
+            },
+            {
+              "budget": 8,
+              "gain": 0.021005509642
+            },
+            {
+              "budget": 9,
+              "gain": 0.047520661157
+            },
+            {
+              "budget": 10,
+              "gain": 0.047692837466
+            },
+            {
+              "budget": 11,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 12,
+              "gain": 0.004562672176
+            },
+            {
+              "budget": 13,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 14,
+              "gain": 0.009383608815
+            },
+            {
+              "budget": 15,
+              "gain": 0.005509641873
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.819042699725,
+              "weighted_fractional": 0.784105257117
+            }
+          ],
+          "maximum_normalized_distance": 0.26666559475
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.668302341598,
+          "weighted_fractional": 0.605529729109
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.039471418733
+            },
+            {
+              "budget": 2,
+              "gain": 0.15414084022
+            },
+            {
+              "budget": 3,
+              "gain": 0.102330119376
+            },
+            {
+              "budget": 4,
+              "gain": 0.109288911846
+            },
+            {
+              "budget": 5,
+              "gain": 0.176452020202
+            },
+            {
+              "budget": 6,
+              "gain": 0.083146808999
+            },
+            {
+              "budget": 7,
+              "gain": 0.095428719008
+            },
+            {
+              "budget": 8,
+              "gain": 0.038538797062
+            },
+            {
+              "budget": 9,
+              "gain": 0.062772612489
+            },
+            {
+              "budget": 10,
+              "gain": 0.047692837466
+            },
+            {
+              "budget": 11,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 12,
+              "gain": 0.006714876033
+            },
+            {
+              "budget": 13,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 14,
+              "gain": 0.009383608815
+            },
+            {
+              "budget": 15,
+              "gain": 0.005509641873
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.819042699725,
+              "weighted_fractional": 0.784105257117
+            }
+          ],
+          "maximum_normalized_distance": 0.24135758681
+        }
+      },
+      "balanced/2.5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.051327257002
+            },
+            {
+              "budget": 2,
+              "gain": 0.160035925753
+            },
+            {
+              "budget": 3,
+              "gain": 0.103253276562
+            },
+            {
+              "budget": 4,
+              "gain": 0.119486394784
+            },
+            {
+              "budget": 5,
+              "gain": 0.180360588118
+            },
+            {
+              "budget": 6,
+              "gain": 0.058479143104
+            },
+            {
+              "budget": 7,
+              "gain": 0.098097265651
+            },
+            {
+              "budget": 8,
+              "gain": 0.035526578405
+            },
+            {
+              "budget": 9,
+              "gain": 0.042046437363
+            },
+            {
+              "budget": 10,
+              "gain": 0.058146497239
+            },
+            {
+              "budget": 11,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 12,
+              "gain": 0.014337036791
+            },
+            {
+              "budget": 13,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 14,
+              "gain": 0.011908721975
+            },
+            {
+              "budget": 15,
+              "gain": 0.004923158805
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.79412547402,
+              "weighted_fractional": 0.760029272836
+            }
+          ],
+          "maximum_normalized_distance": 0.248732177984
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.637549065265,
+          "weighted_fractional": 0.582163528707
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.04264519992
+            },
+            {
+              "budget": 2,
+              "gain": 0.146563768212
+            },
+            {
+              "budget": 3,
+              "gain": 0.094604484066
+            },
+            {
+              "budget": 4,
+              "gain": 0.108076641607
+            },
+            {
+              "budget": 5,
+              "gain": 0.167187811855
+            },
+            {
+              "budget": 6,
+              "gain": 0.079003392988
+            },
+            {
+              "budget": 7,
+              "gain": 0.098862351141
+            },
+            {
+              "budget": 8,
+              "gain": 0.050628700685
+            },
+            {
+              "budget": 9,
+              "gain": 0.055718182423
+            },
+            {
+              "budget": 10,
+              "gain": 0.058146497239
+            },
+            {
+              "budget": 11,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 12,
+              "gain": 0.017996141308
+            },
+            {
+              "budget": 13,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 14,
+              "gain": 0.011908721975
+            },
+            {
+              "budget": 15,
+              "gain": 0.004923158805
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.79412547402,
+              "weighted_fractional": 0.760029272836
+            }
+          ],
+          "maximum_normalized_distance": 0.224962484248
+        }
+      },
+      "balanced/5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.052260652716
+            },
+            {
+              "budget": 2,
+              "gain": 0.154125555676
+            },
+            {
+              "budget": 3,
+              "gain": 0.097690556218
+            },
+            {
+              "budget": 4,
+              "gain": 0.117965954679
+            },
+            {
+              "budget": 5,
+              "gain": 0.173533557411
+            },
+            {
+              "budget": 6,
+              "gain": 0.058766128158
+            },
+            {
+              "budget": 7,
+              "gain": 0.101485416893
+            },
+            {
+              "budget": 8,
+              "gain": 0.044670931367
+            },
+            {
+              "budget": 9,
+              "gain": 0.038599154288
+            },
+            {
+              "budget": 10,
+              "gain": 0.064729480646
+            },
+            {
+              "budget": 11,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 12,
+              "gain": 0.020492247642
+            },
+            {
+              "budget": 13,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 14,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 15,
+              "gain": 0.004553832809
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77843434891,
+              "weighted_fractional": 0.744867902707
+            }
+          ],
+          "maximum_normalized_distance": 0.237453293259
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.61818280386,
+          "weighted_fractional": 0.567449130796
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.04464382522
+            },
+            {
+              "budget": 2,
+              "gain": 0.141792258484
+            },
+            {
+              "budget": 3,
+              "gain": 0.089739419567
+            },
+            {
+              "budget": 4,
+              "gain": 0.107313238643
+            },
+            {
+              "budget": 5,
+              "gain": 0.161353861723
+            },
+            {
+              "budget": 6,
+              "gain": 0.076394159529
+            },
+            {
+              "budget": 7,
+              "gain": 0.101024612382
+            },
+            {
+              "budget": 8,
+              "gain": 0.058242075969
+            },
+            {
+              "budget": 9,
+              "gain": 0.051275796017
+            },
+            {
+              "budget": 10,
+              "gain": 0.064729480646
+            },
+            {
+              "budget": 11,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 12,
+              "gain": 0.025100292746
+            },
+            {
+              "budget": 13,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 14,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 15,
+              "gain": 0.004553832809
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77843434891,
+              "weighted_fractional": 0.744867902707
+            }
+          ],
+          "maximum_normalized_distance": 0.21462241706
+        }
+      },
+      "commercial/0": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.052925989673
+            },
+            {
+              "budget": 2,
+              "gain": 0.165877796902
+            },
+            {
+              "budget": 3,
+              "gain": 0.108003442341
+            },
+            {
+              "budget": 4,
+              "gain": 0.134789156627
+            },
+            {
+              "budget": 5,
+              "gain": 0.185240963855
+            },
+            {
+              "budget": 6,
+              "gain": 0.056260757315
+            },
+            {
+              "budget": 7,
+              "gain": 0.096708261618
+            },
+            {
+              "budget": 8,
+              "gain": 0.019578313253
+            },
+            {
+              "budget": 9,
+              "gain": 0.046471600688
+            },
+            {
+              "budget": 10,
+              "gain": 0.044965576592
+            },
+            {
+              "budget": 11,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 12,
+              "gain": 0.001290877797
+            },
+            {
+              "budget": 13,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 14,
+              "gain": 0.008820998279
+            },
+            {
+              "budget": 15,
+              "gain": 0.005163511188
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.826807228916,
+              "weighted_fractional": 0.792482429719
+            }
+          ],
+          "maximum_normalized_distance": 0.271883339132
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.673838209983,
+          "weighted_fractional": 0.61011008319
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.041550129088
+            },
+            {
+              "budget": 2,
+              "gain": 0.150441049914
+            },
+            {
+              "budget": 3,
+              "gain": 0.098823866896
+            },
+            {
+              "budget": 4,
+              "gain": 0.120966006885
+            },
+            {
+              "budget": 5,
+              "gain": 0.171328169822
+            },
+            {
+              "budget": 6,
+              "gain": 0.082920969593
+            },
+            {
+              "budget": 7,
+              "gain": 0.099451376936
+            },
+            {
+              "budget": 8,
+              "gain": 0.037426491681
+            },
+            {
+              "budget": 9,
+              "gain": 0.060850545037
+            },
+            {
+              "budget": 10,
+              "gain": 0.044965576592
+            },
+            {
+              "budget": 11,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 12,
+              "gain": 0.003388554217
+            },
+            {
+              "budget": 13,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 14,
+              "gain": 0.008820998279
+            },
+            {
+              "budget": 15,
+              "gain": 0.005163511188
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.826807228916,
+              "weighted_fractional": 0.792482429719
+            }
+          ],
+          "maximum_normalized_distance": 0.246938508975
+        }
+      },
+      "commercial/2.5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.051625105071
+            },
+            {
+              "budget": 2,
+              "gain": 0.158797982628
+            },
+            {
+              "budget": 3,
+              "gain": 0.101849257495
+            },
+            {
+              "budget": 4,
+              "gain": 0.121917904175
+            },
+            {
+              "budget": 5,
+              "gain": 0.178761557859
+            },
+            {
+              "budget": 6,
+              "gain": 0.0581745587
+            },
+            {
+              "budget": 7,
+              "gain": 0.09922247128
+            },
+            {
+              "budget": 8,
+              "gain": 0.035864387784
+            },
+            {
+              "budget": 9,
+              "gain": 0.041468198375
+            },
+            {
+              "budget": 10,
+              "gain": 0.058524796862
+            },
+            {
+              "budget": 11,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 12,
+              "gain": 0.014149621743
+            },
+            {
+              "budget": 13,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 14,
+              "gain": 0.012048192771
+            },
+            {
+              "budget": 15,
+              "gain": 0.004763239003
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.794235079854,
+              "weighted_fractional": 0.760442934529
+            }
+          ],
+          "maximum_normalized_distance": 0.248689353457
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.636838049874,
+          "weighted_fractional": 0.581652190156
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.042816615298
+            },
+            {
+              "budget": 2,
+              "gain": 0.145243765761
+            },
+            {
+              "budget": 3,
+              "gain": 0.093536938451
+            },
+            {
+              "budget": 4,
+              "gain": 0.110202437658
+            },
+            {
+              "budget": 5,
+              "gain": 0.165966190343
+            },
+            {
+              "budget": 6,
+              "gain": 0.078832772952
+            },
+            {
+              "budget": 7,
+              "gain": 0.099957971421
+            },
+            {
+              "budget": 8,
+              "gain": 0.050755346969
+            },
+            {
+              "budget": 9,
+              "gain": 0.05480059774
+            },
+            {
+              "budget": 10,
+              "gain": 0.058524796862
+            },
+            {
+              "budget": 11,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 12,
+              "gain": 0.017967217708
+            },
+            {
+              "budget": 13,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 14,
+              "gain": 0.012048192771
+            },
+            {
+              "budget": 15,
+              "gain": 0.004763239003
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.794235079854,
+              "weighted_fractional": 0.760442934529
+            }
+          ],
+          "maximum_normalized_distance": 0.225168944966
+        }
+      },
+      "commercial/5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.050997091816
+            },
+            {
+              "budget": 2,
+              "gain": 0.155380141255
+            },
+            {
+              "budget": 3,
+              "gain": 0.098878271708
+            },
+            {
+              "budget": 4,
+              "gain": 0.115704196095
+            },
+            {
+              "budget": 5,
+              "gain": 0.175633568758
+            },
+            {
+              "budget": 6,
+              "gain": 0.059098462817
+            },
+            {
+              "budget": 7,
+              "gain": 0.100436227669
+            },
+            {
+              "budget": 8,
+              "gain": 0.043726630661
+            },
+            {
+              "budget": 9,
+              "gain": 0.039052762775
+            },
+            {
+              "budget": 10,
+              "gain": 0.065070627337
+            },
+            {
+              "budget": 11,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 12,
+              "gain": 0.020357291234
+            },
+            {
+              "budget": 13,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 14,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 15,
+              "gain": 0.004570004155
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.778510594101,
+              "weighted_fractional": 0.744975592023
+            }
+          ],
+          "maximum_normalized_distance": 0.237545151575
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.618975903614,
+          "weighted_fractional": 0.567913896967
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.043428022435
+            },
+            {
+              "budget": 2,
+              "gain": 0.142734732032
+            },
+            {
+              "budget": 3,
+              "gain": 0.090984628168
+            },
+            {
+              "budget": 4,
+              "gain": 0.105006231824
+            },
+            {
+              "budget": 5,
+              "gain": 0.163377648525
+            },
+            {
+              "budget": 6,
+              "gain": 0.076859160781
+            },
+            {
+              "budget": 7,
+              "gain": 0.100202534275
+            },
+            {
+              "budget": 8,
+              "gain": 0.057189966764
+            },
+            {
+              "budget": 9,
+              "gain": 0.051879933527
+            },
+            {
+              "budget": 10,
+              "gain": 0.065070627337
+            },
+            {
+              "budget": 11,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 12,
+              "gain": 0.025005193187
+            },
+            {
+              "budget": 13,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 14,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 15,
+              "gain": 0.004570004155
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.778510594101,
+              "weighted_fractional": 0.744975592023
+            }
+          ],
+          "maximum_normalized_distance": 0.214681290827
+        }
+      },
+      "scientific/0": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.048734700008
+            },
+            {
+              "budget": 2,
+              "gain": 0.171660283848
+            },
+            {
+              "budget": 3,
+              "gain": 0.113914545318
+            },
+            {
+              "budget": 4,
+              "gain": 0.113989637306
+            },
+            {
+              "budget": 5,
+              "gain": 0.193436960276
+            },
+            {
+              "budget": 6,
+              "gain": 0.059397762259
+            },
+            {
+              "budget": 7,
+              "gain": 0.090560937148
+            },
+            {
+              "budget": 8,
+              "gain": 0.021776676429
+            },
+            {
+              "budget": 9,
+              "gain": 0.048058872118
+            },
+            {
+              "budget": 10,
+              "gain": 0.049410527897
+            },
+            {
+              "budget": 11,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 12,
+              "gain": 0.006908462867
+            },
+            {
+              "budget": 13,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 14,
+              "gain": 0.009761958399
+            },
+            {
+              "budget": 15,
+              "gain": 0.005706991064
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.813922054517,
+              "weighted_fractional": 0.778960476584
+            }
+          ],
+          "maximum_normalized_distance": 0.263179512518
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.66396335511,
+          "weighted_fractional": 0.601906084954
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.038878876624
+            },
+            {
+              "budget": 2,
+              "gain": 0.156566794323
+            },
+            {
+              "budget": 3,
+              "gain": 0.103902280293
+            },
+            {
+              "budget": 4,
+              "gain": 0.101974919276
+            },
+            {
+              "budget": 5,
+              "gain": 0.178355986083
+            },
+            {
+              "budget": 6,
+              "gain": 0.083790142925
+            },
+            {
+              "budget": 7,
+              "gain": 0.093264248705
+            },
+            {
+              "budget": 8,
+              "gain": 0.039004029937
+            },
+            {
+              "budget": 9,
+              "gain": 0.063652974894
+            },
+            {
+              "budget": 10,
+              "gain": 0.049410527897
+            },
+            {
+              "budget": 11,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 12,
+              "gain": 0.009048584516
+            },
+            {
+              "budget": 13,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 14,
+              "gain": 0.009761958399
+            },
+            {
+              "budget": 15,
+              "gain": 0.005706991064
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.813922054517,
+              "weighted_fractional": 0.778960476584
+            }
+          ],
+          "maximum_normalized_distance": 0.237895960394
+        }
+      },
+      "scientific/2.5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.051425629143
+            },
+            {
+              "budget": 2,
+              "gain": 0.16129239879
+            },
+            {
+              "budget": 3,
+              "gain": 0.104074145588
+            },
+            {
+              "budget": 4,
+              "gain": 0.116850099762
+            },
+            {
+              "budget": 5,
+              "gain": 0.1809229581
+            },
+            {
+              "budget": 6,
+              "gain": 0.058795134196
+            },
+            {
+              "budget": 7,
+              "gain": 0.097251721697
+            },
+            {
+              "budget": 8,
+              "gain": 0.035399369248
+            },
+            {
+              "budget": 9,
+              "gain": 0.042479243097
+            },
+            {
+              "budget": 10,
+              "gain": 0.058119328056
+            },
+            {
+              "budget": 11,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 12,
+              "gain": 0.01477119135
+            },
+            {
+              "budget": 13,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 14,
+              "gain": 0.011907060565
+            },
+            {
+              "budget": 15,
+              "gain": 0.005052455429
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.793203321104,
+              "weighted_fractional": 0.75910729227
+            }
+          ],
+          "maximum_normalized_distance": 0.248140420472
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.637156465212,
+          "weighted_fractional": 0.581820814829
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.042817146167
+            },
+            {
+              "budget": 2,
+              "gain": 0.147953272833
+            },
+            {
+              "budget": 3,
+              "gain": 0.095224303276
+            },
+            {
+              "budget": 4,
+              "gain": 0.105667117204
+            },
+            {
+              "budget": 5,
+              "gain": 0.16756774152
+            },
+            {
+              "budget": 6,
+              "gain": 0.079246315247
+            },
+            {
+              "budget": 7,
+              "gain": 0.098040162193
+            },
+            {
+              "budget": 8,
+              "gain": 0.050540644912
+            },
+            {
+              "budget": 9,
+              "gain": 0.056301087726
+            },
+            {
+              "budget": 10,
+              "gain": 0.058119328056
+            },
+            {
+              "budget": 11,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 12,
+              "gain": 0.018295037652
+            },
+            {
+              "budget": 13,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 14,
+              "gain": 0.011907060565
+            },
+            {
+              "budget": 15,
+              "gain": 0.005052455429
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.793203321104,
+              "weighted_fractional": 0.75910729227
+            }
+          ],
+          "maximum_normalized_distance": 0.224352258319
+        }
+      },
+      "scientific/5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.053443712339
+            },
+            {
+              "budget": 2,
+              "gain": 0.153516922904
+            },
+            {
+              "budget": 3,
+              "gain": 0.096694261418
+            },
+            {
+              "budget": 4,
+              "gain": 0.118995325787
+            },
+            {
+              "budget": 5,
+              "gain": 0.17153798502
+            },
+            {
+              "budget": 6,
+              "gain": 0.058343188602
+            },
+            {
+              "budget": 7,
+              "gain": 0.10226952751
+            },
+            {
+              "budget": 8,
+              "gain": 0.045615813482
+            },
+            {
+              "budget": 9,
+              "gain": 0.038294756997
+            },
+            {
+              "budget": 10,
+              "gain": 0.064650560342
+            },
+            {
+              "budget": 11,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 12,
+              "gain": 0.020667905615
+            },
+            {
+              "budget": 13,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 14,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 15,
+              "gain": 0.004561581348
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77766514614,
+              "weighted_fractional": 0.744218242571
+            }
+          ],
+          "maximum_normalized_distance": 0.236854384075
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.617052430028,
+          "weighted_fractional": 0.566757710574
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.045770681985
+            },
+            {
+              "budget": 2,
+              "gain": 0.141493495523
+            },
+            {
+              "budget": 3,
+              "gain": 0.088716187044
+            },
+            {
+              "budget": 4,
+              "gain": 0.108436109703
+            },
+            {
+              "budget": 5,
+              "gain": 0.15947701376
+            },
+            {
+              "budget": 6,
+              "gain": 0.075838636406
+            },
+            {
+              "budget": 7,
+              "gain": 0.10162189559
+            },
+            {
+              "budget": 8,
+              "gain": 0.059192618873
+            },
+            {
+              "budget": 9,
+              "gain": 0.050787482871
+            },
+            {
+              "budget": 10,
+              "gain": 0.064650560342
+            },
+            {
+              "budget": 11,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 12,
+              "gain": 0.025229486963
+            },
+            {
+              "budget": 13,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 14,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 15,
+              "gain": 0.004561581348
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77766514614,
+              "weighted_fractional": 0.744218242571
+            }
+          ],
+          "maximum_normalized_distance": 0.214159058809
+        }
+      },
+      "uniform": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.049773755656
+            },
+            {
+              "budget": 2,
+              "gain": 0.158371040724
+            },
+            {
+              "budget": 3,
+              "gain": 0.099547511312
+            },
+            {
+              "budget": 4,
+              "gain": 0.117647058824
+            },
+            {
+              "budget": 5,
+              "gain": 0.176470588235
+            },
+            {
+              "budget": 6,
+              "gain": 0.058823529412
+            },
+            {
+              "budget": 7,
+              "gain": 0.099547511312
+            },
+            {
+              "budget": 8,
+              "gain": 0.0407239819
+            },
+            {
+              "budget": 9,
+              "gain": 0.0407239819
+            },
+            {
+              "budget": 10,
+              "gain": 0.06334841629
+            },
+            {
+              "budget": 11,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 12,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 13,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 14,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 15,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.782805429864,
+              "weighted_fractional": 0.749245852187
+            }
+          ],
+          "maximum_normalized_distance": 0.240612724154
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 116,
+          "all_eligible_sq": 116,
+          "any_sq": 138,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "comparison-group",
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 150,
+          "weighted_any": 0.62443438914,
+          "weighted_fractional": 0.572021116139
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.04185520362
+            },
+            {
+              "budget": 2,
+              "gain": 0.14479638009
+            },
+            {
+              "budget": 3,
+              "gain": 0.092006033183
+            },
+            {
+              "budget": 4,
+              "gain": 0.106334841629
+            },
+            {
+              "budget": 5,
+              "gain": 0.164404223228
+            },
+            {
+              "budget": 6,
+              "gain": 0.077677224736
+            },
+            {
+              "budget": 7,
+              "gain": 0.099547511312
+            },
+            {
+              "budget": 8,
+              "gain": 0.05467571644
+            },
+            {
+              "budget": 9,
+              "gain": 0.053544494721
+            },
+            {
+              "budget": 10,
+              "gain": 0.06334841629
+            },
+            {
+              "budget": 11,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 12,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 13,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 14,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 15,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.782805429864,
+              "weighted_fractional": 0.749245852187
+            }
+          ],
+          "maximum_normalized_distance": 0.217552912909
+        }
+      }
+    },
+    "reporting-burden": {
+      "balanced/0": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.039772727273
+            },
+            {
+              "budget": 2,
+              "gain": 0.01007231405
+            },
+            {
+              "budget": 3,
+              "gain": 0.169421487603
+            },
+            {
+              "budget": 4,
+              "gain": 0.11208677686
+            },
+            {
+              "budget": 5,
+              "gain": 0.121900826446
+            },
+            {
+              "budget": 6,
+              "gain": 0.191201790634
+            },
+            {
+              "budget": 7,
+              "gain": 0.057937327824
+            },
+            {
+              "budget": 8,
+              "gain": 8.6088154e-05
+            },
+            {
+              "budget": 9,
+              "gain": 0.092716942149
+            },
+            {
+              "budget": 10,
+              "gain": 0.011880165289
+            },
+            {
+              "budget": 11,
+              "gain": 0.009125344353
+            },
+            {
+              "budget": 12,
+              "gain": 0.017389807163
+            },
+            {
+              "budget": 13,
+              "gain": 0.030130853994
+            },
+            {
+              "budget": 14,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 15,
+              "gain": 0.025051652893
+            },
+            {
+              "budget": 16,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 17,
+              "gain": 0.004562672176
+            },
+            {
+              "budget": 18,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 19,
+              "gain": 0.009383608815
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005509641873
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.819042699725,
+              "weighted_fractional": 0.784105257117
+            }
+          ],
+          "maximum_normalized_distance": 0.299330853664
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.477100550964,
+          "weighted_fractional": 0.429077708907
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.039772727273
+            },
+            {
+              "budget": 2,
+              "gain": -0.00030130854
+            },
+            {
+              "budget": 3,
+              "gain": 0.15414084022
+            },
+            {
+              "budget": 4,
+              "gain": 0.102330119376
+            },
+            {
+              "budget": 5,
+              "gain": 0.109288911846
+            },
+            {
+              "budget": 6,
+              "gain": 0.176452020202
+            },
+            {
+              "budget": 7,
+              "gain": 0.051423324151
+            },
+            {
+              "budget": 8,
+              "gain": 0.031723484848
+            },
+            {
+              "budget": 9,
+              "gain": 0.095428719008
+            },
+            {
+              "budget": 10,
+              "gain": 0.011880165289
+            },
+            {
+              "budget": 11,
+              "gain": 0.026658631772
+            },
+            {
+              "budget": 12,
+              "gain": 0.017389807163
+            },
+            {
+              "budget": 13,
+              "gain": 0.045382805326
+            },
+            {
+              "budget": 14,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 15,
+              "gain": 0.025051652893
+            },
+            {
+              "budget": 16,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 17,
+              "gain": 0.006714876033
+            },
+            {
+              "budget": 18,
+              "gain": 0.022641184573
+            },
+            {
+              "budget": 19,
+              "gain": 0.009383608815
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005509641873
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.819042699725,
+              "weighted_fractional": 0.784105257117
+            }
+          ],
+          "maximum_normalized_distance": 0.274022845724
+        }
+      },
+      "balanced/2.5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.034062936598
+            },
+            {
+              "budget": 2,
+              "gain": 0.017264320404
+            },
+            {
+              "budget": 3,
+              "gain": 0.160035925753
+            },
+            {
+              "budget": 4,
+              "gain": 0.103253276562
+            },
+            {
+              "budget": 5,
+              "gain": 0.119486394784
+            },
+            {
+              "budget": 6,
+              "gain": 0.180360588118
+            },
+            {
+              "budget": 7,
+              "gain": 0.064566562438
+            },
+            {
+              "budget": 8,
+              "gain": 0.00984631761
+            },
+            {
+              "budget": 9,
+              "gain": 0.082163528707
+            },
+            {
+              "budget": 10,
+              "gain": 0.011908721975
+            },
+            {
+              "budget": 11,
+              "gain": 0.02361785643
+            },
+            {
+              "budget": 12,
+              "gain": 0.014769476415
+            },
+            {
+              "budget": 13,
+              "gain": 0.027276960947
+            },
+            {
+              "budget": 14,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 15,
+              "gain": 0.038653449538
+            },
+            {
+              "budget": 16,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 17,
+              "gain": 0.014337036791
+            },
+            {
+              "budget": 18,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 19,
+              "gain": 0.011908721975
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004923158805
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.79412547402,
+              "weighted_fractional": 0.760029272836
+            }
+          ],
+          "maximum_normalized_distance": 0.281397436898
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.457188477147,
+          "weighted_fractional": 0.414975716852
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.034062936598
+            },
+            {
+              "budget": 2,
+              "gain": 0.008582263322
+            },
+            {
+              "budget": 3,
+              "gain": 0.146563768212
+            },
+            {
+              "budget": 4,
+              "gain": 0.094604484066
+            },
+            {
+              "budget": 5,
+              "gain": 0.108076641607
+            },
+            {
+              "budget": 6,
+              "gain": 0.167187811855
+            },
+            {
+              "budget": 7,
+              "gain": 0.054431951744
+            },
+            {
+              "budget": 8,
+              "gain": 0.00984631761
+            },
+            {
+              "budget": 9,
+              "gain": 0.113587474774
+            },
+            {
+              "budget": 10,
+              "gain": 0.011908721975
+            },
+            {
+              "budget": 11,
+              "gain": 0.038719978711
+            },
+            {
+              "budget": 12,
+              "gain": 0.014769476415
+            },
+            {
+              "budget": 13,
+              "gain": 0.040948706008
+            },
+            {
+              "budget": 14,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 15,
+              "gain": 0.038653449538
+            },
+            {
+              "budget": 16,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 17,
+              "gain": 0.017996141308
+            },
+            {
+              "budget": 18,
+              "gain": 0.019493047701
+            },
+            {
+              "budget": 19,
+              "gain": 0.011908721975
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004923158805
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.79412547402,
+              "weighted_fractional": 0.760029272836
+            }
+          ],
+          "maximum_normalized_distance": 0.257627743161
+        }
+      },
+      "balanced/5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.030467309986
+            },
+            {
+              "budget": 2,
+              "gain": 0.02179334273
+            },
+            {
+              "budget": 3,
+              "gain": 0.154125555676
+            },
+            {
+              "budget": 4,
+              "gain": 0.097690556218
+            },
+            {
+              "budget": 5,
+              "gain": 0.117965954679
+            },
+            {
+              "budget": 6,
+              "gain": 0.173533557411
+            },
+            {
+              "budget": 7,
+              "gain": 0.068741190502
+            },
+            {
+              "budget": 8,
+              "gain": 0.008565542665
+            },
+            {
+              "budget": 9,
+              "gain": 0.082944811883
+            },
+            {
+              "budget": 10,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 11,
+              "gain": 0.031172069825
+            },
+            {
+              "budget": 12,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 13,
+              "gain": 0.025100292746
+            },
+            {
+              "budget": 14,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 15,
+              "gain": 0.047218909249
+            },
+            {
+              "budget": 16,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 17,
+              "gain": 0.020492247642
+            },
+            {
+              "budget": 18,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 19,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004553832809
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77843434891,
+              "weighted_fractional": 0.744867902707
+            }
+          ],
+          "maximum_normalized_distance": 0.270118552173
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.444649246449,
+          "weighted_fractional": 0.406095269074
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.030467309986
+            },
+            {
+              "budget": 2,
+              "gain": 0.014176515234
+            },
+            {
+              "budget": 3,
+              "gain": 0.141792258484
+            },
+            {
+              "budget": 4,
+              "gain": 0.089739419567
+            },
+            {
+              "budget": 5,
+              "gain": 0.107313238643
+            },
+            {
+              "budget": 6,
+              "gain": 0.161353861723
+            },
+            {
+              "budget": 7,
+              "gain": 0.056326574867
+            },
+            {
+              "budget": 8,
+              "gain": 0.008565542665
+            },
+            {
+              "budget": 9,
+              "gain": 0.112526654379
+            },
+            {
+              "budget": 10,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 11,
+              "gain": 0.044743214428
+            },
+            {
+              "budget": 12,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 13,
+              "gain": 0.037776934475
+            },
+            {
+              "budget": 14,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 15,
+              "gain": 0.047218909249
+            },
+            {
+              "budget": 16,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 17,
+              "gain": 0.025100292746
+            },
+            {
+              "budget": 18,
+              "gain": 0.017510571398
+            },
+            {
+              "budget": 19,
+              "gain": 0.013498861542
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004553832809
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77843434891,
+              "weighted_fractional": 0.744867902707
+            }
+          ],
+          "maximum_normalized_distance": 0.247287675974
+        }
+      },
+      "commercial/0": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.040985370052
+            },
+            {
+              "budget": 2,
+              "gain": 0.011940619621
+            },
+            {
+              "budget": 3,
+              "gain": 0.165877796902
+            },
+            {
+              "budget": 4,
+              "gain": 0.108003442341
+            },
+            {
+              "budget": 5,
+              "gain": 0.134789156627
+            },
+            {
+              "budget": 6,
+              "gain": 0.185240963855
+            },
+            {
+              "budget": 7,
+              "gain": 0.058627366609
+            },
+            {
+              "budget": 8,
+              "gain": 0.013339070568
+            },
+            {
+              "budget": 9,
+              "gain": 0.081002581756
+            },
+            {
+              "budget": 10,
+              "gain": 0.013339070568
+            },
+            {
+              "budget": 11,
+              "gain": 0.006239242685
+            },
+            {
+              "budget": 12,
+              "gain": 0.018502581756
+            },
+            {
+              "budget": 13,
+              "gain": 0.027969018933
+            },
+            {
+              "budget": 14,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 15,
+              "gain": 0.021514629948
+            },
+            {
+              "budget": 16,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 17,
+              "gain": 0.001290877797
+            },
+            {
+              "budget": 18,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 19,
+              "gain": 0.008820998279
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005163511188
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.826807228916,
+              "weighted_fractional": 0.792482429719
+            }
+          ],
+          "maximum_normalized_distance": 0.304548598045
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.488597246127,
+          "weighted_fractional": 0.438781913368
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.040985370052
+            },
+            {
+              "budget": 2,
+              "gain": 0.000564759036
+            },
+            {
+              "budget": 3,
+              "gain": 0.150441049914
+            },
+            {
+              "budget": 4,
+              "gain": 0.098823866896
+            },
+            {
+              "budget": 5,
+              "gain": 0.120966006885
+            },
+            {
+              "budget": 6,
+              "gain": 0.171328169822
+            },
+            {
+              "budget": 7,
+              "gain": 0.05348178428
+            },
+            {
+              "budget": 8,
+              "gain": 0.013339070568
+            },
+            {
+              "budget": 9,
+              "gain": 0.115551491681
+            },
+            {
+              "budget": 10,
+              "gain": 0.013339070568
+            },
+            {
+              "budget": 11,
+              "gain": 0.024087421113
+            },
+            {
+              "budget": 12,
+              "gain": 0.018502581756
+            },
+            {
+              "budget": 13,
+              "gain": 0.042347963282
+            },
+            {
+              "budget": 14,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 15,
+              "gain": 0.021514629948
+            },
+            {
+              "budget": 16,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 17,
+              "gain": 0.003388554217
+            },
+            {
+              "budget": 18,
+              "gain": 0.023450946644
+            },
+            {
+              "budget": 19,
+              "gain": 0.008820998279
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005163511188
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.826807228916,
+              "weighted_fractional": 0.792482429719
+            }
+          ],
+          "maximum_normalized_distance": 0.279603767889
+        }
+      },
+      "commercial/2.5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.03369291118
+            },
+            {
+              "budget": 2,
+              "gain": 0.017932193892
+            },
+            {
+              "budget": 3,
+              "gain": 0.158797982628
+            },
+            {
+              "budget": 4,
+              "gain": 0.101849257495
+            },
+            {
+              "budget": 5,
+              "gain": 0.121917904175
+            },
+            {
+              "budget": 6,
+              "gain": 0.178761557859
+            },
+            {
+              "budget": 7,
+              "gain": 0.065494536285
+            },
+            {
+              "budget": 8,
+              "gain": 0.010086859064
+            },
+            {
+              "budget": 9,
+              "gain": 0.081815634632
+            },
+            {
+              "budget": 10,
+              "gain": 0.012048192771
+            },
+            {
+              "budget": 11,
+              "gain": 0.023816195013
+            },
+            {
+              "budget": 12,
+              "gain": 0.014850098067
+            },
+            {
+              "budget": 13,
+              "gain": 0.026618100308
+            },
+            {
+              "budget": 14,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 15,
+              "gain": 0.039051555057
+            },
+            {
+              "budget": 16,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 17,
+              "gain": 0.014149621743
+            },
+            {
+              "budget": 18,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 19,
+              "gain": 0.012048192771
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004763239003
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.794235079854,
+              "weighted_fractional": 0.760442934529
+            }
+          ],
+          "maximum_normalized_distance": 0.28135461237
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.458076492015,
+          "weighted_fractional": 0.415685999813
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.03369291118
+            },
+            {
+              "budget": 2,
+              "gain": 0.009123704119
+            },
+            {
+              "budget": 3,
+              "gain": 0.145243765761
+            },
+            {
+              "budget": 4,
+              "gain": 0.093536938451
+            },
+            {
+              "budget": 5,
+              "gain": 0.110202437658
+            },
+            {
+              "budget": 6,
+              "gain": 0.165966190343
+            },
+            {
+              "budget": 7,
+              "gain": 0.055489399458
+            },
+            {
+              "budget": 8,
+              "gain": 0.010086859064
+            },
+            {
+              "budget": 9,
+              "gain": 0.11321448585
+            },
+            {
+              "budget": 10,
+              "gain": 0.012048192771
+            },
+            {
+              "budget": 11,
+              "gain": 0.038707154198
+            },
+            {
+              "budget": 12,
+              "gain": 0.014850098067
+            },
+            {
+              "budget": 13,
+              "gain": 0.039950499673
+            },
+            {
+              "budget": 14,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 15,
+              "gain": 0.039051555057
+            },
+            {
+              "budget": 16,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 17,
+              "gain": 0.017967217708
+            },
+            {
+              "budget": 18,
+              "gain": 0.019473241804
+            },
+            {
+              "budget": 19,
+              "gain": 0.012048192771
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004763239003
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.794235079854,
+              "weighted_fractional": 0.760442934529
+            }
+          ],
+          "maximum_normalized_distance": 0.25783420388
+        }
+      },
+      "commercial/5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.030172413793
+            },
+            {
+              "budget": 2,
+              "gain": 0.020824678022
+            },
+            {
+              "budget": 3,
+              "gain": 0.155380141255
+            },
+            {
+              "budget": 4,
+              "gain": 0.098878271708
+            },
+            {
+              "budget": 5,
+              "gain": 0.115704196095
+            },
+            {
+              "budget": 6,
+              "gain": 0.175633568758
+            },
+            {
+              "budget": 7,
+              "gain": 0.068809721645
+            },
+            {
+              "budget": 8,
+              "gain": 0.008516825924
+            },
+            {
+              "budget": 9,
+              "gain": 0.082208142916
+            },
+            {
+              "budget": 10,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 11,
+              "gain": 0.030120481928
+            },
+            {
+              "budget": 12,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 13,
+              "gain": 0.025446614042
+            },
+            {
+              "budget": 14,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 15,
+              "gain": 0.047517656834
+            },
+            {
+              "budget": 16,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 17,
+              "gain": 0.020357291234
+            },
+            {
+              "budget": 18,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 19,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004570004155
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.778510594101,
+              "weighted_fractional": 0.744975592023
+            }
+          ],
+          "maximum_normalized_distance": 0.270210410488
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.443342334857,
+          "weighted_fractional": 0.404536248442
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.030172413793
+            },
+            {
+              "budget": 2,
+              "gain": 0.013255608641
+            },
+            {
+              "budget": 3,
+              "gain": 0.142734732032
+            },
+            {
+              "budget": 4,
+              "gain": 0.090984628168
+            },
+            {
+              "budget": 5,
+              "gain": 0.105006231824
+            },
+            {
+              "budget": 6,
+              "gain": 0.163377648525
+            },
+            {
+              "budget": 7,
+              "gain": 0.056458592993
+            },
+            {
+              "budget": 8,
+              "gain": 0.008516825924
+            },
+            {
+              "budget": 9,
+              "gain": 0.112086276139
+            },
+            {
+              "budget": 10,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 11,
+              "gain": 0.043583818031
+            },
+            {
+              "budget": 12,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 13,
+              "gain": 0.038273784794
+            },
+            {
+              "budget": 14,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 15,
+              "gain": 0.047517656834
+            },
+            {
+              "budget": 16,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 17,
+              "gain": 0.025005193187
+            },
+            {
+              "budget": 18,
+              "gain": 0.017552970503
+            },
+            {
+              "budget": 19,
+              "gain": 0.013606148733
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004570004155
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.778510594101,
+              "weighted_fractional": 0.744975592023
+            }
+          ],
+          "maximum_normalized_distance": 0.247346549741
+        }
+      },
+      "scientific/0": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.039273109559
+            },
+            {
+              "budget": 2,
+              "gain": 0.009461590448
+            },
+            {
+              "budget": 3,
+              "gain": 0.171660283848
+            },
+            {
+              "budget": 4,
+              "gain": 0.113914545318
+            },
+            {
+              "budget": 5,
+              "gain": 0.113989637306
+            },
+            {
+              "budget": 6,
+              "gain": 0.193436960276
+            },
+            {
+              "budget": 7,
+              "gain": 0.057520462567
+            },
+            {
+              "budget": 8,
+              "gain": 0.001877299692
+            },
+            {
+              "budget": 9,
+              "gain": 0.090560937148
+            },
+            {
+              "budget": 10,
+              "gain": 0.011113614177
+            },
+            {
+              "budget": 11,
+              "gain": 0.010663062251
+            },
+            {
+              "budget": 12,
+              "gain": 0.016820605241
+            },
+            {
+              "budget": 13,
+              "gain": 0.031238266877
+            },
+            {
+              "budget": 14,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 15,
+              "gain": 0.027183299542
+            },
+            {
+              "budget": 16,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 17,
+              "gain": 0.006908462867
+            },
+            {
+              "budget": 18,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 19,
+              "gain": 0.009761958399
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005706991064
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.813922054517,
+              "weighted_fractional": 0.778960476584
+            }
+          ],
+          "maximum_normalized_distance": 0.295844771432
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.470526394834,
+          "weighted_fractional": 0.423550098871
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.039273109559
+            },
+            {
+              "budget": 2,
+              "gain": -0.000394232935
+            },
+            {
+              "budget": 3,
+              "gain": 0.156566794323
+            },
+            {
+              "budget": 4,
+              "gain": 0.103902280293
+            },
+            {
+              "budget": 5,
+              "gain": 0.101974919276
+            },
+            {
+              "budget": 6,
+              "gain": 0.178355986083
+            },
+            {
+              "budget": 7,
+              "gain": 0.050274085755
+            },
+            {
+              "budget": 8,
+              "gain": 0.03351605717
+            },
+            {
+              "budget": 9,
+              "gain": 0.093264248705
+            },
+            {
+              "budget": 10,
+              "gain": 0.011113614177
+            },
+            {
+              "budget": 11,
+              "gain": 0.027890415759
+            },
+            {
+              "budget": 12,
+              "gain": 0.016820605241
+            },
+            {
+              "budget": 13,
+              "gain": 0.046832369653
+            },
+            {
+              "budget": 14,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 15,
+              "gain": 0.027183299542
+            },
+            {
+              "budget": 16,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 17,
+              "gain": 0.009048584516
+            },
+            {
+              "budget": 18,
+              "gain": 0.022227228355
+            },
+            {
+              "budget": 19,
+              "gain": 0.009761958399
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005706991064
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.813922054517,
+              "weighted_fractional": 0.778960476584
+            }
+          ],
+          "maximum_normalized_distance": 0.270561219308
+        }
+      },
+      "scientific/2.5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.034466113149
+            },
+            {
+              "budget": 2,
+              "gain": 0.016959515994
+            },
+            {
+              "budget": 3,
+              "gain": 0.16129239879
+            },
+            {
+              "budget": 4,
+              "gain": 0.104074145588
+            },
+            {
+              "budget": 5,
+              "gain": 0.116850099762
+            },
+            {
+              "budget": 6,
+              "gain": 0.1809229581
+            },
+            {
+              "budget": 7,
+              "gain": 0.063944133359
+            },
+            {
+              "budget": 8,
+              "gain": 0.009686554676
+            },
+            {
+              "budget": 9,
+              "gain": 0.082416167857
+            },
+            {
+              "budget": 10,
+              "gain": 0.011907060565
+            },
+            {
+              "budget": 11,
+              "gain": 0.023492308682
+            },
+            {
+              "budget": 12,
+              "gain": 0.014739010105
+            },
+            {
+              "budget": 13,
+              "gain": 0.027740232992
+            },
+            {
+              "budget": 14,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 15,
+              "gain": 0.03858531248
+            },
+            {
+              "budget": 16,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 17,
+              "gain": 0.01477119135
+            },
+            {
+              "budget": 18,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 19,
+              "gain": 0.011907060565
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005052455429
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.793203321104,
+              "weighted_fractional": 0.75910729227
+            }
+          ],
+          "maximum_normalized_distance": 0.280805679386
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.456233507112,
+          "weighted_fractional": 0.414253073309
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.034466113149
+            },
+            {
+              "budget": 2,
+              "gain": 0.008351033018
+            },
+            {
+              "budget": 3,
+              "gain": 0.147953272833
+            },
+            {
+              "budget": 4,
+              "gain": 0.095224303276
+            },
+            {
+              "budget": 5,
+              "gain": 0.105667117204
+            },
+            {
+              "budget": 6,
+              "gain": 0.16756774152
+            },
+            {
+              "budget": 7,
+              "gain": 0.053683679818
+            },
+            {
+              "budget": 8,
+              "gain": 0.009686554676
+            },
+            {
+              "budget": 9,
+              "gain": 0.113916242947
+            },
+            {
+              "budget": 10,
+              "gain": 0.011907060565
+            },
+            {
+              "budget": 11,
+              "gain": 0.038633584347
+            },
+            {
+              "budget": 12,
+              "gain": 0.014739010105
+            },
+            {
+              "budget": 13,
+              "gain": 0.041562077621
+            },
+            {
+              "budget": 14,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 15,
+              "gain": 0.03858531248
+            },
+            {
+              "budget": 16,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 17,
+              "gain": 0.018295037652
+            },
+            {
+              "budget": 18,
+              "gain": 0.019534015576
+            },
+            {
+              "budget": 19,
+              "gain": 0.011907060565
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.005052455429
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.793203321104,
+              "weighted_fractional": 0.75910729227
+            }
+          ],
+          "maximum_normalized_distance": 0.257017517233
+        }
+      },
+      "scientific/5": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.030861068874
+            },
+            {
+              "budget": 2,
+              "gain": 0.022582643465
+            },
+            {
+              "budget": 3,
+              "gain": 0.153516922904
+            },
+            {
+              "budget": 4,
+              "gain": 0.096694261418
+            },
+            {
+              "budget": 5,
+              "gain": 0.118995325787
+            },
+            {
+              "budget": 6,
+              "gain": 0.17153798502
+            },
+            {
+              "budget": 7,
+              "gain": 0.068761615138
+            },
+            {
+              "budget": 8,
+              "gain": 0.008616320324
+            },
+            {
+              "budget": 9,
+              "gain": 0.08323478065
+            },
+            {
+              "budget": 10,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 11,
+              "gain": 0.032100016895
+            },
+            {
+              "budget": 12,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 13,
+              "gain": 0.02477896041
+            },
+            {
+              "budget": 14,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 15,
+              "gain": 0.047136340598
+            },
+            {
+              "budget": 16,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 17,
+              "gain": 0.020667905615
+            },
+            {
+              "budget": 18,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 19,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004561581348
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77766514614,
+              "weighted_fractional": 0.744218242571
+            }
+          ],
+          "maximum_normalized_distance": 0.269519642988
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.445514445008,
+          "weighted_fractional": 0.407280696814
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.030861068874
+            },
+            {
+              "budget": 2,
+              "gain": 0.01490961311
+            },
+            {
+              "budget": 3,
+              "gain": 0.141493495523
+            },
+            {
+              "budget": 4,
+              "gain": 0.088716187044
+            },
+            {
+              "budget": 5,
+              "gain": 0.108436109703
+            },
+            {
+              "budget": 6,
+              "gain": 0.15947701376
+            },
+            {
+              "budget": 7,
+              "gain": 0.056240731355
+            },
+            {
+              "budget": 8,
+              "gain": 0.008616320324
+            },
+            {
+              "budget": 9,
+              "gain": 0.112603480318
+            },
+            {
+              "budget": 10,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 11,
+              "gain": 0.045676822286
+            },
+            {
+              "budget": 12,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 13,
+              "gain": 0.037271686283
+            },
+            {
+              "budget": 14,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 15,
+              "gain": 0.047136340598
+            },
+            {
+              "budget": 16,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 17,
+              "gain": 0.025229486963
+            },
+            {
+              "budget": 18,
+              "gain": 0.017514219744
+            },
+            {
+              "budget": 19,
+              "gain": 0.013515796587
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004561581348
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.77766514614,
+              "weighted_fractional": 0.744218242571
+            }
+          ],
+          "maximum_normalized_distance": 0.246824317723
+        }
+      },
+      "uniform": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.031674208145
+            },
+            {
+              "budget": 2,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 3,
+              "gain": 0.158371040724
+            },
+            {
+              "budget": 4,
+              "gain": 0.099547511312
+            },
+            {
+              "budget": 5,
+              "gain": 0.117647058824
+            },
+            {
+              "budget": 6,
+              "gain": 0.176470588235
+            },
+            {
+              "budget": 7,
+              "gain": 0.067873303167
+            },
+            {
+              "budget": 8,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 9,
+              "gain": 0.081447963801
+            },
+            {
+              "budget": 10,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 11,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 12,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 13,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 14,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 15,
+              "gain": 0.045248868778
+            },
+            {
+              "budget": 16,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 17,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 18,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 19,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.782805429864,
+              "weighted_fractional": 0.749245852187
+            }
+          ],
+          "maximum_normalized_distance": 0.273277983067
+        },
+        "budget_five_point": {
+          "all_catalog_sq": 82,
+          "all_eligible_sq": 82,
+          "any_sq": 99,
+          "budget": 5,
+          "burden": 5,
+          "eligible_sq": 221,
+          "eligible_sqi": 286,
+          "fields": [
+            "measurement-unit",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 107,
+          "weighted_any": 0.447963800905,
+          "weighted_fractional": 0.407616892911
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.031674208145
+            },
+            {
+              "budget": 2,
+              "gain": 0.010180995475
+            },
+            {
+              "budget": 3,
+              "gain": 0.14479638009
+            },
+            {
+              "budget": 4,
+              "gain": 0.092006033183
+            },
+            {
+              "budget": 5,
+              "gain": 0.106334841629
+            },
+            {
+              "budget": 6,
+              "gain": 0.164404223228
+            },
+            {
+              "budget": 7,
+              "gain": 0.056561085973
+            },
+            {
+              "budget": 8,
+              "gain": 0.006787330317
+            },
+            {
+              "budget": 9,
+              "gain": 0.113876319759
+            },
+            {
+              "budget": 10,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 11,
+              "gain": 0.041101055807
+            },
+            {
+              "budget": 12,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 13,
+              "gain": 0.039969834087
+            },
+            {
+              "budget": 14,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 15,
+              "gain": 0.045248868778
+            },
+            {
+              "budget": 16,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 17,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 18,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 19,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 158,
+              "any_sq": 173,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 214,
+              "weighted_any": 0.782805429864,
+              "weighted_fractional": 0.749245852187
+            }
+          ],
+          "maximum_normalized_distance": 0.250218171822
+        }
+      }
+    }
+  },
+  "descriptive_knees_under_availability_sensitivity": {
+    "endpoint_observation_unavailable": {
+      "field-count": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 2,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 3,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 4,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 5,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 6,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 7,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 8,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 9,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 10,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 11,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 12,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 13,
+              "gain": 0.0
+            },
+            {
+              "budget": 14,
+              "gain": 0.0
+            },
+            {
+              "budget": 15,
+              "gain": 0.0
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            8
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 29,
+              "any_sq": 33,
+              "budget": 8,
+              "burden": 8,
+              "fields": [
+                "event-status",
+                "follow-up-time",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 46,
+              "weighted_any": 0.149321266968,
+              "weighted_fractional": 0.140648567119
+            }
+          ],
+          "maximum_normalized_distance": 0.249567099242
+        },
+        "endpoint": {
+          "all_catalog_sq": 33,
+          "all_eligible_sq": 38,
+          "any_sq": 38,
+          "budget": 16,
+          "burden": 12,
+          "eligible_sq": 38,
+          "eligible_sqi": 52,
+          "fields": [
+            "clone-id",
+            "comparison-group",
+            "culture-mode",
+            "event-status",
+            "follow-up-time",
+            "material-lot-id",
+            "measurement-unit",
+            "method-id",
+            "release-time",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 52,
+          "weighted_any": 0.171945701357,
+          "weighted_fractional": 0.15987933635
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 2,
+              "gain": 0.006787330317
+            },
+            {
+              "budget": 3,
+              "gain": 0.006787330317
+            },
+            {
+              "budget": 4,
+              "gain": 0.002639517345
+            },
+            {
+              "budget": 5,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 6,
+              "gain": 0.029411764706
+            },
+            {
+              "budget": 7,
+              "gain": 0.003393665158
+            },
+            {
+              "budget": 8,
+              "gain": 0.028280542986
+            },
+            {
+              "budget": 9,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 10,
+              "gain": 0.003393665158
+            },
+            {
+              "budget": 11,
+              "gain": 0.006787330317
+            },
+            {
+              "budget": 12,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 13,
+              "gain": 0.0
+            },
+            {
+              "budget": 14,
+              "gain": 0.0
+            },
+            {
+              "budget": 15,
+              "gain": 0.0
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            8
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 29,
+              "any_sq": 33,
+              "budget": 8,
+              "burden": 8,
+              "fields": [
+                "event-status",
+                "follow-up-time",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 46,
+              "weighted_any": 0.149321266968,
+              "weighted_fractional": 0.140648567119
+            }
+          ],
+          "maximum_normalized_distance": 0.257642630379
+        }
+      },
+      "reporting-burden": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 2,
+              "gain": 0.0
+            },
+            {
+              "budget": 3,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 4,
+              "gain": 0.0
+            },
+            {
+              "budget": 5,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 6,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 7,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 8,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 9,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 10,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 11,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 12,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 13,
+              "gain": 0.0
+            },
+            {
+              "budget": 14,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 15,
+              "gain": 0.0
+            },
+            {
+              "budget": 16,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 17,
+              "gain": 0.0
+            },
+            {
+              "budget": 18,
+              "gain": 0.0
+            },
+            {
+              "budget": 19,
+              "gain": 0.0
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.0
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            10
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 29,
+              "any_sq": 33,
+              "budget": 10,
+              "burden": 10,
+              "fields": [
+                "event-status",
+                "follow-up-time",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 46,
+              "weighted_any": 0.149321266968,
+              "weighted_fractional": 0.140648567119
+            }
+          ],
+          "maximum_normalized_distance": 0.295682758885
+        },
+        "endpoint": {
+          "all_catalog_sq": 33,
+          "all_eligible_sq": 38,
+          "any_sq": 38,
+          "budget": 23,
+          "burden": 16,
+          "eligible_sq": 38,
+          "eligible_sqi": 52,
+          "fields": [
+            "clone-id",
+            "comparison-group",
+            "culture-mode",
+            "event-status",
+            "follow-up-time",
+            "material-lot-id",
+            "measurement-unit",
+            "method-id",
+            "release-time",
+            "sample-time",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 52,
+          "weighted_any": 0.171945701357,
+          "weighted_fractional": 0.15987933635
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 2,
+              "gain": 0.0
+            },
+            {
+              "budget": 3,
+              "gain": 0.001508295626
+            },
+            {
+              "budget": 4,
+              "gain": 0.0
+            },
+            {
+              "budget": 5,
+              "gain": 0.014705882353
+            },
+            {
+              "budget": 6,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 7,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 8,
+              "gain": 0.029411764706
+            },
+            {
+              "budget": 9,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 10,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 11,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 12,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 13,
+              "gain": 0.0
+            },
+            {
+              "budget": 14,
+              "gain": 0.006787330317
+            },
+            {
+              "budget": 15,
+              "gain": 0.0
+            },
+            {
+              "budget": 16,
+              "gain": 0.003393665158
+            },
+            {
+              "budget": 17,
+              "gain": 0.0
+            },
+            {
+              "budget": 18,
+              "gain": 0.0
+            },
+            {
+              "budget": 19,
+              "gain": 0.0
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.0
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            10
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 29,
+              "any_sq": 33,
+              "budget": 10,
+              "burden": 10,
+              "fields": [
+                "event-status",
+                "follow-up-time",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 46,
+              "weighted_any": 0.149321266968,
+              "weighted_fractional": 0.140648567119
+            }
+          ],
+          "maximum_normalized_distance": 0.303758290022
+        }
+      }
+    },
+    "withhold_unresolved_or_conditional": {
+      "field-count": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.049773755656
+            },
+            {
+              "budget": 2,
+              "gain": 0.131221719457
+            },
+            {
+              "budget": 3,
+              "gain": 0.095022624434
+            },
+            {
+              "budget": 4,
+              "gain": 0.10407239819
+            },
+            {
+              "budget": 5,
+              "gain": 0.171945701357
+            },
+            {
+              "budget": 6,
+              "gain": 0.054298642534
+            },
+            {
+              "budget": 7,
+              "gain": 0.108597285068
+            },
+            {
+              "budget": 8,
+              "gain": 0.045248868778
+            },
+            {
+              "budget": 9,
+              "gain": 0.0407239819
+            },
+            {
+              "budget": 10,
+              "gain": 0.058823529412
+            },
+            {
+              "budget": 11,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 12,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 13,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 14,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 15,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 144,
+              "any_sq": 160,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 197,
+              "weighted_any": 0.723981900452,
+              "weighted_fractional": 0.688914027149
+            }
+          ],
+          "maximum_normalized_distance": 0.23563039995
+        },
+        "endpoint": {
+          "all_catalog_sq": 199,
+          "all_eligible_sq": 206,
+          "any_sq": 207,
+          "budget": 16,
+          "burden": 15,
+          "eligible_sq": 207,
+          "eligible_sqi": 263,
+          "fields": [
+            "clone-id",
+            "comparison-group",
+            "condition-id",
+            "culture-mode",
+            "event-status",
+            "follow-up-time",
+            "material-lot-id",
+            "measurement-unit",
+            "method-id",
+            "recipe-id",
+            "release-time",
+            "sample-time",
+            "scale",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 262,
+          "weighted_any": 0.93665158371,
+          "weighted_fractional": 0.919306184012
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.04185520362
+            },
+            {
+              "budget": 2,
+              "gain": 0.122171945701
+            },
+            {
+              "budget": 3,
+              "gain": 0.087481146305
+            },
+            {
+              "budget": 4,
+              "gain": 0.100301659125
+            },
+            {
+              "budget": 5,
+              "gain": 0.15987933635
+            },
+            {
+              "budget": 6,
+              "gain": 0.06862745098
+            },
+            {
+              "budget": 7,
+              "gain": 0.099547511312
+            },
+            {
+              "budget": 8,
+              "gain": 0.052413273002
+            },
+            {
+              "budget": 9,
+              "gain": 0.049019607843
+            },
+            {
+              "budget": 10,
+              "gain": 0.056561085973
+            },
+            {
+              "budget": 11,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 12,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 13,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 14,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 15,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 16,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            7
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 144,
+              "any_sq": 160,
+              "budget": 7,
+              "burden": 7,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 197,
+              "weighted_any": 0.723981900452,
+              "weighted_fractional": 0.688914027149
+            }
+          ],
+          "maximum_normalized_distance": 0.218773975642
+        }
+      },
+      "reporting-burden": {
+        "any_instance": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 2,
+              "gain": 0.031674208145
+            },
+            {
+              "budget": 3,
+              "gain": 0.131221719457
+            },
+            {
+              "budget": 4,
+              "gain": 0.095022624434
+            },
+            {
+              "budget": 5,
+              "gain": 0.10407239819
+            },
+            {
+              "budget": 6,
+              "gain": 0.171945701357
+            },
+            {
+              "budget": 7,
+              "gain": 0.076923076923
+            },
+            {
+              "budget": 8,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 9,
+              "gain": 0.076923076923
+            },
+            {
+              "budget": 10,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 11,
+              "gain": 0.036199095023
+            },
+            {
+              "budget": 12,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 13,
+              "gain": 0.027149321267
+            },
+            {
+              "budget": 14,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 15,
+              "gain": 0.0407239819
+            },
+            {
+              "budget": 16,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 17,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 18,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 19,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 144,
+              "any_sq": 160,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 197,
+              "weighted_any": 0.723981900452,
+              "weighted_fractional": 0.688914027149
+            }
+          ],
+          "maximum_normalized_distance": 0.268295658864
+        },
+        "endpoint": {
+          "all_catalog_sq": 199,
+          "all_eligible_sq": 206,
+          "any_sq": 207,
+          "budget": 23,
+          "burden": 21,
+          "eligible_sq": 207,
+          "eligible_sqi": 263,
+          "fields": [
+            "clone-id",
+            "comparison-group",
+            "condition-id",
+            "culture-mode",
+            "event-status",
+            "follow-up-time",
+            "material-lot-id",
+            "measurement-unit",
+            "method-id",
+            "recipe-id",
+            "release-time",
+            "sample-time",
+            "scale",
+            "time-origin",
+            "unit-id"
+          ],
+          "sqis": 262,
+          "weighted_any": 0.93665158371,
+          "weighted_fractional": 0.919306184012
+        },
+        "fractional_evaluation": {
+          "adjacent_marginal_gains": [
+            {
+              "budget": 1,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 2,
+              "gain": 0.023755656109
+            },
+            {
+              "budget": 3,
+              "gain": 0.122171945701
+            },
+            {
+              "budget": 4,
+              "gain": 0.087481146305
+            },
+            {
+              "budget": 5,
+              "gain": 0.100301659125
+            },
+            {
+              "budget": 6,
+              "gain": 0.15987933635
+            },
+            {
+              "budget": 7,
+              "gain": 0.056561085973
+            },
+            {
+              "budget": 8,
+              "gain": 0.006787330317
+            },
+            {
+              "budget": 9,
+              "gain": 0.104826546003
+            },
+            {
+              "budget": 10,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 11,
+              "gain": 0.043363499246
+            },
+            {
+              "budget": 12,
+              "gain": 0.013574660633
+            },
+            {
+              "budget": 13,
+              "gain": 0.03544494721
+            },
+            {
+              "budget": 14,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 15,
+              "gain": 0.038461538462
+            },
+            {
+              "budget": 16,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 17,
+              "gain": 0.022624434389
+            },
+            {
+              "budget": 18,
+              "gain": 0.018099547511
+            },
+            {
+              "budget": 19,
+              "gain": 0.009049773756
+            },
+            {
+              "budget": 20,
+              "gain": 0.0
+            },
+            {
+              "budget": 21,
+              "gain": 0.004524886878
+            },
+            {
+              "budget": 22,
+              "gain": 0.0
+            },
+            {
+              "budget": 23,
+              "gain": 0.0
+            }
+          ],
+          "candidate_budgets": [
+            9
+          ],
+          "candidate_points": [
+            {
+              "all_catalog_sq": 144,
+              "any_sq": 160,
+              "budget": 9,
+              "burden": 9,
+              "fields": [
+                "comparison-group",
+                "measurement-unit",
+                "method-id",
+                "release-time",
+                "sample-time",
+                "time-origin",
+                "unit-id"
+              ],
+              "sqis": 197,
+              "weighted_any": 0.723981900452,
+              "weighted_fractional": 0.688914027149
+            }
+          ],
+          "maximum_normalized_distance": 0.251439234555
+        }
+      }
+    }
+  },
+  "fixed_portfolio_cross_evaluation": [
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.023846418733,
+          "weighted_any": 0.023846418733,
+          "weighted_fractional": 0.023846418733
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.023085623046,
+          "weighted_any": 0.023085623046,
+          "weighted_fractional": 0.023085623046
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.02260652716,
+          "weighted_any": 0.02260652716,
+          "weighted_fractional": 0.02260652716
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.027000860585,
+          "weighted_any": 0.027000860585,
+          "weighted_fractional": 0.027000860585
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.023886242645,
+          "weighted_any": 0.023886242645,
+          "weighted_fractional": 0.023886242645
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.022382633984,
+          "weighted_any": 0.022382633984,
+          "weighted_fractional": 0.022382633984
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.022227228355,
+          "weighted_any": 0.022227228355,
+          "weighted_fractional": 0.022227228355
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.022591233829,
+          "weighted_any": 0.022591233829,
+          "weighted_fractional": 0.022591233829
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.02286422256,
+          "weighted_any": 0.02286422256,
+          "weighted_fractional": 0.02286422256
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.022624434389,
+          "weighted_any": 0.022624434389,
+          "weighted_fractional": 0.022624434389
+        }
+      },
+      "portfolio": "assumed baseline alone",
+      "role_burden_proxy": 0,
+      "role_count": 0
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.550103305785,
+          "weighted_any": 0.668302341598,
+          "weighted_fractional": 0.605529729109
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.532898676069,
+          "weighted_any": 0.637549065265,
+          "weighted_fractional": 0.582163528707
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.522064404207,
+          "weighted_any": 0.61818280386,
+          "weighted_fractional": 0.567449130796
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.554432013769,
+          "weighted_any": 0.673838209983,
+          "weighted_fractional": 0.61011008319
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.532642196694,
+          "weighted_any": 0.636838049874,
+          "weighted_fractional": 0.581652190156
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.522122974657,
+          "weighted_any": 0.618975903614,
+          "weighted_fractional": 0.567913896967
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.546744762334,
+          "weighted_any": 0.66396335511,
+          "weighted_fractional": 0.601906084954
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.532503057218,
+          "weighted_any": 0.637156465212,
+          "weighted_fractional": 0.581820814829
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.521822379907,
+          "weighted_any": 0.617052430028,
+          "weighted_fractional": 0.566757710574
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.524886877828,
+          "weighted_any": 0.62443438914,
+          "weighted_fractional": 0.572021116139
+        }
+      },
+      "portfolio": "five-role shortlist",
+      "role_burden_proxy": 6,
+      "role_count": 5
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.650051652893,
+          "weighted_any": 0.726325757576,
+          "weighted_fractional": 0.688676538108
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.625773401637,
+          "weighted_any": 0.696028208369,
+          "weighted_fractional": 0.661166921695
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.61048465792,
+          "weighted_any": 0.676948932018,
+          "weighted_fractional": 0.643843290325
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.653937177281,
+          "weighted_any": 0.730098967298,
+          "weighted_fractional": 0.693031052783
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.625105071449,
+          "weighted_any": 0.695012608574,
+          "weighted_fractional": 0.660484963108
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.611186123806,
+          "weighted_any": 0.678074366431,
+          "weighted_fractional": 0.644773057748
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.647593301795,
+          "weighted_any": 0.723361117369,
+          "weighted_fractional": 0.685696227879
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.625860848298,
+          "weighted_any": 0.695951599408,
+          "weighted_fractional": 0.661067130077
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.609562426085,
+          "weighted_any": 0.675395618629,
+          "weighted_fractional": 0.642596346981
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.615384615385,
+          "weighted_any": 0.683257918552,
+          "weighted_fractional": 0.649698340875
+        }
+      },
+      "portfolio": "#98 uniform 6-role portfolio",
+      "role_burden_proxy": 8,
+      "role_count": 6
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.74819214876,
+          "weighted_any": 0.819042699725,
+          "weighted_fractional": 0.784105257117
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.725400838268,
+          "weighted_any": 0.79412547402,
+          "weighted_fractional": 0.760029272836
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.711048465792,
+          "weighted_any": 0.77843434891,
+          "weighted_fractional": 0.744867902707
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.756131669535,
+          "weighted_any": 0.826807228916,
+          "weighted_fractional": 0.792482429719
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.725798543009,
+          "weighted_any": 0.794235079854,
+          "weighted_fractional": 0.760442934529
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.711154964686,
+          "weighted_any": 0.778510594101,
+          "weighted_fractional": 0.744975592023
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.743560862056,
+          "weighted_any": 0.813922054517,
+          "weighted_fractional": 0.778960476584
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.724689450988,
+          "weighted_any": 0.793203321104,
+          "weighted_fractional": 0.75910729227
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.710536689756,
+          "weighted_any": 0.77766514614,
+          "weighted_fractional": 0.744218242571
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.714932126697,
+          "weighted_any": 0.782805429864,
+          "weighted_fractional": 0.749245852187
+        }
+      },
+      "portfolio": "#98 uniform 7-role portfolio",
+      "role_burden_proxy": 9,
+      "role_count": 7
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.803116391185,
+          "weighted_any": 0.840048209366,
+          "weighted_fractional": 0.822644054178
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.789801077773,
+          "weighted_any": 0.829652052425,
+          "weighted_fractional": 0.810657973521
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.781416025155,
+          "weighted_any": 0.823105280278,
+          "weighted_fractional": 0.803109978676
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.811424268503,
+          "weighted_any": 0.846385542169,
+          "weighted_fractional": 0.8299089214
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.790522555338,
+          "weighted_any": 0.830099467638,
+          "weighted_fractional": 0.811198281498
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.78043207312,
+          "weighted_any": 0.822237224761,
+          "weighted_fractional": 0.802165558787
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.798077645115,
+          "weighted_any": 0.835698730945,
+          "weighted_fractional": 0.81796450652
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.788794490571,
+          "weighted_any": 0.828602690352,
+          "weighted_fractional": 0.809647937182
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.781832516754,
+          "weighted_any": 0.823280959622,
+          "weighted_fractional": 0.803410861444
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.782805429864,
+          "weighted_any": 0.823529411765,
+          "weighted_fractional": 0.803921568627
+        }
+      },
+      "portfolio": "#98 uniform 8-role portfolio",
+      "role_burden_proxy": 11,
+      "role_count": 8
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.88326446281,
+          "weighted_any": 0.887568870523,
+          "weighted_fractional": 0.885416666667
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.861053822101,
+          "weighted_any": 0.871698489788,
+          "weighted_fractional": 0.866376155944
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.847067114822,
+          "weighted_any": 0.861704434566,
+          "weighted_fractional": 0.854385774694
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.888661790017,
+          "weighted_any": 0.892857142857,
+          "weighted_fractional": 0.890759466437
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.860430092463,
+          "weighted_any": 0.871567666013,
+          "weighted_fractional": 0.865998879238
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.846800997092,
+          "weighted_any": 0.861289987536,
+          "weighted_fractional": 0.854045492314
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.879477359766,
+          "weighted_any": 0.883757603064,
+          "weighted_fractional": 0.881617481415
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.860816116367,
+          "weighted_any": 0.871081933449,
+          "weighted_fractional": 0.865949024908
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.846820972011,
+          "weighted_any": 0.861575716619,
+          "weighted_fractional": 0.854198344315
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.850678733032,
+          "weighted_any": 0.864253393665,
+          "weighted_fractional": 0.857466063348
+        }
+      },
+      "portfolio": "#98 uniform 9-role portfolio",
+      "role_burden_proxy": 13,
+      "role_count": 9
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.930957300275,
+          "weighted_any": 0.935261707989,
+          "weighted_fractional": 0.933109504132
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.91920031934,
+          "weighted_any": 0.929844987027,
+          "weighted_fractional": 0.924522653183
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.911796595468,
+          "weighted_any": 0.926433915212,
+          "weighted_fractional": 0.91911525534
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.933627366609,
+          "weighted_any": 0.937822719449,
+          "weighted_fractional": 0.935725043029
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.918954889325,
+          "weighted_any": 0.930092462875,
+          "weighted_fractional": 0.9245236761
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.911871624429,
+          "weighted_any": 0.926360614873,
+          "weighted_fractional": 0.919116119651
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.928887887662,
+          "weighted_any": 0.93316813096,
+          "weighted_fractional": 0.931028009311
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.918935444423,
+          "weighted_any": 0.929201261505,
+          "weighted_fractional": 0.924068352964
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.911471532353,
+          "weighted_any": 0.926226276961,
+          "weighted_fractional": 0.918848904657
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.914027149321,
+          "weighted_any": 0.927601809955,
+          "weighted_fractional": 0.920814479638
+        }
+      },
+      "portfolio": "#98 uniform 10-role portfolio",
+      "role_burden_proxy": 15,
+      "role_count": 10
+    },
+    {
+      "candidate_projection": {
+        "balanced/0": {
+          "weighted_all_catalog": 0.940340909091,
+          "weighted_any": 0.944645316804,
+          "weighted_fractional": 0.942493112948
+        },
+        "balanced/2.5": {
+          "weighted_all_catalog": 0.931109041315,
+          "weighted_any": 0.941753709001,
+          "weighted_fractional": 0.936431375158
+        },
+        "balanced/5": {
+          "weighted_all_catalog": 0.92529545701,
+          "weighted_any": 0.939932776754,
+          "weighted_fractional": 0.932614116882
+        },
+        "commercial/0": {
+          "weighted_all_catalog": 0.942448364888,
+          "weighted_any": 0.946643717728,
+          "weighted_fractional": 0.944546041308
+        },
+        "commercial/2.5": {
+          "weighted_all_catalog": 0.931003082096,
+          "weighted_any": 0.942140655646,
+          "weighted_fractional": 0.936571868871
+        },
+        "commercial/5": {
+          "weighted_all_catalog": 0.925477773162,
+          "weighted_any": 0.939966763606,
+          "weighted_fractional": 0.932722268384
+        },
+        "scientific/0": {
+          "weighted_all_catalog": 0.938649846061,
+          "weighted_any": 0.942930089359,
+          "weighted_fractional": 0.94078996771
+        },
+        "scientific/2.5": {
+          "weighted_all_catalog": 0.930842504988,
+          "weighted_any": 0.94110832207,
+          "weighted_fractional": 0.935975413529
+        },
+        "scientific/5": {
+          "weighted_all_catalog": 0.924987328941,
+          "weighted_any": 0.939742073548,
+          "weighted_fractional": 0.932364701245
+        },
+        "uniform": {
+          "weighted_all_catalog": 0.927601809955,
+          "weighted_any": 0.941176470588,
+          "weighted_fractional": 0.934389140271
+        }
+      },
+      "portfolio": "all defined roles",
+      "role_burden_proxy": 16,
+      "role_count": 11
+    }
+  ],
+  "harmonization_example": {
+    "matched_factor_level": 4,
+    "matched_quantities": [
+      "vcd",
+      "viability-fraction",
+      "glucose-mass-concentration"
+    ],
+    "normalized_sources": [
+      {
+        "clone_ref": "clone",
+        "contrast": {
+          "basis": "assigned",
+          "clock_event": "production-inoculation",
+          "factor": "feed-start-time",
+          "level": 4,
+          "local_group": "early",
+          "local_id": "local-feed-design",
+          "source": "example:study-A/assignment-table",
+          "unit": "h"
+        },
+        "culture_phase": {
+          "id": "production",
+          "mode": "fed-batch",
+          "source": "example:study-A/executed-phase",
+          "unit_ref": "v1"
+        },
+        "material_use": {
+          "id": "use-1",
+          "lot_ref": "lot",
+          "material": "basal-medium",
+          "recipe_ref": "recipe",
+          "source": "example:study-A/use-log",
+          "unit_ref": "v1"
+        },
+        "observations": {
+          "o1": {
+            "analyte": "viable-cells",
+            "basis": "viable-count-per-culture-volume",
+            "canonical_unit": "cells/mL",
+            "canonical_value": 1000000,
+            "identity": {
+              "experimental_unit": "v1",
+              "namespace": "study-A",
+              "observation": "o1",
+              "sample": "s1"
+            },
+            "method": {
+              "id": "M-count",
+              "namespace": "example-methods",
+              "revision": "1",
+              "source": "example:methods/count-and-viability-procedure-v1"
+            },
+            "original": {
+              "censor_limit": null,
+              "local_name": "live_count",
+              "reason": null,
+              "unit": "cells/mL",
+              "value": 1000000
+            },
+            "quantity": "vcd",
+            "release_clock": {
+              "hours": 25,
+              "original": {
+                "clock_ref": "c1",
+                "unit": "h",
+                "value": 25
+              }
+            },
+            "sample_clock": {
+              "hours": 24,
+              "origin_event": "production-inoculation",
+              "origin_source": "example:study-A/inoculation-event",
+              "original": {
+                "clock_ref": "c1",
+                "unit": "h",
+                "value": 24
+              },
+              "sample_source": "example:study-A/sample-event"
+            },
+            "source": {
+              "mode": "existing",
+              "source": "example:study-A/observations/o1"
+            },
+            "status": "provided",
+            "transform": {
+              "mapping_provenance": "example:study-A/dictionary/live_count",
+              "mapping_revision": "example-reviewed-1",
+              "profile_revision": "0.1.0-logical-review",
+              "scale": "1"
+            }
+          },
+          "o2": {
+            "analyte": "viable-cells",
+            "basis": "viable-over-total-count",
+            "canonical_unit": "1",
+            "canonical_value": 0.9,
+            "identity": {
+              "experimental_unit": "v1",
+              "namespace": "study-A",
+              "observation": "o2",
+              "sample": "s1"
+            },
+            "method": {
+              "id": "M-count",
+              "namespace": "example-methods",
+              "revision": "1",
+              "source": "example:methods/count-and-viability-procedure-v1"
+            },
+            "original": {
+              "censor_limit": null,
+              "local_name": "live_pct",
+              "reason": null,
+              "unit": "%",
+              "value": 90
+            },
+            "quantity": "viability-fraction",
+            "release_clock": {
+              "hours": 25,
+              "original": {
+                "clock_ref": "c1",
+                "unit": "h",
+                "value": 25
+              }
+            },
+            "sample_clock": {
+              "hours": 24,
+              "origin_event": "production-inoculation",
+              "origin_source": "example:study-A/inoculation-event",
+              "original": {
+                "clock_ref": "c1",
+                "unit": "h",
+                "value": 24
+              },
+              "sample_source": "example:study-A/sample-event"
+            },
+            "source": {
+              "mode": "existing",
+              "source": "example:study-A/observations/o2"
+            },
+            "status": "provided",
+            "transform": {
+              "mapping_provenance": "example:study-A/dictionary/live_pct",
+              "mapping_revision": "example-reviewed-1",
+              "profile_revision": "0.1.0-logical-review",
+              "scale": "1/100"
+            }
+          },
+          "o3": {
+            "analyte": "glucose",
+            "basis": "mass-per-culture-volume",
+            "canonical_unit": "g/L",
+            "canonical_value": 2,
+            "identity": {
+              "experimental_unit": "v1",
+              "namespace": "study-A",
+              "observation": "o3",
+              "sample": "s1"
+            },
+            "method": {
+              "id": "M-glucose",
+              "namespace": "example-methods",
+              "revision": "1",
+              "source": "example:methods/glucose-assay-procedure-v1"
+            },
+            "original": {
+              "censor_limit": null,
+              "local_name": "glucose_g",
+              "reason": null,
+              "unit": "g/L",
+              "value": 2
+            },
+            "quantity": "glucose-mass-concentration",
+            "release_clock": {
+              "hours": 25,
+              "original": {
+                "clock_ref": "c1",
+                "unit": "h",
+                "value": 25
+              }
+            },
+            "sample_clock": {
+              "hours": 24,
+              "origin_event": "production-inoculation",
+              "origin_source": "example:study-A/inoculation-event",
+              "original": {
+                "clock_ref": "c1",
+                "unit": "h",
+                "value": 24
+              },
+              "sample_source": "example:study-A/sample-event"
+            },
+            "source": {
+              "mode": "existing",
+              "source": "example:study-A/observations/o3"
+            },
+            "status": "provided",
+            "transform": {
+              "mapping_provenance": "example:study-A/dictionary/glucose_g",
+              "mapping_revision": "example-reviewed-1",
+              "profile_revision": "0.1.0-logical-review",
+              "scale": "1"
+            }
+          }
+        },
+        "references": [
+          {
+            "entity_type": "clone",
+            "external_id": "CL-7",
+            "id": "clone",
+            "namespace": "example-bank",
+            "source": "example:bank/CL-7"
+          },
+          {
+            "entity_type": "recipe",
+            "external_id": "R-9",
+            "id": "recipe",
+            "namespace": "example-formulation",
+            "revision": "2",
+            "source": "example:recipes/R-9/v2"
+          },
+          {
+            "entity_type": "material-lot",
+            "external_id": "L-4",
+            "id": "lot",
+            "namespace": "example-inventory",
+            "source": "example:inventory/L-4"
+          }
+        ],
+        "study": "study-A",
+        "unit": {
+          "id": "v1",
+          "independence_definition": "independent production vessel under the example design",
+          "source": "example:study-A/unit",
+          "type": "vessel"
+        }
+      },
+      {
+        "clone_ref": "clone",
+        "contrast": {
+          "basis": "assigned",
+          "clock_event": "production-inoculation",
+          "factor": "feed-start-time",
+          "level": 4,
+          "local_group": "arm-42",
+          "local_id": "local-feed-design",
+          "source": "example:study-B/assignment-table",
+          "unit": "h"
+        },
+        "culture_phase": {
+          "id": "production",
+          "mode": "fed-batch",
+          "source": "example:study-B/executed-phase",
+          "unit_ref": "v1"
+        },
+        "material_use": {
+          "id": "use-1",
+          "lot_ref": "lot",
+          "material": "basal-medium",
+          "recipe_ref": "recipe",
+          "source": "example:study-B/use-log",
+          "unit_ref": "v1"
+        },
+        "observations": {
+          "o1": {
+            "analyte": "viable-cells",
+            "basis": "viable-count-per-culture-volume",
+            "canonical_unit": "cells/mL",
+            "canonical_value": 1000000,
+            "identity": {
+              "experimental_unit": "v1",
+              "namespace": "study-B",
+              "observation": "o1",
+              "sample": "s1"
+            },
+            "method": {
+              "id": "M-count",
+              "namespace": "example-methods",
+              "revision": "1",
+              "source": "example:methods/count-and-viability-procedure-v1"
+            },
+            "original": {
+              "censor_limit": null,
+              "local_name": "VCC",
+              "reason": null,
+              "unit": "cells/L",
+              "value": 1000000000
+            },
+            "quantity": "vcd",
+            "release_clock": {
+              "hours": 30,
+              "original": {
+                "clock_ref": "c1",
+                "unit": "d",
+                "value": 1.25
+              }
+            },
+            "sample_clock": {
+              "hours": 24,
+              "origin_event": "production-inoculation",
+              "origin_source": "example:study-B/inoculation-event",
+              "original": {
+                "clock_ref": "c1",
+                "unit": "d",
+                "value": 1
+              },
+              "sample_source": "example:study-B/sample-event"
+            },
+            "source": {
+              "mode": "existing",
+              "source": "example:study-B/observations/o1"
+            },
+            "status": "provided",
+            "transform": {
+              "mapping_provenance": "example:study-B/dictionary/VCC",
+              "mapping_revision": "example-reviewed-1",
+              "profile_revision": "0.1.0-logical-review",
+              "scale": "1/1000"
+            }
+          },
+          "o2": {
+            "analyte": "viable-cells",
+            "basis": "viable-over-total-count",
+            "canonical_unit": "1",
+            "canonical_value": 0.9,
+            "identity": {
+              "experimental_unit": "v1",
+              "namespace": "study-B",
+              "observation": "o2",
+              "sample": "s1"
+            },
+            "method": {
+              "id": "M-count",
+              "namespace": "example-methods",
+              "revision": "1",
+              "source": "example:methods/count-and-viability-procedure-v1"
+            },
+            "original": {
+              "censor_limit": null,
+              "local_name": "live_ratio",
+              "reason": null,
+              "unit": "1",
+              "value": 0.9
+            },
+            "quantity": "viability-fraction",
+            "release_clock": {
+              "hours": 30,
+              "original": {
+                "clock_ref": "c1",
+                "unit": "d",
+                "value": 1.25
+              }
+            },
+            "sample_clock": {
+              "hours": 24,
+              "origin_event": "production-inoculation",
+              "origin_source": "example:study-B/inoculation-event",
+              "original": {
+                "clock_ref": "c1",
+                "unit": "d",
+                "value": 1
+              },
+              "sample_source": "example:study-B/sample-event"
+            },
+            "source": {
+              "mode": "existing",
+              "source": "example:study-B/observations/o2"
+            },
+            "status": "provided",
+            "transform": {
+              "mapping_provenance": "example:study-B/dictionary/live_ratio",
+              "mapping_revision": "example-reviewed-1",
+              "profile_revision": "0.1.0-logical-review",
+              "scale": "1"
+            }
+          },
+          "o3": {
+            "analyte": "glucose",
+            "basis": "mass-per-culture-volume",
+            "canonical_unit": "g/L",
+            "canonical_value": 2,
+            "identity": {
+              "experimental_unit": "v1",
+              "namespace": "study-B",
+              "observation": "o3",
+              "sample": "s1"
+            },
+            "method": {
+              "id": "M-glucose",
+              "namespace": "example-methods",
+              "revision": "1",
+              "source": "example:methods/glucose-assay-procedure-v1"
+            },
+            "original": {
+              "censor_limit": null,
+              "local_name": "glu_mg",
+              "reason": null,
+              "unit": "mg/L",
+              "value": 2000
+            },
+            "quantity": "glucose-mass-concentration",
+            "release_clock": {
+              "hours": 30,
+              "original": {
+                "clock_ref": "c1",
+                "unit": "d",
+                "value": 1.25
+              }
+            },
+            "sample_clock": {
+              "hours": 24,
+              "origin_event": "production-inoculation",
+              "origin_source": "example:study-B/inoculation-event",
+              "original": {
+                "clock_ref": "c1",
+                "unit": "d",
+                "value": 1
+              },
+              "sample_source": "example:study-B/sample-event"
+            },
+            "source": {
+              "mode": "existing",
+              "source": "example:study-B/observations/o3"
+            },
+            "status": "provided",
+            "transform": {
+              "mapping_provenance": "example:study-B/dictionary/glu_mg",
+              "mapping_revision": "example-reviewed-1",
+              "profile_revision": "0.1.0-logical-review",
+              "scale": "1/1000"
+            }
+          }
+        },
+        "references": [
+          {
+            "entity_type": "clone",
+            "external_id": "CL-7",
+            "id": "clone",
+            "namespace": "example-bank",
+            "source": "example:bank/CL-7"
+          },
+          {
+            "entity_type": "recipe",
+            "external_id": "R-9",
+            "id": "recipe",
+            "namespace": "example-formulation",
+            "revision": "2",
+            "source": "example:recipes/R-9/v2"
+          },
+          {
+            "entity_type": "material-lot",
+            "external_id": "L-4",
+            "id": "lot",
+            "namespace": "example-inventory",
+            "source": "example:inventory/L-4"
+          }
+        ],
+        "study": "study-B",
+        "unit": {
+          "id": "v1",
+          "independence_definition": "independent production vessel under the example design",
+          "source": "example:study-B/unit",
+          "type": "vessel"
+        }
+      }
+    ],
+    "release_times_preserved": [
+      25,
+      30
+    ],
+    "scope": "Fictional representations normalized with explicit mappings; not a tested SQI or evidence of biological equivalence.",
+    "status": "example-only-semantic-conformance"
+  },
+  "pins": {
+    "ablation": {
+      "commit": "387c0e5b9e6ce055f72cd699ae778194caf18be5",
+      "path": "benchmarks/ablation/results.json",
+      "sha256": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8"
+    },
+    "figure_analysis": {
+      "commit": "24d606ea02c34318ac7be28e4617db046eb61cae",
+      "path": "scripts/analyze_companion_figures.py",
+      "sha256": "e284d4fe9020876a2cc6b36dc2c2263ae81f0ba877c376978df9e4a7c229f731"
+    },
+    "fixture_closeout": {
+      "commit": "fa21263255215af5ec9f0ad767031b2dd5ee5897",
+      "path": "benchmarks/analytical-fixtures/registry-links.yaml",
+      "sha256": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd"
+    },
+    "registry": {
+      "commit": "4fbd58941797e56223f29efae4e420098db9f7e1",
+      "path": "review/requirements/registry.json",
+      "sha256": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e"
+    },
+    "scores": {
+      "commit": "c09903c4cd7f3171d6dea326c2578216ef8f359b",
+      "path": "review/priorities/v0.2/handoff-v0.2.1/evidence.json",
+      "sha256": "063be03cc7b0d8e1ceadae03d83e352215b29f8374769087b88abdad3dc8ef07"
+    },
+    "weights": {
+      "commit": "c09903c4cd7f3171d6dea326c2578216ef8f359b",
+      "path": "review/priorities/v0.2/handoff-v0.2.1/weights.json",
+      "sha256": "678b9133ef169998ff8c8dffb5e514cee04ae4eed758b9a6be80884c1f7bb764"
+    }
+  },
+  "portfolio_interpretation": [
+    "Uniform canonical SQ primary; stakeholder and missing-score sensitivities use frozen #97 weights.",
+    "Accepted #98 heuristic maximizes weighted any-instance. Fractional and all-instance scores evaluate those portfolios; fractional utility is a prospective objective, not reoptimized here.",
+    "Each parent weight is split across all catalog SQIs for fractional coverage, not the 285 priority-eligible designs; 221 SQ/286 SQI denominators retained.",
+    "Optimistic non-plotted baseline/alternative availability and unresolved condition omissions remain. No harmonization or complete-route empirical coverage is earned.",
+    "Knee is descriptive normalized positive distance from the endpoint chord; adjacent gains and differences across budgets/scenarios are not confidence intervals or a mandatory threshold.",
+    "Field-count is a role proxy. Burden uses #98 illustrative 1 reporting/2 linkage role cost. Actual acquisition, curation, data generation, computation and external effort not measured. No new optimizer or #98 figure overwrite."
+  ],
+  "priority_diagnostics": {
+    "complete_sqs": 29,
+    "dimensions": {
+      "actionability": {
+        "frequencies": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 17,
+          "4": 143,
+          "5": 15
+        },
+        "known": 177,
+        "mean": 3.966101694915,
+        "population_sd": 0.474172548211,
+        "unknown": 44
+      },
+      "demand": {
+        "frequencies": {
+          "0": 0,
+          "1": 3,
+          "2": 6,
+          "3": 27,
+          "4": 119,
+          "5": 34
+        },
+        "known": 189,
+        "mean": 3.925925925926,
+        "population_sd": 0.766228180207,
+        "unknown": 32
+      },
+      "economic_value": {
+        "frequencies": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 28,
+          "5": 0
+        },
+        "known": 30,
+        "mean": 3.933333333333,
+        "population_sd": 0.249443825785,
+        "unknown": 191
+      },
+      "generalizability": {
+        "frequencies": {
+          "0": 0,
+          "1": 3,
+          "2": 16,
+          "3": 85,
+          "4": 69,
+          "5": 7
+        },
+        "known": 180,
+        "mean": 3.338888888889,
+        "population_sd": 0.761313841613,
+        "unknown": 41
+      },
+      "unmet_need": {
+        "frequencies": {
+          "0": 0,
+          "1": 1,
+          "2": 5,
+          "3": 35,
+          "4": 144,
+          "5": 3
+        },
+        "known": 188,
+        "mean": 3.760638297872,
+        "population_sd": 0.546890257984,
+        "unknown": 33
+      }
+    },
+    "four_or_five": 562,
+    "interpretation": "Score compression, selection and missingness may explain apparent stakeholder stability; #174 owns independent review. No re-scoring.",
+    "known": 764,
+    "midpoint_composite_pearson_scientific_commercial": 0.910039438979,
+    "midpoint_composite_stats": {
+      "balanced": {
+        "max": 90.0,
+        "mean": 68.013574660633,
+        "min": 31.0,
+        "population_sd": 10.915856554841
+      },
+      "commercial": {
+        "max": 88.0,
+        "mean": 64.597285067873,
+        "min": 37.0,
+        "population_sd": 9.506882091873
+      },
+      "equal_dimension": {
+        "max": 90.0,
+        "mean": 67.37556561086,
+        "min": 30.0,
+        "population_sd": 10.58254091376
+      },
+      "scientific": {
+        "max": 97.5,
+        "mean": 70.303167420814,
+        "min": 25.5,
+        "population_sd": 12.101510279854
+      }
+    },
+    "score_frequencies": {
+      "0": 0,
+      "1": 7,
+      "2": 29,
+      "3": 166,
+      "4": 503,
+      "5": 59
+    },
+    "unknown": 341
+  },
+  "status": "conditional-projections-and-illustrative-semantic-checks",
+  "version": "0.1.0-methodology-review"
+}
