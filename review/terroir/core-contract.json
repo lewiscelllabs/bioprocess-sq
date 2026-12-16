@@ -1,0 +1,600 @@
+{
+  "version": "0.1.0-pilot",
+  "status": "local-provisional-not-official",
+  "input_commit": "6aa6b3e3f80fcdd1873c4bfad0b25888cef40e4f",
+  "engine": "duckdb==1.4.3",
+  "pins": {
+    "review/requirements/registry.json": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e",
+    "review/miaybe-proposal/semantic-profile.json": "ca490d8066708b5344f65e8691ca81c1b28cab6e06e02d5c6df49dd30a44ebde",
+    "review/miaybe-proposal/specification.json": "ad9d5756d24e8351aa55dc9c4be2db0be6a417b01bff764b8811fdefdba2ce7f",
+    "review/miaybe-proposal/reporting-interface.json": "b12a7a244ad2c3956eb8ed3a912d55d14ee0e5dafddd26e12a9eb541e776394f",
+    "benchmarks/analytical-fixtures/registry-links.yaml": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd",
+    "benchmarks/analytical-fixtures/inputs.yaml": "09d79b1d0be21cddef645ca4d104c5f95d062fcf5d3db530bfe1bda5c75aa495",
+    "benchmarks/analytical-fixtures/references.yaml": "0a91b386710c289e7caeb59c87b5b5cb3db0ecc254c9b140c6f121e3f165ff9b",
+    "benchmarks/ablation/results.json": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8",
+    "benchmarks/synthetic/assembly/freeze-receipt.json": "ec92342245794cd3796263b5d3aa648b51c91f3ca9987d9428450a7c24cfb645",
+    "benchmarks/synthetic/assembly/qualification-summary.json": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862",
+    "benchmarks/synthetic/execution/summary.json": "6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff"
+  },
+  "scope": "Logical structural dispositions only; no actual source mappings, scientific evidence of sufficiency, new coverage or new mandatory reporting fields. P1-P4 validate selected routes separately.",
+  "roles": {
+    "unit-id": {
+      "disposition": "core-structure",
+      "relations": [
+        "experimental_unit"
+      ],
+      "reason": "Stable study-scoped independent unit; designation must come from source evidence.",
+      "scientific_validation": "untested"
+    },
+    "observation-link": {
+      "disposition": "core-structure",
+      "relations": [
+        "observation",
+        "sample",
+        "assay"
+      ],
+      "reason": "Discriminated target and study-qualified joins, including unresolved source-only grain.",
+      "scientific_validation": "untested"
+    },
+    "measurement-unit": {
+      "disposition": "core-structure",
+      "relations": [
+        "quantity",
+        "unit_conversion",
+        "observation_version"
+      ],
+      "reason": "Original and canonical unit/value, property/basis and qualified transform retained.",
+      "scientific_validation": "untested"
+    },
+    "sample-time": {
+      "disposition": "core-structure",
+      "relations": [
+        "sample",
+        "time_point",
+        "observation_version"
+      ],
+      "reason": "Collection and acquisition have distinct exact time links.",
+      "scientific_validation": "untested"
+    },
+    "time-origin": {
+      "disposition": "core-structure",
+      "relations": [
+        "clock",
+        "clock_alignment",
+        "time_point"
+      ],
+      "reason": "Scoped clock origin and explicit directed alignment.",
+      "scientific_validation": "untested"
+    },
+    "analysis-window": {
+      "disposition": "partial-structure",
+      "relations": [
+        "analysis_contract"
+      ],
+      "reason": "Window reference and time points only; window execution in P1/P2.",
+      "scientific_validation": "untested"
+    },
+    "method-id": {
+      "disposition": "core-structure",
+      "relations": [
+        "method",
+        "assay",
+        "observation_version"
+      ],
+      "reason": "Procedure identity and revision.",
+      "scientific_validation": "untested"
+    },
+    "calibration-basis": {
+      "disposition": "core-structure",
+      "relations": [
+        "calibration",
+        "assay",
+        "observation_version"
+      ],
+      "reason": "Versioned method, signal, gain, offset, valid range and declared censoring.",
+      "scientific_validation": "untested"
+    },
+    "endpoint-observation": {
+      "disposition": "core-structure",
+      "relations": [
+        "observation",
+        "observation_version",
+        "analysis_observation"
+      ],
+      "reason": "Explicit analyst endpoint role and version; scientific rule still needed.",
+      "scientific_validation": "untested"
+    },
+    "factor-observation": {
+      "disposition": "core-structure",
+      "relations": [
+        "observation",
+        "observation_version",
+        "factor",
+        "exposure"
+      ],
+      "reason": "Quantity-basis observations and delivered exposure separate from assignment.",
+      "scientific_validation": "untested"
+    },
+    "predictor-observation": {
+      "disposition": "core-structure",
+      "relations": [
+        "analysis_observation",
+        "v_asof_observation"
+      ],
+      "reason": "Explicit exact predictor versions and timing, not automatic feature selection.",
+      "scientific_validation": "untested"
+    },
+    "reference-observation": {
+      "disposition": "partial-structure",
+      "relations": [
+        "analysis_observation",
+        "assay"
+      ],
+      "reason": "Analyst-visible independent reference measurement role, never controlled scoring answers.",
+      "scientific_validation": "untested"
+    },
+    "orthogonal-assay": {
+      "disposition": "partial-structure",
+      "relations": [
+        "assay",
+        "calibration",
+        "observation_version"
+      ],
+      "reason": "Separate method/signal/calibration lineage, scientific independence to be adjudicated.",
+      "scientific_validation": "untested"
+    },
+    "population-frame": {
+      "disposition": "partial-structure",
+      "relations": [
+        "study",
+        "experimental_unit",
+        "analysis_contract"
+      ],
+      "reason": "Known member records and population reference; not denominator eligibility computation.",
+      "scientific_validation": "untested"
+    },
+    "criterion": {
+      "disposition": "core-structure",
+      "relations": [
+        "criterion"
+      ],
+      "reason": "Bound/direction/aggregation with typed quantity; specialized tie rules remain analysis.",
+      "scientific_validation": "untested"
+    },
+    "comparison-group": {
+      "disposition": "core-structure",
+      "relations": [
+        "design",
+        "factor",
+        "assignment",
+        "exposure"
+      ],
+      "reason": "Assigned level and delivered exposure distinguishable; actual comparisons not inferred.",
+      "scientific_validation": "untested"
+    },
+    "background-context": {
+      "disposition": "partial-structure",
+      "relations": [
+        "design",
+        "factor",
+        "stratum_member"
+      ],
+      "reason": "Declared factor and stratum context only.",
+      "scientific_validation": "untested"
+    },
+    "clone-id": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No clone/bank/lineage-specific entity in P0.",
+      "scientific_validation": "untested"
+    },
+    "material-lot-id": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No versioned lot/use relation in P0.",
+      "scientific_validation": "untested"
+    },
+    "recipe-id": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No recipe/composition revision or lot-use relation in P0.",
+      "scientific_validation": "untested"
+    },
+    "site-id": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No site-specific accession or intersite harmonization in P0.",
+      "scientific_validation": "untested"
+    },
+    "culture-mode": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No process-mode/phase relation in P0.",
+      "scientific_validation": "untested"
+    },
+    "scale": {
+      "disposition": "partial-structure",
+      "relations": [
+        "quantity",
+        "observation_version"
+      ],
+      "reason": "Quantity basis can retain recorded scale; no inventory/process scale semantics.",
+      "scientific_validation": "untested"
+    },
+    "group-link": {
+      "disposition": "core-structure",
+      "relations": [
+        "unit_group",
+        "group_member"
+      ],
+      "reason": "Explicit membership distinct from observational grain.",
+      "scientific_validation": "untested"
+    },
+    "pair-link": {
+      "disposition": "core-structure",
+      "relations": [
+        "unit_group",
+        "group_member"
+      ],
+      "reason": "Pair-kind grouping, not an asserted matching or causal claim.",
+      "scientific_validation": "untested"
+    },
+    "exclusion-status": {
+      "disposition": "partial-structure",
+      "relations": [
+        "observation_version",
+        "pathway_requirement"
+      ],
+      "reason": "Value status/reason and pathway state, not full unit exclusion adjudication.",
+      "scientific_validation": "untested"
+    },
+    "design-assignment": {
+      "disposition": "core-structure",
+      "relations": [
+        "design",
+        "factor",
+        "assignment"
+      ],
+      "reason": "Separate assignment and allocation evidence.",
+      "scientific_validation": "untested"
+    },
+    "delivered-exposure": {
+      "disposition": "core-structure",
+      "relations": [
+        "exposure",
+        "factor"
+      ],
+      "reason": "Delivered level and time distinct from assignment.",
+      "scientific_validation": "untested"
+    },
+    "adjustment-set": {
+      "disposition": "partial-structure",
+      "relations": [
+        "design",
+        "stratum_member",
+        "analysis_contract"
+      ],
+      "reason": "Covariate grain retained, explicit causally qualified adjustment set deferred.",
+      "scientific_validation": "untested"
+    },
+    "covariate-values": {
+      "disposition": "core-structure",
+      "relations": [
+        "stratum_cell",
+        "stratum_member",
+        "observation"
+      ],
+      "reason": "Aggregate or measured values; do not expand aggregate cells into physical units.",
+      "scientific_validation": "untested"
+    },
+    "contrast": {
+      "disposition": "partial-structure",
+      "relations": [
+        "design",
+        "factor",
+        "analysis_contract"
+      ],
+      "reason": "Design/estimand references, contrast computation and weighting deferred.",
+      "scientific_validation": "untested"
+    },
+    "support-range": {
+      "disposition": "partial-structure",
+      "relations": [
+        "stratum_cell",
+        "calibration",
+        "candidate"
+      ],
+      "reason": "Declared cells/calibration/support candidates; overlap and feasibility remain analytical.",
+      "scientific_validation": "untested"
+    },
+    "endpoint-rule": {
+      "disposition": "partial-structure",
+      "relations": [
+        "analysis_contract",
+        "criterion"
+      ],
+      "reason": "Rule reference and threshold; event ascertainment deferred.",
+      "scientific_validation": "untested"
+    },
+    "event-status": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No typed event ascertainment or competing-risk state in P0.",
+      "scientific_validation": "untested"
+    },
+    "follow-up-time": {
+      "disposition": "partial-structure",
+      "relations": [
+        "time_point",
+        "analysis_contract"
+      ],
+      "reason": "Actual timestamps/window reference; risk follow-up semantics deferred.",
+      "scientific_validation": "untested"
+    },
+    "event-log": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No typed process-event trajectory in P0; exposure rows are not a complete log.",
+      "scientific_validation": "untested"
+    },
+    "release-time": {
+      "disposition": "core-structure",
+      "relations": [
+        "observation_version",
+        "time_point",
+        "v_asof_observation"
+      ],
+      "reason": "Independent release state linked to exact version; provided unknown release retained.",
+      "scientific_validation": "untested"
+    },
+    "decision-origin": {
+      "disposition": "core-structure",
+      "relations": [
+        "analysis_contract",
+        "time_point"
+      ],
+      "reason": "Decision cutoff and scoped clock.",
+      "scientific_validation": "untested"
+    },
+    "evaluation-split": {
+      "disposition": "core-structure",
+      "relations": [
+        "partition_member",
+        "v_group_partition"
+      ],
+      "reason": "Explicit unit/group partitions and validation of disjoint declared grouping.",
+      "scientific_validation": "untested"
+    },
+    "independent-reference": {
+      "disposition": "partial-structure",
+      "relations": [
+        "source_record",
+        "assay",
+        "calibration",
+        "derivation_input"
+      ],
+      "reason": "Lineage evidence only; scientific independence/reference scorer external.",
+      "scientific_validation": "untested"
+    },
+    "baseline": {
+      "disposition": "partial-structure",
+      "relations": [
+        "analysis_contract",
+        "design"
+      ],
+      "reason": "Design/estimand reference; specialized baseline policy deferred.",
+      "scientific_validation": "untested"
+    },
+    "candidates": {
+      "disposition": "core-structure",
+      "relations": [
+        "candidate",
+        "candidate_replicate"
+      ],
+      "reason": "Tested levels and replicate linkage, source-record-only if grain unresolved.",
+      "scientific_validation": "untested"
+    },
+    "constraints": {
+      "disposition": "core-structure",
+      "relations": [
+        "criterion",
+        "candidate"
+      ],
+      "reason": "Thresholds, units and aggregation rules; no claim feasibility computed.",
+      "scientific_validation": "untested"
+    },
+    "objective-rule": {
+      "disposition": "partial-structure",
+      "relations": [
+        "analysis_contract",
+        "criterion"
+      ],
+      "reason": "Estimand/rule reference and limits, not optimization or ties.",
+      "scientific_validation": "untested"
+    },
+    "uncertainty-basis": {
+      "disposition": "partial-structure",
+      "relations": [
+        "observation_version",
+        "unit_group"
+      ],
+      "reason": "Censoring and dependence linkage, not measurement-error or sampling models.",
+      "scientific_validation": "untested"
+    },
+    "equivalence-margin": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No confirmatory margin lock or equivalence inference in P0.",
+      "scientific_validation": "untested"
+    },
+    "policy-plan": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No prospective policy schedule/action model in P0.",
+      "scientific_validation": "untested"
+    },
+    "hypothesis-set": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No structured competing-hypothesis contract in P0.",
+      "scientific_validation": "untested"
+    },
+    "protocol-model": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No analytical model/assumption contract beyond references in P0.",
+      "scientific_validation": "untested"
+    },
+    "derived-endpoint": {
+      "disposition": "partial-structure",
+      "relations": [
+        "observation_version",
+        "derivation",
+        "derivation_input"
+      ],
+      "reason": "Exact output/input versions; no calculation or scientific validity claim.",
+      "scientific_validation": "untested"
+    },
+    "transform-lineage": {
+      "disposition": "core-structure",
+      "relations": [
+        "derivation",
+        "derivation_input",
+        "source_record",
+        "source_artifact"
+      ],
+      "reason": "Versioned dependency edges and source identity.",
+      "scientific_validation": "untested"
+    },
+    "external-record": {
+      "disposition": "partial-structure",
+      "relations": [
+        "source_artifact",
+        "source_record"
+      ],
+      "reason": "Versioned source locator/checksum, not external resolution/certificate scope.",
+      "scientific_validation": "untested"
+    },
+    "working-volume": {
+      "disposition": "partial-structure",
+      "relations": [
+        "quantity",
+        "observation_version"
+      ],
+      "reason": "Generic quantity and basis; no inventory balance.",
+      "scientific_validation": "untested"
+    },
+    "material-transfer": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No material flow or inventory ledger in P0.",
+      "scientific_validation": "untested"
+    },
+    "cell-exposure": {
+      "disposition": "partial-structure",
+      "relations": [
+        "quantity",
+        "derivation",
+        "derivation_input"
+      ],
+      "reason": "Derived quantity lineage only; no integral or volume qualification.",
+      "scientific_validation": "untested"
+    },
+    "product-mass-change": {
+      "disposition": "partial-structure",
+      "relations": [
+        "quantity",
+        "derivation",
+        "derivation_input"
+      ],
+      "reason": "Mass basis and lineage only; balance and transfer conditions deferred.",
+      "scientific_validation": "untested"
+    },
+    "lactate-series": {
+      "disposition": "partial-structure",
+      "relations": [
+        "observation_version",
+        "quantity",
+        "time_point"
+      ],
+      "reason": "Generic quantity/time; assay identity and longitudinal validity remain data-specific.",
+      "scientific_validation": "untested"
+    },
+    "vcd-series": {
+      "disposition": "partial-structure",
+      "relations": [
+        "observation_version",
+        "quantity",
+        "time_point"
+      ],
+      "reason": "Generic observed series; no invented quantity mapping, P2 tests defined corpus.",
+      "scientific_validation": "untested"
+    },
+    "reference-artifact": {
+      "disposition": "partial-structure",
+      "relations": [
+        "source_artifact",
+        "source_record"
+      ],
+      "reason": "Immutable analyst-visible definition provenance, controlled oracle remains outside.",
+      "scientific_validation": "untested"
+    },
+    "conditional-distribution": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No joint/predictive distribution representation in P0.",
+      "scientific_validation": "untested"
+    },
+    "feature-lineage": {
+      "disposition": "partial-structure",
+      "relations": [
+        "derivation",
+        "derivation_input",
+        "partition_member"
+      ],
+      "reason": "Versioned dependency/fold linkage; transitive feature leakage analysis deferred.",
+      "scientific_validation": "untested"
+    },
+    "ascertainment-context": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No independent adjudication/blinding state model in P0.",
+      "scientific_validation": "untested"
+    },
+    "confirmation-link": {
+      "disposition": "partial-structure",
+      "relations": [
+        "unit_group",
+        "group_member"
+      ],
+      "reason": "Confirmation grouping only; lock and independence not proven.",
+      "scientific_validation": "untested"
+    },
+    "condition-id": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No clone/recipe/condition-version composite identity in P0.",
+      "scientific_validation": "untested"
+    },
+    "inventory-boundary": {
+      "disposition": "deferred",
+      "relations": [],
+      "reason": "No typed control volume/pool/flux boundary in P0.",
+      "scientific_validation": "untested"
+    },
+    "decision-cost": {
+      "disposition": "partial-structure",
+      "relations": [
+        "quantity",
+        "observation_version",
+        "criterion"
+      ],
+      "reason": "Can represent numerical cost with basis; applicable cost model deferred.",
+      "scientific_validation": "untested"
+    }
+  },
+  "ddl_sha256": {
+    "core.sql": "2b0e560610029839995bf13a80957e02ce56a01fa05d198b2b6f7344c132b657",
+    "views.sql": "2bf6a87602718075edd3545df62b8385b3a5d6d20caaeb096315990df936eed7"
+  }
+}
