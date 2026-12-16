@@ -1,0 +1,1212 @@
+{
+  "version": "0.1.0-interface-review",
+  "status": "provisional-awaiting-terroir-executable-validation",
+  "pins": {
+    "specification.json": {
+      "commit": "0b5262646294e5e902e1ff1e37035a3beec87338",
+      "path": "review/miaybe-proposal/specification.json",
+      "sha256": "ad9d5756d24e8351aa55dc9c4be2db0be6a417b01bff764b8811fdefdba2ce7f"
+    },
+    "semantic-profile.json": {
+      "commit": "0b5262646294e5e902e1ff1e37035a3beec87338",
+      "path": "review/miaybe-proposal/semantic-profile.json",
+      "sha256": "ca490d8066708b5344f65e8691ca81c1b28cab6e06e02d5c6df49dd30a44ebde"
+    },
+    "assessment.json": {
+      "commit": "0b5262646294e5e902e1ff1e37035a3beec87338",
+      "path": "review/miaybe-proposal/assessment.json",
+      "sha256": "410e278f392bdb13141a3b0f9569efd14c488cf3a6cb6e5115705469a8b3025b"
+    },
+    "methodology-assessment.json": {
+      "commit": "0b5262646294e5e902e1ff1e37035a3beec87338",
+      "path": "review/miaybe-proposal/methodology-assessment.json",
+      "sha256": "57782cbdc041d24e6afce2c7716cc0d615992ef0d71fddb41ba6fd19f62c6b34"
+    }
+  },
+  "scope": "Eleven proposed MIAYBE roles only; supplement, not a competing TERROIR schema, ingestion system, MIS mandate or new coverage analysis.",
+  "policy": {
+    "acceptance": "A candidate pathway requires applicable information, a typed effective value, source record/revision, AND all common + role + mode evidence conditions supported. Example evidence assertions are illustrative, not independently verified.",
+    "alternatives": "OR across qualified acquisition pathways for the same applicable role occurrence; no duplicate reporting requirement or credit. This is distinct from scientific OR routes in the #34 registry; do not replace their AND dependencies.",
+    "manual": "Manual fallback justified only when known information is needed and all four nonmanual paths are assessed as unavailable, unqualified or inapplicable, with reasons. Unresolved alternatives do not create a mandate; if an alternative is qualified, do not demand manual re-entry.",
+    "missing": "Keep unknown/unavailable/withheld/not-applicable separate; lack of a value does not create evidence, or require new measurements. Missing release does not invalidate otherwise suitable retrospective data; prospective use remains ineligible until availability and alignment established.",
+    "ownership": "MIAYBE describes information obligations and acquisition evidence; TERROIR owns canonical representation and mapping targets; ARBOR owns capture, linkage and transformation. Scientific evaluation owns answerability. No physical paths asserted.",
+    "feedback": "Return target binding/version, mapping classification, preservation and scientific result separately; if source information already exists, loss/ETL/access problems are not new reporting requirements."
+  },
+  "common_checks": {
+    "target_binding": "Evidence links the exact namespaced study/entity or observation version and preserves cardinality/grain; no guessed joins.",
+    "semantic_match": "Evidence establishes the role-specific value meaning and source semantics as required by the pinned specification/profile; valid type or matching label alone is insufficient.",
+    "source_provenance": "Reference and revision/record locate the original asserted information; preserve transformation provenance and access state."
+  },
+  "pathways": {
+    "existing": {
+      "specification_path": "existing",
+      "checks": {
+        "existing_binding": "The already captured record or dictionary applies to the exact entity, version and scientific meaning; no further entry."
+      }
+    },
+    "automatic": {
+      "specification_path": "automatic",
+      "checks": {
+        "capture_validated": "Versioned extraction/mapping validated against source fields, cardinality, meaning and status; source values and provenance retained."
+      }
+    },
+    "derived": {
+      "specification_path": "derived",
+      "checks": {
+        "dependencies_complete": "All needed observed input records and dependencies are accessible at the right grain, independently of held-out/reference truth.",
+        "transform_qualified": "Documented versioned derivation and applicability checks (including units, scope and error/calibration where relevant); known source semantics, no guessing."
+      }
+    },
+    "external": {
+      "specification_path": null,
+      "checks": {
+        "external_resolvable": "Authorized recipient can resolve the immutable/versioned external record and retrieve needed information; a URL/identifier alone is inadequate.",
+        "external_binding": "Validated link identifies correct entity, actual use/observation version and scope; preserve source revision and access restrictions.",
+        "external_role_binding": "Meet the element-specific external_link_condition with traceable evidence, not merely the generic external reference checks."
+      }
+    },
+    "manual": {
+      "specification_path": "manual",
+      "checks": {
+        "documented_manual": "Responsible reporter records known fact, with traceable documentation and applicable grain; no fabrication or invented measurement."
+      }
+    }
+  },
+  "elements": [
+    {
+      "proposal_id": "MIAYBE-P001",
+      "registry_role": "unit-id",
+      "entity": "experimental-unit",
+      "required_when": {
+        "always": true
+      },
+      "role_checks": {
+        "unit_identity": "Unique stable study/unit key and documented independence grain; validate any surrogate from a one-to-one compound key, not row index."
+      },
+      "external_link_condition": "Link to a versioned unit registry only with study scope and actual experimental-unit join.",
+      "logical_entity": "experimental-unit"
+    },
+    {
+      "proposal_id": "MIAYBE-P002",
+      "registry_role": "measurement-unit",
+      "entity": "observation",
+      "required_when": {
+        "flag": "numeric_observation"
+      },
+      "role_checks": {
+        "quantity_basis": "Explicit quantity/analyte/basis and original unit; conversion compatible, source values/version retained; no mass/molar or viable/total guess."
+      },
+      "external_link_condition": "Versioned assay/column dictionary linked to each observation; confirm exact quantity/basis, not a label match.",
+      "logical_entity": "observation"
+    },
+    {
+      "proposal_id": "MIAYBE-P003",
+      "registry_role": "sample-time",
+      "entity": "observation",
+      "required_when": {
+        "flag": "timed_observation"
+      },
+      "role_checks": {
+        "actual_sampling": "Actual event/collection time with relevant declared clock, never nominal schedule unless confirmed actual; elapsed derivation uses compatible anchor."
+      },
+      "external_link_condition": "Versioned acquisition log linked to exact sample/event with time basis.",
+      "logical_entity": "observation"
+    },
+    {
+      "proposal_id": "MIAYBE-P004",
+      "registry_role": "time-origin",
+      "entity": "clock",
+      "required_when": {
+        "always": true
+      },
+      "role_checks": {
+        "origin_scope": "Actual declared origin event and study/unit scope; verified relative-only origin acceptable, no fabricated absolute anchor or cross-clock alignment."
+      },
+      "external_link_condition": "Versioned process event/clock definition linked to the relevant scope.",
+      "logical_entity": "clock"
+    },
+    {
+      "proposal_id": "MIAYBE-P005",
+      "registry_role": "comparison-group",
+      "entity": "experimental-unit",
+      "required_when": {
+        "flag": "comparison_design"
+      },
+      "role_checks": {
+        "contrast_definition": "Contrast membership, factor identity/level and assigned vs observed basis bound to independent unit; no endpoint-derived assignment or assignment-as-delivery claim."
+      },
+      "external_link_condition": "Versioned actual design/assignment table linked to unit and contrast; not causal identification.",
+      "logical_entity": "comparison-design"
+    },
+    {
+      "proposal_id": "MIAYBE-P006",
+      "registry_role": "method-id",
+      "entity": "observation",
+      "required_when": {
+        "flag": "method_relevant"
+      },
+      "role_checks": {
+        "method_revision": "Resolvable exact procedure revision applied to observation; method label alone is not comparability, calibration or independence."
+      },
+      "external_link_condition": "Version-specific protocol accession with evidence of actual use; preserve qualification separately.",
+      "logical_entity": "method"
+    },
+    {
+      "proposal_id": "MIAYBE-P007",
+      "registry_role": "release-time",
+      "entity": "observation",
+      "required_when": {
+        "flag": "prospective_use"
+      },
+      "role_checks": {
+        "exact_version_availability": "Actual availability time of exact result version to intended analyst on declared clock; preserve independent observation status. No nominal turnaround inference; clock alignment and cutoff tested separately for prospective eligibility."
+      },
+      "external_link_condition": "Auditable, versioned availability log or archived result linked to exact result version and analyst access.",
+      "logical_entity": "observation"
+    },
+    {
+      "proposal_id": "MIAYBE-P008",
+      "registry_role": "clone-id",
+      "entity": "experimental-unit",
+      "required_when": {
+        "flag": "clone_relevant"
+      },
+      "role_checks": {
+        "clone_lineage": "Identity of actual clone at inoculation/use; verified lineage or one-to-one alias; host species or generic cell line not enough."
+      },
+      "external_link_condition": "Versioned cell-bank/lineage registry with actual unit/use linkage.",
+      "logical_entity": "experimental-unit"
+    },
+    {
+      "proposal_id": "MIAYBE-P009",
+      "registry_role": "recipe-id",
+      "entity": "material-use",
+      "required_when": {
+        "flag": "formulation_relevant"
+      },
+      "role_checks": {
+        "recipe_revision": "Exact recipe/preparation revision actually used; preserve use event and version; recipe identity does not prove composition or delivered exposure."
+      },
+      "external_link_condition": "Versioned recipe/preparation record with actual use; link composition only if needed and scope/version established.",
+      "logical_entity": "material-use"
+    },
+    {
+      "proposal_id": "MIAYBE-P010",
+      "registry_role": "material-lot-id",
+      "entity": "material-use",
+      "required_when": {
+        "flag": "lot_relevant"
+      },
+      "role_checks": {
+        "lot_use": "Actual material and lot identity at use event, unique preparation/dispense link; vendor/date alone not enough."
+      },
+      "external_link_condition": "Versioned batch record/certificate scoped to actual material and lot used, not merely supplier.",
+      "logical_entity": "material-use"
+    },
+    {
+      "proposal_id": "MIAYBE-P011",
+      "registry_role": "culture-mode",
+      "entity": "culture-phase",
+      "required_when": {
+        "flag": "mode_relevant"
+      },
+      "role_checks": {
+        "executed_phase": "Executed mode at relevant phase and unit; infer only from documented feed/bleed and phase rule; other mode requires definition."
+      },
+      "external_link_condition": "Versioned executed process configuration and phase linked to unit; nominal protocol alone not enough.",
+      "logical_entity": "culture-phase"
+    }
+  ],
+  "feedback_contract": {
+    "scope": "One role occurrence or qualified scientific route in the agreed #38 test contexts; use stable IDs and source/target evidence pins.",
+    "required_keys": [
+      "proposal_id_or_registry_role",
+      "fixture_or_sqi",
+      "scientific_route_ids",
+      "source_binding",
+      "source_version",
+      "source_grain",
+      "acquisition_pathway",
+      "check_evidence",
+      "cdm_version",
+      "cdm_path",
+      "mapping_status",
+      "preservation_outcome",
+      "scientific_outcome",
+      "gap_class",
+      "remediation",
+      "evidence_ref"
+    ],
+    "mapping_status": [
+      "exact",
+      "transformable",
+      "partial-lossy",
+      "unsupported",
+      "ambiguous",
+      "untested"
+    ],
+    "preservation_outcome": [
+      "pass",
+      "fail",
+      "blocked",
+      "not-tested"
+    ],
+    "scientific_outcome": [
+      "reference-match",
+      "reference-mismatch",
+      "abstained-as-expected",
+      "blocked",
+      "not-tested"
+    ],
+    "gap_class": [
+      "source-reporting",
+      "missing-measurement",
+      "semantic-mapping",
+      "representation",
+      "transformation",
+      "access-query",
+      "scientific-adequacy",
+      "unresolved",
+      "none"
+    ],
+    "notes": "Missing physical paths/version remain null and untested; no claim of a production defect. Preserve alternative scientific route/dependency identifiers, unknown release with observed value, and independent references."
+  },
+  "examples": [
+    {
+      "id": "example-unit-id",
+      "proposal_id": "MIAYBE-P001",
+      "target": {
+        "study": "example-study",
+        "entity": "experimental-unit",
+        "record": "R1",
+        "record_version": "1"
+      },
+      "context": {},
+      "status": "provided",
+      "pathway": "automatic",
+      "value": {
+        "namespace": "example-study",
+        "id": "R1"
+      },
+      "source": {
+        "artifact": "example:unit-id-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:unit-id/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:unit-id/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:unit-id/source_provenance"
+        },
+        "unit_identity": {
+          "state": "supported",
+          "evidence_ref": "example:unit-id/unit_identity"
+        },
+        "capture_validated": {
+          "state": "supported",
+          "evidence_ref": "example:unit-id/capture_validated"
+        }
+      },
+      "expected": "candidate-satisfied",
+      "transform": {
+        "id": "example:unit-id-mapping",
+        "revision": "1",
+        "inputs": [
+          {
+            "artifact": "example:unit-id-source",
+            "revision": "1",
+            "record": "example:record-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "example-measurement-unit",
+      "proposal_id": "MIAYBE-P002",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "numeric_observation": true
+      },
+      "status": "provided",
+      "pathway": "existing",
+      "value": {
+        "system": "local",
+        "code": "cells/mL",
+        "quantity_kind": "viable-cell-density",
+        "basis": "viable-count-per-culture-volume"
+      },
+      "source": {
+        "artifact": "example:measurement-unit-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:measurement-unit/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:measurement-unit/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:measurement-unit/source_provenance"
+        },
+        "quantity_basis": {
+          "state": "supported",
+          "evidence_ref": "example:measurement-unit/quantity_basis"
+        },
+        "existing_binding": {
+          "state": "supported",
+          "evidence_ref": "example:measurement-unit/existing_binding"
+        }
+      },
+      "expected": "candidate-satisfied"
+    },
+    {
+      "id": "example-sample-time",
+      "proposal_id": "MIAYBE-P003",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "timed_observation": true
+      },
+      "status": "provided",
+      "pathway": "derived",
+      "value": {
+        "elapsed": 24,
+        "unit": "h",
+        "clock_id": "c1"
+      },
+      "source": {
+        "artifact": "example:sample-time-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/source_provenance"
+        },
+        "actual_sampling": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/actual_sampling"
+        },
+        "dependencies_complete": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/dependencies_complete"
+        },
+        "transform_qualified": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/transform_qualified"
+        }
+      },
+      "expected": "candidate-satisfied",
+      "transform": {
+        "id": "example:sample-time-mapping",
+        "revision": "1",
+        "inputs": [
+          {
+            "artifact": "example:sample-time-source",
+            "revision": "1",
+            "record": "example:record-1"
+          },
+          {
+            "artifact": "example:actual-origin-log",
+            "revision": "1",
+            "record": "example:record-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "example-time-origin",
+      "proposal_id": "MIAYBE-P004",
+      "target": {
+        "study": "example-study",
+        "entity": "clock",
+        "record": "c1",
+        "record_version": "1"
+      },
+      "context": {},
+      "status": "provided",
+      "pathway": "manual",
+      "value": {
+        "clock_id": "c1",
+        "event": "actual production inoculation",
+        "scope": "experimental-unit",
+        "unit_ref": "R1"
+      },
+      "source": {
+        "artifact": "example:time-origin-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/source_provenance"
+        },
+        "origin_scope": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/origin_scope"
+        },
+        "documented_manual": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/documented_manual"
+        }
+      },
+      "expected": "candidate-satisfied",
+      "alternatives": {
+        "existing": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified existing path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/existing"
+        },
+        "automatic": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified automatic path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/automatic"
+        },
+        "derived": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified derived path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/derived"
+        },
+        "external": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified external path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/external"
+        }
+      }
+    },
+    {
+      "id": "example-comparison-group",
+      "proposal_id": "MIAYBE-P005",
+      "target": {
+        "study": "example-study",
+        "entity": "experimental-unit",
+        "record": "R1",
+        "record_version": "1"
+      },
+      "context": {
+        "comparison_design": true
+      },
+      "status": "provided",
+      "pathway": "existing",
+      "value": [
+        {
+          "comparison_id": "contrast-feed",
+          "group": "early",
+          "basis": "assigned"
+        }
+      ],
+      "source": {
+        "artifact": "example:comparison-group-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:comparison-group/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:comparison-group/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:comparison-group/source_provenance"
+        },
+        "contrast_definition": {
+          "state": "supported",
+          "evidence_ref": "example:comparison-group/contrast_definition"
+        },
+        "existing_binding": {
+          "state": "supported",
+          "evidence_ref": "example:comparison-group/existing_binding"
+        }
+      },
+      "expected": "candidate-satisfied"
+    },
+    {
+      "id": "example-method-id",
+      "proposal_id": "MIAYBE-P006",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "method_relevant": true
+      },
+      "status": "provided",
+      "pathway": "external",
+      "value": {
+        "namespace": "example-protocols",
+        "id": "count-method",
+        "revision": "1"
+      },
+      "source": {
+        "artifact": "example:method-id-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/source_provenance"
+        },
+        "method_revision": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/method_revision"
+        },
+        "external_resolvable": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/external_resolvable"
+        },
+        "external_binding": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/external_binding"
+        },
+        "external_role_binding": {
+          "state": "supported",
+          "evidence_ref": "example:example-method-id/role-specific-external-link"
+        }
+      },
+      "expected": "candidate-satisfied"
+    },
+    {
+      "id": "example-release-time",
+      "proposal_id": "MIAYBE-P007",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "prospective_use": true
+      },
+      "status": "provided",
+      "pathway": "automatic",
+      "value": {
+        "elapsed": 30,
+        "unit": "h",
+        "clock_id": "c1"
+      },
+      "source": {
+        "artifact": "example:release-time-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:release-time/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:release-time/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:release-time/source_provenance"
+        },
+        "exact_version_availability": {
+          "state": "supported",
+          "evidence_ref": "example:release-time/exact_version_availability"
+        },
+        "capture_validated": {
+          "state": "supported",
+          "evidence_ref": "example:release-time/capture_validated"
+        }
+      },
+      "expected": "candidate-satisfied",
+      "transform": {
+        "id": "example:release-time-mapping",
+        "revision": "1",
+        "inputs": [
+          {
+            "artifact": "example:release-time-source",
+            "revision": "1",
+            "record": "example:record-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "example-clone-id",
+      "proposal_id": "MIAYBE-P008",
+      "target": {
+        "study": "example-study",
+        "entity": "experimental-unit",
+        "record": "R1",
+        "record_version": "1"
+      },
+      "context": {
+        "clone_relevant": true
+      },
+      "status": "provided",
+      "pathway": "external",
+      "value": {
+        "namespace": "example-bank",
+        "id": "clone-1"
+      },
+      "source": {
+        "artifact": "example:clone-id-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:clone-id/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:clone-id/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:clone-id/source_provenance"
+        },
+        "clone_lineage": {
+          "state": "supported",
+          "evidence_ref": "example:clone-id/clone_lineage"
+        },
+        "external_resolvable": {
+          "state": "supported",
+          "evidence_ref": "example:clone-id/external_resolvable"
+        },
+        "external_binding": {
+          "state": "supported",
+          "evidence_ref": "example:clone-id/external_binding"
+        },
+        "external_role_binding": {
+          "state": "supported",
+          "evidence_ref": "example:example-clone-id/role-specific-external-link"
+        }
+      },
+      "expected": "candidate-satisfied"
+    },
+    {
+      "id": "example-recipe-id",
+      "proposal_id": "MIAYBE-P009",
+      "target": {
+        "study": "example-study",
+        "entity": "material-use",
+        "record": "use-1",
+        "record_version": "1"
+      },
+      "context": {
+        "formulation_relevant": true
+      },
+      "status": "provided",
+      "pathway": "external",
+      "value": {
+        "namespace": "example-recipes",
+        "id": "recipe-1",
+        "revision": "2"
+      },
+      "source": {
+        "artifact": "example:recipe-id-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:recipe-id/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:recipe-id/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:recipe-id/source_provenance"
+        },
+        "recipe_revision": {
+          "state": "supported",
+          "evidence_ref": "example:recipe-id/recipe_revision"
+        },
+        "external_resolvable": {
+          "state": "supported",
+          "evidence_ref": "example:recipe-id/external_resolvable"
+        },
+        "external_binding": {
+          "state": "supported",
+          "evidence_ref": "example:recipe-id/external_binding"
+        },
+        "external_role_binding": {
+          "state": "supported",
+          "evidence_ref": "example:example-recipe-id/role-specific-external-link"
+        }
+      },
+      "expected": "candidate-satisfied"
+    },
+    {
+      "id": "example-material-lot-id",
+      "proposal_id": "MIAYBE-P010",
+      "target": {
+        "study": "example-study",
+        "entity": "material-use",
+        "record": "use-1",
+        "record_version": "1"
+      },
+      "context": {
+        "lot_relevant": true
+      },
+      "status": "provided",
+      "pathway": "automatic",
+      "value": {
+        "namespace": "example-inventory",
+        "id": "lot-4"
+      },
+      "source": {
+        "artifact": "example:material-lot-id-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:material-lot-id/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:material-lot-id/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:material-lot-id/source_provenance"
+        },
+        "lot_use": {
+          "state": "supported",
+          "evidence_ref": "example:material-lot-id/lot_use"
+        },
+        "capture_validated": {
+          "state": "supported",
+          "evidence_ref": "example:material-lot-id/capture_validated"
+        }
+      },
+      "expected": "candidate-satisfied",
+      "transform": {
+        "id": "example:material-lot-id-mapping",
+        "revision": "1",
+        "inputs": [
+          {
+            "artifact": "example:material-lot-id-source",
+            "revision": "1",
+            "record": "example:record-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "example-culture-mode",
+      "proposal_id": "MIAYBE-P011",
+      "target": {
+        "study": "example-study",
+        "entity": "culture-phase",
+        "record": "phase-1",
+        "record_version": "1"
+      },
+      "context": {
+        "mode_relevant": true
+      },
+      "status": "provided",
+      "pathway": "derived",
+      "value": {
+        "mode": "fed-batch",
+        "phase": "production"
+      },
+      "source": {
+        "artifact": "example:culture-mode-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:culture-mode/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:culture-mode/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:culture-mode/source_provenance"
+        },
+        "executed_phase": {
+          "state": "supported",
+          "evidence_ref": "example:culture-mode/executed_phase"
+        },
+        "dependencies_complete": {
+          "state": "supported",
+          "evidence_ref": "example:culture-mode/dependencies_complete"
+        },
+        "transform_qualified": {
+          "state": "supported",
+          "evidence_ref": "example:culture-mode/transform_qualified"
+        }
+      },
+      "expected": "candidate-satisfied",
+      "transform": {
+        "id": "example:culture-mode-mapping",
+        "revision": "1",
+        "inputs": [
+          {
+            "artifact": "example:culture-mode-source",
+            "revision": "1",
+            "record": "example:record-1"
+          },
+          {
+            "artifact": "example:executed-phase-log",
+            "revision": "1",
+            "record": "example:record-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blocked-external-reference",
+      "proposal_id": "MIAYBE-P006",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "method_relevant": true
+      },
+      "status": "provided",
+      "pathway": "external",
+      "value": {
+        "namespace": "example-protocols",
+        "id": "count-method",
+        "revision": "1"
+      },
+      "source": {
+        "artifact": "example:method-id-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/source_provenance"
+        },
+        "method_revision": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/method_revision"
+        },
+        "external_resolvable": {
+          "state": "unresolved",
+          "reason": "Access for intended recipient not established"
+        },
+        "external_binding": {
+          "state": "supported",
+          "evidence_ref": "example:method-id/external_binding"
+        },
+        "external_role_binding": {
+          "state": "supported",
+          "evidence_ref": "example:blocked-external-reference/role-specific-external-link"
+        }
+      },
+      "expected": "unresolved-evidence"
+    },
+    {
+      "id": "manual-fallback-premature",
+      "proposal_id": "MIAYBE-P004",
+      "target": {
+        "study": "example-study",
+        "entity": "clock",
+        "record": "c1",
+        "record_version": "1"
+      },
+      "context": {},
+      "status": "provided",
+      "pathway": "manual",
+      "value": {
+        "clock_id": "c1",
+        "event": "actual production inoculation",
+        "scope": "experimental-unit",
+        "unit_ref": "R1"
+      },
+      "source": {
+        "artifact": "example:time-origin-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/source_provenance"
+        },
+        "origin_scope": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/origin_scope"
+        },
+        "documented_manual": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/documented_manual"
+        }
+      },
+      "expected": "unresolved-alternatives",
+      "alternatives": {
+        "existing": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified existing path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/existing"
+        },
+        "automatic": {
+          "state": "unresolved",
+          "reason": "Controller log not yet checked"
+        },
+        "derived": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified derived path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/derived"
+        },
+        "external": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified external path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/external"
+        }
+      }
+    },
+    {
+      "id": "rejected-nominal-schedule",
+      "proposal_id": "MIAYBE-P003",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "timed_observation": true
+      },
+      "status": "provided",
+      "pathway": "derived",
+      "value": {
+        "elapsed": 24,
+        "unit": "h",
+        "clock_id": "c1"
+      },
+      "source": {
+        "artifact": "example:sample-time-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/source_provenance"
+        },
+        "actual_sampling": {
+          "state": "contradicted",
+          "evidence_ref": "example:only nominal schedule is present"
+        },
+        "dependencies_complete": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/dependencies_complete"
+        },
+        "transform_qualified": {
+          "state": "supported",
+          "evidence_ref": "example:sample-time/transform_qualified"
+        }
+      },
+      "expected": "rejected-evidence",
+      "transform": {
+        "id": "example:sample-time-mapping",
+        "revision": "1",
+        "inputs": [
+          {
+            "artifact": "example:sample-time-source",
+            "revision": "1",
+            "record": "example:record-1"
+          },
+          {
+            "artifact": "example:actual-origin-log",
+            "revision": "1",
+            "record": "example:record-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-release-prospective",
+      "proposal_id": "MIAYBE-P007",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "prospective_use": true
+      },
+      "status": "unknown",
+      "expected": "unresolved-value",
+      "reason": "No version-specific availability log; observed value remains in source."
+    },
+    {
+      "id": "unknown-release-retrospective",
+      "proposal_id": "MIAYBE-P007",
+      "target": {
+        "study": "example-study",
+        "entity": "observation",
+        "record": "o1-v1",
+        "record_version": "1"
+      },
+      "context": {
+        "prospective_use": false
+      },
+      "status": "unknown",
+      "expected": "not-applicable",
+      "reason": "No version-specific availability log; observed value remains in source."
+    },
+    {
+      "id": "manual-reentry-not-justified",
+      "proposal_id": "MIAYBE-P004",
+      "target": {
+        "study": "example-study",
+        "entity": "clock",
+        "record": "c1",
+        "record_version": "1"
+      },
+      "context": {},
+      "status": "provided",
+      "pathway": "manual",
+      "value": {
+        "clock_id": "c1",
+        "event": "actual production inoculation",
+        "scope": "experimental-unit",
+        "unit_ref": "R1"
+      },
+      "source": {
+        "artifact": "example:time-origin-source",
+        "revision": "1",
+        "record": "example:record-1"
+      },
+      "checks": {
+        "target_binding": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/target_binding"
+        },
+        "semantic_match": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/semantic_match"
+        },
+        "source_provenance": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/source_provenance"
+        },
+        "origin_scope": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/origin_scope"
+        },
+        "documented_manual": {
+          "state": "supported",
+          "evidence_ref": "example:time-origin/documented_manual"
+        }
+      },
+      "expected": "manual-fallback-unjustified",
+      "alternatives": {
+        "existing": {
+          "state": "available-qualified",
+          "reason": "Versioned actual-origin record already satisfies P004",
+          "evidence_ref": "example:source-inventory/existing-origin"
+        },
+        "automatic": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified automatic path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/automatic"
+        },
+        "derived": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified derived path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/derived"
+        },
+        "external": {
+          "state": "unavailable",
+          "reason": "Illustrative source inventory has no qualified external path; reporter has documented known origin.",
+          "evidence_ref": "example:source-inventory/external"
+        }
+      }
+    }
+  ]
+}

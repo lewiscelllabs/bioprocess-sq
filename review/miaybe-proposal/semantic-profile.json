@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-logical-review",
+  "version": "0.2.0-logical-review",
   "status": "provisional-conceptual-profile-not-production-cdm",
   "purpose": "Shared implementation-neutral model for #37 and #38; not an interchange mandate, ontology release, or redesign of TERROIR. All #34 roles are accounted for conceptually; only 11 proposed reporting roles and example baseline semantics have concrete bindings.",
   "registry_pin": {
@@ -9,7 +9,7 @@
   },
   "terminology_policy": {
     "namespace": "miaybe-proposal",
-    "revision": "0.1.0-logical-review",
+    "revision": "0.2.0-logical-review",
     "preferred": "Use approved external controlled vocabularies/ontologies and unit systems (e.g. UCUM for units) where exact semantic mapping and release can be verified. Record scheme/ID/version, equivalence and mapping provenance; do not infer equivalence from labels.",
     "local": "The following bounded local vocabularies and exact scale factors support illustrative checks. They are not claimed to be official ontology or UCUM codes. Maintain version, definition, unit dimension and mappings; unknown/other terms need explicit review; do not invent external IDs.",
     "identity": "Local entities and groups require persistent namespace and ID, not shared vocabulary names; resolve versioned references and preserve grain.",
@@ -19,10 +19,10 @@
     "study": "Namespaced study/dataset, protocol, site, population and access scope.",
     "experimental-unit": "Independent physical or assigned unit; study membership and declared independence level. Distinguish vessel/run/well from sample, assay and repeated observation.",
     "sample": "Collection from a unit, with parent sample/aliquot or compartment linkage where applicable; sample is not necessarily independent.",
-    "observation": "Quantity/feature identity, analyte, basis, original numerical or categorical value/status, unit, observation-to-entity link, actual acquisition and release clocks when relevant, procedure and source.",
+    "observation": "Namespaced identity and exact observation version, quantity/analyte/basis, original value and observation status, unit and target link, actual acquisition time, separate availability state/time and source, method and provenance. A missing release time does not invalidate an observed value.",
     "quantity-definition": "Versioned semantic meaning: measurand, analyte/target, numerator/denominator or normalization basis, value type, compatible units and conversion constraints.",
     "method": "Resolvable identity/revision, procedure and assay context; comparability/qualification is separate.",
-    "clock": "Origin event, actual anchor if available, scope, time basis and synchronization; distinguish observation, release and decision time.",
+    "clock": "Origin event, actual anchor if available, scope, time basis and synchronization; distinguish observation, release and decision time. Preserve original clocks and any explicit alignment method, source and version; no assumed common origin.",
     "comparison-design": "Contrast, independent unit membership, factor identities/levels, assignment vs actual exposure, covariates, grouping, split and evidence assumptions.",
     "material-use": "Actual material/recipe/lot/cell provenance and use event/phase, amount/unit where observed; not just a product name.",
     "culture-phase": "Unit/phase/process mode; changes have explicit temporal scope.",
@@ -537,7 +537,7 @@
       "registry_role": "unit-id",
       "logical_entity": "experimental-unit",
       "semantic_contract": "study namespace + ID, controlled unit type and explicit independence grain",
-      "validation_and_limits": "validate unique namespace+ID and sample/observation unit links; independence declaration needs human assessment"
+      "validation_and_limits": "Validate unique namespace+ID, sample/observation unit links and distinct repeated observations; preserve grain/cardinality; independence declaration needs human assessment."
     },
     {
       "proposal_id": "MIAYBE-P002",
@@ -572,14 +572,14 @@
       "registry_role": "method-id",
       "logical_entity": "method",
       "semantic_contract": "namespaced resolvable procedure ID/revision; retained on observation",
-      "validation_and_limits": "require reference/link; shared method label is not assay equivalence or calibration"
+      "validation_and_limits": "Require reference/link; shared method label is not assay equivalence, calibration or source independence. Qualified alternative routes retain calibration and dependence provenance."
     },
     {
       "proposal_id": "MIAYBE-P007",
       "registry_role": "release-time",
       "logical_entity": "observation",
-      "semantic_contract": "actual exact-version availability clock, separate from collection",
-      "validation_and_limits": "check order on compatible clock; unresolved time excluded from prospective use"
+      "semantic_contract": "Actual exact-version availability state and, when established, release clock/time + source, independent of observation value/status and collection time.",
+      "validation_and_limits": "Check same-clock chronology and decision cutoff; unknown/restricted/missing release does not invalidate numerical retrospective observations but bars prospective use. Distinct clocks need explicit proven alignment; no assumption or imputation."
     },
     {
       "proposal_id": "MIAYBE-P008",
@@ -612,12 +612,12 @@
   ],
   "baseline_contract": {
     "needed_when_applicable": [
-      "resolvable study/unit/sample or qualified observation target",
+      "resolvable study/unit/sample or qualified observation target, observation and exact-version identity; preserve repetition, cardinality and source grain",
       "quantity/analyte/basis and original value/status; explicit versioned mapping to quantity definition",
-      "original and canonical unit/value where compatible, transform provenance; no automatic mass\u2013molar or viable\u2013total conversion",
-      "actual collection/event time and clock when temporal; availability time for prospective analyses",
-      "method and context where needed to interpret comparability; applicable design/contrast, factor/level, actual/assigned exposure and population/constraints",
-      "source lineage and missingness/uncertainty, relevant observations and alternative-route dependencies"
+      "original and canonical unit/value where compatible, transform provenance; no automatic mass–molar or viable–total conversion",
+      "actual collection/event time and clock when temporal; separate exact-version availability status/time, source and aligned decision cutoff for prospective analyses only",
+      "method and context where needed to interpret comparability; applicable design/contrast, factor/level, actual/assigned exposure and population/constraints; assignment is not delivered exposure",
+      "source lineage and missingness/uncertainty, relevant observations and alternative-route dependencies; retain independent measurement/calibration lineage and actual recipe/lot use with revision and scope of any linked composition/certificate"
     ],
     "not_required_universally": "The 50 non-plotted roles and five deferred field proxies are not newly mandated fields. A route may need additional observations, design, analysis or external records not specified in this lean profile; absence can make the route unsupported. Demonstration of an observation mapping does not establish complete SQI coverage."
   },
@@ -670,7 +670,14 @@
       "min": "1/60",
       "h": "1",
       "d": "24"
-    }
+    },
+    "release_status": [
+      "provided",
+      "unknown",
+      "unavailable",
+      "withheld",
+      "not-applicable"
+    ]
   },
   "quantity_definitions": {
     "vcd": {
@@ -799,5 +806,13 @@
       "unresolved"
     ],
     "boundary": "#38 can return design mapping and scoped round-trip outcomes; #37 revises proposal as needed. No verified claim from unexecuted mapping."
+  },
+  "availability_policy": {
+    "independent_states": "Observation status describes the value; release status describes knowledge of availability of that exact version, independently. Unknown, unavailable or withheld release can coexist with a provided value.",
+    "retrospective": "Retain observed values with their collection time, identity, units, original and canonical evidence even if release is unknown. Numerical retrospective eligibility here is conditional on other scientific requirements; no guarantee of answerability.",
+    "prospective": "A predictor must be provided and have evidence of actual release of the exact version, on a clock aligned with the decision origin, with both collection and release no later than the cutoff. Unknown, omitted, unavailable, withheld or not-applicable release and unresolved clock alignment never authorize prospective use.",
+    "capture": "Prefer actual LIMS/result approval/version logs, reliable linkage or a verified availability derivation; never infer release from collection or nominal turnaround. Record a known release manually only if no reliable pathway exists; preserve unresolved state without fabrication.",
+    "example_scope": "The demonstration supports a single declared experimental-unit clock; separate time records preserve their original source and normalized scale. Other clock relationships require explicit alignment provenance and a qualified transform outside this example; no cross-clock prediction credit.",
+    "evidence_scope": "PR #268 at 27c3dcf7681fefe8df867cf77247d66e3cee5ea2 reproduces a limitation in the prior #266 illustrative contract. Actual TERROIR schema/ETL mappings and corpus round-trip were unavailable; no actual TERROIR limitation is verified."
   }
 }

@@ -1,18 +1,32 @@
 """Review-limited #38 regression checks; no production TERROIR inference."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from check_terroir_adequacy import build_report, fixture_transport, transport
+from check_terroir_adequacy import (
+    OUTPUT, PLAN, build_report, fixture_transport, replay_pinned_inputs, transport,
+)
+from evaluation_contract import load_yaml
 
 
 class TerroirAdequacyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = build_report()
+
+    def test_historical_report_is_unchanged(self):
+        self.assertEqual(self.report, json.loads(OUTPUT.read_text()))
+        self.assertEqual(self.report["input_commit"], load_yaml(PLAN)["input_commit"])
+
+    def test_historical_replay_rejects_mismatched_pin(self):
+        plan = deepcopy(load_yaml(PLAN))
+        plan["pins"]["review/miaybe-proposal/semantic-profile.json"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Historical commit does not match pinned evidence"):
+            replay_pinned_inputs(plan)
 
     def test_all_existing_controls_preserved(self):
         fixtures = self.report["fixture_roundtrips"]

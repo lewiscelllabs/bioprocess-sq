@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from assess_miaybe_methodology import (  # noqa: E402
     compare_examples, knee, methodology_assessment, normalize_source,
+    numeric_retrospective_candidate, prospective_timing_eligible,
     stable_float_values, validate_profile,
 )
 from assess_miaybe_proposal import PROPOSAL, load_proposal, read_json, verified_input  # noqa: E402
@@ -104,6 +105,90 @@ class MiaybeMethodologyTests(unittest.TestCase):
         x = normalize_source(source, self.profile)["observations"]["o1"]
         self.assertIsNone(x["canonical_value"])
         self.assertEqual(x["original"]["censor_limit"]["value"], 5000)
+
+    def test_release_states_are_independent_of_observation_status(self):
+        original = self.demo["sources"][0]
+        for status in ("unknown", "unavailable", "withheld", "not-applicable", None):
+            with self.subTest(release_status=status):
+                source = deepcopy(original)
+                obs = source["observations"][0]
+                if status is None:
+                    del obs["release_time"]
+                else:
+                    obs["release_time"] = {"status": status, "reason": "test unresolved release",
+                                           "source": "test source inventory"}
+                x = normalize_source(source, self.profile)["observations"]["o1"]
+                self.assertEqual(x["status"], "provided")
+                self.assertEqual(x["canonical_value"], 1000000)
+                self.assertEqual(x["original"]["value"], obs["value"])
+                self.assertEqual(x["release_clock"]["status"], status or "unknown")
+                self.assertEqual(x["release_clock"]["original"], obs.get("release_time"))
+                self.assertIsNone(x["release_clock"]["hours"])
+                self.assertIsNone(x["release_clock"]["alignment"])
+                self.assertTrue(numeric_retrospective_candidate(x))
+                self.assertFalse(prospective_timing_eligible(
+                    x, decision_clock=x["sample_clock"]["identity"], decision_hours=1000))
+                # Missing value is independent, even if availability is known.
+                obs["status"], obs["reason"] = "unavailable", "measurement absent"
+                del obs["value"]
+                y = normalize_source(source, self.profile)["observations"]["o1"]
+                self.assertIsNone(y["canonical_value"])
+                self.assertFalse(numeric_retrospective_candidate(y))
+
+    def test_decision_cutoff_and_scoped_clock(self):
+        a, b = compare_examples(self.demo, self.profile)["normalized_sources"]
+        x, y = a["observations"]["o1"], b["observations"]["o1"]
+        self.assertTrue(prospective_timing_eligible(x, decision_clock=x["sample_clock"]["identity"],
+                                                    decision_hours=25))
+        self.assertFalse(prospective_timing_eligible(x, decision_clock=x["sample_clock"]["identity"],
+                                                     decision_hours=24))
+        self.assertFalse(prospective_timing_eligible(y, decision_clock=y["sample_clock"]["identity"],
+                                                     decision_hours=25))
+        self.assertTrue(prospective_timing_eligible(y, decision_clock=y["sample_clock"]["identity"],
+                                                    decision_hours=30))
+        self.assertFalse(prospective_timing_eligible(x, decision_clock=y["sample_clock"]["identity"],
+                                                     decision_hours=1000))
+        self.assertEqual(y["release_clock"]["alignment"]["scale_to_hours"], "24")
+        self.assertTrue(y["release_clock"]["source"])
+        self.assertTrue(y["release_clock"]["alignment"]["origin_source"])
+        source = deepcopy(self.demo["sources"][0])
+        obs = source["observations"][0]
+        obs["status"], obs["reason"] = "unknown", "value not known"
+        del obs["value"]
+        z = normalize_source(source, self.profile)["observations"]["o1"]
+        self.assertFalse(prospective_timing_eligible(z, decision_clock=z["sample_clock"]["identity"],
+                                                     decision_hours=1000))
+
+    def test_release_metadata_must_not_fabricate_availability(self):
+        source = deepcopy(self.demo["sources"][0])
+        raw = source["observations"][0]["release_time"]
+        original = deepcopy(raw)
+        for missing in ("source", "value", "clock_ref"):
+            with self.subTest(missing=missing):
+                source["observations"][0]["release_time"] = {k: v for k, v in original.items() if k != missing}
+                with self.assertRaises(ValidationError):
+                    normalize_source(source, self.profile)
+        source["observations"][0]["release_time"] = {**original, "status": "unknown", "reason": "missing"}
+        with self.assertRaises(ValidationError):
+            normalize_source(source, self.profile)
+        source["observations"][0]["release_time"] = {**original, "clock_ref": "unbound"}
+        with self.assertRaisesRegex(ValueError, "Unresolved clock"):
+            normalize_source(source, self.profile)
+
+    def test_repeated_assays_and_exact_versions_not_collapsed(self):
+        source = deepcopy(self.demo["sources"][0])
+        repeat = deepcopy(source["observations"][0])
+        repeat["id"] = "o1-revised"
+        repeat["release_time"]["value"] = 35
+        source["observations"].append(repeat)
+        rows = normalize_source(source, self.profile)["observations"]
+        self.assertEqual(len(rows), 4)
+        self.assertNotEqual(rows["o1"]["identity"], rows["o1-revised"]["identity"])
+        self.assertEqual(rows["o1"]["identity"]["sample"], rows["o1-revised"]["identity"]["sample"])
+        self.assertFalse(prospective_timing_eligible(rows["o1-revised"],
+                         decision_clock=rows["o1-revised"]["sample_clock"]["identity"], decision_hours=30))
+        self.assertTrue(prospective_timing_eligible(rows["o1"],
+                         decision_clock=rows["o1"]["sample_clock"]["identity"], decision_hours=30))
 
     def test_diagnostics_preserve_population_and_no_verified_coverage(self):
         r = self.report

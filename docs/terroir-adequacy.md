@@ -2,7 +2,7 @@
 
 **Status:** [#38](https://github.com/lewiscelllabs/bioprocess-sq/issues/38) review evidence; actual TERROIR/ARBOR conformance blocked. This 3-SP assessment is a design-level review and local test of the information-preservation contract, not a CDM implementation, validated mapping, production redesign, or operational recommendation.
 
-**December 16 continuation:** see the [independently SQ-derived executable CDM pilot proposal](terroir-cdm-proposal.md) for the corrected #37 inputs, local demonstration and additional effort approval gate. The observations below remain pinned historical assessment evidence.
+**December 16 continuation:** see the [independently SQ-derived executable CDM pilot proposal](terroir-cdm-proposal.md) for the corrected #37 inputs, local demonstration and additional effort approval gate. The observations below remain pinned historical assessment evidence. The merged #269 correction is the current MIAYBE contract; this report retains the #266 behavior only as historical evidence, not a current MIAYBE or TERROIR defect.
 
 ## Evidence and scope
 
@@ -74,7 +74,7 @@ Retain PI field-count elbow and illustrative burden curves: five-role shortlist 
 
 ## Reproduce and complete blocked cases
 
-From repository root with pinned evidence:
+From repository root in a full Git checkout (CI fetches full history):
 
 ```sh
 python -m pip install -r requirements.txt
@@ -84,7 +84,7 @@ python scripts/check_terroir_adequacy.py --check
 python -m unittest discover -s tests -p 'test_terroir_adequacy.py'
 ```
 
-Local run from a GitHub file snapshot, not full checkout: original controls 33/33; new runner 7 fixtures/33 controls, 8 mutation and 19 semantic probes; deterministic report check passed; 5 regression tests passed. This targeted change does not edit catalog or evaluation contracts. Full catalog validation, corpus suite and repository-wide regressions not run locally because full checkout unavailable; ordinary CI remains to be inspected. Replay pins accepted inputs byte-for-byte and compares accepted reference outcomes; changes fail loudly.
+Local run from a GitHub file snapshot, not full checkout: original controls 33/33; new runner 7 fixtures/33 controls, 8 mutation and 19 semantic probes; deterministic report check passed; 5 regression tests passed. This targeted change does not edit catalog or evaluation contracts. Full catalog validation, corpus suite and repository-wide regressions not run locally because full checkout unavailable; ordinary CI remains to be inspected. Replay pins accepted inputs byte-for-byte and compares accepted reference outcomes. On a newer checkout such as merged #269, the runner detects changed inputs, archives the immutable #266 input commit into a temporary directory, verifies every recorded SHA-256, overlays only the #38 review runner and plan, and executes the original review in isolation. The tracked historical report must still match exactly; no current MIAYBE file is replaced. A missing commit or failed archive pin check fails loudly. See the pilot proposal for the separately replayed corpus baseline and current semantic contract.
 
 The actual test remains small: for each A1–A7 use pinned source/reference and documented target paths; query required records and compare field value, status, timing, linkage and cardinality before rerunning existing controls. Record exact schema version, source/target paths, applicable conversion, query path, mapping classification, preservation and separate analytical result. For the **one** eligible context: core-peak_observed_vcd, SQI-0001/EVAL-0001, reference-complete from freeze SHA-256 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee; frozen qualification #199 and #211 aggregate linked by registry-links manifest. Obtain verified bundle (see [portable corpus verifier](../scripts/verify_portable_corpus.py) and [execution harness](../scripts/run_v1_corpus.py)); use existing context population/projection, not raw oracle data. Maintain unit/study/run, sample, assay, feature, actual sample and availability times, original unit/value/state and provenance, repeated daily measurements 0–5; compare source projection and existing per-run reference with 1e-9 absolute tolerance in registered 10^6 cells/mL unit. Confirm 12/12 only if independently recovered; preserve discrepancies and reasons. No other corpus contexts, new bindings, biological generation or large-scale experiments authorized. Blocked is neither pass nor unsupported mapping.
 

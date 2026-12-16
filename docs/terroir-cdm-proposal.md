@@ -145,7 +145,7 @@ No live ARBOR access is essential for this independent pilot. Essential resource
 
 ## Approval gate: additional implementation effort
 
-Retain #38's original 3-SP scope and draft status. The following **13 incremental SP** is a proposed lean executable pilot, not an expanded commitment. Scope and issue/milestone placement require maintainer approval; before executable work, reconcile the draft branch with merged #269 while retaining the original #266 evidence and replay its historical pins from the original checkout. Do not overwrite those results. Do not start these packages or change the execution plan yet. Estimates are relative effort, not calendar durations.
+Retain #38's original 3-SP scope and draft status. The following **13 incremental SP** is a proposed lean executable pilot, not an expanded commitment. Scope and issue/milestone placement require maintainer approval; the draft branch incorporates merged #269, with the original #266 assessment replayed from its immutable inputs in an isolated temporary tree. Do not overwrite those results. Do not start these packages or change the execution plan yet. Estimates are relative effort, not calendar durations.
 
 | Priority / package | SP | Dependencies | Testable acceptance |
 | --- | ---: | --- | --- |

@@ -11,7 +11,14 @@ from contextlib import closing
 from copy import deepcopy
 from hashlib import sha256
 import json
+from pathlib import Path
+import re
+import shutil
 import sqlite3
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
 
 from jsonschema import ValidationError
 
@@ -267,11 +274,56 @@ def mapping_review(plan, registry, profile, spec, assessment, links):
     return result
 
 
+def changed_pins(root, plan):
+    return [path for path, digest in plan["pins"].items()
+            if not (root / path).is_file()
+            or sha256((root / path).read_bytes()).hexdigest() != digest]
+
+
+def replay_pinned_inputs(plan):
+    """Run the same review against its immutable inputs, never the new #37 contract.
+
+    The input commit predates the #38 review itself. Overlay only the review
+    runner and plan, validate every pin before running, and keep generated
+    output in the temporary tree. No checkout, network access or in-place
+    restoration of main's corrected contracts is required.
+    """
+    commit = plan["input_commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("Historical replay requires a full input commit SHA")
+    with TemporaryDirectory(prefix="terroir-review-") as work:
+        root = Path(work) / "inputs"
+        root.mkdir()
+        archive = Path(work) / "inputs.tar"
+        try:
+            subprocess.run(["git", "archive", "--format=tar",
+                            f"--output={archive}", commit],
+                           cwd=ROOT, check=True, capture_output=True)
+        except subprocess.CalledProcessError as exc:
+            raise ValueError(f"Cannot archive pinned input commit {commit}; "
+                             "use a full Git checkout") from exc
+        with tarfile.open(archive) as bundle:
+            bundle.extractall(root, filter="data")
+        drift = changed_pins(root, plan)
+        if drift:
+            raise ValueError("Historical commit does not match pinned evidence: "
+                             + ", ".join(drift))
+        runner = root / "scripts/check_terroir_adequacy.py"
+        historical_plan = root / PLAN.relative_to(ROOT)
+        historical_plan.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(Path(__file__).resolve(), runner)
+        shutil.copy2(PLAN, historical_plan)
+        # The child imports the pinned version of every scientific method
+        # from its own tree. With all pins verified, it runs directly rather
+        # than recursing into this historical replay path.
+        subprocess.run([sys.executable, str(runner)], cwd=root, check=True)
+        return json.loads((root / OUTPUT.relative_to(ROOT)).read_bytes())
+
+
 def build_report():
     plan = load_yaml(PLAN)
-    for path, digest in plan["pins"].items():
-        if sha256((ROOT / path).read_bytes()).hexdigest() != digest:
-            raise ValueError("Pinned evidence changed: " + path)
+    if changed_pins(ROOT, plan):
+        return replay_pinned_inputs(plan)
     profile = read_json("review/miaybe-proposal/semantic-profile.json")
     spec = read_json("review/miaybe-proposal/specification.json")
     assessment = read_json("review/miaybe-proposal/assessment.json")

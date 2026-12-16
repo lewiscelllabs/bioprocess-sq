@@ -83,6 +83,38 @@ class MiaybeProposalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Release time precedes"):
             assess_example(case, self.spec)
 
+    def test_release_evidence_optional_for_retrospective_claims(self):
+        case = deepcopy(self.examples[0])
+        obs = case["records"][3]
+        obs["context"]["prospective_use"] = False
+        report = assess_example(case, self.spec)
+        self.assertEqual(report["review"], "complete")
+        self.assertEqual(report["claim_counts"]["applicable_information_occurrences"], 17)
+        obs["elements"]["MIAYBE-P007"] = {"status": "unknown", "reason": "no release log"}
+        self.assertEqual(assess_example(case, self.spec)["review"], "complete")
+        del obs["elements"]["MIAYBE-P007"]
+        self.assertEqual(assess_example(case, self.spec)["review"], "complete")
+        obs["context"]["prospective_use"] = True
+        report = assess_example(case, self.spec)
+        self.assertEqual(report["review"], "gaps")
+        self.assertIn({"record": obs["id"], "role": "release-time", "reason": "release metadata absent"},
+                      report["gaps"])
+
+    def test_unaligned_release_clock_is_not_a_retrospective_gap(self):
+        case = deepcopy(self.examples[0])
+        obs = case["records"][3]
+        clock = deepcopy(next(r for r in case["records"] if r["entity"] == "clock"))
+        clock["id"] = "other-clock"
+        clock["elements"]["MIAYBE-P004"]["value"]["clock_id"] = "other-clock"
+        clock["elements"]["MIAYBE-P004"]["value"]["event"] = "different actual event"
+        case["records"].append(clock)
+        obs["elements"]["MIAYBE-P007"]["value"]["clock_id"] = "other-clock"
+        self.assertIn({"record": obs["id"], "role": "release-time",
+                       "reason": "sample and release clocks need alignment"},
+                      assess_example(case, self.spec)["gaps"])
+        obs["context"]["prospective_use"] = False
+        self.assertEqual(assess_example(case, self.spec)["review"], "complete")
+
     def test_bad_type_and_derived_provenance_rejected(self):
         case = deepcopy(self.examples[0])
         value = case["records"][3]["elements"]["MIAYBE-P003"]

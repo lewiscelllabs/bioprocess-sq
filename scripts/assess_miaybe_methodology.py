@@ -7,6 +7,7 @@ reviewable concept definitions and exact rational scale factors.
 """
 import argparse
 from collections import Counter
+from copy import deepcopy
 from fractions import Fraction
 from math import fsum, sqrt
 from pathlib import Path
@@ -97,6 +98,58 @@ def qvalue(n):
     return int(n) if n.denominator == 1 else float(n)
 
 
+def numeric_retrospective_candidate(observation):
+    """Value is usable for retrospective numerical evaluation *if* other requirements hold.
+
+    This is a local value-preservation gate, not a scientific validity certificate.
+    Censored observations retain their limit for methods that support censoring.
+    """
+    return observation["status"] == "provided" and observation["canonical_value"] is not None
+
+
+def prospective_timing_eligible(observation, *, decision_clock, decision_hours):
+    """Timing-only eligibility for an existing value at an explicit decision cutoff.
+
+    This example compares only the same scoped clock; other clock alignments are
+    not implemented. The caller must still establish scientific and split eligibility.
+    """
+    sample, release = observation["sample_clock"], observation["release_clock"]
+    if (not numeric_retrospective_candidate(observation) or release["status"] != "provided"
+            or release["hours"] is None or release["alignment"] is None
+            or sample["identity"] != decision_clock or release["identity"] != decision_clock):
+        return False
+    cutoff = numeric(decision_hours)
+    # Compare exact source numbers/scales instead of rounded display hours.
+    sample_hours = numeric(sample["original"]["value"]) * Fraction(sample["scale_to_hours"])
+    release_hours = numeric(release["original"]["value"]) * Fraction(release["alignment"]["scale_to_hours"])
+    return sample_hours <= release_hours <= cutoff
+
+
+def normalize_release(o, clock, collection, identity, profile):
+    raw = o.get("release_time")
+    if raw is None:
+        # Omission preserves the observation without manufacturing a timestamp
+        # or requiring an additional manual reporting field.
+        return {"status": "unknown", "original": None, "hours": None, "identity": None,
+                "source": None, "reason": "Release metadata absent from source", "alignment": None}
+    status = raw["status"]
+    if status not in profile["controlled_values"]["release_status"] or not defined(raw["source"]):
+        raise ValueError("Unresolved release status or provenance")
+    if status != "provided":
+        if not defined(raw["reason"]):
+            raise ValueError("Unresolved release needs a reason")
+        return {"status": status, "original": raw, "hours": None, "identity": None,
+                "source": raw["source"], "reason": raw["reason"], "alignment": None}
+    release = normalize_time(raw, clock, profile)
+    if release < collection:
+        raise ValueError("Release precedes actual sample acquisition")
+    return {"status": "provided", "original": raw, "hours": qvalue(release),
+            "identity": identity, "source": raw["source"], "reason": None,
+            "alignment": {"kind": "same-declared-unit-clock", "origin_source": clock["source"],
+                          "scale_to_hours": profile["controlled_values"]["time_unit_scale_to_hours"][raw["unit"]],
+                          "profile_revision": profile["version"]}}
+
+
 def normalize_source(source, profile):
     """Normalize only the explicitly supported demonstration transport.
 
@@ -115,6 +168,7 @@ def normalize_source(source, profile):
     if clock["origin_event"] not in cvs["clock_origin_event"]:
         raise ValueError("Unknown clock origin event")
     collection = normalize_time(sample["collection_time"], clock, profile)
+    clock_identity = {"namespace": study, "experimental_unit": unit["id"], "clock": clock["id"]}
     methods = unique_rows(source["methods"], "id")
     if any(not all(defined(m[k]) for k in ("namespace", "revision", "source")) for m in methods.values()):
         raise ValueError("Unresolved method provenance or revision")
@@ -165,9 +219,7 @@ def normalize_source(source, profile):
         ):
             raise ValueError("Observation does not match declared quantity/analyte/basis/unit mapping")
         q = quantities[m["quantity_id"]]
-        release = normalize_time(o["release_time"], clock, profile)
-        if release < collection:
-            raise ValueError("Release precedes actual sample acquisition")
+        release = normalize_release(o, clock, collection, clock_identity, profile)
         status = o["status"]
         if status not in cvs["status"]:
             raise ValueError("Unknown observation status")
@@ -187,9 +239,12 @@ def normalize_source(source, profile):
             "canonical_value": result, "canonical_unit": q["canonical_unit"],
             "transform": {"scale": str(factor_scale), "profile_revision": profile["version"],
                           "mapping_revision": m["mapping_revision"], "mapping_provenance": m["mapping_provenance"]},
-            "sample_clock": {"origin_event": clock["origin_event"], "original": sample["collection_time"],
-                             "hours": qvalue(collection), "origin_source": clock["source"], "sample_source": sample["source"]},
-            "release_clock": {"original": o["release_time"], "hours": qvalue(release)},
+            "sample_clock": {"identity": clock_identity, "origin_event": clock["origin_event"],
+                             "original": sample["collection_time"], "hours": qvalue(collection),
+                             "scale_to_hours": cvs["time_unit_scale_to_hours"][sample["collection_time"]["unit"]],
+                             "profile_revision": profile["version"],
+                             "origin_source": clock["source"], "sample_source": sample["source"]},
+            "release_clock": release,
             "method": {k: method[k] for k in ("namespace", "id", "revision", "source")},
             "source": o["provenance"],
         }
@@ -230,10 +285,35 @@ def compare_examples(demo, profile):
     for k in ("factor", "level", "unit", "basis", "clock_event"):
         if a["contrast"][k] != b["contrast"][k]:
             raise ValueError("Comparison semantic mismatch")
+    # Concrete, reproducible examples of retaining values without claiming
+    # prospective eligibility. These are not new biological fixtures.
+    unknown_source = deepcopy(demo["sources"][0])
+    unknown_source["observations"][0]["release_time"] = {
+        "status": "unknown", "reason": "No exact-version release record available",
+        "source": "illustrative source inventory",
+    }
+    unknown = normalize_source(unknown_source, profile)["observations"]["o1"]
+    timely = aa[demo["expected_equivalent_quantities"][0]]
+    delayed = bb[demo["expected_equivalent_quantities"][0]]
+    def at_cutoff(obs, hours):
+        return prospective_timing_eligible(obs, decision_clock=obs["sample_clock"]["identity"],
+                                           decision_hours=hours)
+    cutoff = demo["expected_normalized_release_hours"][0]
+    availability = {"decision_cutoff_hours": cutoff,
+                    "known_timely": at_cutoff(timely, cutoff),
+                    "known_delayed": at_cutoff(delayed, cutoff),
+                    "unknown_release": {"observation": unknown,
+                                        "retrospective_numeric_candidate": numeric_retrospective_candidate(unknown),
+                                        "prospective_timing_eligible": at_cutoff(unknown, cutoff)}}
+    if (not availability["known_timely"] or availability["known_delayed"]
+            or not availability["unknown_release"]["retrospective_numeric_candidate"]
+            or availability["unknown_release"]["prospective_timing_eligible"]):
+        raise ValueError("Availability discrimination failed")
     return {"status": "example-only-semantic-conformance",
             "scope": "Fictional representations normalized with explicit mappings; not a tested SQI or evidence of biological equivalence.",
             "normalized_sources": sources, "matched_quantities": demo["expected_equivalent_quantities"],
-            "matched_factor_level": demo["expected_group_level"], "release_times_preserved": demo["expected_normalized_release_hours"]}
+            "matched_factor_level": demo["expected_group_level"], "release_times_preserved": demo["expected_normalized_release_hours"],
+            "availability_examples": availability}
 
 
 def diagnostics(evidence, weights):
@@ -359,7 +439,7 @@ def methodology_assessment(evidence_root=None):
                              "weighted_all_catalog": fsum(ws[sq] for sq,f in fractions.items() if f==1)}
         fixed.append({"portfolio": p["portfolio"], "role_count": p["role_count"],
                       "role_burden_proxy": p["illustrative_role_burden"], "candidate_projection": metrics})
-    return {"version":"0.1.0-methodology-review","status":"conditional-projections-and-illustrative-semantic-checks",
+    return {"version":"0.2.0-methodology-review","status":"conditional-projections-and-illustrative-semantic-checks",
             "pins": {**spec["source_pins"], **PRIORITY_PINS},
             "conceptual_roles":len(profile["role_bindings"]),"concrete_bindings":len(profile["reporting_semantic_bindings"]),
             "denominators":{"catalog_sq":len(canonical),"catalog_sqi":len(registry["instances"]),
