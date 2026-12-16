@@ -2,6 +2,57 @@
 
 This proposal prepares [#245](https://github.com/lewiscelllabs/bioprocess-sq/issues/245). [#210](https://github.com/lewiscelllabs/bioprocess-sq/issues/210) owns the single authoritative corpus freeze. [#199](https://github.com/lewiscelllabs/bioprocess-sq/issues/199) supplies qualification decisions. [#211](https://github.com/lewiscelllabs/bioprocess-sq/issues/211) reconciles execution and qualification in the accepted M3.2 handoff. Build the distribution from those exact inputs. Public release is independent of M4 entry and requires the accepted handoff, [#14 clearance](https://github.com/lewiscelllabs/bioprocess-sq/issues/14), and explicit maintainer approval of the exact package, dataset repository, license, and visibility.
 
+## Lean V1 local workflow
+
+The [maintainer-approved #245 scope](https://github.com/lewiscelllabs/bioprocess-sq/issues/245)
+uses a credential-free local candidate and a future maintainer-run release.
+The integrated #210 corpus is the release anchor. A separate analytical
+fixture configuration and automated Actions upload are deferred. The original
+design below records the intended distribution and review controls. Its
+illustrative Parquet configs and deployment environment are future options.
+
+1. Regenerate the frozen corpus using the [#210 procedure](corpus-assembly.md#independent-handoff-for-199-and-211)
+   or use an existing local copy. Keep the operator bundle in private scratch.
+2. Run the following commands from this repository checkout. The output parent
+   must exist. The export takes a fresh output path outside the input bundle.
+   Dry-run uses temporary local staging and writes only the review manifest to stdout.
+3. Review the manifest and card alongside [#14](https://github.com/lewiscelllabs/bioprocess-sq/issues/14).
+   The candidate awaits authorization of the exact package, destination, license
+   and visibility before any upload. An authorized release will need a remote
+   reload and checksum, access and viewer verification at the recorded Hub SHA.
+
+```sh
+umask 077
+python scripts/export_v1_benchmark.py dry-run /private/v1-bundle > /private/v1-review.json
+python scripts/export_v1_benchmark.py export /private/v1-bundle /private/v1-candidate
+python scripts/export_v1_benchmark.py validate /private/v1-candidate
+cmp /private/v1-review.json /private/v1-candidate/manifests/release.json
+(cd /private/v1-candidate && sha256sum -c SHA256SUMS)
+```
+
+The command verifies all 25 portable entries and exports exactly the 24
+analyst payloads as canonical JSON/JSONL under `data/`. The public Explorer
+aggregate participates in source verification and remains outside the package.
+The portable content hashes pin the complete canonical bytes, including every
+field and record. Recompression differences in the local bundle do not affect
+the candidate.
+
+The generated allowlist adds only the [dataset card](hugging-face-dataset-card.md),
+the pinned dictionary, seven scoped baseline task records and a status-only
+evidence projection. Task records include the permitted run IDs, feature IDs
+and cutoff where applicable. All seven bindings have no assigned split.
+The package has no raw alternate views, per-unit outcomes from the scorer,
+reference values, runner configuration or partition files. Alternate
+execution and control statuses are preserved in the evidence projection.
+
+`manifests/release.json` identifies the accepted Git inputs, the exporter byte
+digest, and each payload's role, size and SHA-256. `SHA256SUMS` additionally
+covers the release manifest itself. Keep the candidate manifest digest and exact
+exporter Git commit with the authorization record. Validation checks package
+contents against the original source pins and regenerated metadata. It rejects
+changed, missing, extra and symlinked payloads even if the local checksum file
+has been changed to match. This validation is local and uses no Hub services.
+
 ## Dataset organization
 
 Propose one Hub dataset repository for the approved analyst-facing release. The following paths and config names illustrate the layout. Final inventory and formats follow the accepted handoff and rights decision.
