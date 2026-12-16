@@ -1,10 +1,10 @@
 {
-  "version": "0.2.0-proposal",
+  "version": "0.3.0-proposal",
   "status": "human-review-only",
   "scope": "M4 lean V1, mammalian cell bioprocess datasets; not official MIAYBE",
   "identifier_policy": "MIAYBE-P identifiers are proposal-local persistent IDs, not official identifiers. Preserve meanings; issue new IDs for material semantic changes.",
   "requirement_policy": {
-    "applicable": "information expected for the applicable design only; existing representations or reliable derivations satisfy it; unknown/unavailable/withheld remain gaps, not automatic noncompliance with an official standard",
+    "applicable": "information expected for the applicable design only; existing representations or reliable derivations satisfy it; unknown/unavailable/withheld remain gaps, not automatic noncompliance with an official standard Missing availability evidence blocks prospective use only, not eligible retrospective use of an otherwise observed value.",
     "not_applicable": "omit or explicitly mark not-applicable; never fabricate values",
     "unknown_condition": "record unresolved applicability; no coverage credit in conservative sensitivity",
     "manual": "request manual entry once at appropriate grain only after evaluating accessible data, automation and valid derivation",
@@ -296,7 +296,7 @@
       "information_requiredness": "when-applicable; unresolved is not satisfied",
       "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
       "definition": "Membership of an independent unit in an explicitly identified contrast, with group label and actual/assigned basis.",
-      "scientific_rationale": "Condition-specific comparisons require correct group membership; assignment labels alone do not prove causality.",
+      "scientific_rationale": "Condition-specific comparisons require correct group membership; assignment labels alone do not prove causality. Assignment is not evidence of actual delivered exposure.",
       "units_or_vocabulary": "Study-specific contrast and group vocabulary; assigned or observed basis",
       "cardinality": "1..n membership records per unit participating in declared contrast(s); one group per contrast unless time-varying design is separately represented",
       "value_schema": {
@@ -356,7 +356,7 @@
       "information_requiredness": "when-applicable; unresolved is not satisfied",
       "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
       "definition": "Resolvable procedure identifier and revision for generation of an existing result, at the applicable assay/observation grain.",
-      "scientific_rationale": "Assay comparability, calibration and method-specific biases can affect interpretation or alternate routes.",
+      "scientific_rationale": "Assay comparability, calibration and method-specific biases can affect interpretation or alternate routes. Same method ID does not establish independent source/calibration lineage; retain that evidence for qualified routes.",
       "units_or_vocabulary": "Method namespace, identifier and revision",
       "cardinality": "1 per relevant observation; reference a shared method definition",
       "value_schema": {
@@ -407,9 +407,9 @@
       "required_when": {
         "flag": "prospective_use"
       },
-      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "information_requiredness": "Required for prospective use only; unresolved release or clock alignment excludes prospective use, not otherwise eligible retrospective use.",
       "manual_annotation_requiredness": "fallback only when required applicable information is not reliably available by another route",
-      "definition": "First time the exact observation version could be available to the analyst/decision maker.",
+      "definition": "First established time the exact observation version was available to the analyst/decision maker. Release status is independent of observation value/status; preserve valid observed values even without release metadata.",
       "scientific_rationale": "Prevents leakage in forecasting and other prospective analyses; sample collection is not the same as information release.",
       "units_or_vocabulary": "ISO 8601 date-time with offset, or elapsed s/min/h/d on identified clock",
       "cardinality": "1 per observation version used in a prospective decision; updates require distinct version/time",
@@ -460,9 +460,9 @@
         "automatic": "Capture result publication or LIMS approval time for the exact version.",
         "existing": "Reuse audited result availability log or archive snapshot.",
         "derived": "Derive from collection time only if an independently documented turnaround/availability record establishes availability; nominal delay not sufficient.",
-        "manual": "Record known release time; if unknown do not treat observation as pre-origin."
+        "manual": "Record known release evidence only when no reliable source or derivation exists; otherwise retain unknown/unavailable/withheld status. Never invent a timestamp."
       },
-      "provenance_expectations": "Versioned availability log and decision-clock relationship; preserve later revisions separately.",
+      "provenance_expectations": "Exact version and availability log/source, original release clock/time, documented alignment to decision clock, and transformation revision if applicable; preserve later revisions separately. Unknown release is distinct from missing measurement.",
       "new_experimental_measurement_required": false,
       "semantic_binding": {
         "profile": "semantic-profile.json",
@@ -691,7 +691,7 @@
   "deferred_other_roles": "All remaining non-field roles are registry baseline/gaps, not validated or declared unnecessary. No new measurements, long-tail element definitions or official standard changes in V1.",
   "semantic_profile": {
     "file": "semantic-profile.json",
-    "version": "0.1.0-logical-review",
+    "version": "0.2.0-logical-review",
     "status": "provisional-conceptual-profile-not-production-cdm",
     "binding_policy": "Semantic profile is required for interpreting the proposal; effective structural claims alone are not harmonization or scientific sufficiency.",
     "baseline_contract": "semantic-profile.json#/baseline_contract",

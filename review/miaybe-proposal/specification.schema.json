@@ -2,7 +2,7 @@
   "type": "object",
   "properties": {
     "version": {
-      "const": "0.2.0-proposal"
+      "const": "0.3.0-proposal"
     },
     "status": {
       "const": "human-review-only"
