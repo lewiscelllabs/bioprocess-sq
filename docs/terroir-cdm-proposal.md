@@ -1,6 +1,6 @@
 # TERROIR: scientific CDM executable pilot proposal
 
-**Status: proposed, not implemented or authorized for development.** [#38](https://github.com/lewiscelllabs/bioprocess-sq/issues/38), draft [#268](https://github.com/lewiscelllabs/bioprocess-sq/pull/268). December 16 methodology: derive information requirements independently from scientific questions, design the CDM to preserve them, then refine human reporting around the remaining gaps. The [original 3-SP assessment](terroir-adequacy.md) and its pinned results remain historical evidence; do not relabel its generic SQLite transport or #266 illustrative schema as a TERROIR implementation. This proposal specifies the smallest useful **local** executable scientific CDM, not an attempt to assess or replace an existing production schema.
+**Status: assessment/design reviewed as a separate work product; local pilot scope approved December 16, implementation tracked separately.** [#38](https://github.com/lewiscelllabs/bioprocess-sq/issues/38), draft [#268](https://github.com/lewiscelllabs/bioprocess-sq/pull/268). December 16 methodology: derive information requirements independently from scientific questions, design the CDM to preserve them, then refine human reporting around the remaining gaps. The [original 3-SP assessment](terroir-adequacy.md) and its pinned results remain historical evidence; do not relabel its generic SQLite transport or #266 illustrative schema as a TERROIR implementation. This proposal specifies the smallest useful **local** executable scientific CDM, not an attempt to assess or replace an existing production schema.
 
 ## Evidence lock and scientific boundary
 
@@ -145,7 +145,7 @@ No live ARBOR access is essential for this independent pilot. Essential resource
 
 ## Approval gate: additional implementation effort
 
-Retain #38's original 3-SP scope and draft status. The following **13 incremental SP** is a proposed lean executable pilot, not an expanded commitment. Scope and issue/milestone placement require maintainer approval; the draft branch incorporates merged #269, with the original #266 assessment replayed from its immutable inputs in an isolated temporary tree. Do not overwrite those results. Do not start these packages or change the execution plan yet. Estimates are relative effort, not calendar durations.
+Retain #38's original 3-SP scope and draft status. The following **13 incremental SP** was approved December 16 and is tracked under parent #38 as M4 packages P0 #272, P1 #274, P2 #275, P3 #273 and P4 #276 (explicit acceptance dependencies in each issue); the draft branch incorporates merged #269, with the original #266 assessment replayed from its immutable inputs in an isolated temporary tree. Do not overwrite those results. This assessment/design PR contains no P0 implementation. Execute P0 first; P1 and P3 wait for P0 acceptance, P2 for P1, and P4 for integration dependencies. Estimates are relative effort, not calendar durations.
 
 | Priority / package | SP | Dependencies | Testable acceptance |
 | --- | ---: | --- | --- |
