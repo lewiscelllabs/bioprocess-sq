@@ -48,17 +48,35 @@ class AnalyticalRegistryLinksTests(unittest.TestCase):
 
     def test_named_sets_replay_and_proposals_stay_unexecuted(self):
         results = {(r["fixture"], r["control"]): r for r in replay()["controls"]}
+        pin = self.links["shared_harness"]
+        self.assertEqual(pin["status"], "replayed")
+        raw = (ROOT / pin["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), pin["sha256"])
+        shared = json.loads(raw)
+        self.assertEqual(shared["analytical"].keys(), self.links["fixtures"].keys())
+        self.assertEqual(shared["inputs"]["registry"], self.links["registry"])
+        self.assertEqual(shared["verified_catalog_sqis_by_analytical_fixtures"], [])
+        self.assertEqual(shared["biological"]["registry_alternatives"], self.links["registry_alternatives"])
+        self.assertEqual(shared["biological"]["corpus_substitution"], self.links["corpus"]["alternatives"])
         for fixture, spec in self.links["fixtures"].items():
             ref = self.references[fixture]
             proposals = {r["route"] for r in ref.get("proposed", [])}
             inputs = self.inputs[fixture]
+            evidence = shared["analytical"][fixture]
+            self.assertEqual(evidence["evidence_scope"], self.links["fixture_evidence_scope"])
+            self.assertEqual(evidence["named_sets"].keys(), spec["sets"].keys())
+            for control in evidence["controls"]:
+                self.assertEqual(control, results[fixture, control["control"]])
+            self.assertEqual({r["control"] for r in evidence["controls"]}, ref["controls"].keys())
             for name, record in spec["sets"].items():
                 with self.subTest(fixture=fixture, name=name):
                     if record["status"] == "analytically-proposed":
+                        self.assertEqual(evidence["named_sets"][name], record)
                         self.assertIn(record["proposal"], proposals)
                         self.assertNotIn("control", record)
                         continue
                     row = results[fixture, record["control"]]
+                    self.assertEqual(evidence["named_sets"][name], {**record, **row})
                     self.assertTrue(row["matches_reference"])
                     self.assertEqual(row["status"], record["status"])
                     if "route" in record:

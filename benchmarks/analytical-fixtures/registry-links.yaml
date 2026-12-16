@@ -1,6 +1,11 @@
 version: 1
 fixture_evidence_scope: mechanism-only
-shared_harness: {issue: 36, status: unresolved}
+shared_harness:
+  issue: 36
+  status: replayed
+  commit: 387c0e5b9e6ce055f72cd699ae778194caf18be5
+  path: benchmarks/ablation/results.json
+  sha256: 268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8
 registry:
   commit: d483738f65b170aa8ac30934ab1db5ab5fd8549c
   path: review/requirements/registry.json
