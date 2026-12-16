@@ -1,0 +1,387 @@
+{
+  "version": "0.1.0-logical-review",
+  "status": "illustrative-not-experimental",
+  "description": "Two invented source formats express equivalent sample quantities, elapsed collection and group factor level, with different local labels and units. Release times differ and must remain distinct. No biological or cross-lab comparability claim.",
+  "sources": [
+    {
+      "study_id": "study-A",
+      "unit": {
+        "id": "v1",
+        "type": "vessel",
+        "independence_definition": "independent production vessel under the example design",
+        "source": "example:study-A/unit"
+      },
+      "clock": {
+        "id": "c1",
+        "origin_event": "production-inoculation",
+        "scope": "experimental-unit",
+        "unit_ref": "v1",
+        "source": "example:study-A/inoculation-event"
+      },
+      "sample": {
+        "id": "s1",
+        "unit_ref": "v1",
+        "collection_time": {
+          "clock_ref": "c1",
+          "value": 24,
+          "unit": "h"
+        },
+        "source": "example:study-A/sample-event"
+      },
+      "methods": [
+        {
+          "id": "M-count",
+          "namespace": "example-methods",
+          "revision": "1",
+          "source": "example:methods/count-and-viability-procedure-v1"
+        },
+        {
+          "id": "M-glucose",
+          "namespace": "example-methods",
+          "revision": "1",
+          "source": "example:methods/glucose-assay-procedure-v1"
+        }
+      ],
+      "contrast": {
+        "id": "local-feed-design",
+        "unit_ref": "v1",
+        "group": "early",
+        "factor_id": "feed-start-time",
+        "level": 4,
+        "unit": "h",
+        "basis": "assigned",
+        "clock_ref": "c1",
+        "source": "example:study-A/assignment-table"
+      },
+      "references": [
+        {
+          "id": "clone",
+          "entity_type": "clone",
+          "namespace": "example-bank",
+          "external_id": "CL-7",
+          "source": "example:bank/CL-7"
+        },
+        {
+          "id": "recipe",
+          "entity_type": "recipe",
+          "namespace": "example-formulation",
+          "external_id": "R-9",
+          "revision": "2",
+          "source": "example:recipes/R-9/v2"
+        },
+        {
+          "id": "lot",
+          "entity_type": "material-lot",
+          "namespace": "example-inventory",
+          "external_id": "L-4",
+          "source": "example:inventory/L-4"
+        }
+      ],
+      "clone_ref": "clone",
+      "material_use": {
+        "id": "use-1",
+        "unit_ref": "v1",
+        "recipe_ref": "recipe",
+        "lot_ref": "lot",
+        "material": "basal-medium",
+        "source": "example:study-A/use-log"
+      },
+      "culture_phase": {
+        "id": "production",
+        "unit_ref": "v1",
+        "mode": "fed-batch",
+        "source": "example:study-A/executed-phase"
+      },
+      "mappings": [
+        {
+          "local_name": "live_count",
+          "quantity_id": "vcd",
+          "analyte": "viable-cells",
+          "basis": "viable-count-per-culture-volume",
+          "source_unit": "cells/mL",
+          "mapping_revision": "example-reviewed-1",
+          "mapping_provenance": "example:study-A/dictionary/live_count"
+        },
+        {
+          "local_name": "live_pct",
+          "quantity_id": "viability-fraction",
+          "analyte": "viable-cells",
+          "basis": "viable-over-total-count",
+          "source_unit": "%",
+          "mapping_revision": "example-reviewed-1",
+          "mapping_provenance": "example:study-A/dictionary/live_pct"
+        },
+        {
+          "local_name": "glucose_g",
+          "quantity_id": "glucose-mass-concentration",
+          "analyte": "glucose",
+          "basis": "mass-per-culture-volume",
+          "source_unit": "g/L",
+          "mapping_revision": "example-reviewed-1",
+          "mapping_provenance": "example:study-A/dictionary/glucose_g"
+        }
+      ],
+      "observations": [
+        {
+          "id": "o1",
+          "sample_ref": "s1",
+          "local_name": "live_count",
+          "quantity_id": "vcd",
+          "analyte": "viable-cells",
+          "basis": "viable-count-per-culture-volume",
+          "unit": "cells/mL",
+          "status": "provided",
+          "value": 1000000,
+          "method_ref": "M-count",
+          "release_time": {
+            "clock_ref": "c1",
+            "value": 25,
+            "unit": "h"
+          },
+          "provenance": {
+            "source": "example:study-A/observations/o1",
+            "mode": "existing"
+          }
+        },
+        {
+          "id": "o2",
+          "sample_ref": "s1",
+          "local_name": "live_pct",
+          "quantity_id": "viability-fraction",
+          "analyte": "viable-cells",
+          "basis": "viable-over-total-count",
+          "unit": "%",
+          "status": "provided",
+          "value": 90,
+          "method_ref": "M-count",
+          "release_time": {
+            "clock_ref": "c1",
+            "value": 25,
+            "unit": "h"
+          },
+          "provenance": {
+            "source": "example:study-A/observations/o2",
+            "mode": "existing"
+          }
+        },
+        {
+          "id": "o3",
+          "sample_ref": "s1",
+          "local_name": "glucose_g",
+          "quantity_id": "glucose-mass-concentration",
+          "analyte": "glucose",
+          "basis": "mass-per-culture-volume",
+          "unit": "g/L",
+          "status": "provided",
+          "value": 2,
+          "method_ref": "M-glucose",
+          "release_time": {
+            "clock_ref": "c1",
+            "value": 25,
+            "unit": "h"
+          },
+          "provenance": {
+            "source": "example:study-A/observations/o3",
+            "mode": "existing"
+          }
+        }
+      ]
+    },
+    {
+      "study_id": "study-B",
+      "unit": {
+        "id": "v1",
+        "type": "vessel",
+        "independence_definition": "independent production vessel under the example design",
+        "source": "example:study-B/unit"
+      },
+      "clock": {
+        "id": "c1",
+        "origin_event": "production-inoculation",
+        "scope": "experimental-unit",
+        "unit_ref": "v1",
+        "source": "example:study-B/inoculation-event"
+      },
+      "sample": {
+        "id": "s1",
+        "unit_ref": "v1",
+        "collection_time": {
+          "clock_ref": "c1",
+          "value": 1,
+          "unit": "d"
+        },
+        "source": "example:study-B/sample-event"
+      },
+      "methods": [
+        {
+          "id": "M-count",
+          "namespace": "example-methods",
+          "revision": "1",
+          "source": "example:methods/count-and-viability-procedure-v1"
+        },
+        {
+          "id": "M-glucose",
+          "namespace": "example-methods",
+          "revision": "1",
+          "source": "example:methods/glucose-assay-procedure-v1"
+        }
+      ],
+      "contrast": {
+        "id": "local-feed-design",
+        "unit_ref": "v1",
+        "group": "arm-42",
+        "factor_id": "feed-start-time",
+        "level": 4,
+        "unit": "h",
+        "basis": "assigned",
+        "clock_ref": "c1",
+        "source": "example:study-B/assignment-table"
+      },
+      "references": [
+        {
+          "id": "clone",
+          "entity_type": "clone",
+          "namespace": "example-bank",
+          "external_id": "CL-7",
+          "source": "example:bank/CL-7"
+        },
+        {
+          "id": "recipe",
+          "entity_type": "recipe",
+          "namespace": "example-formulation",
+          "external_id": "R-9",
+          "revision": "2",
+          "source": "example:recipes/R-9/v2"
+        },
+        {
+          "id": "lot",
+          "entity_type": "material-lot",
+          "namespace": "example-inventory",
+          "external_id": "L-4",
+          "source": "example:inventory/L-4"
+        }
+      ],
+      "clone_ref": "clone",
+      "material_use": {
+        "id": "use-1",
+        "unit_ref": "v1",
+        "recipe_ref": "recipe",
+        "lot_ref": "lot",
+        "material": "basal-medium",
+        "source": "example:study-B/use-log"
+      },
+      "culture_phase": {
+        "id": "production",
+        "unit_ref": "v1",
+        "mode": "fed-batch",
+        "source": "example:study-B/executed-phase"
+      },
+      "mappings": [
+        {
+          "local_name": "VCC",
+          "quantity_id": "vcd",
+          "analyte": "viable-cells",
+          "basis": "viable-count-per-culture-volume",
+          "source_unit": "cells/L",
+          "mapping_revision": "example-reviewed-1",
+          "mapping_provenance": "example:study-B/dictionary/VCC"
+        },
+        {
+          "local_name": "live_ratio",
+          "quantity_id": "viability-fraction",
+          "analyte": "viable-cells",
+          "basis": "viable-over-total-count",
+          "source_unit": "1",
+          "mapping_revision": "example-reviewed-1",
+          "mapping_provenance": "example:study-B/dictionary/live_ratio"
+        },
+        {
+          "local_name": "glu_mg",
+          "quantity_id": "glucose-mass-concentration",
+          "analyte": "glucose",
+          "basis": "mass-per-culture-volume",
+          "source_unit": "mg/L",
+          "mapping_revision": "example-reviewed-1",
+          "mapping_provenance": "example:study-B/dictionary/glu_mg"
+        }
+      ],
+      "observations": [
+        {
+          "id": "o1",
+          "sample_ref": "s1",
+          "local_name": "VCC",
+          "quantity_id": "vcd",
+          "analyte": "viable-cells",
+          "basis": "viable-count-per-culture-volume",
+          "unit": "cells/L",
+          "status": "provided",
+          "value": 1000000000,
+          "method_ref": "M-count",
+          "release_time": {
+            "clock_ref": "c1",
+            "value": 1.25,
+            "unit": "d"
+          },
+          "provenance": {
+            "source": "example:study-B/observations/o1",
+            "mode": "existing"
+          }
+        },
+        {
+          "id": "o2",
+          "sample_ref": "s1",
+          "local_name": "live_ratio",
+          "quantity_id": "viability-fraction",
+          "analyte": "viable-cells",
+          "basis": "viable-over-total-count",
+          "unit": "1",
+          "status": "provided",
+          "value": 0.9,
+          "method_ref": "M-count",
+          "release_time": {
+            "clock_ref": "c1",
+            "value": 1.25,
+            "unit": "d"
+          },
+          "provenance": {
+            "source": "example:study-B/observations/o2",
+            "mode": "existing"
+          }
+        },
+        {
+          "id": "o3",
+          "sample_ref": "s1",
+          "local_name": "glu_mg",
+          "quantity_id": "glucose-mass-concentration",
+          "analyte": "glucose",
+          "basis": "mass-per-culture-volume",
+          "unit": "mg/L",
+          "status": "provided",
+          "value": 2000,
+          "method_ref": "M-glucose",
+          "release_time": {
+            "clock_ref": "c1",
+            "value": 1.25,
+            "unit": "d"
+          },
+          "provenance": {
+            "source": "example:study-B/observations/o3",
+            "mode": "existing"
+          }
+        }
+      ]
+    }
+  ],
+  "expected_equivalent_quantities": [
+    "vcd",
+    "viability-fraction",
+    "glucose-mass-concentration"
+  ],
+  "expected_normalized_collection_hours": 24,
+  "expected_normalized_release_hours": [
+    25,
+    30
+  ],
+  "expected_group_factor": "feed-start-time",
+  "expected_group_level": 4
+}

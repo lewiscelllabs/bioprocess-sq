@@ -1,0 +1,517 @@
+{
+  "version": "0.2.0-proposal",
+  "examples": [
+    {
+      "id": "time-course-contrast",
+      "description": "Illustrative synthetic two-unit timed contrast with prospective availability and material-use information; no measurements mandated or real records included.",
+      "expected_review": "complete",
+      "records": [
+        {
+          "id": "u1",
+          "entity": "experimental-unit",
+          "context": {
+            "comparison_design": true,
+            "clone_relevant": true
+          },
+          "elements": {
+            "MIAYBE-P001": {
+              "status": "provided",
+              "value": {
+                "namespace": "demo-study",
+                "id": "u1"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:run-table/u1"
+              }
+            },
+            "MIAYBE-P005": {
+              "status": "provided",
+              "value": [
+                {
+                  "comparison_id": "feed-schedule",
+                  "group": "early",
+                  "basis": "assigned"
+                }
+              ],
+              "provenance": {
+                "mode": "existing",
+                "source": "example:assignment-table"
+              }
+            },
+            "MIAYBE-P008": {
+              "status": "provided",
+              "value": {
+                "namespace": "example-bank",
+                "id": "CL-A"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:cell-bank"
+              }
+            }
+          }
+        },
+        {
+          "id": "u2",
+          "entity": "experimental-unit",
+          "context": {
+            "comparison_design": true,
+            "clone_relevant": true
+          },
+          "elements": {
+            "MIAYBE-P001": {
+              "status": "provided",
+              "value": {
+                "namespace": "demo-study",
+                "id": "u2"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:run-table/u2"
+              }
+            },
+            "MIAYBE-P005": {
+              "status": "provided",
+              "value": [
+                {
+                  "comparison_id": "feed-schedule",
+                  "group": "late",
+                  "basis": "assigned"
+                }
+              ],
+              "provenance": {
+                "mode": "existing",
+                "source": "example:assignment-table"
+              }
+            },
+            "MIAYBE-P008": {
+              "status": "provided",
+              "value": {
+                "namespace": "example-bank",
+                "id": "CL-A"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:cell-bank"
+              }
+            }
+          }
+        },
+        {
+          "id": "c1",
+          "entity": "clock",
+          "context": {},
+          "elements": {
+            "MIAYBE-P004": {
+              "status": "provided",
+              "value": {
+                "clock_id": "c1",
+                "event": "production vessel inoculation",
+                "scope": "study",
+                "timestamp": "2026-01-01T08:00:00Z"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:verified shared start event"
+              }
+            }
+          }
+        },
+        {
+          "id": "o1",
+          "entity": "observation",
+          "context": {
+            "numeric_observation": true,
+            "timed_observation": true,
+            "method_relevant": true,
+            "prospective_use": true
+          },
+          "elements": {
+            "MIAYBE-P002": {
+              "status": "provided",
+              "value": {
+                "system": "local",
+                "code": "cells/mL",
+                "quantity_kind": "viable cell density",
+                "basis": "viable cells per mL culture liquid"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:counter-export/units"
+              }
+            },
+            "MIAYBE-P003": {
+              "status": "provided",
+              "value": {
+                "elapsed": 24,
+                "unit": "h",
+                "clock_id": "c1"
+              },
+              "provenance": {
+                "mode": "derived",
+                "source": "example:time-transform",
+                "method": "difference of synchronized timestamps",
+                "revision": "1",
+                "inputs": [
+                  "example:sample-collection-2026-01-02T08:00:00Z",
+                  "example:verified shared start event"
+                ],
+                "validation": "Both timestamps share UTC; known 24 h interval checked."
+              }
+            },
+            "MIAYBE-P006": {
+              "status": "provided",
+              "value": {
+                "namespace": "example-protocol",
+                "id": "VCD-count",
+                "revision": "2"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:assay-catalog/version-2"
+              }
+            },
+            "MIAYBE-P007": {
+              "status": "provided",
+              "value": {
+                "elapsed": 25,
+                "unit": "h",
+                "clock_id": "c1"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:result-release-log/version1"
+              }
+            }
+          },
+          "unit_ref": "u1"
+        },
+        {
+          "id": "o2",
+          "entity": "observation",
+          "context": {
+            "numeric_observation": true,
+            "timed_observation": true,
+            "method_relevant": true,
+            "prospective_use": true
+          },
+          "elements": {
+            "MIAYBE-P002": {
+              "status": "provided",
+              "value": {
+                "system": "local",
+                "code": "cells/mL",
+                "quantity_kind": "viable cell density",
+                "basis": "viable cells per mL culture liquid"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:counter-export/units"
+              }
+            },
+            "MIAYBE-P003": {
+              "status": "provided",
+              "value": {
+                "elapsed": 24,
+                "unit": "h",
+                "clock_id": "c1"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:sample-event-log/u2"
+              }
+            },
+            "MIAYBE-P006": {
+              "status": "provided",
+              "value": {
+                "namespace": "example-protocol",
+                "id": "VCD-count",
+                "revision": "2"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:assay-catalog/version-2"
+              }
+            },
+            "MIAYBE-P007": {
+              "status": "provided",
+              "value": {
+                "elapsed": 25,
+                "unit": "h",
+                "clock_id": "c1"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:result-release-log/version1"
+              }
+            }
+          },
+          "unit_ref": "u2"
+        },
+        {
+          "id": "material1",
+          "entity": "material-use",
+          "context": {
+            "formulation_relevant": true,
+            "lot_relevant": true
+          },
+          "elements": {
+            "MIAYBE-P009": {
+              "status": "provided",
+              "value": {
+                "namespace": "example-recipes",
+                "id": "basal",
+                "revision": "3"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:preparation-record"
+              }
+            },
+            "MIAYBE-P010": {
+              "status": "provided",
+              "value": {
+                "namespace": "example-media",
+                "id": "LOT-42"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:dispensing-log"
+              }
+            }
+          },
+          "unit_ref": "u1"
+        },
+        {
+          "id": "phase1",
+          "entity": "culture-phase",
+          "context": {
+            "mode_relevant": true
+          },
+          "elements": {
+            "MIAYBE-P011": {
+              "status": "provided",
+              "value": {
+                "mode": "fed-batch",
+                "phase": "production"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:executed-config"
+              }
+            }
+          },
+          "unit_ref": "u1"
+        }
+      ]
+    },
+    {
+      "id": "single-unit-cross-section",
+      "description": "Categorical observation without timing or comparison; no universal numerical or time metadata.",
+      "expected_review": "complete",
+      "records": [
+        {
+          "id": "u3",
+          "entity": "experimental-unit",
+          "context": {
+            "comparison_design": false,
+            "clone_relevant": false
+          },
+          "elements": {
+            "MIAYBE-P001": {
+              "status": "provided",
+              "value": {
+                "namespace": "demo-study",
+                "id": "u3"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:run-table/u3"
+              }
+            }
+          }
+        },
+        {
+          "id": "o3",
+          "entity": "observation",
+          "context": {
+            "numeric_observation": false,
+            "timed_observation": false,
+            "method_relevant": false,
+            "prospective_use": false
+          },
+          "elements": {
+            "MIAYBE-P002": {
+              "status": "not-applicable",
+              "reason": "categorical observation"
+            }
+          },
+          "unit_ref": "u3"
+        }
+      ]
+    },
+    {
+      "id": "unresolved-forecast",
+      "description": "Missing result release is not inferred from sample time; uncertain method applicability is retained. Not scientifically complete.",
+      "expected_review": "gaps",
+      "records": [
+        {
+          "id": "u4",
+          "entity": "experimental-unit",
+          "context": {
+            "comparison_design": false,
+            "clone_relevant": true
+          },
+          "elements": {
+            "MIAYBE-P001": {
+              "status": "provided",
+              "value": {
+                "namespace": "demo-study",
+                "id": "u4"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:run-table/u4"
+              }
+            },
+            "MIAYBE-P008": {
+              "status": "unknown",
+              "reason": "clone key not linked to run"
+            }
+          }
+        },
+        {
+          "id": "c1",
+          "entity": "clock",
+          "context": {},
+          "elements": {
+            "MIAYBE-P004": {
+              "status": "provided",
+              "value": {
+                "clock_id": "c1",
+                "event": "production vessel inoculation",
+                "scope": "study",
+                "timestamp": "2026-01-01T08:00:00Z"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:verified shared start event"
+              }
+            }
+          }
+        },
+        {
+          "id": "o4",
+          "entity": "observation",
+          "context": {
+            "numeric_observation": true,
+            "timed_observation": true,
+            "method_relevant": null,
+            "prospective_use": true
+          },
+          "elements": {
+            "MIAYBE-P002": {
+              "status": "provided",
+              "value": {
+                "system": "local",
+                "code": "cells/mL",
+                "quantity_kind": "viable cell density",
+                "basis": "viable cells per mL culture liquid"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:counter-export/units"
+              }
+            },
+            "MIAYBE-P003": {
+              "status": "provided",
+              "value": {
+                "elapsed": 2,
+                "unit": "h",
+                "clock_id": "c1"
+              },
+              "provenance": {
+                "mode": "automatic",
+                "source": "example:sample-log"
+              }
+            },
+            "MIAYBE-P007": {
+              "status": "unavailable",
+              "reason": "result availability log absent"
+            }
+          },
+          "unit_ref": "u4"
+        }
+      ]
+    },
+    {
+      "id": "manual-fallback",
+      "description": "Illustrative applicable group metadata not captured upstream; enter known membership manually once at independent unit grain.",
+      "expected_review": "complete",
+      "records": [
+        {
+          "id": "u5",
+          "entity": "experimental-unit",
+          "context": {
+            "comparison_design": true,
+            "clone_relevant": false
+          },
+          "elements": {
+            "MIAYBE-P001": {
+              "status": "provided",
+              "value": {
+                "namespace": "demo-study",
+                "id": "u5"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:run-table/u5"
+              }
+            },
+            "MIAYBE-P005": {
+              "status": "provided",
+              "value": [
+                {
+                  "comparison_id": "media",
+                  "group": "A",
+                  "basis": "observed"
+                }
+              ],
+              "provenance": {
+                "mode": "manual",
+                "source": "example:reviewed lab notebook"
+              }
+            }
+          }
+        },
+        {
+          "id": "o5",
+          "entity": "observation",
+          "context": {
+            "numeric_observation": true,
+            "timed_observation": false,
+            "method_relevant": false,
+            "prospective_use": false
+          },
+          "elements": {
+            "MIAYBE-P002": {
+              "status": "provided",
+              "value": {
+                "system": "UCUM",
+                "code": "g/L",
+                "quantity_kind": "product mass concentration",
+                "basis": "mass of product per liquid volume"
+              },
+              "provenance": {
+                "mode": "existing",
+                "source": "example:data-dictionary"
+              }
+            }
+          },
+          "unit_ref": "u5"
+        }
+      ]
+    }
+  ]
+}
