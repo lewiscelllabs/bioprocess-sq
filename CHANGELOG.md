@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Propose a [scientifically derived local DuckDB CDM pilot](docs/terroir-cdm-proposal.md) for #38 (approval gate for additional effort), and record exact frozen-corpus replay and SQI-0001 baseline checks without claiming CDM conformance.
 - Add a [TERROIR adequacy design review and local preservation probes](docs/terroir-adequacy.md) for seven accepted analytical fixtures; document blocked actual CDM mapping and corpus round-trip, with MIAYBE/manuscript feedback (#38).
 - Add a de novo [MIAYBE reporting proposal for human review](docs/proposed-miaybe-reporting.md) from accepted lean V1 evidence, with conditional role definitions, a shared logical semantic profile, illustrative harmonization checks, and reproducible projected coverage, priority and elbow/burden diagnostics (#37).
 - Replay seven analytical archetypes and four eligible V1 corpus measurement withdrawals through the [shared masking and recovery harness](docs/information-ablation.md) (#36).

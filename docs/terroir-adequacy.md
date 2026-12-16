@@ -2,6 +2,8 @@
 
 **Status:** [#38](https://github.com/lewiscelllabs/bioprocess-sq/issues/38) review evidence; actual TERROIR/ARBOR conformance blocked. This 3-SP assessment is a design-level review and local test of the information-preservation contract, not a CDM implementation, validated mapping, production redesign, or operational recommendation.
 
+**December 16 continuation:** see the [independently SQ-derived executable CDM pilot proposal](terroir-cdm-proposal.md) for the corrected #37 inputs, local demonstration and additional effort approval gate. The observations below remain pinned historical assessment evidence.
+
 ## Evidence and scope
 
 The independent SQ-derived registry (#34, 221 SQs, 286 SQIs, 66 roles) is the conceptual model input. The accepted #35/#36 seven analytical fixtures and #199/#211 eligible corpus evidence are the scientific inputs. Consume the shared #37 profile and proposed definitions from merged [#266](https://github.com/lewiscelllabs/bioprocess-sq/pull/266) at 332720693de2450685a3bad5b23041ee6e307ecb. [Gate #257](https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178) accepted the lean methodology, not an empirical minimum or independent scientific adjudication. See [#37 proposal](proposed-miaybe-reporting.md), [#36 evidence](information-ablation.md), and [#98 protocol](companion-figure-protocol.md).
