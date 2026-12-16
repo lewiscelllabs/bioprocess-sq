@@ -103,6 +103,8 @@ No new SQI, sufficiency claim, role cost, priority score, portfolio or elbow res
 
 ### #38 feedback contract
 
+The [proposed MIAYBE–TERROIR reporting interface](miaybe-terroir-interface.md) supplements this unchanged specification with versioned acquisition evidence conditions, fictional positive/negative examples and a machine-readable feedback checklist for #38. It separates candidate reporting-pathway satisfaction from executable preservation and scientific answerability; final requirements remain pending #38 validation.
+
 Use the logical model for scoped static TERROIR mapping and seven analytical/one eligible corpus round-trip checks where authorized. #38 should return a role/SQI-specific matrix with source binding, versioned CDM path, entity/link/grain parity, unit/basis transforms, time and provenance, mapping status (exact, transformable, partial/lossy, unsupported, ambiguous, untested) and gap class (source-reporting, semantic mapping, representational, ETL, access/query, scientific adequacy). Identify whether each gap may be resolved by existing/automatic/qualified-derived information, additional manual reporting, external linkage or new measurement; do not conflate a reporting gap with a CDM gap. Feed findings back to #37 before final recommendation; #99 synthesizes only reviewed evidence. The agreed V1 limits remain; external terminology binding, production warehouse design and expanded real-data testing require later review.
 
 ### Information, not data-entry obligations
