@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Replay seven analytical archetypes and four eligible V1 corpus measurement withdrawals through the [shared masking and recovery harness](docs/information-ablation.md) (#36).
 - Assess the seven frozen V1 contexts, preserve the complete coverage ledger, and show advisory qualification evidence in Benchmark Explorer and Scientific Review (#199).
 - Add seven [exact-answer analytical fixtures](benchmarks/analytical-fixtures/README.md) for #35, with positive and negative controls and frozen SQI anchors.
 - Publish the provisional [candidate information registry](docs/candidate-information-requirements.md) for the frozen catalog with 52 pattern critiques and 40 direct SQI derivations (#34).

@@ -1,0 +1,48 @@
+version: 1
+fixtures:
+  A1:
+    field_burden_categories: {run: linkage, day: context, vcd: measured-data}
+    reference_controls: [complete]
+    routes:
+      profile: {requires: [run, day, vcd]}
+  A2:
+    field_burden_categories: {unit: linkage, family: linkage, group_split: context, row_split: context, feature: measured-data, endpoint: measured-data}
+    reference_controls: [grouped]
+    routes:
+      group_split: {requires: [unit, family, group_split, feature, endpoint]}
+      row_split: {requires: [unit, family, row_split, feature, endpoint]}
+  A3:
+    field_burden_categories: {W: measured-data, Z: measured-data, arm: context, endpoint: measured-data, observational: linkage, randomized: linkage, assignment: context}
+    reference_controls: [assigned]
+    requires: {assignment: [randomized]}
+    routes: {randomized: {}, W: {}, Z: {}}
+  A4:
+    field_burden_categories: {unit: linkage, split: context, timely: measured-data, delayed: measured-data, future: measured-data, endpoint: measured-data}
+    reference_controls: [on-time]
+    routes:
+      timely: {requires: [unit, split, timely, endpoint]}
+      delayed: {requires: [unit, split, delayed, endpoint]}
+      future: {requires: [unit, split, future, endpoint]}
+      endpoint: {requires: [unit, split, endpoint]}
+    semantic_cuts:
+      forecast-input: [timely, delayed, future]
+    # Cut response copies as well when the training endpoint is withdrawn.
+    requires: {delayed: [endpoint], future: [endpoint]}
+  A5:
+    field_burden_categories: {sensor: measured-data, readout: measured-data, sensor_source: linkage, source: linkage, sensor_calibration: linkage, calibration: linkage}
+    reference_controls: [independent-normal, independent-low]
+    routes:
+      independent: {requires: [sensor, sensor_source, sensor_calibration, readout, source, calibration]}
+  A6:
+    field_burden_categories: {unit: linkage, direct: measured-data, signal: measured-data, imperfect_signal: measured-data, gain: context, offset: context}
+    reference_controls: [direct]
+    routes:
+      direct: {}
+      signal: {}
+      imperfect_signal: {requires: [unit, imperfect_signal, gain, offset]}
+    semantic_cuts:
+      density: [direct, signal, imperfect_signal]
+  A7:
+    field_burden_categories: {rate: context, ammonia: measured-data, viable: measured-data, nonviable: measured-data, titer: measured-data}
+    reference_controls: [complete]
+    routes: {direct: {}, complement: {}}
