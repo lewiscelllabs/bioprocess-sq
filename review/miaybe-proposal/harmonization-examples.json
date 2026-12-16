@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-logical-review",
+  "version": "0.2.0-logical-review",
   "status": "illustrative-not-experimental",
   "description": "Two invented source formats express equivalent sample quantities, elapsed collection and group factor level, with different local labels and units. Release times differ and must remain distinct. No biological or cross-lab comparability claim.",
   "sources": [
@@ -134,9 +134,11 @@
           "value": 1000000,
           "method_ref": "M-count",
           "release_time": {
+            "status": "provided",
             "clock_ref": "c1",
             "value": 25,
-            "unit": "h"
+            "unit": "h",
+            "source": "illustrative study-A exact-result-version availability log"
           },
           "provenance": {
             "source": "example:study-A/observations/o1",
@@ -155,9 +157,11 @@
           "value": 90,
           "method_ref": "M-count",
           "release_time": {
+            "status": "provided",
             "clock_ref": "c1",
             "value": 25,
-            "unit": "h"
+            "unit": "h",
+            "source": "illustrative study-A exact-result-version availability log"
           },
           "provenance": {
             "source": "example:study-A/observations/o2",
@@ -176,9 +180,11 @@
           "value": 2,
           "method_ref": "M-glucose",
           "release_time": {
+            "status": "provided",
             "clock_ref": "c1",
             "value": 25,
-            "unit": "h"
+            "unit": "h",
+            "source": "illustrative study-A exact-result-version availability log"
           },
           "provenance": {
             "source": "example:study-A/observations/o3",
@@ -318,9 +324,11 @@
           "value": 1000000000,
           "method_ref": "M-count",
           "release_time": {
+            "status": "provided",
             "clock_ref": "c1",
             "value": 1.25,
-            "unit": "d"
+            "unit": "d",
+            "source": "illustrative study-B exact-result-version availability log"
           },
           "provenance": {
             "source": "example:study-B/observations/o1",
@@ -339,9 +347,11 @@
           "value": 0.9,
           "method_ref": "M-count",
           "release_time": {
+            "status": "provided",
             "clock_ref": "c1",
             "value": 1.25,
-            "unit": "d"
+            "unit": "d",
+            "source": "illustrative study-B exact-result-version availability log"
           },
           "provenance": {
             "source": "example:study-B/observations/o2",
@@ -360,9 +370,11 @@
           "value": 2000,
           "method_ref": "M-glucose",
           "release_time": {
+            "status": "provided",
             "clock_ref": "c1",
             "value": 1.25,
-            "unit": "d"
+            "unit": "d",
+            "source": "illustrative study-B exact-result-version availability log"
           },
           "provenance": {
             "source": "example:study-B/observations/o3",

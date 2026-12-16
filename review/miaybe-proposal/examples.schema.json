@@ -3,7 +3,7 @@
   "type": "object",
   "properties": {
     "version": {
-      "const": "0.2.0-proposal"
+      "const": "0.3.0-proposal"
     },
     "examples": {
       "type": "array",

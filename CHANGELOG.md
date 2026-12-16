@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Refine the [proposed MIAYBE availability and preservation contract](docs/proposed-miaybe-reporting.md#preliminary-38-feedback-and-availability-correction) after preliminary #38 feedback: retain observed values when release is unknown and enforce prospective timing eligibility without claiming actual TERROIR defects (#37).
 - Add a de novo [MIAYBE reporting proposal for human review](docs/proposed-miaybe-reporting.md) from accepted lean V1 evidence, with conditional role definitions, a shared logical semantic profile, illustrative harmonization checks, and reproducible projected coverage, priority and elbow/burden diagnostics (#37).
 - Replay seven analytical archetypes and four eligible V1 corpus measurement withdrawals through the [shared masking and recovery harness](docs/information-ablation.md) (#36).
 - Assess the seven frozen V1 contexts, preserve the complete coverage ledger, and show advisory qualification evidence in Benchmark Explorer and Scientific Review (#199).

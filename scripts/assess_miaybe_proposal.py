@@ -92,6 +92,18 @@ def assess_example(case, spec):
             flag = e["required_when"].get("flag")
             applies = True if flag is None else r["context"][flag]
             item = r["elements"].get(id_)
+            if e["role"] == "release-time" and applies is not True:
+                # Optional availability evidence may be retained for any observed
+                # value; the intended analysis does not change what was recorded.
+                # Do not charge a prospective reporting occurrence to retrospective use.
+                if item and item["status"] == "provided":
+                    validate_json(item["value"], e["value_schema"])
+                if applies is False:
+                    costs["not_applicable"] += 1
+                else:
+                    gaps.append({"record": key, "role": e["role"], "reason": "unknown applicability"})
+                    costs["unresolved_applicability"] += 1
+                continue
             if applies is False:
                 if item and item["status"] != "not-applicable":
                     raise ValueError(f"{key}/{id_}: values not permitted for inapplicable condition")
@@ -104,6 +116,10 @@ def assess_example(case, spec):
                 costs["unresolved_applicability"] += 1
                 continue
             costs["applicable_information_occurrences"] += 1
+            if item is None and e["role"] == "release-time":
+                costs["unmet_information_occurrences"] += 1
+                gaps.append({"record": key, "role": e["role"], "reason": "release metadata absent"})
+                continue
             if item is None or item["status"] == "not-applicable":
                 raise ValueError(f"{key}/{id_}: applicable information needs value or explicit gap")
             if item["status"] != "provided":
@@ -167,7 +183,7 @@ def assess_example(case, spec):
                 seconds = {"s": 1, "min": 60, "h": 3600, "d": 86400}
                 if b["elapsed"] * seconds[b["unit"]] < a["elapsed"] * seconds[a["unit"]]:
                     raise ValueError("Release time precedes sample time on shared clock")
-            else:
+            elif r["context"].get("prospective_use") is True:
                 gaps.append({"record": r["id"], "role": "release-time",
                              "reason": "sample and release clocks need alignment"})
     for mode in ("existing", "automatic", "derived", "manual", "applicable_information_occurrences",
