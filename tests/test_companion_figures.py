@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from analyze_companion_figures import (
+    ABLATION,
     FIXTURES,
     REGISTRY,
     analyze,
@@ -14,6 +15,7 @@ from analyze_companion_figures import (
     pinned_bytes,
     portfolios,
     priority_scenarios,
+    validate_fixture_closeout,
     verified_routes,
 )
 
@@ -71,6 +73,16 @@ class CompanionFiguresTests(unittest.TestCase):
         self.assertEqual(len(result["unresolved_verified_sqi"]), 286)
         self.assertEqual(result["curves"]["verified-only"]["field-count"]["uniform"], {})
         self.assertEqual(list(weights), ["uniform"])
+
+    def test_closeout_preserves_crosswalk_and_pins_merged_replay(self):
+        original = {"fixtures": {"A1": {"anchors": {"SQI-0001": {}}}},
+                    "shared_harness": {"issue": 36, "status": "unresolved"}}
+        closeout = {**original, "shared_harness": {"issue": 36, "status": "replayed", **ABLATION}}
+        validate_fixture_closeout(original, closeout)
+        with self.assertRaisesRegex(ValueError, "merged ablation pin"):
+            validate_fixture_closeout(original, {**closeout, "shared_harness": original["shared_harness"]})
+        with self.assertRaisesRegex(ValueError, "frozen crosswalk"):
+            validate_fixture_closeout(original, {**closeout, "fixtures": {}})
 
     def test_ablation_joins_are_scoped_to_matching_catalog_records(self):
         fixtures = {"fixtures": {"A1": {"anchors": {"SQI-0001": {}}}}}

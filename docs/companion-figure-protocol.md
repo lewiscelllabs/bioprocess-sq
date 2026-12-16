@@ -7,12 +7,14 @@ Draft for [#98](https://github.com/lewiscelllabs/bioprocess-sq/issues/98) and [#
 From the repository root with Python requirements installed and full Git history available:
 
 ```sh
-git fetch origin refs/pull/262/head refs/pull/263/head
+git fetch origin main refs/pull/265/head
 python scripts/analyze_companion_figures.py --output /tmp/companion-figures
 python -m unittest discover -s tests -p test_companion_figures.py
 ```
 
-The runner reads immutable Git revisions and verifies each artifact's SHA-256. It uses the [#34 registry](candidate-information-requirements.md), the provisional [#97 weights](../review/priorities/v0.2/handoff-v0.2.1/README.md) and the [available #35 crosswalk from draft #262](https://github.com/lewiscelllabs/bioprocess-sq/blob/e4ea5b8b5b4a158535c3fd0c21368fbb9058f073/benchmarks/analytical-fixtures/registry-links.yaml). It also joins the [#36 draft ablation output from #263](https://github.com/lewiscelllabs/bioprocess-sq/blob/c3e4cc6f28e1746ef779dca449609c5a5111c22c/benchmarks/ablation/results.json) to the registry on SQI, SQ and EVAL, retaining each corpus context and the fixture-local reporting and semantic minima separately. The fixture anchors express mechanism relationships. The corpus baselines and withdrawals test endpoint dependence for the frozen method. They leave reporting-field substitutions unresolved. The JSON includes these dispositions and the default verified-only panels remain unpopulated. Use `--uniform-only` if only the canonical control is required.
+The runner verifies each immutable input's SHA-256. It uses the [#34 registry](candidate-information-requirements.md) and the provisional [#97 weights](../review/priorities/v0.2/handoff-v0.2.1/README.md). It validates the [#35 closeout crosswalk from PR #265](https://github.com/lewiscelllabs/bioprocess-sq/blob/ab6f8759e2f041c3e5e2b3dc07be588eb3662689/benchmarks/analytical-fixtures/registry-links.yaml) against the [original replay crosswalk from merged PR #262](https://github.com/lewiscelllabs/bioprocess-sq/blob/e4ea5b8b5b4a158535c3fd0c21368fbb9058f073/benchmarks/analytical-fixtures/registry-links.yaml) and confirms it points to [merged #36 evidence from PR #263](https://github.com/lewiscelllabs/bioprocess-sq/blob/387c0e5b9e6ce055f72cd699ae778194caf18be5/benchmarks/ablation/results.json).
+
+The replay records 12 sufficient and 11 insufficient fixture sets, two fixture proposals and four analytically proposed registry alternatives. The 11 fixture anchors represent mechanisms and provide zero verified catalog SQIs. The four eligible synthetic baselines matched 12/12 each, and the fixed method abstained after each endpoint withdrawal. Recomputed recovery and qualified reporting-field substitutions remain unresolved. Three additional contexts retain limited diagnostic scope. The JSON retains these dispositions and fixture-local reporting and semantic minima. The default verified-only panels have no qualifying complete routes. Use `--uniform-only` for the canonical control alone.
 
 | Output | Unit and interpretation |
 | --- | --- |

@@ -33,9 +33,14 @@ FIXTURES = {
     "sha256": "af6009d2679d9e850d353154344eb264f41e5751aeda72297c0729056d3d8ef0",
 }
 ABLATION = {
-    "commit": "c3e4cc6f28e1746ef779dca449609c5a5111c22c",
+    "commit": "387c0e5b9e6ce055f72cd699ae778194caf18be5",
     "path": "benchmarks/ablation/results.json",
     "sha256": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8",
+}
+FIXTURE_CLOSEOUT = {
+    "commit": "ab6f8759e2f041c3e5e2b3dc07be588eb3662689",
+    "path": FIXTURES["path"],
+    "sha256": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd",
 }
 VERIFIED = {"computationally-verified", "synthetic-ablation-supported"}
 
@@ -103,6 +108,12 @@ def verified_routes(evidence, registry):
             raise ValueError(f"Minimum needs a semantic count for {key}")
         accepted.append(row)
     return accepted
+
+
+def validate_fixture_closeout(original, closeout):
+    expected = {**original, "shared_harness": {"issue": 36, "status": "replayed", **ABLATION}}
+    if closeout != expected:
+        raise ValueError("Fixture closeout differs from the frozen crosswalk or merged ablation pin")
 
 
 def link_ablation(results, registry, fixtures):
@@ -331,6 +342,8 @@ def main():
     fixtures = yaml.safe_load(pinned_bytes(FIXTURES))
     if fixtures["registry"]["sha256"] != REGISTRY["sha256"]:
         raise ValueError("Fixture crosswalk targets a different registry")
+    closeout = yaml.safe_load(pinned_bytes(FIXTURE_CLOSEOUT))
+    validate_fixture_closeout(fixtures, closeout)
     ablation = json.loads(pinned_bytes(ABLATION))
     ablation_links = link_ablation(ablation, registry, fixtures)
     export = None if args.uniform_only else json.loads(pinned_bytes(PRIORITIES))
@@ -347,10 +360,11 @@ def main():
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     report = {"version": 1, "status": "provisional-pending-257", "analysis_commit": revision,
               "inputs": {"registry": REGISTRY, "priorities": PRIORITIES if export else None,
-                         "fixture_crosswalk": FIXTURES, "ablation": ABLATION,
+                         "fixture_crosswalk": FIXTURES, "fixture_closeout": FIXTURE_CLOSEOUT,
+                         "ablation": ABLATION,
                          "scoped_sources": evidence["sources"],
                          "projection_sha256": sha256(evidence_bytes).hexdigest() if evidence_bytes else None},
-              "weights": weights, "fixture_evidence": fixtures, "ablation_evidence": ablation,
+              "weights": weights, "fixture_evidence": closeout, "ablation_evidence": ablation,
               "ablation_links_by_sqi": ablation_links,
               **analyze(registry, weights, evidence["routes"], costs)}
     args.output.mkdir(parents=True, exist_ok=True)

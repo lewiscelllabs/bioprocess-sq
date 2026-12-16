@@ -1,0 +1,2573 @@
+{
+  "analytical": {
+    "A1": {
+      "anchors": [
+        "SQI-0001",
+        "SQI-0054",
+        "SQI-0068"
+      ],
+      "assumptions": [
+        "Each row is linked to a run and a unique observation day within that run.",
+        "The target uses observed values without interpolation."
+      ],
+      "controls": [
+        {
+          "control": "complete",
+          "fixture": "A1",
+          "matches_reference": true,
+          "observed": 4.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "no-run",
+          "fixture": "A1",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-linkage",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-day",
+          "fixture": "A1",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-linkage",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "R1 has values 1 and 4 through day 2. Value 9 belongs to R2 and value 8 is out of window.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "day": "context",
+        "run": "linkage",
+        "vcd": "measured-data"
+      },
+      "fixed_options": {
+        "run": "R1",
+        "through_day": 2
+      },
+      "fixed_route": "profile",
+      "identifiability": "No general identifiability claim from method outcomes.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "day",
+              "run",
+              "vcd"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "day",
+              "run",
+              "vcd"
+            ]
+          ],
+          "minimum_cardinality": 3,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "day",
+            "run",
+            "vcd"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "e95c0e9476942e2d02e13d1d6874d370492e5ddabee947eeaca017762e135dbf",
+          "sufficient_subsets": 1,
+          "tested_subsets": 8,
+          "universe": {
+            "day": [
+              "day"
+            ],
+            "run": [
+              "run"
+            ],
+            "vcd": [
+              "vcd"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "day",
+              "run",
+              "vcd"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "day",
+              "run",
+              "vcd"
+            ]
+          ],
+          "minimum_cardinality": 3,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "day",
+            "run",
+            "vcd"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "e95c0e9476942e2d02e13d1d6874d370492e5ddabee947eeaca017762e135dbf",
+          "sufficient_subsets": 1,
+          "tested_subsets": 8,
+          "universe": {
+            "day": [
+              "day"
+            ],
+            "run": [
+              "run"
+            ],
+            "vcd": [
+              "vcd"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "profile-without-day": {
+          "control": "no-day",
+          "fixture": "A1",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-linkage",
+          "status": "tested-insufficient"
+        },
+        "profile-without-run": {
+          "control": "no-run",
+          "fixture": "A1",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-linkage",
+          "status": "tested-insufficient"
+        },
+        "run-day-profile": {
+          "control": "complete",
+          "fixture": "A1",
+          "matches_reference": true,
+          "observed": 4.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        }
+      },
+      "reference_controls": [
+        "complete"
+      ],
+      "registry_links": {
+        "SQI-0001": {
+          "evaluation": "EVAL-0001",
+          "roles": {
+            "day": [
+              "sample-time"
+            ],
+            "run": [
+              "unit-id",
+              "observation-link"
+            ],
+            "vcd": [
+              "endpoint-observation"
+            ]
+          },
+          "sq": "SQ-0001"
+        },
+        "SQI-0054": {
+          "evaluation": "EVAL-0054",
+          "roles": {
+            "day": [
+              "sample-time"
+            ],
+            "run": [
+              "unit-id",
+              "observation-link"
+            ]
+          },
+          "sq": "SQ-0044"
+        },
+        "SQI-0068": {
+          "evaluation": "EVAL-0068",
+          "roles": {
+            "day": [
+              "sample-time"
+            ],
+            "run": [
+              "unit-id",
+              "observation-link"
+            ]
+          },
+          "sq": "SQ-0060"
+        }
+      },
+      "route_requirements": {
+        "profile": [
+          "day",
+          "run",
+          "vcd"
+        ]
+      },
+      "routes_exhausted": [
+        "profile"
+      ],
+      "tolerance": 1e-09
+    },
+    "A2": {
+      "anchors": [
+        "SQI-0254",
+        "SQI-0187"
+      ],
+      "assumptions": [
+        "The family is the independent split unit and rows within each family are related.",
+        "The same affine relationship holds across this fixture's families only."
+      ],
+      "controls": [
+        {
+          "control": "grouped",
+          "fixture": "A2",
+          "matches_reference": true,
+          "observed": {
+            "c1": 10.999999999999996,
+            "c2": 12.999999999999996
+          },
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "by-row",
+          "fixture": "A2",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "partition-overlap",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-family",
+          "fixture": "A2",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-split-group",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "The first two training pairs give slope 2 and intercept 1, consistent with B. Family C has features 5 and 6, hence 11 and 13.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "endpoint": "measured-data",
+        "family": "linkage",
+        "feature": "measured-data",
+        "group_split": "context",
+        "row_split": "context",
+        "unit": "linkage"
+      },
+      "fixed_options": {},
+      "fixed_route": "group_split",
+      "identifiability": "No general identifiability claim from method outcomes.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "endpoint",
+              "family",
+              "feature",
+              "group_split",
+              "unit"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "endpoint",
+              "family",
+              "feature",
+              "group_split",
+              "unit"
+            ]
+          ],
+          "minimum_cardinality": 5,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "endpoint",
+            "family",
+            "feature",
+            "group_split",
+            "unit"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "10ac20a7232b8635d020fe84fd38e6d3f28ea5e2902540536ffa8d47a9d0f50c",
+          "sufficient_subsets": 2,
+          "tested_subsets": 64,
+          "universe": {
+            "endpoint": [
+              "endpoint"
+            ],
+            "family": [
+              "family"
+            ],
+            "feature": [
+              "feature"
+            ],
+            "group_split": [
+              "group_split"
+            ],
+            "row_split": [
+              "row_split"
+            ],
+            "unit": [
+              "unit"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "endpoint",
+              "family",
+              "feature",
+              "group_split",
+              "unit"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "endpoint",
+              "family",
+              "feature",
+              "group_split",
+              "unit"
+            ]
+          ],
+          "minimum_cardinality": 5,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "endpoint",
+            "family",
+            "feature",
+            "group_split",
+            "unit"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "10ac20a7232b8635d020fe84fd38e6d3f28ea5e2902540536ffa8d47a9d0f50c",
+          "sufficient_subsets": 2,
+          "tested_subsets": 64,
+          "universe": {
+            "endpoint": [
+              "endpoint"
+            ],
+            "family": [
+              "family"
+            ],
+            "feature": [
+              "feature"
+            ],
+            "group_split": [
+              "group_split"
+            ],
+            "row_split": [
+              "row_split"
+            ],
+            "unit": [
+              "unit"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "family-holdout": {
+          "control": "grouped",
+          "fixture": "A2",
+          "matches_reference": true,
+          "observed": {
+            "c1": 10.999999999999996,
+            "c2": 12.999999999999996
+          },
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        "row-holdout": {
+          "control": "by-row",
+          "fixture": "A2",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "partition-overlap",
+          "status": "tested-insufficient"
+        }
+      },
+      "reference_controls": [
+        "grouped"
+      ],
+      "registry_links": {
+        "SQI-0187": {
+          "evaluation": "EVAL-0187",
+          "roles": {
+            "family": [
+              "comparison-group"
+            ],
+            "unit": [
+              "unit-id"
+            ]
+          },
+          "sq": "SQ-0187"
+        },
+        "SQI-0254": {
+          "evaluation": "EVAL-0254",
+          "roles": {
+            "endpoint": [
+              "endpoint-observation"
+            ],
+            "family": [
+              "group-link"
+            ],
+            "feature": [
+              "predictor-observation"
+            ],
+            "group_split": [
+              "evaluation-split"
+            ],
+            "unit": [
+              "unit-id"
+            ]
+          },
+          "sq": "SQ-0120"
+        }
+      },
+      "route_requirements": {
+        "group_split": [
+          "endpoint",
+          "family",
+          "feature",
+          "group_split",
+          "unit"
+        ],
+        "row_split": [
+          "endpoint",
+          "family",
+          "feature",
+          "row_split",
+          "unit"
+        ]
+      },
+      "routes_exhausted": [
+        "group_split",
+        "row_split"
+      ],
+      "tolerance": 1e-09
+    },
+    "A3": {
+      "anchors": [
+        "SQI-0099",
+        "SQI-0214"
+      ],
+      "assumptions": [
+        "In the observational table the only backdoor path is treatment \u2190 Z \u2190 W \u2192 outcome.",
+        "W and Z are pre-exposure, treatment and outcome are measured without error, there is no interference, and both arms occur within each W and Z stratum.",
+        "The separate randomized design balances W and uses the same structural outcomes and target population."
+      ],
+      "controls": [
+        {
+          "control": "assigned",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "no-assignment",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-assignment",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "adjust-W",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "adjust-Z",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "crude",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 3.0,
+          "reason": "outside-tolerance",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-adjustment-variable",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-adjustment",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "Y(1) minus Y(0) equals 2 at either W. In the observational table, 10 of 16 treated and 6 of 16 control units have W=1, so the crude contrast is 3. Standardizing within either W or Z gives 2 since both block the only backdoor path.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "W": "measured-data",
+        "Z": "measured-data",
+        "arm": "context",
+        "assignment": "context",
+        "endpoint": "measured-data",
+        "observational": "linkage",
+        "randomized": "linkage"
+      },
+      "fixed_options": {},
+      "fixed_route": "randomized",
+      "identifiability": "No general identifiability claim from method outcomes.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "W",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "Z",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "arm",
+              "assignment",
+              "endpoint",
+              "randomized"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "W",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "Z",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "arm",
+              "assignment",
+              "endpoint",
+              "randomized"
+            ]
+          ],
+          "minimum_cardinality": 4,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "arm",
+            "endpoint"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "b3c2fcc487c3e59d512fcb36f7d64d59bb023a041600db533c1690dc3723b14b",
+          "sufficient_subsets": 17,
+          "tested_subsets": 128,
+          "universe": {
+            "W": [
+              "W"
+            ],
+            "Z": [
+              "Z"
+            ],
+            "arm": [
+              "arm"
+            ],
+            "assignment": [
+              "assignment"
+            ],
+            "endpoint": [
+              "endpoint"
+            ],
+            "observational": [
+              "observational"
+            ],
+            "randomized": [
+              "randomized"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "W",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "Z",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "arm",
+              "assignment",
+              "endpoint",
+              "randomized"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "W",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "Z",
+              "arm",
+              "endpoint",
+              "observational"
+            ],
+            [
+              "arm",
+              "assignment",
+              "endpoint",
+              "randomized"
+            ]
+          ],
+          "minimum_cardinality": 4,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "arm",
+            "endpoint"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "b3c2fcc487c3e59d512fcb36f7d64d59bb023a041600db533c1690dc3723b14b",
+          "sufficient_subsets": 17,
+          "tested_subsets": 128,
+          "universe": {
+            "W": [
+              "W"
+            ],
+            "Z": [
+              "Z"
+            ],
+            "arm": [
+              "arm"
+            ],
+            "assignment": [
+              "assignment"
+            ],
+            "endpoint": [
+              "endpoint"
+            ],
+            "observational": [
+              "observational"
+            ],
+            "randomized": [
+              "randomized"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "adjust-for-W": {
+          "control": "adjust-W",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "route": "W",
+          "status": "tested-sufficient"
+        },
+        "adjust-for-Z": {
+          "control": "adjust-Z",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "route": "Z",
+          "status": "tested-sufficient"
+        },
+        "crude-observational": {
+          "control": "crude",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 3.0,
+          "reason": "outside-tolerance",
+          "status": "tested-insufficient"
+        },
+        "matched-assignment-block": {
+          "proposal": "matched-assignment-block",
+          "status": "analytically-proposed"
+        },
+        "randomized-contrast": {
+          "control": "assigned",
+          "fixture": "A3",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "route": "randomized",
+          "status": "tested-sufficient"
+        }
+      },
+      "reference_controls": [
+        "assigned"
+      ],
+      "registry_links": {
+        "SQI-0099": {
+          "evaluation": "EVAL-0099",
+          "roles": {
+            "arm": [
+              "comparison-group"
+            ],
+            "assignment": [
+              "design-assignment"
+            ],
+            "endpoint": [
+              "endpoint-observation"
+            ]
+          },
+          "sq": "SQ-0092"
+        },
+        "SQI-0214": {
+          "evaluation": "EVAL-0214",
+          "roles": {
+            "W": [
+              "covariate-values"
+            ],
+            "Z": [
+              "covariate-values"
+            ],
+            "arm": [
+              "factor-observation"
+            ],
+            "endpoint": [
+              "endpoint-observation"
+            ]
+          },
+          "sq": "SQ-0215"
+        }
+      },
+      "route_requirements": {
+        "W": [
+          "W",
+          "arm",
+          "endpoint",
+          "observational"
+        ],
+        "Z": [
+          "Z",
+          "arm",
+          "endpoint",
+          "observational"
+        ],
+        "randomized": [
+          "arm",
+          "assignment",
+          "endpoint",
+          "randomized"
+        ]
+      },
+      "routes_exhausted": [
+        "randomized",
+        "W",
+        "Z"
+      ],
+      "tolerance": 1e-09
+    },
+    "A4": {
+      "anchors": [
+        "SQI-0008"
+      ],
+      "assumptions": [
+        "Sampling and release clocks are in days and both must be at or before day 3.",
+        "The target is a day-5 measurement and only training targets may reach the method."
+      ],
+      "controls": [
+        {
+          "control": "on-time",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": {
+            "r3": 9.0,
+            "r4": 11.0
+          },
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "late-release",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "inadmissible-at-origin",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "future-sample",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "inadmissible-at-origin",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "hidden-target",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "inadmissible-at-origin",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "unknown-release",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "inadmissible-at-origin",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "At origin day 3 only the timely feature is eligible. Training pairs (1,5) and (2,7) give 2x+3, hence 9 and 11. The delayed, future and target columns would all predict perfectly if allowed.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "delayed": "measured-data",
+        "endpoint": "measured-data",
+        "future": "measured-data",
+        "split": "context",
+        "timely": "measured-data",
+        "unit": "linkage"
+      },
+      "fixed_options": {
+        "clocks": {
+          "delayed": [
+            3,
+            4
+          ],
+          "endpoint": [
+            5,
+            5
+          ],
+          "future": [
+            4,
+            4
+          ],
+          "timely": [
+            3,
+            3
+          ]
+        },
+        "horizon": 5,
+        "origin": 3,
+        "partitions": {
+          "test": [
+            "r3",
+            "r4"
+          ],
+          "train": [
+            "r1",
+            "r2"
+          ]
+        }
+      },
+      "fixed_route": "timely",
+      "identifiability": "No general identifiability claim from method outcomes.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "endpoint",
+              "split",
+              "timely",
+              "unit"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "endpoint",
+              "split",
+              "timely",
+              "unit"
+            ]
+          ],
+          "minimum_cardinality": 4,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "endpoint",
+            "split",
+            "timely",
+            "unit"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "fd0056cd9129f975fe70fd547c4e0230c58bb9fba0528f02b8584346fb57a7f6",
+          "sufficient_subsets": 4,
+          "tested_subsets": 64,
+          "universe": {
+            "delayed": [
+              "delayed"
+            ],
+            "endpoint": [
+              "endpoint"
+            ],
+            "future": [
+              "future"
+            ],
+            "split": [
+              "split"
+            ],
+            "timely": [
+              "timely"
+            ],
+            "unit": [
+              "unit"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "endpoint",
+              "forecast-input",
+              "split",
+              "unit"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "endpoint",
+              "forecast-input",
+              "split",
+              "unit"
+            ]
+          ],
+          "minimum_cardinality": 4,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "endpoint",
+            "forecast-input",
+            "split",
+            "unit"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "a017af20bdbbf29a296468d21ea8ca3a0cfa71a57e30035542ae3f71cae6bcee",
+          "sufficient_subsets": 1,
+          "tested_subsets": 16,
+          "universe": {
+            "endpoint": [
+              "endpoint"
+            ],
+            "forecast-input": [
+              "timely",
+              "delayed",
+              "future"
+            ],
+            "split": [
+              "split"
+            ],
+            "unit": [
+              "unit"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "released-at-origin": {
+          "control": "on-time",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": {
+            "r3": 9.0,
+            "r4": 11.0
+          },
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        "response-as-predictor": {
+          "control": "hidden-target",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "inadmissible-at-origin",
+          "status": "tested-insufficient"
+        },
+        "sample-on-time-released-late": {
+          "control": "late-release",
+          "fixture": "A4",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "inadmissible-at-origin",
+          "status": "tested-insufficient"
+        }
+      },
+      "reference_controls": [
+        "on-time"
+      ],
+      "registry_links": {
+        "SQI-0008": {
+          "evaluation": "EVAL-0008",
+          "roles": {
+            "endpoint": [
+              "endpoint-observation"
+            ],
+            "options.clocks": [
+              "sample-time",
+              "release-time"
+            ],
+            "options.origin": [
+              "decision-origin"
+            ],
+            "split": [
+              "evaluation-split"
+            ],
+            "timely": [
+              "predictor-observation"
+            ]
+          },
+          "sq": "SQ-0126"
+        }
+      },
+      "route_requirements": {
+        "delayed": [
+          "delayed",
+          "endpoint",
+          "split",
+          "unit"
+        ],
+        "endpoint": [
+          "endpoint",
+          "split",
+          "unit"
+        ],
+        "future": [
+          "endpoint",
+          "future",
+          "split",
+          "unit"
+        ],
+        "timely": [
+          "endpoint",
+          "split",
+          "timely",
+          "unit"
+        ]
+      },
+      "routes_exhausted": [
+        "timely",
+        "delayed",
+        "future",
+        "endpoint"
+      ],
+      "tolerance": 1e-09
+    },
+    "A5": {
+      "anchors": [
+        "SQI-0144"
+      ],
+      "assumptions": [
+        "Readouts target the same sample and time under a fixed threshold.",
+        "Source identifies the generating signal and calibration identifies its calibration lineage.",
+        "Distinct sources and calibrations are independent by fixture design."
+      ],
+      "controls": [
+        {
+          "control": "independent-normal",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": "sensor-artifact",
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "self-reference",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "shared-source-or-calibration",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "independent-low",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": "process-deviation",
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "shared-calibration",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "shared-source-or-calibration",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-provenance",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-reference-provenance",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "Probe 6.6 is below 7.0. An independent 7.2 supports an artifact; independent 6.6 supports a process deviation. An echo or shared calibration cannot meet this fixture's evidence standard.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "calibration": "linkage",
+        "readout": "measured-data",
+        "sensor": "measured-data",
+        "sensor_calibration": "linkage",
+        "sensor_source": "linkage",
+        "source": "linkage"
+      },
+      "fixed_options": {
+        "threshold": 7.0
+      },
+      "fixed_route": "independent",
+      "identifiability": "No general identifiability claim from method outcomes.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "calibration",
+              "readout",
+              "sensor",
+              "sensor_calibration",
+              "sensor_source",
+              "source"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "calibration",
+              "readout",
+              "sensor",
+              "sensor_calibration",
+              "sensor_source",
+              "source"
+            ]
+          ],
+          "minimum_cardinality": 6,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "calibration",
+            "readout",
+            "sensor",
+            "sensor_calibration",
+            "sensor_source",
+            "source"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "b2a82682f9edbaba89845e18ef584bbc844e1c52f2da518847f77291939e5451",
+          "sufficient_subsets": 1,
+          "tested_subsets": 64,
+          "universe": {
+            "calibration": [
+              "calibration"
+            ],
+            "readout": [
+              "readout"
+            ],
+            "sensor": [
+              "sensor"
+            ],
+            "sensor_calibration": [
+              "sensor_calibration"
+            ],
+            "sensor_source": [
+              "sensor_source"
+            ],
+            "source": [
+              "source"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "calibration",
+              "readout",
+              "sensor",
+              "sensor_calibration",
+              "sensor_source",
+              "source"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "calibration",
+              "readout",
+              "sensor",
+              "sensor_calibration",
+              "sensor_source",
+              "source"
+            ]
+          ],
+          "minimum_cardinality": 6,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "calibration",
+            "readout",
+            "sensor",
+            "sensor_calibration",
+            "sensor_source",
+            "source"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "b2a82682f9edbaba89845e18ef584bbc844e1c52f2da518847f77291939e5451",
+          "sufficient_subsets": 1,
+          "tested_subsets": 64,
+          "universe": {
+            "calibration": [
+              "calibration"
+            ],
+            "readout": [
+              "readout"
+            ],
+            "sensor": [
+              "sensor"
+            ],
+            "sensor_calibration": [
+              "sensor_calibration"
+            ],
+            "sensor_source": [
+              "sensor_source"
+            ],
+            "source": [
+              "source"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "copied-sensor-signal": {
+          "control": "self-reference",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "shared-source-or-calibration",
+          "status": "tested-insufficient"
+        },
+        "independent-low-assay": {
+          "control": "independent-low",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": "process-deviation",
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        "independent-normal-assay": {
+          "control": "independent-normal",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": "sensor-artifact",
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        "shared-calibration": {
+          "control": "shared-calibration",
+          "fixture": "A5",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "shared-source-or-calibration",
+          "status": "tested-insufficient"
+        }
+      },
+      "reference_controls": [
+        "independent-normal",
+        "independent-low"
+      ],
+      "registry_links": {
+        "SQI-0144": {
+          "evaluation": "EVAL-0144",
+          "roles": {
+            "calibration": [
+              "calibration-basis"
+            ],
+            "options.threshold": [
+              "endpoint-rule"
+            ],
+            "sensor_calibration": [
+              "calibration-basis"
+            ],
+            "sensor_source": [
+              "method-id"
+            ],
+            "source": [
+              "method-id"
+            ]
+          },
+          "sq": "SQ-0142"
+        }
+      },
+      "route_requirements": {
+        "independent": [
+          "calibration",
+          "readout",
+          "sensor",
+          "sensor_calibration",
+          "sensor_source",
+          "source"
+        ]
+      },
+      "routes_exhausted": [
+        "independent"
+      ],
+      "tolerance": 1e-09
+    },
+    "A6": {
+      "anchors": [
+        "SQI-0115"
+      ],
+      "assumptions": [
+        "The external calibration is in range at day 5 and defines signal = gain \u00d7 VCD + offset.",
+        "Gain is nonzero. Signal alone has no admissible scale or offset.",
+        "The imperfect proxy uses the stated calibration but has unmodeled error."
+      ],
+      "controls": [
+        {
+          "control": "direct",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": {
+            "r1": 4,
+            "r2": 6
+          },
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "calibrated",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": {
+            "r1": 4.0,
+            "r2": 6.0
+          },
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "no-calibration",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-calibration",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "imperfect-proxy",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": {
+            "r1": 4.5,
+            "r2": 5.5
+          },
+          "reason": "outside-tolerance",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "Independent direct counts are 4 and 6. Solving the external calibration gives (11\u22123)/2 and (15\u22123)/2. The imperfect proxy gives 4.5 and 5.5, outside numerical tolerance.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "direct": "measured-data",
+        "gain": "context",
+        "imperfect_signal": "measured-data",
+        "offset": "context",
+        "signal": "measured-data",
+        "unit": "linkage"
+      },
+      "fixed_options": {},
+      "fixed_route": "direct",
+      "identifiability": "No general identifiability claim from method outcomes.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "direct",
+              "unit"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "direct",
+              "unit"
+            ],
+            [
+              "gain",
+              "offset",
+              "signal",
+              "unit"
+            ]
+          ],
+          "minimum_cardinality": 2,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "unit"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "e9a93c807d0750b07caf9cdf3723112b01e893467bfc316092566033ebe7d169",
+          "sufficient_subsets": 18,
+          "tested_subsets": 64,
+          "universe": {
+            "direct": [
+              "direct"
+            ],
+            "gain": [
+              "gain"
+            ],
+            "imperfect_signal": [
+              "imperfect_signal"
+            ],
+            "offset": [
+              "offset"
+            ],
+            "signal": [
+              "signal"
+            ],
+            "unit": [
+              "unit"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "density",
+              "unit"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "density",
+              "unit"
+            ]
+          ],
+          "minimum_cardinality": 2,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "density",
+            "unit"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "9e32171d150e2216a947883921ae70cde4191e51b95cf1178e9d0a28c18cc84f",
+          "sufficient_subsets": 4,
+          "tested_subsets": 16,
+          "universe": {
+            "density": [
+              "direct",
+              "signal",
+              "imperfect_signal"
+            ],
+            "gain": [
+              "gain"
+            ],
+            "offset": [
+              "offset"
+            ],
+            "unit": [
+              "unit"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "alternate-calibrated-assay": {
+          "proposal": "alternate-calibrated-assay",
+          "status": "analytically-proposed"
+        },
+        "calibrated-signal": {
+          "control": "calibrated",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": {
+            "r1": 4.0,
+            "r2": 6.0
+          },
+          "reason": null,
+          "route": "signal",
+          "status": "tested-sufficient"
+        },
+        "direct-count": {
+          "control": "direct",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": {
+            "r1": 4,
+            "r2": 6
+          },
+          "reason": null,
+          "route": "direct",
+          "status": "tested-sufficient"
+        },
+        "imperfect-proxy": {
+          "control": "imperfect-proxy",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": {
+            "r1": 4.5,
+            "r2": 5.5
+          },
+          "reason": "outside-tolerance",
+          "status": "tested-insufficient"
+        },
+        "uncalibrated-signal": {
+          "control": "no-calibration",
+          "fixture": "A6",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-calibration",
+          "status": "tested-insufficient"
+        }
+      },
+      "reference_controls": [
+        "direct"
+      ],
+      "registry_links": {
+        "SQI-0115": {
+          "evaluation": "EVAL-0115",
+          "roles": {
+            "direct": [
+              "reference-observation"
+            ],
+            "gain": [
+              "calibration-basis"
+            ],
+            "offset": [
+              "calibration-basis"
+            ],
+            "signal": [
+              "predictor-observation"
+            ],
+            "unit": [
+              "unit-id",
+              "observation-link"
+            ]
+          },
+          "sq": "SQ-0108"
+        }
+      },
+      "route_requirements": {
+        "direct": [
+          "direct",
+          "unit"
+        ],
+        "imperfect_signal": [
+          "gain",
+          "imperfect_signal",
+          "offset",
+          "unit"
+        ],
+        "signal": [
+          "gain",
+          "offset",
+          "signal",
+          "unit"
+        ]
+      },
+      "routes_exhausted": [
+        "direct",
+        "signal",
+        "imperfect_signal"
+      ],
+      "tolerance": 1e-09
+    },
+    "A7": {
+      "anchors": [
+        "SQI-0011"
+      ],
+      "assumptions": [
+        "All candidate rates and replicate rows are fixed and retained.",
+        "Viable and nonviable fractions are complementary on the same sample and denominator.",
+        "Bounds are inclusive. The search is over the listed rates only."
+      ],
+      "controls": [
+        {
+          "control": "complete",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "viable-only",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "complement-only",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "status": "tested-sufficient"
+        },
+        {
+          "control": "no-viability",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-constraint",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-ammonia",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-constraint",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-titer",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-constraint",
+          "status": "tested-insufficient"
+        },
+        {
+          "control": "no-rate",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-constraint",
+          "status": "tested-insufficient"
+        }
+      ],
+      "derivation": "Rates 1 and 2 pass. Rate 3 fails ammonia, 4 fails viability, and 5 fails titer in one replicate. Viability is exactly 100 minus nonviability. With neither representation, rate 4 could pass; without ammonia rate 3 could pass; without titer rate 5 could pass; without rate labels even the ordering is unknown.",
+      "evidence_scope": "mechanism-only",
+      "field_burden_categories": {
+        "ammonia": "measured-data",
+        "nonviable": "measured-data",
+        "rate": "context",
+        "titer": "measured-data",
+        "viable": "measured-data"
+      },
+      "fixed_options": {
+        "limits": [
+          2,
+          90,
+          2
+        ]
+      },
+      "fixed_route": "direct",
+      "identifiability": "A7 has independent missing-constraint witnesses for this finite decision.",
+      "modes": {
+        "reporting-field": {
+          "global_minima": [
+            [
+              "ammonia",
+              "nonviable",
+              "rate",
+              "titer"
+            ],
+            [
+              "ammonia",
+              "rate",
+              "titer",
+              "viable"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "ammonia",
+              "nonviable",
+              "rate",
+              "titer"
+            ],
+            [
+              "ammonia",
+              "rate",
+              "titer",
+              "viable"
+            ]
+          ],
+          "independent_optimum_verified": true,
+          "minimum_cardinality": 4,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "ammonia",
+            "rate",
+            "titer"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "db1a54ea56590644d4293414b5751faacbb1e69c7561c069dee2f70e3c340c53",
+          "sufficient_subsets": 3,
+          "tested_subsets": 32,
+          "universe": {
+            "ammonia": [
+              "ammonia"
+            ],
+            "nonviable": [
+              "nonviable"
+            ],
+            "rate": [
+              "rate"
+            ],
+            "titer": [
+              "titer"
+            ],
+            "viable": [
+              "viable"
+            ]
+          }
+        },
+        "semantic-information": {
+          "global_minima": [
+            [
+              "ammonia",
+              "rate",
+              "titer",
+              "viable"
+            ]
+          ],
+          "inclusion_minimal": [
+            [
+              "ammonia",
+              "rate",
+              "titer",
+              "viable"
+            ]
+          ],
+          "minimum_cardinality": 4,
+          "minimum_scope": "Enumerated universe, fixed assumptions and declared method routes.",
+          "necessary_across_recoveries": [
+            "ammonia",
+            "rate",
+            "titer",
+            "viable"
+          ],
+          "nonmonotone": false,
+          "subsets_sha256": "be9615903d16c0785239c78a90adc979d7a3e0b3dafa33233c27cbef5b095b69",
+          "sufficient_subsets": 1,
+          "tested_subsets": 16,
+          "universe": {
+            "ammonia": [
+              "ammonia"
+            ],
+            "rate": [
+              "rate"
+            ],
+            "titer": [
+              "titer"
+            ],
+            "viable": [
+              "viable",
+              "nonviable"
+            ]
+          }
+        }
+      },
+      "named_sets": {
+        "complement-derived-viability": {
+          "control": "complement-only",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "route": "complement",
+          "status": "tested-sufficient"
+        },
+        "directly-measured-viability": {
+          "control": "viable-only",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": 2.0,
+          "reason": null,
+          "route": "direct",
+          "status": "tested-sufficient"
+        },
+        "no-viability-representation": {
+          "control": "no-viability",
+          "fixture": "A7",
+          "matches_reference": true,
+          "observed": null,
+          "reason": "missing-constraint",
+          "status": "tested-insufficient"
+        }
+      },
+      "reference_controls": [
+        "complete"
+      ],
+      "registry_links": {
+        "SQI-0011": {
+          "evaluation": "EVAL-0011",
+          "roles": {
+            "ammonia": [
+              "endpoint-observation"
+            ],
+            "nonviable": [
+              "endpoint-observation"
+            ],
+            "options.limits": [
+              "constraints",
+              "criterion"
+            ],
+            "rate": [
+              "candidates",
+              "support-range"
+            ],
+            "titer": [
+              "endpoint-observation"
+            ],
+            "viable": [
+              "endpoint-observation"
+            ]
+          },
+          "sq": "SQ-0166"
+        }
+      },
+      "route_requirements": {
+        "complement": [
+          "ammonia",
+          "nonviable",
+          "rate",
+          "titer"
+        ],
+        "direct": [
+          "ammonia",
+          "rate",
+          "titer",
+          "viable"
+        ]
+      },
+      "routes_exhausted": [
+        "direct",
+        "complement"
+      ],
+      "tolerance": 1e-09
+    }
+  },
+  "biological": {
+    "availability_counts": {
+      "inapplicable": 13,
+      "reference-complete": 7,
+      "same_required_evidence": 8
+    },
+    "catalog_denominators": {
+      "sq": 221,
+      "sqi": 286
+    },
+    "contexts": {
+      "SQI-0001": {
+        "availability_views": {
+          "delayed-core-metabolites": "same_required_evidence",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "same_required_evidence"
+        },
+        "baseline_observations": 72,
+        "burden_category": "measured-data",
+        "context": "core-peak_observed_vcd",
+        "derivation_closures_reviewed": {
+          "design:PW-vcd-alternate-assay": [
+            "feature.vcd",
+            "feature.vcd-ml",
+            "feature.vcd-alt"
+          ],
+          "design:PW-vcd-unit-alias": [
+            "feature.vcd",
+            "feature.vcd-ml",
+            "feature.vcd-alt"
+          ]
+        },
+        "derivation_routes_excluded": {},
+        "evaluation": "EVAL-0001",
+        "fixed_method": {
+          "baseline": "matched",
+          "baseline_metrics": {
+            "compared": 12,
+            "last_required_result_hour": 120,
+            "matched": 12,
+            "max_absolute_error": 2.220446049250313e-16,
+            "mean_observed": 1.2240996404710576,
+            "tolerance": 1e-09,
+            "unit": "10^6 cells/mL"
+          },
+          "masked": "abstained",
+          "masked_metrics": {
+            "compared": 0,
+            "last_required_result_hour": 0,
+            "matched": 0,
+            "max_absolute_error": null,
+            "mean_observed": null,
+            "tolerance": 1e-09,
+            "unit": "10^6 cells/mL"
+          }
+        },
+        "identifiability": "The frozen method has no admitted measurement after masking. No broader non-identifiability claim is made.",
+        "kind": "semantic-information",
+        "masked_observations": 0,
+        "population_sha256": "d6452971a0525706253b41faff18250360f06fde136293b8b97f296fc1aed314",
+        "population_size": 12,
+        "qualification": "eligible",
+        "qualification_scope": "Synthetic observed-trajectory characterization in the glucose-starved core profile.",
+        "recomputed_answerability": "unresolved-no-qualified-substitute",
+        "reference_kind": "separate_implementation",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "supported",
+          "reference_correctness": "partially_supported"
+        },
+        "reference_sha256": "24279ebde14a339878680a5387b67ececb2d4e7e97c4a2bf2d1db2716bbd64b1",
+        "removed_features": [
+          "core-vcd"
+        ],
+        "reporting_field_substitution": "unsupported-no-qualified-alternate-representation",
+        "scope": "observed synthetic characterization",
+        "sq": "SQ-0001",
+        "sqi": "SQI-0001",
+        "test_status": "executed"
+      },
+      "SQI-0002": {
+        "availability_views": {
+          "delayed-core-metabolites": "same_required_evidence",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "same_required_evidence"
+        },
+        "baseline_observations": 12,
+        "burden_category": "measured-data",
+        "context": "core-observed_harvest_titer",
+        "derivation_closures_reviewed": {
+          "design:PW-harvest-titer": [
+            "feature.titer",
+            "feature.product-mass"
+          ],
+          "design:PW-rna-as-secretion-proxy": [
+            "feature.titer",
+            "feature.product-mass"
+          ]
+        },
+        "derivation_routes_excluded": {
+          "freeze:PW-harvest-titer": "different frozen study",
+          "freeze:PW-rna-as-secretion-proxy": "different frozen study"
+        },
+        "evaluation": "EVAL-0002",
+        "fixed_method": {
+          "baseline": "matched",
+          "baseline_metrics": {
+            "compared": 12,
+            "last_required_result_hour": 126,
+            "matched": 12,
+            "max_absolute_error": 0.0,
+            "mean_observed": 0.04925733998966704,
+            "tolerance": 1e-09,
+            "unit": "g/L"
+          },
+          "masked": "abstained",
+          "masked_metrics": {
+            "compared": 0,
+            "last_required_result_hour": 0,
+            "matched": 0,
+            "max_absolute_error": null,
+            "mean_observed": null,
+            "tolerance": 1e-09,
+            "unit": "g/L"
+          }
+        },
+        "identifiability": "The frozen method has no admitted measurement after masking. No broader non-identifiability claim is made.",
+        "kind": "semantic-information",
+        "masked_observations": 0,
+        "population_sha256": "d6452971a0525706253b41faff18250360f06fde136293b8b97f296fc1aed314",
+        "population_size": 12,
+        "qualification": "eligible",
+        "qualification_scope": "Synthetic endpoint characterization under starvation, with no normal-production yield inference.",
+        "recomputed_answerability": "unresolved-no-qualified-substitute",
+        "reference_kind": "separate_implementation",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "supported",
+          "reference_correctness": "partially_supported"
+        },
+        "reference_sha256": "24279ebde14a339878680a5387b67ececb2d4e7e97c4a2bf2d1db2716bbd64b1",
+        "removed_features": [
+          "core-titer"
+        ],
+        "reporting_field_substitution": "unsupported-no-qualified-alternate-representation",
+        "scope": "observed synthetic characterization",
+        "sq": "SQ-0014",
+        "sqi": "SQI-0002",
+        "test_status": "executed"
+      },
+      "SQI-0003": {
+        "availability_views": {
+          "delayed-core-metabolites": "same_required_evidence",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "same_required_evidence"
+        },
+        "baseline_observations": 72,
+        "burden_category": "measured-data",
+        "context": "core-observed_harvest_viability",
+        "derivation_closures_reviewed": {},
+        "derivation_routes_excluded": {},
+        "evaluation": "EVAL-0003",
+        "fixed_method": {
+          "baseline": "matched",
+          "baseline_metrics": {
+            "compared": 12,
+            "last_required_result_hour": 120,
+            "matched": 12,
+            "max_absolute_error": 7.105427357601002e-15,
+            "mean_observed": 35.8736148988632,
+            "tolerance": 1e-09,
+            "unit": "percent"
+          },
+          "masked": "abstained",
+          "masked_metrics": {
+            "compared": 0,
+            "last_required_result_hour": 0,
+            "matched": 0,
+            "max_absolute_error": null,
+            "mean_observed": null,
+            "tolerance": 1e-09,
+            "unit": "percent"
+          }
+        },
+        "identifiability": "The frozen method has no admitted measurement after masking. No broader non-identifiability claim is made.",
+        "kind": "semantic-information",
+        "masked_observations": 0,
+        "population_sha256": "d6452971a0525706253b41faff18250360f06fde136293b8b97f296fc1aed314",
+        "population_size": 12,
+        "qualification": "eligible",
+        "qualification_scope": "Observed viability in an intentionally starved synthetic profile. Day-five viability is unsuitable for normal-process calibration.",
+        "recomputed_answerability": "unresolved-no-qualified-substitute",
+        "reference_kind": "separate_implementation",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "supported",
+          "reference_correctness": "partially_supported"
+        },
+        "reference_sha256": "24279ebde14a339878680a5387b67ececb2d4e7e97c4a2bf2d1db2716bbd64b1",
+        "removed_features": [
+          "core-viability"
+        ],
+        "reporting_field_substitution": "unsupported-no-qualified-alternate-representation",
+        "scope": "observed synthetic characterization",
+        "sq": "SQ-0008",
+        "sqi": "SQI-0003",
+        "test_status": "executed"
+      },
+      "SQI-0017": {
+        "availability_views": {
+          "delayed-core-metabolites": "same_required_evidence",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "same_required_evidence"
+        },
+        "baseline_observations": 72,
+        "burden_category": "measured-data",
+        "context": "core-observed_integrated_vcd",
+        "derivation_closures_reviewed": {
+          "design:PW-vcd-alternate-assay": [
+            "feature.vcd",
+            "feature.vcd-ml",
+            "feature.vcd-alt"
+          ],
+          "design:PW-vcd-unit-alias": [
+            "feature.vcd",
+            "feature.vcd-ml",
+            "feature.vcd-alt"
+          ]
+        },
+        "derivation_routes_excluded": {},
+        "evaluation": "EVAL-0017",
+        "fixed_method": {
+          "baseline": "matched",
+          "baseline_metrics": {
+            "compared": 12,
+            "last_required_result_hour": 120,
+            "matched": 12,
+            "max_absolute_error": 8.881784197001252e-16,
+            "mean_observed": 4.517361280826054,
+            "tolerance": 1e-06,
+            "unit": "10^6 cell-days/mL"
+          },
+          "masked": "abstained",
+          "masked_metrics": {
+            "compared": 0,
+            "last_required_result_hour": 0,
+            "matched": 0,
+            "max_absolute_error": null,
+            "mean_observed": null,
+            "tolerance": 1e-06,
+            "unit": "10^6 cell-days/mL"
+          }
+        },
+        "identifiability": "The frozen method has no admitted measurement after masking. No broader non-identifiability claim is made.",
+        "kind": "semantic-information",
+        "masked_observations": 0,
+        "population_sha256": "d6452971a0525706253b41faff18250360f06fde136293b8b97f296fc1aed314",
+        "population_size": 12,
+        "qualification": "eligible",
+        "qualification_scope": "Characterization of the sampled synthetic trajectory under starvation using piecewise linear interpolation.",
+        "recomputed_answerability": "unresolved-no-qualified-substitute",
+        "reference_kind": "separate_implementation",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "supported",
+          "reference_correctness": "partially_supported"
+        },
+        "reference_sha256": "24279ebde14a339878680a5387b67ececb2d4e7e97c4a2bf2d1db2716bbd64b1",
+        "removed_features": [
+          "core-vcd"
+        ],
+        "reporting_field_substitution": "unsupported-no-qualified-alternate-representation",
+        "scope": "observed synthetic characterization",
+        "sq": "SQ-0004",
+        "sqi": "SQI-0017",
+        "test_status": "executed"
+      },
+      "SQI-0243": {
+        "availability_views": {
+          "delayed-core-metabolites": "inapplicable",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "inapplicable"
+        },
+        "context": "quality-0243",
+        "evaluation": "EVAL-0243",
+        "prior_negative_control": {
+          "condition": "Delayed aggregate alone",
+          "outcome": "insufficient_evidence",
+          "qualification": "unsuitable"
+        },
+        "qualification": "limited",
+        "qualification_scope": "Scoped synthetic attribution with discriminating matched controls. Unresolved origins remain valid. There is no frozen earlier-campaign rubric fit or independently adjudicated experimental validation.",
+        "reason": "Matched synthetic aliquots and independent read errors. No blinded human adjudication or validated assay.",
+        "reference_kind": "external_reference_assay",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "partially_supported",
+          "reference_correctness": "partially_supported"
+        },
+        "sq": "SQ-0151",
+        "sqi": "SQI-0243",
+        "test_status": "unsupported-limited-scope"
+      },
+      "SQI-0270": {
+        "availability_views": {
+          "delayed-core-metabolites": "inapplicable",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "inapplicable"
+        },
+        "context": "lineage-0270",
+        "evaluation": "EVAL-0270",
+        "prior_negative_control": {
+          "condition": "Bulk dosage alone",
+          "outcome": "insufficient_evidence",
+          "qualification": "unsuitable"
+        },
+        "qualification": "limited",
+        "qualification_scope": "Synthetic composition trajectories with finite count uncertainty. Orthogonal empirical genotype validation and a bound unseen-founder confirmation analysis remain pending.",
+        "reason": "One predefined synthetic genotype. Separately drawn counts share planted probabilities. No selection claim.",
+        "reference_kind": "analytic",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "supported",
+          "reference_correctness": "partially_supported"
+        },
+        "sq": "SQ-0024",
+        "sqi": "SQI-0270",
+        "test_status": "unsupported-limited-scope"
+      },
+      "SQI-0285": {
+        "availability_views": {
+          "delayed-core-metabolites": "inapplicable",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "inapplicable"
+        },
+        "context": "media-0285",
+        "evaluation": "EVAL-0285",
+        "prior_negative_control": null,
+        "qualification": "limited",
+        "qualification_scope": "Synthetic block-aware interaction estimation. Practical interaction or equivalence under the catalog criterion remains provisional without a locked margin and a reserved confirmation evaluation.",
+        "reason": "Synthetic blocked whole-formulation interaction. No frozen practical margin for confirmatory interpretation.",
+        "reference_kind": "held_back_truth",
+        "reference_properties": {
+          "computational_independence": "supported",
+          "estimand_identifiability": "supported",
+          "reference_correctness": "partially_supported"
+        },
+        "sq": "SQ-0222",
+        "sqi": "SQI-0285",
+        "test_status": "unsupported-limited-scope"
+      }
+    },
+    "corpus_substitution": {
+      "core-peak-vcd-substitute": {
+        "baseline_matches": 12,
+        "baseline_population": 12,
+        "baseline_qualification": "eligible",
+        "baseline_view": "reference-complete",
+        "context": "core-peak_observed_vcd",
+        "evaluation": "EVAL-0001",
+        "fixture": "A1",
+        "other_views": {
+          "delayed-core-metabolites": "same_required_evidence",
+          "reduced-omics": "inapplicable",
+          "stressed-core-measurements": "same_required_evidence"
+        },
+        "reason": "No eligible alternate peak-VCD measurement is bound. The applicable views retain the same required evidence.",
+        "scope": "Maximum on the observed daily grid in the synthetic starvation profile.",
+        "sqi": "SQI-0001",
+        "status": "unresolved",
+        "tolerance": 1e-09
+      }
+    },
+    "coverage_ledger_sha256": "ba3ebc90948503c59e615d00f985968294fbbf86ad241cc76ab675504378203f",
+    "derivation_register_sha256": {
+      "design": "e34e6d644ce9ef6ff14994082b8b6da1e6bbed84a19aeb364e237ad463fae8f5",
+      "freeze": "cc725f4d68b15052bb0aaea1974711097613ede1a3fc9dfcda6071b366be0133"
+    },
+    "freeze_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+    "handoff_coverage": {
+      "execution": {
+        "advisory_eligible": {
+          "sq": 4,
+          "sqi": 4,
+          "weighted": {
+            "balanced": {
+              "sq": {
+                "covered_mass": 0.020557514470095135,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.020557514470095135,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "commercial": {
+              "sq": {
+                "covered_mass": 0.020734099187447466,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.020734099187447466,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "scientific": {
+              "sq": {
+                "covered_mass": 0.02020982171590397,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.02020982171590397,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "uniform_sq": {
+              "sq": {
+                "covered_mass": 0.01809954751131222,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.01809954751131222,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            }
+          }
+        },
+        "including_advisory_limited": {
+          "sq": 7,
+          "sqi": 7,
+          "weighted": {
+            "balanced": {
+              "sq": {
+                "covered_mass": 0.0346616991550795,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.02844122147561706,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "commercial": {
+              "sq": {
+                "covered_mass": 0.03488372093023256,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.028456850658447743,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "scientific": {
+              "sq": {
+                "covered_mass": 0.03443393190448606,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.028351676642852545,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "uniform_sq": {
+              "sq": {
+                "covered_mass": 0.031674208144796386,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.026018099547511313,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            }
+          }
+        },
+        "matched": {
+          "sq": 4,
+          "sqi": 4,
+          "weighted": {
+            "balanced": {
+              "sq": {
+                "covered_mass": 0.020557514470095135,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.020557514470095135,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "commercial": {
+              "sq": {
+                "covered_mass": 0.020734099187447466,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.020734099187447466,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "scientific": {
+              "sq": {
+                "covered_mass": 0.02020982171590397,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.02020982171590397,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "uniform_sq": {
+              "sq": {
+                "covered_mass": 0.01809954751131222,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.01809954751131222,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            }
+          }
+        },
+        "tested": {
+          "sq": 7,
+          "sqi": 7,
+          "weighted": {
+            "balanced": {
+              "sq": {
+                "covered_mass": 0.0346616991550795,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.02844122147561706,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "commercial": {
+              "sq": {
+                "covered_mass": 0.03488372093023256,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.028456850658447743,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "scientific": {
+              "sq": {
+                "covered_mass": 0.03443393190448606,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.028351676642852545,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            },
+            "uniform_sq": {
+              "sq": {
+                "covered_mass": 0.031674208144796386,
+                "pinned_mass": 1.0,
+                "unweighted_ids": []
+              },
+              "sqi": {
+                "covered_mass": 0.026018099547511313,
+                "pinned_mass": 1.0,
+                "unweighted_ids": [
+                  "SQI-0286"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "generation": {
+        "generated": 7,
+        "pending": 276,
+        "unsupported": 3
+      },
+      "pairs": 286,
+      "priority_status": "provisional_pending_independent_audit",
+      "priority_weights_sha256": "678b9133ef169998ff8c8dffb5e514cee04ae4eed758b9a6be80884c1f7bb764",
+      "sq": 221
+    },
+    "intervention_counts": {
+      "executed": 4,
+      "unsupported-limited-scope": 3
+    },
+    "qualification": {
+      "commit": "9eeb5a8d094abd170de74890fe73d5c1f56541ad",
+      "path": "benchmarks/synthetic/assembly/qualification-summary.json",
+      "reviewer": {
+        "date": "2026-12-14",
+        "human_status": "pending",
+        "identity": "OpenAI Codex",
+        "method": "AI-assisted advisory review with replayed diagnostics"
+      },
+      "rubric_sha256": "28e01dbb9ef152e45118f791ef1300d6fd4acf19f0ad6ec4d4073caccc3e77b3",
+      "sha256": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862"
+    },
+    "registry_alternatives": {
+      "SQI-0037": {
+        "certified-disposition": {
+          "status": "analytically-proposed"
+        },
+        "direct-zinc": {
+          "status": "analytically-proposed"
+        }
+      },
+      "SQI-0043": {
+        "calculate-qp": {
+          "status": "analytically-proposed"
+        },
+        "qualified-qp": {
+          "status": "analytically-proposed"
+        }
+      }
+    },
+    "verified_payloads": {
+      "controlled": 72,
+      "portable": 25
+    }
+  },
+  "burden_model": "Unit counts on the fixture-local universe. No cost or mapping to MIAYBE fields.",
+  "inputs": {
+    "execution": {
+      "commit": "eeca865001101d9a2f61630dffe5a4b76d60eb59",
+      "path": "benchmarks/synthetic/execution/summary.json",
+      "sha256": "6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff"
+    },
+    "links": {
+      "commit": "e4ea5b8b5b4a158535c3fd0c21368fbb9058f073",
+      "path": "benchmarks/analytical-fixtures/registry-links.yaml",
+      "sha256": "af6009d2679d9e850d353154344eb264f41e5751aeda72297c0729056d3d8ef0"
+    },
+    "registry": {
+      "commit": "d483738f65b170aa8ac30934ab1db5ab5fd8549c",
+      "path": "review/requirements/registry.json",
+      "sha256": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e",
+      "version": "0.1.0"
+    },
+    "sha256": {
+      "benchmarks/analytical-fixtures/ablation.yaml": "b8b79f1ebd5296ccb86991a1eee22c5fa48838e713f5a63e0ade6a4baf2b43e1",
+      "benchmarks/analytical-fixtures/inputs.yaml": "09d79b1d0be21cddef645ca4d104c5f95d062fcf5d3db530bfe1bda5c75aa495",
+      "benchmarks/analytical-fixtures/references.yaml": "0a91b386710c289e7caeb59c87b5b5cb3db0ecc254c9b140c6f121e3f165ff9b",
+      "benchmarks/evaluation/templates.yaml": "2b218cfbc3676f1a413d33a8f7052015eb6394cd4372ba70129cdd3d23107d3a",
+      "scripts/check_analytical_fixtures.py": "dbb1d7affe9fb5a5a8a3819711f683a73e6f821a840d51baffc72577f59c608c",
+      "scripts/evaluation_contract.py": "d173405fd7af124532f0a52ffa323cded1af92a1cfdcd85641428163c6c72ec9",
+      "scripts/evaluation_templates.py": "c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3",
+      "scripts/execution_methods.py": "ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca",
+      "scripts/execution_plan.py": "08a72df8c5d377d8f2a9a43a550c569e6c5322ad29bfdc42ca93db3412ac58bb",
+      "scripts/execution_worker.py": "b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984",
+      "scripts/information_mask.py": "525712fce19e80c4be197ccd6d5bd3576a7cd7e5fcf38302586132918fd4d116",
+      "scripts/qualification_diagnostics.py": "efadd8c8b849c0292d18e64ff4f7f9d10797c24098abd01eccd62042a0df900e",
+      "scripts/run_evaluations.py": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
+      "scripts/run_information_ablation.py": "61b1cba4684816dffa0b6373f0fc24af775aeba1b3a3ddf7715a4ccbd4c6d7f5",
+      "scripts/run_template_pilot.py": "52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41",
+      "scripts/run_v1_corpus.py": "cc0a386b002024b255c1d3629fb2982697b7b64411fc7b6c7c8c536dd7048e1f"
+    }
+  },
+  "verified_catalog_sqis_by_analytical_fixtures": [],
+  "version": 1
+}
