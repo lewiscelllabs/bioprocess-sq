@@ -252,9 +252,33 @@ Open **Media formulation and feeding studies** or use `#benchmark-media-feeding`
 
 The synthetic-only dashboard (#285/#287) is included in the normal Pages
 build and remains opt-in for catalog-only offline builds. Select **MIAYBE
-capture**. The registered source workflow displays verified build-time
-examples or executes exported synthetic requests via a local rebuild. The
-general reporting form below remains a draft preview. See the [scientific
+capture**, then **Try MIAYBE — five-minute walkthrough**. It begins with the
+actual SQI-0001 question and the accepted six-timepoint synthetic example:
+
+1. **Capture:** inspect the prefilled vessel, elapsed time and viable-cell
+   density. Switch between the accepted long (days, million cells/mL)
+   and wide (hours, cells/L) source layouts. Edit cells, use the blank
+   manual grid or import a registered CSV; document source context using the
+   matching dictionary or explicit local declarations. Unknown is not zero.
+2. **Harmonize:** compare original times and values with the canonical
+   measurement records qualified by the existing mapping.
+3. **Validate:** inspect acquisition counts, recorded gaps and conditional
+   reporting states. The browser preview only checks source shape and values.
+4. **TERROIR:** trace vessel, sample, assay, observation and selected version.
+   Expand the canonical records and pinned query for technical details.
+5. **Answer:** inspect the observed peak, measurement profile and independent
+   comparison. Back and Next navigate; Reset walkthrough restores the first
+   example. Any change to exact source bytes or declarations clears the replay
+   unless it matches another accepted input. To actually execute a new
+   synthetic request, expand **Advanced — export and execute locally**, export
+   the JSON, and run the displayed command in a full checkout.
+
+The **Scientific coverage summary** separates the historical conditional
+173/221 any-instance SQ projection at seven roles from 14/25 recovered,
+11/25 abstaining and 261/286 untested SQIs. It links to the full coverage and
+portfolio evidence. The six composition examples and **General reporting
+specification — 11-element draft preview** are separate expandable sections.
+The general draft is not a registered execution request. See the [scientific
 reuse handoff](../docs/scientific-reuse-handoff.md) for execution, full coverage,
 burden and elbow reassessment, and disclosure boundaries.
 
@@ -262,6 +286,8 @@ burden and elbow reassessment, and disclosure boundaries.
 python scripts/generate_catalog_explorer.py --lexical-only --miaybe-capture --output /tmp/miaybe.html
 # Open /tmp/miaybe.html locally, choose MIAYBE capture.
 ```
+
+In the separate general reporting form:
 
 - **Capture:** load the clearly illustrative SQI-0001 CSV (one vessel, registered
   grid, made-up measurements), import a local ordinary CSV (128 KB, 200 records,
@@ -340,6 +366,9 @@ python scripts/check_reporting_specification.py
 python scripts/generate_catalog_explorer.py --lexical-only --output /tmp/explorer.html
 node tests/miaybe_capture.cjs /tmp/miaybe.html
 node tests/miaybe_capture_browser.cjs /tmp/miaybe.html /tmp/explorer.html
+# Normal hosted build (no capture flag):
+python scripts/generate_catalog_explorer.py --lexical-only --catalog-source-base "https://github.com/lewiscelllabs/bioprocess-sq/blob/$(git rev-parse HEAD)/catalog/" --output /tmp/pages/index.html
+node tests/scientific_reuse_browser.cjs /tmp/pages/index.html /tmp/miaybe-preview
 ```
 
 The model test replays all 24 finalized illustrative disposition cases without
