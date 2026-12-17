@@ -1,0 +1,2339 @@
+{
+  "core_version": "0.1.0-pilot",
+  "demonstrated_scientific_answerability": {
+    "biological_sqi_view_pairs": 1,
+    "fixture_insufficient": 20,
+    "fixture_sufficient": 13,
+    "human_scientific_acceptance": "pending",
+    "mechanism_fixture_controls": 33,
+    "qualified_biological_substitutions": 0,
+    "whole_portfolio_answerability": "not-established"
+  },
+  "environment": {
+    "machine": "x86_64",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "referencing": "0.37.0"
+    },
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "feedback": {
+    "acquisition_conclusions": {
+      "automatic": "P1/P2 versioned adapters demonstrate deterministic extraction for scoped cases.",
+      "derived": "Exact clock normalization and output unit scale; A7 complement and A6 calibration only within stipulated fixture assumptions.",
+      "existing": "Native keys, quantity, basis, sample clock and release values support reuse in SQI-0001.",
+      "external": "No live external link verified; conditional candidates for method, clone, recipe, lot, phase and actual design provenance.",
+      "manual": "No demonstrated necessity for manual re-entry; fallback only documented known information after alternatives assessed; cannot invent missing measurements."
+    },
+    "occurrences": [
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "experimental_unit; sample.unit_id",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "12 unique source-declared vessels, 72 observation links; wrong grain rejected",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P001",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "studies.experimental_unit; runs.unit, runs.id",
+        "source_grain": "study/vessel",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "observation.assay_id; assay.sample_id; sample.unit_id",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "72 exact paths; aliquot original source linkage retained, no separate aliquot table",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "representation",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "observation-link",
+        "remediation": "No loss of supplied value or route; retain aliquot linkage for future aliquot-grain use; no blanket schema adequacy.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "measurements.assay; assays.aliquot; aliquots.sample; samples.run",
+        "source_grain": "source measurement/assay/sample/vessel",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "72 observed values; 12/12 peak estimates; missing final endpoint abstains",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "endpoint-observation",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "measurements.value,state,limit",
+        "source_grain": "measurement",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic",
+          "derived"
+        ],
+        "cdm_path": "quantity; observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Exact native cell/L and declared viable-cell count/liquid volume; existing scale 1e-9 to 10^6 cells/mL; wrong source/canonical unit rejected",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "transformable",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P002",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "features.unit,representation; measurements.value",
+        "source_grain": "quantity and measurement",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic",
+          "derived"
+        ],
+        "cdm_path": "sample.collection_time_id; time_point",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Six exact collection times per vessel; deterministic microsecond normalization; wrong window rejected",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "transformable",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P003",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "samples.sampled_at",
+        "source_grain": "unit-scoped sample event",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "clock; time_point",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Declared inoculation-relative origin; no absolute clock inferred",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P004",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "studies.time_origin; runs.unit",
+        "source_grain": "unit-scoped relative clock",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "analysis_contract; analysis_observation",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "0\u2013120 h observed grid; missing source/selected endpoint triggers abstention",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "transformable",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "analysis-window",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "accepted evaluation grid; samples.sampled_at",
+        "source_grain": "unit/analysis contract",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic",
+          "derived"
+        ],
+        "cdm_path": "observation_version.release_time_id; time_point",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "72 source-declared release times and exact clock retained; separate acquisition absent; retrospective only",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "none",
+        "mapping_status": "transformable",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P007",
+        "remediation": "Keep capture when present; do not require release for retrospective route or infer prospective eligibility.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "assays.available_at",
+        "source_grain": "exact observation version",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "method; assay",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Source-local label preserved; frozen label revision is not actual procedure revision",
+        "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+        "fixture_or_sqi": "SQI-0001/reference-complete",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P006",
+        "remediation": "Obtain actual procedure revision via qualified external protocol/ELN linkage or documented manual clarification only if nonmanual alternatives fail.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [
+          "core-peak_observed_vcd"
+        ],
+        "source_binding": "assays.method",
+        "source_grain": "assay",
+        "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "v_design_cells; stratum_member; design",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "16 aggregate design cells, assignment versus observational basis; no independent unit membership or delivered exposure inferred",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A3",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P005",
+        "remediation": "Obtain actual unit-level assignment/use linkage when required; aggregate fixture supports only stated contrast.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "randomized-contrast",
+          "adjust-for-W",
+          "adjust-for-Z"
+        ],
+        "source_binding": "arm; assignment; W; Z; observational/randomized counts",
+        "source_grain": "aggregate stratum/arm",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic",
+          "derived"
+        ],
+        "cdm_path": "v_asof_observation; observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "On-time passes; late, unknown and hidden target excluded; unknown release retains observed value",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A4",
+        "gap_class": "none",
+        "mapping_status": "transformable",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P007",
+        "remediation": "Capture actual result log; unknown release remains prospective gap, not observation invalidity.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "released-at-origin",
+          "sample-on-time-released-late",
+          "response-as-predictor"
+        ],
+        "source_binding": "options.clocks; origin",
+        "source_grain": "run-linked exact version",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "experimental_unit; v_group_partition",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Group-disjoint predictive route passes; row split rejected despite computability",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A2",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P001",
+        "remediation": "Reuse qualified source; no additional annotation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "family-holdout",
+          "row-holdout"
+        ],
+        "source_binding": "unit; family",
+        "source_grain": "source unit/family",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic",
+          "derived"
+        ],
+        "cdm_path": "quantity; observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Percent and same denominator stipulated; complement validated within fixture, other endpoints lack units",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A7",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P002",
+        "remediation": "Capture actual quantities/bases for all endpoints; no general complement equivalence.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "directly-measured-viability",
+          "complement-derived-viability"
+        ],
+        "source_binding": "viable; nonviable; local denominator declaration",
+        "source_grain": "source replicate",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "time_point; observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Exact local observation day retained; physical sample and event unidentified",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A1",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P003",
+        "remediation": "Capture actual collection event when scientifically applicable; not infer physical sample from row.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "run-day-profile"
+        ],
+        "source_binding": "day; run",
+        "source_grain": "run/day index",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "clock",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Declared local day index retained; physical origin event unknown",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A1/A4/A6",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P004",
+        "remediation": "Link actual origin log or known documented manual clarification if alternatives fail.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [],
+        "source_binding": "local day-index clock declaration",
+        "source_grain": "fixture-relative clock",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "source_record; observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Mechanism detects copied signal/shared calibration; not actual assay revision or physical independence",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A5",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "MIAYBE-P006",
+        "remediation": "Require actual independent lineage and procedure revision where applicable; qualified protocol linkage preferred.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "independent-normal-assay",
+          "independent-low-assay",
+          "copied-sensor-signal",
+          "shared-calibration"
+        ],
+        "source_binding": "source; sensor_source; calibration labels",
+        "source_grain": "source-record pair",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "unit_group; partition_member",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Group-held-out succeeds; row leakage rejected.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A2",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "comparison-group",
+        "remediation": "Do not treat family partition as treatment assignment.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "family-holdout"
+        ],
+        "source_binding": "family; group_split",
+        "source_grain": "source unit/family",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "v_group_partition",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Family disjointness tested.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A2",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "evaluation-split",
+        "remediation": "Maintain group identity, do not impute.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "family-holdout"
+        ],
+        "source_binding": "family; group_split",
+        "source_grain": "source unit/family",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "design; v_design_cells",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Randomized and adjusted vs crude control matched.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A3",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "design-assignment",
+        "remediation": "No unit-level assignment or exposure asserted.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "randomized-contrast"
+        ],
+        "source_binding": "assignment; randomized counts",
+        "source_grain": "aggregate stratum",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "stratum_member",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Both stipulated adjustment routes matched.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A3",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "covariate-values",
+        "remediation": "Requires appropriate graph and overlap.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "adjust-for-W",
+          "adjust-for-Z"
+        ],
+        "source_binding": "W; Z",
+        "source_grain": "aggregate stratum",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "stratum_cell",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Counts preserved without fabricated unit IDs.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A3",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "population-frame",
+        "remediation": "Independent units unverified outside fixture.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "randomized-contrast"
+        ],
+        "source_binding": "observational; randomized",
+        "source_grain": "aggregate stratum",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "v_asof_observation",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Timely allowed; future/late withheld or excluded.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A4",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "predictor-observation",
+        "remediation": "Capture actual collection and release; no target-derived feature.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "released-at-origin"
+        ],
+        "source_binding": "timely; delayed; future",
+        "source_grain": "run-linked exact version",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "analysis_contract.cutoff_time_id",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Exact inclusive origin gate.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A4",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "decision-origin",
+        "remediation": "No cross-clock inference.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "released-at-origin"
+        ],
+        "source_binding": "options.origin",
+        "source_grain": "analysis contract",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "observation_version; pathway_requirement",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Calibrated route matched; uncalibrated and imperfect proxy failed.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A6",
+        "gap_class": "source-reporting",
+        "mapping_status": "partial-lossy",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "calibration-basis",
+        "remediation": "Actual numeric validity range and unit missing; no biological substitution.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "calibrated-signal"
+        ],
+        "source_binding": "gain; offset; stipulated applicability",
+        "source_grain": "run/day",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "observation_version",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Direct mechanism matched.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A6",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "reference-observation",
+        "remediation": "No independent physical assay validation.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "direct-count"
+        ],
+        "source_binding": "direct",
+        "source_grain": "run/day",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "candidate; v_candidate_replicates",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Five candidates; seven replicates preserved.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A7",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "candidates",
+        "remediation": "No physical replicate independence or delivered exposure.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "directly-measured-viability"
+        ],
+        "source_binding": "rate",
+        "source_grain": "candidate level and source replicate",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "criterion",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Every replicate evaluated; failed repeat retained.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A7",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "constraints",
+        "remediation": "Do not extrapolate beyond tested support.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "complement-derived-viability"
+        ],
+        "source_binding": "options.limits",
+        "source_grain": "candidate analysis contract",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "criterion",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Thresholds and repeated candidate evaluated.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A7",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "criterion",
+        "remediation": "Local units only.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "directly-measured-viability"
+        ],
+        "source_binding": "options.limits",
+        "source_grain": "candidate analysis contract",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "candidate.tested_level",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Only five tested levels evaluated.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A7",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "support-range",
+        "remediation": "No continuous optimum.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "directly-measured-viability"
+        ],
+        "source_binding": "rate",
+        "source_grain": "candidate",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "criterion.bound",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Independent/invalid reference controls matched.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A5",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "endpoint-rule",
+        "remediation": "Physical assay independence not demonstrated.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "independent-normal-assay"
+        ],
+        "source_binding": "options.threshold",
+        "source_grain": "source pair",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      },
+      {
+        "acquisition_pathway": [],
+        "cdm_path": null,
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+        "evidence_ref": "review/miaybe-proposal/reporting-interface.json",
+        "fixture_or_sqi": "not-executed-in-pilot",
+        "gap_class": "unresolved",
+        "mapping_status": "untested",
+        "preservation_outcome": "not-tested",
+        "proposal_id_or_registry_role": "MIAYBE-P008",
+        "remediation": "Link actual clone at inoculation to versioned lineage/cell-bank evidence; do not infer clone from cell line. Manual only for known evidence after all other routes ruled out.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [],
+        "source_binding": null,
+        "source_grain": null,
+        "source_version": null
+      },
+      {
+        "acquisition_pathway": [],
+        "cdm_path": null,
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+        "evidence_ref": "review/miaybe-proposal/reporting-interface.json",
+        "fixture_or_sqi": "not-executed-in-pilot",
+        "gap_class": "unresolved",
+        "mapping_status": "untested",
+        "preservation_outcome": "not-tested",
+        "proposal_id_or_registry_role": "MIAYBE-P009",
+        "remediation": "Capture exact preparation and actual use; external recipe revision alone is not evidence of use. Manual only for known evidence after all other routes ruled out.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [],
+        "source_binding": null,
+        "source_grain": null,
+        "source_version": null
+      },
+      {
+        "acquisition_pathway": [],
+        "cdm_path": null,
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+        "evidence_ref": "review/miaybe-proposal/reporting-interface.json",
+        "fixture_or_sqi": "not-executed-in-pilot",
+        "gap_class": "unresolved",
+        "mapping_status": "untested",
+        "preservation_outcome": "not-tested",
+        "proposal_id_or_registry_role": "MIAYBE-P010",
+        "remediation": "Link actual material lot to dispensing/use event; certificate without use linkage insufficient. Manual only for known evidence after all other routes ruled out.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [],
+        "source_binding": null,
+        "source_grain": null,
+        "source_version": null
+      },
+      {
+        "acquisition_pathway": [],
+        "cdm_path": null,
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+        "evidence_ref": "review/miaybe-proposal/reporting-interface.json",
+        "fixture_or_sqi": "not-executed-in-pilot",
+        "gap_class": "unresolved",
+        "mapping_status": "untested",
+        "preservation_outcome": "not-tested",
+        "proposal_id_or_registry_role": "MIAYBE-P011",
+        "remediation": "Capture executed phase/mode or derive from validated controller records; no inference from label. Manual only for known evidence after all other routes ruled out.",
+        "scientific_outcome": "not-tested",
+        "scientific_route_ids": [],
+        "source_binding": null,
+        "source_grain": null,
+        "source_version": null
+      },
+      {
+        "acquisition_pathway": [
+          "existing",
+          "automatic"
+        ],
+        "cdm_path": "unit_group; partition_member",
+        "cdm_version": "0.1.0-pilot",
+        "check_evidence": "Group-held-out succeeds; row leakage rejected.",
+        "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml",
+        "fixture_or_sqi": "A2",
+        "gap_class": "none",
+        "mapping_status": "exact",
+        "preservation_outcome": "pass",
+        "proposal_id_or_registry_role": "group-link",
+        "remediation": "Do not treat family partition as treatment assignment.",
+        "scientific_outcome": "reference-match",
+        "scientific_route_ids": [
+          "family-holdout"
+        ],
+        "source_binding": "family; group_split",
+        "source_grain": "source unit/family",
+        "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc"
+      }
+    ],
+    "roles": {
+      "adjustment-set": {
+        "occurrence_indexes": [],
+        "relations": [
+          "design",
+          "stratum_member",
+          "analysis_contract"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "analysis-window": {
+        "occurrence_indexes": [
+          6
+        ],
+        "relations": [
+          "analysis_contract"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "partial-structure"
+      },
+      "ascertainment-context": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "background-context": {
+        "occurrence_indexes": [],
+        "relations": [
+          "design",
+          "factor",
+          "stratum_member"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "baseline": {
+        "occurrence_indexes": [],
+        "relations": [
+          "analysis_contract",
+          "design"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "calibration-basis": {
+        "occurrence_indexes": [
+          23
+        ],
+        "relations": [
+          "calibration",
+          "assay",
+          "observation_version"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "candidates": {
+        "occurrence_indexes": [
+          25
+        ],
+        "relations": [
+          "candidate",
+          "candidate_replicate"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "cell-exposure": {
+        "occurrence_indexes": [],
+        "relations": [
+          "quantity",
+          "derivation",
+          "derivation_input"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "clone-id": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "comparison-group": {
+        "occurrence_indexes": [
+          9,
+          16
+        ],
+        "relations": [
+          "design",
+          "factor",
+          "assignment",
+          "exposure"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "condition-id": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "conditional-distribution": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "confirmation-link": {
+        "occurrence_indexes": [],
+        "relations": [
+          "unit_group",
+          "group_member"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "constraints": {
+        "occurrence_indexes": [
+          26
+        ],
+        "relations": [
+          "criterion",
+          "candidate"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "contrast": {
+        "occurrence_indexes": [],
+        "relations": [
+          "design",
+          "factor",
+          "analysis_contract"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "covariate-values": {
+        "occurrence_indexes": [
+          19
+        ],
+        "relations": [
+          "stratum_cell",
+          "stratum_member",
+          "observation"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "criterion": {
+        "occurrence_indexes": [
+          27
+        ],
+        "relations": [
+          "criterion"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "culture-mode": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "decision-cost": {
+        "occurrence_indexes": [],
+        "relations": [
+          "quantity",
+          "observation_version",
+          "criterion"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "decision-origin": {
+        "occurrence_indexes": [
+          22
+        ],
+        "relations": [
+          "analysis_contract",
+          "time_point"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "delivered-exposure": {
+        "occurrence_indexes": [],
+        "relations": [
+          "exposure",
+          "factor"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "core-structure"
+      },
+      "derived-endpoint": {
+        "occurrence_indexes": [],
+        "relations": [
+          "observation_version",
+          "derivation",
+          "derivation_input"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "design-assignment": {
+        "occurrence_indexes": [
+          18
+        ],
+        "relations": [
+          "design",
+          "factor",
+          "assignment"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "endpoint-observation": {
+        "occurrence_indexes": [
+          2
+        ],
+        "relations": [
+          "observation",
+          "observation_version",
+          "analysis_observation"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "endpoint-rule": {
+        "occurrence_indexes": [
+          29
+        ],
+        "relations": [
+          "analysis_contract",
+          "criterion"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "partial-structure"
+      },
+      "equivalence-margin": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "evaluation-split": {
+        "occurrence_indexes": [
+          17
+        ],
+        "relations": [
+          "partition_member",
+          "v_group_partition"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "event-log": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "event-status": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "exclusion-status": {
+        "occurrence_indexes": [],
+        "relations": [
+          "observation_version",
+          "pathway_requirement"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "external-record": {
+        "occurrence_indexes": [],
+        "relations": [
+          "source_artifact",
+          "source_record"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "factor-observation": {
+        "occurrence_indexes": [],
+        "relations": [
+          "observation",
+          "observation_version",
+          "factor",
+          "exposure"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "core-structure"
+      },
+      "feature-lineage": {
+        "occurrence_indexes": [],
+        "relations": [
+          "derivation",
+          "derivation_input",
+          "partition_member"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "follow-up-time": {
+        "occurrence_indexes": [],
+        "relations": [
+          "time_point",
+          "analysis_contract"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "group-link": {
+        "occurrence_indexes": [
+          34
+        ],
+        "relations": [
+          "unit_group",
+          "group_member"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "hypothesis-set": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "independent-reference": {
+        "occurrence_indexes": [],
+        "relations": [
+          "source_record",
+          "assay",
+          "calibration",
+          "derivation_input"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "inventory-boundary": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "lactate-series": {
+        "occurrence_indexes": [],
+        "relations": [
+          "observation_version",
+          "quantity",
+          "time_point"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "material-lot-id": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "material-transfer": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "measurement-unit": {
+        "occurrence_indexes": [
+          3,
+          12
+        ],
+        "relations": [
+          "quantity",
+          "unit_conversion",
+          "observation_version"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "method-id": {
+        "occurrence_indexes": [
+          8,
+          15
+        ],
+        "relations": [
+          "method",
+          "assay",
+          "observation_version"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "objective-rule": {
+        "occurrence_indexes": [],
+        "relations": [
+          "analysis_contract",
+          "criterion"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "observation-link": {
+        "occurrence_indexes": [
+          1
+        ],
+        "relations": [
+          "observation",
+          "sample",
+          "assay"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "orthogonal-assay": {
+        "occurrence_indexes": [],
+        "relations": [
+          "assay",
+          "calibration",
+          "observation_version"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "pair-link": {
+        "occurrence_indexes": [],
+        "relations": [
+          "unit_group",
+          "group_member"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "core-structure"
+      },
+      "policy-plan": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "population-frame": {
+        "occurrence_indexes": [
+          20
+        ],
+        "relations": [
+          "study",
+          "experimental_unit",
+          "analysis_contract"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "partial-structure"
+      },
+      "predictor-observation": {
+        "occurrence_indexes": [
+          21
+        ],
+        "relations": [
+          "analysis_observation",
+          "v_asof_observation"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "product-mass-change": {
+        "occurrence_indexes": [],
+        "relations": [
+          "quantity",
+          "derivation",
+          "derivation_input"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "protocol-model": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "recipe-id": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "reference-artifact": {
+        "occurrence_indexes": [],
+        "relations": [
+          "source_artifact",
+          "source_record"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "reference-observation": {
+        "occurrence_indexes": [
+          24
+        ],
+        "relations": [
+          "analysis_observation",
+          "assay"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "partial-structure"
+      },
+      "release-time": {
+        "occurrence_indexes": [
+          7,
+          10
+        ],
+        "relations": [
+          "observation_version",
+          "time_point",
+          "v_asof_observation"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "sample-time": {
+        "occurrence_indexes": [
+          4,
+          13
+        ],
+        "relations": [
+          "sample",
+          "time_point",
+          "observation_version"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "scale": {
+        "occurrence_indexes": [],
+        "relations": [
+          "quantity",
+          "observation_version"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "site-id": {
+        "occurrence_indexes": [],
+        "relations": [],
+        "scope_status": "untested",
+        "structural_disposition": "deferred"
+      },
+      "support-range": {
+        "occurrence_indexes": [
+          28
+        ],
+        "relations": [
+          "stratum_cell",
+          "calibration",
+          "candidate"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "partial-structure"
+      },
+      "time-origin": {
+        "occurrence_indexes": [
+          5,
+          14
+        ],
+        "relations": [
+          "clock",
+          "clock_alignment",
+          "time_point"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "transform-lineage": {
+        "occurrence_indexes": [],
+        "relations": [
+          "derivation",
+          "derivation_input",
+          "source_record",
+          "source_artifact"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "core-structure"
+      },
+      "uncertainty-basis": {
+        "occurrence_indexes": [],
+        "relations": [
+          "observation_version",
+          "unit_group"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "unit-id": {
+        "occurrence_indexes": [
+          0,
+          11
+        ],
+        "relations": [
+          "experimental_unit"
+        ],
+        "scope_status": "scoped-evidence-only",
+        "structural_disposition": "core-structure"
+      },
+      "vcd-series": {
+        "occurrence_indexes": [],
+        "relations": [
+          "observation_version",
+          "quantity",
+          "time_point"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      },
+      "working-volume": {
+        "occurrence_indexes": [],
+        "relations": [
+          "quantity",
+          "observation_version"
+        ],
+        "scope_status": "untested",
+        "structural_disposition": "partial-structure"
+      }
+    },
+    "scope": "Scoped reviewed #271 evidence; acquisition demonstrations are conditional on source and use; no universal reporting obligation.",
+    "unresolved": "No experimental or external qualification; no empirical burden reduction measured; untested does not mean unsupported.",
+    "version": "0.1.0-pilot"
+  },
+  "p1": {
+    "controls": [
+      {
+        "control": "complete",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A1",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "no-run",
+        "expected_reason": "missing-linkage",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A1",
+        "matches_reference": true,
+        "reason": "missing-linkage",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-day",
+        "expected_reason": "missing-linkage",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A1",
+        "matches_reference": true,
+        "reason": "missing-linkage",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "grouped",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A2",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "by-row",
+        "expected_reason": "partition-overlap",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "semantic-eligibility",
+        "fixture": "A2",
+        "matches_reference": true,
+        "reason": "partition-overlap",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-family",
+        "expected_reason": "missing-split-group",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A2",
+        "matches_reference": true,
+        "reason": "missing-split-group",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "assigned",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A3",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "no-assignment",
+        "expected_reason": "missing-assignment",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A3",
+        "matches_reference": true,
+        "reason": "missing-assignment",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "adjust-W",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A3",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "adjust-Z",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A3",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "crude",
+        "expected_reason": "outside-tolerance",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "scientific-adequacy",
+        "fixture": "A3",
+        "matches_reference": true,
+        "reason": "outside-tolerance",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-adjustment-variable",
+        "expected_reason": "missing-adjustment",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A3",
+        "matches_reference": true,
+        "reason": "missing-adjustment",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "on-time",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A4",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "late-release",
+        "expected_reason": "inadmissible-at-origin",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "semantic-eligibility",
+        "fixture": "A4",
+        "matches_reference": true,
+        "reason": "inadmissible-at-origin",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "future-sample",
+        "expected_reason": "inadmissible-at-origin",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "semantic-eligibility",
+        "fixture": "A4",
+        "matches_reference": true,
+        "reason": "inadmissible-at-origin",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "hidden-target",
+        "expected_reason": "inadmissible-at-origin",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "semantic-eligibility",
+        "fixture": "A4",
+        "matches_reference": true,
+        "reason": "inadmissible-at-origin",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "unknown-release",
+        "expected_reason": "inadmissible-at-origin",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A4",
+        "matches_reference": true,
+        "reason": "inadmissible-at-origin",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "independent-normal",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A5",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "self-reference",
+        "expected_reason": "shared-source-or-calibration",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "semantic-eligibility",
+        "fixture": "A5",
+        "matches_reference": true,
+        "reason": "shared-source-or-calibration",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "independent-low",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A5",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "shared-calibration",
+        "expected_reason": "shared-source-or-calibration",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "semantic-eligibility",
+        "fixture": "A5",
+        "matches_reference": true,
+        "reason": "shared-source-or-calibration",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-provenance",
+        "expected_reason": "missing-reference-provenance",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A5",
+        "matches_reference": true,
+        "reason": "missing-reference-provenance",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "direct",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A6",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "calibrated",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A6",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "no-calibration",
+        "expected_reason": "missing-calibration",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A6",
+        "matches_reference": true,
+        "reason": "missing-calibration",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "imperfect-proxy",
+        "expected_reason": "outside-tolerance",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "scientific-adequacy",
+        "fixture": "A6",
+        "matches_reference": true,
+        "reason": "outside-tolerance",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "complete",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "viable-only",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "complement-only",
+        "expected_reason": null,
+        "expected_status": "tested-sufficient",
+        "failure_layer": null,
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": null,
+        "status": "tested-sufficient"
+      },
+      {
+        "control": "no-viability",
+        "expected_reason": "missing-constraint",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": "missing-constraint",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-ammonia",
+        "expected_reason": "missing-constraint",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": "missing-constraint",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-titer",
+        "expected_reason": "missing-constraint",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": "missing-constraint",
+        "status": "tested-insufficient"
+      },
+      {
+        "control": "no-rate",
+        "expected_reason": "missing-constraint",
+        "expected_status": "tested-insufficient",
+        "failure_layer": "source-reporting",
+        "fixture": "A7",
+        "matches_reference": true,
+        "reason": "missing-constraint",
+        "status": "tested-insufficient"
+      }
+    ],
+    "declared_routes": [
+      [
+        "A3",
+        "W",
+        true
+      ],
+      [
+        "A3",
+        "Z",
+        true
+      ],
+      [
+        "A3",
+        "randomized",
+        true
+      ],
+      [
+        "A6",
+        "direct",
+        true
+      ],
+      [
+        "A6",
+        "signal",
+        true
+      ],
+      [
+        "A7",
+        "complement",
+        true
+      ],
+      [
+        "A7",
+        "direct",
+        true
+      ]
+    ],
+    "preservation": [
+      {
+        "fixture": "A1",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 4,
+        "source_rows": 4,
+        "withheld_cells": 0
+      },
+      {
+        "fixture": "A2",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 6,
+        "source_rows": 6,
+        "withheld_cells": 2
+      },
+      {
+        "fixture": "A3",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 8,
+        "source_rows": 8,
+        "withheld_cells": 0
+      },
+      {
+        "fixture": "A4",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 4,
+        "source_rows": 4,
+        "withheld_cells": 6
+      },
+      {
+        "fixture": "A5",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 4,
+        "source_rows": 4,
+        "withheld_cells": 0
+      },
+      {
+        "fixture": "A6",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 2,
+        "source_rows": 2,
+        "withheld_cells": 0
+      },
+      {
+        "fixture": "A7",
+        "matches_analyst_projection": true,
+        "retrieved_rows": 7,
+        "source_rows": 7,
+        "withheld_cells": 0
+      }
+    ],
+    "tolerance": 1e-09,
+    "verified_sqis": []
+  },
+  "p2": {
+    "binding_sha256": "b867429c87131c7f0a6988a75315a01d3e9dcd9144db3bc6760007c1cab2c8b0",
+    "binding_version": "0.1.0-pilot",
+    "code_sha256": {
+      "check_terroir_corpus.py": "882f8a301f481aa75fe97daee12c2a4f13d00e93a58319ef027460ca6c0da010",
+      "terroir_corpus.py": "5c5301b472e61dbaffa57d2fe6a14c3012f157018da3b229918c1b7bc69ebb02"
+    },
+    "context": {
+      "clock_origin": "inoculation",
+      "context": "core-peak_observed_vcd",
+      "evaluation": "EVAL-0001",
+      "expected_observations": 72,
+      "expected_units": 12,
+      "grid_hours": [
+        0,
+        24,
+        48,
+        72,
+        96,
+        120
+      ],
+      "measurement_basis": "viable cell count per liquid culture volume",
+      "output_unit": "10^6 cells/mL",
+      "quantity": "core-vcd",
+      "source_to_output_multiplier": 1e-09,
+      "source_unit": "cell/L",
+      "sqi": "SQI-0001",
+      "unit_grain": "vessel",
+      "view": "reference-complete"
+    },
+    "controls": {
+      "all-final-endpoints-missing": {
+        "compared": 0,
+        "expected_units": 12,
+        "layer": "source",
+        "outcome": "abstained"
+      },
+      "incorrect-analytical-scale": {
+        "compared": 12,
+        "layer": "analytical",
+        "matched": 11,
+        "outcome": "failed"
+      },
+      "missing-selected-endpoint": {
+        "answered": 11,
+        "layer": "transformation/query",
+        "outcome": "one-unit-abstained"
+      },
+      "missing-source-endpoint": {
+        "answered": 11,
+        "layer": "source",
+        "outcome": "one-unit-abstained"
+      },
+      "wrong-canonical-unit": {
+        "layer": "representation",
+        "outcome": "rejected"
+      },
+      "wrong-source-grain": {
+        "layer": "source/semantic",
+        "outcome": "rejected"
+      },
+      "wrong-source-unit": {
+        "layer": "source/semantic",
+        "outcome": "rejected"
+      },
+      "wrong-source-window": {
+        "layer": "source/semantic",
+        "outcome": "rejected"
+      }
+    },
+    "core_commit": "7cf09d637d73be641b35b0bceb265dcb005e0d9a",
+    "counts": {
+      "assay": 72,
+      "experimental_unit": 12,
+      "observation": 72,
+      "observation_version": 72,
+      "sample": 72,
+      "study": 1
+    },
+    "duckdb": "1.4.3",
+    "generator_runtime_packages": {
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "threadpoolctl": "3.6.0"
+    },
+    "inputs": {
+      "catalog": {
+        "catalog_tree": "06cfb254579f33296e9c1f3e2191796784b680cd",
+        "catalog_version": "0.4.0-review",
+        "commit": "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe",
+        "evaluations": 286,
+        "instances": 286,
+        "patterns": 52,
+        "questions": 221
+      },
+      "controlled_inventory_verified": 72,
+      "coverage_sha256": "ba3ebc90948503c59e615d00f985968294fbbf86ad241cc76ab675504378203f",
+      "design_commit": "e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40",
+      "freeze_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+      "generator_commit": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "jsonschema": "4.26.0",
+        "numpy": "2.3.5",
+        "referencing": "0.37.0"
+      },
+      "portable_manifest_sha256": "03cbc9d62258bd45fc86b7602efef52acd6063a754e8ec3b0ce66b9bcf53713e",
+      "portable_verified": 25,
+      "python": "3.12.16",
+      "qualification": {
+        "commit": "9eeb5a8d094abd170de74890fe73d5c1f56541ad",
+        "path": "benchmarks/synthetic/assembly/qualification-summary.json",
+        "reviewer": {
+          "date": "2026-12-14",
+          "human_status": "pending",
+          "identity": "OpenAI Codex",
+          "method": "AI-assisted advisory review with replayed diagnostics"
+        },
+        "rubric_sha256": "28e01dbb9ef152e45118f791ef1300d6fd4acf19f0ad6ec4d4073caccc3e77b3",
+        "sha256": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862"
+      },
+      "zlib": "1.4"
+    },
+    "metrics": {
+      "compared": 12,
+      "last_required_result_hour": 120.0,
+      "matched": 12,
+      "max_absolute_error": 2.220446049250313e-16,
+      "tolerance": 1e-09,
+      "unit": "10^6 cells/mL"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "reference_properties": {
+      "computational_independence": "supported",
+      "estimand_identifiability": "supported",
+      "reference_correctness": "partially_supported"
+    },
+    "source_observations_preserved": 72,
+    "source_projection_sha256": "836eb80f9372a6e4d45ee449e67a9080aebc522fdd58ce11b9aa1f0e045ef337",
+    "status": "matched",
+    "supporting_source_records_verified": 302
+  },
+  "pins": {
+    "core_evidence": {
+      "benchmarks/ablation/results.json": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8",
+      "benchmarks/analytical-fixtures/inputs.yaml": "09d79b1d0be21cddef645ca4d104c5f95d062fcf5d3db530bfe1bda5c75aa495",
+      "benchmarks/analytical-fixtures/references.yaml": "0a91b386710c289e7caeb59c87b5b5cb3db0ecc254c9b140c6f121e3f165ff9b",
+      "benchmarks/analytical-fixtures/registry-links.yaml": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd",
+      "benchmarks/synthetic/assembly/freeze-receipt.json": "ec92342245794cd3796263b5d3aa648b51c91f3ca9987d9428450a7c24cfb645",
+      "benchmarks/synthetic/assembly/qualification-summary.json": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862",
+      "benchmarks/synthetic/execution/summary.json": "6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff",
+      "review/miaybe-proposal/reporting-interface.json": "b12a7a244ad2c3956eb8ed3a912d55d14ee0e5dafddd26e12a9eb541e776394f",
+      "review/miaybe-proposal/semantic-profile.json": "ca490d8066708b5344f65e8691ca81c1b28cab6e06e02d5c6df49dd30a44ebde",
+      "review/miaybe-proposal/specification.json": "ad9d5756d24e8351aa55dc9c4be2db0be6a417b01bff764b8811fdefdba2ce7f",
+      "review/requirements/registry.json": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e"
+    },
+    "feedback": "06e7d1eff5ca1e5805a0c86beed93e21968e901513510051e6add85bdbb9b4cf",
+    "p0_p1_p2_main": "6a6280f31ddf7ffb7c6ed88fde2ce2b94563b1e7",
+    "p1_adapter": {
+      "review/terroir/analytical-bindings.yaml": "21a4d375b382cbc3df8d808ee253e5b79dd3a102309323bcfd1e85f4c72843fb",
+      "scripts/check_terroir_fixtures.py": "da93314e50490f920a3bad37f838f007747e881bdaa91e997d1345b4764eaef3",
+      "scripts/terroir_analytical.py": "4edd1ba1b27e0e100dc027d4b01043332cf958a32901498b9334a805ccb3564a"
+    },
+    "p1_inputs": {
+      "benchmarks/ablation/results.json": "268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8",
+      "benchmarks/analytical-fixtures/README.md": "cbc4707a70b48b524713aaf1673e4cdb15d282ec34f7a3537aad4ea6c73ca50b",
+      "benchmarks/analytical-fixtures/inputs.yaml": "09d79b1d0be21cddef645ca4d104c5f95d062fcf5d3db530bfe1bda5c75aa495",
+      "benchmarks/analytical-fixtures/references.yaml": "0a91b386710c289e7caeb59c87b5b5cb3db0ecc254c9b140c6f121e3f165ff9b",
+      "benchmarks/analytical-fixtures/registry-links.yaml": "741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd",
+      "benchmarks/evaluation/templates.yaml": "2b218cfbc3676f1a413d33a8f7052015eb6394cd4372ba70129cdd3d23107d3a",
+      "review/requirements/registry.json": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e",
+      "review/terroir/core-contract.json": "d4b7b078eb0a18dab2bc401c918fa424015642457cc3d96bbac3713d48e31991",
+      "schemas/terroir/core.sql": "2b0e560610029839995bf13a80957e02ce56a01fa05d198b2b6f7344c132b657",
+      "schemas/terroir/views.sql": "2bf6a87602718075edd3545df62b8385b3a5d6d20caaeb096315990df936eed7",
+      "scripts/benchmark_evidence.py": "10bc7df5aac1a1998592f1ca820755ca2f0af753606087d43b097b55238cea5c",
+      "scripts/check_analytical_fixtures.py": "dbb1d7affe9fb5a5a8a3819711f683a73e6f821a840d51baffc72577f59c608c",
+      "scripts/evaluation_contract.py": "d173405fd7af124532f0a52ffa323cded1af92a1cfdcd85641428163c6c72ec9",
+      "scripts/evaluation_templates.py": "c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3",
+      "scripts/execution_evidence.py": "8fd872e6eb4e3d484b1a7bb5f250bd0d289d371687f907955eb42e0b9b4154ca",
+      "scripts/execution_methods.py": "ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca",
+      "scripts/execution_plan.py": "08a72df8c5d377d8f2a9a43a550c569e6c5322ad29bfdc42ca93db3412ac58bb",
+      "scripts/execution_worker.py": "b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984",
+      "scripts/information_mask.py": "525712fce19e80c4be197ccd6d5bd3576a7cd7e5fcf38302586132918fd4d116",
+      "scripts/qualification_diagnostics.py": "efadd8c8b849c0292d18e64ff4f7f9d10797c24098abd01eccd62042a0df900e",
+      "scripts/run_evaluations.py": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
+      "scripts/run_template_pilot.py": "52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41",
+      "scripts/terroir_cdm.py": "9ba2963837b8d119ebe96bc3acefa40b3230ce70495abfe1c8dfa05bd8c0356c"
+    },
+    "p2_binding": "b867429c87131c7f0a6988a75315a01d3e9dcd9144db3bc6760007c1cab2c8b0",
+    "p2_code": {
+      "check_terroir_corpus.py": "882f8a301f481aa75fe97daee12c2a4f13d00e93a58319ef027460ca6c0da010",
+      "terroir_corpus.py": "5c5301b472e61dbaffa57d2fe6a14c3012f157018da3b229918c1b7bc69ebb02"
+    },
+    "p3_files": {
+      "review/terroir/semantic-mapping.json": "72f670e7317643e342820223cbbb6b2894ae1923dfad7f69b069d4c278820807",
+      "scripts/terroir_semantic.py": "3f0b99de8d4d0eab62105ef13fe0f5ba0fd97d9df2fa6ed37ebf84d3fe375dfa",
+      "tests/test_terroir_semantic.py": "cf07b0989f43957c1332520cb5abf915aee1abb795a65aa0c6d08a98ea86327f"
+    },
+    "p3_review_head": "8b0371e7609e10e0de3d89cfb7025349940bde6f",
+    "runner": "14ff81690fd1c83935b77f4c3dbd9032446fdcdd7cb0921954a0eee441f4bdf6"
+  },
+  "regression_tests": {
+    "test_miaybe*.py": 29,
+    "test_terroir_analytical.py": 11,
+    "test_terroir_cdm.py": 13,
+    "test_terroir_integrated.py": 3,
+    "test_terroir_semantic.py": 11
+  },
+  "remaining_eligible_context_views": [
+    {
+      "context": "core-peak_observed_vcd",
+      "sqi": "SQI-0001",
+      "status": "not-replayed",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "context": "core-peak_observed_vcd",
+      "sqi": "SQI-0001",
+      "status": "not-replayed",
+      "view": "stressed-core-measurements"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "sqi": "SQI-0002",
+      "status": "not-replayed",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "sqi": "SQI-0002",
+      "status": "not-replayed",
+      "view": "reference-complete"
+    },
+    {
+      "context": "core-observed_harvest_titer",
+      "sqi": "SQI-0002",
+      "status": "not-replayed",
+      "view": "stressed-core-measurements"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "sqi": "SQI-0003",
+      "status": "not-replayed",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "sqi": "SQI-0003",
+      "status": "not-replayed",
+      "view": "reference-complete"
+    },
+    {
+      "context": "core-observed_harvest_viability",
+      "sqi": "SQI-0003",
+      "status": "not-replayed",
+      "view": "stressed-core-measurements"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "sqi": "SQI-0017",
+      "status": "not-replayed",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "sqi": "SQI-0017",
+      "status": "not-replayed",
+      "view": "reference-complete"
+    },
+    {
+      "context": "core-observed_integrated_vcd",
+      "sqi": "SQI-0017",
+      "status": "not-replayed",
+      "view": "stressed-core-measurements"
+    }
+  ],
+  "scope": "bounded local synthetic evidence; no production or external equivalence",
+  "semantic": {
+    "A4-unknown-release": {
+      "class_row_counts": {
+        "AlignedTime": 9,
+        "AnalysisContract": 1,
+        "AnalysisSelection": 16,
+        "Assay": 0,
+        "Assignment": 0,
+        "Calibration": 0,
+        "Candidate": 0,
+        "CandidateReplicate": 0,
+        "Clock": 1,
+        "ClockAlignment": 0,
+        "Conversion": 0,
+        "Derivation": 0,
+        "DerivationInput": 0,
+        "Design": 0,
+        "DesignCell": 0,
+        "ExperimentalUnit": 4,
+        "Exposure": 0,
+        "Factor": 0,
+        "GroupMember": 0,
+        "Method": 0,
+        "ObservationVersion": 16,
+        "Partition": 4,
+        "PartitionDeclaration": 4,
+        "Pathway": 0,
+        "PathwayRequirement": 0,
+        "ProspectiveCandidate": 0,
+        "Quantity": 4,
+        "ReplicateDeclaration": 0,
+        "RetrospectiveCandidate": 0,
+        "RouteEvidence": 0,
+        "Sample": 0,
+        "SourceArtifact": 3,
+        "SourceRecord": 34,
+        "StratumMember": 0,
+        "Study": 1,
+        "TimePoint": 9,
+        "UnitGroup": 0
+      },
+      "deterministic": true,
+      "traversal_row_counts": {
+        "design": 0,
+        "group-partition": 4,
+        "observation-provenance": 16,
+        "prospective-gate": 0,
+        "replicate": 0,
+        "retrospective-gate": 0,
+        "route-conjunction": 0
+      },
+      "unresolved_external_count": 8,
+      "unresolved_record_counts": {
+        "nonprovided-value": 6,
+        "release-unresolved": 4,
+        "unqualified-numeric": 10
+      }
+    },
+    "SQI-0001": {
+      "class_row_counts": {
+        "AlignedTime": 144,
+        "AnalysisContract": 1,
+        "AnalysisSelection": 72,
+        "Assay": 72,
+        "Assignment": 0,
+        "Calibration": 0,
+        "Candidate": 0,
+        "CandidateReplicate": 0,
+        "Clock": 12,
+        "ClockAlignment": 0,
+        "Conversion": 0,
+        "Derivation": 0,
+        "DerivationInput": 0,
+        "Design": 0,
+        "DesignCell": 0,
+        "ExperimentalUnit": 12,
+        "Exposure": 0,
+        "Factor": 0,
+        "GroupMember": 0,
+        "Method": 1,
+        "ObservationVersion": 72,
+        "Partition": 0,
+        "PartitionDeclaration": 0,
+        "Pathway": 0,
+        "PathwayRequirement": 0,
+        "ProspectiveCandidate": 0,
+        "Quantity": 1,
+        "ReplicateDeclaration": 0,
+        "RetrospectiveCandidate": 72,
+        "RouteEvidence": 0,
+        "Sample": 72,
+        "SourceArtifact": 9,
+        "SourceRecord": 303,
+        "StratumMember": 0,
+        "Study": 1,
+        "TimePoint": 144,
+        "UnitGroup": 0
+      },
+      "deterministic": true,
+      "traversal_row_counts": {
+        "design": 0,
+        "group-partition": 0,
+        "observation-provenance": 72,
+        "prospective-gate": 0,
+        "replicate": 0,
+        "retrospective-gate": 72,
+        "route-conjunction": 0
+      },
+      "unresolved_external_count": 8,
+      "unresolved_record_counts": {}
+    },
+    "seven-fixtures": {
+      "class_row_counts": {
+        "AlignedTime": 16,
+        "AnalysisContract": 7,
+        "AnalysisSelection": 44,
+        "Assay": 0,
+        "Assignment": 0,
+        "Calibration": 0,
+        "Candidate": 5,
+        "CandidateReplicate": 28,
+        "Clock": 3,
+        "ClockAlignment": 0,
+        "Conversion": 0,
+        "Derivation": 0,
+        "DerivationInput": 0,
+        "Design": 3,
+        "DesignCell": 16,
+        "ExperimentalUnit": 14,
+        "Exposure": 0,
+        "Factor": 1,
+        "GroupMember": 6,
+        "Method": 0,
+        "ObservationVersion": 92,
+        "Partition": 10,
+        "PartitionDeclaration": 7,
+        "Pathway": 7,
+        "PathwayRequirement": 26,
+        "ProspectiveCandidate": 4,
+        "Quantity": 22,
+        "ReplicateDeclaration": 7,
+        "RetrospectiveCandidate": 0,
+        "RouteEvidence": 7,
+        "Sample": 0,
+        "SourceArtifact": 3,
+        "SourceRecord": 205,
+        "StratumMember": 32,
+        "Study": 7,
+        "TimePoint": 16,
+        "UnitGroup": 3
+      },
+      "deterministic": true,
+      "traversal_row_counts": {
+        "design": 16,
+        "group-partition": 10,
+        "observation-provenance": 92,
+        "prospective-gate": 4,
+        "replicate": 28,
+        "retrospective-gate": 0,
+        "route-conjunction": 7
+      },
+      "unresolved_external_count": 8,
+      "unresolved_record_counts": {
+        "nonprovided-value": 8,
+        "release-unresolved": 76,
+        "unqualified-numeric": 56,
+        "unresolved-grain": 44
+      }
+    }
+  },
+  "version": "0.1.0-pilot"
+}
