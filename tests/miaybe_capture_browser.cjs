@@ -23,7 +23,7 @@ const {pathToFileURL} = require("node:url");
         await panel.getByRole("button",{name:"Load illustrative SQI-0001 CSV"}).focus();
         await page.keyboard.press("Enter");
         await click("Preview mapping and capture");
-        assert(await panel.getByText("Unresolved evidence / semantics",{exact:true}).first().isVisible());
+        assert(await page.locator("#capture-harmonize").getByText("Unresolved evidence / semantics",{exact:true}).first().isVisible());
         await click("Validate");
         assert(await panel.getByText("6 measurement rows; 0 missing numeric values; 0 rows with invalid identity, time or measurement.").isVisible());
         const download = page.waitForEvent("download");
@@ -33,7 +33,7 @@ const {pathToFileURL} = require("node:url");
         await click("TERROIR inspection");
         assert(await panel.getByText(/contract descriptions, not loaded records/).isVisible());
         await click("Scientific answer");
-        assert(await panel.getByText(/Not executed — live TERROIR/).isVisible());
+        assert(await page.locator("#capture-answer").getByText(/Not executed — live TERROIR/).isVisible());
         await click("Harmonize");
         await click("Review another role occurrence");
         const editor = panel.getByRole("group",{name:"Review information occurrence"});
@@ -52,7 +52,7 @@ const {pathToFileURL} = require("node:url");
         await panel.getByLabel("Native measurement unit",{exact:true}).selectOption("custom");
         await panel.getByLabel("Original custom term — Native measurement unit").fill("unqualified custom");
         await click("Preview mapping and capture");
-        assert(await panel.getByText("Unresolved evidence / semantics",{exact:true}).first().isVisible());
+        assert(await page.locator("#capture-harmonize").getByText("Unresolved evidence / semantics",{exact:true}).first().isVisible());
         await click("Capture");
         await panel.getByLabel("Import local synthetic CSV").setInputFiles({
             name:"different.csv", mimeType:"text/csv",
