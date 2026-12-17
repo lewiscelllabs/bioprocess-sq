@@ -6,7 +6,7 @@
 
 The [scientific acceptance record](https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178) applies to the historical V1 analysis. The December 16 refinement and accepted reporting and CDM work support the conditional specification and preservation results. The selected-case extension documents 14 matches and 11 abstentions. These are separate decisions from institutional permission to publish.
 
-**Open scientific dependency.** [#287](https://github.com/lewiscelllabs/bioprocess-sq/issues/287) remains subject to acceptance of [PR #295](https://github.com/lewiscelllabs/bioprocess-sq/pull/295). Supplement S5 records the candidate comparison at `242803eef1531a1204c9c63f08ef0c9532c262a4` separately. It supplies no final manuscript claim. Before finalizing, verify the accepted revision and its file hashes, rerun the local integration checks, reconcile the candidate values, update the inventory and text, then complete the abstract, integrated results and conclusions. Retain the original absence of tested budget curves even after acceptance.
+**Open scientific dependency.** [#287](https://github.com/lewiscelllabs/bioprocess-sq/issues/287) remains subject to acceptance of [PR #295](https://github.com/lewiscelllabs/bioprocess-sq/pull/295). Supplement S5 records the candidate comparison at `bbddc7f57c35f532a2df845453a56bd6a22a9ac5` separately. It supplies no final manuscript claim. Before finalizing, verify the accepted revision and its file hashes, rerun the local integration checks, reconcile the candidate values, update the inventory and text, then complete the abstract, integrated results and conclusions. Retain the original absence of tested budget curves even after acceptance.
 
 ## Manuscript structure
 

@@ -108,7 +108,7 @@ Root mean square error (RMSE) compares ten predictions per forecast with held-ou
 
 ## S5. Integrated reuse assessment
 
-> **Candidate evidence only.** The following reconciliation is supplied for review of the [unaccepted handoff](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/docs/scientific-reuse-handoff.md). It is excluded from final results and conclusions.
+> **Candidate evidence only.** The following reconciliation is supplied for review of the [unaccepted handoff](https://github.com/lewiscelllabs/bioprocess-sq/blob/bbddc7f57c35f532a2df845453a56bd6a22a9ac5/docs/scientific-reuse-handoff.md). It is excluded from final results and conclusions.
 
 **Table S5. Projected routes and observed reuse.** The denominators are 221 questions, 286 instances and 14 unique matches from Table S3a. The last two columns count distinct matches that satisfy different predicates. The first asks whether the projection included that instance. The second asks whether the recorded candidate roles satisfied in the actual demonstration fit inside that role set. Neither is a reduced-set execution.
 
@@ -147,10 +147,10 @@ python scripts/run_miaybe_portfolio.py --output "$work/portfolio.json"
 
 The plot runner produces three historical PDFs and the numerical report. The manuscript renderer uses the same plotting routines, moves captions into the text, labels the historical panels and marks the two recorded knees. Compare plotted data before comparing image bytes across environments. The two demonstration inputs represent the same six-point series in different layouts. The analytical replay should report 14 answered and 11 abstained with the 12 biological pairs explicitly untested in this run.
 
-**Integrated Explorer candidate inspection.** Use a separate checkout of [242803eef1531a1204c9c63f08ef0c9532c262a4](https://github.com/lewiscelllabs/bioprocess-sq/tree/242803eef1531a1204c9c63f08ef0c9532c262a4) for these commands. This is a review-only revision outside the accepted evidence set.
+**Integrated Explorer candidate inspection.** Use a separate checkout of [bbddc7f57c35f532a2df845453a56bd6a22a9ac5](https://github.com/lewiscelllabs/bioprocess-sq/tree/bbddc7f57c35f532a2df845453a56bd6a22a9ac5) for these commands. This is a review-only revision outside the accepted evidence set.
 
 ```sh
-git worktree add --detach "$work/explorer" 242803eef1531a1204c9c63f08ef0c9532c262a4
+git worktree add --detach "$work/explorer" bbddc7f57c35f532a2df845453a56bd6a22a9ac5
 (
   cd "$work/explorer" || exit 1
   python scripts/explorer_reuse.py --check
@@ -187,7 +187,7 @@ The table links to exact historical files. The [tab-separated inventory](compani
 | Capture interface | [explorer_miaybe.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/3e4a7c25d44206be11dbe9d84683a6bb9ee2c8c2/scripts/explorer_miaybe.py), [miaybe.js](https://github.com/lewiscelllabs/bioprocess-sq/blob/3e4a7c25d44206be11dbe9d84683a6bb9ee2c8c2/explorer/miaybe.js) |
 | Compositions | [use-cases.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/65b063ca9979b820f8493dfff053b0fa16409035/review/compositions/use-cases.json), [composition-demonstrator.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/65b063ca9979b820f8493dfff053b0fa16409035/docs/composition-demonstrator.md) |
 | Selected portfolio | [miaybe-portfolio-bindings.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/review/terroir/miaybe-portfolio-bindings.json), [miaybe-portfolio-evidence.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/review/terroir/miaybe-portfolio-evidence.json), [run_miaybe_portfolio.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/scripts/run_miaybe_portfolio.py) |
-| Candidate only (unaccepted) | [reuse-assessment.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/review/terroir/reuse-assessment.json), [scientific-reuse-handoff.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/docs/scientific-reuse-handoff.md), [explorer_reuse.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/scripts/explorer_reuse.py) |
+| Candidate only (unaccepted) | [reuse-assessment.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/bbddc7f57c35f532a2df845453a56bd6a22a9ac5/review/terroir/reuse-assessment.json), [scientific-reuse-handoff.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/bbddc7f57c35f532a2df845453a56bd6a22a9ac5/docs/scientific-reuse-handoff.md), [explorer_reuse.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/bbddc7f57c35f532a2df845453a56bd6a22a9ac5/scripts/explorer_reuse.py) |
 | Prototype figure | [feed-trajectories.svg](https://github.com/lewiscelllabs/bioprocess-sq/blob/f0b277fb2224ad7082e83deb0730fbf74efa598f/benchmarks/synthetic/prototype/plots/feed-trajectories.svg) |
 | Integrated inventory | [freeze-explorer-summary.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/benchmarks/synthetic/assembly/freeze-explorer-summary.json) |
 | Analytical alternatives | [README.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/benchmarks/analytical-fixtures/README.md) |
