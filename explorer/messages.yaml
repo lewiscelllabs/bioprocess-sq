@@ -1415,3 +1415,6 @@ reuse:
   conditional: Conditional
   required: Required
   handoff: Read the full accepted scientific reuse and portfolio handoff
+  applicability-summary:
+    text: "{applicable} applicable elements; {notApplicable} not applicable for this use; {unknown} unresolved. Conditional requirements depend on the scientific question."
+    parameters: {applicable: number, notApplicable: number, unknown: number}

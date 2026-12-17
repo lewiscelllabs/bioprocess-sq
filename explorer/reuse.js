@@ -62,7 +62,7 @@ function mountScientificReuse(model, instance, elements) {
     const capture=sections[0];
     const picker = label(message("reuse.layout"),capture,"select");
     const layoutNames={"sqi-0001-long":message("reuse.long-layout"),"sqi-0001-wide":message("reuse.wide-layout")};
-    for (const [id,m] of Object.entries(model.mappings)) {
+    for (const id of Object.keys(model.mappings)) {
         const o = node("option",layoutNames[id],picker); o.value=id;
     }
     const actions = node("div",null,capture); actions.className="reuse-actions";
@@ -189,7 +189,7 @@ function mountScientificReuse(model, instance, elements) {
         showJSON(message("reuse.provenance"),mapping,{mapping:r.mapping,versions:r.versions,input_sha256:e.sha256??null});
         if(r.canonical?.length) {
             table(harmonized,[message("reuse.original-time"),message("reuse.original-value"),message("reuse.elapsed-hours"),message("reuse.canonical-value")],
-                r.canonical.map(c=>[c.original_time+" "+c.original_time_scale,c.source_lexeme+" "+c.original_unit,
+                r.canonical.map(c=>[c.original_time+" "+c.original_time_scale,c.source_lexeme == null ? null : c.source_lexeme+" "+c.original_unit,
                     c.normalized_us/3600000000,c.canonical_numeric]));
         } else node("p",message("reuse.not-reached"),harmonized);
         node("h5",message("reuse.validation"),validation);
@@ -201,6 +201,11 @@ function mountScientificReuse(model, instance, elements) {
             table(validation,[message("reuse.gap"),message("reuse.state"),message("reuse.detail")],
               r.validation.gaps.map(g=>[g.code,g.classification,g.detail]));
         } else node("p",message("reuse.no-gaps"),validation);
+        node("p",formatMessage("reuse.applicability-summary",{
+            applicable:r.validation.applicability.filter(a=>a.disposition==="applicable").length,
+            notApplicable:r.validation.applicability.filter(a=>a.disposition==="not-applicable").length,
+            unknown:r.validation.applicability.filter(a=>!["applicable","not-applicable"].includes(a.disposition)).length,
+        }),validation);
         const claims=details(message("reuse.claims"),validation);
         table(claims,[message("reuse.element"),message("reuse.applicability"),message("reuse.state")],
             r.validation.applicability.map(a=>[elementNames[a.proposal_id],a.flag?message("reuse.conditional"):message("reuse.required"),stateNames[a.disposition]??a.disposition]));
