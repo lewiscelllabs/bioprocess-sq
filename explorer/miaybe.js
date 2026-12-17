@@ -237,6 +237,8 @@ function mountMiaybeCapture(data) {
         const wrap = node("label", undefined, parent);
         node("span", label, wrap);
         const el = node(tag, undefined, wrap);
+        // Preserve an exact accessible label even when option text is nested in the label.
+        el.setAttribute("aria-label", label);
         if (tag === "select") {
             for (const option of options) {
                 const o = node("option", Array.isArray(option) ? option[1] : option, el);
