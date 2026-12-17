@@ -1,4 +1,4 @@
-"""Render manuscript PNGs from the historical figure report and reviewed knees."""
+"""Reproduce historical images and render the publication figures in PNG and PDF."""
 
 import argparse
 import json
@@ -9,6 +9,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import plot_companion_figures as plots  # noqa: E402
+from plot_publication import render_publication  # noqa: E402
 
 
 def plot_incidence(report, output):
@@ -77,6 +78,7 @@ def render(report, output):
     with patch.object(plots, "save", save):
         plots.plot(report, output)
     plot_incidence(report, output)
+    render_publication(report, knees, output / "publication")
 
 
 if __name__ == "__main__":

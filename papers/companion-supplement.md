@@ -27,7 +27,7 @@
 | 7 | Balanced | 81.90 | 79.41 | 77.84 |
 | 7 | Commercial | 82.68 | 79.42 | 77.85 |
 
-Search cells, reconciliation decisions, disagreement records, uncertainty bounds and interpolation are documented in the [priority handoff](../review/priorities/v0.2/handoff-v0.2.1/README.md). The 285-design eligibility denominator belongs to the priority export. Coverage in Figures 1–3 uses the full 286-instance inventory.
+Search cells, reconciliation decisions, disagreement records, uncertainty bounds and interpolation are documented in the [priority handoff](../review/priorities/v0.2/handoff-v0.2.1/README.md). The 285-design eligibility denominator belongs to the priority export. Figures 1, 2 and 3A–B use all 221 questions and 286 instances. Figure 3C separates the selected 25 from the remaining 261. Figure 3D is restricted to the 14 recoveries.
 
 ## S2. Conditional reporting decisions
 
@@ -121,7 +121,7 @@ Root mean square error (RMSE) compares ten predictions per forecast with held-ou
 | 10 | 15 | 205 | 202 | 262 | 14 | 14 |
 | 11 | 16 | 208 | 205 | 266 | 14 | 14 |
 
-The demonstrated synthetic coverage is 14/286 instances, 14/221 parents with any match and 9/221 with every instance matched. The selected denominator is 14 matched plus 11 abstentions. The remaining 261 are untested in this pathway. The eleven-role row uses the defined reporting set. At seven roles the single matched case outside the projection was SQI-0011, whose projected route included clone and recipe identity. Figure 3 uses the portfolio chosen by the historical search at each budget.
+The demonstrated synthetic coverage is 14/286 instances, 14/221 parents with any match and 9/221 with every instance matched. The selected denominator is 14 matched plus 11 abstentions. The remaining 261 are untested in this pathway. The eleven-role row uses the defined reporting set. At seven roles the single matched case outside the projection was SQI-0011, whose projected route included clone and recipe identity. Figure 3A–B uses the historical search at each budget. Figure 3D uses the seven-role row of Table S5, with the 14 recovered instances as the denominator for each comparison.
 
 The last two columns differ because the original projection and fixture implementation make different context assumptions. In the first comparison the projected and matched instance identifiers must coincide. In the second comparison each matched case contributes once if all its documented satisfied role identifiers belong to the portfolio. Neither test checks removal of a role while holding every other input fixed.
 
@@ -145,14 +145,21 @@ python scripts/run_miaybe_demo.py synthetic/miaybe-demo/wide.json > "$work/wide.
 python scripts/run_miaybe_portfolio.py --output "$work/portfolio.json"
 ```
 
-The plot runner produces three historical PDFs and the numerical report. The manuscript renderer uses the same plotting routines, moves captions into the text, labels the historical panels and marks the two recorded knees. Compare plotted data before comparing image bytes across environments. The two demonstration inputs represent the same six-point series in different layouts. The analytical replay should report 14 answered and 11 abstained with the 12 biological pairs explicitly untested in this run.
+The plot runner preserves the historical analysis, including the unestimated lower panels, in three PDFs and a numerical report. The manuscript renderer reproduces the [earlier manuscript images](https://github.com/lewiscelllabs/bioprocess-sq/tree/4c14383d63a0bcc0786d5954ed487af5e6fb2b17/papers/figures) in `$work/figures` and writes the publication views to `$work/figures/publication` as vector PDFs and 300 dpi PNGs. Compare the plotted values before comparing image bytes across environments.
 
-**Integrated Explorer replay.** Use a separate checkout of [242803eef1531a1204c9c63f08ef0c9532c262a4](https://github.com/lewiscelllabs/bioprocess-sq/tree/242803eef1531a1204c9c63f08ef0c9532c262a4) for these commands. The assessment checks the aggregate manifest. This pin identifies the scientific analysis used here. No hosted service is required.
+| Publication figure | Inputs and checks |
+| --- | --- |
+| [1. Candidate requirements](figures/publication/sq-requirement-counts.pdf) | Preserve the parent order, smallest candidate counts, ranges and conditional flags from `question_counts`. |
+| [2. Role support](figures/publication/annotation-field-support.pdf) | Count distinct `candidate_sq` identifiers in `field_support`. Translate labels for display and mark the five `candidate_shortlist` roles. |
+| [3. Coverage, recovery and the elbow](figures/publication/coverage-versus-burden.pdf) | Use the historical uniform and midpoint curves with the recorded uniform knees in A–B. C uses `summary` in the [merged assessment](https://github.com/lewiscelllabs/bioprocess-sq/blob/3623186714e459ae81c46e3ea2068ff9c6080ab9/review/terroir/reuse-assessment.json). D uses `projected_and_matched` and `matched_with_observed_used_roles_contained` in its seven-role row. |
+
+The two demonstration inputs represent the same six-point series in different layouts. The analytical replay should report 14 answered and 11 abstained with the 12 biological pairs explicitly untested in this run.
+
+**Integrated Explorer replay.** Check the manuscript inventory in the manuscript checkout, then use a separate checkout of [3623186714e459ae81c46e3ea2068ff9c6080ab9](https://github.com/lewiscelllabs/bioprocess-sq/tree/3623186714e459ae81c46e3ea2068ff9c6080ab9) for these commands. The assessment checks the aggregate manifest. This pin identifies the scientific analysis used here. No hosted service is required.
 
 ```sh
-git cat-file -e 242803eef1531a1204c9c63f08ef0c9532c262a4^{commit} 2>/dev/null || git fetch origin refs/pull/295/head
 python papers/check_companion.py
-git worktree add --detach "$work/explorer" 242803eef1531a1204c9c63f08ef0c9532c262a4
+git worktree add --detach "$work/explorer" 3623186714e459ae81c46e3ea2068ff9c6080ab9
 (
   cd "$work/explorer" || exit 1
   python scripts/explorer_reuse.py --check
@@ -166,7 +173,7 @@ Open the local page and select **MIAYBE capture**. Compare the long and wide exa
 
 ## S7. Immutable evidence index
 
-The table links to exact historical files. The [tab-separated inventory](companion-evidence.tsv) pairs every file with a full Git revision and SHA-256 of the file bytes. The digest of the freeze receipt is distinct from the full manifest digest above. The inventory marks the three integrated records as manuscript-only evidence. This designation conveys no deployment, release or integration approval. The [review matrix](../docs/literature/companion-review/evidence.md) records literature locators and reading depth. The three apprenticeship and workforce references added for discussion are cited directly in the manuscript.
+The table links to exact historical files. The [tab-separated inventory](companion-evidence.tsv) pairs every file with a full Git revision and SHA-256 of the file bytes. The digest of the freeze receipt is distinct from the full manifest digest above. The three integrated records are pinned to the merged scientific handoff. The historical projection inputs remain at their original revisions. The [review matrix](../docs/literature/companion-review/evidence.md) records literature locators and reading depth. The three apprenticeship and workforce references added for discussion are cited directly in the manuscript.
 
 | Claim or method | Pinned records |
 | --- | --- |
@@ -189,7 +196,7 @@ The table links to exact historical files. The [tab-separated inventory](compani
 | Capture interface | [explorer_miaybe.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/3e4a7c25d44206be11dbe9d84683a6bb9ee2c8c2/scripts/explorer_miaybe.py), [miaybe.js](https://github.com/lewiscelllabs/bioprocess-sq/blob/3e4a7c25d44206be11dbe9d84683a6bb9ee2c8c2/explorer/miaybe.js) |
 | Compositions | [use-cases.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/65b063ca9979b820f8493dfff053b0fa16409035/review/compositions/use-cases.json), [composition-demonstrator.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/65b063ca9979b820f8493dfff053b0fa16409035/docs/composition-demonstrator.md) |
 | Selected portfolio | [miaybe-portfolio-bindings.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/review/terroir/miaybe-portfolio-bindings.json), [miaybe-portfolio-evidence.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/review/terroir/miaybe-portfolio-evidence.json), [run_miaybe_portfolio.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/scripts/run_miaybe_portfolio.py) |
-| Integrated handoff | [reuse-assessment.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/review/terroir/reuse-assessment.json), [scientific-reuse-handoff.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/docs/scientific-reuse-handoff.md), [explorer_reuse.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/scripts/explorer_reuse.py) |
+| Integrated handoff | [reuse-assessment.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/3623186714e459ae81c46e3ea2068ff9c6080ab9/review/terroir/reuse-assessment.json), [scientific-reuse-handoff.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/3623186714e459ae81c46e3ea2068ff9c6080ab9/docs/scientific-reuse-handoff.md), [explorer_reuse.py](https://github.com/lewiscelllabs/bioprocess-sq/blob/3623186714e459ae81c46e3ea2068ff9c6080ab9/scripts/explorer_reuse.py) |
 | Prototype figure | [feed-trajectories.svg](https://github.com/lewiscelllabs/bioprocess-sq/blob/f0b277fb2224ad7082e83deb0730fbf74efa598f/benchmarks/synthetic/prototype/plots/feed-trajectories.svg) |
 | Integrated inventory | [freeze-explorer-summary.json](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/benchmarks/synthetic/assembly/freeze-explorer-summary.json) |
 | Analytical alternatives | [README.md](https://github.com/lewiscelllabs/bioprocess-sq/blob/8b98bfab110e31e664c00c290953e72defa4cb25/benchmarks/analytical-fixtures/README.md) |

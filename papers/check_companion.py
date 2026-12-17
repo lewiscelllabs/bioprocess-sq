@@ -22,7 +22,7 @@ def verify():
     with (PAPERS / "companion-evidence.tsv").open() as source:
         for row in csv.DictReader(source, delimiter="\t"):
             rev, path = row["commit"], row["path"]
-            require(row["status"] in {"accepted", "manuscript-only"}, path)
+            require(row["status"] == "accepted", path)
             require(re.fullmatch("[a-f0-9]{40}", rev) and f"/{rev}/{path})" in supplement, path)
             blob = subprocess.check_output(["git", "show", f"{rev}:{path}"], cwd=PAPERS.parent)
             require(hashlib.sha256(blob).hexdigest() == row["sha256"], path)
@@ -82,6 +82,13 @@ def verify():
     require(len({c["sqi"] for c in children} & {r["sqi"] for r in records}) == 3, "Overlap")
     reuse = json.loads(files["review/terroir/reuse-assessment.json"])
     summary = reuse["summary"]
+    require(summary["attempted"] == len(records) and summary["matched"] == len(matched)
+            and summary["abstained"] == len(records) - len(matched), "Figure 3C")
+    roles = {e["id"]: e["role"] for e in
+             json.loads(files["review/miaybe-proposal/provisional-specification.json"])["elements"]}
+    satisfied = {r["sqi"]: {roles[key] for key, counts in r["reporting"]["per_role"].items()
+                            if counts.get("candidate-satisfied")}
+                 for r in records if r["sqi"] in matched}
     any_sq = {parents[i] for i in matched}
     all_sq = any_sq - {parents[i] for i in set(parents) - matched}
     require(len(any_sq) == summary["matched_any_sq"] == 14, "Any-instance count")
@@ -98,12 +105,19 @@ def verify():
         require(q == current["projection"], "Historical projection changed")
         count = len(matched - set(prior["uncovered_sqi"]))
         require(count == current["projected_and_matched"], "Intersection with recovery")
+        contained = sum(used <= set(prior["roles"]) for used in satisfied.values())
+        require(contained == current["matched_with_observed_used_roles_contained"], "Role containment")
         columns = (current["role_count"], current["burden"], q["any_sq"], q["all_catalog_sq"],
-                   q["sqis"], count, current["matched_with_observed_used_roles_contained"])
+                   q["sqis"], count, contained)
         require("| " + " | ".join(map(str, columns)) + " |" in supplement, "Table S5")
         if current["role_count"] == 7:
+            require((current["burden"], count, contained) == (9, 13, 14), "Figure 3D")
             require(matched & set(prior["uncovered_sqi"]) == {"SQI-0011"}, "Elbow discrepancy")
-    print("Citations, probe, outcomes, compositions, reporting counts and Table S5 agree.")
+    for stem in ("sq-requirement-counts", "annotation-field-support", "coverage-versus-burden"):
+        for ext, source in (("png", text), ("pdf", supplement)):
+            rel = f"figures/publication/{stem}.{ext}"
+            require((PAPERS / rel).is_file() and f"]({rel})" in source, rel)
+    print("Citations, probe, outcomes, compositions, figure links and Table S5 agree.")
 
 
 if __name__ == "__main__":
