@@ -21,7 +21,7 @@ from check_reporting_specification import load_provisional
 from check_miaybe_interface import assess_claim
 from terroir_cdm import ROOT, VERSION, assert_valid, exact_time_us, insert_rows, new_database
 from terroir_analytical import query
-from terroir_corpus import BASIS, FEATURE, GRID, UNIT, CONTRACT
+from terroir_corpus import BASIS, FEATURE, GRID, UNIT
 from run_template_pilot import build_analyst_bundle
 from run_evaluations import invoke, score
 
@@ -33,6 +33,7 @@ EVAL_DIR = ROOT / "benchmarks/evaluation"
 SCALE = {"cell/L": 1, "10^6 cells/mL": 10**9}
 HOUR_US = 3600 * 10**6
 OUTPUT_UNIT = "10^6 cells/mL"
+CONTRACT = "BIND-0001-primary"  # Registered baseline binding, not P2 corpus context.
 REV = "1"
 
 
@@ -363,14 +364,16 @@ def canonical_query(rows, metadata, report):
             db.execute("ROLLBACK")
             raise
         result = query(db, """
-            SELECT v.unit_id, v.observation_id, v.sample_id, v.assay_id, v.quantity_id,
+            SELECT x.contract_id, v.version_id, v.unit_id, v.observation_id, v.sample_id, v.assay_id, v.quantity_id,
                    v.basis, v.value_state, v.source_lexeme, v.original_unit, v.original_numeric,
                    v.canonical_numeric, v.canonical_unit, v.release_state, v.acquisition_time_id,
                    t.original_value AS original_time, t.original_scale AS original_time_scale,
-                   t.normalized_us, r.locator, a.sha256 AS source_sha256
+                   t.normalized_us, c.origin_ref AS clock_origin, c.scope_unit_id AS clock_unit,
+                   r.locator, a.sha256 AS source_sha256
             FROM terroir.analysis_observation x
             JOIN terroir.v_observed_quantity v USING (study_id, observation_id, version_id)
             JOIN terroir.time_point t ON v.study_id=t.study_id AND v.collection_time_id=t.time_id
+            JOIN terroir.clock c ON t.study_id=c.study_id AND t.clock_id=c.clock_id
             JOIN terroir.source_record r ON v.record_id=r.record_id
             JOIN terroir.source_artifact a USING (artifact_id)
             WHERE x.contract_id=? AND x.usage='endpoint'
@@ -381,12 +384,14 @@ def canonical_query(rows, metadata, report):
         original = {locator(r): r for r in rows}
         for r in result:
             s = original[r["observation_id"]]
-            if ((r["unit_id"], r["sample_id"], r["assay_id"], r["quantity_id"], r["basis"],
+            if ((r["contract_id"], r["version_id"], r["unit_id"], r["sample_id"], r["assay_id"], r["quantity_id"], r["basis"],
                  r["source_lexeme"], r["original_numeric"], r["original_unit"], r["original_time"],
-                 r["original_time_scale"], r["normalized_us"], r["canonical_numeric"], r["locator"],
+                 r["original_time_scale"], r["normalized_us"], r["clock_origin"], r["clock_unit"],
+                 r["canonical_numeric"], r["locator"],
                  r["source_sha256"], r["release_state"], r["acquisition_time_id"])
-                != (s["unit"], locator(s), locator(s), FEATURE, BASIS, s["raw"] if s["numeric"] is not None else None, s["numeric"], native,
-                    s["time"], metadata["time_scale"], s["us"], s["canonical"], s["locator"],
+                != (CONTRACT, REV, s["unit"], locator(s), locator(s), FEATURE, BASIS, s["raw"] if s["numeric"] is not None else None, s["numeric"], native,
+                    s["time"], metadata["time_scale"], s["us"], metadata["clock_origin"], s["unit"],
+                    s["canonical"], s["locator"],
                     report["mapping"]["source_sha256"], "unknown", None)):
                 raise RuntimeError("Source-to-TERROIR preservation mismatch")
     return result
@@ -395,7 +400,7 @@ def canonical_query(rows, metadata, report):
 def evaluate(canonical):
     """Use the already registered method, not an implementation of max here."""
     document = yaml.safe_load((EVAL_DIR / "templates.yaml").read_text())
-    binding = next(b for b in document["bindings"] if b["id"] == "BIND-0001-primary")
+    binding = next(b for b in document["bindings"] if b["id"] == CONTRACT)
     template = next(t for t in document["templates"] if t["id"] == binding["template"])
     # Only exact eligible observed-grid records go to the analyst method.
     if (len(canonical) != len(GRID) or {r["unit_id"] for r in canonical} != {"R01"}

@@ -43,7 +43,8 @@ class MiaybeDemoTests(unittest.TestCase):
             self.assertEqual(result["validation"]["pathway_counts"]["manual"], 0)
             self.assertTrue(all(r["release_state"] == "unknown" and r["acquisition_time_id"] is None
                                 for r in result["canonical"]))
-        fields = ("unit_id", "observation_id", "sample_id", "assay_id", "basis", "normalized_us",
+        fields = ("contract_id", "version_id", "unit_id", "observation_id", "sample_id", "assay_id",
+                  "basis", "normalized_us", "clock_origin", "clock_unit",
                   "canonical_numeric", "canonical_unit")
         def projection(report):
             return [tuple(r[k] for k in fields) for r in report["canonical"]]
@@ -56,6 +57,9 @@ class MiaybeDemoTests(unittest.TestCase):
         self.assertEqual(self.a["canonical"][3]["original_time"], "3")
         self.assertEqual(self.b["canonical"][3]["original_time"], "72")
         self.assertEqual(self.a["canonical"][3]["normalized_us"], 72 * HOUR_US)
+        self.assertEqual(self.a["canonical"][3]["contract_id"], "BIND-0001-primary")
+        self.assertEqual(self.a["canonical"][3]["clock_origin"], "inoculation")
+        self.assertEqual(self.a["canonical"][3]["clock_unit"], "R01")
 
     def test_recoverable_metadata_and_residual_manual_annotation(self):
         p = self.input()
