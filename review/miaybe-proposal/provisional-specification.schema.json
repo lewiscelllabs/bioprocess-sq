@@ -1,0 +1,589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0.0-provisional"
+    },
+    "status": {
+      "const": "provisional-v1-reference-server-design-ready"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source_pins": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "commit",
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "historical_contract": {
+      "type": "object",
+      "properties": {
+        "specification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "semantic_profile": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reporting_interface": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "specification",
+        "semantic_profile",
+        "reporting_interface",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "primary_weighting": {
+          "const": "uniform-canonical-SQ"
+        },
+        "stakeholder_sensitivity": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "universal_mandatory_roles": {
+          "const": []
+        },
+        "mandatory_manual_roles": {
+          "const": []
+        },
+        "new_experimental_measurements_required_for_v1": {
+          "const": false
+        },
+        "additional_human_adjudication_required_for_v1_closeout": {
+          "const": false
+        },
+        "official_standard": {
+          "const": false
+        },
+        "applicability": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "acquisition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "manual": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value_and_availability": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence_gates": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "legacy": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "primary_weighting",
+        "stakeholder_sensitivity",
+        "universal_mandatory_roles",
+        "mandatory_manual_roles",
+        "new_experimental_measurements_required_for_v1",
+        "additional_human_adjudication_required_for_v1_closeout",
+        "official_standard",
+        "applicability",
+        "acquisition",
+        "manual",
+        "value_and_availability",
+        "evidence_gates",
+        "legacy"
+      ],
+      "additionalProperties": false
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^MIAYBE-P[0-9]{3}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tier": {
+            "enum": [
+              "shortlist",
+              "conditional-extension"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed-for-review"
+            ]
+          },
+          "evidence_class": {
+            "enum": [
+              "analytically-derived"
+            ]
+          },
+          "entity": {
+            "enum": [
+              "experimental-unit",
+              "observation",
+              "clock",
+              "material-use",
+              "culture-phase"
+            ]
+          },
+          "required_when": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "flag": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "flag"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "always": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "always"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "information_requiredness": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manual_annotation_requiredness": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scientific_rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "units_or_vocabulary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cardinality": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_schema": {
+            "type": "object"
+          },
+          "acquisition_paths": {
+            "type": "object",
+            "properties": {
+              "automatic": {
+                "type": "string",
+                "minLength": 1
+              },
+              "existing": {
+                "type": "string",
+                "minLength": 1
+              },
+              "derived": {
+                "type": "string",
+                "minLength": 1
+              },
+              "manual": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "automatic",
+              "existing",
+              "derived",
+              "manual"
+            ],
+            "additionalProperties": false
+          },
+          "provenance_expectations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_experimental_measurement_required": {
+            "const": false
+          },
+          "semantic_binding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile",
+              "proposal_id",
+              "logical_entity"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposal_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "logical_entity": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "acceptance_checks": {
+            "type": "object",
+            "minProperties": 2,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "external_link_condition": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "v1_assessment": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "structural_disposition": {
+                "enum": [
+                  "core-structure",
+                  "partial-structure",
+                  "deferred"
+                ]
+              },
+              "scope_status": {
+                "enum": [
+                  "scoped-evidence-only",
+                  "untested"
+                ]
+              },
+              "direct_feedback_occurrence_indexes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "role_preservation_occurrence_indexes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "uniqueItems": true
+              },
+              "biological_evidence": {
+                "enum": [
+                  "route-component-supported",
+                  "preserved-only",
+                  "not-demonstrated"
+                ]
+              },
+              "observed_acquisition_pathways": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "existing",
+                    "automatic",
+                    "derived",
+                    "external",
+                    "manual"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "manual_necessity_demonstrated": {
+                "const": false
+              },
+              "limitation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "decision",
+              "structural_disposition",
+              "scope_status",
+              "direct_feedback_occurrence_indexes",
+              "role_preservation_occurrence_indexes",
+              "biological_evidence",
+              "observed_acquisition_pathways",
+              "manual_necessity_demonstrated",
+              "limitation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "label",
+          "tier",
+          "status",
+          "evidence_class",
+          "entity",
+          "required_when",
+          "information_requiredness",
+          "manual_annotation_requiredness",
+          "definition",
+          "scientific_rationale",
+          "units_or_vocabulary",
+          "cardinality",
+          "value_schema",
+          "acquisition_paths",
+          "provenance_expectations",
+          "new_experimental_measurement_required",
+          "semantic_binding",
+          "acceptance_checks",
+          "external_link_condition",
+          "v1_assessment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "baseline_and_deferred": {
+      "type": "object",
+      "properties": {
+        "role_bindings": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "baseline_contract": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "deferred_field_roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "deferred_other_roles": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "preservation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "role_bindings",
+        "baseline_contract",
+        "deferred_field_roles",
+        "deferred_other_roles",
+        "preservation"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "projected": {
+          "type": "object"
+        },
+        "structural": {
+          "type": "object"
+        },
+        "fixtures": {
+          "type": "object"
+        },
+        "biological": {
+          "type": "object"
+        },
+        "acquisition_conclusions": {
+          "type": "object"
+        },
+        "untested": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "projected",
+        "structural",
+        "fixtures",
+        "biological",
+        "acquisition_conclusions",
+        "untested"
+      ],
+      "additionalProperties": false
+    },
+    "reference_server_handoff": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "design-only-not-deployed"
+        },
+        "supported_biological_route": {
+          "type": "object"
+        },
+        "fixture_contract": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "acquisition_statuses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "other_route_behavior": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "isolation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "canonical_contract": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "0.1.0-pilot"
+            },
+            "core_contract": {
+              "const": "review/terroir/core-contract.json"
+            },
+            "semantic_mapping": {
+              "const": "review/terroir/semantic-mapping.json"
+            }
+          },
+          "required": [
+            "version",
+            "core_contract",
+            "semantic_mapping"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "supported_biological_route",
+        "fixture_contract",
+        "acquisition_statuses",
+        "other_route_behavior",
+        "isolation",
+        "canonical_contract"
+      ],
+      "additionalProperties": false
+    },
+    "examples_file": {
+      "const": "provisional-examples.json"
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "scope",
+    "source_pins",
+    "historical_contract",
+    "policy",
+    "elements",
+    "baseline_and_deferred",
+    "evidence",
+    "reference_server_handoff",
+    "examples_file"
+  ],
+  "additionalProperties": false
+}

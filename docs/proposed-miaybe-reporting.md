@@ -1,6 +1,6 @@
 # Proposed scientific-question-driven MIAYBE reporting specification
 
-**Status:** v0.3.0-proposal, incorporates preliminary #38 feedback; final #38 evidence and human review pending. [#37](https://github.com/lewiscelllabs/bioprocess-sq/issues/37) implements the scoped lean V1 handoff, not an official MIAYBE release or publication mandate.
+**Historical proposal and projection record:** v0.3.0-proposal (#269/#271). The [final V1 provisional specification](miaybe-provisional-specification.md) incorporates accepted #38 and is the implementation entry point; the prior proposal, analysis, and earlier pending statuses below are retained for reproducibility. [#37](https://github.com/lewiscelllabs/bioprocess-sq/issues/37) implements the scoped lean V1 handoff, not an official MIAYBE release or publication mandate.
 
 ## Recommendation
 
