@@ -7,7 +7,7 @@ function mountExplorerNavigation() {
     const revealReview = mountScientificReview(index);
     if (index.miaybe_capture) {
         mountMiaybeCapture(index.miaybe_capture);
-        if (index.miaybe_capture.reuse) mountScientificReuse(index.miaybe_capture.reuse);
+        if (index.miaybe_capture.reuse) mountScientificReuse(index.miaybe_capture.reuse, index.questions.flatMap(q => q.instances).find(i => i.id === "SQI-0001"), index.miaybe_capture.elements);
         if (index.miaybe_capture.compositions) mountCompositions(index.miaybe_capture);
     }
     const tabs = [...document.querySelectorAll(".explorer-tabs [role=tab]")];

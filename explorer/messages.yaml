@@ -1144,7 +1144,9 @@ media-feeding:
 capture:
   tab: MIAYBE capture
   skip: Skip to MIAYBE capture
-  intro: Synthetic-data demonstrator for SQI-0001. Reporting checks are not scientific answerability. Registered execution uses a local build; the general capture form is a preview.
+  intro: See how an experimental measurement becomes a scientific answer. Then explore the reporting specification and catalog-wide evidence.
+  general-form: General reporting specification — 11-element draft preview
+  general-help: Explore the provisional specification beyond the registered example. Capture and review information at the correct record level; this draft is not authoritative validation or scientific execution.
   stages: Capture workflow
   capture: Capture
   harmonize: Harmonize
@@ -1287,16 +1289,16 @@ composition:
   partial: Partial design
   unsupported: Unsupported by the shared-study design
 reuse:
-  workflow: Registered scientific execution — SQI-0001
-  boundary: "Synthetic sources only. This browser previews capture and displays exact verified example replays or results of a local Python build. No network submission, arbitrary queries or live backend on Pages. The general reporting form below remains a draft preview."
-  layout: Registered source mapping
+  workflow: Try MIAYBE — five-minute walkthrough
+  boundary: "Synthetic data only. Start with a prefilled verified example. Edits receive a browser preview, not a new scientific answer; export to run locally. Nothing you enter is sent to a server."
+  layout: Source layout
   csv: Import registered synthetic CSV
-  declaration: Source qualification
-  dictionary: Select matching qualified synthetic dictionary
-  manual-context: Enter documented source-local declarations
-  unknown: Leave declarations unknown
+  declaration: How is the measurement context documented?
+  dictionary: Use the registered example dictionary
+  manual-context: Enter documented source context
+  unknown: Unknown or unavailable
   mapping: Qualified source mapping
-  source: Original source capture
+  source: Measurements as recorded
   source-csv: Original CSV (editable)
   local-result: Result executed by the local Python build
   replay: Verified synthetic example replay (not live)
@@ -1305,7 +1307,7 @@ reuse:
   element: Information element
   state: Disposition
   pathway: Acquisition pathway
-  gap: Gap code
+  gap: Information gaps
   detail: Detail
   terroir: Actual TERROIR inspection
   query: "Registered BIND-0001-primary query selects exact observation versions from v_observed_quantity joined to source and time records; no arbitrary SQL. Unit → sample → assay → observation → selected version."
@@ -1313,16 +1315,16 @@ reuse:
   records: Inspect full canonical records
   answer: Scientific answer and independent comparison
   estimand: Maximum observed viable-cell density on the registered six-timepoint grid; not a latent or interpolated peak.
-  profile: Canonical profile
+  profile: Relative cell density
   no-answer: No eligible scientific answer returned.
   comparison: Independent reference comparison
   preview:
-    text: "Client preview only — {rows} CSV rows, {missing} missing values, {invalid} invalid values."
+    text: "Client preview — {rows} CSV rows, {missing} missing measurement values, {invalid} invalid measurement values."
     parameters: {rows: number, missing: number, invalid: number}
   grid-ok: Registered identity and grid shape present; qualification still requires Python.
   grid-missing: Registered identity or grid shape is incomplete or nonstandard.
   invalid: Source is malformed or outside the registered CSV shape; correct it or export for local rejection. No verified answer.
-  pending: "This submission has not been executed. Export the request and rebuild locally; no result from a different source will be attributed to it."
+  pending: "This submission has not been executed. Check the preview and source context, then export the request under Advanced and rebuild locally. Only exact source bytes and declarations reproduce a verified example."
   load: Load accepted example
   manual: Enter registered measurements manually
   export: Export executable synthetic request
@@ -1354,3 +1356,62 @@ reuse:
   eligibility: Submitted eligibility
   recovery: Independent recovery
   evidence: Accepted aggregate evidence
+  capture-help: Enter the vessel, elapsed collection time and viable-cell density. The accepted example records six measurements after inoculation. Choose the other source layout to see the same experiment as a single row.
+  harmonize-help: Different instruments may report the same quantity using different units or layouts. MIAYBE preserves original values and qualifies their meaning before TERROIR can represent comparable measurements.
+  validate-help: Check measurement completeness, identity and context. Missing data is not zero. The verified replay includes actual Python checks; a changed submission only has the browser preview until run locally.
+  terroir-short: TERROIR
+  terroir-help: TERROIR links the real experimental unit to a sample, assay, observation and exact selected version. This makes the measurement traceable rather than simply a number in a spreadsheet.
+  answer-short: Answer
+  answer-help: Find the highest observed value on the registered grid, then check whether it agrees with the independently specified synthetic reference.
+  long-layout: Long table — day, million cells/mL
+  wide-layout: Wide table — hours, cells/L
+  dictionary-help: The registered dictionary supplies measurement meaning, linkage, units and clock context. Reuse it only for the matching synthetic layout.
+  metadata-gap: Measurement meaning, linkage, units and clock origin are unknown. Select the matching dictionary or enter documented context before local validation.
+  unit-kind: Experimental unit type
+  linkage: Sample and assay linkage
+  quantity-kind: Measured quantity
+  time-kind: Time of measurement
+  vessel: Vessel ID
+  elapsed-days: Elapsed days
+  elapsed-hours: Elapsed hours
+  vcd: Viable-cell density
+  measurements-help: Vessel, time and measurement are required for this registered grid. Leave unavailable values blank, not zero. Shared context is conditional on the source; do not guess. You can edit cells or inspect the exact CSV below.
+  original-time: Source time
+  original-value: Source measurement
+  canonical-value: Canonical density (cells/L)
+  existing: Existing source context
+  automatic: Automatically captured
+  derived: Derived from qualified information
+  external: External source
+  manual-path: Manually reported
+  pathway-help: These are validated information occurrences by acquisition route, not manual entry counts or measured effort. A zero manual count does not establish zero reporting burden.
+  no-gaps: No validation gaps recorded in this registered result.
+  claims: Inspect element-level validation and conditional states
+  sample: Sample
+  assay: Assay
+  observation: Observation
+  version: Version
+  sql: Advanced query details
+  sql-source: Read the exact registered SQL in the pinned implementation
+  matched-help: The computed peak agrees with the independent synthetic reference within the registered tolerance. This does not validate real experimental performance.
+  preview-only: Client preview only — no verified result for this input
+  back: Back
+  next: Next
+  reset: Reset walkthrough
+  advanced: Advanced — export and execute locally
+  coverage-summary: Scientific coverage summary
+  coverage-summary-help: Conditional projections are not experimental results. The selected synthetic demonstrations are not representative of all catalog instances.
+  projected-summary: Projected SQ coverage
+  projected-note: At least one instance per SQ, conditional on baseline information at the historical seven-role elbow. Not tested at this reduced budget.
+  recovered-summary: Recovered answers
+  recovered-note: Independently matched among selected synthetic SQIs.
+  abstained-summary: Justified abstentions
+  abstained-note: Among selected SQIs; validation or eligibility blocked recovery.
+  untested-summary: Untested catalog SQIs
+  untested-note: Not tested in this MIAYBE-first pathway; not necessarily unsupported.
+  applicable: Applies in this example
+  satisfied: Candidate satisfied in actual validation
+  applicability: Requirement type
+  conditional: Conditional
+  required: Required
+  handoff: Read the full accepted scientific reuse and portfolio handoff

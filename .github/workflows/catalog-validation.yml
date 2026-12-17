@@ -175,7 +175,12 @@ jobs:
           EXPECTED_BUILD_SHA: ${{ github.sha }}
           CATALOG_SOURCE_BASE: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/catalog/
       - name: Test integrated scientific reuse on the Pages build
-        run: node tests/scientific_reuse_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html"
+        run: node tests/scientific_reuse_browser.cjs "$RUNNER_TEMP/explorer-pages/index.html" "$RUNNER_TEMP/miaybe-preview"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: miaybe-walkthrough-preview
+          path: ${{ runner.temp }}/miaybe-preview/*.png
+          if-no-files-found: error
       - name: Check V1 pilot, public review scope and disclosure on both builds
         run: |
           node tests/corpus_browser.cjs /tmp/catalog-explorer/index.html \
