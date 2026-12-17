@@ -23,6 +23,7 @@ from frozen_portfolio import frozen_records
 from explorer_prototype import build_prototype
 from explorer_media_feeding import build_media_feeding
 from explorer_disclosure import public_plan
+from explorer_miaybe import build_capture
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
 from shared_study_coverage import load_design, public_projection
@@ -148,10 +149,15 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
         "BENCHMARK_SCRIPT": "benchmark.js",
         "SCRIPT": "explorer.js",
         "PROGRESS_SCRIPT": "progress.js",
+        "CAPTURE_SCRIPT": "miaybe.js",
     }
     scripts = {name: (SOURCES / name).read_text(encoding="utf-8") for name in script_files.values()}
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
     validate_references(messages, template, scripts, build_keys=(REDACTED_QUESTION_KEY, *AGGREGATE_KEYS))
+    if index.get("miaybe_capture") and (source_base or index.get("hosted_review")):
+        raise ValueError("MIAYBE capture requires an offline build")
+    if not index.get("miaybe_capture"):
+        template = re.sub(r"<!-- capture-start -->.*?<!-- capture-end -->", "", template, flags=re.S)
     if source_base:
         index = {**index, "catalog_source_base": source_base.rstrip("/") + "/"}
     def script_json(value):
@@ -191,6 +197,8 @@ def main():
                         help="Use the private moderator issue form in this GitHub repository")
     parser.add_argument("--lineage-preview", action="store_true",
                         help="Include the measured #207 showcase in an offline inspection build")
+    parser.add_argument("--miaybe-capture", action="store_true",
+                        help="Include the offline synthetic MIAYBE capture dashboard")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
@@ -209,6 +217,8 @@ def main():
             raise ValueError("Private review intake requires --hosted-review and a GitHub OWNER/REPO")
         if args.lineage_preview and (args.hosted_review or args.catalog_source_base):
             raise ValueError("The lineage preview requires an offline inspection build")
+        if args.miaybe_capture and (args.hosted_review or args.catalog_source_base):
+            raise ValueError("MIAYBE capture requires an offline build")
         provenance = build_provenance()
         if args.candidate_patch_sha256:
             if (not provenance or args.catalog_source_base
@@ -217,6 +227,8 @@ def main():
             provenance = {"sha": provenance["sha"], "release_tag": None, "at_release": False,
                           "candidate_patch_sha256": args.candidate_patch_sha256}
         index = {**build_index(), "build_provenance": provenance}
+        if args.miaybe_capture:
+            index["miaybe_capture"] = build_capture(ROOT)
         if args.hosted_review:
             if not provenance:
                 raise ValueError("Hosted review requires a Git checkout")

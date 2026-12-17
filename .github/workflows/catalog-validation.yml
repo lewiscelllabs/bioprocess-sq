@@ -79,6 +79,11 @@ jobs:
       - run: |
           "$RUNNER_TEMP/explorer-deps/node_modules/.bin/playwright" install --with-deps chromium
       - run: node tests/catalog_explorer_browser.cjs /tmp/catalog-explorer/index.html
+      - name: Test offline MIAYBE capture dashboard
+        run: |
+          python scripts/generate_catalog_explorer.py --lexical-only --miaybe-capture --output /tmp/catalog-explorer/miaybe.html
+          node tests/miaybe_capture.cjs /tmp/catalog-explorer/miaybe.html
+          node tests/miaybe_capture_browser.cjs /tmp/catalog-explorer/miaybe.html /tmp/catalog-explorer/index.html
       - name: Test offline frozen corpus review
         run: |
           summary="benchmarks/synthetic/assembly/freeze-explorer-summary.json"

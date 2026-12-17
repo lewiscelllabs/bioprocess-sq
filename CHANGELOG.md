@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add an opt-in [offline MIAYBE capture dashboard](explorer/README.md#offline-miaybe-capture) (#285): specification-generated role forms, explicit source mapping, candidate reporting dispositions and an unexecuted TERROIR/answer handoff for #287. No publication or scientific coverage claim.
 - Finalize the [bounded question-driven MIAYBE V1 provisional reporting specification](docs/miaybe-provisional-specification.md) (#37) against accepted P0–P4 evidence, preserving the eleven conditional roles, original pinned evidence, priorities, elbow and scope; provide the refinement and reference-server/#99 handoff without universal minimum or mandatory-manual claims.
 - Independently verify the [bounded TERROIR assessment and executable pilot](docs/terroir-final-assessment.md) (#38); separate scoped scientific recovery from representational capacity, projected coverage, untested requirements, and prospective reference-server work.
 - Integrate the bounded [TERROIR validation workflow](docs/terroir-integrated-validation.md) and scoped #271 reporting feedback (#276); preserve existing evidence and distinguish mechanism checks from the one demonstrated synthetic SQI/view.

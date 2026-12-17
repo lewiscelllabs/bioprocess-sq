@@ -15,6 +15,9 @@
 <button type="button" role="tab" id="sq-tab" aria-controls="sq-explorer" aria-selected="true">@@MSG:shared.sq-explorer@@</button>
 <button type="button" role="tab" id="benchmark-tab" aria-controls="benchmark" aria-selected="false" tabindex="-1">@@MSG:shared.benchmark-explorer@@</button>
 <button type="button" role="tab" id="review-tab" aria-controls="scientific-review" aria-selected="false" tabindex="-1">@@MSG:review.tab@@</button>
+<!-- capture-start -->
+<button type="button" role="tab" id="miaybe-tab" aria-controls="miaybe-capture" aria-selected="false" tabindex="-1">@@MSG:capture.tab@@</button>
+<!-- capture-end -->
 </div>
 <div id="sq-explorer" role="tabpanel" aria-labelledby="sq-tab" tabindex="0">
 <h2 id="sq-heading">@@MSG:shared.sq-explorer@@</h2>
@@ -202,6 +205,26 @@
     </div>
   </div>
 </section>
+<!-- capture-start -->
+<section id="miaybe-capture" role="tabpanel" aria-labelledby="miaybe-tab" tabindex="0" hidden>
+  <h2>@@MSG:capture.tab@@</h2>
+  <p>@@MSG:capture.intro@@</p>
+  <div id="capture-version"></div>
+  <nav id="capture-stages" class="explorer-tabs" aria-label="@@MSG:capture.stages@@">
+    <button type="button" data-stage="0">@@MSG:capture.capture@@</button>
+    <button type="button" data-stage="1">@@MSG:capture.harmonize@@</button>
+    <button type="button" data-stage="2">@@MSG:capture.validate@@</button>
+    <button type="button" data-stage="3">@@MSG:capture.terroir@@</button>
+    <button type="button" data-stage="4">@@MSG:capture.answer@@</button>
+  </nav>
+  <p id="capture-notice" role="status" aria-live="polite"></p>
+  <div id="capture-input" class="capture-stage"></div>
+  <div id="capture-harmonize" class="capture-stage" hidden></div>
+  <div id="capture-validation" class="capture-stage" hidden></div>
+  <div id="capture-terroir" class="capture-stage" hidden></div>
+  <div id="capture-answer" class="capture-stage" hidden></div>
+</section>
+<!-- capture-end -->
 <noscript>@@MSG:navigation.javascript-required@@</noscript>
 @@RIGHTS@@
 </main>
@@ -214,6 +237,9 @@
 <script>@@PROTOTYPE_SCRIPT@@</script>
 <script>@@BENCHMARK_SCRIPT@@</script>
 <script>@@REVIEW_SCRIPT@@</script>
+<!-- capture-start -->
+<script>@@CAPTURE_SCRIPT@@</script>
+<!-- capture-end -->
 <script>@@NAVIGATION_SCRIPT@@</script>
 </body>
 </html>

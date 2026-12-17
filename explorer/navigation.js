@@ -5,6 +5,7 @@ function mountExplorerNavigation() {
     const revealQuestion = mount(index);
     const revealBenchmark = mountBenchmarks(index);
     const revealReview = mountScientificReview(index);
+    if (index.miaybe_capture) mountMiaybeCapture(index.miaybe_capture);
     const tabs = [...document.querySelectorAll(".explorer-tabs [role=tab]")];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
     const skip = document.querySelector(".skip");
@@ -13,7 +14,8 @@ function mountExplorerNavigation() {
         const fragment = location.hash.slice(1);
         const benchmark = fragment === "benchmark" || fragment.startsWith("benchmark-");
         const review = fragment === "scientific-review" || fragment.startsWith("review-");
-        const active = review ? 2 : Number(benchmark);
+        const capture = index.miaybe_capture && fragment === "miaybe-capture";
+        const active = capture ? 3 : review ? 2 : Number(benchmark);
         const focusWasInOtherPanel = panels.some((panel, index) => index !== active && panel.contains(document.activeElement));
         const focusWasOnOtherTab = tabs.some((tab, index) => index !== active && tab === document.activeElement);
         tabs.forEach((tab, index) => {
@@ -22,10 +24,10 @@ function mountExplorerNavigation() {
             tab.tabIndex = selected ? 0 : -1;
             panels[index].hidden = !selected;
         });
-        skip.href = review ? "#scientific-review" : benchmark ? "#benchmark" : "#browser";
-        skip.textContent = review ? message("review.skip") : benchmark ? message("shared.skip-benchmark") : message("shared.skip-questions");
+        skip.href = capture ? "#miaybe-capture" : review ? "#scientific-review" : benchmark ? "#benchmark" : "#browser";
+        skip.textContent = capture ? message("capture.skip") : review ? message("review.skip") : benchmark ? message("shared.skip-benchmark") : message("shared.skip-questions");
 
-        const record = review ? revealReview(fragment) : benchmark ? revealBenchmark?.(fragment) : revealQuestion(fragment.toUpperCase());
+        const record = capture ? null : review ? revealReview(fragment) : benchmark ? revealBenchmark?.(fragment) : revealQuestion(fragment.toUpperCase());
         const target = record ?? document.getElementById(fragment);
         if (!fragment) window.scrollTo(0, 0);
         else target?.scrollIntoView();

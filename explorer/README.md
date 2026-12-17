@@ -245,3 +245,90 @@ Pages project path and revision-pinned links.
 On GitHub Pages, open **Scientific Review** and click **Load catalog** to open the public SQ and SQI queue across all dispositions for the deployed commit. Select your decisions with **Submit for review**, then create the prefilled GitHub issue. An Action validates the decisions and posts the pull request link or validation feedback. See the [review workflow and repository setup](../docs/catalog-review.md#review-the-current-catalog-on-github-pages).
 
 Open **Media formulation and feeding studies** or use `#benchmark-media-feeding` to view development-block plots for factorial, dose, fixed-total mixture and matched-feed timing cohorts. The [study guide](../docs/media-feeding.md) describes the controls, fixture and confirmation boundary.
+
+## Offline MIAYBE capture
+
+This optional synthetic-only dashboard (#285) uses the existing standalone
+Explorer. It is not included in default or hosted review builds.
+
+```sh
+python scripts/generate_catalog_explorer.py --lexical-only --miaybe-capture --output /tmp/miaybe.html
+# Open /tmp/miaybe.html locally, choose MIAYBE capture.
+```
+
+- **Capture:** load the clearly illustrative SQI-0001 CSV (one vessel, registered
+  grid, made-up measurements), import a local ordinary CSV (128 KB, 200 records,
+  60 columns maximum), or manually enter measurements. Mapping to the six
+  baseline roles (observation, actual independent vessel, sample, assay, elapsed
+  time, value) is explicit. Enter **documented** reusable quantity, units, basis,
+  source identity/revision and clock context; don't apply shared declarations to
+  heterogeneous sources. A new source clears old context; source edits invalidate
+  the previous preview. Empty numeric values are missing, never zero.
+- **Harmonize:** inspect original mapped values and separate missing-measurement,
+  identity/linkage, and numeric/time gaps. The form reads the finalized
+  `review/miaybe-proposal/provisional-specification.json` definitions (including
+  their typed object/array/union/enum schemas, condition flags, entity grain and
+  final acceptance checks) and the pinned #271 reporting-interface schema and
+  common/pathway checks at build time. No second field registry. Review automatic
+  candidate occurrences by actual key; a shared vessel/clock is represented once,
+  not once per measurement. Conflicting shared claims remain unresolved.
+  Local route terms are drawn from the accepted SQI-0001 pilot binding; custom
+  terms retain original text and require qualification. Other roles can be
+  reviewed at their specified grain using a known target key. No record is
+  created for an unknown target identity. Conditional applicability and
+  unknown/unavailable/withheld/not-applicable are distinct. Manual known-value
+  entry is gated by evidence-backed review of all four nonmanual paths.
+- **Validate:** the client provides a bounded typed-value and assertion-state
+  preview, using the finalized role checks plus #271 rules. Actual evidence
+  references are not resolved or verified; user declarations are not proof of
+  semantic equivalence. Counts are draft information occurrences by pathway,
+  not independently validated facts or estimates of time savings. Unreviewed
+  roles and source context remain gaps; reporting cannot turn missing
+  measurements into data. Export the local JSON draft (no network, persistence
+  or execution).
+- **TERROIR / Scientific answer:** inspection of expected pilot target bindings
+  and the registered SQI-0001 estimand, deliberately **not executed**. Neither
+  canonical database rows nor scientific results are fabricated. The final
+  execution, actual row/query inspection and independent answer comparison are
+  assigned to #287, using #284/#286.
+
+### Capture-draft adapter boundary for #284/#287
+
+The browser export is `miaybe-capture-draft.json`, version
+`0.1.0-capture-draft`. It is an analyst-side UI envelope, **not** a validated
+backend execution request. It exposes the selected `sqi_id`, specification and
+interface versions and SHA-256 pins; `source` includes original headers and
+string cells (logical CSV record order), explicit column mapping, source
+artifact/revision and reusable context; `claims` use the existing #271 claim
+shape with final MIAYBE role keys, exact target grain, status, applicability,
+typed value, pathway, evidence and expected candidate disposition. The
+`reporting_preview` contains mapped original records and separate gap codes and
+claim dispositions. The `execution` slot is always null. No reference values or
+operator data are embedded.
+
+The stage component has explicit local capture, harmonize, validate, TERROIR and
+answer panels; #287 should translate the draft raw source/mapping and qualified
+claims into #284's allowlisted input, revalidate with the **actual** Python
+validator and render only its returned canonical preservation/evaluation evidence
+or abstention. Do not send the draft's client preview or its user-supplied
+evidence assertions as authoritative outcomes. The #284 interface was requested
+on that issue early; this UI envelope keeps the translation localized and is not
+a competing CDM/request contract. No deployment, user accounts, unrestricted
+uploads, real data, external term resolution or production ingestion.
+
+Tests:
+
+```sh
+python scripts/check_reporting_specification.py
+python scripts/generate_catalog_explorer.py --lexical-only --output /tmp/explorer.html
+node tests/miaybe_capture.cjs /tmp/miaybe.html
+node tests/miaybe_capture_browser.cjs /tmp/miaybe.html /tmp/explorer.html
+```
+
+The model test replays all 24 finalized illustrative disposition cases without
+bundling them into the UI, plus CSV, identity, missingness, custom terms, clock
+conflict and typed input negatives. The browser test runs with the existing
+Playwright dependency and checks the five-stage keyboard flow, CSV import, manual
+grid, conditionality, fallback gating, mobile width and download. Use
+`CHROMIUM_EXECUTABLE_PATH` only to test against an available local Chromium;
+CI uses the existing Playwright browser.
