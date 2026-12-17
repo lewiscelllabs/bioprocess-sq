@@ -19,7 +19,7 @@ from check_miaybe_interface import assess_claim
 
 
 class MiaybeCaptureTests(unittest.TestCase):
-    def test_projection_and_offline_only(self):
+    def test_projection_and_local_input_guard(self):
         data = build_capture(ROOT)
         spec, _, _, _ = load_provisional()
         self.assertEqual([x["id"] for x in data["elements"]], [x["id"] for x in spec["elements"]])
@@ -32,11 +32,9 @@ class MiaybeCaptureTests(unittest.TestCase):
         self.assertNotIn("evidence", data)
         self.assertNotIn("id=\"miaybe-tab\"", render({}))
         self.assertIn("id=\"miaybe-tab\"", render({"miaybe_capture": data}))
-        for settings in ({"hosted_review": True},):
-            with self.assertRaisesRegex(ValueError, "offline build"):
-                render({"miaybe_capture": data, **settings})
+        self.assertIn('id="miaybe-tab"', render({"miaybe_capture": data}, source_base="https://example.org/"))
         with self.assertRaisesRegex(ValueError, "offline build"):
-            render({"miaybe_capture": data}, source_base="https://example.org/")
+            render({"miaybe_capture": {**data, "reuse": {"local": {}}}}, source_base="https://example.org/")
 
     @unittest.skipUnless(shutil.which("node"), "Node is required for browser-model parity")
     def test_auto_claims_are_valid_claim_shapes_not_execution(self):

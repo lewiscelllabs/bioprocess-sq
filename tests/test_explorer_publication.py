@@ -91,7 +91,7 @@ class PublicationTests(unittest.TestCase):
 
             allowed = {"magnitude": 0.00001234, "units": "g/L"}
             with patch.object(generator, "ROOT", root), patch.object(prototype, "public_projection", wider):
-                for name, args in [("offline", []), ("index", ["--hosted-review"])]:
+                for name, args in [("offline", []), ("index", ["--hosted-review", "--no-miaybe-capture"])]:
                     html = site / (name + ".html")
                     with patch.object(sys, "argv", ["generate", *args, "--output", str(html),
                             "--write-semantic-index", str(site / (name + ".json"))]):

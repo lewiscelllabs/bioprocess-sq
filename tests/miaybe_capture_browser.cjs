@@ -94,7 +94,7 @@ const {pathToFileURL} = require("node:url");
         const forecast = compositions.locator(".composition-constituent").filter({hasText:"SQ-0129"});
         await forecast.locator(":scope > summary").click();
         assert(await forecast.getByText("Verified synthetic fixture pass", {exact:false}).first().isVisible());
-        assert(await forecast.getByText("No accepted MIAYBE-first result supplied", {exact:false}).isVisible());
+        assert(await forecast.getByText(/execution \/ answered/).isVisible());
         assert(await forecast.getByText("Reporting and satisfaction unknown", {exact:false}).first().isVisible());
         await page.setViewportSize({width:320,height:850});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));

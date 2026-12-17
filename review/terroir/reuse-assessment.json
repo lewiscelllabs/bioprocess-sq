@@ -1,0 +1,688 @@
+{
+  "accepted_commit": "8b98bfab110e31e664c00c290953e72defa4cb25",
+  "biological": [
+    {
+      "matched": true,
+      "sqi": "SQI-0001",
+      "status": "answered",
+      "view": "reference-complete"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0001",
+      "status": "answered",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0001",
+      "status": "answered",
+      "view": "stressed-core-measurements"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0002",
+      "status": "answered",
+      "view": "reference-complete"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0002",
+      "status": "answered",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0002",
+      "status": "answered",
+      "view": "stressed-core-measurements"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0003",
+      "status": "answered",
+      "view": "reference-complete"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0003",
+      "status": "answered",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0003",
+      "status": "answered",
+      "view": "stressed-core-measurements"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0017",
+      "status": "answered",
+      "view": "reference-complete"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0017",
+      "status": "answered",
+      "view": "delayed-core-metabolites"
+    },
+    {
+      "matched": true,
+      "sqi": "SQI-0017",
+      "status": "answered",
+      "view": "stressed-core-measurements"
+    }
+  ],
+  "controls": [
+    {
+      "control": "recoverable-dictionary",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 7,
+        "derived": 0,
+        "existing": 7,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0002"
+    },
+    {
+      "control": "missing-dictionary",
+      "gap_codes": [
+        "grain",
+        "group_mapping",
+        "origin",
+        "quantity_mapping",
+        "timing_mapping"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0002"
+    },
+    {
+      "control": "explicit-known-declarations",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 7,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 7
+      },
+      "sqi": "SQI-0002"
+    },
+    {
+      "control": "contradictory-quantity-mapping",
+      "gap_codes": [
+        "invalid-source"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0002"
+    },
+    {
+      "control": "missing-measurement",
+      "gap_codes": [
+        "missing-observation"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0002"
+    },
+    {
+      "control": "ambiguous-duplicate",
+      "gap_codes": [
+        "invalid-source",
+        "source-cardinality"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0002"
+    },
+    {
+      "control": "recoverable-dictionary",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 110,
+        "derived": 0,
+        "existing": 141,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "missing-dictionary",
+      "gap_codes": [
+        "grain",
+        "group_mapping",
+        "origin",
+        "quantity_mapping",
+        "timing_mapping"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "explicit-known-declarations",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 110,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 141
+      },
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "contradictory-quantity-mapping",
+      "gap_codes": [
+        "invalid-source"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "missing-measurement",
+      "gap_codes": [
+        "missing-observation"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "ambiguous-duplicate",
+      "gap_codes": [
+        "invalid-source",
+        "source-cardinality"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "recoverable-dictionary",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 6,
+        "derived": 0,
+        "existing": 8,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0017"
+    },
+    {
+      "control": "missing-dictionary",
+      "gap_codes": [
+        "grain",
+        "group_mapping",
+        "origin",
+        "quantity_mapping",
+        "timing_mapping"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0017"
+    },
+    {
+      "control": "explicit-known-declarations",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 6,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 8
+      },
+      "sqi": "SQI-0017"
+    },
+    {
+      "control": "contradictory-quantity-mapping",
+      "gap_codes": [
+        "invalid-source"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0017"
+    },
+    {
+      "control": "missing-measurement",
+      "gap_codes": [
+        "missing-observation"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0017"
+    },
+    {
+      "control": "ambiguous-duplicate",
+      "gap_codes": [
+        "invalid-source",
+        "source-cardinality"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0017"
+    },
+    {
+      "control": "recoverable-dictionary",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 90,
+        "derived": 0,
+        "existing": 61,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0011"
+    },
+    {
+      "control": "missing-dictionary",
+      "gap_codes": [
+        "grain",
+        "group_mapping",
+        "origin",
+        "quantity_mapping",
+        "timing_mapping"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0011"
+    },
+    {
+      "control": "explicit-known-declarations",
+      "gap_codes": [],
+      "outcome": "ready",
+      "pathways": {
+        "automatic": 90,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 61
+      },
+      "sqi": "SQI-0011"
+    },
+    {
+      "control": "contradictory-quantity-mapping",
+      "gap_codes": [
+        "invalid-source"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0011"
+    },
+    {
+      "control": "missing-measurement",
+      "gap_codes": [
+        "missing-observation"
+      ],
+      "outcome": "abstained",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0011"
+    },
+    {
+      "control": "ambiguous-duplicate",
+      "gap_codes": [
+        "invalid-source",
+        "source-cardinality"
+      ],
+      "outcome": "rejected",
+      "pathways": {
+        "automatic": 0,
+        "derived": 0,
+        "existing": 0,
+        "external": 0,
+        "manual": 0
+      },
+      "sqi": "SQI-0011"
+    },
+    {
+      "control": "unknown-predictor-release-before-cutoff",
+      "gap_codes": [
+        "prospective-eligibility"
+      ],
+      "outcome": "abstained",
+      "pathways": {},
+      "sqi": "SQI-0008"
+    },
+    {
+      "control": "unknown-predictor-release-before-cutoff",
+      "gap_codes": [
+        "prospective-eligibility"
+      ],
+      "outcome": "abstained",
+      "pathways": {},
+      "sqi": "SQI-0009"
+    },
+    {
+      "control": "unknown-predictor-release-before-cutoff",
+      "gap_codes": [
+        "prospective-eligibility"
+      ],
+      "outcome": "abstained",
+      "pathways": {},
+      "sqi": "SQI-0013"
+    }
+  ],
+  "gap_sqi_counts": {
+    "clone-id": 3,
+    "culture-mode": 7,
+    "material-lot-id": 1,
+    "measurement-unit": 6,
+    "method-id": 1,
+    "recipe-id": 1
+  },
+  "pathway_occurrences": {
+    "automatic": 897,
+    "derived": 6,
+    "existing": 740,
+    "external": 0,
+    "manual": 0
+  },
+  "per_role": {
+    "MIAYBE-P001": {
+      "automatic": 212,
+      "candidate-satisfied": 223,
+      "existing": 11
+    },
+    "MIAYBE-P002": {
+      "candidate-satisfied": 555,
+      "existing": 555,
+      "unresolved-value": 41
+    },
+    "MIAYBE-P003": {
+      "automatic": 574,
+      "candidate-satisfied": 580,
+      "derived": 6
+    },
+    "MIAYBE-P004": {
+      "candidate-satisfied": 24,
+      "existing": 24
+    },
+    "MIAYBE-P005": {
+      "automatic": 111,
+      "candidate-satisfied": 111,
+      "not-applicable": 1
+    },
+    "MIAYBE-P006": {
+      "not-applicable": 6
+    },
+    "MIAYBE-P007": {
+      "candidate-satisfied": 150,
+      "existing": 150,
+      "not-applicable": 6
+    },
+    "MIAYBE-P008": {
+      "not-applicable": 1
+    }
+  },
+  "pins": {
+    "review/miaybe-proposal/assessment.json": "410e278f392bdb13141a3b0f9569efd14c488cf3a6cb6e5115705469a8b3025b",
+    "review/miaybe-proposal/methodology-assessment.json": "57782cbdc041d24e6afce2c7716cc0d615992ef0d71fddb41ba6fd19f62c6b34",
+    "review/terroir/miaybe-portfolio-evidence.json": "872b986d9ba838eeab7cddd5fc28dd1a715e02fbefe528565e68a72bc6ce9a88",
+    "synthetic/miaybe-demo/source-mappings.json": "9ffeb4990d4c5756a553e65488d1083261217a357c2232b7e7dd7f05243b0f10"
+  },
+  "portfolios": [
+    {
+      "burden": 0,
+      "matched_with_observed_used_roles_contained": 0,
+      "portfolio": "assumed baseline alone",
+      "projected_and_matched": 0,
+      "projection": {
+        "all_catalog_sq": 5,
+        "all_eligible_sq": 5,
+        "any_sq": 5,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 5,
+        "weighted_fractional": 0.022624434389140274
+      },
+      "role_count": 0
+    },
+    {
+      "burden": 6,
+      "matched_with_observed_used_roles_contained": 11,
+      "portfolio": "five-role shortlist",
+      "projected_and_matched": 10,
+      "projection": {
+        "all_catalog_sq": 116,
+        "all_eligible_sq": 116,
+        "any_sq": 138,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 150,
+        "weighted_fractional": 0.5720211161387633
+      },
+      "role_count": 5
+    },
+    {
+      "burden": 8,
+      "matched_with_observed_used_roles_contained": 11,
+      "portfolio": "#98 uniform 6-role portfolio",
+      "projected_and_matched": 10,
+      "projection": {
+        "all_catalog_sq": 136,
+        "all_eligible_sq": 136,
+        "any_sq": 151,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 180,
+        "weighted_fractional": 0.6496983408748115
+      },
+      "role_count": 6
+    },
+    {
+      "burden": 9,
+      "matched_with_observed_used_roles_contained": 14,
+      "portfolio": "#98 uniform 7-role portfolio",
+      "projected_and_matched": 13,
+      "projection": {
+        "all_catalog_sq": 158,
+        "all_eligible_sq": 158,
+        "any_sq": 173,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 214,
+        "weighted_fractional": 0.7492458521870288
+      },
+      "role_count": 7
+    },
+    {
+      "burden": 11,
+      "matched_with_observed_used_roles_contained": 14,
+      "portfolio": "#98 uniform 8-role portfolio",
+      "projected_and_matched": 13,
+      "projection": {
+        "all_catalog_sq": 173,
+        "all_eligible_sq": 173,
+        "any_sq": 182,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 231,
+        "weighted_fractional": 0.803921568627451
+      },
+      "role_count": 8
+    },
+    {
+      "burden": 13,
+      "matched_with_observed_used_roles_contained": 14,
+      "portfolio": "#98 uniform 9-role portfolio",
+      "projected_and_matched": 14,
+      "projection": {
+        "all_catalog_sq": 188,
+        "all_eligible_sq": 188,
+        "any_sq": 191,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 246,
+        "weighted_fractional": 0.8574660633484164
+      },
+      "role_count": 9
+    },
+    {
+      "burden": 15,
+      "matched_with_observed_used_roles_contained": 14,
+      "portfolio": "#98 uniform 10-role portfolio",
+      "projected_and_matched": 14,
+      "projection": {
+        "all_catalog_sq": 202,
+        "all_eligible_sq": 202,
+        "any_sq": 205,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 262,
+        "weighted_fractional": 0.9208144796380091
+      },
+      "role_count": 10
+    },
+    {
+      "burden": 16,
+      "matched_with_observed_used_roles_contained": 14,
+      "portfolio": "all defined roles",
+      "projected_and_matched": 14,
+      "projection": {
+        "all_catalog_sq": 205,
+        "all_eligible_sq": 205,
+        "any_sq": 208,
+        "eligible_sq": 221,
+        "eligible_sqi": 286,
+        "sqis": 266,
+        "weighted_fractional": 0.9343891402714933
+      },
+      "role_count": 11
+    }
+  ],
+  "structural_roles": {
+    "dispositions": {
+      "core-structure": 23,
+      "deferred": 16,
+      "partial-structure": 27
+    },
+    "feedback_occurrences": 35,
+    "local_mapped_classes": 37,
+    "role_count": 66,
+    "scoped_preservation": {
+      "scoped-evidence-only": 24,
+      "untested": 42
+    },
+    "traversal_comparisons": 21,
+    "unresolved_external_terms_per_snapshot": 8
+  },
+  "summary": {
+    "abstained": 11,
+    "attempted": 25,
+    "attempted_sq": 25,
+    "biological_matched": 12,
+    "biological_pairs": 12,
+    "matched": 14,
+    "matched_all_sq": 9,
+    "matched_any_sq": 14,
+    "sq": 221,
+    "sqi": 286,
+    "untested": 261
+  },
+  "version": "0.1.0"
+}
