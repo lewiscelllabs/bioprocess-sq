@@ -1,0 +1,1211 @@
+{
+  "version": "1.0.0-provisional",
+  "status": "provisional-v1-reference-server-design-ready",
+  "scope": "Question-driven provisional reporting specification for bounded V1 synthetic evidence; no certification, official standard, external deployment, or universal minimum.",
+  "source_pins": {
+    "review/miaybe-proposal/specification.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/specification.json",
+      "sha256": "ad9d5756d24e8351aa55dc9c4be2db0be6a417b01bff764b8811fdefdba2ce7f"
+    },
+    "review/miaybe-proposal/specification.schema.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/specification.schema.json",
+      "sha256": "c9189b44ab9a28ff0be319de99a9f2e538df213a8802c19877d23b0857cb2ead"
+    },
+    "review/miaybe-proposal/semantic-profile.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/semantic-profile.json",
+      "sha256": "ca490d8066708b5344f65e8691ca81c1b28cab6e06e02d5c6df49dd30a44ebde"
+    },
+    "review/miaybe-proposal/reporting-interface.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/reporting-interface.json",
+      "sha256": "b12a7a244ad2c3956eb8ed3a912d55d14ee0e5dafddd26e12a9eb541e776394f"
+    },
+    "review/miaybe-proposal/reporting-interface.schema.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/reporting-interface.schema.json",
+      "sha256": "053d54595bf97c5542c7bd405f493e0d8fd7d6d6d50837b5a909e8508000fb28"
+    },
+    "review/miaybe-proposal/legacy-review.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/legacy-review.json",
+      "sha256": "b720f4cc302dc1546e99d7992113393aeb7ba32bef6fc6ce773cf34f92570d29"
+    },
+    "review/miaybe-proposal/assessment.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/assessment.json",
+      "sha256": "410e278f392bdb13141a3b0f9569efd14c488cf3a6cb6e5115705469a8b3025b"
+    },
+    "review/miaybe-proposal/methodology-assessment.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/miaybe-proposal/methodology-assessment.json",
+      "sha256": "57782cbdc041d24e6afce2c7716cc0d615992ef0d71fddb41ba6fd19f62c6b34"
+    },
+    "review/terroir/core-contract.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/terroir/core-contract.json",
+      "sha256": "d4b7b078eb0a18dab2bc401c918fa424015642457cc3d96bbac3713d48e31991"
+    },
+    "review/terroir/semantic-mapping.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/terroir/semantic-mapping.json",
+      "sha256": "72f670e7317643e342820223cbbb6b2894ae1923dfad7f69b069d4c278820807"
+    },
+    "review/terroir/integrated-feedback.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/terroir/integrated-feedback.json",
+      "sha256": "06e7d1eff5ca1e5805a0c86beed93e21968e901513510051e6add85bdbb9b4cf"
+    },
+    "review/terroir/integrated-results.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/terroir/integrated-results.json",
+      "sha256": "2ee77b02b1dcdb2f6faff9043076ac0032d5900d3efa48f0a3a3d641cc0f398c"
+    },
+    "review/terroir/final-assessment.json": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "review/terroir/final-assessment.json",
+      "sha256": "a5da1f84de3b570c6b539b252e7ae7e2495ab1195ffd644f8acf9efc7971668c"
+    },
+    "docs/terroir-final-assessment.md": {
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "path": "docs/terroir-final-assessment.md",
+      "sha256": "b1cbb5cd246570f01577a3fe9bd07198f439ed0f17f5de7c08e8a17832d49cd7"
+    },
+    "review/terroir/corpus-binding.json": {
+      "path": "review/terroir/corpus-binding.json",
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "sha256": "b867429c87131c7f0a6988a75315a01d3e9dcd9144db3bc6760007c1cab2c8b0"
+    },
+    "review/terroir/analytical-bindings.yaml": {
+      "path": "review/terroir/analytical-bindings.yaml",
+      "commit": "0da8dccb66098724014f8b0345c24ec0b95a33ed",
+      "sha256": "21a4d375b382cbc3df8d808ee253e5b79dd3a102309323bcfd1e85f4c72843fb"
+    }
+  },
+  "historical_contract": {
+    "specification": "review/miaybe-proposal/specification.json",
+    "semantic_profile": "review/miaybe-proposal/semantic-profile.json",
+    "reporting_interface": "review/miaybe-proposal/reporting-interface.json",
+    "reason": "Keep accepted #269/#271 files byte-identical for concurrent historical P0/P4 reproduction. This complete resolved definition set supersedes their recommendation for subsequent reference-server design, not the frozen evidence or underlying independent registry."
+  },
+  "policy": {
+    "primary_weighting": "uniform-canonical-SQ",
+    "stakeholder_sensitivity": "frozen #97/#98 and methodology assessment; no rescoring or recalculation",
+    "universal_mandatory_roles": [],
+    "mandatory_manual_roles": [],
+    "new_experimental_measurements_required_for_v1": false,
+    "additional_human_adjudication_required_for_v1_closeout": false,
+    "official_standard": false,
+    "applicability": "Retain original condition flags and grain; qualify only applicable effective information occurrences. Unknown applicability and unresolved value/evidence are gaps; not applicable earns no credit. Baseline requirements remain route dependent.",
+    "acquisition": "OR across qualified information-acquisition paths, AND across common, role and pathway evidence checks. Use the pinned #271 interface with final role checks substituted. Keep independent scientific alternatives and their dependencies unchanged. Supported illustrative declarations are not verified actual evidence.",
+    "manual": "No manual necessity or empirical burden reduction established. Use qualified existing/automatic/derived/external first; manual known facts only after alternatives reviewed and none qualifies. No fabricated or required new measurements to improve coverage.",
+    "value_and_availability": "Retain independent value and exact-version release status; unknown release preserves eligible retrospective value; prospective selection requires actual acquisition and release by declared cutoff with aligned clocks, never inferred. Reporting a late release can be correct without prospective eligibility.",
+    "evidence_gates": "Candidate acquisition satisfaction is not a verified scientific route. Only SQI-0001/reference-complete is demonstrated through the CDM. Human qualification flags in prior evidence are historical/advisory, not a new V1 closeout prerequisite. Real-data validation and official release/governance remain separate.",
+    "legacy": "Retain limited downstream legacy comparison as pinned; no legacy field dictates independent role selection; deferred extensions remain unresolved."
+  },
+  "elements": [
+    {
+      "id": "MIAYBE-P001",
+      "role": "unit-id",
+      "label": "Experimental unit identifier",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "experimental-unit",
+      "required_when": {
+        "always": true
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Stable study-namespaced identity of the independent physical or assigned unit, with resolvable observation/sample/assay and applicable aliquot lineage; identity is not inferred from a row or sample key.",
+      "scientific_rationale": "Join repeated observations and comparisons at the correct independence level; avoid pseudoreplication.",
+      "units_or_vocabulary": "Study namespace + opaque identifier",
+      "cardinality": "1 per experimental unit; observation linkage resolves to this unit",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import a persistent run/vessel/well key from ELN/LIMS if it denotes the actual experimental unit.",
+        "existing": "Reuse a documented dataset key with uniqueness and referential integrity.",
+        "derived": "Construct a deterministic surrogate from a validated one-to-one compound key; never infer independence from a row number.",
+        "manual": "Assign a stable study key and identify the unit of analysis when no persistent key exists."
+      },
+      "provenance_expectations": "Preserve original unit, sample, assay and observation-version keys and joins; where aliquot is applicable, keep source linkage even if the CDM lacks a first-class aliquot entity. Actual independent grain must be declared.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P001",
+        "logical_entity": "experimental-unit"
+      },
+      "acceptance_checks": {
+        "unit_identity": "Unique stable study/unit key and documented independence grain; validate any surrogate from a one-to-one compound key, not row index.",
+        "observation_lineage": "Validate actual unit identity and observation/sample/assay linkage at the indicated grain, preserve applicable aliquot identifiers/path. Do not claim first-class aliquot-grain adequacy or independent experimental units from row count."
+      },
+      "external_link_condition": "Link to a versioned unit registry only with study scope and actual experimental-unit join.",
+      "v1_assessment": {
+        "decision": "Retain shortlist; qualify actual physical or assigned experimental-unit grain and preserve sample/assay/observation and aliquot lineage.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          0,
+          11
+        ],
+        "role_preservation_occurrence_indexes": [
+          0,
+          11
+        ],
+        "biological_evidence": "route-component-supported",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "12 source-declared vessels and 72 links preserved for SQI-0001; A2 supports grouped holdout only. Aliquot source lineage preserved; no separate aliquot relation or demonstrated arbitrary grain."
+      }
+    },
+    {
+      "id": "MIAYBE-P002",
+      "role": "measurement-unit",
+      "label": "Measurement unit and basis",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "numeric_observation"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Quantity/analyte, native unit and explicit normalization basis of the numerical result. Explicit dimensionless quantity/basis only when known; unknown or absent unit is not dimensionless.",
+      "scientific_rationale": "Arithmetic and contrasts require commensurate quantities; a unit label alone does not establish assay compatibility.",
+      "units_or_vocabulary": "Quantity-compatible UCUM where expressible, otherwise documented local code and basis; e.g. g/L, cells/mL, 1",
+      "cardinality": "1 effective value per numeric observation; can inherit from stable column/assay metadata",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "enum": [
+              "UCUM",
+              "local"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "system",
+          "code",
+          "quantity_kind",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Capture validated instrument export units with quantity identity.",
+        "existing": "Reuse dataset column dictionary, assay definition or file metadata if it unambiguously applies to each observation.",
+        "derived": "Convert units only from known original quantity/basis with documented conversion, preserving original; no mass/molar conversion without molecular basis.",
+        "manual": "Resolve a missing/ambiguous unit or normalization basis; do not guess from magnitude."
+      },
+      "provenance_expectations": "Keep native unit lexeme, source quantity/analyte/basis and original value, exact conversion and version. SQI-0001 demonstrates cell/L to 10^6 cells/mL with multiplier 1e-9; not a universal conversion or assay equivalence.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P002",
+        "logical_entity": "observation"
+      },
+      "acceptance_checks": {
+        "quantity_basis": "Explicit quantity/analyte/basis and original unit; conversion compatible, source values/version retained; no mass/molar or viable/total guess.",
+        "native_unit_and_scale": "Confirm native unit and quantity/basis; reject an absent/unknown unit defaulted to dimensionless or an incompatible conversion. Validate scale and source vocabulary in context; do not infer viability complement across denominators."
+      },
+      "external_link_condition": "Versioned assay/column dictionary linked to each observation; confirm exact quantity/basis, not a label match.",
+      "v1_assessment": {
+        "decision": "Retain shortlist; require semantic quantity/basis and original native unit before qualified conversion. Missing unit is not dimensionless.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          3,
+          12
+        ],
+        "role_preservation_occurrence_indexes": [
+          3,
+          12
+        ],
+        "biological_evidence": "route-component-supported",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "derived",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "Native cell/L with declared viable cells per liquid volume and exact conversion demonstrated for P2; A7 same-denominator complement is stipulated fixture evidence only."
+      }
+    },
+    {
+      "id": "MIAYBE-P003",
+      "role": "sample-time",
+      "label": "Sampling or event time",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "timed_observation"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Actual sampling/collection or observation event time with its role explicitly identified. Nominal schedule, actual collection, assay acquisition and result availability are distinct; unreported acquisition remains unresolved rather than copied.",
+      "scientific_rationale": "Temporal alignment and rates require actual observation time, not merely order or result-release time.",
+      "units_or_vocabulary": "ISO 8601 date-time with explicit UTC offset, or elapsed s/min/h/d relative to an identified clock",
+      "cardinality": "1 per timed observation/event; shared collection times may be referenced",
+      "value_schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "timestamp"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "elapsed": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "s",
+                  "min",
+                  "h",
+                  "d"
+                ]
+              },
+              "clock_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "elapsed",
+              "unit",
+              "clock_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "acquisition_paths": {
+        "automatic": "Read sample/event timestamp from a synchronized acquisition log.",
+        "existing": "Reuse an actual timestamp or actual elapsed sampling time from the data.",
+        "derived": "Calculate elapsed time from recorded acquisition time and known origin on a compatible clock, not from nominal schedule unless confirmed actual.",
+        "manual": "Record or resolve actual collection/event time if known; otherwise mark unavailable."
+      },
+      "provenance_expectations": "Preserve actual collection source, clock and original unit/time. Separate actual assay acquisition when available and scientifically needed; no copy from sampling, schedule or release.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P003",
+        "logical_entity": "observation"
+      },
+      "acceptance_checks": {
+        "actual_sampling": "Actual event/collection time with relevant declared clock, never nominal schedule unless confirmed actual; elapsed derivation uses compatible anchor.",
+        "actual_time_kind": "Identify the actual event and clock represented; when an analysis requires a separate assay acquisition, establish it independently or record an unresolved gap. Never promote local day or nominal schedule to physical collection/acquisition."
+      },
+      "external_link_condition": "Versioned acquisition log linked to exact sample/event with time basis.",
+      "v1_assessment": {
+        "decision": "Retain shortlist; distinguish actual collection/event from scheduled time, assay acquisition and result release.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          4,
+          13
+        ],
+        "role_preservation_occurrence_indexes": [
+          4,
+          13
+        ],
+        "biological_evidence": "route-component-supported",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "derived",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "Six actual collection times per vessel and deterministic normalization demonstrated in SQI-0001; separate assay acquisition unreported; A1 local day lacks physical sample/event identification."
+      }
+    },
+    {
+      "id": "MIAYBE-P004",
+      "role": "time-origin",
+      "label": "Time origin / reference clock",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "clock",
+      "required_when": {
+        "always": true
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "The actual reference event and study/experimental-unit scope of a relative or aligned clock. Preserve original origin and qualified elapsed conversion; no invented absolute anchor or alignment between different clocks.",
+      "scientific_rationale": "Elapsed time is not comparable unless the starting event and scope are known; distinct origins cannot be silently aligned.",
+      "units_or_vocabulary": "Clock ID, origin event, study or experimental-unit scope; optional absolute timestamp with offset",
+      "cardinality": "1 per applicable clock; observations reference shared or unit-specific origin; multiple clocks permitted",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "clock_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "study",
+              "experimental-unit"
+            ]
+          },
+          "unit_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "clock_id",
+          "event",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Capture actual inoculation/start event from the process controller when it is the declared origin.",
+        "existing": "Reuse a documented clock convention plus unit-level anchor if needed.",
+        "derived": "Use a verified event timestamp and explicit clock transform; a documented relative-only origin needs no invented absolute timestamp.",
+        "manual": "Define the event and scope once, resolving any unit-specific anchors that cannot be read."
+      },
+      "provenance_expectations": "Retain declared origin and scope, raw clocks and any qualified alignment transform/version/source; inoculation-relative unit clock supported in this pilot only.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P004",
+        "logical_entity": "clock"
+      },
+      "acceptance_checks": {
+        "origin_scope": "Actual declared origin event and study/unit scope; verified relative-only origin acceptable, no fabricated absolute anchor or cross-clock alignment.",
+        "clock_alignment_qualification": "Check origin/scope and exact elapsed transform; when different clocks must be compared require explicit alignment evidence, otherwise mark unresolved. Do not promote local day index to a physical event."
+      },
+      "external_link_condition": "Versioned process event/clock definition linked to the relevant scope.",
+      "v1_assessment": {
+        "decision": "Retain shortlist at applicable clock grain; declared relative origin is adequate when known; explicit clock alignment only with evidence.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          5,
+          14
+        ],
+        "role_preservation_occurrence_indexes": [
+          5,
+          14
+        ],
+        "biological_evidence": "route-component-supported",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "Inoculation-relative P2 origin with no fabricated absolute anchor; A1/A4/A6 local day not evidence of actual origin event."
+      }
+    },
+    {
+      "id": "MIAYBE-P005",
+      "role": "comparison-group",
+      "label": "Comparison-group membership",
+      "tier": "shortlist",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "experimental-unit",
+      "required_when": {
+        "flag": "comparison_design"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Conditional membership of an independent unit in an explicitly identified contrast, with factor/level and assigned or observed basis. Distinguish design assignment from actual delivered exposure, adjustment/block/covariate context and prediction split.",
+      "scientific_rationale": "Condition-specific comparisons require correct group membership; assignment labels alone do not prove causality. Assignment is not evidence of actual delivered exposure.",
+      "units_or_vocabulary": "Study-specific contrast and group vocabulary; assigned or observed basis",
+      "cardinality": "1..n membership records per unit participating in declared contrast(s); one group per contrast unless time-varying design is separately represented",
+      "value_schema": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "comparison_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "enum": [
+                "assigned",
+                "observed"
+              ]
+            }
+          },
+          "required": [
+            "comparison_id",
+            "group",
+            "basis"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "acquisition_paths": {
+        "automatic": "Import actual treatment/assignment records keyed to independent units.",
+        "existing": "Reuse design or cohort table with verified per-unit membership.",
+        "derived": "Derive group from a documented deterministic assignment rule and observed inputs; no proxy from endpoints.",
+        "manual": "Enter documented membership when no reliable assignment link exists; never infer from outcome."
+      },
+      "provenance_expectations": "Link actual design and execution records, unit, contrast/factor/level and assigned/observed basis; aggregate assignment does not establish individual membership, exposure, or causal identification.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P005",
+        "logical_entity": "comparison-design"
+      },
+      "acceptance_checks": {
+        "contrast_definition": "Contrast membership, factor identity/level and assigned vs observed basis bound to independent unit; no endpoint-derived assignment or assignment-as-delivery claim.",
+        "design_exposure_qualification": "Verify actual independent unit-level membership and design evidence when required; aggregate cells or split membership cannot substitute for delivered intervention. Where actual exposure/block/covariate is needed, require qualified separate evidence rather than inferring it."
+      },
+      "external_link_condition": "Versioned actual design/assignment table linked to unit and contrast; not causal identification.",
+      "v1_assessment": {
+        "decision": "Retain conditional shortlist; actual design/exposure and unit roles must be proven when required by the route. A prediction partition is not treatment.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          9
+        ],
+        "role_preservation_occurrence_indexes": [
+          9,
+          16
+        ],
+        "biological_evidence": "not-demonstrated",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "A3 aggregate design distinctions support a local contrast; A2 family split is group-disjoint prediction, not treatment. No delivered per-unit intervention demonstrated."
+      }
+    },
+    {
+      "id": "MIAYBE-P006",
+      "role": "method-id",
+      "label": "Measurement method identity and revision",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "method_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Resolvable actual procedure identifier and revision at the applicable assay/observation grain. Preserve a local method label and declaration revision as source evidence but do not promote them to the actual procedure/SOP or certification.",
+      "scientific_rationale": "Assay comparability, calibration and method-specific biases can affect interpretation or alternate routes. Same method ID does not establish independent source/calibration lineage; retain that evidence for qualified routes.",
+      "units_or_vocabulary": "Method namespace, identifier and revision",
+      "cardinality": "1 per relevant observation; reference a shared method definition",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import validated assay protocol version from LIMS/instrument metadata.",
+        "existing": "Reuse methods section or protocol accession with observation linkage.",
+        "derived": "Resolve from an unambiguous method/version mapping; generic assay category alone is not enough.",
+        "manual": "Reference or describe the actual procedure version if not captured."
+      },
+      "provenance_expectations": "Link actual procedure/revision and its use; when scientifically required, retain qualification/calibration and independent measurement lineage. Local label/revision alone remains unresolved.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P006",
+        "logical_entity": "method"
+      },
+      "acceptance_checks": {
+        "method_revision": "Resolvable exact procedure revision applied to observation; method label alone is not comparability, calibration or independence.",
+        "actual_method_qualification": "Establish actual procedure revision with use linkage; if required by the scientific route, establish calibration, qualification and independent lineage separately. Reject treating a source-local label or shared assay as certification."
+      },
+      "external_link_condition": "Version-specific protocol accession with evidence of actual use; preserve qualification separately.",
+      "v1_assessment": {
+        "decision": "Retain conditional extension; local method label/declaration revision is not a qualified actual procedure or independent calibration.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          8,
+          15
+        ],
+        "role_preservation_occurrence_indexes": [
+          8,
+          15
+        ],
+        "biological_evidence": "preserved-only",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "P2 local method label preserved, actual SOP/revision unresolved; A5 distinguishes copied/shared calibration from independent signal only within fixture assumptions."
+      }
+    },
+    {
+      "id": "MIAYBE-P007",
+      "role": "release-time",
+      "label": "Information availability time",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "observation",
+      "required_when": {
+        "flag": "prospective_use"
+      },
+      "information_requiredness": "Required for prospective use only; unresolved release or clock alignment excludes prospective use, not otherwise eligible retrospective use.",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Established time the exact result version became available to the intended analyst/decision maker, separately from actual collection/acquisition and observed value status. Unknown release preserves otherwise eligible retrospective use and bars prospective selection pending actual availability/alignment.",
+      "scientific_rationale": "Prevents leakage in forecasting and other prospective analyses; sample collection is not the same as information release.",
+      "units_or_vocabulary": "ISO 8601 date-time with offset, or elapsed s/min/h/d on identified clock",
+      "cardinality": "1 per observation version used in a prospective decision; updates require distinct version/time",
+      "value_schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "timestamp"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "elapsed": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "s",
+                  "min",
+                  "h",
+                  "d"
+                ]
+              },
+              "clock_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "elapsed",
+              "unit",
+              "clock_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "acquisition_paths": {
+        "automatic": "Capture result publication or LIMS approval time for the exact version.",
+        "existing": "Reuse audited result availability log or archive snapshot.",
+        "derived": "Derive from collection time only if an independently documented turnaround/availability record establishes availability; nominal delay not sufficient.",
+        "manual": "Record known release evidence only when no reliable source or derivation exists; otherwise retain unknown/unavailable/withheld status. Never invent a timestamp."
+      },
+      "provenance_expectations": "Preserve native availability state/time/source, exact result version and relevant acquisition/clock alignment. No nominal turnaround or timestamp imputation; check acquisition and release against inclusive decision cutoff for prospective use.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P007",
+        "logical_entity": "observation"
+      },
+      "acceptance_checks": {
+        "exact_version_availability": "Actual availability time of exact result version to intended analyst on declared clock; preserve independent observation status. No nominal turnaround inference; clock alignment and cutoff tested separately for prospective eligibility.",
+        "prospective_clock_context": "Establish exact-version availability and required acquisition/decision clock linkage for prospective use; unresolved availability or alignment never qualifies a predictor. A later known release can satisfy reporting but not eligibility at an earlier cutoff."
+      },
+      "external_link_condition": "Auditable, versioned availability log or archived result linked to exact result version and analyst access.",
+      "v1_assessment": {
+        "decision": "Retain prospective conditional extension; adopt #269 separation of observation validity and exact-version availability.",
+        "structural_disposition": "core-structure",
+        "scope_status": "scoped-evidence-only",
+        "direct_feedback_occurrence_indexes": [
+          7,
+          10
+        ],
+        "role_preservation_occurrence_indexes": [
+          7,
+          10
+        ],
+        "biological_evidence": "preserved-only",
+        "observed_acquisition_pathways": [
+          "automatic",
+          "derived",
+          "existing"
+        ],
+        "manual_necessity_demonstrated": false,
+        "limitation": "P2 source release retained, separate acquisition absent and retrospective only. A4 passes timely and rejects delayed, unknown and hidden-target predictors; no prospective biological evidence."
+      }
+    },
+    {
+      "id": "MIAYBE-P008",
+      "role": "clone-id",
+      "label": "Clone identity",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "experimental-unit",
+      "required_when": {
+        "flag": "clone_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Stable clone identifier linked to the biological material in the independent unit.",
+      "scientific_rationale": "Clone-specific variation or clone-controlled comparisons require stable biological identity, not just host species or nominal cell line.",
+      "units_or_vocabulary": "Clone namespace + identifier",
+      "cardinality": "1 per relevant unit for single-clone culture; mixtures need further composition information",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import cell-bank/LIMS clone accession at inoculation.",
+        "existing": "Reuse lineage/clone registry or validated study-to-clone key.",
+        "derived": "Resolve one-to-one accession alias from versioned cross-reference; do not infer clone from host lineage.",
+        "manual": "Enter known clone reference only if absent; unresolved identity remains unknown."
+      },
+      "provenance_expectations": "Cell bank or lineage record; relation to unit and inoculum/time; distinct from unit ID.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P008",
+        "logical_entity": "experimental-unit"
+      },
+      "acceptance_checks": {
+        "clone_lineage": "Identity of actual clone at inoculation/use; verified lineage or one-to-one alias; host species or generic cell line not enough.",
+        "actual_clone_use": "Validate actual inoculation/use and versioned lineage, not a host or cell-line label. This is a proposed condition, not a tested pilot result."
+      },
+      "external_link_condition": "Versioned cell-bank/lineage registry with actual unit/use linkage.",
+      "v1_assessment": {
+        "decision": "Retain conditional extension unchanged in meaning; entirely untested, not established unsupported or unnecessary.",
+        "structural_disposition": "deferred",
+        "scope_status": "untested",
+        "direct_feedback_occurrence_indexes": [
+          30
+        ],
+        "role_preservation_occurrence_indexes": [],
+        "biological_evidence": "not-demonstrated",
+        "observed_acquisition_pathways": [],
+        "manual_necessity_demonstrated": false,
+        "limitation": "No applicable executed route for clone identity; no demonstrated obligation or exclusion."
+      }
+    },
+    {
+      "id": "MIAYBE-P009",
+      "role": "recipe-id",
+      "label": "Recipe and formulation revision",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "material-use",
+      "required_when": {
+        "flag": "formulation_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Identity and revision of the recipe actually prepared or used, linked to its use in a unit/phase.",
+      "scientific_rationale": "Formulation comparisons need the recipe version; recipe identity alone does not prove composition or actual delivery.",
+      "units_or_vocabulary": "Formulation namespace, identifier and revision",
+      "cardinality": "1 per relevant recipe-use event; separate uses or version changes are separate records",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import versioned recipe/preparation key from inventory/ELN.",
+        "existing": "Reuse a recipe accession plus version from formulation or preparation table.",
+        "derived": "Resolve an exact version from validated composition and preparation provenance; mere product label is insufficient.",
+        "manual": "Record the known recipe version and use linkage when no existing key resolves it."
+      },
+      "provenance_expectations": "Recipe revision and preparation/use record; composition may be separately needed and is not mandated here.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P009",
+        "logical_entity": "material-use"
+      },
+      "acceptance_checks": {
+        "recipe_revision": "Exact recipe/preparation revision actually used; preserve use event and version; recipe identity does not prove composition or delivered exposure.",
+        "actual_recipe_use": "Validate actual preparation/version and use in the relevant unit/phase; external recipe label alone does not establish actual composition or delivery."
+      },
+      "external_link_condition": "Versioned recipe/preparation record with actual use; link composition only if needed and scope/version established.",
+      "v1_assessment": {
+        "decision": "Retain conditional extension unchanged in meaning; entirely untested, not established unsupported or unnecessary.",
+        "structural_disposition": "deferred",
+        "scope_status": "untested",
+        "direct_feedback_occurrence_indexes": [
+          31
+        ],
+        "role_preservation_occurrence_indexes": [],
+        "biological_evidence": "not-demonstrated",
+        "observed_acquisition_pathways": [],
+        "manual_necessity_demonstrated": false,
+        "limitation": "No applicable executed recipe route; no verified composition, actual exposure or external reference."
+      }
+    },
+    {
+      "id": "MIAYBE-P010",
+      "role": "material-lot-id",
+      "label": "Material lot identity",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "material-use",
+      "required_when": {
+        "flag": "lot_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Identity of the actual supplied or prepared material lot used in a unit/phase.",
+      "scientific_rationale": "Lot effects and root-cause comparisons need a trace from material use to the actual lot, not just supplier/product.",
+      "units_or_vocabulary": "Material namespace + lot identifier",
+      "cardinality": "1 per relevant material-lot use; multiple lots have separate records",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "namespace",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import barcode/inventory dispensing trace keyed to material-use event.",
+        "existing": "Reuse certificate or batch record with actual use linkage.",
+        "derived": "Resolve uniquely from matched preparation/dispensing trace; do not infer lot from vendor or date alone.",
+        "manual": "Record existing lot code where trace is missing but known; otherwise flag unknown."
+      },
+      "provenance_expectations": "Inventory or preparation/dispensing record, actual use and unit context; retain material distinction.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P010",
+        "logical_entity": "material-use"
+      },
+      "acceptance_checks": {
+        "lot_use": "Actual material and lot identity at use event, unique preparation/dispense link; vendor/date alone not enough.",
+        "actual_lot_use": "Validate actual material/lot identity at the use event; a certificate or batch label without dispensing/use linkage cannot qualify."
+      },
+      "external_link_condition": "Versioned batch record/certificate scoped to actual material and lot used, not merely supplier.",
+      "v1_assessment": {
+        "decision": "Retain conditional extension unchanged in meaning; entirely untested, not established unsupported or unnecessary.",
+        "structural_disposition": "deferred",
+        "scope_status": "untested",
+        "direct_feedback_occurrence_indexes": [
+          32
+        ],
+        "role_preservation_occurrence_indexes": [],
+        "biological_evidence": "not-demonstrated",
+        "observed_acquisition_pathways": [],
+        "manual_necessity_demonstrated": false,
+        "limitation": "No applicable executed lot route; external certificate linkage not exercised."
+      }
+    },
+    {
+      "id": "MIAYBE-P011",
+      "role": "culture-mode",
+      "label": "Process culture mode",
+      "tier": "conditional-extension",
+      "status": "proposed-for-review",
+      "evidence_class": "analytically-derived",
+      "entity": "culture-phase",
+      "required_when": {
+        "flag": "mode_relevant"
+      },
+      "information_requiredness": "when-applicable; unresolved is not satisfied",
+      "manual_annotation_requiredness": "Fallback only for a known traceable fact at applicable grain after existing, automatic, qualified derivation and external linkage alternatives are reviewed and none qualifies; unresolved alternatives do not justify mandatory manual re-entry.",
+      "definition": "Declared process mode at a specific experimental unit and phase, with documented local vocabulary for other modes.",
+      "scientific_rationale": "Operating mode can constrain comparisons and applicability; it cannot substitute for missing process observations.",
+      "units_or_vocabulary": "batch, fed-batch, perfusion, continuous, other (document local term)",
+      "cardinality": "1 per relevant phase; separate transitions or simultaneous systems",
+      "value_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "batch",
+              "fed-batch",
+              "perfusion",
+              "continuous",
+              "other"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_definition": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "mode",
+          "phase"
+        ],
+        "additionalProperties": false
+      },
+      "acquisition_paths": {
+        "automatic": "Import mode from validated executed process configuration.",
+        "existing": "Reuse study protocol if confirmed to describe the actual phase.",
+        "derived": "Infer only from explicit feed/bleed and phase records under documented rule; not from isolated concentration or vessel type.",
+        "manual": "Enter a known mode/phase when no comparable existing representation exists."
+      },
+      "provenance_expectations": "Process protocol/configuration and executed phase; provenance and definition for other modes.",
+      "new_experimental_measurement_required": false,
+      "semantic_binding": {
+        "profile": "semantic-profile.json",
+        "proposal_id": "MIAYBE-P011",
+        "logical_entity": "culture-phase"
+      },
+      "acceptance_checks": {
+        "executed_phase": "Executed mode at relevant phase and unit; infer only from documented feed/bleed and phase rule; other mode requires definition.",
+        "executed_mode_evidence": "Establish executed unit/phase process mode, or a versioned qualified derivation from actual controller records; nominal label alone cannot qualify."
+      },
+      "external_link_condition": "Versioned executed process configuration and phase linked to unit; nominal protocol alone not enough.",
+      "v1_assessment": {
+        "decision": "Retain conditional extension unchanged in meaning; entirely untested, not established unsupported or unnecessary.",
+        "structural_disposition": "deferred",
+        "scope_status": "untested",
+        "direct_feedback_occurrence_indexes": [
+          33
+        ],
+        "role_preservation_occurrence_indexes": [],
+        "biological_evidence": "not-demonstrated",
+        "observed_acquisition_pathways": [],
+        "manual_necessity_demonstrated": false,
+        "limitation": "No applicable executed mode route; no demonstration of mode inference."
+      }
+    }
+  ],
+  "baseline_and_deferred": {
+    "role_bindings": "review/miaybe-proposal/semantic-profile.json#/role_bindings",
+    "baseline_contract": "review/miaybe-proposal/semantic-profile.json#/baseline_contract",
+    "deferred_field_roles": [
+      "site-id",
+      "scale",
+      "event-status",
+      "follow-up-time",
+      "condition-id"
+    ],
+    "deferred_other_roles": "All remaining non-field roles are registry baseline/gaps, not validated or declared unnecessary. No new measurements, long-tail element definitions or official standard changes in V1.",
+    "preservation": "Maintain endpoint value/state, observation link, exact version, sample/assay/aliquot source lineage, quantity/basis, actual times, design and route dependencies when applicable. Structural core and preservation occurrences do not imply additional manual elements."
+  },
+  "evidence": {
+    "projected": {
+      "catalog_sq": 221,
+      "catalog_sqi": 286,
+      "priority_eligible_sqi": 285,
+      "portfolio_verified_coverage": null,
+      "field_count_knee": 7,
+      "illustrative_burden_knee": 9,
+      "portfolio_summary": [
+        {
+          "role_count": 0,
+          "illustrative_role_burden": 0,
+          "any_sq": 5,
+          "all_catalog_sq": 5,
+          "sqis": 5
+        },
+        {
+          "role_count": 5,
+          "illustrative_role_burden": 6,
+          "any_sq": 138,
+          "all_catalog_sq": 116,
+          "sqis": 150
+        },
+        {
+          "role_count": 6,
+          "illustrative_role_burden": 8,
+          "any_sq": 151,
+          "all_catalog_sq": 136,
+          "sqis": 180
+        },
+        {
+          "role_count": 7,
+          "illustrative_role_burden": 9,
+          "any_sq": 173,
+          "all_catalog_sq": 158,
+          "sqis": 214
+        },
+        {
+          "role_count": 8,
+          "illustrative_role_burden": 11,
+          "any_sq": 182,
+          "all_catalog_sq": 173,
+          "sqis": 231
+        },
+        {
+          "role_count": 9,
+          "illustrative_role_burden": 13,
+          "any_sq": 191,
+          "all_catalog_sq": 188,
+          "sqis": 246
+        },
+        {
+          "role_count": 10,
+          "illustrative_role_burden": 15,
+          "any_sq": 205,
+          "all_catalog_sq": 202,
+          "sqis": 262
+        },
+        {
+          "role_count": 11,
+          "illustrative_role_burden": 16,
+          "any_sq": 208,
+          "all_catalog_sq": 205,
+          "sqis": 266
+        }
+      ],
+      "limits": "Frozen conditional projections; assume appropriate nonplotted baseline and applicable OR paths. Role counts/burden proxies are not fields, measured costs or demonstrated answerability. Uniform primary; accepted stakeholder weights/fills, score compression and economic missingness preserved. No projected or verified-only recalculation.",
+      "priority_diagnostics": {
+        "known": 764,
+        "unknown": 341,
+        "four_or_five": 562,
+        "complete_sqs": 29,
+        "exactly_four": 503,
+        "economic_unknown": 191,
+        "midpoint_academic_commercial_correlation": 0.910039438979
+      }
+    },
+    "structural": {
+      "role_count": 66,
+      "dispositions": {
+        "core-structure": 23,
+        "deferred": 16,
+        "partial-structure": 27
+      },
+      "scoped_preservation": {
+        "scoped-evidence-only": 24,
+        "untested": 42
+      },
+      "feedback_occurrences": 35,
+      "local_mapped_classes": 37,
+      "traversal_comparisons": 21,
+      "unresolved_external_terms_per_snapshot": 8
+    },
+    "fixtures": {
+      "projections": 7,
+      "source_rows": 35,
+      "controls": 33,
+      "control_dispositions": {
+        "tested-insufficient": 20,
+        "tested-sufficient": 13
+      },
+      "verified_catalog_sqis": [],
+      "limits": "Seven local mechanism fixtures; 11 SQI anchors, 33 expected dispositions include insufficiency/abstention, not 33 answers."
+    },
+    "biological": {
+      "eligible_pairs": 12,
+      "replayed_pairs": 1,
+      "unreplayed_pairs": 11,
+      "context": {
+        "clock_origin": "inoculation",
+        "context": "core-peak_observed_vcd",
+        "evaluation": "EVAL-0001",
+        "expected_observations": 72,
+        "expected_units": 12,
+        "grid_hours": [
+          0,
+          24,
+          48,
+          72,
+          96,
+          120
+        ],
+        "measurement_basis": "viable cell count per liquid culture volume",
+        "output_unit": "10^6 cells/mL",
+        "quantity": "core-vcd",
+        "source_to_output_multiplier": 1e-09,
+        "source_unit": "cell/L",
+        "sqi": "SQI-0001",
+        "unit_grain": "vessel",
+        "view": "reference-complete"
+      },
+      "source_observations_preserved": 72,
+      "supporting_source_records_verified": 302,
+      "units": 12,
+      "metrics": {
+        "compared": 12,
+        "last_required_result_hour": 120.0,
+        "matched": 12,
+        "max_absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-09,
+        "unit": "10^6 cells/mL"
+      },
+      "independent_sql_peak": {
+        "compared": 12,
+        "matched": 12,
+        "max_absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-09,
+        "unit": "10^6 cells/mL"
+      },
+      "negative_controls": 8,
+      "qualified_biological_substitutions": 0,
+      "qualification": "Advisory-eligible synthetic characterization, exact accepted frozen corpus; no continuous peak, prospective or causal biological claim, or real-data validation."
+    },
+    "acquisition_conclusions": {
+      "existing": "Native keys, quantity, basis, sample clock and release values support reuse in SQI-0001.",
+      "automatic": "P1/P2 versioned adapters demonstrate deterministic extraction for scoped cases.",
+      "derived": "Exact clock normalization and output unit scale; A7 complement and A6 calibration only within stipulated fixture assumptions.",
+      "external": "No live external link verified; conditional candidates for method, clone, recipe, lot, phase and actual design provenance.",
+      "manual": "No demonstrated necessity for manual re-entry; fallback only documented known information after alternatives assessed; cannot invent missing measurements."
+    },
+    "untested": "42 roles without passing scoped preservation occurrences; P008–P011 untested; eleven other eligible context/view pairs, additional grain/procedure/external semantics, prospective biological and real-data claims untested; 4–6 SP extension not a prerequisite for this V1 scope."
+  },
+  "reference_server_handoff": {
+    "status": "design-only-not-deployed",
+    "supported_biological_route": {
+      "sqi": "SQI-0001",
+      "evaluation": "EVAL-0001",
+      "context": "core-peak_observed_vcd",
+      "view": "reference-complete",
+      "estimand": "Observed-grid maximum of viable cell density on the registered grid, per source-declared vessel",
+      "canonical_binding": "review/terroir/corpus-binding.json",
+      "freeze_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    "fixture_contract": "review/terroir/analytical-bindings.yaml",
+    "acquisition_statuses": [
+      "candidate-satisfied",
+      "rejected-evidence",
+      "unresolved-evidence",
+      "unresolved-value",
+      "unresolved-applicability",
+      "not-applicable",
+      "manual-fallback-unjustified",
+      "unresolved-alternatives"
+    ],
+    "other_route_behavior": "unsupported-or-insufficient; no arbitrary query or catalog-wide guarantee",
+    "isolation": "Allowlisted analyst projection and operator-only independent reference comparator; never expose oracle/identity map or operator runner. Local isolation does not establish hostile-client/server security. Pin CDM, mapping, source, adapter and results; validate deployment separately.",
+    "canonical_contract": {
+      "version": "0.1.0-pilot",
+      "core_contract": "review/terroir/core-contract.json",
+      "semantic_mapping": "review/terroir/semantic-mapping.json"
+    }
+  },
+  "examples_file": "provisional-examples.json"
+}
