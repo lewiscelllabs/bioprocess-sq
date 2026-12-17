@@ -246,10 +246,17 @@ On GitHub Pages, open **Scientific Review** and click **Load catalog** to open t
 
 Open **Media formulation and feeding studies** or use `#benchmark-media-feeding` to view development-block plots for factorial, dose, fixed-total mixture and matched-feed timing cohorts. The [study guide](../docs/media-feeding.md) describes the controls, fixture and confirmation boundary.
 
-## Offline MIAYBE capture
+## MIAYBE capture and scientific reuse
 
-This optional synthetic-only dashboard (#285) uses the existing standalone
-Explorer. It is not included in default or hosted review builds.
+<a id="offline-miaybe-capture"></a>
+
+The synthetic-only dashboard (#285/#287) is included in the normal Pages
+build and remains opt-in for catalog-only offline builds. Select **MIAYBE
+capture**. The registered source workflow displays verified build-time
+examples or executes exported synthetic requests via a local rebuild. The
+general reporting form below remains a draft preview. See the [scientific
+reuse handoff](../docs/scientific-reuse-handoff.md) for execution, full coverage,
+burden and elbow reassessment, and disclosure boundaries.
 
 ```sh
 python scripts/generate_catalog_explorer.py --lexical-only --miaybe-capture --output /tmp/miaybe.html
@@ -290,11 +297,11 @@ python scripts/generate_catalog_explorer.py --lexical-only --miaybe-capture --ou
   and the registered SQI-0001 estimand, deliberately **not executed**. Neither
   canonical database rows nor scientific results are fabricated. The final
   execution, actual row/query inspection and independent answer comparison are
-  assigned to #287, using #284/#286.
+  provided by #287 in the registered workflow above, using #284/#286; the general draft remains separate.
 
 ### High-value scientific question compositions
 
-Expand **High-value scientific question compositions** in the same opt-in
+Expand **High-value scientific question compositions** in the same
 dashboard. Select any of the six advisory use cases, trace constituent SQ/SQI
 and EVAL links, inspect dependencies, registry requirements and scoped evidence.
 The broader question is not established even if a constituent has a verified
@@ -317,10 +324,10 @@ claim dispositions. The `execution` slot is always null. No reference values or
 operator data are embedded.
 
 The stage component has explicit local capture, harmonize, validate, TERROIR and
-answer panels; #287 should translate the draft raw source/mapping and qualified
-claims into #284's allowlisted input, revalidate with the **actual** Python
-validator and render only its returned canonical preservation/evaluation evidence
-or abstention. Do not send the draft's client preview or its user-supplied
+answer panels; #287 provides a bounded registered-source editor exporting the exact #284
+input contract; only actual Python validation and execution provides a
+canonical result or abstention. The broader generic reporting draft is not
+a qualified #284 request. Do not send the draft's client preview or its user-supplied
 evidence assertions as authoritative outcomes. The #284 interface was requested
 on that issue early; this UI envelope keeps the translation localized and is not
 a competing CDM/request contract. No deployment, user accounts, unrestricted

@@ -70,8 +70,7 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(entry["evidence"]["miaybe_results"], [result])
         self.assertEqual(joined["status"], "advisory-curated-not-exhaustive")
 
-    def test_offline_only(self):
+    def test_optional_projection(self):
         self.assertNotIn('id="compositions"', render({}))
         self.assertIn('id="compositions"', render({"miaybe_capture":{**self.capture,"compositions":self.data}}))
-        with self.assertRaisesRegex(ValueError, "offline build"):
-            render({"miaybe_capture": self.capture}, source_base="https://example.org/")
+        self.assertIn('id="compositions"', render({"miaybe_capture": self.capture}, source_base="https://example.org/"))

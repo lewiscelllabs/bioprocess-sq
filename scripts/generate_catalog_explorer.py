@@ -24,6 +24,7 @@ from explorer_prototype import build_prototype
 from explorer_media_feeding import build_media_feeding
 from explorer_disclosure import public_plan
 from explorer_miaybe import build_capture
+from explorer_reuse import build_reuse, composition_results
 from explorer_compositions import build_compositions
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
@@ -152,12 +153,13 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
         "PROGRESS_SCRIPT": "progress.js",
         "CAPTURE_SCRIPT": "miaybe.js",
         "COMPOSITION_SCRIPT": "compositions.js",
+        "REUSE_SCRIPT": "reuse.js",
     }
     scripts = {name: (SOURCES / name).read_text(encoding="utf-8") for name in script_files.values()}
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
     validate_references(messages, template, scripts, build_keys=(REDACTED_QUESTION_KEY, *AGGREGATE_KEYS))
-    if index.get("miaybe_capture") and (source_base or index.get("hosted_review")):
-        raise ValueError("MIAYBE capture requires an offline build")
+    if (source_base or index.get("hosted_review")) and (index.get("miaybe_capture") or {}).get("reuse", {}).get("local") is not None:
+        raise ValueError("Local submitted input requires an offline build")
     if not index.get("miaybe_capture"):
         template = re.sub(r"<!-- capture-start -->.*?<!-- capture-end -->", "", template, flags=re.S)
     if source_base:
@@ -200,7 +202,9 @@ def main():
     parser.add_argument("--lineage-preview", action="store_true",
                         help="Include the measured #207 showcase in an offline inspection build")
     parser.add_argument("--miaybe-capture", action="store_true",
-                        help="Include the offline synthetic MIAYBE capture dashboard")
+                        help="Include the synthetic MIAYBE capture dashboard in an offline build")
+    parser.add_argument("--no-miaybe-capture", action="store_true", help="Omit MIAYBE from an isolated catalog-only review build")
+    parser.add_argument("--miaybe-input", type=Path, help="Execute a registered synthetic source locally and embed its result (offline only)")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--semantic-index", type=Path, help="reuse a previously built semantic index")
     modes.add_argument("--lexical-only", action="store_true", help="omit semantic retrieval")
@@ -219,8 +223,11 @@ def main():
             raise ValueError("Private review intake requires --hosted-review and a GitHub OWNER/REPO")
         if args.lineage_preview and (args.hosted_review or args.catalog_source_base):
             raise ValueError("The lineage preview requires an offline inspection build")
-        if args.miaybe_capture and (args.hosted_review or args.catalog_source_base):
-            raise ValueError("MIAYBE capture requires an offline build")
+        if args.miaybe_input and (args.hosted_review or args.catalog_source_base):
+            raise ValueError("Local submitted input requires an offline build")
+        if args.no_miaybe_capture and (args.miaybe_capture or args.miaybe_input):
+            raise ValueError("Conflicting MIAYBE build options")
+        include_capture = not args.no_miaybe_capture and bool(args.miaybe_capture or args.miaybe_input or args.hosted_review or args.catalog_source_base)
         provenance = build_provenance()
         if args.candidate_patch_sha256:
             if (not provenance or args.catalog_source_base
@@ -229,7 +236,7 @@ def main():
             provenance = {"sha": provenance["sha"], "release_tag": None, "at_release": False,
                           "candidate_patch_sha256": args.candidate_patch_sha256}
         index = {**build_index(), "build_provenance": provenance}
-        if args.miaybe_capture:
+        if include_capture:
             index["miaybe_capture"] = build_capture(ROOT)
         if args.hosted_review:
             if not provenance:
@@ -243,8 +250,16 @@ def main():
             from explorer_lineage import build_lineage_preview
             index["benchmark"]["lineage_preview"] = build_lineage_preview()
         index["benchmark"]["shared_study_plan"] = public_projection(ROOT)
-        if args.miaybe_capture:
-            index["miaybe_capture"]["compositions"] = build_compositions(ROOT, index["miaybe_capture"], index)
+        if include_capture:
+            capture = index["miaybe_capture"]
+            local_input = None
+            if args.miaybe_input:
+                if args.miaybe_input.stat().st_size > 256000:
+                    raise ValueError("Local synthetic input exceeds size limit")
+                local_input = json.loads(args.miaybe_input.read_text(encoding="utf-8"))
+            capture["reuse"] = build_reuse(ROOT, index, local_input)
+            capture["compositions"] = build_compositions(ROOT, capture, index,
+                accepted_aggregates=composition_results(capture["reuse"]["coverage"]))
         if not args.lexical_only:
             try:
                 cache = None

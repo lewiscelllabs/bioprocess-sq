@@ -16,7 +16,7 @@ The [v0.4 release notes](release-v0.4.md) describe the imported review candidate
 | [Catalog summary](../catalog/README.md) and [instance index](instance_index.tsv) | Generated from catalog YAML by `python scripts/generate_catalog_summary.py`. Commit both when regeneration changes them. |
 | [`synthetic/generated/`](../synthetic/generated/) and [`benchmarks/`](../benchmarks/) | Synthetic fixtures and benchmark results. CI runs benchmarks in a separate worktree. |
 | [Issue forms](../.github/ISSUE_TEMPLATE/) | SQ, SQP and SQI proposals receive automated intake feedback. Catalog feedback is for maintainer triage. Scientific Review accepts the structured Pages handoff. |
-| [`explorer/`](../explorer/) and [GitHub Pages](https://lewiscelllabs.github.io/bioprocess-sq/) | Static explorer assets and configuration. CI builds the site and, when public review scope is available, includes the manifest and chunked review bundle under `review/`. The build pins catalog source links to the deployed SHA. |
+| [`explorer/`](../explorer/) and [GitHub Pages](https://lewiscelllabs.github.io/bioprocess-sq/) | Static explorer assets and configuration. CI builds the site and, when public review scope is available, includes the manifest and chunked review bundle under `review/`. The build pins catalog source links to the deployed SHA. The MIAYBE section displays only public registered replay and accepted aggregate evidence; [local user-input execution](scientific-reuse-handoff.md) is deliberately excluded from hosted builds. Do not authorize publication before #14 clearance. |
 
 ## GitHub Actions
 

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Integrate [scientific reuse and manuscript evidence](docs/scientific-reuse-handoff.md) (#287) into the normal Pages Explorer build: actual registered local execution and verified synthetic replay, full distinct-SQ/SQI coverage, six advisory compositions and a separately pinned evidence-constrained burden analysis. No deployment or standard revision.
 - Add six [advisory scientific question compositions](docs/composition-demonstrator.md) to the opt-in MIAYBE capture dashboard (#291), joining existing question/instance, requirement and evidence records without composite answer, catalog modification or agent execution.
 - Add an opt-in [offline MIAYBE capture dashboard](explorer/README.md#offline-miaybe-capture) (#285): specification-generated role forms, explicit source mapping, candidate reporting dispositions and an unexecuted TERROIR/answer handoff for #287. No publication or scientific coverage claim.
 - Extend the bounded [MIAYBE-first demonstrator to 25 distinct SQIs](docs/miaybe-portfolio.md) (#286), distinguishing matched analytical fixtures, reporting abstentions and four frozen biological characterization SQIs across three applicable views; preserve historical evidence and publish only safe aggregate results.

@@ -135,9 +135,22 @@ class ExplorerCorpusTests(unittest.TestCase):
                                check=True, stdout=subprocess.DEVNULL)
 
             run("build_hosted_review", site / "review")
-            run("generate_catalog_explorer", "--hosted-review", "--output", site / "index.html",
-                "--write-semantic-index", site / "semantic.json")
+            # The sentinel mutations intentionally change pinned MIAYBE inputs.
+            # The default hosted build must reject that drift, not publish it.
+            rejected = subprocess.run(
+                [sys.executable, "scripts/generate_catalog_explorer.py", "--hosted-review",
+                 "--output", site / "index.html"], cwd=root, capture_output=True, text=True)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("MIAYBE evidence input drift: benchmarks/datasets.yaml", rejected.stderr)
+            self.assertFalse((site / "index.html").exists())
+
+            # Continue the adversarial catalog/review disclosure test without
+            # MIAYBE only in this clone. corpus_browser.cjs scans the unmodified,
+            # MIAYBE-enabled Pages artifact separately.
+            run("generate_catalog_explorer", "--hosted-review", "--no-miaybe-capture",
+                "--output", site / "index.html", "--write-semantic-index", site / "semantic.json")
             run("generate_catalog_explorer", "--output", site / "offline.html")
+            self.assertNotIn('id="miaybe-tab"', (site / "index.html").read_text())
             self.assertTrue((site / "review/index.json").is_file())
             self.assertEqual(build_corpus(root, self.index)["state"], "ready")
             for file in site.rglob("*"):

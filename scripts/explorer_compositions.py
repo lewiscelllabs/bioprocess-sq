@@ -85,7 +85,7 @@ def project_result(envelope, sqi, evaluation):
                                    if g.get("classification") in allowed})}
 
 
-def build_compositions(root, capture, index, *, results=None):
+def build_compositions(root, capture, index, *, results=None, accepted_aggregates=None):
     """Join existing safe Explorer evidence; optional trusted #287 envelopes by SQI.
 
     This branch contains no #286 result artifact. Absent evidence remains absent;
@@ -107,6 +107,7 @@ def build_compositions(root, capture, index, *, results=None):
     entries = {e["instance_id"]: e for e in benchmarks["evaluations"]}
     designs = {d["sqi_id"]: d for d in (benchmarks.get("shared_study_plan") or {}).get("mappings", [])}
     results = results or {}
+    accepted_aggregates = accepted_aggregates or {}
     proposal_ids = set()
     for case in mapping["use_cases"]:
         expected = re.search(r"\*\*" + case["id"] + r"\.\*\* (.*?)(?=\n\n)", probe, re.S)
@@ -126,6 +127,7 @@ def build_compositions(root, capture, index, *, results=None):
             # Status only; links drill into the existing allowlisted benchmark view.
             pilot = (benchmarks.get("execution_pilot") or {}).get("by_evaluation", {}).get(evaluation, [])
             actual = [project_result(e, sqi, evaluation) for e in results.get(sqi, [])]
+            actual += accepted_aggregates.get(sqi, [])
             design = designs.get(sqi, {})
             link.update({
                 "question": q["question"], "patterns": q["pattern_ids"], "evaluation": evaluation,
