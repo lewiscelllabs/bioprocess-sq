@@ -1,0 +1,993 @@
+{
+  "version": "0.1.0-pilot",
+  "namespace": "urn:terroir:pilot:semantic:0.1:",
+  "status": "local-provisional-not-official",
+  "authority": "Local P0 CDM 0.1.0-pilot and P3 #273; no approved external ontology correspondence.",
+  "provenance": {
+    "p0_commit": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+    "p0_pr": 277,
+    "core_version": "0.1.0-pilot",
+    "core_contract_sha256": "d4b7b078eb0a18dab2bc401c918fa424015642457cc3d96bbac3713d48e31991"
+  },
+  "defaults": {
+    "property_cardinality": "0..1 (one literal slot per row; keys required unless declared nullable)",
+    "property_null": "Explicit JSON null, never an asserted value; companion state/reason preserved when P0 declares it; no imputation.",
+    "relation_cardinality": "0..1 if optional; exactly 1 otherwise; never join on NULL or labels",
+    "relation_null": "No edge for optional missing target identity; all non-scope components must be absent together.",
+    "authority": "Inherited by all terms and links; internal projection only, no external equivalence.",
+    "identity": "Ordered full key, class namespace, JSON-encoded then percent-escaped; nullable components mark view row identity only, not missing target entity."
+  },
+  "mappings": {
+    "SourceArtifact": {
+      "source": "terroir.source_artifact",
+      "subject_key": [
+        "artifact_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Versioned local analyst artifact identity, digest and access class.",
+      "properties": [
+        ["artifact_id", "SourceArtifact.artifact_id", "VARCHAR"],
+        ["source_namespace", "SourceArtifact.source_namespace", "VARCHAR"],
+        ["revision", "SourceArtifact.revision", "VARCHAR"],
+        ["sha256", "SourceArtifact.sha256", "VARCHAR"],
+        ["access_class", "SourceArtifact.access_class", "VARCHAR"]
+      ],
+      "relations": []
+    },
+    "SourceRecord": {
+      "source": "terroir.source_record",
+      "subject_key": [
+        "record_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Exact record locator, not physical experimental identity.",
+      "properties": [
+        ["record_id", "SourceRecord.record_id", "VARCHAR"],
+        ["artifact_id", "SourceRecord.artifact_id", "VARCHAR"],
+        ["locator", "SourceRecord.locator", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "SourceRecord.artifactRef", "target": "SourceArtifact", "source_columns": ["artifact_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "Study": {
+      "source": "terroir.study",
+      "subject_key": [
+        "study_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared study identity and provenance.",
+      "properties": [
+        ["study_id", "Study.study_id", "VARCHAR"],
+        ["source_id", "Study.source_id", "VARCHAR"],
+        ["population_ref", "Study.population_ref", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Study.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "ExperimentalUnit": {
+      "source": "terroir.experimental_unit",
+      "subject_key": [
+        "study_id",
+        "unit_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Study-local experimental unit and kind; independence is not inferred.",
+      "properties": [
+        ["study_id", "ExperimentalUnit.study_id", "VARCHAR"],
+        ["unit_id", "ExperimentalUnit.unit_id", "VARCHAR"],
+        ["unit_kind", "ExperimentalUnit.unit_kind", "VARCHAR"],
+        ["definition", "ExperimentalUnit.definition", "VARCHAR"],
+        ["source_id", "ExperimentalUnit.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "ExperimentalUnit.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "ExperimentalUnit.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Sample": {
+      "source": "terroir.sample",
+      "subject_key": [
+        "study_id",
+        "sample_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Actual sample of declared unit; collection distinct from acquisition.",
+      "properties": [
+        ["study_id", "Sample.study_id", "VARCHAR"],
+        ["sample_id", "Sample.sample_id", "VARCHAR"],
+        ["unit_id", "Sample.unit_id", "VARCHAR"],
+        ["collection_time_id", "Sample.collection_time_id", "VARCHAR"],
+        ["source_id", "Sample.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Sample.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Sample.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": false, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": []},
+        {"term": "Sample.collection_time_idRef", "target": "TimePoint", "source_columns": ["study_id", "collection_time_id"], "optional": true, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": ["collection_time_id"]},
+        {"term": "Sample.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Assay": {
+      "source": "terroir.assay",
+      "subject_key": [
+        "study_id",
+        "assay_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Actual assay of a sample with exact method and optional signal/calibration.",
+      "properties": [
+        ["study_id", "Assay.study_id", "VARCHAR"],
+        ["assay_id", "Assay.assay_id", "VARCHAR"],
+        ["sample_id", "Assay.sample_id", "VARCHAR"],
+        ["method_id", "Assay.method_id", "VARCHAR"],
+        ["method_revision", "Assay.method_revision", "VARCHAR"],
+        ["signal_source_id", "Assay.signal_source_id", "VARCHAR"],
+        ["calibration_id", "Assay.calibration_id", "VARCHAR"],
+        ["source_id", "Assay.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Assay.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Assay.sampleRef", "target": "Sample", "source_columns": ["study_id", "sample_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Assay.methodRef", "target": "Method", "source_columns": ["method_id", "method_revision"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["method_id", "method_revision"]},
+        {"term": "Assay.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []},
+        {"term": "Assay.signal_source_idRef", "target": "SourceRecord", "source_columns": ["signal_source_id"], "optional": true, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": ["signal_source_id"]},
+        {"term": "Assay.calibrationRef", "target": "Calibration", "source_columns": ["calibration_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["calibration_id"]}
+      ]
+    },
+    "Quantity": {
+      "source": "terroir.quantity",
+      "subject_key": [
+        "quantity_id",
+        "revision"
+      ],
+      "nullable_key": [],
+      "meaning": "Versioned measured property and basis, not ontology equivalence.",
+      "properties": [
+        ["quantity_id", "Quantity.quantity_id", "VARCHAR"],
+        ["revision", "Quantity.revision", "VARCHAR"],
+        ["property", "Quantity.property", "VARCHAR"],
+        ["basis", "Quantity.basis", "VARCHAR"],
+        ["value_kind", "Quantity.value_kind", "VARCHAR"],
+        ["canonical_unit", "Quantity.canonical_unit", "VARCHAR"],
+        ["definition_id", "Quantity.definition_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Quantity.definition_idRef", "target": "SourceRecord", "source_columns": ["definition_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Conversion": {
+      "source": "terroir.unit_conversion",
+      "subject_key": [
+        "conversion_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared affine transform for exact quantity revision; not universally approved.",
+      "properties": [
+        ["conversion_id", "Conversion.conversion_id", "VARCHAR"],
+        ["quantity_id", "Conversion.quantity_id", "VARCHAR"],
+        ["quantity_revision", "Conversion.quantity_revision", "VARCHAR"],
+        ["source_unit", "Conversion.source_unit", "VARCHAR"],
+        ["target_unit", "Conversion.target_unit", "VARCHAR"],
+        ["multiplier", "Conversion.multiplier", "DOUBLE"],
+        ["offset_value", "Conversion.offset_value", "DOUBLE"],
+        ["transform_revision", "Conversion.transform_revision", "VARCHAR"],
+        ["evidence_id", "Conversion.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Conversion.quantityRef", "target": "Quantity", "source_columns": ["quantity_id", "quantity_revision"], "optional": false, "meaning": "Exact quantity revision; property and basis, not unit label, determine comparability.", "nullable_columns": []},
+        {"term": "Conversion.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Method": {
+      "source": "terroir.method",
+      "subject_key": [
+        "method_id",
+        "revision"
+      ],
+      "nullable_key": [],
+      "meaning": "Versioned declared procedure.",
+      "properties": [
+        ["method_id", "Method.method_id", "VARCHAR"],
+        ["revision", "Method.revision", "VARCHAR"],
+        ["procedure_ref", "Method.procedure_ref", "VARCHAR"],
+        ["source_id", "Method.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Method.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Calibration": {
+      "source": "terroir.calibration",
+      "subject_key": [
+        "calibration_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared calibration range and signal definition, not scientific independence.",
+      "properties": [
+        ["calibration_id", "Calibration.calibration_id", "VARCHAR"],
+        ["method_id", "Calibration.method_id", "VARCHAR"],
+        ["method_revision", "Calibration.method_revision", "VARCHAR"],
+        ["signal_definition_ref", "Calibration.signal_definition_ref", "VARCHAR"],
+        ["gain", "Calibration.gain", "DOUBLE"],
+        ["offset_value", "Calibration.offset_value", "DOUBLE"],
+        ["valid_min", "Calibration.valid_min", "DOUBLE"],
+        ["valid_max", "Calibration.valid_max", "DOUBLE"],
+        ["evidence_id", "Calibration.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Calibration.methodRef", "target": "Method", "source_columns": ["method_id", "method_revision"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Calibration.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Clock": {
+      "source": "terroir.clock",
+      "subject_key": [
+        "study_id",
+        "clock_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared scoped clock and origin.",
+      "properties": [
+        ["study_id", "Clock.study_id", "VARCHAR"],
+        ["clock_id", "Clock.clock_id", "VARCHAR"],
+        ["scope_unit_id", "Clock.scope_unit_id", "VARCHAR"],
+        ["clock_kind", "Clock.clock_kind", "VARCHAR"],
+        ["origin_ref", "Clock.origin_ref", "VARCHAR"],
+        ["source_id", "Clock.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Clock.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Clock.scopeUnitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "scope_unit_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["scope_unit_id"]},
+        {"term": "Clock.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "TimePoint": {
+      "source": "terroir.time_point",
+      "subject_key": [
+        "study_id",
+        "time_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Original time, scale, state and exact normalized microseconds when available.",
+      "properties": [
+        ["study_id", "TimePoint.study_id", "VARCHAR"],
+        ["time_id", "TimePoint.time_id", "VARCHAR"],
+        ["clock_id", "TimePoint.clock_id", "VARCHAR"],
+        ["time_state", "TimePoint.time_state", "VARCHAR"],
+        ["original_value", "TimePoint.original_value", "VARCHAR"],
+        ["original_scale", "TimePoint.original_scale", "VARCHAR"],
+        ["normalized_us", "TimePoint.normalized_us", "BIGINT"],
+        ["source_id", "TimePoint.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "TimePoint.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "TimePoint.clockRef", "target": "Clock", "source_columns": ["study_id", "clock_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "TimePoint.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "ClockAlignment": {
+      "source": "terroir.clock_alignment",
+      "subject_key": [
+        "study_id",
+        "from_clock_id",
+        "to_clock_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Direct evidenced clock transform only.",
+      "properties": [
+        ["study_id", "ClockAlignment.study_id", "VARCHAR"],
+        ["from_clock_id", "ClockAlignment.from_clock_id", "VARCHAR"],
+        ["to_clock_id", "ClockAlignment.to_clock_id", "VARCHAR"],
+        ["offset_us", "ClockAlignment.offset_us", "BIGINT"],
+        ["transform_revision", "ClockAlignment.transform_revision", "VARCHAR"],
+        ["evidence_id", "ClockAlignment.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "ClockAlignment.fromClockRef", "target": "Clock", "source_columns": ["study_id", "from_clock_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "ClockAlignment.toClockRef", "target": "Clock", "source_columns": ["study_id", "to_clock_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "ClockAlignment.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "AnalysisContract": {
+      "source": "terroir.analysis_contract",
+      "subject_key": [
+        "study_id",
+        "contract_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared versioned analysis selection and cutoff; not an evaluation result.",
+      "properties": [
+        ["study_id", "AnalysisContract.study_id", "VARCHAR"],
+        ["contract_id", "AnalysisContract.contract_id", "VARCHAR"],
+        ["revision", "AnalysisContract.revision", "VARCHAR"],
+        ["sqi_ref", "AnalysisContract.sqi_ref", "VARCHAR"],
+        ["estimand_ref", "AnalysisContract.estimand_ref", "VARCHAR"],
+        ["cutoff_time_id", "AnalysisContract.cutoff_time_id", "VARCHAR"],
+        ["window_ref", "AnalysisContract.window_ref", "VARCHAR"],
+        ["endpoint_rule_ref", "AnalysisContract.endpoint_rule_ref", "VARCHAR"],
+        ["split_policy_ref", "AnalysisContract.split_policy_ref", "VARCHAR"],
+        ["split_group_kind", "AnalysisContract.split_group_kind", "VARCHAR"],
+        ["design_id", "AnalysisContract.design_id", "VARCHAR"],
+        ["source_id", "AnalysisContract.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "AnalysisContract.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "AnalysisContract.cutoff_time_idRef", "target": "TimePoint", "source_columns": ["study_id", "cutoff_time_id"], "optional": true, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": ["cutoff_time_id"]},
+        {"term": "AnalysisContract.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "ObservationVersion": {
+      "source": "terroir.v_observed_quantity",
+      "subject_key": [
+        "study_id",
+        "observation_id",
+        "version_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Exact version at declared unit/sample/assay/source-record-only grain; no fabricated targets, conversions or release.",
+      "properties": [
+        ["study_id", "ObservationVersion.study_id", "VARCHAR"],
+        ["observation_id", "ObservationVersion.observation_id", "VARCHAR"],
+        ["version_id", "ObservationVersion.version_id", "VARCHAR"],
+        ["supersedes_version_id", "ObservationVersion.supersedes_version_id", "VARCHAR"],
+        ["target_kind", "ObservationVersion.target_kind", "VARCHAR"],
+        ["unit_id", "ObservationVersion.unit_id", "VARCHAR"],
+        ["sample_id", "ObservationVersion.sample_id", "VARCHAR"],
+        ["assay_id", "ObservationVersion.assay_id", "VARCHAR"],
+        ["quantity_id", "ObservationVersion.quantity_id", "VARCHAR"],
+        ["quantity_revision", "ObservationVersion.quantity_revision", "VARCHAR"],
+        ["property", "ObservationVersion.property", "VARCHAR"],
+        ["basis", "ObservationVersion.basis", "VARCHAR"],
+        ["value_kind", "ObservationVersion.value_kind", "VARCHAR"],
+        ["quantity_unit", "ObservationVersion.quantity_unit", "VARCHAR"],
+        ["value_state", "ObservationVersion.value_state", "VARCHAR"],
+        ["original_value", "ObservationVersion.original_value", "VARCHAR"],
+        ["source_lexeme", "ObservationVersion.source_lexeme", "VARCHAR"],
+        ["original_numeric", "ObservationVersion.original_numeric", "DOUBLE"],
+        ["original_unit", "ObservationVersion.original_unit", "VARCHAR"],
+        ["canonical_numeric", "ObservationVersion.canonical_numeric", "DOUBLE"],
+        ["canonical_unit", "ObservationVersion.canonical_unit", "VARCHAR"],
+        ["conversion_id", "ObservationVersion.conversion_id", "VARCHAR"],
+        ["censor_qualifier", "ObservationVersion.censor_qualifier", "VARCHAR"],
+        ["censor_limit", "ObservationVersion.censor_limit", "DOUBLE"],
+        ["reason", "ObservationVersion.reason", "VARCHAR"],
+        ["collection_time_id", "ObservationVersion.collection_time_id", "VARCHAR"],
+        ["acquisition_time_id", "ObservationVersion.acquisition_time_id", "VARCHAR"],
+        ["release_state", "ObservationVersion.release_state", "VARCHAR"],
+        ["release_time_id", "ObservationVersion.release_time_id", "VARCHAR"],
+        ["release_reported", "ObservationVersion.release_reported", "BOOLEAN"],
+        ["release_source_id", "ObservationVersion.release_source_id", "VARCHAR"],
+        ["release_reason", "ObservationVersion.release_reason", "VARCHAR"],
+        ["method_id", "ObservationVersion.method_id", "VARCHAR"],
+        ["method_revision", "ObservationVersion.method_revision", "VARCHAR"],
+        ["signal_source_id", "ObservationVersion.signal_source_id", "VARCHAR"],
+        ["calibration_id", "ObservationVersion.calibration_id", "VARCHAR"],
+        ["source_id", "ObservationVersion.source_id", "VARCHAR"],
+        ["record_id", "ObservationVersion.record_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "ObservationVersion.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "ObservationVersion.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": true, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": ["unit_id"]},
+        {"term": "ObservationVersion.sampleRef", "target": "Sample", "source_columns": ["study_id", "sample_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["sample_id"]},
+        {"term": "ObservationVersion.assayRef", "target": "Assay", "source_columns": ["study_id", "assay_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["assay_id"]},
+        {"term": "ObservationVersion.quantityRef", "target": "Quantity", "source_columns": ["quantity_id", "quantity_revision"], "optional": false, "meaning": "Exact quantity revision; property and basis, not unit label, determine comparability.", "nullable_columns": []},
+        {"term": "ObservationVersion.priorVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "supersedes_version_id"], "optional": true, "meaning": "Explicit supersession, not value equivalence.", "nullable_columns": ["supersedes_version_id"]},
+        {"term": "ObservationVersion.conversionRef", "target": "Conversion", "source_columns": ["conversion_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["conversion_id"]},
+        {"term": "ObservationVersion.collection_time_idRef", "target": "TimePoint", "source_columns": ["study_id", "collection_time_id"], "optional": true, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": ["collection_time_id"]},
+        {"term": "ObservationVersion.acquisition_time_idRef", "target": "TimePoint", "source_columns": ["study_id", "acquisition_time_id"], "optional": true, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": ["acquisition_time_id"]},
+        {"term": "ObservationVersion.release_time_idRef", "target": "TimePoint", "source_columns": ["study_id", "release_time_id"], "optional": true, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": ["release_time_id"]},
+        {"term": "ObservationVersion.release_source_idRef", "target": "SourceRecord", "source_columns": ["release_source_id"], "optional": true, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": ["release_source_id"]},
+        {"term": "ObservationVersion.methodRef", "target": "Method", "source_columns": ["method_id", "method_revision"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["method_id", "method_revision"]},
+        {"term": "ObservationVersion.signal_source_idRef", "target": "SourceRecord", "source_columns": ["signal_source_id"], "optional": true, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": ["signal_source_id"]},
+        {"term": "ObservationVersion.calibrationRef", "target": "Calibration", "source_columns": ["calibration_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["calibration_id"]},
+        {"term": "ObservationVersion.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []},
+        {"term": "ObservationVersion.record_idRef", "target": "SourceRecord", "source_columns": ["record_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "RetrospectiveCandidate": {
+      "source": "terroir.v_retro_observation",
+      "subject_key": [
+        "study_id",
+        "observation_id",
+        "version_id"
+      ],
+      "nullable_key": [],
+      "meaning": "P0 retrospective candidate membership; not scientific eligibility, not contingent on release.",
+      "properties": [
+        ["study_id", "RetrospectiveCandidate.study_id", "VARCHAR"],
+        ["observation_id", "RetrospectiveCandidate.observation_id", "VARCHAR"],
+        ["version_id", "RetrospectiveCandidate.version_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "RetrospectiveCandidate.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "version_id"], "optional": false, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": []}
+      ]
+    },
+    "ProspectiveCandidate": {
+      "source": "terroir.v_asof_observation",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "observation_id",
+        "version_id"
+      ],
+      "nullable_key": [],
+      "meaning": "P0 exact-version predictor timing eligibility for one contract; not sufficient for prediction, reproducibility or lack of leakage.",
+      "properties": [
+        ["study_id", "ProspectiveCandidate.study_id", "VARCHAR"],
+        ["contract_id", "ProspectiveCandidate.contract_id", "VARCHAR"],
+        ["observation_id", "ProspectiveCandidate.observation_id", "VARCHAR"],
+        ["version_id", "ProspectiveCandidate.version_id", "VARCHAR"],
+        ["acquisition_us", "ProspectiveCandidate.acquisition_us", "BIGINT"],
+        ["release_us", "ProspectiveCandidate.release_us", "BIGINT"],
+        ["cutoff_us", "ProspectiveCandidate.cutoff_us", "BIGINT"]
+      ],
+      "relations": [
+        {"term": "ProspectiveCandidate.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "ProspectiveCandidate.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "version_id"], "optional": false, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": []},
+        {"term": "ProspectiveCandidate.selectionRef", "target": "AnalysisSelection", "source_columns": ["study_id", "contract_id", "observation_id", "version_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "AlignedTime": {
+      "source": "terroir.v_time_alignment",
+      "subject_key": [
+        "study_id",
+        "time_id",
+        "target_clock_id"
+      ],
+      "nullable_key": [],
+      "meaning": "P0 exact, identity or directly aligned microseconds (no inferred inverse or chain).",
+      "properties": [
+        ["study_id", "AlignedTime.study_id", "VARCHAR"],
+        ["time_id", "AlignedTime.time_id", "VARCHAR"],
+        ["target_clock_id", "AlignedTime.target_clock_id", "VARCHAR"],
+        ["aligned_us", "AlignedTime.aligned_us", "BIGINT"]
+      ],
+      "relations": [
+        {"term": "AlignedTime.time_idRef", "target": "TimePoint", "source_columns": ["study_id", "time_id"], "optional": false, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": []},
+        {"term": "AlignedTime.targetClockRef", "target": "Clock", "source_columns": ["study_id", "target_clock_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "Derivation": {
+      "source": "terroir.derivation",
+      "subject_key": [
+        "study_id",
+        "derivation_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared derivation of an exact version, with transform and applicability evidence.",
+      "properties": [
+        ["study_id", "Derivation.study_id", "VARCHAR"],
+        ["derivation_id", "Derivation.derivation_id", "VARCHAR"],
+        ["result_observation_id", "Derivation.result_observation_id", "VARCHAR"],
+        ["result_version_id", "Derivation.result_version_id", "VARCHAR"],
+        ["transform_revision", "Derivation.transform_revision", "VARCHAR"],
+        ["applicability_ref", "Derivation.applicability_ref", "VARCHAR"],
+        ["evidence_id", "Derivation.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Derivation.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "result_observation_id", "result_version_id"], "optional": false, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": []},
+        {"term": "Derivation.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "DerivationInput": {
+      "source": "terroir.derivation_input",
+      "subject_key": [
+        "study_id",
+        "derivation_id",
+        "observation_id",
+        "version_id",
+        "input_role"
+      ],
+      "nullable_key": [],
+      "meaning": "Exact version input and role in declared derivation.",
+      "properties": [
+        ["study_id", "DerivationInput.study_id", "VARCHAR"],
+        ["derivation_id", "DerivationInput.derivation_id", "VARCHAR"],
+        ["observation_id", "DerivationInput.observation_id", "VARCHAR"],
+        ["version_id", "DerivationInput.version_id", "VARCHAR"],
+        ["input_role", "DerivationInput.input_role", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "DerivationInput.derivationRef", "target": "Derivation", "source_columns": ["study_id", "derivation_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "DerivationInput.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "version_id"], "optional": false, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": []}
+      ]
+    },
+    "Partition": {
+      "source": "terroir.v_group_partition",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "member_kind",
+        "member_id",
+        "unit_id"
+      ],
+      "nullable_key": [
+        "unit_id"
+      ],
+      "meaning": "Declared membership expansion, not inferred statistical independence.",
+      "properties": [
+        ["study_id", "Partition.study_id", "VARCHAR"],
+        ["contract_id", "Partition.contract_id", "VARCHAR"],
+        ["partition_name", "Partition.partition_name", "VARCHAR"],
+        ["member_id", "Partition.member_id", "VARCHAR"],
+        ["member_kind", "Partition.member_kind", "VARCHAR"],
+        ["unit_id", "Partition.unit_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Partition.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Partition.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": true, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": ["unit_id"]},
+        {"term": "Partition.memberRef", "target": "PartitionDeclaration", "source_columns": ["study_id", "contract_id", "member_kind", "member_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "PartitionDeclaration": {
+      "source": "terroir.partition_member",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "member_kind",
+        "member_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Original unit/group partition declaration with evidence.",
+      "properties": [
+        ["study_id", "PartitionDeclaration.study_id", "VARCHAR"],
+        ["contract_id", "PartitionDeclaration.contract_id", "VARCHAR"],
+        ["member_id", "PartitionDeclaration.member_id", "VARCHAR"],
+        ["member_kind", "PartitionDeclaration.member_kind", "VARCHAR"],
+        ["unit_id", "PartitionDeclaration.unit_id", "VARCHAR"],
+        ["group_id", "PartitionDeclaration.group_id", "VARCHAR"],
+        ["partition_name", "PartitionDeclaration.partition_name", "VARCHAR"],
+        ["evidence_id", "PartitionDeclaration.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "PartitionDeclaration.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "PartitionDeclaration.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": true, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": ["unit_id"]},
+        {"term": "PartitionDeclaration.groupRef", "target": "UnitGroup", "source_columns": ["study_id", "group_id"], "optional": true, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": ["group_id"]},
+        {"term": "PartitionDeclaration.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Design": {
+      "source": "terroir.design",
+      "subject_key": [
+        "study_id",
+        "design_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared design and assignment mechanism, not causal identification.",
+      "properties": [
+        ["study_id", "Design.study_id", "VARCHAR"],
+        ["design_id", "Design.design_id", "VARCHAR"],
+        ["design_kind", "Design.design_kind", "VARCHAR"],
+        ["assignment_mechanism", "Design.assignment_mechanism", "VARCHAR"],
+        ["evidence_id", "Design.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Design.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Design.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Assignment": {
+      "source": "terroir.assignment",
+      "subject_key": [
+        "study_id",
+        "design_id",
+        "unit_id",
+        "factor_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Assigned local level, distinct from delivered exposure.",
+      "properties": [
+        ["study_id", "Assignment.study_id", "VARCHAR"],
+        ["design_id", "Assignment.design_id", "VARCHAR"],
+        ["unit_id", "Assignment.unit_id", "VARCHAR"],
+        ["factor_id", "Assignment.factor_id", "VARCHAR"],
+        ["assigned_level", "Assignment.assigned_level", "VARCHAR"],
+        ["source_id", "Assignment.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Assignment.designRef", "target": "Design", "source_columns": ["study_id", "design_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Assignment.factorRef", "target": "Factor", "source_columns": ["study_id", "design_id", "factor_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Assignment.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": false, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": []},
+        {"term": "Assignment.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Exposure": {
+      "source": "terroir.exposure",
+      "subject_key": [
+        "study_id",
+        "exposure_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Delivered level, distinct from assigned level.",
+      "properties": [
+        ["study_id", "Exposure.study_id", "VARCHAR"],
+        ["exposure_id", "Exposure.exposure_id", "VARCHAR"],
+        ["design_id", "Exposure.design_id", "VARCHAR"],
+        ["unit_id", "Exposure.unit_id", "VARCHAR"],
+        ["factor_id", "Exposure.factor_id", "VARCHAR"],
+        ["delivered_level", "Exposure.delivered_level", "VARCHAR"],
+        ["time_id", "Exposure.time_id", "VARCHAR"],
+        ["source_id", "Exposure.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Exposure.designRef", "target": "Design", "source_columns": ["study_id", "design_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Exposure.factorRef", "target": "Factor", "source_columns": ["study_id", "design_id", "factor_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Exposure.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": false, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": []},
+        {"term": "Exposure.time_idRef", "target": "TimePoint", "source_columns": ["study_id", "time_id"], "optional": true, "meaning": "Same study clock record; no inferred alignment.", "nullable_columns": ["time_id"]},
+        {"term": "Exposure.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "DesignCell": {
+      "source": "terroir.v_design_cells",
+      "subject_key": [
+        "study_id",
+        "cell_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Aggregate stratum cell; count is not a collection of fabricated units.",
+      "properties": [
+        ["study_id", "DesignCell.study_id", "VARCHAR"],
+        ["cell_id", "DesignCell.cell_id", "VARCHAR"],
+        ["design_id", "DesignCell.design_id", "VARCHAR"],
+        ["stratum_key", "DesignCell.stratum_key", "VARCHAR"],
+        ["arm", "DesignCell.arm", "VARCHAR"],
+        ["observed_count", "DesignCell.observed_count", "BIGINT"],
+        ["outcome_value", "DesignCell.outcome_value", "DOUBLE"],
+        ["outcome_quantity_id", "DesignCell.outcome_quantity_id", "VARCHAR"],
+        ["outcome_quantity_revision", "DesignCell.outcome_quantity_revision", "VARCHAR"],
+        ["record_id", "DesignCell.record_id", "VARCHAR"],
+        ["design_kind", "DesignCell.design_kind", "VARCHAR"],
+        ["assignment_mechanism", "DesignCell.assignment_mechanism", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "DesignCell.designRef", "target": "Design", "source_columns": ["study_id", "design_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "DesignCell.quantityRef", "target": "Quantity", "source_columns": ["outcome_quantity_id", "outcome_quantity_revision"], "optional": true, "meaning": "Exact quantity revision; property and basis, not unit label, determine comparability.", "nullable_columns": ["outcome_quantity_id", "outcome_quantity_revision"]},
+        {"term": "DesignCell.record_idRef", "target": "SourceRecord", "source_columns": ["record_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "StratumMember": {
+      "source": "terroir.stratum_member",
+      "subject_key": [
+        "study_id",
+        "cell_id",
+        "variable_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Recorded local covariate levels, not harmonized terms.",
+      "properties": [
+        ["study_id", "StratumMember.study_id", "VARCHAR"],
+        ["cell_id", "StratumMember.cell_id", "VARCHAR"],
+        ["variable_id", "StratumMember.variable_id", "VARCHAR"],
+        ["level_value", "StratumMember.level_value", "VARCHAR"],
+        ["evidence_id", "StratumMember.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "StratumMember.cellRef", "target": "DesignCell", "source_columns": ["study_id", "cell_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "StratumMember.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "CandidateReplicate": {
+      "source": "terroir.v_candidate_replicates",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "candidate_id",
+        "replicate_id",
+        "observation_id",
+        "version_id"
+      ],
+      "nullable_key": [
+        "observation_id",
+        "version_id"
+      ],
+      "meaning": "Left-joined exact endpoint; replicate with unresolved endpoint retained, no synthetic observation identity.",
+      "properties": [
+        ["study_id", "CandidateReplicate.study_id", "VARCHAR"],
+        ["contract_id", "CandidateReplicate.contract_id", "VARCHAR"],
+        ["candidate_id", "CandidateReplicate.candidate_id", "VARCHAR"],
+        ["replicate_id", "CandidateReplicate.replicate_id", "VARCHAR"],
+        ["unit_id", "CandidateReplicate.unit_id", "VARCHAR"],
+        ["record_id", "CandidateReplicate.record_id", "VARCHAR"],
+        ["tested_level", "CandidateReplicate.tested_level", "VARCHAR"],
+        ["observation_id", "CandidateReplicate.observation_id", "VARCHAR"],
+        ["version_id", "CandidateReplicate.version_id", "VARCHAR"],
+        ["quantity_id", "CandidateReplicate.quantity_id", "VARCHAR"],
+        ["quantity_revision", "CandidateReplicate.quantity_revision", "VARCHAR"],
+        ["value_state", "CandidateReplicate.value_state", "VARCHAR"],
+        ["original_numeric", "CandidateReplicate.original_numeric", "DOUBLE"],
+        ["original_unit", "CandidateReplicate.original_unit", "VARCHAR"],
+        ["canonical_numeric", "CandidateReplicate.canonical_numeric", "DOUBLE"],
+        ["canonical_unit", "CandidateReplicate.canonical_unit", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "CandidateReplicate.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "CandidateReplicate.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": true, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": ["unit_id"]},
+        {"term": "CandidateReplicate.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "version_id"], "optional": true, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": ["observation_id", "version_id"]},
+        {"term": "CandidateReplicate.record_idRef", "target": "SourceRecord", "source_columns": ["record_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []},
+        {"term": "CandidateReplicate.declarationRef", "target": "ReplicateDeclaration", "source_columns": ["study_id", "contract_id", "candidate_id", "replicate_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "ReplicateDeclaration": {
+      "source": "terroir.candidate_replicate",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "candidate_id",
+        "replicate_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared replicate at actual unit or source-record-only grain.",
+      "properties": [
+        ["study_id", "ReplicateDeclaration.study_id", "VARCHAR"],
+        ["contract_id", "ReplicateDeclaration.contract_id", "VARCHAR"],
+        ["candidate_id", "ReplicateDeclaration.candidate_id", "VARCHAR"],
+        ["replicate_id", "ReplicateDeclaration.replicate_id", "VARCHAR"],
+        ["unit_id", "ReplicateDeclaration.unit_id", "VARCHAR"],
+        ["record_id", "ReplicateDeclaration.record_id", "VARCHAR"],
+        ["evidence_id", "ReplicateDeclaration.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "ReplicateDeclaration.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "ReplicateDeclaration.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": true, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": ["unit_id"]},
+        {"term": "ReplicateDeclaration.record_idRef", "target": "SourceRecord", "source_columns": ["record_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []},
+        {"term": "ReplicateDeclaration.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []},
+        {"term": "ReplicateDeclaration.candidateRef", "target": "Candidate", "source_columns": ["study_id", "contract_id", "candidate_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "RouteEvidence": {
+      "source": "terroir.v_route_evidence",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "pathway_id"
+      ],
+      "nullable_key": [],
+      "meaning": "P0 declared complete means applicable, qualified, nonempty and all requirements satisfied; not scientific sufficiency.",
+      "properties": [
+        ["study_id", "RouteEvidence.study_id", "VARCHAR"],
+        ["contract_id", "RouteEvidence.contract_id", "VARCHAR"],
+        ["pathway_id", "RouteEvidence.pathway_id", "VARCHAR"],
+        ["information_target", "RouteEvidence.information_target", "VARCHAR"],
+        ["applicability_state", "RouteEvidence.applicability_state", "VARCHAR"],
+        ["qualification", "RouteEvidence.qualification", "VARCHAR"],
+        ["requirement_count", "RouteEvidence.requirement_count", "BIGINT"],
+        ["satisfied_count", "RouteEvidence.satisfied_count", "HUGEINT"],
+        ["declared_complete", "RouteEvidence.declared_complete", "BOOLEAN"]
+      ],
+      "relations": [
+        {"term": "RouteEvidence.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "RouteEvidence.pathwayRef", "target": "Pathway", "source_columns": ["study_id", "contract_id", "pathway_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []}
+      ]
+    },
+    "Pathway": {
+      "source": "terroir.pathway",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "pathway_id"
+      ],
+      "nullable_key": [],
+      "meaning": "One alternative path, applicability and qualification separate; OR only across qualified applicable paths.",
+      "properties": [
+        ["study_id", "Pathway.study_id", "VARCHAR"],
+        ["contract_id", "Pathway.contract_id", "VARCHAR"],
+        ["pathway_id", "Pathway.pathway_id", "VARCHAR"],
+        ["information_target", "Pathway.information_target", "VARCHAR"],
+        ["applicability_ref", "Pathway.applicability_ref", "VARCHAR"],
+        ["applicability_state", "Pathway.applicability_state", "VARCHAR"],
+        ["qualification", "Pathway.qualification", "VARCHAR"],
+        ["evidence_id", "Pathway.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Pathway.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Pathway.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "PathwayRequirement": {
+      "source": "terroir.pathway_requirement",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "pathway_id",
+        "requirement_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Explicit fulfillment/evidence for one AND condition; optional exact observation.",
+      "properties": [
+        ["study_id", "PathwayRequirement.study_id", "VARCHAR"],
+        ["contract_id", "PathwayRequirement.contract_id", "VARCHAR"],
+        ["pathway_id", "PathwayRequirement.pathway_id", "VARCHAR"],
+        ["role_id", "PathwayRequirement.role_id", "VARCHAR"],
+        ["requirement_id", "PathwayRequirement.requirement_id", "VARCHAR"],
+        ["fulfillment_state", "PathwayRequirement.fulfillment_state", "VARCHAR"],
+        ["evidence_id", "PathwayRequirement.evidence_id", "VARCHAR"],
+        ["observation_id", "PathwayRequirement.observation_id", "VARCHAR"],
+        ["version_id", "PathwayRequirement.version_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "PathwayRequirement.pathwayRef", "target": "Pathway", "source_columns": ["study_id", "contract_id", "pathway_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "PathwayRequirement.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": true, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": ["evidence_id"]},
+        {"term": "PathwayRequirement.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "version_id"], "optional": true, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": ["observation_id", "version_id"]}
+      ]
+    },
+    "AnalysisSelection": {
+      "source": "terroir.analysis_observation",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "observation_id",
+        "version_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Explicit contract-selected observation version, usage and evidence.",
+      "properties": [
+        ["study_id", "AnalysisSelection.study_id", "VARCHAR"],
+        ["contract_id", "AnalysisSelection.contract_id", "VARCHAR"],
+        ["observation_id", "AnalysisSelection.observation_id", "VARCHAR"],
+        ["version_id", "AnalysisSelection.version_id", "VARCHAR"],
+        ["usage", "AnalysisSelection.usage", "VARCHAR"],
+        ["evidence_id", "AnalysisSelection.evidence_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "AnalysisSelection.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "AnalysisSelection.observationVersionRef", "target": "ObservationVersion", "source_columns": ["study_id", "observation_id", "version_id"], "optional": false, "meaning": "Exact version, never arbitrary latest.", "nullable_columns": []},
+        {"term": "AnalysisSelection.evidence_idRef", "target": "SourceRecord", "source_columns": ["evidence_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "UnitGroup": {
+      "source": "terroir.unit_group",
+      "subject_key": [
+        "study_id",
+        "group_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared grouping, not inferred independence.",
+      "properties": [
+        ["study_id", "UnitGroup.study_id", "VARCHAR"],
+        ["group_id", "UnitGroup.group_id", "VARCHAR"],
+        ["group_kind", "UnitGroup.group_kind", "VARCHAR"],
+        ["definition", "UnitGroup.definition", "VARCHAR"],
+        ["source_id", "UnitGroup.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "UnitGroup.studyRef", "target": "Study", "source_columns": ["study_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "UnitGroup.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "GroupMember": {
+      "source": "terroir.group_member",
+      "subject_key": [
+        "study_id",
+        "group_id",
+        "unit_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared membership with evidence.",
+      "properties": [
+        ["study_id", "GroupMember.study_id", "VARCHAR"],
+        ["group_id", "GroupMember.group_id", "VARCHAR"],
+        ["unit_id", "GroupMember.unit_id", "VARCHAR"],
+        ["source_id", "GroupMember.source_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "GroupMember.groupRef", "target": "UnitGroup", "source_columns": ["study_id", "group_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "GroupMember.unitRef", "target": "ExperimentalUnit", "source_columns": ["study_id", "unit_id"], "optional": false, "meaning": "Declared unit only, not independent from row count.", "nullable_columns": []},
+        {"term": "GroupMember.source_idRef", "target": "SourceRecord", "source_columns": ["source_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    },
+    "Factor": {
+      "source": "terroir.factor",
+      "subject_key": [
+        "study_id",
+        "design_id",
+        "factor_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared design factor and optional exact quantity.",
+      "properties": [
+        ["study_id", "Factor.study_id", "VARCHAR"],
+        ["design_id", "Factor.design_id", "VARCHAR"],
+        ["factor_id", "Factor.factor_id", "VARCHAR"],
+        ["definition", "Factor.definition", "VARCHAR"],
+        ["quantity_id", "Factor.quantity_id", "VARCHAR"],
+        ["quantity_revision", "Factor.quantity_revision", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Factor.designRef", "target": "Design", "source_columns": ["study_id", "design_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Factor.quantityRef", "target": "Quantity", "source_columns": ["quantity_id", "quantity_revision"], "optional": true, "meaning": "Exact quantity revision; property and basis, not unit label, determine comparability.", "nullable_columns": ["quantity_id", "quantity_revision"]}
+      ]
+    },
+    "Candidate": {
+      "source": "terroir.candidate",
+      "subject_key": [
+        "study_id",
+        "contract_id",
+        "candidate_id"
+      ],
+      "nullable_key": [],
+      "meaning": "Declared tested candidate, not an optimization result.",
+      "properties": [
+        ["study_id", "Candidate.study_id", "VARCHAR"],
+        ["contract_id", "Candidate.contract_id", "VARCHAR"],
+        ["candidate_id", "Candidate.candidate_id", "VARCHAR"],
+        ["design_id", "Candidate.design_id", "VARCHAR"],
+        ["factor_id", "Candidate.factor_id", "VARCHAR"],
+        ["tested_level", "Candidate.tested_level", "VARCHAR"],
+        ["record_id", "Candidate.record_id", "VARCHAR"]
+      ],
+      "relations": [
+        {"term": "Candidate.contractRef", "target": "AnalysisContract", "source_columns": ["study_id", "contract_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Candidate.factorRef", "target": "Factor", "source_columns": ["study_id", "design_id", "factor_id"], "optional": false, "meaning": "Explicit P0 key reference; no equivalence inferred.", "nullable_columns": []},
+        {"term": "Candidate.record_idRef", "target": "SourceRecord", "source_columns": ["record_id"], "optional": false, "meaning": "Exact provenance record; not independent corroboration.", "nullable_columns": []}
+      ]
+    }
+  },
+  "unresolved_external_mappings": [
+    {
+      "source_term": "ObservationVersion.quantityRef",
+      "target_term": null,
+      "status": "unresolved",
+      "reason": "External property/analyte and basis correspondence has not been qualified; same unit label does not prove equivalence.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "Quantity.canonical_unit",
+      "target_term": null,
+      "status": "unresolved",
+      "reason": "External unit code mapping and quantity-specific basis need evidence.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "ExperimentalUnit.unit_kind",
+      "target_term": null,
+      "status": "ambiguous",
+      "reason": "Source experimental independence/grain and ontology typing require source authority.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "Method.procedure_ref",
+      "target_term": null,
+      "status": "unresolved",
+      "reason": "No versioned method ontology or calibrated signal equivalence supplied.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "Clock.origin_ref",
+      "target_term": null,
+      "status": "unresolved",
+      "reason": "No external event/clock ontology or unqualified alignment supplied.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "Assignment.assigned_level",
+      "target_term": null,
+      "status": "ambiguous",
+      "reason": "Local levels not externally harmonized; delivery is distinct.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "Exposure.delivered_level",
+      "target_term": null,
+      "status": "ambiguous",
+      "reason": "Local levels not externally harmonized.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    },
+    {
+      "source_term": "PathwayRequirement.role_id",
+      "target_term": null,
+      "status": "unresolved",
+      "reason": "Independent SQ role is not an external ontology term.",
+      "authority": "No qualified external mapping in accepted P0/P3 evidence."
+    }
+  ],
+  "unresolved_record_rules": [
+    {"source_class": "ObservationVersion", "code": "unresolved-grain", "when": [["target_kind", "eq", "source-record-only"]], "reason": "Physical unit/sample/assay identity not established."},
+    {"source_class": "ObservationVersion", "code": "unqualified-numeric", "when": [["value_state", "eq", "provided"], ["value_kind", "eq", "numeric"], ["canonical_numeric", "is-null", null]], "reason": "Original numeric not qualified for canonical comparison; preserve original."},
+    {"source_class": "ObservationVersion", "code": "nonprovided-value", "when": [["value_state", "ne", "provided"]], "reason": "No provided observation value; retain state, censoring and reason."},
+    {"source_class": "ObservationVersion", "code": "release-unresolved", "when": [["release_state", "ne", "provided"]], "reason": "Release unknown/nonprovided; no prospective eligibility inferred."},
+    {"source_class": "TimePoint", "code": "time-unresolved", "when": [["normalized_us", "is-null", null]], "reason": "No exact normalized time; retain original scale and state."},
+    {"source_class": "CandidateReplicate", "code": "endpoint-unresolved", "when": [["observation_id", "is-null", null]], "reason": "No exact selected endpoint; replicate identity retained."},
+    {"source_class": "PathwayRequirement", "code": "requirement-unfulfilled", "when": [["fulfillment_state", "ne", "satisfied"]], "reason": "Requirement not declared satisfied; no inferred fulfillment."}
+  ]
+}
