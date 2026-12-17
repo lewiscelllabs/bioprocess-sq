@@ -82,7 +82,7 @@ with closing(new_database()) as db:
 ```
 
 - **#273 (P3):** no P0 schema/view/column changes. Use the full study/observation/version key, pinned local quantity revision, target kind and provenance; source-record-only is not a physical identity. A4 is a useful cutoff/withheld-state example, A3 aggregate design and A7 candidate-replicate examples test joins; A5 calibration labels and A6 numeric-range omissions must not be promoted to asserted external quantity or method equivalence. No added P1 view is required. Versioned bindings are candidate source mappings for this fixture, not a VKG mapping.
-- **#275 (P2):** reuse P0 typed insertion/validation and canonical retrieval pattern with its own reviewed frozen source projection and explicit unit/basis, time and unit identity; do not reuse the A1 unknown-unit binding for known-unit corpus measurements or ingest the raw freeze/reference payload wholesale.
+- **#275 (P2):** the [frozen corpus replay](terroir-corpus-replay.md) reuses P0 typed insertion/validation and canonical retrieval pattern with its own explicitly versioned frozen source projection and explicit unit/basis, time and unit identity; do not reuse the A1 unknown-unit binding for known-unit corpus measurements or ingest the raw freeze/reference payload wholesale.
 - **#276 (P4):** run operator replay and tests, consume per-control/preservation records and digest pins, integrate P2/P3 results, and distinguish source/semantic/representation/transformation/scientific gaps. No upstream MIS mandate or catalog scoring revision from P1 alone.
 
 No official release, production deployment, external repository change or newly generated biological data. Parent #38 stays open for integration and maintainer acceptance.

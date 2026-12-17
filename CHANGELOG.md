@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Replay the strictly verified #210 SQI-0001 reference-complete corpus through the [TERROIR P2 canonical binding](docs/terroir-corpus-replay.md), preserving 72 observations and matching 12/12 existing independent reference answers with negative controls (#275).
 - Replay the seven accepted analytical fixtures through the [TERROIR P1 canonical bindings](docs/terroir-analytical-fixtures.md), preserving analyst/reference isolation and all 33 local scientific dispositions (#274).
 - Propose a [scientifically derived local DuckDB CDM pilot](docs/terroir-cdm-proposal.md) for #38 (approval gate for additional effort), and record exact frozen-corpus replay and SQI-0001 baseline checks without claiming CDM conformance.
 - Add a [TERROIR adequacy design review and local preservation probes](docs/terroir-adequacy.md) for seven accepted analytical fixtures; document blocked actual CDM mapping and corpus round-trip, with MIAYBE/manuscript feedback (#38).
