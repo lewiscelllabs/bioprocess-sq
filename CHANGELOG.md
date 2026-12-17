@@ -10,6 +10,7 @@
 - Assess the seven frozen V1 contexts, preserve the complete coverage ledger, and show advisory qualification evidence in Benchmark Explorer and Scientific Review (#199).
 - Add seven [exact-answer analytical fixtures](benchmarks/analytical-fixtures/README.md) for #35, with positive and negative controls and frozen SQI anchors.
 - Publish the provisional [candidate information registry](docs/candidate-information-requirements.md) for the frozen catalog with 52 pattern critiques and 40 direct SQI derivations (#34).
+- Implement the [local versioned TERROIR executable core](docs/terroir-core.md) for #272, independently derived from accepted SQ requirements; prepare structural validation and analyst-side relational views without claiming fixture/corpus conformance.
 - Freeze the V1 corpus from merged #205–#209 with portable shard verification, controlled references, and a measured offline Explorer projection (#210).
 - Replay the seven frozen V1 evaluation contexts and show aggregate execution diagnostics in the offline Benchmark Explorer (#211).
 - Generate linked product-quality, deviation, corrective and transfer study fixtures with release-safe views and independent synthetic readouts (#209).
