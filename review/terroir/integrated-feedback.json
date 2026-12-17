@@ -1,0 +1,812 @@
+{
+  "version": "0.1.0-pilot",
+  "scope": "Scoped reviewed #271 evidence; acquisition demonstrations are conditional on source and use; no universal reporting obligation.",
+  "occurrences": [
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P001",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "studies.experimental_unit; runs.unit, runs.id",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "study/vessel",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "12 unique source-declared vessels, 72 observation links; wrong grain rejected",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "experimental_unit; sample.unit_id",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "observation-link",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "measurements.assay; assays.aliquot; aliquots.sample; samples.run",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "source measurement/assay/sample/vessel",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "72 exact paths; aliquot original source linkage retained, no separate aliquot table",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "observation.assay_id; assay.sample_id; sample.unit_id",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "representation",
+      "remediation": "No loss of supplied value or route; retain aliquot linkage for future aliquot-grain use; no blanket schema adequacy.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "endpoint-observation",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "measurements.value,state,limit",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "measurement",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "72 observed values; 12/12 peak estimates; missing final endpoint abstains",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "observation_version",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P002",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "features.unit,representation; measurements.value",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "quantity and measurement",
+      "acquisition_pathway": [
+        "existing",
+        "automatic",
+        "derived"
+      ],
+      "check_evidence": "Exact native cell/L and declared viable-cell count/liquid volume; existing scale 1e-9 to 10^6 cells/mL; wrong source/canonical unit rejected",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "quantity; observation_version",
+      "mapping_status": "transformable",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P003",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "samples.sampled_at",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "unit-scoped sample event",
+      "acquisition_pathway": [
+        "existing",
+        "automatic",
+        "derived"
+      ],
+      "check_evidence": "Six exact collection times per vessel; deterministic microsecond normalization; wrong window rejected",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "sample.collection_time_id; time_point",
+      "mapping_status": "transformable",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P004",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "studies.time_origin; runs.unit",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "unit-scoped relative clock",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Declared inoculation-relative origin; no absolute clock inferred",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "clock; time_point",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "analysis-window",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "accepted evaluation grid; samples.sampled_at",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "unit/analysis contract",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "0\u2013120 h observed grid; missing source/selected endpoint triggers abstention",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "analysis_contract; analysis_observation",
+      "mapping_status": "transformable",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P007",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "assays.available_at",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "exact observation version",
+      "acquisition_pathway": [
+        "existing",
+        "automatic",
+        "derived"
+      ],
+      "check_evidence": "72 source-declared release times and exact clock retained; separate acquisition absent; retrospective only",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "observation_version.release_time_id; time_point",
+      "mapping_status": "transformable",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "not-tested",
+      "gap_class": "none",
+      "remediation": "Keep capture when present; do not require release for retrospective route or infer prospective eligibility.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P006",
+      "fixture_or_sqi": "SQI-0001/reference-complete",
+      "scientific_route_ids": [
+        "core-peak_observed_vcd"
+      ],
+      "source_binding": "assays.method",
+      "source_version": "91e70c24071ef6e3a910bb7de5a650929426c605",
+      "source_grain": "assay",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Source-local label preserved; frozen label revision is not actual procedure revision",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "method; assay",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "not-tested",
+      "gap_class": "source-reporting",
+      "remediation": "Obtain actual procedure revision via qualified external protocol/ELN linkage or documented manual clarification only if nonmanual alternatives fail.",
+      "evidence_ref": "review/terroir/corpus-binding.json; docs/terroir-corpus-replay.md; #210 freeze 929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P005",
+      "fixture_or_sqi": "A3",
+      "scientific_route_ids": [
+        "randomized-contrast",
+        "adjust-for-W",
+        "adjust-for-Z"
+      ],
+      "source_binding": "arm; assignment; W; Z; observational/randomized counts",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "aggregate stratum/arm",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "16 aggregate design cells, assignment versus observational basis; no independent unit membership or delivered exposure inferred",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "v_design_cells; stratum_member; design",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "source-reporting",
+      "remediation": "Obtain actual unit-level assignment/use linkage when required; aggregate fixture supports only stated contrast.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P007",
+      "fixture_or_sqi": "A4",
+      "scientific_route_ids": [
+        "released-at-origin",
+        "sample-on-time-released-late",
+        "response-as-predictor"
+      ],
+      "source_binding": "options.clocks; origin",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "run-linked exact version",
+      "acquisition_pathway": [
+        "existing",
+        "automatic",
+        "derived"
+      ],
+      "check_evidence": "On-time passes; late, unknown and hidden target excluded; unknown release retains observed value",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "v_asof_observation; observation_version",
+      "mapping_status": "transformable",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Capture actual result log; unknown release remains prospective gap, not observation invalidity.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P001",
+      "fixture_or_sqi": "A2",
+      "scientific_route_ids": [
+        "family-holdout",
+        "row-holdout"
+      ],
+      "source_binding": "unit; family",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source unit/family",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Group-disjoint predictive route passes; row split rejected despite computability",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "experimental_unit; v_group_partition",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Reuse qualified source; no additional annotation.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P002",
+      "fixture_or_sqi": "A7",
+      "scientific_route_ids": [
+        "directly-measured-viability",
+        "complement-derived-viability"
+      ],
+      "source_binding": "viable; nonviable; local denominator declaration",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source replicate",
+      "acquisition_pathway": [
+        "existing",
+        "automatic",
+        "derived"
+      ],
+      "check_evidence": "Percent and same denominator stipulated; complement validated within fixture, other endpoints lack units",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "quantity; observation_version",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "source-reporting",
+      "remediation": "Capture actual quantities/bases for all endpoints; no general complement equivalence.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P003",
+      "fixture_or_sqi": "A1",
+      "scientific_route_ids": [
+        "run-day-profile"
+      ],
+      "source_binding": "day; run",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "run/day index",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Exact local observation day retained; physical sample and event unidentified",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "time_point; observation_version",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "source-reporting",
+      "remediation": "Capture actual collection event when scientifically applicable; not infer physical sample from row.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P004",
+      "fixture_or_sqi": "A1/A4/A6",
+      "scientific_route_ids": [],
+      "source_binding": "local day-index clock declaration",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "fixture-relative clock",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Declared local day index retained; physical origin event unknown",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "clock",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "not-tested",
+      "gap_class": "source-reporting",
+      "remediation": "Link actual origin log or known documented manual clarification if alternatives fail.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P006",
+      "fixture_or_sqi": "A5",
+      "scientific_route_ids": [
+        "independent-normal-assay",
+        "independent-low-assay",
+        "copied-sensor-signal",
+        "shared-calibration"
+      ],
+      "source_binding": "source; sensor_source; calibration labels",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source-record pair",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Mechanism detects copied signal/shared calibration; not actual assay revision or physical independence",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "source_record; observation_version",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "source-reporting",
+      "remediation": "Require actual independent lineage and procedure revision where applicable; qualified protocol linkage preferred.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "comparison-group",
+      "fixture_or_sqi": "A2",
+      "scientific_route_ids": [
+        "family-holdout"
+      ],
+      "source_binding": "family; group_split",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source unit/family",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Group-held-out succeeds; row leakage rejected.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "unit_group; partition_member",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Do not treat family partition as treatment assignment.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "evaluation-split",
+      "fixture_or_sqi": "A2",
+      "scientific_route_ids": [
+        "family-holdout"
+      ],
+      "source_binding": "family; group_split",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source unit/family",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Family disjointness tested.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "v_group_partition",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Maintain group identity, do not impute.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "design-assignment",
+      "fixture_or_sqi": "A3",
+      "scientific_route_ids": [
+        "randomized-contrast"
+      ],
+      "source_binding": "assignment; randomized counts",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "aggregate stratum",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Randomized and adjusted vs crude control matched.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "design; v_design_cells",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "No unit-level assignment or exposure asserted.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "covariate-values",
+      "fixture_or_sqi": "A3",
+      "scientific_route_ids": [
+        "adjust-for-W",
+        "adjust-for-Z"
+      ],
+      "source_binding": "W; Z",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "aggregate stratum",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Both stipulated adjustment routes matched.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "stratum_member",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Requires appropriate graph and overlap.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "population-frame",
+      "fixture_or_sqi": "A3",
+      "scientific_route_ids": [
+        "randomized-contrast"
+      ],
+      "source_binding": "observational; randomized",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "aggregate stratum",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Counts preserved without fabricated unit IDs.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "stratum_cell",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Independent units unverified outside fixture.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "predictor-observation",
+      "fixture_or_sqi": "A4",
+      "scientific_route_ids": [
+        "released-at-origin"
+      ],
+      "source_binding": "timely; delayed; future",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "run-linked exact version",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Timely allowed; future/late withheld or excluded.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "v_asof_observation",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Capture actual collection and release; no target-derived feature.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "decision-origin",
+      "fixture_or_sqi": "A4",
+      "scientific_route_ids": [
+        "released-at-origin"
+      ],
+      "source_binding": "options.origin",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "analysis contract",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Exact inclusive origin gate.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "analysis_contract.cutoff_time_id",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "No cross-clock inference.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "calibration-basis",
+      "fixture_or_sqi": "A6",
+      "scientific_route_ids": [
+        "calibrated-signal"
+      ],
+      "source_binding": "gain; offset; stipulated applicability",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "run/day",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Calibrated route matched; uncalibrated and imperfect proxy failed.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "observation_version; pathway_requirement",
+      "mapping_status": "partial-lossy",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "source-reporting",
+      "remediation": "Actual numeric validity range and unit missing; no biological substitution.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "reference-observation",
+      "fixture_or_sqi": "A6",
+      "scientific_route_ids": [
+        "direct-count"
+      ],
+      "source_binding": "direct",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "run/day",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Direct mechanism matched.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "observation_version",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "No independent physical assay validation.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "candidates",
+      "fixture_or_sqi": "A7",
+      "scientific_route_ids": [
+        "directly-measured-viability"
+      ],
+      "source_binding": "rate",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "candidate level and source replicate",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Five candidates; seven replicates preserved.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "candidate; v_candidate_replicates",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "No physical replicate independence or delivered exposure.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "constraints",
+      "fixture_or_sqi": "A7",
+      "scientific_route_ids": [
+        "complement-derived-viability"
+      ],
+      "source_binding": "options.limits",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "candidate analysis contract",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Every replicate evaluated; failed repeat retained.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "criterion",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Do not extrapolate beyond tested support.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "criterion",
+      "fixture_or_sqi": "A7",
+      "scientific_route_ids": [
+        "directly-measured-viability"
+      ],
+      "source_binding": "options.limits",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "candidate analysis contract",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Thresholds and repeated candidate evaluated.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "criterion",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Local units only.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "support-range",
+      "fixture_or_sqi": "A7",
+      "scientific_route_ids": [
+        "directly-measured-viability"
+      ],
+      "source_binding": "rate",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "candidate",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Only five tested levels evaluated.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "candidate.tested_level",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "No continuous optimum.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "endpoint-rule",
+      "fixture_or_sqi": "A5",
+      "scientific_route_ids": [
+        "independent-normal-assay"
+      ],
+      "source_binding": "options.threshold",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source pair",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Independent/invalid reference controls matched.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "criterion.bound",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Physical assay independence not demonstrated.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P008",
+      "fixture_or_sqi": "not-executed-in-pilot",
+      "scientific_route_ids": [],
+      "source_binding": null,
+      "source_version": null,
+      "source_grain": null,
+      "acquisition_pathway": [],
+      "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": null,
+      "mapping_status": "untested",
+      "preservation_outcome": "not-tested",
+      "scientific_outcome": "not-tested",
+      "gap_class": "unresolved",
+      "remediation": "Link actual clone at inoculation to versioned lineage/cell-bank evidence; do not infer clone from cell line. Manual only for known evidence after all other routes ruled out.",
+      "evidence_ref": "review/miaybe-proposal/reporting-interface.json"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P009",
+      "fixture_or_sqi": "not-executed-in-pilot",
+      "scientific_route_ids": [],
+      "source_binding": null,
+      "source_version": null,
+      "source_grain": null,
+      "acquisition_pathway": [],
+      "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": null,
+      "mapping_status": "untested",
+      "preservation_outcome": "not-tested",
+      "scientific_outcome": "not-tested",
+      "gap_class": "unresolved",
+      "remediation": "Capture exact preparation and actual use; external recipe revision alone is not evidence of use. Manual only for known evidence after all other routes ruled out.",
+      "evidence_ref": "review/miaybe-proposal/reporting-interface.json"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P010",
+      "fixture_or_sqi": "not-executed-in-pilot",
+      "scientific_route_ids": [],
+      "source_binding": null,
+      "source_version": null,
+      "source_grain": null,
+      "acquisition_pathway": [],
+      "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": null,
+      "mapping_status": "untested",
+      "preservation_outcome": "not-tested",
+      "scientific_outcome": "not-tested",
+      "gap_class": "unresolved",
+      "remediation": "Link actual material lot to dispensing/use event; certificate without use linkage insufficient. Manual only for known evidence after all other routes ruled out.",
+      "evidence_ref": "review/miaybe-proposal/reporting-interface.json"
+    },
+    {
+      "proposal_id_or_registry_role": "MIAYBE-P011",
+      "fixture_or_sqi": "not-executed-in-pilot",
+      "scientific_route_ids": [],
+      "source_binding": null,
+      "source_version": null,
+      "source_grain": null,
+      "acquisition_pathway": [],
+      "check_evidence": "No applicable executed route established this obligation; conditional candidate pathways only.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": null,
+      "mapping_status": "untested",
+      "preservation_outcome": "not-tested",
+      "scientific_outcome": "not-tested",
+      "gap_class": "unresolved",
+      "remediation": "Capture executed phase/mode or derive from validated controller records; no inference from label. Manual only for known evidence after all other routes ruled out.",
+      "evidence_ref": "review/miaybe-proposal/reporting-interface.json"
+    },
+    {
+      "proposal_id_or_registry_role": "group-link",
+      "fixture_or_sqi": "A2",
+      "scientific_route_ids": [
+        "family-holdout"
+      ],
+      "source_binding": "family; group_split",
+      "source_version": "1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc",
+      "source_grain": "source unit/family",
+      "acquisition_pathway": [
+        "existing",
+        "automatic"
+      ],
+      "check_evidence": "Group-held-out succeeds; row leakage rejected.",
+      "cdm_version": "0.1.0-pilot",
+      "cdm_path": "unit_group; partition_member",
+      "mapping_status": "exact",
+      "preservation_outcome": "pass",
+      "scientific_outcome": "reference-match",
+      "gap_class": "none",
+      "remediation": "Do not treat family partition as treatment assignment.",
+      "evidence_ref": "review/terroir/analytical-bindings.yaml; benchmarks/analytical-fixtures/registry-links.yaml"
+    }
+  ],
+  "acquisition_conclusions": {
+    "existing": "Native keys, quantity, basis, sample clock and release values support reuse in SQI-0001.",
+    "automatic": "P1/P2 versioned adapters demonstrate deterministic extraction for scoped cases.",
+    "derived": "Exact clock normalization and output unit scale; A7 complement and A6 calibration only within stipulated fixture assumptions.",
+    "external": "No live external link verified; conditional candidates for method, clone, recipe, lot, phase and actual design provenance.",
+    "manual": "No demonstrated necessity for manual re-entry; fallback only documented known information after alternatives assessed; cannot invent missing measurements."
+  },
+  "unresolved": "No experimental or external qualification; no empirical burden reduction measured; untested does not mean unsupported."
+}
