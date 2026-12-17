@@ -210,6 +210,13 @@
   <h2>@@MSG:capture.tab@@</h2>
   <p>@@MSG:capture.intro@@</p>
   <div id="capture-version"></div>
+  <details id="compositions" hidden>
+    <summary>@@MSG:composition.title@@</summary>
+    <p>@@MSG:composition.intro@@</p>
+    <label for="composition-choice">@@MSG:composition.choose@@</label>
+    <select id="composition-choice"></select>
+    <div id="composition-body"></div>
+  </details>
   <nav id="capture-stages" class="explorer-tabs" aria-label="@@MSG:capture.stages@@">
     <button type="button" data-stage="0">@@MSG:capture.capture@@</button>
     <button type="button" data-stage="1">@@MSG:capture.harmonize@@</button>
@@ -239,6 +246,7 @@
 <script>@@REVIEW_SCRIPT@@</script>
 <!-- capture-start -->
 <script>@@CAPTURE_SCRIPT@@</script>
+<script>@@COMPOSITION_SCRIPT@@</script>
 <!-- capture-end -->
 <script>@@NAVIGATION_SCRIPT@@</script>
 </body>
