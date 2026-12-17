@@ -1140,3 +1140,106 @@ media-feeding:
   mixture-axis: Synthetic formulation cost index versus mean harvest titer (g/L). Each point is a tested mixture.
   schedule: Feed timing at equal total delivery
   schedule-axis: Elapsed hours versus mean glucose (mmol/L). Early feed is solid and late feed is dashed.
+
+capture:
+  tab: MIAYBE capture
+  skip: Skip to MIAYBE capture
+  intro: Local synthetic-data demonstrator for SQI-0001. Reporting checks are not scientific answerability. Nothing is uploaded or executed.
+  stages: Capture workflow
+  capture: Capture
+  harmonize: Harmonize
+  validate: Validate
+  terroir: TERROIR inspection
+  answer: Scientific answer
+  source-title: Source measurements and study context
+  source-help: Use a small CSV or type measurements directly. Keep identifiers and native values; explicitly map the source columns. The sample is illustrative, not an executed benchmark. Starting another source clears the previous source context and claims.
+  load-sample: Load illustrative SQI-0001 CSV
+  manual-grid: Start manual grid
+  csv: Import local synthetic CSV
+  imported: CSV read locally. Select every source column and enter documented source context.
+  bad-csv: CSV rejected. Use a nonempty CSV under 128 KB with unique nonblank headers, at most 60 columns and 200 consistently sized rows.
+  sample-loaded: Illustrative SQI-0001 inputs loaded; no scientific result has been computed.
+  study: Study namespace
+  artifact: Source artifact
+  revision: Source revision
+  clock: Source clock identifier
+  origin: Actual clock-origin event
+  quantity: Quantity identifier
+  unit: Native measurement unit
+  basis: Measurement basis
+  scope: Clock scope
+  time-unit: Elapsed-time unit
+  shared-context: Shared context applies only where the source explicitly establishes that same meaning and clock. Use a distinct clock per independent scope; conflicting shared information stays unresolved. Custom terms are not mapped automatically.
+  choose: Choose or leave unknown
+  custom: Custom / needs qualification
+  custom-term: Original custom term
+  mapping: Source column mapping
+  measurements: Manual measurements
+  add-row: Add measurement row
+  row-limit: At most 200 local measurement rows are allowed.
+  row-action: Action
+  remove: Remove
+  preview: Preview mapping and capture
+  changed: Source changed. Previous captured claims and preview are cleared; regenerate before validation.
+  mapping-preview: Source mapping preview
+  mapping-required: No current complete mapping. Return to Capture and explicitly map all six distinct columns, then preview.
+  gaps: Source gaps
+  roles: MIAYBE information occurrences
+  role-help: The source mapping captures candidate metadata automatically when available. Select an occurrence to review its meaning and evidence, or add a documented occurrence at the specification's grain. A missing or unresolved value does not require a new measurement.
+  role: Specification element
+  target: Target record
+  record-version: Target record version
+  pathway: Acquisition pathway
+  status: Reporting disposition
+  occurrences: Occurrence count
+  add-claim: Review another role occurrence
+  add-item: Add item
+  edit: Review
+  unreviewed: "Roles without a captured or reviewed occurrence (applicability not established):"
+  role-editor: Review information occurrence
+  applies: Applicable to this use?
+  unknown: Unknown
+  "yes": "Yes"
+  "no": "No"
+  reason: Documented reason
+  value-format: Value format
+  timestamp-help: Enter an ISO 8601 timestamp with an explicit UTC offset, e.g. 2026-01-01T12:00:00Z.
+  check-state: Evidence state
+  check-ref: Evidence reference or unresolved reason
+  manual-help: Manual reporting is a fallback for known facts only. Review all nonmanual pathways and record reasons and evidence first. If a qualified or unresolved alternative remains, do not require manual re-entry.
+  save-claim: Save reviewed occurrence
+  pending-evidence: Source value is captured or missing; source semantics and evidence still need qualification.
+  transform-help: Document the actual transformation identifier, revision and source inputs. Entering these references does not execute or qualify a transformation.
+  invalid-claim: Occurrence is incomplete or invalid at the required grain. Check the typed value, context, source, evidence and missing-value reason.
+  saved: Occurrence saved. Evidence assertions still require independent checking.
+  candidate-satisfied: Candidate reporting satisfied (assertions only)
+  unresolved-applicability: Unresolved applicability
+  unresolved-value: Missing / unresolved information
+  not-applicable: Not applicable
+  unresolved-evidence: Unresolved evidence / semantics
+  rejected-evidence: Contradicted evidence
+  manual-fallback-unjustified: Manual fallback not justified
+  unresolved-alternatives: Nonmanual alternatives unresolved
+  invalid: Invalid draft
+  validation-title: Reporting validation preview
+  validation-help: Counts describe information occurrences by declared acquisition pathway, including automatic mapping of already supplied source context and unresolved assertions; they do not measure effort or time saved. This browser checks draft structure and candidate evidence states; authoritative Python validation and actual source/evidence checks are separate.
+  measurement-counts:
+    text: '{total} measurement rows; {missing} missing numeric values; {invalid} rows with invalid identity, time or measurement.'
+    parameters: {total: number, missing: number, invalid: number}
+  no-answer: No scientific answer is available from this capture preview. Missing measurements, unresolved metadata and scientific eligibility are distinct.
+  export: Export local capture draft (JSON)
+  draft: Inspect capture draft and provenance
+  terroir-help: Expected mapping targets from the accepted pilot binding; these are contract descriptions, not loaded records or query output. TERROIR version
+  mapping-source: Source binding
+  mapping-target: TERROIR target
+  mapping-condition: Qualification condition
+  not-executed: Not executed — live TERROIR loading, querying and independent answer comparison are deferred to the integration ticket.
+  scroll-table: Scrollable capture table
+  context-gaps: Missing shared source context —
+  review-alternatives: Review nonmanual alternatives
+  fallback-blocked: Manual value entry is blocked until all nonmanual alternatives are documented as unavailable, unqualified or inapplicable.
+  retrospective: SQI-0001 uses retrospective observations, not prospective availability.
+  gap-identity: Missing or duplicate identity / linkage
+  gap-missing: Missing measurement
+  gap-invalid: Invalid measurement
+  gap-time: Missing or invalid elapsed time

@@ -294,3 +294,17 @@ html { scroll-padding-top: 5rem; }
 .prototype-plots figcaption { font-size: .9rem; }
 @media (max-width: 48rem) { .prototype-plots { grid-template-columns: minmax(0, 1fr); } }
 .benchmark-qualification-records, .execution-pilot { overflow-wrap: anywhere; }
+
+/* Offline MIAYBE capture uses the existing Explorer layout and tables. */
+#miaybe-capture .capture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; margin: .75rem 0; }
+#miaybe-capture label { margin-block: .35rem; min-width: 0; }
+#miaybe-capture label span { display: block; overflow-wrap: anywhere; }
+#miaybe-capture button { margin: .2rem .3rem .2rem 0; }
+#capture-stages { position: static; flex-wrap: wrap; }
+#capture-stages [aria-current="step"] { color: white; background: #15594f; }
+#miaybe-capture fieldset { min-width: 0; margin: .5rem 0; border: 1px solid #c4d4cf; border-radius: .3rem; }
+#miaybe-capture fieldset legend { font-weight: 650; overflow-wrap: anywhere; }
+#miaybe-capture pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f6f8f6; padding: .7rem; max-height: 24rem; overflow: auto; }
+#miaybe-capture .benchmark-table input { min-width: 7rem; }
+#miaybe-capture td, #miaybe-capture th { overflow-wrap: anywhere; }
+#miaybe-capture [hidden] { display: none !important; }
