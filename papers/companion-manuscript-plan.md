@@ -6,7 +6,11 @@
 
 The [scientific acceptance record](https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178) applies to the historical V1 analysis. The December 16 refinement and accepted reporting and CDM work support the conditional specification and preservation results. The selected-case extension documents 14 matches and 11 abstentions. These are separate decisions from institutional permission to publish.
 
-**Open scientific dependency.** [#287](https://github.com/lewiscelllabs/bioprocess-sq/issues/287) remains subject to acceptance of [PR #295](https://github.com/lewiscelllabs/bioprocess-sq/pull/295). Supplement S5 records the candidate comparison at `bbddc7f57c35f532a2df845453a56bd6a22a9ac5` separately. It supplies no final manuscript claim. Before finalizing, verify the accepted revision and its file hashes, rerun the local integration checks, reconcile the candidate values, update the inventory and text, then complete the abstract, integrated results and conclusions. Retain the original absence of tested budget curves even after acceptance.
+The [integrated evidence](https://github.com/lewiscelllabs/bioprocess-sq/blob/242803eef1531a1204c9c63f08ef0c9532c262a4/docs/scientific-reuse-handoff.md) from [#287](https://github.com/lewiscelllabs/bioprocess-sq/issues/287) is accepted for **manuscript synthesis only**. It preserves the original budget curves and adds the overlap analysis in Supplement S5.
+
+### Reconciliation with the scientific handoff
+
+The [handoff on #99](https://github.com/lewiscelllabs/bioprocess-sq/issues/99#issuecomment-7808468541) cited `b540e99815a44c6885166140a16a30e9df4775ea`. The maintainer authorized `242803eef1531a1204c9c63f08ef0c9532c262a4` for this manuscript. The subsequent [test correction](https://github.com/lewiscelllabs/bioprocess-sq/commit/bbddc7f57c35f532a2df845453a56bd6a22a9ac5) changed only the corpus disclosure and browser tests. The handoff document, assessment JSON and generating script have identical SHA-256 digests at all three revisions, as listed for the manuscript pin in the inventory. Local replay at the authorized and corrected revisions gave the same counts. These checks establish scientific continuity only. Acceptance of the integrated implementation, hosted deployment and any distribution remain separate decisions.
 
 ## Manuscript structure
 
@@ -21,14 +25,7 @@ The [scientific acceptance record](https://github.com/lewiscelllabs/bioprocess-s
 
 Use the commands in [Supplement S6](companion-supplement.md#s6-reproduction). Confirm that the ranked count and support plots measure candidate associations and that the coverage figure retains both historical unestimated panels. Check the elbow markers against the uniform-weight knee record. Distinguish the defined eleven-role set from a free eleven-role search. The two supplementary figures display historical inputs only.
 
-Run `python papers/check_companion.py` in a full-history clone to verify accepted pins, citations, probe counts, instance outcomes and overlapping identities. The checker verifies links to frozen records and the citation sequence. Scientific reading still requires the source locators and scope notes in the [evidence matrix](../docs/literature/companion-review/evidence.md).
-
-To inspect the provisional integration separately, fetch the review head before the detached worktree command in S6. Verify that the pinned object is present. The default check excludes candidate digests.
-
-```sh
-git fetch origin refs/pull/295/head
-python papers/check_companion.py --include-candidate
-```
+Follow S6 to obtain the manuscript evidence commit, then run `python papers/check_companion.py` in a full-history clone to verify accepted pins, citations, probe counts, instance outcomes and overlapping identities. The checker verifies links to frozen records and the citation sequence. Scientific reading still requires the source locators and scope notes in the [evidence matrix](../docs/literature/companion-review/evidence.md).
 
 ## Institutional clearance and submission preparation
 

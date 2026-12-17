@@ -1,6 +1,5 @@
 """Check pinned manuscript evidence, identifiers and citations without a corpus bundle."""
 
-import argparse
 import csv
 import hashlib
 import json
@@ -16,24 +15,20 @@ def require(test, message):
         raise ValueError(message)
 
 
-def verify(include_candidate):
+def verify():
     text = (PAPERS / "companion-manuscript.md").read_text()
     supplement = (PAPERS / "companion-supplement.md").read_text()
     files = {}
-    skipped = 0
     with (PAPERS / "companion-evidence.tsv").open() as source:
         for row in csv.DictReader(source, delimiter="\t"):
             rev, path = row["commit"], row["path"]
-            require(row["status"] in {"accepted", "candidate"}, path)
+            require(row["status"] in {"accepted", "manuscript-only"}, path)
             require(re.fullmatch("[a-f0-9]{40}", rev) and f"/{rev}/{path})" in supplement, path)
-            if row["status"] == "candidate" and not include_candidate:
-                skipped += 1
-                continue
             blob = subprocess.check_output(["git", "show", f"{rev}:{path}"], cwd=PAPERS.parent)
             require(hashlib.sha256(blob).hexdigest() == row["sha256"], path)
             require(path not in files, path)
             files[path] = blob
-    print(f"Verified {len(files)} file digests. Candidate files skipped: {skipped}")
+    print(f"Verified {len(files)} file digests.")
 
     body, bibliography = text.split("## References\n")
     citations = {int(n) for group in re.findall(r"\[(\d+(?:, \d+)*)\]", body)
@@ -85,19 +80,31 @@ def verify(include_candidate):
             "Curated compositions")
     require(all(parents[c["sqi"]] == c["sq"] for c in children), "Composition parents")
     require(len({c["sqi"] for c in children} & {r["sqi"] for r in records}) == 3, "Overlap")
-    if "review/terroir/reuse-assessment.json" in files:
-        reuse = json.loads(files["review/terroir/reuse-assessment.json"])
-        summary = reuse["summary"]
-        any_sq = {parents[i] for i in matched}
-        all_sq = any_sq - {parents[i] for i in set(parents) - matched}
-        require(len(any_sq) == summary["matched_any_sq"] == 14, "Any-instance count")
-        require(len(all_sq) == summary["matched_all_sq"] == 9, "All-instance count")
-        require(summary["untested"] == len(parents) - len(records) == 261, "Untested")
-    print("Citation numbering, probe, selected outcomes, overlap and compositions agree.")
+    reuse = json.loads(files["review/terroir/reuse-assessment.json"])
+    summary = reuse["summary"]
+    any_sq = {parents[i] for i in matched}
+    all_sq = any_sq - {parents[i] for i in set(parents) - matched}
+    require(len(any_sq) == summary["matched_any_sq"] == 14, "Any-instance count")
+    require(len(all_sq) == summary["matched_all_sq"] == 9, "All-instance count")
+    require(summary["untested"] == len(parents) - len(records) == 261, "Untested")
+    expected = {"automatic": 897, "existing": 740, "derived": 6, "external": 0, "manual": 0}
+    require(reuse["pathway_occurrences"] == expected, "Acquisition counts")
+    manual = [c["pathways"]["manual"] for c in reuse["controls"]
+              if c["control"] == "explicit-known-declarations" and c["outcome"] == "ready"]
+    require(len(manual) == 4 and sum(manual) == 217, "Manual fallback controls")
+    projected = json.loads(files["review/miaybe-proposal/assessment.json"])["portfolios"]
+    for prior, current in zip(projected, reuse["portfolios"], strict=True):
+        q = prior["candidate_projection"]
+        require(q == current["projection"], "Historical projection changed")
+        count = len(matched - set(prior["uncovered_sqi"]))
+        require(count == current["projected_and_matched"], "Intersection with recovery")
+        columns = (current["role_count"], current["burden"], q["any_sq"], q["all_catalog_sq"],
+                   q["sqis"], count, current["matched_with_observed_used_roles_contained"])
+        require("| " + " | ".join(map(str, columns)) + " |" in supplement, "Table S5")
+        if current["role_count"] == 7:
+            require(matched & set(prior["uncovered_sqi"]) == {"SQI-0011"}, "Elbow discrepancy")
+    print("Citations, probe, outcomes, compositions, reporting counts and Table S5 agree.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--include-candidate", action="store_true",
-                        help="Also check pending files if their Git objects are present.")
-    verify(parser.parse_args().include_candidate)
+    verify()
