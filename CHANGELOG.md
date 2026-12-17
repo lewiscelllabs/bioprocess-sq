@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add the [local TERROIR semantic mapping interface](docs/terroir-semantic.md) (#273), with versioned provisional terms, exact typed keys/lineage, unresolved mapping dispositions and bounded relational query-equivalence controls; no live VKG or fixture ingestion.
 - Propose a [scientifically derived local DuckDB CDM pilot](docs/terroir-cdm-proposal.md) for #38 (approval gate for additional effort), and record exact frozen-corpus replay and SQI-0001 baseline checks without claiming CDM conformance.
 - Add a [TERROIR adequacy design review and local preservation probes](docs/terroir-adequacy.md) for seven accepted analytical fixtures; document blocked actual CDM mapping and corpus round-trip, with MIAYBE/manuscript feedback (#38).
 - Add the [provisional MIAYBE–TERROIR reporting interface](docs/miaybe-terroir-interface.md) with evidence conditions for existing/automatic/derived/externally linked/manual acquisition pathways and illustrative acceptance tests; leave final requiredness pending #38 validation (#37).
