@@ -256,6 +256,11 @@ Scientific approval concerns the question and design. Evaluation execution is re
 
 ## Release checklist
 
+The [local scientific specification export](specification-export.md) prepares a
+version-namespaced, checksum-verified contract bundle from a clean exact tagged
+checkout (or a clearly labeled SHA-pinned preview before tagging). Building it
+does not authorize distribution or create a release; the gates below still apply.
+
 ### Preview a scoped release
 
 Use a clean checkout of the exact target branch, with Python dependencies and Node.js installed. Fetch the intended remote's tags first. Keep the review manifest, decision export and generated artifacts outside the checkout. Use the same optional `--assessments` JSON provided for adjudication. The release preview validates and applies the approved-looking changes only in a disposable checkout. It never authorizes them.
