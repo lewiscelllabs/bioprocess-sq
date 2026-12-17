@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Propose a [scientifically derived local DuckDB CDM pilot](docs/terroir-cdm-proposal.md) for #38 (approval gate for additional effort), and record exact frozen-corpus replay and SQI-0001 baseline checks without claiming CDM conformance.
+- Add a [TERROIR adequacy design review and local preservation probes](docs/terroir-adequacy.md) for seven accepted analytical fixtures; document blocked actual CDM mapping and corpus round-trip, with MIAYBE/manuscript feedback (#38).
 - Add the [provisional MIAYBE–TERROIR reporting interface](docs/miaybe-terroir-interface.md) with evidence conditions for existing/automatic/derived/externally linked/manual acquisition pathways and illustrative acceptance tests; leave final requiredness pending #38 validation (#37).
 - Refine the [proposed MIAYBE availability and preservation contract](docs/proposed-miaybe-reporting.md#preliminary-38-feedback-and-availability-correction) after preliminary #38 feedback: retain observed values when release is unknown and enforce prospective timing eligibility without claiming actual TERROIR defects (#37).
 - Add a de novo [MIAYBE reporting proposal for human review](docs/proposed-miaybe-reporting.md) from accepted lean V1 evidence, with conditional role definitions, a shared logical semantic profile, illustrative harmonization checks, and reproducible projected coverage, priority and elbow/burden diagnostics (#37).

@@ -1,0 +1,238 @@
+version: 0.1.0-review
+input_commit: 332720693de2450685a3bad5b23041ee6e307ecb
+gate: https://github.com/lewiscelllabs/bioprocess-sq/issues/257#issuecomment-7779809178
+scope: Seven existing exact-answer archetypes; one eligible existing corpus context; no CDM redesign.
+resources:
+  terroir_schema: {status: unavailable, revision: null}
+  arbor_transformations: {status: unavailable, revision: null}
+  authorized_test_environment: {status: unavailable, revision: null}
+  discovery: Default-branch recursive tree and connected repository searches for TERROIR and ARBOR; no versioned implementation or authorized execution endpoint found. The companion project describes the intended architecture, not a CDM contract.
+  corpus_payload: {status: unavailable, revision: null, context: core-peak_observed_vcd, view: reference-complete, sqi: SQI-0001, eval: EVAL-0001}
+  local_adapter: SQLite in-memory fixture transport, not TERROIR or ARBOR; no physical CDM mapping.
+pins:
+  review/requirements/registry.json: 6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e
+  review/miaybe-proposal/semantic-profile.json: a096c74fae7f17ab077e5d7b6d208697bb17933495ec2b23e349a216c97a12f2
+  review/miaybe-proposal/specification.json: 1c8823b16a7b6f8b4b37d71043b3586f38031f0596aa8da6bbfadd1b0e7b0725
+  review/miaybe-proposal/assessment.json: 682c8bf5dc9021508b1b4bb9907122d628ca91f103989a5c3006176a4cd215ae
+  review/miaybe-proposal/methodology-assessment.json: 58ea0069c4b72feafaad90478e7a3c8367db8760e7166755fe641d9d7696ad50
+  review/miaybe-proposal/harmonization-examples.json: 9aa74f261a05f46e1365ed3fd995f2a56c1ec03250292c780fc057b9fe4b218a
+  benchmarks/analytical-fixtures/inputs.yaml: 09d79b1d0be21cddef645ca4d104c5f95d062fcf5d3db530bfe1bda5c75aa495
+  benchmarks/analytical-fixtures/references.yaml: 0a91b386710c289e7caeb59c87b5b5cb3db0ecc254c9b140c6f121e3f165ff9b
+  benchmarks/analytical-fixtures/registry-links.yaml: 741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd
+  benchmarks/ablation/results.json: 268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8
+  benchmarks/synthetic/execution/summary.json: 6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff
+  review/miaybe-proposal/harmonization-examples.schema.json: 8b4691d7bbb0396bf77638230aada1941ef7eaceacb974c0f529bdfd7a714824
+  scripts/assess_miaybe_methodology.py: 750926fbb756198b9132e0c4fbd9c909558ecaa9a18f9cbf34b84866dd4a306c
+  scripts/assess_miaybe_proposal.py: 2fbe9e7285b643d786257c461b47e0b9cb818150e8e4cf79894f870fcab4a8a5
+  scripts/generate_requirement_registry.py: c01ff8818c7610226c0743756cc0617f1811c534f61dce2598400c3e6dd62a56
+  scripts/check_analytical_fixtures.py: dbb1d7affe9fb5a5a8a3819711f683a73e6f821a840d51baffc72577f59c608c
+  scripts/evaluation_contract.py: d173405fd7af124532f0a52ffa323cded1af92a1cfdcd85641428163c6c72ec9
+  scripts/evaluation_templates.py: c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3
+  scripts/execution_methods.py: ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca
+  scripts/execution_plan.py: 08a72df8c5d377d8f2a9a43a550c569e6c5322ad29bfdc42ca93db3412ac58bb
+  scripts/execution_worker.py: b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984
+  scripts/information_mask.py: 525712fce19e80c4be197ccd6d5bd3576a7cd7e5fcf38302586132918fd4d116
+  scripts/qualification_diagnostics.py: efadd8c8b849c0292d18e64ff4f7f9d10797c24098abd01eccd62042a0df900e
+  scripts/run_evaluations.py: 7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c
+  scripts/run_template_pilot.py: 52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41
+  benchmarks/evaluation/templates.yaml: 2b218cfbc3676f1a413d33a8f7052015eb6394cd4372ba70129cdd3d23107d3a
+  benchmarks/evaluation/references.yaml: b7daf1ee1fd4104496df8a39c6b08a69a3f95f9e2a45dd6f10cfcc9886e3f3b6
+# Design checks only: paths are source/profile bindings, never guessed CDM columns.
+# Each row states the acceptance condition, possible acquisition, and corrective action.
+review_roles:
+  unit-id:
+    source_binding: "A1.run; A2.unit; A6.unit; example study/unit/sample"
+    grain_and_links: "Study-scoped experimental unit, distinct from sample/observation and independent grouping."
+    unit_basis_conversion: "Opaque namespaced key; no numeric coercion."
+    time_scope: "Persistent over study, with explicit lineage for changes."
+    provenance_and_missingness: "Persistent source key or verified composite; unresolved join must fail."
+    remediation: "P001: require resolvable unit key and independence definition; auto-link from ELN/LIMS; a surrogate never establishes independence."
+  measurement-unit:
+    source_binding: "Example mappings and observations: quantity/analyte/basis/original unit; A1/A7 numerical columns lack explicit unit dictionaries"
+    grain_and_links: "Observation or versioned feature dictionary uniquely linked to observation."
+    unit_basis_conversion: "Keep source and canonical units/values and conversion factor; no mass/molar or viable/total substitution."
+    time_scope: "Mapping and method revision applicable at acquisition."
+    provenance_and_missingness: "Version/source of mapping; unresolved basis not guessed."
+    remediation: "P002: confirm mapping at feature grain and keep original; manually resolve ambiguous basis only if known; unit code alone insufficient."
+  sample-time:
+    source_binding: "A1.day; A4.options.clocks; example sample.collection_time"
+    grain_and_links: "Actual sample/event and target unit; preserve repeated observations."
+    unit_basis_conversion: "Hours/days only with declared compatible origin."
+    time_scope: "Actual collection, not nominal schedule or release."
+    provenance_and_missingness: "Log or time source; unknown not replaced by planned time."
+    remediation: "P003: acquire actual timestamp from instrument/event log, compute elapsed only with qualified clock."
+  time-origin:
+    source_binding: "A4.options.origin/clocks; example clock.origin_event and unit_ref"
+    grain_and_links: "Clock ID, unit/study scope and event/anchor; don't conflate clocks."
+    unit_basis_conversion: "Elapsed transform conditional on clock alignment."
+    time_scope: "Actual reference event; distinct from decision cutoff."
+    provenance_and_missingness: "Clock provenance; unknown alignment remains unresolved."
+    remediation: "P004: capture event and scope once, align clocks only when supported; document relative-only source."
+  comparison-group:
+    source_binding: "A2.family; A3.arm; example contrast.factor_id/level/basis"
+    grain_and_links: "Per independent unit in named contrast, actual vs assigned level and factor; family not automatically treatment."
+    unit_basis_conversion: "Local group labels not equivalent; factor and level units required."
+    time_scope: "Membership/exposure may change over process; same contrast window."
+    provenance_and_missingness: "Assignment table, actual exposure/event trace; no endpoint-inferred membership."
+    remediation: "P005: preserve assigned and delivered exposure distinctly; require contrast/factor identity, not group label only."
+  method-id:
+    source_binding: "A5.source/sensor_source; example methods and method_ref"
+    grain_and_links: "Observation/assay to method revision; calibration and originating signal separately keyed."
+    unit_basis_conversion: "Same procedure identifier not proof of quantity or assay equivalence."
+    time_scope: "Version at acquisition; calibration validity range."
+    provenance_and_missingness: "Protocol accession and source lineage; unknown version not matched."
+    remediation: "P006: link existing method revision plus independent calibration/source where applicable; need independent assay if none was performed."
+  release-time:
+    source_binding: "A4.options.clocks; example observation.release_time"
+    grain_and_links: "Exact observation/version available to analyst."
+    unit_basis_conversion: "Compatible elapsed clock and units; preserve source."
+    time_scope: "Availability and sample clocks separately; cutoff inclusive."
+    provenance_and_missingness: "LIMS approval/archive log; unknown release cannot qualify as timely."
+    remediation: "P007: support unknown/unavailable release without dropping observed measurement; restrict only prospective use until resolved."
+  clone-id:
+    source_binding: "Example clone_ref and references (no A1-A7 clone experiment)"
+    grain_and_links: "Actual unit/cell bank accession, namespace and lineage/mixture where relevant."
+    unit_basis_conversion: "Opaque accession, not host/species synonym."
+    time_scope: "At inoculation/use, lineage version if applicable."
+    provenance_and_missingness: "Cell bank resolution; unknown cannot be guessed."
+    remediation: "P008: autolink validated clone accession; manual fallback if documented; not a genomic measurement."
+  recipe-id:
+    source_binding: "Example material_use.recipe_ref and revision (no compositional equivalence tested)"
+    grain_and_links: "Actual preparation/use to formula revision and components/amounts."
+    unit_basis_conversion: "Recipe identity not proof of concentrations, delivered amount or composition."
+    time_scope: "Revision and use event, including feeds/changes."
+    provenance_and_missingness: "Inventory/preparation trace; confidential composition remains unavailable."
+    remediation: "P009: link recipe revision and actual use; if composition is needed and not documented, request data/measurement conditionally."
+  material-lot-id:
+    source_binding: "Example material_use.lot_ref and references"
+    grain_and_links: "Material-use event to actual lot(s), distinct from formulation."
+    unit_basis_conversion: "Opaque namespaced identifier; no label/date inference."
+    time_scope: "Lot at dispensing/use; preserve changes."
+    provenance_and_missingness: "Barcode/dispensing trace, certificate if available."
+    remediation: "P010: auto-link trace or known lot; unlinked certificate not evidence of actual use."
+  culture-mode:
+    source_binding: "Example culture_phase.mode/unit_ref"
+    grain_and_links: "Executed unit phase, potentially many phases per run."
+    unit_basis_conversion: "Controlled mode definition, not vessel type or isolated concentration."
+    time_scope: "Effective phase boundary; actual execution not nominal protocol."
+    provenance_and_missingness: "Executed configuration/log; preserve unknown."
+    remediation: "P011: scope mode to phase; require phase times only when scientifically relevant."
+  observation-link:
+    source_binding: "A1.run/day; A6.unit; example sample_ref and observation IDs"
+    grain_and_links: "Distinct observation, sample, unit and aliquot/assay link."
+    unit_basis_conversion: "No merge of rows on shared nominal time."
+    time_scope: "Repeated samples and measurements retain identity."
+    provenance_and_missingness: "Source record key; flag failed joins instead of imputing."
+    remediation: "Protect keys and multiplicity across transforms; auto-link where validated."
+  endpoint-observation:
+    source_binding: "A1.vcd; A3.endpoint; A4.endpoint; A7.ammonia/viable/nonviable/titer"
+    grain_and_links: "Observed endpoint linked to unit/sample/feature and status."
+    unit_basis_conversion: "Measurand, value, denominator, unit; method compatibility required."
+    time_scope: "Prespecified endpoint window and actual collection."
+    provenance_and_missingness: "Measured/derived provenance; no synthetic fill or use of hidden truth."
+    remediation: "Reuse actual observations or qualified alternate; otherwise new measurements only if needed for the target SQ."
+  predictor-observation:
+    source_binding: "A2.feature; A4.timely/delayed/future; A6.signal"
+    grain_and_links: "Predictor keyed to source observation and independent unit."
+    unit_basis_conversion: "Unambiguous quantity, calibration and basis."
+    time_scope: "Availability at analysis origin, no held-out response leakage."
+    provenance_and_missingness: "Lineage and access cutoff; unknown timing fails prospective eligibility."
+    remediation: "Link existing observations/logs; if unavailable, measure or abstain, not new manual metadata masquerading as signal."
+  reference-observation:
+    source_binding: "A6.direct; A5.readout (mechanism)"
+    grain_and_links: "Same target/sample/time with independent procedure and source."
+    unit_basis_conversion: "Compatible target and calibration; independent assay not an alias."
+    time_scope: "Matched sample/window."
+    provenance_and_missingness: "Independent signal and calibration lineage."
+    remediation: "Link independent reference when available; otherwise perform independent measurement if required."
+  group-link:
+    source_binding: "A2.family"
+    grain_and_links: "Independent family/block separate from row and sample."
+    unit_basis_conversion: "Identifier with explicit meaning, no row-based substitute."
+    time_scope: "Partition unit fixed before analysis."
+    provenance_and_missingness: "Parent/lineage link; missing family precludes grouped holdout."
+    remediation: "Capture lineage or block identifier once; do not infer independence from unique row IDs."
+  evaluation-split:
+    source_binding: "A2.group_split,row_split; A4.split/options.partitions"
+    grain_and_links: "Assignment at independent unit/group; disjoint partitions."
+    unit_basis_conversion: "Categorical train/test labels."
+    time_scope: "Locked prior to analysis; no held-out target access."
+    provenance_and_missingness: "Versioned split rule and actual memberships."
+    remediation: "Derive split from existing group keys under frozen protocol; validate disjointness."
+  design-assignment:
+    source_binding: "A3.assignment,arm and distinct randomized/observational count columns"
+    grain_and_links: "Design and unit/stratum grain; actual and assigned arms distinct."
+    unit_basis_conversion: "Preserve counts and design type separately."
+    time_scope: "Assignment precedes exposure; covariates pre-treatment."
+    provenance_and_missingness: "Original assignment, randomization record; no causal claim from table alone."
+    remediation: "Link design records; if no suitable study design, new design/experiment rather than metadata substitution."
+  covariate-values:
+    source_binding: "A3.W,Z"
+    grain_and_links: "Pre-exposure covariates at unit/stratum grain."
+    unit_basis_conversion: "Definition and support, not merely numeric labels."
+    time_scope: "Before exposure."
+    provenance_and_missingness: "Measured covariates and overlap assumptions."
+    remediation: "Existing data or measurement; causal validity remains an analytical/design question."
+  factor-observation:
+    source_binding: "A3.arm; example factor/level"
+    grain_and_links: "Actual measured/executed factor at unit,event or contrast grain."
+    unit_basis_conversion: "Declared factor definition and level unit."
+    time_scope: "Actual exposure window."
+    provenance_and_missingness: "Delivered event record vs planned assignment."
+    remediation: "Capture actual delivery from controller; manual clarification if known; measure if actual exposure unobserved and essential."
+  calibration-basis:
+    source_binding: "A5.calibration/sensor_calibration; A6.gain/offset"
+    grain_and_links: "Assay/source and external calibration version."
+    unit_basis_conversion: "Gain/offset with valid signal and target basis; reject zero gain or out-of-range proxy."
+    time_scope: "Applicable calibration window."
+    provenance_and_missingness: "Independent paired calibration evidence; do not infer numeric parameters."
+    remediation: "Reuse qualified calibration or generate reference calibration measurement; keep direct and derived routes separate."
+  decision-origin:
+    source_binding: "A4.options.origin"
+    grain_and_links: "Forecast decision context and clock."
+    unit_basis_conversion: "Compare on aligned origin clock."
+    time_scope: "Information cutoff distinct from endpoint horizon."
+    provenance_and_missingness: "Prespecified analytical decision time."
+    remediation: "Derive eligibility from recorded clocks and cutoff only; unknown release fails safe."
+  endpoint-rule:
+    source_binding: "A5.options.threshold"
+    grain_and_links: "Versioned analysis contract tied to target and assay."
+    unit_basis_conversion: "Threshold in same quantity/basis."
+    time_scope: "Prespecified threshold/window."
+    provenance_and_missingness: "Protocol/criterion, not a measurement."
+    remediation: "Link analysis rule; do not infer threshold from outcome."
+  candidates:
+    source_binding: "A7.rate"
+    grain_and_links: "Tested candidate levels and replicate memberships."
+    unit_basis_conversion: "Ordered rate with explicit units in real data."
+    time_scope: "Prespecified candidate set."
+    provenance_and_missingness: "Preserve every tested rate and replicate."
+    remediation: "Reuse intervention schedule or actual levels; do not silently drop failing replicates."
+  support-range:
+    source_binding: "A7.rate; A6 calibration assumptions"
+    grain_and_links: "Candidate domain or calibration range."
+    unit_basis_conversion: "Compatible ordered quantity."
+    time_scope: "Operating regime at measurement."
+    provenance_and_missingness: "Declared valid range; unknown extrapolation not qualified."
+    remediation: "Link design/calibration scope; no extrapolation from toy optimum."
+  constraints:
+    source_binding: "A7.options.limits"
+    grain_and_links: "Constraint per outcome and replicate, inclusive bounds."
+    unit_basis_conversion: "Same quantity/basis as each observed constraint."
+    time_scope: "Prespecified evaluation scope."
+    provenance_and_missingness: "Versioned constraints; no absent constraint treated as satisfied."
+    remediation: "Link protocol; require all applicable measured outcomes."
+  criterion:
+    source_binding: "A7.options.limits; references.yaml criteria"
+    grain_and_links: "Analysis contract; do not put expected answers in analyst inputs."
+    unit_basis_conversion: "Tolerance/constraint units."
+    time_scope: "Locked prior to scoring."
+    provenance_and_missingness: "Reference zone separate from analyst projection."
+    remediation: "Preserve acceptance criterion and oracle isolation; no new score claims."
+  transform-lineage:
+    source_binding: "Example transform.scale/profile_revision/mapping_revision/provenance"
+    grain_and_links: "Original observation to derived canonical version."
+    unit_basis_conversion: "Retain original scale/unit and reproducible mapping."
+    time_scope: "Effective transformation revision."
+    provenance_and_missingness: "Unknown transform never silently normalized."
+    remediation: "Record ETL version, inputs and original evidence; fix conversion rather than ask contributor to re-enter values."
