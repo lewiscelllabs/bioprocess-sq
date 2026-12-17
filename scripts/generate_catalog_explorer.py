@@ -24,6 +24,7 @@ from explorer_prototype import build_prototype
 from explorer_media_feeding import build_media_feeding
 from explorer_disclosure import public_plan
 from explorer_miaybe import build_capture
+from explorer_compositions import build_compositions
 from explorer_messages import REFERENCE, load_messages, validate_references
 from generate_benchmark_index import AGGREGATE_KEYS, REDACTED_QUESTION_KEY, build_benchmark_index
 from shared_study_coverage import load_design, public_projection
@@ -150,6 +151,7 @@ def render(index, *, source_base=None, rights_notice="", messages=None):
         "SCRIPT": "explorer.js",
         "PROGRESS_SCRIPT": "progress.js",
         "CAPTURE_SCRIPT": "miaybe.js",
+        "COMPOSITION_SCRIPT": "compositions.js",
     }
     scripts = {name: (SOURCES / name).read_text(encoding="utf-8") for name in script_files.values()}
     template = (SOURCES / "template.html").read_text(encoding="utf-8")
@@ -241,6 +243,8 @@ def main():
             from explorer_lineage import build_lineage_preview
             index["benchmark"]["lineage_preview"] = build_lineage_preview()
         index["benchmark"]["shared_study_plan"] = public_projection(ROOT)
+        if args.miaybe_capture:
+            index["miaybe_capture"]["compositions"] = build_compositions(ROOT, index["miaybe_capture"], index)
         if not args.lexical_only:
             try:
                 cache = None
