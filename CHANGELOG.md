@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Independently verify the [bounded TERROIR assessment and executable pilot](docs/terroir-final-assessment.md) (#38); separate scoped scientific recovery from representational capacity, projected coverage, untested requirements, and prospective reference-server work.
 - Integrate the bounded [TERROIR validation workflow](docs/terroir-integrated-validation.md) and scoped #271 reporting feedback (#276); preserve existing evidence and distinguish mechanism checks from the one demonstrated synthetic SQI/view.
 - Replay the strictly verified #210 SQI-0001 reference-complete corpus through the [TERROIR P2 canonical binding](docs/terroir-corpus-replay.md), preserving 72 observations and matching 12/12 existing independent reference answers with negative controls (#275).
 - Replay the seven accepted analytical fixtures through the [TERROIR P1 canonical bindings](docs/terroir-analytical-fixtures.md), preserving analyst/reference isolation and all 33 local scientific dispositions (#274).

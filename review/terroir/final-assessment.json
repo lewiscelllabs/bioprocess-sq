@@ -1,0 +1,28 @@
+{
+  "eligible_pairs": 12,
+  "fixture_controls": 33,
+  "fixture_projections": 7,
+  "fixture_status_counts": {
+    "tested-insufficient": 20,
+    "tested-sufficient": 13
+  },
+  "independent_sql_peak": {
+    "compared": 12,
+    "matched": 12,
+    "max_absolute_error": 2.220446049250313e-16,
+    "tolerance": 1e-09,
+    "unit": "10^6 cells/mL"
+  },
+  "p4_replay_sha256": "2ee77b02b1dcdb2f6faff9043076ac0032d5900d3efa48f0a3a3d641cc0f398c",
+  "replayed_pairs": 1,
+  "role_evidence_counts": {
+    "scoped-evidence-only": 24,
+    "untested": 42
+  },
+  "role_structure_counts": {
+    "core-structure": 23,
+    "deferred": 16,
+    "partial-structure": 27
+  },
+  "unreplayed_pairs": 11
+}
