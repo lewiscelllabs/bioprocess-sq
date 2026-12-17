@@ -314,3 +314,32 @@ html { scroll-padding-top: 5rem; }
 #composition-body ul { padding-inline-start: 1.25rem; }
 #composition-body .composition-constituent { margin: .5rem 0; }
 #composition-body h4 { margin: 1rem 0 .4rem; }
+
+/* #297 guided replay; reuse the Explorer's colors and responsive tables. */
+.reuse-guide { background: white; border: 1px solid #c4d4cf; border-radius: .45rem; padding: clamp(.75rem, 2vw, 1.5rem); }
+.reuse-question { font-size: 1.15rem; padding: .65rem .8rem; background: #eef5f2; border-left: .25rem solid #237866; }
+.reuse-steps, .reuse-actions { display: flex; flex-wrap: wrap; gap: .25rem; }
+.reuse-steps button { flex: 1 1 8rem; min-height: 2.75rem; font-weight: 650; }
+.reuse-steps [aria-current="step"], .reuse-footer button:nth-child(2):not(:disabled) { color: white; background: #15594f; }
+.reuse-stage { margin: .8rem 0; }
+.reuse-stage h4, .reuse-overview h4 { margin: .35rem 0; }
+#reuse-evidence-status { font-weight: 650; border-left: .25rem solid #237866; background: #eef5f2; padding: .5rem .75rem; margin-top: .75rem; }
+#reuse-status { font-size: .9rem; overflow-wrap: anywhere; }
+.reuse-footer { border-top: 1px solid #c4d4cf; padding-top: .65rem; margin-bottom: .8rem; }
+.reuse-footer button:disabled { opacity: .55; cursor: default; }
+.capture-table-wrap { overflow-x: auto; max-width: 100%; margin: .6rem 0; }
+.capture-table-wrap table { border-collapse: collapse; width: 100%; }
+.capture-table-wrap th, .capture-table-wrap td { padding: .35rem .5rem; border-bottom: 1px solid #dbe5e0; text-align: start; }
+.capture-table-wrap th { background: #eef5f2; }
+.reuse-guide .capture-table-wrap input { min-width: 6rem; }
+.reuse-guide textarea { box-sizing: border-box; width: 100%; font: inherit; }
+.reuse-guide select, .reuse-guide input[type="file"] { max-width: 100%; }
+.reuse-guide details, .reuse-overview details { margin-top: .55rem; overflow-wrap: anywhere; }
+.reuse-guide code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: .75rem; }
+.reuse-answer { display: block; font-size: 1.8rem; color: #15594f; margin-bottom: .4rem; }
+.reuse-guide meter { width: 100%; min-width: 4rem; }
+.reuse-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.reuse-cards strong { display: block; font-size: 1.55rem; color: #15594f; }
+.reuse-cards progress { width: 100%; }
+.reuse-cards p { margin: .35rem 0 0; font-size: .9rem; }
+#general-reporting > summary, #compositions > summary, .reuse-overview > details > summary { font-weight: 650; }

@@ -209,7 +209,6 @@
 <section id="miaybe-capture" role="tabpanel" aria-labelledby="miaybe-tab" tabindex="0" hidden>
   <h2>@@MSG:capture.tab@@</h2>
   <p>@@MSG:capture.intro@@</p>
-  <div id="capture-version"></div>
   <div id="scientific-reuse"></div>
   <details id="compositions" hidden>
     <summary>@@MSG:composition.title@@</summary>
@@ -218,6 +217,10 @@
     <select id="composition-choice"></select>
     <div id="composition-body"></div>
   </details>
+  <details id="general-reporting">
+    <summary>@@MSG:capture.general-form@@</summary>
+    <p>@@MSG:capture.general-help@@</p>
+    <div id="capture-version"></div>
   <nav id="capture-stages" class="explorer-tabs" aria-label="@@MSG:capture.stages@@">
     <button type="button" data-stage="0">@@MSG:capture.capture@@</button>
     <button type="button" data-stage="1">@@MSG:capture.harmonize@@</button>
@@ -231,6 +234,7 @@
   <div id="capture-validation" class="capture-stage" hidden></div>
   <div id="capture-terroir" class="capture-stage" hidden></div>
   <div id="capture-answer" class="capture-stage" hidden></div>
+  </details>
 </section>
 <!-- capture-end -->
 <noscript>@@MSG:navigation.javascript-required@@</noscript>

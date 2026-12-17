@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Add the [deterministic local specification export](docs/specification-export.md) (#298): exact Git tag or SHA preview, independently versioned contracts, explicit distribution allowlist and checksum verification; no release or distribution authorization.
+- Add the [five-minute Try MIAYBE walkthrough](explorer/README.md#offline-miaybe-capture) (#297) using the accepted registered source replays, editable capture, staged evidence, separate reporting draft and concise scientific coverage summary. No science, contract or release changes.
 - Integrate [scientific reuse and manuscript evidence](docs/scientific-reuse-handoff.md) (#287) into the normal Pages Explorer build: actual registered local execution and verified synthetic replay, full distinct-SQ/SQI coverage, six advisory compositions and a separately pinned evidence-constrained burden analysis. No deployment or standard revision.
 - Add six [advisory scientific question compositions](docs/composition-demonstrator.md) to the opt-in MIAYBE capture dashboard (#291), joining existing question/instance, requirement and evidence records without composite answer, catalog modification or agent execution.
 - Add an opt-in [offline MIAYBE capture dashboard](explorer/README.md#offline-miaybe-capture) (#285): specification-generated role forms, explicit source mapping, candidate reporting dispositions and an unexecuted TERROIR/answer handoff for #287. No publication or scientific coverage claim.
