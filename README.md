@@ -56,3 +56,10 @@ Unpack into a checkout of the private `lewiscelllabs/bioprocess-sq` repository o
 The same offline artifact includes the [Benchmark Explorer](explorer/README.md#benchmark-explorer) for dataset design, fixture rows, scientific coverage and recorded evaluation evidence.
 
 [Inspect the FEED and MEDIA prototype](docs/explorer-prototype.md) for measured trajectories, interval evidence, aggregate-only controls and limits on scientific use.
+
+### Local specification export
+
+Use [the versioned specification bundle](docs/specification-export.md) to build
+and verify the allowlisted scientific contracts from a pinned checkout
+(`make export-specs`, `make verify-specs`). This is local release preparation;
+external distribution still requires rights clearance and maintainer approval.
