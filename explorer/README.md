@@ -292,6 +292,16 @@ python scripts/generate_catalog_explorer.py --lexical-only --miaybe-capture --ou
   execution, actual row/query inspection and independent answer comparison are
   assigned to #287, using #284/#286.
 
+### High-value scientific question compositions
+
+Expand **High-value scientific question compositions** in the same opt-in
+dashboard. Select any of the six advisory use cases, trace constituent SQ/SQI
+and EVAL links, inspect dependencies, registry requirements and scoped evidence.
+The broader question is not established even if a constituent has a verified
+fixture result. See the [composition mapping, evidence boundary and manuscript
+handoff](../docs/composition-demonstrator.md). No extra capture or execution mode
+is introduced.
+
 ### Capture-draft adapter boundary for #284/#287
 
 The browser export is `miaybe-capture-draft.json`, version

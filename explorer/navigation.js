@@ -5,7 +5,10 @@ function mountExplorerNavigation() {
     const revealQuestion = mount(index);
     const revealBenchmark = mountBenchmarks(index);
     const revealReview = mountScientificReview(index);
-    if (index.miaybe_capture) mountMiaybeCapture(index.miaybe_capture);
+    if (index.miaybe_capture) {
+        mountMiaybeCapture(index.miaybe_capture);
+        if (index.miaybe_capture.compositions) mountCompositions(index.miaybe_capture);
+    }
     const tabs = [...document.querySelectorAll(".explorer-tabs [role=tab]")];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
     const skip = document.querySelector(".skip");

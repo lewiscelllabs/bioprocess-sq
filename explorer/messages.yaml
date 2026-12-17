@@ -1243,3 +1243,46 @@ capture:
   gap-missing: Missing measurement
   gap-invalid: Invalid measurement
   gap-time: Missing or invalid elapsed time
+
+composition:
+  title: High-value scientific question compositions
+  intro: Six curated research and commercial objectives from the draft expressibility probe. Candidate mappings only, not exhaustive sufficient sets or executable workflows.
+  choose: Choose a use case
+  not-answered: Composite answer not established. Constituent results do not establish a common population, compatible measurements, causal identification, or an actionable decision.
+  dependencies: Scientific dependencies (not an execution plan)
+  gaps: Unresolved and proposed questions (unadjudicated)
+  required-evidence: Missing or unverified composition-level evidence and design
+  constituents: Constituent scientific questions
+  requirements-note: Expand a constituent for a representative existing SQI, evidence and information requirements. Applicability and reporting state refer to that instance, not the full composition.
+  instance: Representative instance
+  scope: Scientific contribution and scope limitation
+  data: Input dataset
+  available: Existing browsable dataset for this instance only
+  data-unknown: No browsable input dataset established here (may be absent, withheld or unverified)
+  structural: Shared-study design status (projected only)
+  design-gap: Shared-study design limitation
+  legacy: Historical standalone fixture result (not MIAYBE-first recovery)
+  pilot: Historical execution-pilot status (not MIAYBE-first recovery)
+  no-fixture-result: No verified standalone result displayed
+  no-miaybe-result: No accepted MIAYBE-first result supplied for this instance; untested here, not an inferred failure or success. The #286/#287 handoff remains pending.
+  pipeline: MIAYBE-first stage and outcome for supplied instance evidence
+  recovered: Independently matched registered instance reference
+  not-recovered: Independent recovery not established
+  gap-classes: Recorded validation or eligibility gap classes
+  information: Applicable or potentially applicable information
+  core: Registry core candidate
+  conditional: Conditional requirement indicated
+  unknown-applicability: Applicability unresolved
+  retained: Retained MIAYBE role
+  registry-only: Registry data/design/linkage role outside the retained specification
+  report-unknown: Reporting and satisfaction unknown
+  reported: Actual reported occurrence states (provided is not necessarily validated)
+  acquisition: Specification acquisition alternatives
+  alternatives: Alternative information routes (OR; each route is an AND set)
+  unknown: Unknown
+  fixture-pass: Verified synthetic fixture pass
+  fixture-fail: Verified synthetic fixture failure
+  unverified: Unverified historical artifact
+  planned: Planned, not executed by this design
+  partial: Partial design
+  unsupported: Unsupported by the shared-study design

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add six [advisory scientific question compositions](docs/composition-demonstrator.md) to the opt-in MIAYBE capture dashboard (#291), joining existing question/instance, requirement and evidence records without composite answer, catalog modification or agent execution.
 - Add an opt-in [offline MIAYBE capture dashboard](explorer/README.md#offline-miaybe-capture) (#285): specification-generated role forms, explicit source mapping, candidate reporting dispositions and an unexecuted TERROIR/answer handoff for #287. No publication or scientific coverage claim.
 - Extend the bounded [MIAYBE-first demonstrator to 25 distinct SQIs](docs/miaybe-portfolio.md) (#286), distinguishing matched analytical fixtures, reporting abstentions and four frozen biological characterization SQIs across three applicable views; preserve historical evidence and publish only safe aggregate results.
 - Add the bounded [MIAYBE-first SQI-0001 demonstrator](docs/miaybe-demonstrator.md) (#284): two source layouts of the same historical synthetic profile, finalized reporting gates, actual TERROIR loading/query and independent reference scoring; expose the small local #285/#286 contract without modifying frozen evidence.

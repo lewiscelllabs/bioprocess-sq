@@ -1,0 +1,479 @@
+{
+  "version": "0.1.0",
+  "status": "advisory-curated-not-exhaustive",
+  "source": {
+    "path": "papers/VALIDATION.md",
+    "commit": "3e4a7c25d44206be11dbe9d84683a6bb9ee2c8c2",
+    "sha256": "128ad52c736007d940be5daaa8d69c3c78b7672b00ff968d6b6a692fd878f461"
+  },
+  "use_cases": [
+    {
+      "id": "R1",
+      "question": "What sets the ceiling on cell-specific productivity, and why do clones drift — is a clone's trajectory already determined by its day-zero integration site and chromatin state, or does it emerge stochastically under selection pressure?",
+      "constituents": [
+        {
+          "sq": "SQ-0017",
+          "sqi": "SQI-0028",
+          "scope": "Measure interval qP at run grain with mass balance, not a biological ceiling."
+        },
+        {
+          "sq": "SQ-0024",
+          "sqi": "SQI-0270",
+          "scope": "Track genotype fraction across independent passage lineages; bulk fractions cannot identify individual silencing."
+        },
+        {
+          "sq": "SQ-0032",
+          "sqi": "SQI-0043",
+          "scope": "Compare matched clone qP over a common interval; observed contrasts are not an upper bound."
+        },
+        {
+          "sq": "SQ-0047",
+          "sqi": "SQI-0272",
+          "scope": "Associate integration locus with expression at comparable dosage; day-zero chromatin and causal identification remain unbound."
+        },
+        {
+          "sq": "SQ-0049",
+          "sqi": "SQI-0059",
+          "scope": "Associate passage with run titer, not individual clonal trajectories or drift mechanism."
+        },
+        {
+          "sq": "SQ-0078",
+          "sqi": "SQI-0086",
+          "scope": "Associate earlier RNA with later qP across clones; selection and mediator confounding remain."
+        },
+        {
+          "sq": "SQ-0101",
+          "sqi": "SQI-0277",
+          "scope": "Test intervention-mediated productivity under controlled allocation; not a proof that day-zero state determines trajectory."
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "SQ-0017",
+          "to": "SQ-0032",
+          "reason": "Comparable qP definition and interval before clone comparison."
+        },
+        {
+          "from": "SQ-0024",
+          "to": "SQ-0049",
+          "reason": "Link longitudinal lineages to passage-specific runs; do not equate genotype and titer."
+        },
+        {
+          "from": "SQ-0047",
+          "to": "SQ-0101",
+          "reason": "Association nominates hypotheses; independent controlled mediation evidence is needed."
+        }
+      ],
+      "proposals": [
+        {
+          "issue": 182,
+          "pattern": "SQP-042",
+          "gap": "Hierarchical productivity variance at lineage/passage/run levels.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 183,
+          "pattern": "SQP-051",
+          "gap": "Competing-event incidence of low-expression entry, not low proliferation.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 184,
+          "pattern": "SQP-044",
+          "gap": "Graded secretory-step perturbation response.",
+          "kind": "proposed-sq"
+        }
+      ],
+      "required_evidence": "Day-zero integration/chromatin with lineage tracking, selection history and matched longitudinal qP; controlled perturbations and competing events. A maximum observed qP is not a ceiling.",
+      "proposal_dependencies": []
+    },
+    {
+      "id": "R2",
+      "question": "Which step of the secretory pathway is rate-limiting, and is the answer specific to the product format?",
+      "constituents": [
+        {
+          "sq": "SQ-0017",
+          "sqi": "SQI-0028",
+          "scope": "Define observed qP endpoint, not a mechanistic limiting step."
+        },
+        {
+          "sq": "SQ-0078",
+          "sqi": "SQI-0273",
+          "scope": "Associate earlier pathway proteomics with later qP; abundance is not flux or bottleneck."
+        },
+        {
+          "sq": "SQ-0084",
+          "sqi": "SQI-0092",
+          "scope": "Controlled promoter change and yield offers intervention design analogue, not secretory-step perturbation."
+        },
+        {
+          "sq": "SQ-0101",
+          "sqi": "SQI-0108",
+          "scope": "Controlled mediation at run grain; requires measured pathway activity and causal assumptions."
+        },
+        {
+          "sq": "SQ-0187",
+          "sqi": "SQI-0187",
+          "scope": "Randomized intervention across products supplies transfer design analogue; feed effect is not limiting-step identity."
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "SQ-0017",
+          "to": "SQ-0078",
+          "reason": "Align qP and earlier pathway measurements at appropriate unit."
+        },
+        {
+          "from": "SQ-0078",
+          "to": "SQ-0101",
+          "reason": "Observational nomination precedes independent mechanistic intervention evidence."
+        },
+        {
+          "from": "SQ-0101",
+          "to": "SQ-0187",
+          "reason": "Require same target/perturbation and comparable formats; effect heterogeneity alone cannot identify step."
+        }
+      ],
+      "proposals": [
+        {
+          "issue": 184,
+          "pattern": "SQP-044",
+          "gap": "Graded perturbation of a secretory step.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 185,
+          "pattern": "SQP-011",
+          "gap": "Identification of the limiting secretory step under a mechanistic model.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 186,
+          "pattern": "SQP-022",
+          "gap": "Transfer of limiting-step identity across formats.",
+          "kind": "proposed-sq"
+        }
+      ],
+      "required_evidence": "Time-aligned pathway activity/flux, graded step-specific perturbations and comparable format-level experimental designs; no validated bottleneck model.",
+      "proposal_dependencies": [
+        {
+          "from": 184,
+          "to": 185,
+          "reason": "Graded perturbation evidence informs identification; independent mechanistic model required."
+        },
+        {
+          "from": 185,
+          "to": 186,
+          "reason": "Identify the step within each format before testing transfer."
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "question": "Does the micro-environmental exposure history of an individual cell determine the quality attributes of the product it secretes — and is the effect carried by the population-average environment or by the tails of the exposure distribution?",
+      "constituents": [
+        {
+          "sq": "SQ-0068",
+          "sqi": "SQI-0076",
+          "scope": "Run-mean pH/DO/temperature/osmolality association with harvest titer; not cell-level exposure or CQA."
+        },
+        {
+          "sq": "SQ-0069",
+          "sqi": "SQI-0077",
+          "scope": "Run-level geometry/agitation/gas and VCD association offers context, not individual exposure."
+        },
+        {
+          "sq": "SQ-0071",
+          "sqi": "SQI-0079",
+          "scope": "Run-level cumulative pH excursion association with titer; no tail contrast or secreted CQA."
+        },
+        {
+          "sq": "SQ-0082",
+          "sqi": "SQI-0090",
+          "scope": "Adjusted run-level CQA associations in matched recipe; no cell-level linkage."
+        },
+        {
+          "sq": "SQ-0096",
+          "sqi": "SQI-0103",
+          "scope": "Randomized shear contrast with fixed oxygen transfer and day-5 viability; not individual secreted product quality."
+        },
+        {
+          "sq": "SQ-0113",
+          "sqi": "SQI-0120",
+          "scope": "Infer state proportions from labeled single-cell references, not cell-specific exposure histories."
+        },
+        {
+          "sq": "SQ-0190",
+          "sqi": "SQI-0189",
+          "scope": "Compare measured DO gradients in scale-down systems; gradient reproduction does not identify individual trajectories."
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "SQ-0069",
+          "to": "SQ-0190",
+          "reason": "Measured gradients and matched equipment context constrain exposure designs."
+        },
+        {
+          "from": "SQ-0068",
+          "to": "SQ-0082",
+          "reason": "Separate run-mean association from multivariate CQA association."
+        },
+        {
+          "from": "SQ-0113",
+          "to": "SQ-0082",
+          "reason": "Requires a new cell-to-secreted-product link; cannot join population fractions to individual CQA."
+        }
+      ],
+      "proposals": [
+        {
+          "issue": 187,
+          "pattern": "SQP-012",
+          "gap": "Retrospective reconstruction of cell exposure history.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 188,
+          "pattern": "SQP-008",
+          "gap": "Tail features adjusted for the run mean of the same exposure.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 189,
+          "pattern": "SQP-007",
+          "gap": "Individual cell exposure against the quality of its own secretion.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 193,
+          "pattern": "SQP-012",
+          "gap": "Pattern amendment for past reference time (not a new SQ).",
+          "kind": "pattern-feedback"
+        }
+      ],
+      "required_evidence": "Individual-cell trajectories and cell-to-secreted-product provenance, distribution tails and run means, nested design and independent references. #193 → #187 → #189; no ecological inference from vessel averages.",
+      "proposal_dependencies": [
+        {
+          "from": 193,
+          "to": 187,
+          "reason": "Retrospective reference-time pattern amendment enables the exposure-history question."
+        },
+        {
+          "from": 187,
+          "to": 189,
+          "reason": "Require qualified reconstructed cell exposure before cell-specific secretion association."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "question": "From sequence alone, what will a molecule's manufacturing performance be?",
+      "constituents": [
+        {
+          "sq": "SQ-0048",
+          "sqi": "SQI-0058",
+          "scope": "Association of sequence-derived length/disulfides with expression across distinct proteins, fixed host/protocol; not held-out performance prediction."
+        },
+        {
+          "sq": "SQ-0118",
+          "sqi": "SQI-0125",
+          "scope": "Pre-inoculation quality prediction needs host and product descriptors; sequence alone is a narrower untested input contract."
+        },
+        {
+          "sq": "SQ-0203",
+          "sqi": "SQI-0202",
+          "scope": "Lot-level storage degradation prediction uses initial measured product attributes, not sequence alone."
+        },
+        {
+          "sq": "SQ-0213",
+          "sqi": "SQI-0212",
+          "scope": "Measured peak titer at run grain supplies a potential endpoint, not a sequence-derived prediction."
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "SQ-0213",
+          "to": "SQ-0048",
+          "reason": "Define compatible yield endpoints; observed peak is not interchangeable with harvest yield."
+        },
+        {
+          "from": "SQ-0048",
+          "to": "SQ-0118",
+          "reason": "Association does not establish forecast accuracy; independent molecule/group holdout and pre-inoculation availability required."
+        }
+      ],
+      "proposals": [
+        {
+          "issue": 190,
+          "pattern": "SQP-022",
+          "gap": "Transfer from complete-record candidates to all candidates entered.",
+          "kind": "proposed-sq"
+        },
+        {
+          "issue": 192,
+          "pattern": "SQP-013",
+          "gap": "Proposed instance on SQ-0118 for predictive evaluation (not a new SQ).",
+          "kind": "proposed-sqi"
+        }
+      ],
+      "required_evidence": "Sequence provenance, all entered candidates (including incomplete records), matched host/process contexts, defined manufacturability endpoints and molecule-level holdouts. Endpoint or host measurements cannot be used as sequence-only predictors.",
+      "proposal_dependencies": []
+    },
+    {
+      "id": "C2",
+      "question": "At the point of clone selection, which clones will perform at commercial scale, and how early is that answer knowable?",
+      "constituents": [
+        {
+          "sq": "SQ-0115",
+          "sqi": "SQI-0122",
+          "scope": "Early screening predicts later 2 L qP on distinct clones; not at commercial scale."
+        },
+        {
+          "sq": "SQ-0116",
+          "sqi": "SQI-0123",
+          "scope": "Early screening predicts pilot-scale titer success; commercial transfer is unvalidated."
+        },
+        {
+          "sq": "SQ-0123",
+          "sqi": "SQI-0130",
+          "scope": "Paired 2 L/200 L harvest titer forecast; small-to-large transfer at these scales only."
+        },
+        {
+          "sq": "SQ-0154",
+          "sqi": "SQI-0155",
+          "scope": "Early distinction of stable versus later failing initially productive clones; matched retrospective contrast, not prospective policy."
+        },
+        {
+          "sq": "SQ-0157",
+          "sqi": "SQI-0158",
+          "scope": "Constrained selection among ten tested clones; not a sequential policy or commercial-scale forecast."
+        },
+        {
+          "sq": "SQ-0188",
+          "sqi": "SQI-0012",
+          "scope": "Bench/pilot zinc effect difference under matched context; not clone ranking transfer."
+        },
+        {
+          "sq": "SQ-0191",
+          "sqi": "SQI-0190",
+          "scope": "Paired scale-up criterion/outcome association; not validated commercial-scale prediction."
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "SQ-0115",
+          "to": "SQ-0116",
+          "reason": "Early measurements before selection, with held-out clone groups and defined success."
+        },
+        {
+          "from": "SQ-0191",
+          "to": "SQ-0123",
+          "reason": "Check paired scale context and target comparability before transfer."
+        },
+        {
+          "from": "SQ-0116",
+          "to": "SQ-0157",
+          "reason": "Validated predictions and independent stability/quality constraints needed before selection."
+        }
+      ],
+      "proposals": [
+        {
+          "issue": 180,
+          "pattern": "SQP-052",
+          "gap": "Terminal performance under a complete sequential advancement policy.",
+          "kind": "proposed-sq"
+        }
+      ],
+      "required_evidence": "Commercial-scale paired outcomes, decision-time availability, grouped clone/lineage splits, feasibility constraints and sequential policy costs/benefits; pilot outcomes are not commercial validation.",
+      "proposal_dependencies": []
+    },
+    {
+      "id": "C3",
+      "question": "Which process deviations actually matter, and can final quality attributes be predicted early enough to intervene?",
+      "constituents": [
+        {
+          "sq": "SQ-0020",
+          "sqi": "SQI-0031",
+          "scope": "Observed high-mannose outside stated range; not causal impact."
+        },
+        {
+          "sq": "SQ-0021",
+          "sqi": "SQI-0032",
+          "scope": "Duration of pH excursion over a bounded observed/interpolated interval."
+        },
+        {
+          "sq": "SQ-0077",
+          "sqi": "SQI-0085",
+          "scope": "Earlier pH and later glycan association at run grain; no causal attribution."
+        },
+        {
+          "sq": "SQ-0142",
+          "sqi": "SQI-0144",
+          "scope": "Distinguish sensor error from genuine excursion using independent calibrated assay."
+        },
+        {
+          "sq": "SQ-0103",
+          "sqi": "SQI-0110",
+          "scope": "Randomized pH excursion versus sham, harvest galactosylation; scoped causal effect only."
+        },
+        {
+          "sq": "SQ-0111",
+          "sqi": "SQI-0118",
+          "scope": "Current day-7 high-mannose estimate against paired assay, not future harvest prediction."
+        },
+        {
+          "sq": "SQ-0129",
+          "sqi": "SQI-0009",
+          "scope": "Day-5 forecast of day-10 high-mannose; eligible availability and independent held-out evaluation required."
+        },
+        {
+          "sq": "SQ-0153",
+          "sqi": "SQI-0154",
+          "scope": "Randomized correction on recurrence; evidence for this intervention and defined failure only."
+        },
+        {
+          "sq": "SQ-0171",
+          "sqi": "SQI-0278",
+          "scope": "Choose intervention versus wait under uncertain state; needs a qualified response model and objective."
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "SQ-0142",
+          "to": "SQ-0021",
+          "reason": "Confirm measured excursion before quantifying exposure."
+        },
+        {
+          "from": "SQ-0021",
+          "to": "SQ-0103",
+          "reason": "Exposure characterization does not replace controlled causal contrast."
+        },
+        {
+          "from": "SQ-0077",
+          "to": "SQ-0129",
+          "reason": "Earlier associations are candidate predictors only, not forecast validation."
+        },
+        {
+          "from": "SQ-0129",
+          "to": "SQ-0171",
+          "reason": "Forecast must arrive before actionable control; causal response and feasibility are independent requirements."
+        },
+        {
+          "from": "SQ-0103",
+          "to": "SQ-0153",
+          "reason": "Correction requires its own controlled impact evidence."
+        }
+      ],
+      "proposals": [
+        {
+          "issue": 191,
+          "pattern": "SQP-049",
+          "gap": "Prespecified equivalence of inferred CQA and reference assay.",
+          "kind": "proposed-sq"
+        }
+      ],
+      "required_evidence": "True excursion and timing, qualified assay, release-before-forecast-origin evidence, independent runs and causal response to feasible actions; no release-test substitution or assumed causation.",
+      "proposal_dependencies": []
+    }
+  ]
+}

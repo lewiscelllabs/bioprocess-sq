@@ -80,6 +80,22 @@ const {pathToFileURL} = require("node:url");
         await click("Preview mapping and capture");
         await click("Validate");
         assert(await panel.getByText("1 measurement rows; 0 missing numeric values; 0 rows with invalid identity, time or measurement.").isVisible());
+        const compositions = panel.locator("#compositions");
+        await compositions.locator(":scope > summary").focus();
+        await page.keyboard.press("Enter");
+        const choice = compositions.getByLabel("Choose a use case");
+        assert.equal(await choice.locator("option").count(), 6);
+        for (const value of ["R1","R2","R3","C1","C2","C3"]) {
+            await choice.selectOption(value);
+            assert(await compositions.getByText("Composite answer not established.", {exact:false}).isVisible());
+            assert(await compositions.locator(".composition-constituent").count() > 0);
+        }
+        await choice.selectOption("C3");
+        const forecast = compositions.locator(".composition-constituent").filter({hasText:"SQ-0129"});
+        await forecast.locator(":scope > summary").click();
+        assert(await forecast.getByText("Verified synthetic fixture pass", {exact:false}).first().isVisible());
+        assert(await forecast.getByText("No accepted MIAYBE-first result supplied", {exact:false}).isVisible());
+        assert(await forecast.getByText("Reporting and satisfaction unknown", {exact:false}).first().isVisible());
         await page.setViewportSize({width:320,height:850});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
         assert.deepEqual(errors, []);

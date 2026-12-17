@@ -308,3 +308,9 @@ html { scroll-padding-top: 5rem; }
 #miaybe-capture .benchmark-table input { min-width: 7rem; }
 #miaybe-capture td, #miaybe-capture th { overflow-wrap: anywhere; }
 #miaybe-capture [hidden] { display: none !important; }
+
+#compositions { margin: .9rem 0; overflow-wrap: anywhere; }
+#composition-choice { max-width: 100%; margin: .4rem 0 .8rem; }
+#composition-body ul { padding-inline-start: 1.25rem; }
+#composition-body .composition-constituent { margin: .5rem 0; }
+#composition-body h4 { margin: 1rem 0 .4rem; }
