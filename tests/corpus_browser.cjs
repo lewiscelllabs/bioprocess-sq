@@ -20,6 +20,13 @@ async function inspect(page, url, hosted) {
     await require("./progress_browser.cjs")(page, url, hosted, screenshots);
     await page.goto(url + "#benchmark-corpus");
     const index = await page.locator("#catalog-data").evaluate(node => JSON.parse(node.textContent));
+    // The distribution-wide disclosure scan must include the normal MIAYBE
+    // dashboard; only the deliberately drifted Python fixture opts out.
+    if (hosted) {
+        assert(index.miaybe_capture?.reuse, "Pages disclosure test requires MIAYBE evidence");
+        assert.equal(index.miaybe_capture.reuse.local, null);
+        assert.equal(await page.locator("#miaybe-tab").count(), 1);
+    }
     const corpus = index.benchmark.corpus;
     assert.equal(corpus.state, "ready");
     assert.equal(corpus.pin.commit, pin);
