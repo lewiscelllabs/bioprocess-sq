@@ -1,0 +1,1118 @@
+{
+  "version": "0.1.0",
+  "accepted_base": "bcec942049663a51118d2d654ad092999f1d90a4",
+  "selection": "All 25 distinct pre-existing locally executable legacy synthetic fixtures, including four advisory-eligible core simulator SQIs. No new catalog records.",
+  "pins": {
+    "catalog/evaluations.yaml": "00aabf0a2167c578382c06af4c684c9351391604351bf9867389e217dd304dba",
+    "catalog/instances.yaml": "ac65b37ea3fdd764c4a2f4442094f6edf4337f19c3469b6569872349355856f0",
+    "catalog/questions.yaml": "4ad9a2f6ca94ab1b56420aa4eed6fc17d213cfddf297023dc30918acb714431c",
+    "benchmarks/datasets.yaml": "3b7b340cdd8d41d1e37201a944cf03d052c36e1e8f56ff6693542ace1ec85d1d",
+    "benchmarks/execution/inputs.json": "605f620be58593934c0d0ac2e23c8f03e44ea9558cd996529a4cb7b9ed12fb1e",
+    "benchmarks/evaluation/templates.yaml": "2b218cfbc3676f1a413d33a8f7052015eb6394cd4372ba70129cdd3d23107d3a",
+    "benchmarks/evaluation/references.yaml": "b7daf1ee1fd4104496df8a39c6b08a69a3f95f9e2a45dd6f10cfcc9886e3f3b6",
+    "benchmarks/execution/templates.yaml": "d35b656f8661c1d8fffc3db8f2db4a84f61b5667dbd12766d6555fe642eeffa3",
+    "benchmarks/execution/references.yaml": "2561145f5e74245f877abf9f420bc541ca81deeaf0e7fd91c49cef1a28bc94fa",
+    "review/miaybe-proposal/provisional-specification.json": "4944d1ee0ecd599b82a2e1dd097fc1dea07fa68e94d1d93341c5e001001df62a",
+    "review/miaybe-proposal/reporting-interface.json": "b12a7a244ad2c3956eb8ed3a912d55d14ee0e5dafddd26e12a9eb541e776394f",
+    "review/terroir/core-contract.json": "d4b7b078eb0a18dab2bc401c918fa424015642457cc3d96bbac3713d48e31991",
+    "benchmarks/synthetic/assembly/freeze-receipt.json": "ec92342245794cd3796263b5d3aa648b51c91f3ca9987d9428450a7c24cfb645",
+    "benchmarks/synthetic/assembly/qualification-summary.json": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862",
+    "benchmarks/synthetic/execution/summary.json": "6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff"
+  },
+  "routes": {
+    "SQI-0001": {
+      "evaluation": "EVAL-0001",
+      "question": "SQ-0001",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0001.csv",
+      "source_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+      "method": "baseline",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          "10^6 cells/mL"
+        ]
+      },
+      "headers": [
+        "run",
+        "day",
+        "vcd",
+        "titer",
+        "viability",
+        "harvest"
+      ],
+      "grid_days": [
+        0,
+        5
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 6,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0001; catalog/instances.yaml#SQI-0001; catalog/evaluations.yaml#EVAL-0001; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "10^6 cells/mL"
+    },
+    "SQI-0002": {
+      "evaluation": "EVAL-0002",
+      "question": "SQ-0014",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0002.csv",
+      "source_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          "g/L"
+        ],
+        "harvest": [
+          "text",
+          "harvest flag",
+          "source-local label",
+          null
+        ]
+      },
+      "headers": [
+        "run",
+        "day",
+        "vcd",
+        "titer",
+        "viability",
+        "harvest"
+      ],
+      "grid_days": [
+        0,
+        5
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 6,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0002; catalog/instances.yaml#SQI-0002; catalog/evaluations.yaml#EVAL-0002; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "g/L"
+    },
+    "SQI-0003": {
+      "evaluation": "EVAL-0003",
+      "question": "SQ-0008",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0003.csv",
+      "source_sha256": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "viability": [
+          "numeric",
+          "viability",
+          "viable cells / total cells",
+          "percent"
+        ],
+        "harvest": [
+          "text",
+          "harvest flag",
+          "source-local label",
+          null
+        ]
+      },
+      "headers": [
+        "run",
+        "day",
+        "vcd",
+        "titer",
+        "viability",
+        "harvest"
+      ],
+      "grid_days": [
+        0,
+        5
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 6,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0003; catalog/instances.yaml#SQI-0003; catalog/evaluations.yaml#EVAL-0003; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "percent"
+    },
+    "SQI-0004": {
+      "evaluation": "EVAL-0004",
+      "question": "SQ-0085",
+      "objective": "explanation",
+      "fixture": "synthetic/generated/SQI-0004.csv",
+      "source_sha256": "93bc682eaa208355cb9714f34df93fe743b0a8ec22cf807ab6a380a670bceeb2",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "zinc": [
+          "numeric",
+          "zinc",
+          "molar concentration in culture liquid",
+          "uM"
+        ],
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          "g/L"
+        ]
+      },
+      "headers": [
+        "run",
+        "zinc",
+        "titer"
+      ],
+      "grid_days": null,
+      "fixed_day": 10,
+      "group_fields": [
+        "zinc"
+      ],
+      "row_count": 16,
+      "clocks": null,
+      "unresolved_roles": [
+        "clone-id",
+        "culture-mode"
+      ],
+      "blocker": "Assignment is stipulated randomized by design; actual delivered exposure and executed clone/mode not independently reported.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0004; catalog/instances.yaml#SQI-0004; catalog/evaluations.yaml#EVAL-0004; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "g/L per uM"
+    },
+    "SQI-0005": {
+      "evaluation": "EVAL-0005",
+      "question": "SQ-0041",
+      "objective": "comparison",
+      "fixture": "synthetic/generated/SQI-0005.csv",
+      "source_sha256": "3e06ab7d69e695991b4abf5863e849432549a2a0bb52f6be0d6357a427d26ee9",
+      "method": "registered",
+      "unit_key": "lot",
+      "fixed_unit": null,
+      "fields": {
+        "inhouse": [
+          "numeric",
+          "zinc",
+          "molar concentration in culture liquid",
+          "uM"
+        ],
+        "supplier": [
+          "numeric",
+          "zinc",
+          "molar concentration in culture liquid",
+          "uM"
+        ]
+      },
+      "headers": [
+        "lot",
+        "supplier",
+        "inhouse"
+      ],
+      "grid_days": null,
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 8,
+      "clocks": null,
+      "unresolved_roles": [
+        "method-id"
+      ],
+      "blocker": "Supplier and in-house method labels do not identify actual procedure revisions.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0005; catalog/instances.yaml#SQI-0005; catalog/evaluations.yaml#EVAL-0005; execution_plan.CLOCKS where registered",
+      "clock_origin": null,
+      "result_unit": "uM"
+    },
+    "SQI-0006": {
+      "evaluation": "EVAL-0006",
+      "question": "SQ-0056",
+      "objective": "association",
+      "fixture": "synthetic/generated/SQI-0006.csv",
+      "source_sha256": "c61c01ad1ade3dd77f487111d6511cd4b97c6b9526ddfdd91434e9d3d10f1bf6",
+      "method": "interaction",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "zinc": [
+          "numeric",
+          "zinc",
+          "molar concentration in culture liquid",
+          "uM"
+        ],
+        "glucosamine": [
+          "numeric",
+          "glucosamine",
+          "molar concentration in culture liquid",
+          "mM"
+        ],
+        "galactosylation": [
+          "numeric",
+          "galactosylation",
+          "product glycoform fraction percent scale",
+          "percent"
+        ]
+      },
+      "headers": [
+        "run",
+        "zinc",
+        "glucosamine",
+        "galactosylation"
+      ],
+      "grid_days": null,
+      "fixed_day": 10,
+      "group_fields": [
+        "zinc",
+        "glucosamine"
+      ],
+      "row_count": 16,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0006; catalog/instances.yaml#SQI-0006; catalog/evaluations.yaml#EVAL-0006; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "percentage points"
+    },
+    "SQI-0007": {
+      "evaluation": "EVAL-0007",
+      "question": "SQ-0057",
+      "objective": "association",
+      "fixture": "synthetic/generated/SQI-0007.csv",
+      "source_sha256": "edca0f2cc8325082792ba9062861aa5969c198f983a5ac7a473aaf76f7c45075",
+      "method": "slope",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "feed_rate": [
+          "numeric",
+          "glucose feed rate",
+          "source-declared tested glucose amount per culture liquid volume per day; actual delivery not certified",
+          "mmol/L/day"
+        ],
+        "ammonia": [
+          "numeric",
+          "ammonia",
+          "molar concentration in culture liquid",
+          "mM"
+        ]
+      },
+      "headers": [
+        "run",
+        "feed_rate",
+        "ammonia"
+      ],
+      "grid_days": null,
+      "fixed_day": 5,
+      "group_fields": [
+        "feed_rate"
+      ],
+      "row_count": 12,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0007; catalog/instances.yaml#SQI-0007; catalog/evaluations.yaml#EVAL-0007; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "mM per (mmol/L/day)"
+    },
+    "SQI-0008": {
+      "evaluation": "EVAL-0008",
+      "question": "SQ-0126",
+      "objective": "forecasting",
+      "fixture": "synthetic/generated/SQI-0008.csv",
+      "source_sha256": "b446116111d15af2820ae191f3922cd3ef78c0f7ce00e899f4671e3aac92ff52",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "day0_lactate": [
+          "numeric",
+          "lactate",
+          "molar concentration in culture liquid",
+          "mM"
+        ],
+        "day3_lactate": [
+          "numeric",
+          "lactate",
+          "molar concentration in culture liquid",
+          "mM"
+        ],
+        "day5_lactate": [
+          "numeric",
+          "lactate",
+          "molar concentration in culture liquid",
+          "mM"
+        ]
+      },
+      "headers": [
+        "run",
+        "split",
+        "day0_lactate",
+        "day3_lactate",
+        "day5_lactate"
+      ],
+      "grid_days": null,
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 30,
+      "clocks": {
+        "day0_lactate": [
+          0,
+          0
+        ],
+        "day3_lactate": [
+          3,
+          3
+        ],
+        "day5_lactate": [
+          5,
+          5
+        ]
+      },
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0008; catalog/instances.yaml#SQI-0008; catalog/evaluations.yaml#EVAL-0008; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "mM RMSE"
+    },
+    "SQI-0009": {
+      "evaluation": "EVAL-0009",
+      "question": "SQ-0129",
+      "objective": "forecasting",
+      "fixture": "synthetic/generated/SQI-0009.csv",
+      "source_sha256": "ecf7a55046e2c72448876c1de5955656500b943fe96797ff4313665a77405f7c",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "day5_lactate": [
+          "numeric",
+          "lactate",
+          "molar concentration in culture liquid",
+          "mM"
+        ],
+        "harvest_high_mannose": [
+          "numeric",
+          "high mannose",
+          "fraction of product glycoforms, percent scale",
+          "percent"
+        ]
+      },
+      "headers": [
+        "run",
+        "split",
+        "day5_lactate",
+        "harvest_high_mannose"
+      ],
+      "grid_days": null,
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 30,
+      "clocks": {
+        "day5_lactate": [
+          5,
+          5
+        ],
+        "harvest_high_mannose": [
+          10,
+          10
+        ]
+      },
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0009; catalog/instances.yaml#SQI-0009; catalog/evaluations.yaml#EVAL-0009; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "percentage-point RMSE"
+    },
+    "SQI-0010": {
+      "evaluation": "EVAL-0010",
+      "question": "SQ-0145",
+      "objective": "diagnosis",
+      "fixture": "synthetic/generated/SQI-0010.csv",
+      "source_sha256": "168b66572fb5652283b6257591031080231f100c3f23d50461a7bce8b32ebfbe",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "lot": [
+          "text",
+          "medium lot",
+          "source-local label",
+          null
+        ],
+        "high_mannose": [
+          "numeric",
+          "high mannose",
+          "fraction of product glycoforms, percent scale",
+          "percent"
+        ]
+      },
+      "headers": [
+        "run",
+        "lot",
+        "high_mannose"
+      ],
+      "grid_days": null,
+      "fixed_day": 10,
+      "group_fields": [
+        "lot"
+      ],
+      "row_count": 30,
+      "clocks": null,
+      "unresolved_roles": [
+        "clone-id",
+        "recipe-id",
+        "material-lot-id"
+      ],
+      "blocker": "Lot labels and matched-run stipulation do not establish actual preparation/dispense links or clone/recipe revisions.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0010; catalog/instances.yaml#SQI-0010; catalog/evaluations.yaml#EVAL-0010; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "lot label"
+    },
+    "SQI-0011": {
+      "evaluation": "EVAL-0011",
+      "question": "SQ-0166",
+      "objective": "optimization",
+      "fixture": "synthetic/generated/SQI-0011.csv",
+      "source_sha256": "474b395fe2fca0390de16dee4d7ce496d4c6d4ee879fd1779d642f09a328f1da",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "rate": [
+          "numeric",
+          "glucose feed rate",
+          "source-declared tested glucose amount per culture liquid volume per day; actual delivery not certified",
+          "mmol/L/day"
+        ],
+        "ammonia": [
+          "numeric",
+          "ammonia",
+          "molar concentration in culture liquid",
+          "mM"
+        ],
+        "viability": [
+          "numeric",
+          "viability",
+          "viable cells / total cells",
+          "percent"
+        ],
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          "g/L"
+        ]
+      },
+      "headers": [
+        "run",
+        "rate",
+        "ammonia",
+        "viability",
+        "titer"
+      ],
+      "grid_days": null,
+      "fixed_day": 10,
+      "group_fields": [
+        "rate"
+      ],
+      "row_count": 15,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0011; catalog/instances.yaml#SQI-0011; catalog/evaluations.yaml#EVAL-0011; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "mmol/L/day"
+    },
+    "SQI-0012": {
+      "evaluation": "EVAL-0012",
+      "question": "SQ-0188",
+      "objective": "transfer",
+      "fixture": "synthetic/generated/SQI-0012.csv",
+      "source_sha256": "94e9831a7b59256d1525233e34dd50f2a7b2b70b01ce8e58fe45d6931e9f62dc",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "scale": [
+          "numeric",
+          "vessel scale",
+          "nominal vessel volume",
+          "L"
+        ],
+        "supplemented": [
+          "text",
+          "assigned supplementation arm",
+          "source-local label",
+          null
+        ],
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          "g/L"
+        ]
+      },
+      "headers": [
+        "run",
+        "scale",
+        "supplemented",
+        "titer"
+      ],
+      "grid_days": null,
+      "fixed_day": 10,
+      "group_fields": [
+        "scale",
+        "supplemented"
+      ],
+      "row_count": 16,
+      "clocks": null,
+      "unresolved_roles": [
+        "clone-id",
+        "culture-mode"
+      ],
+      "blocker": "No actual delivered supplementation/executed mode/clone linkage; a fixture contrast is not a qualified transfer effect.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0012; catalog/instances.yaml#SQI-0012; catalog/evaluations.yaml#EVAL-0012; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "g/L"
+    },
+    "SQI-0013": {
+      "evaluation": "EVAL-0013",
+      "question": "SQ-0124",
+      "objective": "forecasting",
+      "fixture": "synthetic/generated/SQI-0013.csv",
+      "source_sha256": "ed80bb513e09f4c977339db2991efcca5f6ae69c8dc098e352bc451cdcd41aef",
+      "method": "registered",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "day0_vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          "10^6 cells/mL"
+        ],
+        "day5_vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          "10^6 cells/mL"
+        ],
+        "day10_vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          "10^6 cells/mL"
+        ]
+      },
+      "headers": [
+        "run",
+        "split",
+        "day0_vcd",
+        "day5_vcd",
+        "day10_vcd"
+      ],
+      "grid_days": null,
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 30,
+      "clocks": {
+        "day0_vcd": [
+          0,
+          0
+        ],
+        "day5_vcd": [
+          5,
+          5
+        ],
+        "day10_vcd": [
+          10,
+          10
+        ]
+      },
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0013; catalog/instances.yaml#SQI-0013; catalog/evaluations.yaml#EVAL-0013; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "10^6 cells/mL RMSE"
+    },
+    "SQI-0014": {
+      "evaluation": "EVAL-0014",
+      "question": "SQ-0139",
+      "objective": "diagnosis",
+      "fixture": "synthetic/generated/SQI-0014.csv",
+      "source_sha256": "d52eb4e170a366e8f050538ec31aa7a606639722bb99de781e4e6ab006ceca18",
+      "method": "divergence",
+      "unit_key": "run",
+      "fixed_unit": null,
+      "fields": {
+        "vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          "10^6 cells/mL"
+        ]
+      },
+      "headers": [
+        "run",
+        "day",
+        "vcd"
+      ],
+      "grid_days": [
+        0,
+        6
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 42,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0014; catalog/instances.yaml#SQI-0014; catalog/evaluations.yaml#EVAL-0014; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day"
+    },
+    "SQI-0015": {
+      "evaluation": "EVAL-0015",
+      "question": "SQ-0002",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0015.csv",
+      "source_sha256": "4abadb1138d8e2bac92cb09485703e163d83f9e29786fba5645d18c60bb3e04a",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          null
+        ]
+      },
+      "headers": [
+        "day",
+        "vcd"
+      ],
+      "grid_days": [
+        0,
+        10
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 11,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0015; catalog/instances.yaml#SQI-0015; catalog/evaluations.yaml#EVAL-0015; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day"
+    },
+    "SQI-0016": {
+      "evaluation": "EVAL-0016",
+      "question": "SQ-0003",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0016.csv",
+      "source_sha256": "1c14cbfa4987b61107ac43c2ebd461dc1852f4aba1e7f4cdd23c4c8a4c270179",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          null
+        ]
+      },
+      "headers": [
+        "day",
+        "vcd"
+      ],
+      "grid_days": [
+        0,
+        5
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 6,
+      "clocks": null,
+      "unresolved_roles": [
+        "culture-mode"
+      ],
+      "blocker": "Positive VCD and constant-volume batch are stipulated; no executed culture phase record.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0016; catalog/instances.yaml#SQI-0016; catalog/evaluations.yaml#EVAL-0016; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day^-1"
+    },
+    "SQI-0017": {
+      "evaluation": "EVAL-0017",
+      "question": "SQ-0004",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0017.csv",
+      "source_sha256": "8d8d22270602d8e42487eef37b56b30892d6fd7ed2db35d13b89eec697c7678f",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          "10^6 cells/mL"
+        ]
+      },
+      "headers": [
+        "day",
+        "vcd"
+      ],
+      "grid_days": [
+        0,
+        5
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 6,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0017; catalog/instances.yaml#SQI-0017; catalog/evaluations.yaml#EVAL-0017; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "10^6 cell-days/mL"
+    },
+    "SQI-0018": {
+      "evaluation": "EVAL-0018",
+      "question": "SQ-0005",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0018.csv",
+      "source_sha256": "8a2711f0b20fd27e167305a73862b1c849a17dce38d34cec259a39dccc7c5162",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "vcd": [
+          "numeric",
+          "viable cell density",
+          "viable cell count per liquid culture volume",
+          null
+        ]
+      },
+      "headers": [
+        "day",
+        "vcd"
+      ],
+      "grid_days": [
+        1,
+        3
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 3,
+      "clocks": null,
+      "unresolved_roles": [
+        "culture-mode"
+      ],
+      "blocker": "Positive VCD and constant-volume batch are stipulated; no executed culture phase record.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0018; catalog/instances.yaml#SQI-0018; catalog/evaluations.yaml#EVAL-0018; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day^-1"
+    },
+    "SQI-0020": {
+      "evaluation": "EVAL-0020",
+      "question": "SQ-0007",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0020.csv",
+      "source_sha256": "a6af8b40b16b8802cf29e1cdfb4ee165a28b0125cb9f3230b5668fe337bdc172",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "viability": [
+          "numeric",
+          "viability",
+          "viable cells / total cells",
+          "percent"
+        ]
+      },
+      "headers": [
+        "day",
+        "viability"
+      ],
+      "grid_days": [
+        0,
+        10
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 11,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0020; catalog/instances.yaml#SQI-0020; catalog/evaluations.yaml#EVAL-0020; execution_plan.CLOCKS where registered",
+      "clock_origin": "inoculation (stipulated by duration estimand)",
+      "result_unit": "day"
+    },
+    "SQI-0021": {
+      "evaluation": "EVAL-0021",
+      "question": "SQ-0009",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0021.csv",
+      "source_sha256": "f51fb57792eb9f8889f05cde383ef6f56a385034c6e52705a67278da4fca2e4b",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "glucose": [
+          "numeric",
+          "glucose",
+          "molar concentration in culture liquid",
+          "mM"
+        ]
+      },
+      "headers": [
+        "day",
+        "glucose"
+      ],
+      "grid_days": [
+        0,
+        10
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 11,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0021; catalog/instances.yaml#SQI-0021; catalog/evaluations.yaml#EVAL-0021; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day"
+    },
+    "SQI-0022": {
+      "evaluation": "EVAL-0022",
+      "question": "SQ-0010",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0022.csv",
+      "source_sha256": "3110c8f8a73d5c6b83d3c9829b007dbf55a5b45ab0c4c8da5575cc16878f7454",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "lactate": [
+          "numeric",
+          "lactate",
+          "molar concentration in culture liquid",
+          null
+        ]
+      },
+      "headers": [
+        "day",
+        "lactate"
+      ],
+      "grid_days": [
+        0,
+        7
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 8,
+      "clocks": null,
+      "unresolved_roles": [
+        "culture-mode"
+      ],
+      "blocker": "Constant-volume batch is stipulated; no executed culture phase record.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0022; catalog/instances.yaml#SQI-0022; catalog/evaluations.yaml#EVAL-0022; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day"
+    },
+    "SQI-0026": {
+      "evaluation": "EVAL-0026",
+      "question": "SQ-0015",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0026.csv",
+      "source_sha256": "c7158d8afec5a1a7ceb0d1f3740c4fea38f66b17f8264ccc5e741cf678f7aee7",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          null
+        ]
+      },
+      "headers": [
+        "day",
+        "titer"
+      ],
+      "grid_days": [
+        0,
+        10
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 11,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0026; catalog/instances.yaml#SQI-0026; catalog/evaluations.yaml#EVAL-0026; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "day"
+    },
+    "SQI-0029": {
+      "evaluation": "EVAL-0029",
+      "question": "SQ-0018",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0029.csv",
+      "source_sha256": "4c7ee3d5119068bb27feded3daaf49fcc25495ed41a043654ee7d06e3d917aa9",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          "g/L"
+        ]
+      },
+      "headers": [
+        "day",
+        "titer"
+      ],
+      "grid_days": [
+        2,
+        5
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 4,
+      "clocks": null,
+      "unresolved_roles": [
+        "culture-mode"
+      ],
+      "blocker": "Constant-volume batch is stipulated; no executed culture phase record.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0029; catalog/instances.yaml#SQI-0029; catalog/evaluations.yaml#EVAL-0029; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "g/L/day"
+    },
+    "SQI-0119": {
+      "evaluation": "EVAL-0119",
+      "question": "SQ-0112",
+      "objective": "state-estimation",
+      "fixture": "synthetic/generated/SQI-0119.csv",
+      "source_sha256": "2af8beb1315725ce0691539116f61a936fad92223ff194deefee5f8651c3530e",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "culture_cells": [
+          "numeric",
+          "culture total cell concentration",
+          "total cell count per culture liquid volume",
+          null
+        ],
+        "permeate_cells": [
+          "numeric",
+          "permeate total cell concentration",
+          "total cell count per permeate liquid volume",
+          null
+        ]
+      },
+      "headers": [
+        "culture_cells",
+        "permeate_cells"
+      ],
+      "grid_days": null,
+      "fixed_day": 5,
+      "group_fields": [],
+      "row_count": 1,
+      "clocks": null,
+      "unresolved_roles": [
+        "culture-mode"
+      ],
+      "blocker": "Paired total cell concentrations are stipulated, but native units and executed perfusion phase are not recorded.",
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0119; catalog/instances.yaml#SQI-0119; catalog/evaluations.yaml#EVAL-0119; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "fraction"
+    },
+    "SQI-0212": {
+      "evaluation": "EVAL-0212",
+      "question": "SQ-0213",
+      "objective": "characterization",
+      "fixture": "synthetic/generated/SQI-0212.csv",
+      "source_sha256": "c7158d8afec5a1a7ceb0d1f3740c4fea38f66b17f8264ccc5e741cf678f7aee7",
+      "method": "characterization",
+      "unit_key": null,
+      "fixed_unit": "R01",
+      "fields": {
+        "titer": [
+          "numeric",
+          "product titer",
+          "product mass per liquid culture volume",
+          "g/L"
+        ]
+      },
+      "headers": [
+        "day",
+        "titer"
+      ],
+      "grid_days": [
+        0,
+        10
+      ],
+      "fixed_day": null,
+      "group_fields": [],
+      "row_count": 11,
+      "clocks": null,
+      "unresolved_roles": [],
+      "blocker": null,
+      "basis_evidence": "benchmarks/datasets.yaml#SQI-0212; catalog/instances.yaml#SQI-0212; catalog/evaluations.yaml#EVAL-0212; execution_plan.CLOCKS where registered",
+      "clock_origin": "local observation day index zero; physical origin unspecified",
+      "result_unit": "g/L"
+    }
+  },
+  "biological": {
+    "SQI-0001": {
+      "feature": "core-vcd",
+      "unit": "cell/L",
+      "basis": "viable cell count per liquid culture volume",
+      "method": "viable-count",
+      "modality": "process"
+    },
+    "SQI-0002": {
+      "feature": "core-titer",
+      "unit": "g/L",
+      "basis": "product mass per liquid culture volume",
+      "method": "mock-chromatography",
+      "modality": "product"
+    },
+    "SQI-0003": {
+      "feature": "core-viability",
+      "unit": "fraction",
+      "basis": "viable cells / total cells",
+      "method": "viable-count",
+      "modality": "process"
+    },
+    "SQI-0017": {
+      "feature": "core-vcd",
+      "unit": "cell/L",
+      "basis": "viable cell count per liquid culture volume",
+      "method": "viable-count",
+      "modality": "process"
+    }
+  },
+  "views": [
+    "reference-complete",
+    "delayed-core-metabolites",
+    "stressed-core-measurements"
+  ]
+}
