@@ -1,0 +1,113 @@
+version: 0.1.0-pilot
+core_version: 0.1.0-pilot
+source_commit: 1f9c8ebd8ba54f3e006face9ad7e06801e6db1fc
+scope: fixture-local only; implementation-reviewed mappings pending maintainer scientific review
+# Each observation field declares [value_kind, property, basis, original_unit].
+# null unit means unspecified, not dimensionless. No external equivalences.
+fixtures:
+  A1:
+    grain: unique observed day within explicitly linked run; physical sample unspecified
+    option_bindings: {run: analysis_contract.window_ref, through_day: analysis_contract.cutoff_time_id}
+    fields:
+      run: experimental_unit.unit_id
+      day: time_point.original_value
+      vcd: [numeric, viable cell density, observed density; denominator and unit unspecified, null]
+  A2:
+    grain: source unit within family; family is independent split group
+    fields:
+      unit: experimental_unit.unit_id
+      family: unit_group.group_id
+      group_split: v_group_partition.partition_name
+      row_split: [text, proposed row partition, deliberately invalid family split; not a qualified partition, null]
+      feature: [numeric, affine predictor, fixture-local unspecified measurement, null]
+      endpoint: [numeric, affine endpoint, fixture-local target; held-out family values withheld, null]
+  A3:
+    grain: aggregate stratum/arm counts; separate observational and randomized designs
+    aggregate_quantity: [numeric, stratum outcome, local aggregate outcome; unit unspecified, null]
+    fields:
+      W: stratum_member.level_value
+      Z: stratum_member.level_value
+      arm: stratum_cell.arm
+      endpoint: stratum_cell.outcome_value
+      observational: stratum_cell.observed_count
+      randomized: stratum_cell.observed_count
+      assignment: design.assignment_mechanism
+    route_roles:
+      randomized: {arm: comparison-group, endpoint: endpoint-observation, randomized: population-frame, assignment: design-assignment}
+      W: {arm: comparison-group, endpoint: endpoint-observation, observational: population-frame, W: covariate-values}
+      Z: {arm: comparison-group, endpoint: endpoint-observation, observational: population-frame, Z: covariate-values}
+  A4:
+    grain: run-linked observations at declared day and release; no physical sample identifier
+    option_bindings:
+      origin: analysis_contract.cutoff_time_id
+      horizon: analysis_contract.endpoint_rule_ref
+      clocks: observation_version acquisition_time_id and release_time_id
+      partitions: partition_member and v_group_partition
+    fields:
+      unit: experimental_unit.unit_id
+      split: v_group_partition.partition_name
+      timely: [numeric, origin-time predictor, fixture-local unspecified measurement, null]
+      delayed: [numeric, late-release predictor, fixture-local unspecified measurement, null]
+      future: [numeric, future predictor, fixture-local unspecified measurement, null]
+      endpoint: [numeric, day-5 endpoint, held-out target; fixture-local measurement, null]
+  A5:
+    grain: source-record-only paired readouts; same sample/time stipulated within row; physical sample/unit and clock unspecified
+    option_bindings: {threshold: criterion.bound}
+    lineage_note: calibration labels are separate text quantities; no numerical validity range provided
+    fields:
+      sensor: [numeric, flagged sensor reading, common threshold; units unspecified, null]
+      sensor_source: source_record.locator
+      sensor_calibration: [text, sensor calibration identity, lineage label only; parameters and range unspecified, null]
+      readout: [numeric, companion readout, same-sample and threshold stipulated; units unspecified, null]
+      source: source_record.locator
+      calibration: [text, companion calibration identity, lineage label only; parameters and range unspecified, null]
+  A6:
+    grain: run-linked day-5 observations; no physical sample identifier or numerical calibration bounds
+    time_binding: source target and assumptions specify day 5; local clock origin only
+    calibration_note: gain and offset are separate source observations; precise numeric validity bounds absent
+    fields:
+      unit: experimental_unit.unit_id
+      direct: [numeric, viable cell density, direct count; units unspecified, null]
+      signal: [numeric, calibrated signal, gain times density plus offset; units unspecified, null]
+      gain: [numeric, external calibration gain, fixture-local coefficient; units unspecified, null]
+      offset: [numeric, external calibration offset, fixture-local intercept; units unspecified, null]
+      imperfect_signal: [numeric, imperfect proxy signal, unmodeled error; units unspecified, null]
+    route_roles:
+      direct: {unit: unit-id, direct: reference-observation}
+      signal: {unit: unit-id, signal: predictor-observation, gain: calibration-basis, offset: calibration-basis}
+  A7:
+    grain: fixed candidate rate and replicate source row; no physical unit identifier
+    option_bindings: {limits: criterion.bound and comparator with every-replicate aggregation}
+    fields:
+      rate: candidate.tested_level
+      ammonia: [numeric, ammonia, local bound; concentration basis and unit unspecified, null]
+      viable: [numeric, viable fraction, percentage on common within-row denominator, percent]
+      nonviable: [numeric, nonviable fraction, percentage on common within-row denominator, percent]
+      titer: [numeric, titer, local bound; basis and unit unspecified, null]
+    route_roles:
+      direct: {rate: candidates, ammonia: endpoint-observation, viable: endpoint-observation, titer: endpoint-observation}
+      complement: {rate: candidates, ammonia: endpoint-observation, nonviable: endpoint-observation, titer: endpoint-observation}
+pins:
+  benchmarks/analytical-fixtures/inputs.yaml: 09d79b1d0be21cddef645ca4d104c5f95d062fcf5d3db530bfe1bda5c75aa495
+  benchmarks/analytical-fixtures/registry-links.yaml: 741a5a1abc8b2060c71c247fe3062833b00c8338b94c9d306eea9c76f364d0fd
+  benchmarks/analytical-fixtures/README.md: cbc4707a70b48b524713aaf1673e4cdb15d282ec34f7a3537aad4ea6c73ca50b
+  benchmarks/analytical-fixtures/references.yaml: 0a91b386710c289e7caeb59c87b5b5cb3db0ecc254c9b140c6f121e3f165ff9b
+  benchmarks/ablation/results.json: 268ae599d18bacd0d42293d40694a8aebbef89e6f2edb7cba312d9b2d82193a8
+  review/requirements/registry.json: 6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e
+  review/terroir/core-contract.json: d4b7b078eb0a18dab2bc401c918fa424015642457cc3d96bbac3713d48e31991
+  benchmarks/evaluation/templates.yaml: 2b218cfbc3676f1a413d33a8f7052015eb6394cd4372ba70129cdd3d23107d3a
+  scripts/check_analytical_fixtures.py: dbb1d7affe9fb5a5a8a3819711f683a73e6f821a840d51baffc72577f59c608c
+  scripts/evaluation_contract.py: d173405fd7af124532f0a52ffa323cded1af92a1cfdcd85641428163c6c72ec9
+  scripts/evaluation_templates.py: c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3
+  scripts/execution_methods.py: ed88558562ce637ac374bac2839fb1ee61c92f5b9dda43caca2652d6febdd9ca
+  scripts/execution_plan.py: 08a72df8c5d377d8f2a9a43a550c569e6c5322ad29bfdc42ca93db3412ac58bb
+  scripts/execution_worker.py: b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984
+  scripts/information_mask.py: 525712fce19e80c4be197ccd6d5bd3576a7cd7e5fcf38302586132918fd4d116
+  scripts/qualification_diagnostics.py: efadd8c8b849c0292d18e64ff4f7f9d10797c24098abd01eccd62042a0df900e
+  scripts/run_evaluations.py: 7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c
+  scripts/run_template_pilot.py: 52f9c6977ef7cdd0b8459f97c265dcee2bd355b60b59f6c566cfe99a31c66f41
+  scripts/terroir_cdm.py: 9ba2963837b8d119ebe96bc3acefa40b3230ce70495abfe1c8dfa05bd8c0356c
+  schemas/terroir/core.sql: 2b0e560610029839995bf13a80957e02ce56a01fa05d198b2b6f7344c132b657
+  schemas/terroir/views.sql: 2bf6a87602718075edd3545df62b8385b3a5d6d20caaeb096315990df936eed7
+  scripts/benchmark_evidence.py: 10bc7df5aac1a1998592f1ca820755ca2f0af753606087d43b097b55238cea5c
+  scripts/execution_evidence.py: 8fd872e6eb4e3d484b1a7bb5f250bd0d289d371687f907955eb42e0b9b4154ca

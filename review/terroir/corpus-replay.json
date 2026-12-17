@@ -1,0 +1,143 @@
+{
+  "binding_sha256": "b867429c87131c7f0a6988a75315a01d3e9dcd9144db3bc6760007c1cab2c8b0",
+  "binding_version": "0.1.0-pilot",
+  "code_sha256": {
+    "check_terroir_corpus.py": "882f8a301f481aa75fe97daee12c2a4f13d00e93a58319ef027460ca6c0da010",
+    "terroir_corpus.py": "5c5301b472e61dbaffa57d2fe6a14c3012f157018da3b229918c1b7bc69ebb02"
+  },
+  "context": {
+    "clock_origin": "inoculation",
+    "context": "core-peak_observed_vcd",
+    "evaluation": "EVAL-0001",
+    "expected_observations": 72,
+    "expected_units": 12,
+    "grid_hours": [
+      0,
+      24,
+      48,
+      72,
+      96,
+      120
+    ],
+    "measurement_basis": "viable cell count per liquid culture volume",
+    "output_unit": "10^6 cells/mL",
+    "quantity": "core-vcd",
+    "source_to_output_multiplier": 1e-09,
+    "source_unit": "cell/L",
+    "sqi": "SQI-0001",
+    "unit_grain": "vessel",
+    "view": "reference-complete"
+  },
+  "controls": {
+    "all-final-endpoints-missing": {
+      "compared": 0,
+      "expected_units": 12,
+      "layer": "source",
+      "outcome": "abstained"
+    },
+    "incorrect-analytical-scale": {
+      "compared": 12,
+      "layer": "analytical",
+      "matched": 11,
+      "outcome": "failed"
+    },
+    "missing-selected-endpoint": {
+      "answered": 11,
+      "layer": "transformation/query",
+      "outcome": "one-unit-abstained"
+    },
+    "missing-source-endpoint": {
+      "answered": 11,
+      "layer": "source",
+      "outcome": "one-unit-abstained"
+    },
+    "wrong-canonical-unit": {
+      "layer": "representation",
+      "outcome": "rejected"
+    },
+    "wrong-source-grain": {
+      "layer": "source/semantic",
+      "outcome": "rejected"
+    },
+    "wrong-source-unit": {
+      "layer": "source/semantic",
+      "outcome": "rejected"
+    },
+    "wrong-source-window": {
+      "layer": "source/semantic",
+      "outcome": "rejected"
+    }
+  },
+  "core_commit": "7cf09d637d73be641b35b0bceb265dcb005e0d9a",
+  "counts": {
+    "assay": 72,
+    "experimental_unit": 12,
+    "observation": 72,
+    "observation_version": 72,
+    "sample": 72,
+    "study": 1
+  },
+  "duckdb": "1.4.3",
+  "generator_runtime_packages": {
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "threadpoolctl": "3.6.0"
+  },
+  "inputs": {
+    "catalog": {
+      "catalog_tree": "06cfb254579f33296e9c1f3e2191796784b680cd",
+      "catalog_version": "0.4.0-review",
+      "commit": "95b6d11cb7ebdc3f0b9634b53038e535495b6dfe",
+      "evaluations": 286,
+      "instances": 286,
+      "patterns": 52,
+      "questions": 221
+    },
+    "controlled_inventory_verified": 72,
+    "coverage_sha256": "ba3ebc90948503c59e615d00f985968294fbbf86ad241cc76ab675504378203f",
+    "design_commit": "e240132fb1ff9dd7eaad03a8b2c8ac8fad6bbd40",
+    "freeze_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+    "generator_commit": "91e70c24071ef6e3a910bb7de5a650929426c605",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "referencing": "0.37.0"
+    },
+    "portable_manifest_sha256": "03cbc9d62258bd45fc86b7602efef52acd6063a754e8ec3b0ce66b9bcf53713e",
+    "portable_verified": 25,
+    "python": "3.12.16",
+    "qualification": {
+      "commit": "9eeb5a8d094abd170de74890fe73d5c1f56541ad",
+      "path": "benchmarks/synthetic/assembly/qualification-summary.json",
+      "reviewer": {
+        "date": "2026-12-14",
+        "human_status": "pending",
+        "identity": "OpenAI Codex",
+        "method": "AI-assisted advisory review with replayed diagnostics"
+      },
+      "rubric_sha256": "28e01dbb9ef152e45118f791ef1300d6fd4acf19f0ad6ec4d4073caccc3e77b3",
+      "sha256": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862"
+    },
+    "zlib": "1.4"
+  },
+  "metrics": {
+    "compared": 12,
+    "last_required_result_hour": 120.0,
+    "matched": 12,
+    "max_absolute_error": 2.220446049250313e-16,
+    "tolerance": 1e-09,
+    "unit": "10^6 cells/mL"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "reference_properties": {
+    "computational_independence": "supported",
+    "estimand_identifiability": "supported",
+    "reference_correctness": "partially_supported"
+  },
+  "source_observations_preserved": 72,
+  "source_projection_sha256": "836eb80f9372a6e4d45ee449e67a9080aebc522fdd58ce11b9aa1f0e045ef337",
+  "status": "matched",
+  "supporting_source_records_verified": 302
+}

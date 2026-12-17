@@ -1,0 +1,95 @@
+{
+  "version": "0.1.0-pilot",
+  "core_version": "0.1.0-pilot",
+  "source_commit": "7cf09d637d73be641b35b0bceb265dcb005e0d9a",
+  "freeze_manifest_sha256": "929648442389fd3bbd9cdc9f0a55298844d19ad8312ccc2a909300a5773725ee",
+  "context": {
+    "sqi": "SQI-0001",
+    "evaluation": "EVAL-0001",
+    "context": "core-peak_observed_vcd",
+    "view": "reference-complete",
+    "quantity": "core-vcd",
+    "source_unit": "cell/L",
+    "measurement_basis": "viable cell count per liquid culture volume",
+    "output_unit": "10^6 cells/mL",
+    "grid_hours": [
+      0,
+      24,
+      48,
+      72,
+      96,
+      120
+    ],
+    "clock_origin": "inoculation",
+    "unit_grain": "vessel",
+    "source_to_output_multiplier": 1e-09,
+    "expected_observations": 72,
+    "expected_units": 12
+  },
+  "pins": {
+    "benchmarks/synthetic/assembly/freeze-receipt.json": "ec92342245794cd3796263b5d3aa648b51c91f3ca9987d9428450a7c24cfb645",
+    "benchmarks/synthetic/assembly/qualification-summary.json": "39799bf56588b9f069aaac94bc791fb8a09cf394fbe3fd5d134d5a2e365a5862",
+    "benchmarks/synthetic/execution/summary.json": "6d374efcf91162e3e82177b704f7cfa9de1000c7a8d9633a395aecf3b62c05ff",
+    "review/terroir/core-contract.json": "d4b7b078eb0a18dab2bc401c918fa424015642457cc3d96bbac3713d48e31991",
+    "review/terroir/analytical-bindings.yaml": "21a4d375b382cbc3df8d808ee253e5b79dd3a102309323bcfd1e85f4c72843fb",
+    "scripts/run_v1_corpus.py": "cc0a386b002024b255c1d3629fb2982697b7b64411fc7b6c7c8c536dd7048e1f",
+    "scripts/corpus_views.py": "2913dc9729521659e7bdcc2bda0a3255fecfb666608fe7a9e1c6f12709c43969",
+    "scripts/evaluation_templates.py": "c9eb6ba2f4236dbeb8556243ae5a30389c4f0fea5bf9452b52d6fb46ec05b7f3",
+    "scripts/run_evaluations.py": "7d42c47ca5ee64207c0ffb654131d21d9fdb22e9515f495779b5adcde39d071c",
+    "scripts/execution_worker.py": "b650c4ca5131e5c8b69e93a974639db9a8086ef4a18037d992a3b834474b2984",
+    "docs/corpus-entity-design.md": "18a9297893f5ae7b05b632de488fa2cde2d7e3edae0a499856710bc85ea2742c",
+    "scripts/generate_core_culture.py": "a4cc61e562015e6149b7c0d175d735b5eccb821b6c2f6934c05023fb26e0eb54",
+    "review/requirements/registry.json": "6e1798938c24d2a934a4aafd7bfe8eeea813193add7398796b9cf9f4d96a4f0e",
+    "review/miaybe-proposal/reporting-interface.json": "b12a7a244ad2c3956eb8ed3a912d55d14ee0e5dafddd26e12a9eb541e776394f",
+    "scripts/verify_portable_corpus.py": "ba52be33d3163b8dd313cc3426dc73fc1d99e50aa8eff8a817bb7a7210587d1e",
+    "scripts/assemble_corpus.py": "70b4205e64ba07696f104ee748bb67e27ed385cd79bcbd1f19028d4946e1dccf",
+    "scripts/terroir_cdm.py": "9ba2963837b8d119ebe96bc3acefa40b3230ce70495abfe1c8dfa05bd8c0356c"
+  },
+  "source_to_cdm": [
+    {
+      "source": "studies.id; studies.experimental_unit; runs.unit; runs.id",
+      "target": "study.study_id; experimental_unit.unit_id,unit_kind,source_id",
+      "condition": "study-declared vessel; one-to-one run/unit; source run identifier via exact source_record locator"
+    },
+    {
+      "source": "samples.run; aliquots.sample; assays.aliquot; measurements.assay",
+      "target": "sample.unit_id; assay.sample_id; observation.assay_id",
+      "condition": "unique native source keys; aliquot remains traceable via original assay record and exact aliquot locator, no separate aliquot relation in P0"
+    },
+    {
+      "source": "features.id,unit,representation; core generator observed density definition",
+      "target": "quantity.quantity_id,basis,canonical_unit; observation_version.original_unit,canonical_unit",
+      "condition": "core-vcd, native cell/L, viable cell count per liquid volume; identity storage, existing #211 scale 1e-9 on output only"
+    },
+    {
+      "source": "measurements.id,value,state,limit",
+      "target": "observation.observation_id; observation_version.version_id,original_numeric,source_lexeme,canonical_numeric,value_state",
+      "condition": "observed numeric only; no limit; source JSON numeric lexeme; exact freeze snapshot version 1, not instrument revision"
+    },
+    {
+      "source": "studies.time_origin; samples.sampled_at",
+      "target": "clock.origin_ref,scope_unit_id; sample.collection_time_id; time_point.original_value,original_scale,normalized_us",
+      "condition": "per-vessel elapsed hours from inoculation, exact microseconds"
+    },
+    {
+      "source": "assays.available_at",
+      "target": "observation_version.release_time_id,release_state,release_reported,release_source_id",
+      "condition": "reported availability, not sampling or an assumed assay acquisition time; acquisition_time_id null"
+    },
+    {
+      "source": "assays.method",
+      "target": "assay.method_id,method_revision; method.procedure_ref",
+      "condition": "source-local label only; binding revision 1 is not physical procedure revision"
+    },
+    {
+      "source": "verified analyst shard path, SHA-256, exact row id",
+      "target": "source_artifact.source_namespace,revision,sha256; source_record.locator",
+      "condition": "freeze manifest revision; no runner or oracle artifacts"
+    },
+    {
+      "source": "registered reference-complete selection",
+      "target": "analysis_contract; analysis_observation",
+      "condition": "exact selected endpoint version; no reference answers, no predictive split"
+    }
+  ]
+}
