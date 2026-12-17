@@ -1,0 +1,67 @@
+{
+  "version": "0.1.0",
+  "purpose": "Fixture-local source bindings, not MIAYBE field definitions or general vocabulary equivalences",
+  "mappings": {
+    "sqi-0001-long": {
+      "columns": [
+        "vessel",
+        "day",
+        "vcd"
+      ],
+      "unit_column": "vessel",
+      "time_column": "day",
+      "value_column": "vcd",
+      "dictionary": {
+        "id": "synthetic-long-dictionary",
+        "study_id": "synthetic-SQI-0001",
+        "unit_kind": "vessel",
+        "linkage": "one actual sample and one VCD assay per vessel and collection time",
+        "quantity_kind": "viable cell density",
+        "basis": "viable cell count per liquid culture volume",
+        "native_unit": "10^6 cells/mL",
+        "time_scale": "d",
+        "time_kind": "actual collection",
+        "clock_origin": "inoculation"
+      }
+    },
+    "sqi-0001-wide": {
+      "columns": [
+        "vessel",
+        "h0",
+        "h24",
+        "h48",
+        "h72",
+        "h96",
+        "h120"
+      ],
+      "unit_column": "vessel",
+      "time_columns": {
+        "h0": "0",
+        "h24": "24",
+        "h48": "48",
+        "h72": "72",
+        "h96": "96",
+        "h120": "120"
+      },
+      "dictionary": {
+        "id": "synthetic-wide-dictionary",
+        "study_id": "synthetic-SQI-0001",
+        "unit_kind": "vessel",
+        "linkage": "one actual sample and one VCD assay per vessel and collection time",
+        "quantity_kind": "viable cell density",
+        "basis": "viable cell count per liquid culture volume",
+        "native_unit": "cell/L",
+        "time_scale": "h",
+        "time_kind": "actual collection",
+        "clock_origin": "inoculation"
+      }
+    }
+  },
+  "accepted_base": "2db297c482d02e741b361c14cdc6a263b386927f",
+  "reference_pins": {
+    "synthetic/generated/SQI-0001.csv": "b9debc40073fc3bde82fcf8d0272ce572725db02c574d8ea9b4e31cd2e58757a",
+    "benchmarks/evaluation/references.yaml": "b7daf1ee1fd4104496df8a39c6b08a69a3f95f9e2a45dd6f10cfcc9886e3f3b6",
+    "benchmarks/evaluation/templates.yaml": "2b218cfbc3676f1a413d33a8f7052015eb6394cd4372ba70129cdd3d23107d3a",
+    "catalog/evaluations.yaml": "00aabf0a2167c578382c06af4c684c9351391604351bf9867389e217dd304dba"
+  }
+}

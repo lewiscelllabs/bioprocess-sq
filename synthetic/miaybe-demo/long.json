@@ -1,0 +1,11 @@
+{
+  "contract_version": "0.1.0",
+  "sqi": "SQI-0001",
+  "source": {
+    "mapping_id": "sqi-0001-long",
+    "csv": "vessel,day,vcd\nR01,0,0.5\nR01,1,2\nR01,2,5\nR01,3,8\nR01,4,7\nR01,5,6\n",
+    "metadata": {
+      "dictionary_id": "synthetic-long-dictionary"
+    }
+  }
+}
