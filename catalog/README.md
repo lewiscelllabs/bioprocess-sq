@@ -30,8 +30,7 @@ These counts describe structural coverage at this revision. The generated
 [instance index](../docs/instance_index.tsv) lists every SQI and its linked
 evaluation status, grouped by parent SQ. The [coverage plan](../review/instance_coverage_plan.yaml)
 records the advisory author/critic pass, proposed tranche and remaining gaps.
-Its context-specific suggestions need human scientific adjudication. The eight
-new SQIs are protocol-only. The existing benchmark runners report synthetic
+Its context-specific suggestions need human scientific adjudication. The proposed tranche is historical; consult the generated evaluation statuses above. The existing benchmark runners report synthetic
 execution results.
 
 The first tranche focuses on forecast timing and censoring, independent evidence
@@ -44,7 +43,7 @@ can belong to multiple domains.
 
 ## Refresh the summary
 
-After editing catalog YAML, run these commands from the repository root and commit the regenerated README and instance index with the YAML changes.
+After editing catalog, specification or evidence inputs, run these commands from the repository root and commit the regenerated root and catalog READMEs and instance index with the changes.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -52,7 +51,7 @@ python scripts/generate_catalog_summary.py
 python scripts/generate_catalog_summary.py --check
 ```
 
-Catalog validation checks the committed summary and index on pull requests and relevant pushes. Every push to the default branch that changes files under `catalog/` runs the refresh workflow. If both generated files are current, the run succeeds without opening a pull request. If regeneration changes either file, the workflow opens or updates a bot pull request for review. The badge shows the latest push-triggered refresh result and links to the workflow logs. Maintainers can also dispatch the workflow manually on the default branch. The workflow uses the repository's Actions token and requires permission to push the bot branch and allow GitHub Actions to create pull requests. If repository or organization policy blocks either operation, use the local commands above and submit the generated changes for review.
+Catalog validation checks the committed summary and index on pull requests and relevant pushes. Relevant input or generator changes on the default branch run the refresh workflow. If all generated files are current, the run succeeds without opening a pull request. If regeneration changes any generated file, the workflow opens or updates a bot pull request for review. The badge shows the latest push-triggered refresh result and links to the workflow logs. Maintainers can also dispatch the workflow manually on the default branch. The workflow uses the repository's Actions token and requires permission to push the bot branch and allow GitHub Actions to create pull requests. If repository or organization policy blocks either operation, use the local commands above and submit the generated changes for review.
 
 ## Literature priorities
 

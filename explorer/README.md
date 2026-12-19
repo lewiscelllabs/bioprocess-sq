@@ -274,10 +274,10 @@ actual SQI-0001 question and the accepted six-timepoint synthetic example:
    the JSON, and run the displayed command in a full checkout.
 
 The **Scientific coverage summary** separates the historical conditional
-173/221 any-instance SQ projection at seven roles from 14/25 recovered,
-11/25 abstaining and 261/286 untested SQIs. It links to the full coverage and
+conditional any-instance SQ projection from independently recovered,
+abstaining and untested SQIs (see the [generated evidence summary](../README.md#current-catalog-and-v1-evidence)). It links to the full coverage and
 portfolio evidence. The six composition examples and **General reporting
-specification — 11-element draft preview** are separate expandable sections.
+specification — draft preview** are separate expandable sections.
 The general draft is not a registered execution request. See the [scientific
 reuse handoff](../docs/scientific-reuse-handoff.md) for execution, full coverage,
 burden and elbow reassessment, and disclosure boundaries.

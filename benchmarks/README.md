@@ -67,8 +67,8 @@ descriptive statistics.
 ### Scientific dashboard metadata
 
 Public manifests can add `title`, `description`, `dataset_type`,
-`families`, `featured_variable`, and `intended_use`. The 25 current
-datasets are `computational-fixture` records. The other types are
+`families`, `featured_variable`, and `intended_use`. The historical legacy
+datasets are `computational-fixture` records. See [the manifest](datasets.yaml) for current inventory. The other types are
 `synthetic-simulation` and `experimental-dataset`. Families tag scientific
 use cases drawn from the dataset design and linked SQIs. The first family
 is the default browsing group, and any family can be selected as a filter.

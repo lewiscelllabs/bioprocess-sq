@@ -131,3 +131,68 @@ class CatalogSummaryTests(unittest.TestCase):
         self.write_collection("instances")
         with self.assertRaisesRegex(ValueError, "unknown canonical question"):
             build_summary(self.catalog)
+
+
+class V1SummaryTests(unittest.TestCase):
+    def test_live_catalog_and_pinned_evidence_refresh_independently(self):
+        import json
+        import shutil
+        from scripts.generate_catalog_summary import build_v1_summary
+
+        source = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(source / "catalog", root / "catalog")
+            paths = [
+                "README.md", "review/terroir/reuse-assessment.json",
+                "review/terroir/core-contract.json",
+                "review/miaybe-proposal/provisional-specification.json",
+                "review/miaybe-proposal/reporting-interface.json",
+                "review/requirements/registry.json", "benchmarks/results.json",
+                "benchmarks/characterization_results.json",
+            ]
+            manifest = json.loads((source / paths[1]).read_text())
+            for path in set(paths) | set(manifest["pins"]):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / path, target)
+
+            catalog = root / "catalog"
+            self.assertEqual(main(["--check"], catalog=catalog, v1=True), 0)
+            old_readme = (root / "README.md").read_bytes()
+            old_summary = (catalog / "README.md").read_bytes()
+            questions = catalog / "questions.yaml"
+            document = yaml.safe_load(questions.read_text())
+            question_count = len(document["questions"]) + 1
+            document["questions"].append({"id": "SQ-99999", "scope": "extension"})
+            questions.write_text(yaml.safe_dump(document))
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["--check"], catalog=catalog, v1=True), 1)
+            self.assertEqual(main([], catalog=catalog, v1=True), 0)
+            self.assertNotEqual((catalog / "README.md").read_bytes(), old_summary)
+            new_readme = (root / "README.md").read_text()
+            self.assertIn(f"{question_count} canonical SQs", new_readme)
+            self.assertIn(f"{manifest['summary']['untested']}/{manifest['summary']['sqi']} snapshot SQIs", new_readme)
+            self.assertNotEqual(new_readme.encode(), old_readme)
+
+            # A different accepted aggregate updates the displayed evidence,
+            # not the catalog counts or the underlying pinned source bytes.
+            evidence = root / paths[1]
+            manifest["summary"]["matched"] -= 1
+            manifest["summary"]["abstained"] += 1
+            evidence.write_text(json.dumps(manifest))
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["--check"], catalog=catalog, v1=True), 1)
+            self.assertEqual(main([], catalog=catalog, v1=True), 0)
+            self.assertIn(f"{manifest['summary']['matched']} independently matched and "
+                          f"{manifest['summary']['abstained']} justified abstentions",
+                          (root / "README.md").read_text())
+            generated = (root / "README.md").read_bytes()
+            self.assertEqual(main([], catalog=catalog, v1=True), 0)
+            self.assertEqual(main(["--check"], catalog=catalog, v1=True), 0)
+            self.assertEqual((root / "README.md").read_bytes(), generated)
+
+            pin = root / next(iter(manifest["pins"]))
+            pin.write_bytes(pin.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "pin mismatch"):
+                build_v1_summary(root)

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Refresh V1 navigation and release-readiness documentation; extend the existing generated catalog summary and CI freshness/refresh workflow to cover current inventory, contracts and accepted aggregate evidence (#301).
 - Add the [deterministic local specification export](docs/specification-export.md) (#298): exact Git tag or SHA preview, independently versioned contracts, explicit distribution allowlist and checksum verification; no release or distribution authorization.
 - Add the [five-minute Try MIAYBE walkthrough](explorer/README.md#offline-miaybe-capture) (#297) using the accepted registered source replays, editable capture, staged evidence, separate reporting draft and concise scientific coverage summary. No science, contract or release changes.
 - Integrate [scientific reuse and manuscript evidence](docs/scientific-reuse-handoff.md) (#287) into the normal Pages Explorer build: actual registered local execution and verified synthetic replay, full distinct-SQ/SQI coverage, six advisory compositions and a separately pinned evidence-constrained burden analysis. No deployment or standard revision.
