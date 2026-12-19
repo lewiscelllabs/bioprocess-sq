@@ -4,7 +4,11 @@ on:
     branches: [main]
     paths:
       - 'catalog/**'
+      - 'README.md'
       - 'docs/instance_index.tsv'
+      - 'review/terroir/**'
+      - 'review/miaybe-proposal/**'
+      - 'review/requirements/**'
       - 'review/pair_assessments.yaml'
       - 'review/decisions/**'
       - 'schemas/**'
