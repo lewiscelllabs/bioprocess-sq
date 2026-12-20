@@ -4,6 +4,8 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import io
+import json
+import hashlib
 from pathlib import Path
 import re
 import sys
@@ -115,6 +117,76 @@ def build_summary(catalog):
     return "\n".join(lines)
 
 
+def build_v1_summary(root):
+    """Describe live records and accepted evidence without recomputing science."""
+    collections, metadata = load_catalog(root / "catalog")
+
+    def read(path):
+        return json.loads((root / path).read_text(encoding="utf-8"))
+
+    evidence = read("review/terroir/reuse-assessment.json")
+    for path, digest in evidence["pins"].items():
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Accepted reuse evidence pin mismatch: {path}")
+    summary = evidence["summary"]
+    elbow = next(row for row in evidence["portfolios"]
+                 if row["portfolio"] == "#98 uniform 7-role portfolio")
+    projection = elbow["projection"]
+    mis = read("review/miaybe-proposal/provisional-specification.json")
+    cdm = read("review/terroir/core-contract.json")
+    interface = read("review/miaybe-proposal/reporting-interface.json")
+    registry = read("review/requirements/registry.json")
+    fixture_results = [row for path in ("benchmarks/results.json",
+                                       "benchmarks/characterization_results.json")
+                       for row in read(path)]
+    scopes = Counter(row["scope"] for row in collections["questions"].values())
+    statuses = Counter(row["execution_status"] for row in collections["evaluations"].values())
+    return "\n".join([
+        "## Current catalog and V1 evidence",
+        "",
+        f"**Live catalog:** `{metadata['catalog_version']}` (schema `{metadata['schema_version']}`; "
+        f"`{metadata['status']}`). {len(collections['questions'])} canonical SQs "
+        f"({', '.join(f'{n} {scope}' for scope, n in sorted(scopes.items()))}), "
+        f"{len(collections['instances'])} SQIs, {len(collections['evaluations'])} evaluation plans, "
+        f"{len(collections['patterns'])} patterns, {len(collections['objectives'])} objectives "
+        f"and {len(collections['domains'])} domains. Evaluation status: "
+        f"{', '.join(f'{n} {status}' for status, n in sorted(statuses.items()))}. "
+        "See the [catalog summary](catalog/README.md).",
+        "",
+        f"**Contracts:** independent requirements registry `{registry['version']}` "
+        f"({len(registry['elements'])} candidate roles); MIAYBE `{mis['version']}` "
+        f"({len(mis['elements'])} conditional roles, not mandatory manual fields); "
+        f"reporting interface `{interface['version']}`; TERROIR `{cdm['version']}`.",
+        "",
+        f"**Historical fixture execution:** {sum(row['passed'] is True for row in fixture_results)}"
+        f"/{len(fixture_results)} recorded passes in the "
+        "[legacy results](benchmarks/results.json) and "
+        "[characterization results](benchmarks/characterization_results.json). "
+        "These are not MIAYBE-first matches.",
+        "",
+        f"**Accepted V1 reuse snapshot:** [assessment `{evidence['version']}`](review/terroir/reuse-assessment.json), "
+        f"input commit [`{evidence['accepted_commit'][:7]}`](https://github.com/lewiscelllabs/bioprocess-sq/commit/{evidence['accepted_commit']}). "
+        f"Of {summary['attempted']} selected distinct SQIs, {summary['matched']} independently matched "
+        f"and {summary['abstained']} justified abstentions; {summary['untested']}/{summary['sqi']} "
+        "snapshot SQIs were untested in this pathway. "
+        f"Demonstrated any-instance SQ coverage: {summary['matched_any_sq']}/{summary['sq']}; "
+        f"all-instance: {summary['matched_all_sq']}/{summary['sq']}. "
+        f"Biological view pairs: {summary['biological_matched']}/{summary['biological_pairs']} matched "
+        "(overlapping SQIs, not additional distinct answers).",
+        "",
+        f"**Conditional projection:** the {elbow['role_count']}-role candidate elbow projects "
+        f"{projection['any_sq']}/{projection['eligible_sq']} any-instance SQs, "
+        f"{projection['all_catalog_sq']}/{summary['sq']} all-instance SQs and "
+        f"{projection['sqis']}/{projection['eligible_sqi']} SQIs. "
+        f"Of the observed matches, {elbow['projected_and_matched']}/{summary['matched']} "
+        "agree with the projection and "
+        f"{elbow['matched_with_observed_used_roles_contained']}/{summary['matched']} "
+        "have observed satisfied role sets contained in the portfolio. "
+        "This is not experimentally verified reduced-budget answerability or minimum reporting burden. "
+        "Snapshot denominators do not change with catalog admissions.",
+    ]) + "\n"
+
+
 def group_instances(collections):
     children = defaultdict(list)
     for instance_id, row in collections["instances"].items():
@@ -161,7 +233,7 @@ def replace_summary(readme, summary):
     return readme[:start.end()] + "\n" + summary.replace("\n", newline) + newline + readme[finish.start():]
 
 
-def main(argv=None, *, catalog=CATALOG, index_path=None):
+def main(argv=None, *, catalog=CATALOG, index_path=None, v1=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed summary without editing it")
     args = parser.parse_args(argv)
@@ -172,20 +244,25 @@ def main(argv=None, *, catalog=CATALOG, index_path=None):
         outputs = {path: generated.encode("utf-8")}
         if index_path is not None:
             outputs[index_path] = build_instance_index(catalog).encode("utf-8")
+        if v1:
+            root = catalog.parent
+            readme = root / "README.md"
+            outputs[readme] = replace_summary(readme.read_text(encoding="utf-8"),
+                                               build_v1_summary(root)).encode("utf-8")
         for target, contents in outputs.items():
             previous = target.read_bytes() if target.exists() else None
             if previous == contents:
                 continue
             if args.check:
-                label = "Catalog summary" if target == path else "Instance index"
+                label = "Catalog summary" if target == path else str(target)
                 print(f"{label} is stale. Run python scripts/generate_catalog_summary.py.", file=sys.stderr)
                 return 1
             target.write_bytes(contents)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, KeyError, StopIteration, TypeError) as exc:
         print(f"Catalog summary: {exc}", file=sys.stderr)
         return 1
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(index_path=CATALOG.parent / "docs" / "instance_index.tsv"))
+    sys.exit(main(index_path=CATALOG.parent / "docs" / "instance_index.tsv", v1=True))
